@@ -14,6 +14,7 @@ xnu=${2:?usage: build-migcom.sh SRC XNU OUT}/osfmk
 out=${3:?usage: build-migcom.sh SRC XNU OUT}
 here=$(cd "$(dirname "$0")" && pwd)
 HOSTCC=${HOSTCC:-clang}
+mkdir -p "$(dirname "$out")"
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cp -R "$src"/. "$tmp/src"
