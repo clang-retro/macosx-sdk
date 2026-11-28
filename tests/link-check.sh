@@ -1,0 +1,44 @@
+#!/bin/sh
+# Compile and link the programs of tests/link for each release and
+# processor, against the sysroots of build-sysroot.sh. The script does not
+# run the programs; tests/qemu-run.sh does that.
+#
+#   link-check.sh [RELEASE...]
+#
+#   SYSROOTS  the folder with the sysroots (default: ./sysroots)
+#   CLANG     clang from clang-retro/llvm (default: clang on PATH)
+#   LD        ld64 for PowerPC Mac OS X (default: powerpc-apple-darwin8-ld
+#             on PATH)
+#   OUT       the folder for the programs (default: ./build/link-check)
+set -e
+here=$(cd "$(dirname "$0")" && pwd)
+SYSROOTS=${SYSROOTS:-$PWD/sysroots}
+CLANG=${CLANG:-clang}
+LD=${LD:-$(command -v powerpc-apple-darwin8-ld)}
+OUT=${OUT:-$PWD/build/link-check}
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5
+mkdir -p "$OUT"
+fails=0
+
+# build ARCH RELEASE NAME SOURCE FLAGS...: compile and link one program.
+build() {
+  arch=$1 release=$2 name=$3 src=$4
+  shift 4
+  if "$CLANG" --target="$arch-apple-macosx$release" -isysroot "$SYSROOTS/macosx$release" \
+      -fuse-ld="$LD" -Werror "$src" "$@" -o "$OUT/$name-$arch-$release"; then
+    echo "ok   $name $arch $release"
+  else
+    echo "FAIL $name $arch $release"
+    fails=$((fails + 1))
+  fi
+}
+
+for release in "$@"; do
+  arches=ppc
+  case $release in 10.4|10.5) arches="ppc i386" ;; esac
+  for arch in $arches; do
+    build "$arch" "$release" hello "$here/link/hello.c"
+    build "$arch" "$release" objc "$here/link/objc.m" -framework Foundation -lobjc
+  done
+done
+[ "$fails" = 0 ] || { echo "$fails failed"; exit 1; }

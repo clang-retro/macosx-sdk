@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Make stub libraries from the export files of one Mac OS X release.
+
+Usage: make-stubs.py [-j JOBS] RELEASE EXPORTS_DIR SYSROOT
+
+RELEASE is the release, such as 10.4. EXPORTS_DIR holds <arch>.exports
+and links for the release (exports/RELEASE). The script writes one stub
+library for each library in the export files to SYSROOT, at the path of
+its install name, and makes the symbolic links of the links file.
+
+A stub library has the install name, the versions, the umbrella
+commands and the exported symbols of the library. Its code is not the
+code of the library: each function is one word of zeros. The static
+linker can link programs against a stub. A program does not load a
+stub: at run time it loads the library of the system.
+
+Needs clang (CLANG, default "clang") and the PowerPC Mac OS X tools
+of cctools (LD, default "powerpc-apple-darwin8-ld"; LIPO, default
+"powerpc-apple-darwin8-lipo").
+"""
+
+import argparse
+import concurrent.futures
+import os
+import shutil
+import struct
+import subprocess
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import exports  # noqa: E402
+
+CLANG = os.environ.get("CLANG", "clang")
+LD = os.environ.get("LD", "powerpc-apple-darwin8-ld")
+LIPO = os.environ.get("LIPO", "powerpc-apple-darwin8-lipo")
+
+# The oldest release that this ld64 links for. Stubs of older releases
+# are linked for it, then get the version of their release.
+LD_MIN = {"ppc": "10.4", "i386": "10.4"}
+
+LC_VERSION_MIN_MACOSX = 0x24
+
+
+def quote(sym):
+    """Return SYM quoted for the assembler."""
+    return '"%s"' % sym
+
+
+def assembly(lib):
+    """Return the assembly source of the stub of the exports.Library LIB."""
+    out = ["\t.text", "\t.align 2", "Lstub_text:", "\t.long 0"]
+    groups = {"T": [], "D": [], "A": [], "W": []}
+    for sym, kind in sorted(lib.symbols.items()):
+        groups[kind].append(sym)
+    for sym in groups["T"]:
+        out += ["\t.globl %s" % quote(sym), "%s:" % quote(sym), "\t.long 0"]
+    if groups["W"]:
+        out.append("\t.section __TEXT,__text,regular,pure_instructions")
+        for sym in groups["W"]:
+            out += ["\t.globl %s" % quote(sym), "\t.weak_definition %s" % quote(sym),
+                    "%s:" % quote(sym), "\t.long 0"]
+    if groups["D"]:
+        out += ["\t.data", "\t.align 2"]
+        for sym in groups["D"]:
+            out += ["\t.globl %s" % quote(sym), "%s:" % quote(sym), "\t.long 0"]
+    for sym in groups["A"]:
+        if sym.startswith(".objc_class_name_"):
+            # ld64 ignores absolute .objc_class_name_ symbols in object
+            # files, so give them an address in __text.
+            out += ["\t.text", "\t.globl %s" % quote(sym), "%s:" % quote(sym), "\t.long 0"]
+        else:
+            out += ["\t.globl %s" % quote(sym), "%s = 0" % quote(sym)]
+    return "\n".join(out) + "\n"
+
+
+def version_number(release):
+    """Return the packed Mach-O version number of RELEASE, such as "10.4"."""
+    parts = [int(x) for x in release.split(".")] + [0, 0]
+    return (parts[0] << 16) | (parts[1] << 8) | parts[2]
+
+
+def set_version_min(path, release):
+    """Set the minimum OS version in the stub at PATH to RELEASE."""
+    with open(path, "r+b") as f:
+        buf = bytearray(f.read())
+        e = ">" if buf[:4] == b"\xfe\xed\xfa\xce" else "<"
+        ncmds = struct.unpack_from(e + "I", buf, 16)[0]
+        off = 28
+        for _ in range(ncmds):
+            cmd, size = struct.unpack_from(e + "II", buf, off)
+            if cmd == LC_VERSION_MIN_MACOSX:
+                struct.pack_into(e + "II", buf, off + 8, version_number(release), version_number(release))
+            off += size
+        f.seek(0)
+        f.write(buf)
+
+
+def order(libs):
+    """Return the install names of LIBS with each library after its re-exports."""
+    done, out = set(), []
+
+    def visit(name, stack):
+        """Add NAME after the libraries that it re-exports."""
+        if name in done or name not in libs:
+            return
+        if name in stack:
+            raise ValueError("re-export cycle at " + name)
+        lib = libs[name]
+        for child in lib.reexports + lib.reexport_commands:
+            visit(child, stack | {name})
+        done.add(name)
+        out.append(name)
+
+    for name in sorted(libs):
+        visit(name, set())
+    return out
+
+
+def build_one(lib, arch, release, archroot, tmp):
+    """Assemble and link the stub of LIB for ARCH into ARCHROOT."""
+    base = os.path.join(tmp, lib.install_name.strip("/").replace("/", "_"))
+    with open(base + ".s", "w") as f:
+        f.write(assembly(lib))
+    target = "%s-apple-macosx%s" % ("powerpc" if arch == "ppc" else arch, LD_MIN[arch])
+    subprocess.run([CLANG, "-target", target, "-c", base + ".s", "-o", base + ".o"], check=True)
+    out = archroot + lib.install_name
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    cmd = [LD, "-dylib", "-arch", arch, "-macosx_version_min", LD_MIN[arch],
+           "-syslibroot", archroot,
+           "-install_name", lib.install_name,
+           "-current_version", lib.current_version,
+           "-compatibility_version", lib.compat_version,
+           "-w", "-o", out, base + ".o"]
+    if not lib.twolevel:
+        cmd.append("-flat_namespace")
+    if lib.umbrella:
+        cmd += ["-umbrella", lib.umbrella]
+    for n in lib.sub_umbrellas:
+        cmd += ["-sub_umbrella", n]
+    for n in lib.sub_libraries:
+        cmd += ["-sub_library", n]
+    for n in lib.clients:
+        cmd += ["-allowable_client", n]
+    for child in lib.reexports:
+        if os.path.exists(archroot + child):
+            cmd.append(archroot + child)
+    for child in lib.reexport_commands:
+        if os.path.exists(archroot + child):
+            cmd += ["-reexport_library", archroot + child]
+    subprocess.run(cmd, check=True)
+    set_version_min(out, release)
+
+
+def build_arch(libs, arch, release, archroot, jobs):
+    """Build the stubs of all LIBS for ARCH into ARCHROOT, in re-export order."""
+    names = order(libs)
+    level = {}
+    for n in names:
+        lib = libs[n]
+        deps = [c for c in lib.reexports + lib.reexport_commands if c in libs]
+        level[n] = 1 + max([level[c] for c in deps], default=-1)
+    with tempfile.TemporaryDirectory() as tmp:
+        with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
+            for lv in range(max(level.values(), default=-1) + 1):
+                todo = [libs[n] for n in names if level[n] == lv]
+                for f in [pool.submit(build_one, lib, arch, release, archroot, tmp) for lib in todo]:
+                    f.result()
+
+
+def make_links(links_path, sysroot):
+    """Make the symbolic links listed in the file at LINKS_PATH under SYSROOT.
+
+    A link is made only when its target exists, so that links to
+    libraries without a stub are left out.
+    """
+    with open(links_path) as f:
+        for line in f:
+            rel, _, target = line.rstrip("\n").partition(" -> ")
+            path = os.path.join(sysroot, rel)
+            if os.path.lexists(path):
+                continue
+            os.makedirs(os.path.dirname(path), exist_ok=True)
+            os.symlink(target, path)
+    # Remove links whose targets do not exist, deepest first.
+    for _ in range(4):
+        for d, dirs, files in os.walk(sysroot):
+            for n in dirs + files:
+                p = os.path.join(d, n)
+                if os.path.islink(p) and not os.path.exists(p):
+                    os.unlink(p)
+
+
+def main():
+    """Build the stubs of every architecture of RELEASE and join them."""
+    ap = argparse.ArgumentParser(description="Make stub libraries from export files.")
+    ap.add_argument("-j", "--jobs", type=int, default=os.cpu_count())
+    ap.add_argument("release")
+    ap.add_argument("exports_dir")
+    ap.add_argument("sysroot")
+    a = ap.parse_args()
+    archs = sorted(f[:-8] for f in os.listdir(a.exports_dir) if f.endswith(".exports"))
+    work = os.path.join(a.sysroot, ".stubs")
+    per_arch = {}
+    for arch in archs:
+        libs = exports.read(os.path.join(a.exports_dir, arch + ".exports"))
+        build_arch(libs, arch, a.release, os.path.join(work, arch), a.jobs)
+        per_arch[arch] = set(libs)
+    for name in sorted(set().union(*per_arch.values())):
+        inputs = [os.path.join(work, arch) + name for arch in archs if name in per_arch[arch]]
+        out = a.sysroot + name
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        if len(inputs) == 1:
+            shutil.copyfile(inputs[0], out)
+        else:
+            subprocess.run([LIPO, "-create"] + inputs + ["-output", out], check=True)
+    shutil.rmtree(work)
+    make_links(os.path.join(a.exports_dir, "links"), a.sysroot)
+    print("%s: %d stub libraries for %s" % (a.release, len(set().union(*per_arch.values())), " ".join(archs)))
+
+
+if __name__ == "__main__":
+    main()
