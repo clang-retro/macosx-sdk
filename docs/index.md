@@ -1,0 +1,26 @@
+# Mac OS X SDK
+
+This SDK lets clang build programs for 32-bit Mac OS X 10.0 to 10.5,
+without Apple's SDKs. All of its files are free to copy and change
+(GNU AGPL 3.0).
+
+| Release | PowerPC | Intel |
+|---------|---------|-------|
+| 10.0 to 10.3 | yes | no (there was no Intel release) |
+| 10.4, 10.5 | yes | yes |
+
+## Contents
+
+- [Building a sysroot](building.md)
+- [The export files](exports.md)
+- [The stub libraries](stubs.md)
+- [The start files](crt.md)
+- [Tests](tests.md)
+
+## What you need
+
+- clang from clang-retro/llvm.
+- ld64 and lipo for PowerPC Mac OS X. Build them with
+  `scripts/build-cctools-ppc.sh` from clang-retro/dos-sdk. The tools
+  have the names `powerpc-apple-darwin8-ld` and `powerpc-apple-darwin8-lipo`.
+- Python 3.

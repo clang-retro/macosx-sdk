@@ -1,0 +1,73 @@
+# The export files
+
+`exports/RELEASE/ARCH.exports` holds the interface of each library of
+one release for one processor. `exports/RELEASE/links` holds the
+symbolic links of `usr/lib` and of the frameworks.
+
+## Format
+
+Each library has one block:
+
+    library /usr/lib/libSystem.B.dylib
+    current-version 88.0.0
+    compatibility-version 1.0.0
+    twolevel yes
+    sub-library libmathCommon
+    reexport /usr/lib/system/libmathCommon.A.dylib
+    T _printf
+    D _environ
+    end
+
+| Line | Meaning |
+|------|---------|
+| `library` | The install name of the library. |
+| `note` | How the block was made, when it was not read from the release. |
+| `current-version`, `compatibility-version` | The versions of the library. |
+| `twolevel` | `yes` when the library uses the two-level namespace. |
+| `umbrella` | The umbrella framework of the library (LC_SUB_FRAMEWORK). |
+| `sub-umbrella`, `sub-library` | The libraries that this umbrella exports (LC_SUB_UMBRELLA, LC_SUB_LIBRARY). |
+| `client` | A library that can link with this library (LC_SUB_CLIENT). |
+| `reexport` | A library whose symbols this library exports through the umbrella rules. |
+| `reexport-command` | A library that this library exports with LC_REEXPORT_DYLIB (10.5). |
+| `T`, `D`, `A`, `W` | An exported symbol: code, data, absolute, or weak definition. |
+
+The files hold only names and version numbers. They hold no code and
+no data from the libraries.
+
+## Where the data comes from
+
+`tools/extract-exports.py ROOT OUTDIR` reads the libraries of an
+installed system or of install media and writes the files. The data of
+the releases came from these sources:
+
+| Release | Source |
+|---------|--------|
+| 10.0 | An installed system (10.0, build 4K78). |
+| 10.1 to 10.3 | The install CDs: the base system at the root of the CD and the Essentials and BSD packages. |
+| 10.4 | An installed system (10.4, PowerPC). |
+| 10.5 | An installed system (10.5.4, PowerPC and Intel). |
+
+`tools/derive-exports.py` completes the files:
+
+- `fill PREV CUR NEXT` adds to a release a library that the previous
+  and the next release have, when the install media of the release do
+  not have it. The library gets the interface of the previous release.
+- `intersect` makes `10.4/i386.exports`. We have no Intel 10.4 system,
+  so a library gets the versions and the symbols of 10.4 for PowerPC,
+  but only the symbols that 10.5 for Intel also has. This can leave out
+  a symbol that only Intel 10.4 had. It does not add a symbol that 10.4
+  did not have.
+
+To make the files again:
+
+    for v in 10.0 10.1 10.2 10.3 10.4 10.5; do
+      tools/extract-exports.py /path/to/root-$v exports/$v
+    done
+    cd exports
+    for t in "10.0 10.1 10.2" "10.1 10.2 10.3" "10.2 10.3 10.4" "10.3 10.4 10.5"; do
+      set -- $t
+      ../tools/derive-exports.py fill $1/ppc.exports $2/ppc.exports $3/ppc.exports
+    done
+    ../tools/derive-exports.py intersect 10.4/ppc.exports 10.5/i386.exports 10.4/i386.exports
+
+The script leaves out the libraries of Java, PHP and Apache.

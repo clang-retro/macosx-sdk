@@ -1,0 +1,4 @@
+/build/
+/sysroots/
+*.o
+__pycache__/
