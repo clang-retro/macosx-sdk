@@ -1,0 +1,22 @@
+# Mach interface headers that MIG makes from Darwin .defs files.
+# Columns: installed path (under usr/include), .defs file
+# (project-tag/path), architecture (ppc, i386 or "-" for all).
+mach/clock.h	Libc-391.5.22/mach/clock.defs	-
+mach/clock_priv.h	Libc-391.5.22/mach/clock_priv.defs	-
+mach/clock_reply.h	Libc-391.5.22/mach/clock_reply.defs	-
+mach/host_priv.h	Libc-391.5.22/mach/host_priv.defs	-
+mach/host_security.h	Libc-391.5.22/mach/host_security.defs	-
+mach/ledger.h	Libc-391.5.22/mach/ledger.defs	-
+mach/lock_set.h	Libc-391.5.22/mach/lock_set.defs	-
+mach/mach_host.h	Libc-391.5.22/mach/mach_host.defs	-
+mach/mach_port.h	Libc-391.5.22/mach/mach_port.defs	-
+mach/mach_vm.h	Libc-391.5.22/mach/mach_vm.defs	-
+mach/processor.h	Libc-391.5.22/mach/processor.defs	-
+mach/processor_set.h	Libc-391.5.22/mach/processor_set.defs	-
+mach/vm_map.h	Libc-391.5.22/mach/vm_map.defs	-
+mach/ppc/task.h	Libc-391.5.22/mach/task.defs	ppc
+mach/ppc/thread_act.h	Libc-391.5.22/mach/thread_act.defs	ppc
+mach/i386/task.h	Libc-391.5.22/mach/task.defs	i386
+mach/i386/thread_act.h	Libc-391.5.22/mach/thread_act.defs	i386
+servers/bootstrap.h	launchd-106.20/launchd/src/bootstrap.defs	-
+servers/netname.h	Libc-391.5.22/mach/servers/netname.defs	-

@@ -1,0 +1,187 @@
+#!/usr/bin/env python3
+"""Install the headers of the SDK from Darwin sources and our own files.
+
+Usage: install-headers.py SRC OUT
+
+SRC holds the Darwin source projects of headers/sources (see
+tools/fetch-sources.sh). OUT is the include folder to write, normally
+include/ of this repository.
+
+The script does these steps:
+  1. It installs the headers of headers/darwin.manifest from SRC.
+  2. It runs MIG for the headers of headers/mig.list. MIG is
+     build/migcom (tools/build-migcom.sh) or $MIGCOM.
+  3. It installs the CoreFoundation headers of CF into
+     OUT/../frameworks/CoreFoundation.framework/Headers.
+  4. It copies the headers of this project (headers/own) into OUT.
+
+A changed Darwin header starts with a notice that tells the change and
+its date, as the Apple Public Source License tells.
+
+CLANG (default: clang) runs the C preprocessor for MIG.
+"""
+
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+here = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, here)
+from unifdef import unifdef  # noqa: E402
+
+ROOT = os.path.dirname(here)
+CLANG = os.environ.get("CLANG", "clang")
+MIGCOM = os.environ.get("MIGCOM", os.path.join(ROOT, "build", "migcom"))
+
+# The macros that the xnu build removes from user headers
+# (SINCFRAME_UNIFDEF in makedefs/MakeInc.def).
+XNU_UNDEFINED = {
+    "MACH_KERNEL_PRIVATE", "BSD_KERNEL_PRIVATE", "IOKIT_KERNEL_PRIVATE",
+    "LIBKERN_KERNEL_PRIVATE", "LIBSA_KERNEL_PRIVATE", "PEXPERT_KERNEL_PRIVATE",
+    "XNU_KERNEL_PRIVATE", "KERNEL_PRIVATE", "KERNEL", "PRIVATE",
+}
+
+
+def strip_libc(text):
+    """Remove the //Begin-Libc ... //End-Libc blocks, as Libc's build does."""
+    return re.sub(r"(?ms)^//Begin-Libc\n.*?^//End-Libc\n", "", text)
+
+
+# The date of the last change to the transforms. The Apple Public Source
+# License tells us to mark each changed file with the change and its date.
+CHANGE_DATE = "2026-11-28"
+
+NOTICES = {
+    "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
+    "xnu": "the kernel-only and private blocks were removed with unifdef, as the xnu build does",
+}
+
+
+def notice(source, transform):
+    """Return the comment that tells how the file from SOURCE was changed."""
+    return ("/*\n * clang-retro macosx-sdk changed this file on %s: %s.\n"
+            " * The original file is %s of the Darwin sources.\n */\n"
+            % (CHANGE_DATE, NOTICES[transform], source))
+
+
+TRANSFORMS = {
+    "copy": lambda t: t,
+    "striplibc": strip_libc,
+    "xnu": lambda t: unifdef(t, XNU_UNDEFINED),
+}
+
+
+def read_table(path):
+    """Return the rows of the tab-separated table at PATH, without comments."""
+    rows = []
+    with open(path) as f:
+        for line in f:
+            if line.strip() and not line.startswith("#"):
+                rows.append(line.rstrip("\n").split("\t"))
+    return rows
+
+
+def write(path, text):
+    """Write TEXT to PATH, making its folder first."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="latin-1") as f:
+        f.write(text)
+
+
+def install_manifest(src, out):
+    """Install the headers of headers/darwin.manifest from SRC into OUT."""
+    rows = read_table(os.path.join(ROOT, "headers", "darwin.manifest"))
+    for dest, source, transform in rows:
+        with open(os.path.join(src, source), encoding="latin-1") as f:
+            text = f.read()
+        changed = TRANSFORMS[transform](text)
+        if changed != text:
+            changed = notice(source, transform) + changed
+        write(os.path.join(out, dest), changed)
+    return len(rows)
+
+
+def run_mig(src, out):
+    """Make the Mach interface headers of headers/mig.list into OUT."""
+    rows = read_table(os.path.join(ROOT, "headers", "mig.list"))
+    xnu = os.path.join(src, "xnu-792.25.20", "osfmk")
+    with tempfile.TemporaryDirectory() as tmp:
+        for dest, defs, arch in rows:
+            defs_path = os.path.join(src, defs)
+            target = {"ppc": "powerpc", "i386": "i386", "-": "powerpc"}[arch]
+            cpp = subprocess.run(
+                [CLANG, "--target=%s-apple-darwin8" % target, "-E", "-x", "c",
+                 "-D__MACH30__", "-I", os.path.dirname(defs_path), "-I", xnu,
+                 defs_path], check=True, capture_output=True).stdout
+            header = os.path.join(tmp, "out.h")
+            subprocess.run([MIGCOM, "-header", header, "-user", "/dev/null",
+                            "-server", "/dev/null"], input=cpp, check=True,
+                           cwd=tmp)
+            with open(header, encoding="latin-1") as f:
+                text = f.read()
+            # The interface definitions are under the Apple Public Source
+            # License, and this header is made from them.
+            write(os.path.join(out, dest),
+                  "/*\n * Made by MIG from %s of the Darwin sources, which is under\n"
+                  " * the Apple Public Source License (see LICENSES/).\n */\n%s"
+                  % (defs, text))
+    return len(rows)
+
+
+def install_cf(src, out):
+    """Install the public CoreFoundation headers of CF next to OUT."""
+    cf = os.path.join(src, "CF-368.28")
+    dest = os.path.join(os.path.dirname(out), "frameworks",
+                        "CoreFoundation.framework", "Headers")
+    if os.path.isdir(dest):
+        shutil.rmtree(dest)
+    n = 0
+    for d, _, files in os.walk(cf):
+        if "/." in d:
+            continue
+        for name in files:
+            # Public CF headers are CF*.h without "Private" or "Internal".
+            if (name.startswith("CF") or name == "CoreFoundation.h") and name.endswith(".h") \
+                    and "Private" not in name and "Internal" not in name and name != "CFRuntime.h":
+                shutil.copyfile(os.path.join(d, name), os.path.join(_mk(dest), name))
+                n += 1
+    return n
+
+
+def install_own(out):
+    """Copy the headers of this project (headers/own) into OUT."""
+    own = os.path.join(here, "..", "headers", "own")
+    n = 0
+    for d, _, files in os.walk(own):
+        for name in files:
+            rel = os.path.relpath(os.path.join(d, name), own)
+            with open(os.path.join(d, name)) as f:
+                write(os.path.join(out, rel), f.read())
+            n += 1
+    return n
+
+
+def _mk(path):
+    """Make the folder PATH if it is not there, and return it."""
+    os.makedirs(path, exist_ok=True)
+    return path
+
+
+def main():
+    """Install all headers into the include folder that the command line names."""
+    if len(sys.argv) != 3:
+        sys.exit(__doc__)
+    src, out = sys.argv[1], sys.argv[2]
+    n = install_manifest(src, out)
+    m = run_mig(src, out)
+    c = install_cf(src, out)
+    o = install_own(out)
+    print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers, %d own headers"
+          % (n, m, c, o))
+
+
+if __name__ == "__main__":
+    main()

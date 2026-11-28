@@ -1,0 +1,60 @@
+/*
+ * NSDictionary.h: collections of key and value pairs.
+ * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ */
+#import <Foundation/NSObject.h>
+#import <Foundation/NSEnumerator.h>
+
+@class NSArray, NSString;
+
+/* A set of key and value pairs that does not change after it is made. */
+@interface NSDictionary : NSObject <NSCopying, NSMutableCopying, NSCoding>
+- (unsigned)count;
+- (NSEnumerator *)keyEnumerator;
+- (id)objectForKey:(id)aKey;
+@end
+
+@interface NSDictionary (NSExtendedDictionary)
+- (NSArray *)allKeys;
+- (NSArray *)allKeysForObject:(id)anObject;
+- (NSArray *)allValues;
+- (NSString *)description;
+- (BOOL)isEqualToDictionary:(NSDictionary *)otherDictionary;
+- (NSEnumerator *)objectEnumerator;
+- (NSArray *)objectsForKeys:(NSArray *)keys notFoundMarker:(id)marker;
+- (BOOL)writeToFile:(NSString *)path atomically:(BOOL)useAuxiliaryFile;
+- (NSArray *)keysSortedByValueUsingSelector:(SEL)comparator;
+@end
+
+@interface NSDictionary (NSDictionaryCreation)
++ (id)dictionary;
++ (id)dictionaryWithContentsOfFile:(NSString *)path;
++ (id)dictionaryWithObjects:(NSArray *)objects forKeys:(NSArray *)keys;
++ (id)dictionaryWithObjects:(id *)objects forKeys:(id *)keys count:(unsigned)count;
++ (id)dictionaryWithObjectsAndKeys:(id)firstObject, ... NS_REQUIRES_NIL_TERMINATION;
++ (id)dictionaryWithDictionary:(NSDictionary *)dict;
++ (id)dictionaryWithObject:(id)object forKey:(id)key;
+- (id)initWithContentsOfFile:(NSString *)path;
+- (id)initWithObjects:(NSArray *)objects forKeys:(NSArray *)keys;
+- (id)initWithObjects:(id *)objects forKeys:(id *)keys count:(unsigned)count;
+- (id)initWithObjectsAndKeys:(id)firstObject, ... NS_REQUIRES_NIL_TERMINATION;
+- (id)initWithDictionary:(NSDictionary *)otherDictionary;
+@end
+
+/* A set of key and value pairs that can change after it is made. */
+@interface NSMutableDictionary : NSDictionary
+- (void)removeObjectForKey:(id)aKey;
+- (void)setObject:(id)anObject forKey:(id)aKey;
+@end
+
+@interface NSMutableDictionary (NSExtendedMutableDictionary)
+- (void)addEntriesFromDictionary:(NSDictionary *)otherDictionary;
+- (void)removeAllObjects;
+- (void)removeObjectsForKeys:(NSArray *)keyArray;
+- (void)setDictionary:(NSDictionary *)otherDictionary;
+@end
+
+@interface NSMutableDictionary (NSMutableDictionaryCreation)
++ (id)dictionaryWithCapacity:(unsigned)numItems;
+- (id)initWithCapacity:(unsigned)numItems;
+@end

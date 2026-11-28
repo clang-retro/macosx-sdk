@@ -22,9 +22,20 @@ for release in "$@"; do
   mkdir -p "$root"
   python3 "$here/tools/make-stubs.py" "$release" "$here/exports/$release" "$root"
   sh "$here/crt/build.sh" "$release" "$root"
-  if [ -d "$here/include" ]; then
-    mkdir -p "$root/usr"
-    cp -R "$here/include" "$root/usr/include"
-  fi
+  mkdir -p "$root/usr"
+  cp -R "$here/include" "$root/usr/include"
+  # The headers of each framework go to Versions/Current/Headers, with a
+  # Headers link at the top of the framework, as on Mac OS X.
+  for fw in "$here"/frameworks/*.framework; do
+    name=$(basename "$fw")
+    dest=$root/System/Library/Frameworks/$name
+    [ -d "$dest/Versions/Current/" ] || continue
+    cp -R "$fw/Headers" "$dest/Versions/Current/Headers"
+    ln -sf Versions/Current/Headers "$dest/Headers"
+  done
+  # The licenses go with the sysroot.
+  lic=$root/usr/share/licenses/macosx-sdk
+  mkdir -p "$lic"
+  cp "$here/LICENSE" "$here/NOTICE.md" "$here"/LICENSES/*.txt "$lic/"
   echo "built $root"
 done

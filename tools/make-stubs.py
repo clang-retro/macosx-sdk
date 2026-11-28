@@ -65,7 +65,12 @@ def assembly(lib):
         for sym in groups["D"]:
             out += ["\t.globl %s" % quote(sym), "%s:" % quote(sym), "\t.long 0"]
     for sym in groups["A"]:
-        out += ["\t.globl %s" % quote(sym), "%s = 0" % quote(sym)]
+        if sym.startswith(".objc_class_name_"):
+            # ld64 ignores absolute .objc_class_name_ symbols in object
+            # files, so give them an address in __text.
+            out += ["\t.text", "\t.globl %s" % quote(sym), "%s:" % quote(sym), "\t.long 0"]
+        else:
+            out += ["\t.globl %s" % quote(sym), "%s = 0" % quote(sym)]
     return "\n".join(out) + "\n"
 
 
