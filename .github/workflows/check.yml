@@ -70,7 +70,9 @@ jobs:
         with:
           repository: clang-retro/llvm
           path: llvm
-          sparse-checkout: compiler-rt
+          sparse-checkout: |
+            compiler-rt
+            cmake
       - name: Build the builtins
         run: LLVM_SRC=$PWD/llvm BIN=$RUNNER_TEMP/tc/bin WORK=$RUNNER_TEMP/builtins sh dos-sdk/scripts/build-builtins-macosx.sh
       - name: Link the test programs
