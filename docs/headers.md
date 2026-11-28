@@ -42,6 +42,7 @@ for MIG.
 | `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc` or `xnu`). |
 | `headers/mig.list` | The Mach interface headers to make with MIG, and the `.defs` file of each. |
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
+| `headers/patches/` | Patches that the script applies to `include/` at the end. Each patch adds a notice with the change and its date. |
 
 The changes are these:
 
@@ -54,6 +55,22 @@ The changes are these:
 
 A changed file starts with a notice that gives the change and its date.
 The Apple Public Source License tells us to do this.
+
+## Headers for 10.0 to 10.3
+
+All sysroots have the headers of 10.4. They declare some functions that
+the older releases do not have. A program that calls such a function
+does not link. The patches change the headers where a macro or an
+inline function of 10.4 calls a function that 10.0 or 10.1 does not
+have:
+
+- `ctype.h`: `__maskrune`, `__toupper` and `__tolower` are inline
+  functions for 10.0 and 10.1.
+- `architecture/ppc/math.h`: `fpclassify` uses the builtin of clang and
+  `math_errhandling` is a constant for 10.0 and 10.1.
+
+For the C99 functions that 10.0 to 10.2 do not have, use libc99 of
+clang-retro/dos-sdk (`scripts/build-c99-macosx.sh`).
 
 ## Foundation
 

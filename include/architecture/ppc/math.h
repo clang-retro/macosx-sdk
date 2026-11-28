@@ -124,8 +124,19 @@ enum {
 #define MATH_ERRNO		1	/* errno set by math functions.  */
 #define MATH_ERREXCEPT	2	/* Exceptions raised by math functions.  */
 
+#if defined(__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__) && __ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__ < 1020
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-28: Mac OS X 10.0
+ * and 10.1 do not have __math_errhandling, and 10.0 has the
+ * __fpclassify functions only in CarbonCore. For them, math_errhandling
+ * is a constant and fpclassify uses the builtin of the compiler.
+ */
+#define math_errhandling (MATH_ERREXCEPT)
+#define __RETRO_BUILTIN_FPCLASSIFY 1
+#else
 #define math_errhandling (__math_errhandling())
 extern unsigned int __math_errhandling ( void );
+#endif
 
 /********************************************************************************
 *                                                                               *
@@ -887,6 +898,12 @@ static __inline__ double __fastmath_ceil( double f )
 
 #ifdef __cplusplus
 }
+#endif
+
+/* clang-retro macosx-sdk: see math_errhandling above. */
+#ifdef __RETRO_BUILTIN_FPCLASSIFY
+#undef fpclassify
+#define fpclassify(x) __builtin_fpclassify(FP_NAN, FP_INFINITE, FP_NORMAL, FP_SUBNORMAL, FP_ZERO, (x))
 #endif
 
 #endif /* __MATH__ */

@@ -14,6 +14,8 @@ The script does these steps:
   3. It installs the CoreFoundation headers of CF into
      OUT/../frameworks/CoreFoundation.framework/Headers.
   4. It copies the headers of this project (headers/own) into OUT.
+  5. It applies the patches of headers/patches to OUT. Each patch adds
+     a notice that tells the change and its date.
 
 A changed Darwin header starts with a notice that tells the change and
 its date, as the Apple Public Source License tells.
@@ -164,6 +166,16 @@ def install_own(out):
     return n
 
 
+def apply_patches(out):
+    """Apply the patches of headers/patches to the headers in OUT."""
+    pdir = os.path.join(ROOT, "headers", "patches")
+    names = sorted(n for n in os.listdir(pdir) if n.endswith(".patch"))
+    for name in names:
+        subprocess.run(["patch", "-s", "-p1", "--no-backup-if-mismatch", "-d", out,
+                        "-i", os.path.join(pdir, name)], check=True)
+    return len(names)
+
+
 def _mk(path):
     """Make the folder PATH if it is not there, and return it."""
     os.makedirs(path, exist_ok=True)
@@ -179,8 +191,9 @@ def main():
     m = run_mig(src, out)
     c = install_cf(src, out)
     o = install_own(out)
-    print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers, %d own headers"
-          % (n, m, c, o))
+    p = apply_patches(out)
+    print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers, %d own headers;"
+          " applied %d patches" % (n, m, c, o, p))
 
 
 if __name__ == "__main__":

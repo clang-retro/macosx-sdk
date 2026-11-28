@@ -12,6 +12,9 @@ Usage:
       library gets the versions of BASE and the symbols of OTHER that
       BASE also exports, with the processor-specific variants of OTHER
       that have a base name in BASE.
+      A symbol that OTHER marks with "$ld$add$os10.4$" was in that
+      library on 10.4 (it moved to another library in 10.5), so OUT
+      also gets it when BASE has it.
       Use this to make the Intel export file of 10.4 from the PowerPC
       file of 10.4 (BASE) and the Intel file of 10.5 (OTHER).
 """
@@ -34,6 +37,11 @@ def fill(prev_path, cur_path, next_path):
             added += 1
     exports.write(cur_path, cur, ["Names and versions of the exported interface only. See docs/exports.md."])
     print("%s: added %d libraries" % (cur_path, added))
+
+
+# The prefix of the 10.5 symbols that tell the linker that a symbol was in
+# a library on 10.4.
+ADD_10_4 = "$ld$add$os10.4$"
 
 
 def base_name(sym):
@@ -64,6 +72,9 @@ def intersect(base_path, other_path, out_path):
         for s, kind in o.symbols.items():
             if s in b.symbols or ("$" in s[1:] and base_name(s) in bases and s.endswith("$UNIX2003")):
                 lib.symbols[s] = kind
+            elif s.startswith(ADD_10_4) and s[len(ADD_10_4):] in b.symbols:
+                moved = s[len(ADD_10_4):]
+                lib.symbols[moved] = b.symbols[moved]
         out[name] = lib
     exports.write(out_path, out, ["Derived file. See docs/exports.md."])
     print("%s: %d libraries" % (out_path, len(out)))

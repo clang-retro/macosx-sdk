@@ -208,6 +208,19 @@ __maskrune(__darwin_ct_rune_t _c, unsigned long _f)
 {
 	return _CurrentRuneLocale->__runetype[_c && 0xff] & _f;
 }
+#elif defined(__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__) && __ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__ < 1020
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-28: Mac OS X 10.0
+ * and 10.1 do not have __maskrune, __toupper and __tolower. For them,
+ * these functions are inline and use ___runetype, ___toupper and
+ * ___tolower, which 10.0 has.
+ */
+static __inline int
+__maskrune(__darwin_ct_rune_t _c, unsigned long _f)
+{
+	return (int)(((_c >= 0 && _c < _CACHED_RUNES) ?
+		_CurrentRuneLocale->__runetype[_c] : ___runetype(_c)) & _f);
+}
 #else /* !USE_ASCII */
 __BEGIN_DECLS
 int             	__maskrune(__darwin_ct_rune_t, unsigned long);   
@@ -247,6 +260,21 @@ static __inline __darwin_ct_rune_t
 __tolower(__darwin_ct_rune_t _c)
 {
 	return _CurrentRuneLocale->__maplower[_c & 0xff];
+}
+#elif defined(__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__) && __ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__ < 1020
+/* clang-retro macosx-sdk: see __maskrune above. */
+static __inline __darwin_ct_rune_t
+__toupper(__darwin_ct_rune_t _c)
+{
+	return (_c >= 0 && _c < _CACHED_RUNES) ?
+		_CurrentRuneLocale->__mapupper[_c] : ___toupper(_c);
+}
+
+static __inline __darwin_ct_rune_t
+__tolower(__darwin_ct_rune_t _c)
+{
+	return (_c >= 0 && _c < _CACHED_RUNES) ?
+		_CurrentRuneLocale->__maplower[_c] : ___tolower(_c);
 }
 #else /* USE_ASCII */
 __BEGIN_DECLS

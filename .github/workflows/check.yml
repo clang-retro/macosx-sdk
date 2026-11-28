@@ -1,0 +1,75 @@
+# Check the SDK. The workflow makes the headers again from the Darwin
+# sources and compares them with include/, builds the sysroots of all
+# releases, and links the programs of tests/link against each of them.
+#
+# The compiler is the nightly clang-retro toolchain of clang-retro/dos-sdk.
+# ld64 and lipo are built with scripts/build-cctools-ppc.sh of dos-sdk.
+name: check
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'docs/**', 'LICENSE*', 'LICENSES/**']
+  pull_request:
+    paths-ignore: ['**/*.md', 'docs/**', 'LICENSE*', 'LICENSES/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  # Check the syntax of the scripts.
+  syntax:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shell and Python syntax
+        run: |
+          for f in build-sysroot.sh crt/build.sh tests/*.sh tools/*.sh; do sh -n "$f"; done
+          python3 -m py_compile tools/*.py
+
+  # Make the headers again, build the sysroots and link the test programs.
+  sysroots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: clang-retro/dos-sdk
+          path: dos-sdk
+      - name: Cache cctools
+        id: cctools
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/cctools-ppc
+          key: cctools-ppc-${{ hashFiles('dos-sdk/scripts/build-cctools-ppc.sh', 'dos-sdk/scripts/cctools-ppc*.patch') }}
+      - name: Build cctools
+        if: steps.cctools.outputs.cache-hit != 'true'
+        run: |
+          sh dos-sdk/.github/scripts/apt-install.sh automake autoconf libtool uuid-dev libssl-dev
+          PREFIX=$RUNNER_TEMP/cctools-ppc sh dos-sdk/scripts/build-cctools-ppc.sh >cctools.log 2>&1 || { tail -50 cctools.log; exit 1; }
+      - name: Get the clang-retro toolchain
+        run: |
+          sh dos-sdk/packaging/get-toolchain.sh "$RUNNER_TEMP/tc"
+          echo "$RUNNER_TEMP/tc/bin" >> "$GITHUB_PATH"
+          echo "$RUNNER_TEMP/cctools-ppc/bin" >> "$GITHUB_PATH"
+      - name: Make the headers again
+        run: |
+          sudo apt-get install -y -q bison flex >/dev/null
+          tools/fetch-sources.sh "$RUNNER_TEMP/src"
+          HOSTCC=clang-18 tools/build-migcom.sh "$RUNNER_TEMP/src/bootstrap_cmds-60" \
+            "$RUNNER_TEMP/src/xnu-792.25.20" build/migcom
+          CLANG=$RUNNER_TEMP/tc/bin/clang python3 tools/install-headers.py "$RUNNER_TEMP/src" include
+          git status --porcelain include frameworks
+          test -z "$(git status --porcelain include frameworks)"
+      - name: Build the sysroots
+        run: OUT=$PWD/sysroots ./build-sysroot.sh
+      - name: Link the test programs
+        run: SYSROOTS=$PWD/sysroots CLANG=$RUNNER_TEMP/tc/bin/clang sh tests/link-check.sh
+      - name: Pack the sysroots
+        run: tar -C sysroots -cJf macosx-sysroots.tar.xz .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macosx-sysroots
+          path: macosx-sysroots.tar.xz
+          retention-days: 7

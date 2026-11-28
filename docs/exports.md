@@ -56,7 +56,10 @@ the releases came from these sources:
   so a library gets the versions and the symbols of 10.4 for PowerPC,
   but only the symbols that 10.5 for Intel also has. This can leave out
   a symbol that only Intel 10.4 had. It does not add a symbol that 10.4
-  did not have.
+  did not have. Some symbols moved to another library in 10.5 (for
+  example from Foundation to CoreFoundation). The 10.5 library that had
+  the symbol on 10.4 marks it with `$ld$add$os10.4$`, so the 10.4 library
+  keeps it.
 
 To make the files again:
 
