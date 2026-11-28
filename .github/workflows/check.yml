@@ -64,6 +64,15 @@ jobs:
           test -z "$(git status --porcelain include frameworks)"
       - name: Build the sysroots
         run: OUT=$PWD/sysroots ./build-sysroot.sh
+      # For 10.0 to 10.3, clang links its builtins (libclang_rt.ppc_osx.a)
+      # in place of libcc_dynamic.a, which this SDK does not have.
+      - uses: actions/checkout@v4
+        with:
+          repository: clang-retro/llvm
+          path: llvm
+          sparse-checkout: compiler-rt
+      - name: Build the builtins
+        run: LLVM_SRC=$PWD/llvm BIN=$RUNNER_TEMP/tc/bin WORK=$RUNNER_TEMP/builtins sh dos-sdk/scripts/build-builtins-macosx.sh
       - name: Link the test programs
         run: SYSROOTS=$PWD/sysroots CLANG=$RUNNER_TEMP/tc/bin/clang sh tests/link-check.sh
       - name: Pack the sysroots

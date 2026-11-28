@@ -2,3 +2,5 @@
 /sysroots/
 *.o
 __pycache__/
+/llvm/
+/dos-sdk/
