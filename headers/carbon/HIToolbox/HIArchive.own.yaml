@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: HIArchiveRef, type: struct OpaqueHIArchiveRef *}
+- enum:
+    values:
+    - {name: kHIArchiveDecodeSuperclassForUnregisteredObjects, value: 1 << 0}
+- proto: CFTypeID HIArchiveGetTypeID(void)
+- proto: OSStatus HIArchiveCreateForEncoding(HIArchiveRef *outEncoder)
+- proto: OSStatus HIArchiveEncodeBoolean(HIArchiveRef inEncoder, CFStringRef inKey, Boolean inBoolean)
+- proto: OSStatus HIArchiveEncodeNumber(HIArchiveRef inEncoder, CFStringRef inKey, CFNumberType inNumberType, const void *inNumberValue)
+- proto: OSStatus HIArchiveEncodeCFType(HIArchiveRef inEncoder, CFStringRef inKey, CFTypeRef inCFType)
+- proto: OSStatus HIArchiveCopyEncodedData(HIArchiveRef inEncoder, CFDataRef *outData)
+- proto: OSStatus HIArchiveCreateForDecoding(CFDataRef inData, OptionBits inOptions, HIArchiveRef *outDecoder)
+- proto: OSStatus HIArchiveDecodeBoolean(HIArchiveRef inDecoder, CFStringRef inKey, Boolean *outBoolean)
+- proto: OSStatus HIArchiveDecodeNumber(HIArchiveRef inDecoder, CFStringRef inKey, CFNumberType inNumberType, void *outNumberValue)
+- proto: OSStatus HIArchiveCopyDecodedCFType(HIArchiveRef inDecoder, CFStringRef inKey, CFTypeRef *outCFType)

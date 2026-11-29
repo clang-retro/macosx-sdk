@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: HIShapeRef, type: const struct __HIShape *}
+- typedef: {name: HIMutableShapeRef, type: struct __HIShape *}
+- proto: CFTypeID HIShapeGetTypeID(void)
+- proto: HIShapeRef HIShapeCreateEmpty(void)
+- proto: HIShapeRef HIShapeCreateWithQDRgn(RgnHandle inRgn)
+- proto: HIShapeRef HIShapeCreateWithRect(const HIRect *inRect)
+- proto: HIShapeRef HIShapeCreateCopy(HIShapeRef inShape)
+- proto: HIShapeRef HIShapeCreateIntersection(HIShapeRef inShape1, HIShapeRef inShape2)
+- proto: HIShapeRef HIShapeCreateDifference(HIShapeRef inShape1, HIShapeRef inShape2)
+- proto: HIShapeRef HIShapeCreateUnion(HIShapeRef inShape1, HIShapeRef inShape2)
+- proto: Boolean HIShapeIsEmpty(HIShapeRef inShape)
+- proto: Boolean HIShapeIsRectangular(HIShapeRef inShape)
+- proto: Boolean HIShapeContainsPoint(HIShapeRef inShape, const HIPoint *inPoint)
+- proto: Boolean HIShapeIntersectsRect(HIShapeRef inShape, const HIRect *inRect)
+- proto: HIRect *HIShapeGetBounds(HIShapeRef inShape, HIRect *outRect)
+- proto: OSStatus HIShapeGetAsQDRgn(HIShapeRef inShape, RgnHandle outRgn)
+- proto: OSStatus HIShapeReplacePathInCGContext(HIShapeRef inShape, CGContextRef inContext)
+- proto: OSStatus HIShapeSetQDClip(HIShapeRef inShape, CGrafPtr inPort)
+- proto: HIMutableShapeRef HIShapeCreateMutable(void)
+- proto: HIMutableShapeRef HIShapeCreateMutableCopy(HIShapeRef inOrig)
+- proto: OSStatus HIShapeSetEmpty(HIMutableShapeRef inShape)
+- proto: OSStatus HIShapeIntersect(HIShapeRef inShape1, HIShapeRef inShape2, HIMutableShapeRef outResult)
+- proto: OSStatus HIShapeDifference(HIShapeRef inShape1, HIShapeRef inShape2, HIMutableShapeRef outResult)
+- proto: OSStatus HIShapeUnion(HIShapeRef inShape1, HIShapeRef inShape2, HIMutableShapeRef outResult)
+- proto: OSStatus HIShapeOffset(HIMutableShapeRef inShape, float inDX, float inDY)

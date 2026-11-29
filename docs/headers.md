@@ -256,13 +256,15 @@ Services and ApplicationServices first, as Apple's header does.
   Menu, Control, Dialog and List Managers, TextEdit, the Carbon Scrap
   Manager, the Drag Manager, Appearance, Help Tags, Interface Builder
   nibs (`IBCarbonRuntime.h`) and the Apple Event interaction functions.
-  `HIGeometry.h` gives `HIPoint`, `HISize` and `HIRect`.
+  `HIGeometry.h` gives `HIPoint`, `HISize` and `HIRect`. HIObject,
+  HIShape, HIView, HIToolbar and HITheme are the interfaces of 10.2 and
+  later.
 - NavigationServices: the Navigation Services functions of the classic
   Mac OS.
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
-the headers of HIToolbox can use them without a circular include. HIView,
-HIObject, HITheme, the Data Browser, MLTE, the Text Services Manager and
+the headers of HIToolbox can use them without a circular include. The
+Data Browser, HITextView, MLTE, the Text Services Manager and
 the other frameworks of Carbon are not there yet.
 
 ## OpenGL and GLUT

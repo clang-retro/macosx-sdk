@@ -118,11 +118,12 @@ and the Speech Synthesis Manager. In Carbon, HIToolbox has Carbon
 Events, the Window, Menu, Control, Dialog and List Managers, TextEdit,
 the Carbon Scrap Manager, the Drag Manager, Appearance, Help Tags,
 Interface Builder nibs, the Apple Event interaction functions and the
-dock tile and system UI mode functions. NavigationServices has the
+dock tile and system UI mode functions, HIObject, HIArchive, HIShape,
+HIView (with the scroll, image, combo box, search field and segmented
+views), HIToolbar and HITheme. NavigationServices has the
 classic Navigation Services functions. ATSUI, the ColorSync CMM
 interface, the PrintCore driver interface (tickets, templates, plug-ins),
-the other headers of HIServices, HIView, HIObject, HITheme, the Data
-Browser, MLTE, the Text Services Manager and the other frameworks of
+the other headers of HIServices, the Data Browser, HITextView, MLTE, the Text Services Manager and the other frameworks of
 Carbon are not there yet. The names that the frameworks
 export but that the headers do not declare are mostly private or not
 done yet. To see them:
