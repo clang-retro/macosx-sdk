@@ -23,7 +23,10 @@ At run time, dyld loads the library of the system, not the stub.
 
 The script makes the stubs that a library re-exports before that
 library. Then it makes the symbolic links of the `links` file whose
-targets exist.
+targets exist. Sometimes the export file names a library by its short
+name and the `links` file gives the full name as a link to it (for
+example `libz.1.dylib` and `libz.1.2.2.dylib`). Then the script makes
+the link in the other direction, so that `libz.dylib` finds its target.
 
 ## Namespaces
 

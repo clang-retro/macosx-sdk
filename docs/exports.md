@@ -59,7 +59,11 @@ the releases came from these sources:
   did not have. Some symbols moved to another library in 10.5 (for
   example from Foundation to CoreFoundation). The 10.5 library that had
   the symbol on 10.4 marks it with `$ld$add$os10.4$`, so the 10.4 library
-  keeps it.
+  keeps it. Some libraries moved or got a new name in 10.5 (AE and
+  LaunchServices moved from ApplicationServices to CoreServices, and
+  `libcurl.3` became `libcurl.4`). When the install name of a 10.4
+  library is not in 10.5, the script uses the 10.5 library with the same
+  framework name or library base name, if there is only one.
 
 To make the files again:
 

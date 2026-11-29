@@ -45,7 +45,10 @@ for release in "$@"; do
         -framework OpenGL -framework GLUT -lobjc
       build "$arch" "$release" frameworks "$here/link/frameworks.c" -framework CoreServices \
         -framework IOKit -framework DiskArbitration -framework SystemConfiguration \
-        -framework Security -framework DirectoryService ;;
+        -framework Security -framework DirectoryService
+      build "$arch" "$release" libs "$here/link/libs.c" -I"$SYSROOTS/macosx$release/usr/include/libxml2" \
+        -lz -lbz2 -liconv -lxml2 -lxslt -lexslt -lssl -lcrypto -lcurl -lncurses -lform -lmenu \
+        -lpanel -ledit -lpcap -lpam -ltidy -liodbc -lcups -lbsm -lsqlite3 ;;
     esac
   done
 done

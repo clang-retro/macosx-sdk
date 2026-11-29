@@ -60,7 +60,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | DirectoryService | Darwin | Done |
 | Kerberos, LDAP, PCSC | Darwin | To do |
 | Tcl, Tk, Python, OpenAL | Free projects | To do |
-| `/usr/include` libraries (zlib, bzip2, iconv, libxml2, libxslt, OpenSSL, curl, ncurses, libedit, PAM, pcap, SQLite, SASL, tidy, iODBC, CUPS, BSM) | Darwin and free projects | To do |
+| `/usr/include` libraries (zlib, bzip2, iconv, libxml2, libxslt, OpenSSL, curl, ncurses, libedit, PAM, pcap, SQLite, tidy, iODBC, CUPS, BSM) | Darwin and free projects | Done |
+| SASL, libresolv | Darwin and free projects | To do |
 | CoreServices (CarbonCore, OSServices, AE, LaunchServices, Metadata, SearchKit, WebServicesCore) | mac-sdk definitions, written | To do |
 | ApplicationServices (ATS, ColorSync, QD, PrintCore, SpeechSynthesis, LangAnalysis, FindByContent) | mac-sdk definitions, written | To do |
 | Carbon (HIToolbox, CommonPanels, Help, ImageCapture, Ink, NavigationServices, OpenScripting, Print, SecurityHI, SpeechRecognition, CarbonSound, HTMLRendering) | mac-sdk definitions, written | To do |
@@ -145,35 +146,35 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | vecLib.framework | no | 1 | 0 | 0% |
 | WebKit.framework | no | 238 | 0 | 0% |
 | XgridFoundation.framework | no | 248 | 0 | 0% |
-| libbsm | no | 97 | 0 | 0% |
-| libbz2 | no | 35 | 0 | 0% |
-| libcharset | no | 3 | 0 | 0% |
-| libcrypto | no | 2681 | 0 | 0% |
-| libcups | no | 147 | 0 | 0% |
-| libcupsimage | no | 48 | 0 | 0% |
-| libcurl | no | 213 | 0 | 0% |
-| libedit | no | 111 | 0 | 0% |
-| libexslt | no | 13 | 0 | 0% |
-| libform | no | 80 | 0 | 0% |
-| libiconv | no | 16 | 0 | 0% |
-| libiodbc | no | 150 | 0 | 0% |
-| libiodbcinst | no | 29 | 0 | 0% |
+| libbsm | yes | 97 | 90 | 92% |
+| libbz2 | yes | 35 | 24 | 68% |
+| libcharset | yes | 3 | 2 | 66% |
+| libcrypto | yes | 2681 | 2423 | 90% |
+| libcups | yes | 147 | 146 | 99% |
+| libcupsimage | yes | 48 | 6 | 12% |
+| libcurl | yes | 213 | 46 | 21% |
+| libedit | yes | 111 | 100 | 90% |
+| libexslt | yes | 13 | 13 | 100% |
+| libform | yes | 80 | 80 | 100% |
+| libiconv | yes | 16 | 6 | 37% |
+| libiodbc | yes | 150 | 149 | 99% |
+| libiodbcinst | yes | 29 | 28 | 96% |
 | libipsec | yes | 4 | 4 | 100% |
-| libmenu | no | 64 | 0 | 0% |
-| libncurses | no | 422 | 0 | 0% |
+| libmenu | yes | 64 | 64 | 100% |
+| libncurses | yes | 422 | 322 | 76% |
 | libobjc | yes | 128 | 82 | 64% |
-| libpam | no | 39 | 0 | 0% |
-| libpanel | no | 15 | 0 | 0% |
-| libpcap | no | 140 | 0 | 0% |
+| libpam | yes | 39 | 35 | 89% |
+| libpanel | yes | 15 | 15 | 100% |
+| libpcap | yes | 140 | 54 | 38% |
 | libresolv | no | 176 | 0 | 0% |
 | libsasl2 | no | 60 | 0 | 0% |
-| libsqlite3 | no | 469 | 0 | 0% |
-| libssl | no | 326 | 0 | 0% |
-| libSystem | yes | 2753 | 2118 | 76% |
+| libsqlite3 | yes | 469 | 94 | 20% |
+| libssl | yes | 326 | 195 | 59% |
+| libSystem | yes | 2753 | 2120 | 77% |
 | libtcl8 | no | 795 | 0 | 0% |
-| libtidy | no | 312 | 0 | 0% |
-| libxml2 | no | 1564 | 0 | 0% |
-| libxslt | no | 228 | 0 | 0% |
-| libz | no | 51 | 0 | 0% |
-| **All** | | 55919 | 5810 | 10% |
+| libtidy | yes | 312 | 291 | 93% |
+| libxml2 | yes | 1564 | 1541 | 98% |
+| libxslt | yes | 228 | 225 | 98% |
+| libz | yes | 51 | 51 | 100% |
+| **All** | | 55919 | 11812 | 21% |
 <!-- parity table end -->
