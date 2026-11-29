@@ -44994,7 +44994,7 @@ T __XGConnectionGetMIMEHeaderFromData
 T __XGConnectionGetRangeOfMIMEHeadersFromData
 end
 library /System/Library/Frameworks/vecLib.framework/Versions/A/vecLib
-note derived: PowerPC interface of this release, Intel names of the next release
+note derived: PowerPC interface of this release, Intel names of the next release; reexports: read from the load commands of vecLib on a 10.4 PowerPC system
 current-version 176.0.0
 compatibility-version 1.0.0
 twolevel yes
@@ -45002,6 +45002,10 @@ sub-library libvMisc
 sub-library libBLAS
 sub-library libLAPACK
 sub-library libvDSP
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
 end
 library /usr/lib/libBSDPClient.A.dylib
 note derived: PowerPC interface of this release, Intel names of the next release

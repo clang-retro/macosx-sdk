@@ -585,6 +585,33 @@ the GLUT 3 specification. It declares the GLUT functions that
 GLUT.framework of 10.4 exports. It does not declare the GLE and sphere
 map functions of that framework.
 
+## Accelerate and vecLib
+
+`frameworks/vecLib.framework/Headers` holds the vecLib headers. They
+were written for this SDK. `cblas.h` is written from the CBLAS
+interface of the BLAS Technical Forum standard. The other headers are
+written from the published vecLib documentation. Accelerate (10.3 and
+later) has vecLib as a sub-framework.
+`frameworks/Accelerate.framework/Frameworks/vecLib.framework/Headers`
+is a link to the same headers, and `build-sysroot.sh` copies the files
+of the link.
+
+| Header | Contents |
+| --- | --- |
+| `vecLib.h` | The umbrella header. |
+| `vecLibTypes.h` | The vector types (`vFloat`, `vUInt32` and the others). On PowerPC they need `-maltivec`. |
+| `cblas.h`, `vBLAS.h` | The BLAS. Mac OS X 10.0 has 11 functions. 10.2 and later have all of them. |
+| `vForce.h` | The array math functions (`vvsinf` and the others) of 10.4 and later. |
+
+Each function has the availability of the first release that exports
+it.
+
+Before 10.5, an umbrella framework names the libraries that it
+re-exports with LC_SUB_UMBRELLA and LC_SUB_LIBRARY. The linker does not
+find a symbol through two such umbrellas (Accelerate, then vecLib, then
+libBLAS). Thus `tools/make-stubs.py` lets the stub of an umbrella also
+load and name the libraries in the folder of each sub-framework.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

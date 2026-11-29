@@ -27,8 +27,9 @@ for release in "$@"; do
   # The headers of each framework go to Versions/Current/Headers, with a
   # Headers link at the top of the framework, as on Mac OS X. The
   # frameworks in an umbrella framework (frameworks/A.framework/
-  # Frameworks/B.framework) go in its Frameworks folder.
-  (cd "$here/frameworks" && find . -type d -name Headers | sort) | while read -r h; do
+  # Frameworks/B.framework) go in its Frameworks folder. A Headers
+  # link shares the headers of another framework (vecLib in Accelerate).
+  (cd "$here/frameworks" && find . -name Headers \( -type d -o -type l \) | sort) | while read -r h; do
     fw=${h#./}
     fw=${fw%/Headers}
     dest=$root/System/Library/Frameworks/$fw
@@ -42,7 +43,7 @@ for release in "$@"; do
       esac
       [ -n "$dest" ] && [ -d "$dest/Versions/Current/" ] || continue
     fi
-    cp -R "$here/frameworks/$fw/Headers" "$dest/Versions/Current/Headers"
+    cp -RL "$here/frameworks/$fw/Headers" "$dest/Versions/Current/Headers"
     ln -sf Versions/Current/Headers "$dest/Headers"
   done
   # Mac OS X 10.0 and 10.1 have no HIServices framework: HIToolbox has

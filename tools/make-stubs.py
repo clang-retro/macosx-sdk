@@ -152,8 +152,49 @@ def build_one(lib, arch, release, archroot, tmp):
     set_version_min(out, release)
 
 
+def leaf(install_name):
+    """Return the leaf name of INSTALL_NAME as the umbrella rules use it.
+
+    The leaf of a framework is its name. The leaf of a library is its
+    file name without the version and the extension (libBLAS for
+    libBLAS.dylib or libBLAS.A.dylib).
+    """
+    return os.path.basename(install_name).split(".")[0]
+
+
+def flatten_umbrellas(libs):
+    """Let an umbrella re-export the libraries of its sub-umbrellas.
+
+    Before 10.5 an umbrella names the libraries that it re-exports with
+    LC_SUB_UMBRELLA and LC_SUB_LIBRARY. Accelerate re-exports vecLib,
+    and vecLib re-exports libBLAS and the other libraries. The linker of
+    this SDK does not find a symbol through two such umbrellas. Thus the
+    stub of an umbrella also loads and names the libraries that are in
+    the folder of each sub-framework. A program that links with the stub gets the same load
+    commands as before.
+    """
+    changed = True
+    while changed:
+        changed = False
+        for lib in libs.values():
+            for child in list(lib.reexports):
+                c = libs.get(child)
+                if c is None or ".framework/Versions/A/Frameworks/" not in child:
+                    continue
+                for grand in c.reexports:
+                    if grand in lib.reexports or grand not in libs or not grand.startswith(child.rsplit("/", 1)[0]):
+                        continue
+                    lib.reexports.append(grand)
+                    if grand.endswith(".dylib"):
+                        lib.sub_libraries.append(leaf(grand))
+                    else:
+                        lib.sub_umbrellas.append(leaf(grand))
+                    changed = True
+
+
 def build_arch(libs, arch, release, archroot, jobs):
     """Build the stubs of all LIBS for ARCH into ARCHROOT, in re-export order."""
+    flatten_umbrellas(libs)
     names = order(libs)
     level = {}
     for n in names:

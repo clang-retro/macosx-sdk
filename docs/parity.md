@@ -49,7 +49,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | --- | --- | --- |
 | C library, kernel, Mach, Objective-C | Darwin | Done |
 | CoreFoundation | Darwin (CF-368.28), written | Done |
-| Foundation, AppKit, Cocoa | Written | Part: the classes that mfc uses |
+| Foundation, AppKit, Cocoa | Written | Part: most AppKit classes, sizes checked on 10.4 and 10.5 |
 | CoreGraphics, HIServices | Written | Part |
 | OpenGL, GLUT | Khronos registry, written | Done for the exported calls |
 | IOKit | Darwin (IOKitUser, IOKit families) | Done |
@@ -70,7 +70,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AGL, ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
 | QuickTime, QTKit | mac-sdk definitions, written | To do |
 | QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | To do |
-| Accelerate, vecLib, vImage | CBLAS and CLAPACK headers, written | To do |
+| Accelerate, vecLib, vImage | Written (BLAS from the CBLAS standard) | Part: BLAS and vForce |
 | WebKit | WebKit open source (BSD) | To do |
 | The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | To do |
 | Kernel.framework | Darwin (xnu, IOKit families) | To do |
@@ -80,7 +80,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 <!-- parity table start -->
 | Framework or library | Headers | Exported | Declared | Parity |
 | --- | --- | ---: | ---: | ---: |
-| Accelerate.framework | no | 7075 | 0 | 0% |
+| Accelerate.framework | yes | 7075 | 202 | 2% |
 | AddressBook.framework | no | 363 | 0 | 0% |
 | AGL.framework | no | 71 | 0 | 0% |
 | AppKit.framework | yes | 2477 | 934 | 37% |
@@ -144,7 +144,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Tcl.framework | no | 970 | 0 | 0% |
 | Tk.framework | no | 924 | 0 | 0% |
 | TWAIN.framework | no | 1 | 0 | 0% |
-| vecLib.framework | no | 1 | 0 | 0% |
+| vecLib.framework | yes | 1 | 0 | 0% |
 | WebKit.framework | no | 238 | 0 | 0% |
 | XgridFoundation.framework | no | 248 | 0 | 0% |
 | libbsm | yes | 97 | 90 | 92% |
@@ -177,5 +177,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 19703 | 35% |
+| **All** | | 55919 | 19905 | 35% |
 <!-- parity table end -->
