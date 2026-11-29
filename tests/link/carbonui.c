@@ -102,6 +102,8 @@ int main(void)
 		if (SndSoundManagerVersion().majorRev == 0)
 			return 19;
 		SysBeep(1);
+		if (OSADispose(NULL, kOSANullScript) == noErr)
+			events++;
 		RGB2HSV(&rgb, &hsv);
 		if (AHGotoMainTOC(kAHApplicationHelpTOC) == noErr)
 			events++;

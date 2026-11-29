@@ -15,13 +15,19 @@
 - typedef:
     name: DescType
     type: ResType
+- typedef:
+    name: AEDataStorageType
+    type: struct OpaqueAEDataStorageType *
+- typedef:
+    name: AEDataStorage
+    type: AEDataStorageType *
 - struct:
     name: AEDesc
     members:
     - name: descriptorType
       type: DescType
     - name: dataHandle
-      type: Handle
+      type: AEDataStorage
     size: 8
 - typedef:
     name: descriptor_t

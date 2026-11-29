@@ -279,6 +279,9 @@ Services and ApplicationServices first, as Apple's header does.
   `<Security/Security.h>`.
 - Help: the Apple Help functions (`AppleHelp.h`).
 - CarbonSound: the Sound Manager (`Sound.h`).
+- OpenScripting: the Open Scripting Architecture and AppleScript
+  (`OSA.h`, `OSAComp.h`, `OSAGeneric.h`, `AppleScript.h`,
+  `ASDebugging.h`).
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
 the headers of HIToolbox can use them without a circular include. The
