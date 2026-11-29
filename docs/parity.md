@@ -1,0 +1,177 @@
+# Parity with the Mac OS X 10.4 Universal SDK
+
+The goal of this SDK is to replace Apple's `MacOSX10.4u.sdk` and the
+SDKs of 10.0 to 10.5. A program that builds with Apple's SDK must build
+with this SDK without changes.
+
+The stub libraries already have the full interface of each public
+framework and library of the system (`exports/`). Thus the work that
+remains is the headers.
+
+## How we measure parity
+
+`tools/parity.py` reads the export file of a release. For each public
+framework and library, it counts the C functions, the variables and the
+Objective-C classes that the library exports. Then it preprocesses the
+headers of the framework with clang and counts the exported names that
+the headers declare.
+
+    CLANG=path/to/clang python3 tools/parity.py
+    CLANG=path/to/clang python3 tools/parity.py --missing Carbon
+    CLANG=path/to/clang python3 tools/parity.py --update docs/parity.md
+
+The libraries also export private names that Apple's SDK does not
+declare. Thus 100% is not the target for each framework. The target is
+that the headers declare all of the documented interface. The CI job
+writes the table to the summary of each run.
+
+## Where the headers come from
+
+Every header must be free to pass on. We use these sources, in this
+order:
+
+1. The Darwin open source projects of the release (Apple Public Source
+   License, BSD and other free licenses), from
+   <https://github.com/apple-oss-distributions>.
+2. Other free projects that Apple used: zlib, OpenSSL, libxml2, curl,
+   ncurses, SQLite, Tcl and others, at the version of the release.
+3. The Toolbox definitions of clang-retro/mac-sdk (MIT and
+   Apache-2.0 WITH LLVM-exception), for the parts of Carbon that come
+   from the classic Mac OS.
+4. Headers that we write from the public documentation of Apple
+   (Apache-2.0 WITH LLVM-exception).
+
+We do not copy or adapt text from the headers of Apple's SDKs.
+
+## Plan
+
+| Framework or group | Source | State |
+| --- | --- | --- |
+| C library, kernel, Mach, Objective-C | Darwin | Done |
+| CoreFoundation | Darwin (CF-368.28) | Done |
+| Foundation, AppKit, Cocoa | Written | Part: the classes that mfc uses |
+| CoreGraphics, HIServices | Written | Part |
+| OpenGL, GLUT | Khronos registry, written | Done for the exported calls |
+| IOKit | Darwin (IOKitUser, IOKit families) | To do |
+| DiskArbitration, SystemConfiguration | Darwin | To do |
+| Security, SecurityFoundation | Darwin (libsecurity projects) | To do |
+| CFNetwork | Darwin (CFNetwork-129) | To do |
+| DirectoryService, Kerberos, LDAP, PCSC | Darwin | To do |
+| Tcl, Tk, Python, OpenAL | Free projects | To do |
+| `/usr/include` libraries (zlib, bzip2, iconv, libxml2, libxslt, OpenSSL, curl, ncurses, libedit, PAM, pcap, SQLite, SASL, tidy, iODBC, CUPS, BSM) | Darwin and free projects | To do |
+| CoreServices (CarbonCore, OSServices, AE, LaunchServices, Metadata, SearchKit, WebServicesCore) | mac-sdk definitions, written | To do |
+| ApplicationServices (ATS, ColorSync, QD, PrintCore, SpeechSynthesis, LangAnalysis, FindByContent) | mac-sdk definitions, written | To do |
+| Carbon (HIToolbox, CommonPanels, Help, ImageCapture, Ink, NavigationServices, OpenScripting, Print, SecurityHI, SpeechRecognition, CarbonSound, HTMLRendering) | mac-sdk definitions, written | To do |
+| CoreAudio, AudioToolbox, AudioUnit, CoreMIDI, CoreMIDIServer | Written | To do |
+| AGL, ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
+| QuickTime, QTKit | mac-sdk definitions, written | To do |
+| QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | To do |
+| Accelerate, vecLib, vImage | CBLAS and CLAPACK headers, written | To do |
+| WebKit | WebKit open source (BSD) | To do |
+| The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | To do |
+| Kernel.framework | Darwin (xnu, IOKit families) | To do |
+
+## Coverage of 10.4 (PowerPC)
+
+<!-- parity table start -->
+| Framework or library | Headers | Exported | Declared | Parity |
+| --- | --- | ---: | ---: | ---: |
+| Accelerate.framework | no | 7075 | 0 | 0% |
+| AddressBook.framework | no | 363 | 0 | 0% |
+| AGL.framework | no | 71 | 0 | 0% |
+| AppKit.framework | yes | 2477 | 67 | 2% |
+| AppKitScripting.framework | no | 2 | 0 | 0% |
+| AppleScriptKit.framework | no | 120 | 0 | 0% |
+| AppleShareClient.framework | no | 14 | 0 | 0% |
+| AppleShareClientCore.framework | no | 44 | 0 | 0% |
+| AppleTalk.framework | no | 104 | 0 | 0% |
+| ApplicationServices.framework | yes | 7247 | 115 | 1% |
+| AudioToolbox.framework | no | 259 | 0 | 0% |
+| AudioUnit.framework | no | 35 | 0 | 0% |
+| Automator.framework | no | 83 | 0 | 0% |
+| Carbon.framework | no | 3516 | 0 | 0% |
+| Cocoa.framework | yes | 2 | 0 | 0% |
+| CoreAudio.framework | no | 54 | 0 | 0% |
+| CoreAudioKit.framework | no | 1 | 0 | 0% |
+| CoreData.framework | no | 46 | 0 | 0% |
+| CoreFoundation.framework | yes | 1046 | 700 | 66% |
+| CoreMIDI.framework | no | 127 | 0 | 0% |
+| CoreMIDIServer.framework | no | 128 | 0 | 0% |
+| CoreServices.framework | no | 3064 | 0 | 0% |
+| DirectoryService.framework | no | 95 | 0 | 0% |
+| DiscRecording.framework | no | 867 | 0 | 0% |
+| DiscRecordingUI.framework | no | 28 | 0 | 0% |
+| DiskArbitration.framework | no | 131 | 0 | 0% |
+| DrawSprocket.framework | no | 36 | 0 | 0% |
+| DVComponentGlue.framework | no | 25 | 0 | 0% |
+| DVDPlayback.framework | no | 200 | 0 | 0% |
+| ExceptionHandling.framework | no | 5 | 0 | 0% |
+| ForceFeedback.framework | no | 20 | 0 | 0% |
+| Foundation.framework | yes | 984 | 114 | 11% |
+| FWAUserLib.framework | no | 83 | 0 | 0% |
+| GLUT.framework | yes | 189 | 126 | 66% |
+| ICADevices.framework | no | 176 | 0 | 0% |
+| InstallerPlugins.framework | no | 9 | 0 | 0% |
+| InstantMessage.framework | no | 150 | 0 | 0% |
+| IOBluetooth.framework | no | 1056 | 0 | 0% |
+| IOBluetoothUI.framework | no | 29 | 0 | 0% |
+| IOKit.framework | no | 601 | 0 | 0% |
+| JavaEmbedding.framework | no | 26 | 0 | 0% |
+| Kerberos.framework | no | 588 | 0 | 0% |
+| LDAP.framework | no | 217 | 0 | 0% |
+| Message.framework | no | 406 | 0 | 0% |
+| OpenAL.framework | no | 77 | 0 | 0% |
+| OpenGL.framework | yes | 1471 | 863 | 58% |
+| OSAKit.framework | no | 111 | 0 | 0% |
+| PCSC.framework | no | 149 | 0 | 0% |
+| PreferencePanes.framework | no | 86 | 0 | 0% |
+| Python.framework | no | 909 | 0 | 0% |
+| QTKit.framework | no | 355 | 0 | 0% |
+| Quartz.framework | no | 353 | 0 | 0% |
+| QuartzCore.framework | no | 531 | 0 | 0% |
+| QuickTime.framework | no | 4457 | 0 | 0% |
+| ScreenSaver.framework | no | 31 | 0 | 0% |
+| Scripting.framework | no | 2 | 0 | 0% |
+| Security.framework | no | 1073 | 0 | 0% |
+| SecurityFoundation.framework | no | 16 | 0 | 0% |
+| SecurityInterface.framework | no | 22 | 0 | 0% |
+| SyncServices.framework | no | 440 | 0 | 0% |
+| SystemConfiguration.framework | no | 486 | 0 | 0% |
+| Tcl.framework | no | 970 | 0 | 0% |
+| Tk.framework | no | 924 | 0 | 0% |
+| TWAIN.framework | no | 1 | 0 | 0% |
+| vecLib.framework | no | 1 | 0 | 0% |
+| WebKit.framework | no | 238 | 0 | 0% |
+| XgridFoundation.framework | no | 248 | 0 | 0% |
+| libbsm | no | 97 | 0 | 0% |
+| libbz2 | no | 35 | 0 | 0% |
+| libcharset | no | 3 | 0 | 0% |
+| libcrypto | no | 2681 | 0 | 0% |
+| libcups | no | 147 | 0 | 0% |
+| libcupsimage | no | 48 | 0 | 0% |
+| libcurl | no | 213 | 0 | 0% |
+| libedit | no | 111 | 0 | 0% |
+| libexslt | no | 13 | 0 | 0% |
+| libform | no | 80 | 0 | 0% |
+| libiconv | no | 16 | 0 | 0% |
+| libiodbc | no | 150 | 0 | 0% |
+| libiodbcinst | no | 29 | 0 | 0% |
+| libipsec | yes | 4 | 4 | 100% |
+| libmenu | no | 64 | 0 | 0% |
+| libncurses | no | 422 | 0 | 0% |
+| libobjc | yes | 128 | 82 | 64% |
+| libpam | no | 39 | 0 | 0% |
+| libpanel | no | 15 | 0 | 0% |
+| libpcap | no | 140 | 0 | 0% |
+| libresolv | no | 176 | 0 | 0% |
+| libsasl2 | no | 60 | 0 | 0% |
+| libsqlite3 | no | 469 | 0 | 0% |
+| libssl | no | 326 | 0 | 0% |
+| libSystem | yes | 2753 | 2118 | 76% |
+| libtcl8 | no | 795 | 0 | 0% |
+| libtidy | no | 312 | 0 | 0% |
+| libxml2 | no | 1564 | 0 | 0% |
+| libxslt | no | 228 | 0 | 0% |
+| libz | no | 51 | 0 | 0% |
+| **All** | | 55919 | 4189 | 7% |
+<!-- parity table end -->
