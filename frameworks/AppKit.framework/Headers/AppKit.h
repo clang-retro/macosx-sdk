@@ -6,7 +6,8 @@
  * programming interface. They hold a subset of the classes and
  * functions of AppKit for Mac OS X 10.0 to 10.5: the application, its
  * windows, views, events, menus, cursors, images, colors, the
- * pasteboard, drag and drop and input methods.
+ * pasteboard, drag and drop, input methods, fonts, and the controls and
+ * their cells.
  */
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
@@ -31,3 +32,46 @@
 #import <AppKit/NSMenuItem.h>
 #import <AppKit/NSInputManager.h>
 #import <AppKit/NSTextInputClient.h>
+#import <AppKit/NSFont.h>
+#import <AppKit/NSSpellProtocol.h>
+#import <AppKit/NSText.h>
+#import <AppKit/NSParagraphStyle.h>
+#import <AppKit/NSCell.h>
+#import <AppKit/NSActionCell.h>
+#import <AppKit/NSControl.h>
+#import <AppKit/NSButtonCell.h>
+#import <AppKit/NSButton.h>
+#import <AppKit/NSTextFieldCell.h>
+#import <AppKit/NSTextField.h>
+#import <AppKit/NSSecureTextField.h>
+#import <AppKit/NSSliderCell.h>
+#import <AppKit/NSSlider.h>
+#import <AppKit/NSImageCell.h>
+#import <AppKit/NSImageView.h>
+#import <AppKit/NSBox.h>
+#import <AppKit/NSScroller.h>
+#import <AppKit/NSClipView.h>
+#import <AppKit/NSScrollView.h>
+#import <AppKit/NSProgressIndicator.h>
+#import <AppKit/NSMenuItemCell.h>
+#import <AppKit/NSPopUpButtonCell.h>
+#import <AppKit/NSPopUpButton.h>
+#import <AppKit/NSStepperCell.h>
+#import <AppKit/NSStepper.h>
+#import <AppKit/NSMatrix.h>
+#import <AppKit/NSFormCell.h>
+#import <AppKit/NSForm.h>
+#import <AppKit/NSSegmentedCell.h>
+#import <AppKit/NSSegmentedControl.h>
+#import <AppKit/NSComboBoxCell.h>
+#import <AppKit/NSComboBox.h>
+#import <AppKit/NSSearchFieldCell.h>
+#import <AppKit/NSSearchField.h>
+#import <AppKit/NSColorWell.h>
+#import <AppKit/NSLevelIndicatorCell.h>
+#import <AppKit/NSLevelIndicator.h>
+#import <AppKit/NSDatePickerCell.h>
+#import <AppKit/NSDatePicker.h>
+#import <AppKit/NSSplitView.h>
+#import <AppKit/NSTabViewItem.h>
+#import <AppKit/NSTabView.h>

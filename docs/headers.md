@@ -259,6 +259,15 @@ program needs to open windows, draw and get events: `NSApplication`,
 `NSInputManager` with the `NSTextInput` protocol. `Cocoa.h` includes
 Foundation and AppKit.
 
+The headers also hold the controls and their cells: `NSCell`,
+`NSActionCell`, `NSControl`, `NSButton`, `NSTextField`,
+`NSSecureTextField`, `NSSlider`, `NSImageView`, `NSBox`, `NSScroller`,
+`NSClipView`, `NSScrollView`, `NSProgressIndicator`, `NSMenuItemCell`,
+`NSPopUpButton`, `NSStepper`, `NSMatrix`, `NSForm`,
+`NSSegmentedControl`, `NSComboBox`, `NSSearchField`, `NSColorWell`,
+`NSLevelIndicator`, `NSDatePicker`, `NSSplitView` and `NSTabView`, with
+`NSFont`, `NSText` and `NSParagraphStyle`.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the
@@ -281,6 +290,26 @@ These are the instance sizes, in bytes, from the classes of Mac OS X
 | `NSMenu` | 28 | `NSMenuItem` | 64 |
 | `NSInputManager` | 64 | `NSColor` | 4 |
 | `NSGraphicsContext` | 4 | | |
+
+The sizes of the controls and cells come from the 10.4 layout of their
+instance variables, as we know it. We cannot check them against the
+libraries, because the stubs hold only names. A size that is too small
+breaks a subclass. Thus, where we are not sure, the size is the larger
+value.
+
+| Class | Size | Class | Size |
+| --- | --- | --- | --- |
+| `NSFont` | 32 | `NSText` | 84 |
+| `NSParagraphStyle` | 48 | `NSCell` | 20 |
+| `NSActionCell` | 36 | `NSControl` | 92 |
+| `NSButtonCell` | 68 | `NSButton` | 92 |
+| `NSTextFieldCell` | 48 | `NSTextField` | 100 |
+| `NSSliderCell` | 104 | `NSImageView` | 104 |
+| `NSBox` | 136 | `NSScroller` | 120 |
+| `NSClipView` | 132 | `NSScrollView` | 112 |
+| `NSProgressIndicator` | 140 | `NSMenuItemCell` | 116 |
+| `NSPopUpButtonCell` | 128 | `NSMatrix` | 180 |
+| `NSTabView` | 128 | | |
 
 `NSTextInputClient.h` is for 10.5 and later. Use it only when
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more.
