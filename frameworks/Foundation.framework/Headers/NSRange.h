@@ -1,6 +1,6 @@
 /*
  * NSRange.h: ranges of indexes.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  */
 #import <Foundation/NSObjCRuntime.h>
 

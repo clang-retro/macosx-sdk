@@ -1,7 +1,7 @@
 /*
  * NSTextInputClient.h: the protocol of the views that take text from
  * input methods, from Mac OS X 10.5.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * Application Kit documentation.
  */
 #import <Foundation/NSObject.h>

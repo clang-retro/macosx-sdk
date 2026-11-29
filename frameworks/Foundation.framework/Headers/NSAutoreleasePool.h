@@ -1,7 +1,7 @@
 /*
  * NSAutoreleasePool.h: the pool that keeps autoreleased objects until
  * the pool is released.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  */
 #import <Foundation/NSObject.h>
 

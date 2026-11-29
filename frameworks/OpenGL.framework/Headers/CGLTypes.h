@@ -1,7 +1,7 @@
 /*
  * CGLTypes.h: the types of CGL, the OpenGL interface of the Core
  * OpenGL layer.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * CGL documentation.
  */
 #ifndef _CGLTYPES_H

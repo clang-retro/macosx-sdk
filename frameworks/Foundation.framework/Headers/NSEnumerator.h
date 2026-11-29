@@ -1,7 +1,7 @@
 /*
  * NSEnumerator.h: the abstract class that walks the objects of a
  * collection.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  */
 #import <Foundation/NSObject.h>
 

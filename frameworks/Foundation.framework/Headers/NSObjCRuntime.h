@@ -1,6 +1,6 @@
 /*
  * NSObjCRuntime.h: base types and macros of Foundation.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * Foundation documentation.
  */
 #ifndef _FOUNDATION_NSOBJCRUNTIME_H

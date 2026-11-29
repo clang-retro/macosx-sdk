@@ -1,6 +1,6 @@
 /*
  * NSDictionary.h: collections of key and value pairs.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  */
 #import <Foundation/NSObject.h>
 #import <Foundation/NSEnumerator.h>

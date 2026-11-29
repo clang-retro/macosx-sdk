@@ -1,7 +1,7 @@
 /*
  * NSInputManager.h: input methods and the NSTextInput protocol of the
  * views that take text from them.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * Application Kit documentation.
  */
 #import <Foundation/NSObject.h>

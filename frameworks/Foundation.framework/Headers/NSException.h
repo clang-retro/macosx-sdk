@@ -1,7 +1,7 @@
 /*
  * NSException.h: exception objects, the NS_DURING handler macros and
  * the assertion macros.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  *
  * NS_DURING keeps a handler record on the stack. The record starts with
  * a jmp_buf; Foundation reads the exception object from the word that

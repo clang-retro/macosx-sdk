@@ -1,6 +1,6 @@
 /*
  * NSDate.h: points in time, counted in seconds from 1 January 2001 GMT.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  */
 #import <Foundation/NSObject.h>
 

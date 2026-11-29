@@ -1,7 +1,7 @@
 /*
  * NSObject.h: the root class NSObject, the NSObject protocol and the
  * copying and coding protocols.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  */
 #import <Foundation/NSObjCRuntime.h>
 #import <Foundation/NSZone.h>

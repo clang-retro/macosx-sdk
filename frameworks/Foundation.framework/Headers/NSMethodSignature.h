@@ -1,7 +1,7 @@
 /*
  * NSMethodSignature.h: the types of the arguments and of the return
  * value of a method.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * Foundation documentation.
  */
 #import <Foundation/NSObject.h>

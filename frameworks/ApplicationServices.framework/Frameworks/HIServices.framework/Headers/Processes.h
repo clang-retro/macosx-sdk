@@ -1,6 +1,6 @@
 /*
  * Processes.h: the Process Manager (part of HIServices).
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * Process Manager documentation.
  */
 #ifndef __PROCESSES__
