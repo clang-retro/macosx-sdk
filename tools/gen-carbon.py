@@ -88,7 +88,6 @@ FORWARD = {
         "FontSync", "PictUtils", "QDAvailability", "QDOffscreen", "QDPictToCGContext",
         "QuickdrawAPI", "QuickdrawText", "QuickdrawTypes",
     ],
-    "ATS": ["ATSLayoutTypes", "SFNTLayoutTypes", "SFNTTypes"],
     "ColorSync": ["CMCalibrator", "CMFloatBitmap", "CMMComponent", "CMPRComponent"],
     "PrintCore": [
         "PMCoreDeprecated", "PMDefinitionsDeprecated", "PMErrors", "PMPrintAETypes",

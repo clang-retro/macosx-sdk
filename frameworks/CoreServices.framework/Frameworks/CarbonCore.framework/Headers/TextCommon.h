@@ -39,6 +39,8 @@ typedef UniChar *UniCharArrayPtr;
 
 typedef const UniChar *ConstUniCharArrayPtr;
 
+typedef UniCharArrayPtr *UniCharArrayHandle;
+
 typedef UInt32 UniCharArrayOffset;
 
 typedef UInt32 TextEncodingBase;

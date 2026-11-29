@@ -81,6 +81,17 @@ int main(void)
 			CFRelease(src);
 	}
 #endif
+	{
+		ATSUStyle style;
+		ATSUAttributeTag tag = kATSUSizeTag;
+		Fixed size = Long2Fix(12);
+		ByteCount len = sizeof size;
+		ATSUAttributeValuePtr val = &size;
+		if (ATSUCreateStyle(&style) == noErr) {
+			(void)ATSUSetAttributes(style, 1, &tag, &len, &val);
+			ATSUDisposeStyle(style);
+		}
+	}
 #ifdef __PROCESSES__
 	{
 		ProcessSerialNumber psn;

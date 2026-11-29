@@ -10,6 +10,9 @@
 #define __ATS__
 
 #include <ATS/ATSFont.h>
+#include <ATS/ATSLayoutTypes.h>
 #include <ATS/ATSTypes.h>
+#include <ATS/SFNTLayoutTypes.h>
+#include <ATS/SFNTTypes.h>
 
 #endif /* __ATS__ */

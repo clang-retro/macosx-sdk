@@ -1,0 +1,292 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: ATSUTextLayout, type: struct OpaqueATSUTextLayout *}
+- typedef: {name: ATSUStyle, type: struct OpaqueATSUStyle *}
+- typedef: {name: ATSUFontFallbacks, type: struct OpaqueATSUFontFallbacks *}
+- typedef: {name: ATSUTextMeasurement, type: Fixed}
+- typedef: {name: ATSUFontID, type: FMFont}
+- typedef: {name: ATSUFontFeatureType, type: UInt16}
+- typedef: {name: ATSUFontFeatureSelector, type: UInt16}
+- typedef: {name: ATSUFontVariationAxis, type: FourCharCode}
+- typedef: {name: ATSUFontVariationValue, type: Fixed}
+- typedef: {name: ATSUAttributeTag, type: UInt32}
+- typedef: {name: ATSUAttributeValuePtr, type: void *}
+- typedef: {name: ConstATSUAttributeValuePtr, type: const void *}
+- enum:
+    values:
+    - {name: kATSULineWidthTag, value: 1}
+    - {name: kATSULineRotationTag, value: 2}
+    - {name: kATSULineDirectionTag, value: 3}
+    - {name: kATSULineJustificationFactorTag, value: 4}
+    - {name: kATSULineFlushFactorTag, value: 5}
+    - {name: kATSULineBaselineValuesTag, value: 6}
+    - {name: kATSULineLayoutOptionsTag, value: 7}
+    - {name: kATSULineAscentTag, value: 8}
+    - {name: kATSULineDescentTag, value: 9}
+    - {name: kATSULineLangRegionTag, value: 10}
+    - {name: kATSULineTextLocatorTag, value: 11}
+    - {name: kATSULineTruncationTag, value: 12}
+    - {name: kATSULineFontFallbacksTag, value: 13}
+    - {name: kATSULineDecimalTabCharacterTag, value: 14}
+    - {name: kATSULayoutOperationOverrideTag, value: 15}
+    - {name: kATSULineHighlightCGColorTag, value: 17}
+    - {name: kATSUMaxLineTag, value: 18}
+    - {name: kATSULineLanguageTag, value: 10}
+    - {name: kATSUCGContextTag, value: 32767}
+    - {name: kATSUQDBoldfaceTag, value: 256}
+    - {name: kATSUQDItalicTag, value: 257}
+    - {name: kATSUQDUnderlineTag, value: 258}
+    - {name: kATSUQDCondensedTag, value: 259}
+    - {name: kATSUQDExtendedTag, value: 260}
+    - {name: kATSUFontTag, value: 261}
+    - {name: kATSUSizeTag, value: 262}
+    - {name: kATSUColorTag, value: 263}
+    - {name: kATSULangRegionTag, value: 264}
+    - {name: kATSUVerticalCharacterTag, value: 265}
+    - {name: kATSUImposeWidthTag, value: 266}
+    - {name: kATSUBeforeWithStreamShiftTag, value: 267}
+    - {name: kATSUAfterWithStreamShiftTag, value: 268}
+    - {name: kATSUCrossStreamShiftTag, value: 269}
+    - {name: kATSUTrackingTag, value: 270}
+    - {name: kATSUHangingInhibitFactorTag, value: 271}
+    - {name: kATSUKerningInhibitFactorTag, value: 272}
+    - {name: kATSUDecompositionFactorTag, value: 273}
+    - {name: kATSUBaselineClassTag, value: 274}
+    - {name: kATSUPriorityJustOverrideTag, value: 275}
+    - {name: kATSUNoLigatureSplitTag, value: 276}
+    - {name: kATSUNoCaretAngleTag, value: 277}
+    - {name: kATSUSuppressCrossKerningTag, value: 278}
+    - {name: kATSUNoOpticalAlignmentTag, value: 279}
+    - {name: kATSUForceHangingTag, value: 280}
+    - {name: kATSUNoSpecialJustificationTag, value: 281}
+    - {name: kATSUStyleTextLocatorTag, value: 282}
+    - {name: kATSUStyleRenderingOptionsTag, value: 283}
+    - {name: kATSUAscentTag, value: 284}
+    - {name: kATSUDescentTag, value: 285}
+    - {name: kATSULeadingTag, value: 286}
+    - {name: kATSUGlyphSelectorTag, value: 287}
+    - {name: kATSURGBAlphaColorTag, value: 288}
+    - {name: kATSUFontMatrixTag, value: 289}
+    - {name: kATSUStyleUnderlineCountOptionTag, value: 290}
+    - {name: kATSUStyleUnderlineColorOptionTag, value: 291}
+    - {name: kATSUStyleStrikeThroughTag, value: 292}
+    - {name: kATSUStyleStrikeThroughCountOptionTag, value: 293}
+    - {name: kATSUStyleStrikeThroughColorOptionTag, value: 294}
+    - {name: kATSUStyleDropShadowTag, value: 295}
+    - {name: kATSUStyleDropShadowBlurOptionTag, value: 296}
+    - {name: kATSUStyleDropShadowOffsetOptionTag, value: 297}
+    - {name: kATSUStyleDropShadowColorOptionTag, value: 298}
+    - {name: kATSUMaxStyleTag, value: 299}
+    - {name: kATSULanguageTag, value: 264}
+    - {name: kATSUMaxATSUITagValue, value: 65535}
+- typedef: {name: ATSUStyleLineCountType, type: UInt16}
+- enum:
+    values:
+    - {name: kATSUStyleSingleLineCount, value: 1}
+    - {name: kATSUStyleDoubleLineCount, value: 2}
+- struct:
+    name: ATSUAttributeInfo
+    size: 8
+    members:
+    - {name: fTag, type: ATSUAttributeTag}
+    - {name: fValueSize, type: ByteCount}
+- struct:
+    name: ATSUCaret
+    size: 16
+    members:
+    - {name: fX, type: Fixed}
+    - {name: fY, type: Fixed}
+    - {name: fDeltaX, type: Fixed}
+    - {name: fDeltaY, type: Fixed}
+- typedef: {name: ATSUCursorMovementType, type: UInt16}
+- enum:
+    values:
+    - {name: kATSUByCharacter, value: 0}
+    - {name: kATSUByTypographicCluster, value: 1}
+    - {name: kATSUByWord, value: 2}
+    - {name: kATSUByCharacterCluster, value: 3}
+    - {name: kATSUByCluster, value: 1}
+- typedef: {name: ATSULineTruncation, type: UInt32}
+- enum:
+    values:
+    - {name: kATSUTruncateNone, value: 0}
+    - {name: kATSUTruncateStart, value: 1}
+    - {name: kATSUTruncateEnd, value: 2}
+    - {name: kATSUTruncateMiddle, value: 3}
+    - {name: kATSUTruncateSpecificationMask, value: 0x00000007}
+    - {name: kATSUTruncFeatNoSquishing, value: 0x00000008}
+- typedef: {name: ATSUVerticalCharacterType, type: UInt16}
+- enum:
+    values:
+    - {name: kATSUStronglyHorizontal, value: 0}
+    - {name: kATSUStronglyVertical, value: 1}
+- typedef: {name: ATSUStyleComparison, type: UInt16}
+- enum:
+    values:
+    - {name: kATSUStyleUnequal, value: 0}
+    - {name: kATSUStyleContains, value: 1}
+    - {name: kATSUStyleEquals, value: 2}
+    - {name: kATSUStyleContainedBy, value: 3}
+- typedef: {name: ATSUFontFallbackMethod, type: UInt16}
+- enum:
+    values:
+    - {name: kATSUDefaultFontFallbacks, value: 0}
+    - {name: kATSULastResortOnlyFallback, value: 1}
+    - {name: kATSUSequentialFallbacksPreferred, value: 2}
+    - {name: kATSUSequentialFallbacksExclusive, value: 3}
+- typedef: {name: ATSUTabType, type: UInt16}
+- enum:
+    values:
+    - {name: kATSULeftTab, value: 0}
+    - {name: kATSUCenterTab, value: 1}
+    - {name: kATSURightTab, value: 2}
+    - {name: kATSUDecimalTab, value: 3}
+    - {name: kATSUNumberTabTypes, value: 4}
+- struct:
+    name: ATSUTab
+    size: 6
+    members:
+    - {name: tabPosition, type: ATSUTextMeasurement}
+    - {name: tabType, type: ATSUTabType}
+- struct:
+    name: ATSURGBAlphaColor
+    size: 16
+    members:
+    - {name: red, type: float}
+    - {name: green, type: float}
+    - {name: blue, type: float}
+    - {name: alpha, type: float}
+- typedef: {name: GlyphCollection, type: UInt16}
+- enum:
+    values:
+    - {name: kGlyphCollectionGID, value: 0}
+    - {name: kGlyphCollectionAdobeCNS1, value: 1}
+    - {name: kGlyphCollectionAdobeGB1, value: 2}
+    - {name: kGlyphCollectionAdobeJapan1, value: 3}
+    - {name: kGlyphCollectionAdobeJapan2, value: 4}
+    - {name: kGlyphCollectionAdobeKorea1, value: 5}
+    - {name: kGlyphCollectionUnspecified, value: 0xFF}
+- struct:
+    name: ATSUGlyphSelector
+    size: 4
+    members:
+    - {name: collection, type: GlyphCollection}
+    - {name: glyphID, type: GlyphID}
+- struct:
+    name: ATSUGlyphInfo
+    size: 28
+    members:
+    - {name: glyphID, type: GlyphID}
+    - {name: reserved, type: UInt16}
+    - {name: layoutFlags, type: UInt32}
+    - {name: charIndex, type: UniCharArrayOffset}
+    - {name: style, type: ATSUStyle}
+    - {name: deltaY, type: Float32}
+    - {name: idealX, type: Float32}
+    - {name: screenX, type: SInt16}
+    - {name: caretX, type: SInt16}
+- struct:
+    name: ATSUGlyphInfoArray
+    size: 36
+    members:
+    - {name: layout, type: ATSUTextLayout}
+    - {name: numGlyphs, type: ItemCount}
+    - {name: glyphs, type: "ATSUGlyphInfo[1]"}
+- typedef: {name: ATSUHighlightMethod, type: UInt32}
+- enum:
+    values:
+    - {name: kInvertHighlighting, value: 0}
+    - {name: kRedrawHighlighting, value: 1}
+- typedef: {name: ATSUBackgroundDataType, type: UInt32}
+- enum:
+    values:
+    - {name: kATSUBackgroundColor, value: 0}
+    - {name: kATSUBackgroundCallback, value: 1}
+- typedef: {name: ATSUBackgroundColor, type: ATSURGBAlphaColor}
+- callback: Boolean RedrawBackgroundProcPtr(ATSUTextLayout iLayout, UniCharArrayOffset iTextOffset, UniCharCount iTextLength, ATSTrapezoid iUnhighlightArea[], ItemCount iTrapezoidCount)
+- union:
+    name: ATSUBackgroundData
+    size: 16
+    members:
+    - {name: backgroundColor, type: ATSUBackgroundColor}
+    - {name: backgroundUPP, type: RedrawBackgroundUPP}
+- struct:
+    name: ATSUUnhighlightData
+    size: 20
+    members:
+    - {name: dataType, type: ATSUBackgroundDataType}
+    - {name: unhighlightData, type: ATSUBackgroundData}
+- enum:
+    values:
+    - {name: kATSULeftToRightBaseDirection, value: 0}
+    - {name: kATSURightToLeftBaseDirection, value: 1}
+- enum:
+    values:
+    - {name: kATSUStartAlignment, value: 0x00000000}
+    - {name: kATSUEndAlignment, value: 0x40000000}
+    - {name: kATSUCenterAlignment, value: 0x20000000}
+    - {name: kATSUNoJustification, value: 0x00000000}
+    - {name: kATSUFullJustification, value: 0x40000000}
+- enum:
+    values:
+    - {name: kATSUInvalidFontID, value: 0}
+- enum:
+    values:
+    - {name: kATSUUseLineControlWidth, value: 0x7FFFFFFF}
+- enum:
+    values:
+    - {name: kATSUNoSelector, value: 0x0000FFFF}
+- enum:
+    values:
+    - {name: kATSUUseGrafPortPenLoc, value: 0xFFFFFFFF}
+    - {name: kATSUClearAll, value: 0xFFFFFFFF}
+- enum:
+    values:
+    - {name: kATSUFromTextBeginning, value: 0xFFFFFFFF}
+    - {name: kATSUToTextEnd, value: 0xFFFFFFFF}
+    - {name: kATSUFromPreviousLayout, value: 0xFFFFFFFE}
+    - {name: kATSUFromFollowingLayout, value: 0xFFFFFFFD}
+- enum:
+    values:
+    - {name: kATSUseCaretOrigins, value: 0}
+    - {name: kATSUseDeviceOrigins, value: 1}
+    - {name: kATSUseFractionalOrigins, value: 2}
+    - {name: kATSUseOriginFlags, value: 3}
+- typedef: {name: ATSUFlattenedDataStreamFormat, type: UInt32}
+- enum:
+    values:
+    - {name: kATSUDataStreamUnicodeStyledText, value: "'ustl'"}
+- typedef: {name: ATSUFlattenStyleRunOptions, type: UInt32}
+- enum:
+    values:
+    - {name: kATSUFlattenOptionNoOptionsMask, value: 0x00000000}
+- typedef: {name: ATSUUnFlattenStyleRunOptions, type: UInt32}
+- enum:
+    values:
+    - {name: kATSUUnFlattenOptionNoOptionsMask, value: 0x00000000}
+- struct:
+    name: ATSUStyleRunInfo
+    size: 8
+    members:
+    - {name: runLength, type: UniCharCount}
+    - {name: styleObjectIndex, type: ItemCount}
+- typedef: {name: ATSUDirectDataSelector, type: UInt32}
+- enum:
+    values:
+    - {name: kATSUDirectDataAdvanceDeltaFixedArray, value: 0}
+    - {name: kATSUDirectDataBaselineDeltaFixedArray, value: 1}
+    - {name: kATSUDirectDataDeviceDeltaSInt16Array, value: 2}
+    - {name: kATSUDirectDataStyleIndexUInt16Array, value: 3}
+    - {name: kATSUDirectDataStyleSettingATSUStyleSettingRefArray, value: 4}
+    - {name: kATSUDirectDataLayoutRecordATSLayoutRecordVersion1, value: 100}
+    - {name: kATSUDirectDataLayoutRecordATSLayoutRecordCurrent, value: 100}
+- typedef: {name: ATSUStyleSettingRef, type: struct ATSStyleSetting *}
+- callback: OSStatus ATSQuadraticNewPathProcPtr(void *callBackDataPtr)
+- callback: OSStatus ATSQuadraticLineProcPtr(const Float32Point *pt1, const Float32Point *pt2, void *callBackDataPtr)
+- callback: OSStatus ATSQuadraticCurveProcPtr(const Float32Point *pt1, const Float32Point *controlPt, const Float32Point *pt2, void *callBackDataPtr)
+- callback: OSStatus ATSQuadraticClosePathProcPtr(void *callBackDataPtr)
+- callback: OSStatus ATSCubicMoveToProcPtr(const Float32Point *pt, void *callBackDataPtr)
+- callback: OSStatus ATSCubicLineToProcPtr(const Float32Point *pt, void *callBackDataPtr)
+- callback: OSStatus ATSCubicCurveToProcPtr(const Float32Point *pt1, const Float32Point *pt2, const Float32Point *pt3, void *callBackDataPtr)
+- callback: OSStatus ATSCubicClosePathProcPtr(void *callBackDataPtr)

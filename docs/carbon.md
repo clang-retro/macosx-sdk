@@ -114,8 +114,11 @@ The headers declare the documented interface of CarbonCore and most of
 OSServices. In ApplicationServices, they declare QuickDraw, the Font
 Manager, the ATS font interface, ColorSync, the Carbon Printing Manager
 (PrintCore), the Apple Event Manager, Launch Services, the Process
-Manager, Icon Services, the Pasteboard Manager, Translation Services
-and the Speech Synthesis Manager. In Carbon, HIToolbox has Carbon
+Manager, Icon Services, the Pasteboard Manager, Translation Services,
+the Speech Synthesis Manager and ATSUI (the `ATSUnicode*.h` headers of
+QD, with the ATS layout types and the SFNT name types). `SFNTLayoutTypes.h`
+has the baseline types and the font feature types, but only some of the
+feature selectors. In Carbon, HIToolbox has Carbon
 Events, the Window, Menu, Control, Dialog and List Managers, TextEdit,
 the Carbon Scrap Manager, the Drag Manager, Appearance, Help Tags,
 Interface Builder nibs, the Apple Event interaction functions and the
@@ -139,7 +142,7 @@ has the print dialogs and the page and document functions of the
 Carbon Printing Manager (`PMApplication.h`). HTMLRendering has the HTML
 Rendering Library. SpeechRecognition has the Speech Recognition
 Manager. Ink has the handwriting recognition functions of 10.3 and
-later. `Carbon.h` includes Ink only if the release has the framework. ATSUI, the ColorSync CMM
+later. `Carbon.h` includes Ink only if the release has the framework. The ColorSync CMM
 interface, the PrintCore driver interface (tickets, templates, plug-ins),
 the other headers of HIServices, `PickColor` and `NPickColor`, and the
 other frameworks of Carbon (ImageCapture) are not there

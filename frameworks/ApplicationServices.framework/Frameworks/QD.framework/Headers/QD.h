@@ -11,6 +11,14 @@
 #ifndef __QD__
 #define __QD__
 
+#include <QD/ATSUnicode.h>
+#include <QD/ATSUnicodeDirectAccess.h>
+#include <QD/ATSUnicodeDrawing.h>
+#include <QD/ATSUnicodeFlattening.h>
+#include <QD/ATSUnicodeFonts.h>
+#include <QD/ATSUnicodeGlyphs.h>
+#include <QD/ATSUnicodeObjects.h>
+#include <QD/ATSUnicodeTypes.h>
 #include <QD/Displays.h>
 #include <QD/Fonts.h>
 #include <QD/QDPictToCGContext.h>

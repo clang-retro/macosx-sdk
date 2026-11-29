@@ -18,6 +18,12 @@ CHECK(AEArrayData, 12);
 #ifdef __ATSFONT__
 CHECK(ATSFontFilter, 12);
 #endif
+#ifdef __ATSLAYOUTTYPES__
+CHECK(ATSLayoutRecord, 14);
+CHECK(ATSTrapezoid, 32);
+CHECK(ATSJustWidthDeltaEntryOverride, 20);
+CHECK(ATSULayoutOperationOverrideSpecifier, 8);
+#endif
 #ifdef __ATSTYPES__
 CHECK(FMFontFamilyInstance, 4);
 CHECK(FMFontFamilyIterator, 64);
@@ -419,6 +425,18 @@ CHECK(SCSIExecIOPB, 176);
 CHECK(PMRect, 32);
 CHECK(PMResolution, 16);
 CHECK(PMLanguageInfo, 100);
+#endif
+#ifdef __ATSUNICODETYPES__
+CHECK(ATSUAttributeInfo, 8);
+CHECK(ATSUCaret, 16);
+CHECK(ATSUTab, 6);
+CHECK(ATSURGBAlphaColor, 16);
+CHECK(ATSUGlyphSelector, 4);
+CHECK(ATSUGlyphInfo, 28);
+CHECK(ATSUGlyphInfoArray, 36);
+CHECK(ATSUBackgroundData, 16);
+CHECK(ATSUUnhighlightData, 20);
+CHECK(ATSUStyleRunInfo, 8);
 #endif
 #ifdef __FONTS__
 CHECK(FMetricRec, 20);
