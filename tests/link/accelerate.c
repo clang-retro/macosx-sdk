@@ -4,6 +4,7 @@
  * Accelerate. It uses only functions of Mac OS X 10.0, except in the
  * blocks that test MAC_OS_X_VERSION_MIN_REQUIRED.
  */
+#include <stddef.h>
 #include <vecLib/vecLib.h>
 
 /* Return 0 when every call gives the expected result. */
@@ -15,6 +16,21 @@ int main(void)
 		return 1;
 	if (cblas_isamax(4, a, 1) != 3)
 		return 2;
+	{
+		/* vDSP with the names of 10.0. */
+		float re[8] = {1, 0, 0, 0, 0, 0, 0, 0}, im[8] = {0}, sum[4];
+		COMPLEX_SPLIT sig;
+		FFTSetup setup = create_fftsetup(3, FFT_RADIX2);
+		sig.realp = re;
+		sig.imagp = im;
+		if (setup != NULL) {
+			fft_zip(setup, &sig, 1, 3, FFT_FORWARD);
+			destroy_fftsetup(setup);
+		}
+		vadd(a, 1, b, 1, sum, 1, 4);
+		if (sum[3] != 5)
+			return 6;
+	}
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
 	{
 		double x[2] = {3, 4};
@@ -28,6 +44,8 @@ int main(void)
 		float x[2] = {4, 9}, y[2];
 		int n = 2;
 		vvsqrtf(y, x, &n);
+		vDSP_vsmul(x, 1, &x[0], y, 1, 2);
+		vDSP_meanv(x, 1, &y[0], 2);
 		if (y[1] != 3)
 			return 4;
 	}
