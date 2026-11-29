@@ -329,6 +329,14 @@ input method. `NSColorPicker` and the `NSColorPicking.h` protocols make
 a color picker for `NSColorPanel`. `NSSpeechSynthesizer` and
 `NSSpeechRecognizer` (10.3) speak text and recognize spoken commands.
 
+`NSAccessibility.h` (10.2) has the accessibility methods of the user
+interface elements, the helper functions, and the names of the
+attributes, roles, subroles, actions and notifications. Each name has
+the availability of the first release that exports it. The scripting
+methods of the application, documents, windows and text storage are in
+`NSApplicationScripting.h`, `NSDocumentScripting.h`,
+`NSWindowScripting.h` and `NSTextStorageScripting.h`.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the

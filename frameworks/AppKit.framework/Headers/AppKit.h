@@ -13,7 +13,8 @@
  * OpenGL views, the image representations, animations, token fields,
  * and the view controllers, tracking areas, collection views, path
  * controls and rule and predicate editors of 10.5, movies, QuickDraw
- * views, input servers, color pickers and speech.
+ * views, input servers, color pickers, speech, accessibility and the
+ * scripting methods.
  */
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
@@ -178,3 +179,8 @@
 #import <AppKit/NSColorPicker.h>
 #import <AppKit/NSSpeechSynthesizer.h>
 #import <AppKit/NSSpeechRecognizer.h>
+#import <AppKit/NSAccessibility.h>
+#import <AppKit/NSApplicationScripting.h>
+#import <AppKit/NSDocumentScripting.h>
+#import <AppKit/NSWindowScripting.h>
+#import <AppKit/NSTextStorageScripting.h>
