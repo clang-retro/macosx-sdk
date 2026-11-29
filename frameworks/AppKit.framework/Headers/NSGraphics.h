@@ -63,3 +63,82 @@ APPKIT_EXTERN void NSFrameRect(NSRect aRect);
 APPKIT_EXTERN void NSFrameRectWithWidth(NSRect aRect, float frameWidth);
 APPKIT_EXTERN void NSEraseRect(NSRect aRect);
 APPKIT_EXTERN void NSBeep(void);
+
+/* The depth of a window buffer: its color space and bits. */
+typedef int NSWindowDepth;
+
+/* The functions of the window depths. */
+APPKIT_EXTERN NSWindowDepth NSBestDepth(NSString *colorSpace, int bps, int bpp, BOOL planar, BOOL *exactMatch);
+APPKIT_EXTERN BOOL NSPlanarFromDepth(NSWindowDepth depth);
+APPKIT_EXTERN NSString *NSColorSpaceFromDepth(NSWindowDepth depth);
+APPKIT_EXTERN int NSBitsPerSampleFromDepth(NSWindowDepth depth);
+APPKIT_EXTERN int NSBitsPerPixelFromDepth(NSWindowDepth depth);
+APPKIT_EXTERN int NSNumberOfColorComponents(NSString *colorSpaceName);
+APPKIT_EXTERN const NSWindowDepth *NSAvailableWindowDepths(void);
+
+/* The gray levels of NSDrawTiledRects and the other functions. */
+APPKIT_EXTERN const float NSWhite;
+APPKIT_EXTERN const float NSLightGray;
+APPKIT_EXTERN const float NSDarkGray;
+APPKIT_EXTERN const float NSBlack;
+
+/* The keys of the device description dictionaries. */
+APPKIT_EXTERN NSString *NSDeviceResolution;
+APPKIT_EXTERN NSString *NSDeviceColorSpaceName;
+APPKIT_EXTERN NSString *NSDeviceBitsPerSample;
+APPKIT_EXTERN NSString *NSDeviceIsScreen;
+APPKIT_EXTERN NSString *NSDeviceIsPrinter;
+APPKIT_EXTERN NSString *NSDeviceSize;
+
+/* The styles of NSSetFocusRingStyle. */
+typedef enum {
+	NSFocusRingOnly = 0,
+	NSFocusRingBelow = 1,
+	NSFocusRingAbove = 2
+} NSFocusRingPlacement;
+
+/* The effects of NSShowAnimationEffect. */
+typedef enum {
+	NSAnimationEffectDisappearingItemDefault = 0,
+	NSAnimationEffectPoof = 10
+} NSAnimationEffect;
+
+/* Fill, clip and frame lists of rectangles. */
+APPKIT_EXTERN void NSRectFillListWithGrays(const NSRect *rects, const float *grays, int num);
+APPKIT_EXTERN void NSRectFillListWithColors(const NSRect *rects, NSColor **colors, int num);
+APPKIT_EXTERN void NSRectFillListUsingOperation(const NSRect *rects, int count, NSCompositingOperation op);
+APPKIT_EXTERN void NSRectFillListWithColorsUsingOperation(const NSRect *rects, NSColor **colors, int num, NSCompositingOperation op);
+APPKIT_EXTERN void NSRectClipList(const NSRect *rects, int count);
+APPKIT_EXTERN void NSFrameRectWithWidthUsingOperation(NSRect aRect, float frameWidth, NSCompositingOperation op);
+
+/* Draw bezels, grooves, buttons and tiled frames. */
+APPKIT_EXTERN NSRect NSDrawTiledRects(NSRect boundsRect, NSRect clipRect, const NSRectEdge *sides, const float *grays, int count);
+APPKIT_EXTERN NSRect NSDrawColorTiledRects(NSRect boundsRect, NSRect clipRect, const NSRectEdge *sides, NSColor **colors, int count);
+APPKIT_EXTERN void NSDrawGrayBezel(NSRect aRect, NSRect clipRect);
+APPKIT_EXTERN void NSDrawGroove(NSRect aRect, NSRect clipRect);
+APPKIT_EXTERN void NSDrawWhiteBezel(NSRect aRect, NSRect clipRect);
+APPKIT_EXTERN void NSDrawButton(NSRect aRect, NSRect clipRect);
+APPKIT_EXTERN void NSDrawDarkBezel(NSRect aRect, NSRect clipRect);
+APPKIT_EXTERN void NSDrawLightBezel(NSRect aRect, NSRect clipRect);
+APPKIT_EXTERN void NSDottedFrameRect(NSRect aRect);
+APPKIT_EXTERN void NSDrawWindowBackground(NSRect aRect);
+APPKIT_EXTERN void NSHighlightRect(NSRect aRect);
+APPKIT_EXTERN void NSSetFocusRingStyle(NSFocusRingPlacement placement) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+/* Copy and read pixels. */
+APPKIT_EXTERN void NSCopyBits(int srcGState, NSRect srcRect, NSPoint destPoint);
+APPKIT_EXTERN NSColor *NSReadPixel(NSPoint passedPoint);
+APPKIT_EXTERN void NSDrawBitmap(NSRect rect, int width, int height, int bps, int spp, int bpp, int bpr, BOOL isPlanar, BOOL hasAlpha, NSString *colorSpaceName, const unsigned char *const data[5]);
+
+/* Stop and start the updates of the screen. */
+APPKIT_EXTERN void NSDisableScreenUpdates(void) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+APPKIT_EXTERN void NSEnableScreenUpdates(void) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+/* Show the "poof" effect at a point of the screen. */
+APPKIT_EXTERN void NSShowAnimationEffect(NSAnimationEffect animationEffect, NSPoint centerLocation, NSSize size, id animationDelegate, SEL didEndSelector, void *contextInfo) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+/* The windows of the application. */
+APPKIT_EXTERN void NSCountWindows(int *count);
+APPKIT_EXTERN void NSWindowList(int size, int list[]);
+APPKIT_EXTERN void NSCountWindowsForContext(int context, int *count);
+APPKIT_EXTERN void NSWindowListForContext(int context, int size, int list[]);

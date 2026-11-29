@@ -116,6 +116,18 @@ SIZE(NSArrayController, 132);
 SIZE(NSTreeController, 132);
 SIZE(NSUserDefaultsController, 64);
 SIZE(NSNib, 28);
+SIZE(NSOpenGLPixelFormat, 20);
+SIZE(NSOpenGLPixelBuffer, 28);
+SIZE(NSOpenGLContext, 20);
+SIZE(NSOpenGLView, 96);
+SIZE(NSCachedImageRep, 56);
+SIZE(NSCustomImageRep, 40);
+SIZE(NSEPSImageRep, 52);
+SIZE(NSPDFImageRep, 40);
+SIZE(NSPICTImageRep, 68);
+SIZE(NSCIImageRep, 32);
+SIZE(NSAnimation, 68);
+SIZE(NSViewAnimation, 92);
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 SIZE(NSGradient, 28);
 SIZE(NSToolbarItemGroup, 112);
@@ -355,6 +367,23 @@ int main(void) {
       (void)[[NSUserDefaultsController sharedUserDefaultsController] values];
       (void)NSIsControllerMarker(NSNoSelectionMarker);
       [oc release]; [ac release];
+    }
+    {
+      /* An OpenGL view, the image representations and an animation. */
+      NSOpenGLPixelFormatAttribute attrs[] = {NSOpenGLPFADoubleBuffer, NSOpenGLPFADepthSize, 16, 0};
+      NSOpenGLPixelFormat *pf = [[NSOpenGLPixelFormat alloc] initWithAttributes:attrs];
+      NSOpenGLView *gv = [[NSOpenGLView alloc] initWithFrame:NSMakeRect(0, 0, 16, 16) pixelFormat:pf];
+      NSAnimation *an = [[NSAnimation alloc] initWithDuration:0.1 animationCurve:NSAnimationLinear];
+      NSCustomImageRep *cr = [[NSCustomImageRep alloc] initWithDrawSelector:@selector(description) delegate:view];
+      GLint major = 0, minor = 0;
+      NSOpenGLGetVersion(&major, &minor);
+      [an setAnimationBlockingMode:NSAnimationNonblocking];
+      if ([an duration] != 0.1 || [cr delegate] != view) fails++;
+      (void)[NSPDFImageRep imageRepWithData:[NSData data]];
+      (void)NSBitsPerPixelFromDepth(NSBestDepth(NSDeviceRGBColorSpace, 8, 32, NO, NULL));
+      NSDisableScreenUpdates();
+      NSEnableScreenUpdates();
+      [cr release]; [an release]; [gv release]; [pf release];
     }
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }

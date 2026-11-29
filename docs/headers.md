@@ -303,6 +303,14 @@ methods and names), `NSController`, `NSObjectController`,
 `NSDictionaryController` (10.5) and `NSTreeNode` (10.5). `NSNib` loads
 a nib file more than one time.
 
+`NSOpenGL.h` has `NSOpenGLPixelFormat`, `NSOpenGLContext` and
+`NSOpenGLPixelBuffer`. `NSOpenGLView` draws with them. The other image
+representations are `NSCachedImageRep`, `NSCustomImageRep`,
+`NSEPSImageRep`, `NSPDFImageRep`, `NSPICTImageRep` and `NSCIImageRep`.
+`NSAnimation.h` has `NSAnimation` and `NSViewAnimation` (10.4).
+`NSGraphics.h` also has the window depth functions, the bezel and
+tiled-rectangle functions and the screen update functions.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the
@@ -373,6 +381,12 @@ value.
 | `NSArrayController` | 132 | `NSTreeController` | 132 |
 | `NSUserDefaultsController` | 64 | `NSNib` | 28 |
 | `NSTreeNode` | 28 | `NSDictionaryController` | 164 |
+| `NSOpenGLPixelFormat` | 20 | `NSOpenGLPixelBuffer` | 28 |
+| `NSOpenGLContext` | 20 | `NSOpenGLView` | 96 |
+| `NSCachedImageRep` | 56 | `NSCustomImageRep` | 40 |
+| `NSEPSImageRep` | 52 | `NSPDFImageRep` | 40 |
+| `NSPICTImageRep` | 68 | `NSCIImageRep` | 32 |
+| `NSAnimation` | 68 | `NSViewAnimation` | 92 |
 
 To compare these sizes with a real system, make the check program and
 run it on that release:
