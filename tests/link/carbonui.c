@@ -99,6 +99,9 @@ int main(void)
 
 		if (URLGetURLAccessVersion(&urlVersion) != noErr)
 			return 18;
+		if (SndSoundManagerVersion().majorRev == 0)
+			return 19;
+		SysBeep(1);
 		RGB2HSV(&rgb, &hsv);
 		if (AHGotoMainTOC(kAHApplicationHelpTOC) == noErr)
 			events++;

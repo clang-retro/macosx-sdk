@@ -63,7 +63,7 @@ The files that we write can also use these short forms:
 UMBRELLA is CoreServices for CarbonCore and OSServices,
 ApplicationServices for ATS, ColorSync, QD, AE, LaunchServices,
 HIServices, PrintCore and SpeechSynthesis, and Carbon for HIToolbox,
-NavigationServices, CommonPanels, SecurityHI and Help.
+CarbonSound, NavigationServices, CommonPanels, SecurityHI and Help.
 `tools/install-headers.py` runs it as its last step. For each header,
 the script does these steps:
 
@@ -128,10 +128,12 @@ and later (`NavCreateGetFileDialog` and the others). CommonPanels has
 the color conversion functions of the Color Picker, the font panel and
 font collections, and the NSL dialog. SecurityHI has the keychain
 dialogs, the certificate and trust panels and URL Access. Help has the
-Apple Help functions. ATSUI, the ColorSync CMM
+Apple Help functions. CarbonSound has the Sound Manager: sound
+channels, sound headers, the sound converter, sound components and
+recording. ATSUI, the ColorSync CMM
 interface, the PrintCore driver interface (tickets, templates, plug-ins),
 the other headers of HIServices, `PickColor` and `NPickColor`, and the
-other frameworks of Carbon (CarbonSound, OpenScripting, Print,
+other frameworks of Carbon (OpenScripting, Print,
 HTMLRendering, SpeechRecognition, Ink and ImageCapture) are not there
 yet. The names that the frameworks
 export but that the headers do not declare are mostly private or not

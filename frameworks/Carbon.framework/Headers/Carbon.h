@@ -4,9 +4,10 @@
  *
  * Carbon holds these frameworks of this SDK: HIToolbox (windows, menus,
  * controls, dialogs, events and the other parts of the human interface
- * toolbox), NavigationServices (the open and save dialogs), CommonPanels
- * (the color picker, the font panel and the NSL dialog), SecurityHI (the
- * keychain and certificate dialogs and URL Access) and Help (Apple Help). It
+ * toolbox), CarbonSound (the Sound Manager), NavigationServices (the
+ * open and save dialogs), CommonPanels (the color picker, the font panel
+ * and the NSL dialog), SecurityHI (the keychain and certificate dialogs
+ * and URL Access) and Help (Apple Help). It
  * includes Core Services and ApplicationServices first, as Apple's
  * header does. Include this header, not the headers of a framework in
  * Carbon: clang finds a framework in an umbrella framework only from a
@@ -19,6 +20,7 @@
 #include <ApplicationServices/ApplicationServices.h>
 
 #include <HIToolbox/HIToolbox.h>
+#include <CarbonSound/CarbonSound.h>
 #include <NavigationServices/NavigationServices.h>
 #include <CommonPanels/CommonPanels.h>
 #include <SecurityHI/SecurityHI.h>

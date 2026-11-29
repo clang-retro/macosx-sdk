@@ -47,6 +47,7 @@ UMBRELLA = {
     "HIToolbox": "Carbon",
     "NavigationServices": "Carbon",
     "CommonPanels": "Carbon",
+    "CarbonSound": "Carbon",
     "SecurityHI": "Carbon",
     "Help": "Carbon",
 }
