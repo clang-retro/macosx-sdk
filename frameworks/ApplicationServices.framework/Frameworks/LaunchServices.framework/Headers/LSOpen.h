@@ -9,7 +9,11 @@
 #ifndef __LSOPEN__
 #define __LSOPEN__
 
+#if defined(__has_include) && __has_include(<CarbonCore/CarbonCore.h>)
+#include <CarbonCore/CarbonCore.h>
+#else
 #include <CoreServices/CoreServices.h>
+#endif
 #include <AvailabilityMacros.h>
 #include <AE/AppleEvents.h>
 #include <LaunchServices/LSInfo.h>

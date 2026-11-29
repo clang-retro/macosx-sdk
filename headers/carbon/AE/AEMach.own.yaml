@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+# Send and receive Apple events as Mach messages.
+- include: mach/message.h
+- enum:
+    values:
+    - {name: keyReplyPortAttr, value: "'repp'"}
+- enum:
+    values:
+    - {name: typeReplyPortAttr, value: keyReplyPortAttr}
+- proto: mach_port_t AEGetRegisteredMachPort(void)
+- proto: OSStatus AEDecodeMessage(mach_msg_header_t *header, AppleEvent *event, AppleEvent *reply)
+- proto: OSStatus AEProcessMessage(mach_msg_header_t *header)
+- proto: OSStatus AESendMessage(const AppleEvent *event, AppleEvent *reply, AESendMode sendMode, long timeOutInTicks)

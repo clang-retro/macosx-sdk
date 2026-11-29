@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+# Find the processes of a remote computer that take Apple events (10.3).
+- variable: const CFStringRef kAERemoteProcessURLKey
+- variable: const CFStringRef kAERemoteProcessNameKey
+- variable: const CFStringRef kAERemoteProcessUserIDKey
+- variable: const CFStringRef kAERemoteProcessProcessIDKey
+- typedef: {name: AERemoteProcessResolverRef, type: struct AERemoteProcessResolver *}
+- proto: AERemoteProcessResolverRef AECreateRemoteProcessResolver(CFAllocatorRef allocator, CFURLRef url)
+- proto: void AEDisposeRemoteProcessResolver(AERemoteProcessResolverRef ref)
+- proto: CFArrayRef AERemoteProcessResolverGetProcesses(AERemoteProcessResolverRef ref, CFStreamError *outError)
+- callback: "void AERemoteProcessResolverCallback(AERemoteProcessResolverRef ref, void *info)"
+- struct:
+    name: AERemoteProcessResolverContext
+    size: 20
+    members:
+    - {name: version, type: CFIndex}
+    - {name: info, type: void *}
+    - {name: retain, type: CFAllocatorRetainCallBack}
+    - {name: release, type: CFAllocatorReleaseCallBack}
+    - {name: copyDescription, type: CFAllocatorCopyDescriptionCallBack}
+- proto: void AERemoteProcessResolverScheduleWithRunLoop(AERemoteProcessResolverRef ref, CFRunLoopRef runLoop, CFStringRef runLoopMode, AERemoteProcessResolverCallback callback, const AERemoteProcessResolverContext *ctx)
