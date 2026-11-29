@@ -38,6 +38,14 @@ int main(void)
 			return 3;
 		cblas_dscal(2, 2, x, 1);
 	}
+	{
+		/* LAPACK: solve 2x = 6. */
+		__CLPK_doublereal m[1] = {2}, r[1] = {6};
+		__CLPK_integer n = 1, nrhs = 1, ipiv[1], info;
+		dgesv_(&n, &nrhs, m, &n, ipiv, r, &n, &info);
+		if (info != 0 || r[0] != 3)
+			return 7;
+	}
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
 	{
