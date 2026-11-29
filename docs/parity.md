@@ -83,7 +83,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Accelerate.framework | no | 7075 | 0 | 0% |
 | AddressBook.framework | no | 363 | 0 | 0% |
 | AGL.framework | no | 71 | 0 | 0% |
-| AppKit.framework | yes | 2477 | 246 | 9% |
+| AppKit.framework | yes | 2477 | 266 | 10% |
 | AppKitScripting.framework | no | 2 | 0 | 0% |
 | AppleScriptKit.framework | no | 120 | 0 | 0% |
 | AppleShareClient.framework | no | 14 | 0 | 0% |
@@ -177,5 +177,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 19015 | 34% |
+| **All** | | 55919 | 19035 | 34% |
 <!-- parity table end -->

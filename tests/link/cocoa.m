@@ -71,6 +71,13 @@ SIZE(NSTypesetter, 20);
 SIZE(NSATSTypesetter, 164);
 SIZE(NSTextView, 124);
 SIZE(NSSpellChecker, 104);
+SIZE(NSTableColumn, 52);
+SIZE(NSTableHeaderView, 120);
+SIZE(NSTableHeaderCell, 48);
+SIZE(NSTableView, 252);
+SIZE(NSOutlineView, 332);
+SIZE(NSBrowserCell, 28);
+SIZE(NSBrowser, 212);
 
 /* A view with an instance variable of its own, after those of NSView. */
 @interface TestView : NSView <NSTextInput> {
@@ -214,6 +221,21 @@ int main(void) {
       (void)[[NSFontManager sharedFontManager] availableFonts];
       (void)[[NSSpellChecker sharedSpellChecker] language];
       [tx release]; [tc release]; [lm release]; [ts release];
+    }
+    {
+      /* A table with one column, an outline view and a browser. */
+      NSTableView *tab = [[NSTableView alloc] initWithFrame:NSMakeRect(0, 0, 64, 64)];
+      NSTableColumn *col = [[NSTableColumn alloc] initWithIdentifier:@"c"];
+      NSOutlineView *ov = [[NSOutlineView alloc] initWithFrame:NSMakeRect(0, 0, 64, 64)];
+      NSBrowser *br = [[NSBrowser alloc] initWithFrame:NSMakeRect(0, 0, 64, 64)];
+      [[col headerCell] setStringValue:@"c"];
+      [tab addTableColumn:col];
+      [tab setGridStyleMask:NSTableViewSolidHorizontalGridLineMask];
+      [tab reloadData];
+      if ([tab numberOfColumns] != 1 || [tab columnWithIdentifier:@"c"] != 0) fails++;
+      [br setMaxVisibleColumns:2];
+      (void)[ov outlineTableColumn];
+      [br release]; [ov release]; [col release]; [tab release];
     }
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }
