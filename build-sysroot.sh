@@ -62,6 +62,15 @@ for release in "$@"; do
         "$f" > "$hit/Versions/Current/Headers/${f##*/}"
     done
   fi
+  # The Tcl and Tk projects put links to their public headers in
+  # /usr/include. Only a release that has the framework gets them.
+  for item in Tcl:tcl.h Tcl:tclDecls.h Tcl:tclPlatDecls.h Tk:tk.h Tk:tkDecls.h \
+      Tk:tkPlatDecls.h Tk:tkIntXlibDecls.h; do
+    fw=${item%%:*} h=${item#*:}
+    if [ -f "$root/System/Library/Frameworks/$fw.framework/Versions/Current/Headers/$h" ]; then
+      ln -sf "../../System/Library/Frameworks/$fw.framework/Headers/$h" "$root/usr/include/$h"
+    fi
+  done
   # The licenses go with the sysroot.
   lic=$root/usr/share/licenses/macosx-sdk
   mkdir -p "$lic"

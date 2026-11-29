@@ -63,7 +63,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Tcl, Tk | Tcl and Tk 8.4.7 (BSD-style license) | Done |
 | Python | Python 2.3.5 and 2.5 (PSF license) | To do |
 | `/usr/include` libraries (zlib, bzip2, iconv, libxml2, libxslt, OpenSSL, curl, ncurses, libedit, PAM, pcap, SQLite, tidy, iODBC, CUPS, BSM) | Darwin and free projects | Done |
-| SASL, libresolv | Darwin and free projects | To do |
+| SASL, libresolv | Darwin and free projects | Done |
 | CoreServices: CarbonCore, OSServices | mac-sdk definitions, written (`tools/gen-carbon.py`) | Part: CarbonCore done, OSServices part |
 | CoreServices: Metadata, SearchKit, WebServicesCore | Written | To do |
 | ApplicationServices (AE, LaunchServices, ATS, ColorSync, QD, PrintCore, SpeechSynthesis, LangAnalysis, FindByContent) | mac-sdk definitions, written | To do |
@@ -173,15 +173,15 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libpam | yes | 39 | 35 | 89% |
 | libpanel | yes | 15 | 15 | 100% |
 | libpcap | yes | 140 | 54 | 38% |
-| libresolv | no | 176 | 0 | 0% |
-| libsasl2 | no | 60 | 0 | 0% |
+| libresolv | yes | 176 | 110 | 62% |
+| libsasl2 | yes | 60 | 44 | 73% |
 | libsqlite3 | yes | 469 | 94 | 20% |
 | libssl | yes | 326 | 195 | 59% |
-| libSystem | yes | 2753 | 2120 | 77% |
+| libSystem | yes | 2753 | 2122 | 77% |
 | libtcl8 | no | 795 | 0 | 0% |
 | libtidy | yes | 312 | 291 | 93% |
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 23373 | 41% |
+| **All** | | 55919 | 23529 | 42% |
 <!-- parity table end -->

@@ -6,6 +6,8 @@ xnu xnu-792.25.20
 Libm Libm-93
 Libm Libm-292.4
 Libinfo Libinfo-222.4.12
+libresolv libresolv-19
+passwordserver_sasl passwordserver_sasl-59.4
 objc4 objc4-274
 CarbonHeaders CarbonHeaders-18.1
 cctools cctools-590.42.1

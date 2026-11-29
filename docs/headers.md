@@ -164,6 +164,18 @@ not have it.
 CI runs the script after it builds the sysroots and compares the result
 with `include/`.
 
+The headers of two more libraries need no configure step.
+`headers/darwin.manifest` copies them from their Darwin projects without
+change:
+
+| Library | Project | Headers |
+| --- | --- | --- |
+| libresolv (BIND 9 resolver) | libresolv-19 | `resolv.h`, `nameser.h`, `arpa/nameser.h`, `dns.h`, `dns_util.h` |
+| Cyrus SASL 2.1.18 | passwordserver_sasl-59.4 | `sasl/` |
+
+On Mac OS X, `arpa/nameser.h` and `arpa/nameser8_compat.h` are links to
+the headers of the same name in `usr/include`. The SDK has copies.
+
 ## Foundation
 
 The Foundation headers in `frameworks/Foundation.framework/Headers/`
@@ -684,6 +696,12 @@ The headers include each other by their short names (`<tcl.h>`,
 `<X11/Xlib.h>`). Thus a program gives `-I` options for the two Headers
 folders, as on Mac OS X. A program that uses Tk also defines
 `MAC_OSX_TK`.
+
+As on Mac OS X, the sysroot also has links in `usr/include` to the public
+Tcl and Tk headers (`tcl.h`, `tclDecls.h`, `tclPlatDecls.h`, `tk.h`,
+`tkDecls.h`, `tkPlatDecls.h` and `tkIntXlibDecls.h`). `build-sysroot.sh`
+makes the links only for a release that has the framework. The SDK does
+not have `tkMacOSX.h`, because it includes the private header `tkInt.h`.
 
 ## CoreMIDI
 

@@ -51,8 +51,13 @@ for release in "$@"; do
     build "$arch" "$release" audiounit "$here/link/audiounit.c" -framework AudioUnit -framework CoreServices
     build "$arch" "$release" audiotoolbox "$here/link/audiotoolbox.c" -framework AudioToolbox -framework CoreServices
     case $release in
+    10.0|10.1) ;;
+    *) build "$arch" "$release" sasl "$here/link/sasl.c" -lsasl2 ;;
+    esac
+    case $release in
     10.0|10.1|10.2) ;;
-    *) build "$arch" "$release" accelerate "$here/link/accelerate.c" -framework Accelerate
+    *) build "$arch" "$release" resolv "$here/link/resolv.c" -lresolv
+       build "$arch" "$release" accelerate "$here/link/accelerate.c" -framework Accelerate
        build "$arch" "$release" vimage "$here/link/vimage.c" -framework Accelerate ;;
     esac
     case $release in
