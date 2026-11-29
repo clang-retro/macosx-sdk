@@ -287,6 +287,8 @@ Services and ApplicationServices first, as Apple's header does.
 - HTMLRendering: the HTML Rendering Library (`HTMLRendering.h`).
 - SpeechRecognition: the Speech Recognition Manager
   (`SpeechRecognition.h`).
+- Ink: the handwriting recognition functions of 10.3 and later
+  (`Ink.h`). `Carbon.h` includes it only if the release has Ink.
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
 the headers of HIToolbox can use them without a circular include. The

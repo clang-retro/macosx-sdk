@@ -93,7 +93,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AudioToolbox.framework | no | 259 | 0 | 0% |
 | AudioUnit.framework | no | 35 | 0 | 0% |
 | Automator.framework | no | 83 | 0 | 0% |
-| Carbon.framework | yes | 3516 | 2415 | 68% |
+| Carbon.framework | yes | 3516 | 2438 | 69% |
 | Cocoa.framework | yes | 2 | 0 | 0% |
 | CoreAudio.framework | no | 54 | 0 | 0% |
 | CoreAudioKit.framework | no | 1 | 0 | 0% |
@@ -177,5 +177,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 16968 | 30% |
+| **All** | | 55919 | 16991 | 30% |
 <!-- parity table end -->

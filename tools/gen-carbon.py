@@ -52,6 +52,7 @@ UMBRELLA = {
     "Print": "Carbon",
     "HTMLRendering": "Carbon",
     "SpeechRecognition": "Carbon",
+    "Ink": "Carbon",
     "SecurityHI": "Carbon",
     "Help": "Carbon",
 }

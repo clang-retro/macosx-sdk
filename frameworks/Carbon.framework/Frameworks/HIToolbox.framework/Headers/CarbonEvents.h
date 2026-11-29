@@ -32,6 +32,7 @@ extern "C" {
 typedef struct HICommand HICommand;
 typedef struct HICommandExtended HICommandExtended;
 typedef struct MouseTrackingRegionID MouseTrackingRegionID;
+typedef struct TabletPointRec TabletPointRec;
 
 enum {
     kEventClassMouse = 'mous',
@@ -563,6 +564,39 @@ typedef struct OpaqueToolboxObjectClassRef *ToolboxObjectClassRef;
 extern OSStatus RegisterToolboxObjectClass(CFStringRef inClassID, ToolboxObjectClassRef inBaseClass, UInt32 inNumEvents, const EventTypeSpec *inEventList, EventHandlerUPP inEventHandler, void *inEventHandlerData, ToolboxObjectClassRef *outClassRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSStatus UnregisterToolboxObjectClass(ToolboxObjectClassRef inClassRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+enum {
+    kEventTabletPoint = 1,
+    kEventTabletProximity = 2,
+    kEventTabletPointer = 1,
+};
+
+enum {
+    kEventParamTabletPointRec = 'tbrc',
+    kEventParamTabletProximityRec = 'tbpx',
+    typeTabletPointRec = 'tbrc',
+    typeTabletProximityRec = 'tbpx',
+    kEventParamTabletPointerRec = 'tbrc',
+    typeTabletPointerRec = 'tbrc',
+};
+
+struct TabletPointRec {
+    SInt32 absX;
+    SInt32 absY;
+    SInt32 absZ;
+    UInt16 buttons;
+    UInt16 pressure;
+    SInt16 tiltX;
+    SInt16 tiltY;
+    UInt16 rotation;
+    SInt16 tangentialPressure;
+    UInt16 deviceID;
+    SInt16 vendor1;
+    SInt16 vendor2;
+    SInt16 vendor3;
+};
+
+typedef TabletPointRec TabletPointerRec;
 
 #pragma options align=reset
 

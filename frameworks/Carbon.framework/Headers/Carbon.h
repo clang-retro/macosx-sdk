@@ -9,7 +9,8 @@
  * NavigationServices (the open and save dialogs), CommonPanels (the
  * color picker, the font panel and the NSL dialog), HTMLRendering,
  * SpeechRecognition, SecurityHI (the keychain and certificate dialogs
- * and URL Access) and Help (Apple Help). It
+ * and URL Access), Help (Apple Help) and Ink (handwriting, 10.3 and
+ * later). It
  * includes Core Services and ApplicationServices first, as Apple's
  * header does. Include this header, not the headers of a framework in
  * Carbon: clang finds a framework in an umbrella framework only from a
@@ -31,5 +32,9 @@
 #include <SpeechRecognition/SpeechRecognition.h>
 #include <SecurityHI/SecurityHI.h>
 #include <Help/Help.h>
+/* Ink is in Mac OS X 10.3 and later. */
+#if __has_include(<Ink/Ink.h>)
+#include <Ink/Ink.h>
+#endif
 
 #endif /* __CARBON__ */

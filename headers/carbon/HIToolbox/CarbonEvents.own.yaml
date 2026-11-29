@@ -460,3 +460,34 @@
 - typedef: {name: ToolboxObjectClassRef, type: struct OpaqueToolboxObjectClassRef *}
 - proto: OSStatus RegisterToolboxObjectClass(CFStringRef inClassID, ToolboxObjectClassRef inBaseClass, UInt32 inNumEvents, const EventTypeSpec *inEventList, EventHandlerUPP inEventHandler, void *inEventHandlerData, ToolboxObjectClassRef *outClassRef)
 - proto: OSStatus UnregisterToolboxObjectClass(ToolboxObjectClassRef inClassRef)
+- enum:
+    values:
+    - {name: kEventTabletPoint, value: 1}
+    - {name: kEventTabletProximity, value: 2}
+    - {name: kEventTabletPointer, value: 1}
+- enum:
+    values:
+    - {name: kEventParamTabletPointRec, value: "'tbrc'"}
+    - {name: kEventParamTabletProximityRec, value: "'tbpx'"}
+    - {name: typeTabletPointRec, value: "'tbrc'"}
+    - {name: typeTabletProximityRec, value: "'tbpx'"}
+    - {name: kEventParamTabletPointerRec, value: "'tbrc'"}
+    - {name: typeTabletPointerRec, value: "'tbrc'"}
+- struct:
+    name: TabletPointRec
+    members:
+    - {name: absX, type: SInt32}
+    - {name: absY, type: SInt32}
+    - {name: absZ, type: SInt32}
+    - {name: buttons, type: UInt16}
+    - {name: pressure, type: UInt16}
+    - {name: tiltX, type: SInt16}
+    - {name: tiltY, type: SInt16}
+    - {name: rotation, type: UInt16}
+    - {name: tangentialPressure, type: SInt16}
+    - {name: deviceID, type: UInt16}
+    - {name: vendor1, type: SInt16}
+    - {name: vendor2, type: SInt16}
+    - {name: vendor3, type: SInt16}
+    size: 32
+- typedef: {name: TabletPointerRec, type: TabletPointRec}

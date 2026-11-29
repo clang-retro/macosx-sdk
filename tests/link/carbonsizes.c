@@ -275,6 +275,7 @@ CHECK(ThemeButtonDrawInfo, 8);
 CHECK(HICommand, 14);
 CHECK(HICommandExtended, 14);
 CHECK(MouseTrackingRegionID, 8);
+CHECK(TabletPointRec, 32);
 #endif
 #ifdef __CARBONEVENTSCORE__
 CHECK(EventTypeSpec, 8);
@@ -347,6 +348,9 @@ CHECK(FileTranslationSpec, 44);
 #endif
 #ifdef __TYPESELECT__
 CHECK(TypeSelectRecord, 70);
+#endif
+#ifdef __INK__
+CHECK(InkPoint, 44);
 #endif
 #ifdef __LSINFO__
 CHECK(LSItemInfoRecord, 24);

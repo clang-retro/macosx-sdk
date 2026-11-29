@@ -64,7 +64,7 @@ UMBRELLA is CoreServices for CarbonCore and OSServices,
 ApplicationServices for ATS, ColorSync, QD, AE, LaunchServices,
 HIServices, PrintCore and SpeechSynthesis, and Carbon for HIToolbox,
 CarbonSound, OpenScripting, Print, NavigationServices, HTMLRendering,
-SpeechRecognition, CommonPanels, SecurityHI and Help.
+SpeechRecognition, Ink, CommonPanels, SecurityHI and Help.
 `tools/install-headers.py` runs it as its last step. For each header,
 the script does these steps:
 
@@ -138,10 +138,11 @@ recording. OpenScripting has the Open Scripting Architecture (`OSA.h`,
 has the print dialogs and the page and document functions of the
 Carbon Printing Manager (`PMApplication.h`). HTMLRendering has the HTML
 Rendering Library. SpeechRecognition has the Speech Recognition
-Manager. ATSUI, the ColorSync CMM
+Manager. Ink has the handwriting recognition functions of 10.3 and
+later. `Carbon.h` includes Ink only if the release has the framework. ATSUI, the ColorSync CMM
 interface, the PrintCore driver interface (tickets, templates, plug-ins),
 the other headers of HIServices, `PickColor` and `NPickColor`, and the
-other frameworks of Carbon (Ink and ImageCapture) are not there
+other frameworks of Carbon (ImageCapture) are not there
 yet. The names that the frameworks
 export but that the headers do not declare are mostly private or not
 done yet. To see them:
