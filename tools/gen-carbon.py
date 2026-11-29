@@ -75,10 +75,7 @@ FORWARD = {
         "Math64", "MultiprocessingInfo", "NumberFormatting", "Patches",
         "StringCompare", "TextEncodingPlugin", "UnicodeUtilities", "UTCUtils",
     ],
-    "AE": [
-        "AE", "AEDataModel", "AEHelpers", "AEMach", "AEObjects", "AEPackObject",
-        "AERegistry", "AEUserTermTypes",
-    ],
+    "AE": ["AE", "AEUserTermTypes"],
     "HIServices": ["InternetConfig"],
     "QD": [
         "PictUtils", "QDAvailability", "QDOffscreen", "QDPictToCGContext",
@@ -448,6 +445,18 @@ class Generator:
             out += ["#include <CarbonCore/%s.h>" % b for b in DARWIN["CarbonCore"][:3]]
         elif UMBRELLA[h.framework] == "CoreServices":
             out.append("#include <CarbonCore/CarbonCore.h>")
+        elif h.framework in MOVED:
+            # A framework that moved to Core Services in 10.5 (AE,
+            # LaunchServices) includes CarbonCore.h when it is a sibling
+            # framework. From 10.5, CoreServices.h includes the moved
+            # framework, and the cycle would hide the definitions of a
+            # sibling header. CoreServices.h tests for the moved framework
+            # in the same way.
+            out += ["#if defined(__has_include) && __has_include(<CarbonCore/CarbonCore.h>)",
+                    "#include <CarbonCore/CarbonCore.h>",
+                    "#else",
+                    "#include <CoreServices/CoreServices.h>",
+                    "#endif"]
         else:
             out.append("#include <CoreServices/CoreServices.h>")
         out.append("#include <AvailabilityMacros.h>")
@@ -456,8 +465,10 @@ class Generator:
             if (UMBRELLA[d.framework] == UMBRELLA[h.framework]
                     and (d.framework in MOVED) == (h.framework in MOVED)):
                 out.append(d.include())
-            elif UMBRELLA[d.framework] == "CoreServices" and d.framework not in MOVED:
-                # The umbrella header of Core Services is already included.
+            elif (d.framework == "CarbonCore" if h.framework in MOVED else
+                  UMBRELLA[d.framework] == "CoreServices" and d.framework not in MOVED):
+                # The header already includes the umbrella header of Core
+                # Services, or CarbonCore.h for a framework that moved.
                 continue
             elif d.framework not in guarded:
                 guarded.add(d.framework)

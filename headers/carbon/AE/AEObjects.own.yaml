@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+# The Object Support Library: resolve object specifiers.
+- enum:
+    values:
+    - {name: kAEAND, value: "'AND '"}
+    - {name: kAEOR, value: "'OR  '"}
+    - {name: kAENOT, value: "'NOT '"}
+    - {name: kAEFirst, value: "'firs'"}
+    - {name: kAELast, value: "'last'"}
+    - {name: kAEMiddle, value: "'midd'"}
+    - {name: kAEAny, value: "'any '"}
+    - {name: kAEAll, value: "'all '"}
+    - {name: kAENext, value: "'next'"}
+    - {name: kAEPrevious, value: "'prev'"}
+    - {name: keyAECompOperator, value: "'relo'"}
+    - {name: keyAELogicalTerms, value: "'term'"}
+    - {name: keyAELogicalOperator, value: "'logc'"}
+    - {name: keyAEObject1, value: "'obj1'"}
+    - {name: keyAEObject2, value: "'obj2'"}
+    - {name: keyAEDesiredClass, value: "'want'"}
+    - {name: keyAEContainer, value: "'from'"}
+    - {name: keyAEKeyForm, value: "'form'"}
+    - {name: keyAEKeyData, value: "'seld'"}
+    - {name: keyAERangeStart, value: "'star'"}
+    - {name: keyAERangeStop, value: "'stop'"}
+- enum:
+    values:
+    - {name: typeObjectSpecifier, value: "'obj '"}
+    - {name: typeObjectBeingExamined, value: "'exmn'"}
+    - {name: typeCurrentContainer, value: "'ccnt'"}
+    - {name: typeToken, value: "'toke'"}
+    - {name: typeRelativeDescriptor, value: "'rel '"}
+    - {name: typeAbsoluteOrdinal, value: "'abso'"}
+    - {name: typeIndexDescriptor, value: "'inde'"}
+    - {name: typeRangeDescriptor, value: "'rang'"}
+    - {name: typeLogicalDescriptor, value: "'logi'"}
+    - {name: typeCompDescriptor, value: "'cmpd'"}
+    - {name: typeOSLTokenList, value: "'ostl'"}
+- enum:
+    values:
+    - {name: typeWhoseDescriptor, value: "'whos'"}
+    - {name: formWhose, value: "'whos'"}
+    - {name: typeWhoseRange, value: "'wrng'"}
+    - {name: keyAEWhoseRangeStart, value: "'wstr'"}
+    - {name: keyAEWhoseRangeStop, value: "'wstp'"}
+    - {name: keyAEIndex, value: "'kidx'"}
+    - {name: keyAETest, value: "'ktst'"}
+- struct:
+    name: ccntTokenRecord
+    size: 12
+    members:
+    - {name: tokenClass, type: DescType}
+    - {name: token, type: AEDesc}
+- typedef: {name: ccntTokenRecPtr, type: ccntTokenRecord *}
+- typedef: {name: ccntTokenRecHandle, type: ccntTokenRecPtr *}
+- callback: "OSErr OSLAccessorProcPtr(DescType desiredClass, const AEDesc *container, DescType containerClass, DescType form, const AEDesc *selectionData, AEDesc *value, long accessorRefcon)"
+- callback: "OSErr OSLCompareProcPtr(DescType oper, const AEDesc *obj1, const AEDesc *obj2, Boolean *result)"
+- callback: "OSErr OSLCountProcPtr(DescType desiredType, DescType containerClass, const AEDesc *container, long *result)"
+- callback: "OSErr OSLDisposeTokenProcPtr(AEDesc *unneededToken)"
+- callback: "OSErr OSLGetMarkTokenProcPtr(const AEDesc *dContainerToken, DescType containerClass, AEDesc *result)"
+- callback: "OSErr OSLGetErrDescProcPtr(AEDesc **appDescPtr)"
+- callback: "OSErr OSLMarkProcPtr(const AEDesc *dToken, const AEDesc *markToken, long index)"
+- callback: "OSErr OSLAdjustMarksProcPtr(long newStart, long newStop, const AEDesc *markToken)"
+- proto: OSErr AEObjectInit(void)
+- proto: OSErr AESetObjectCallbacks(OSLCompareUPP myCompareProc, OSLCountUPP myCountProc, OSLDisposeTokenUPP myDisposeTokenProc, OSLGetMarkTokenUPP myGetMarkTokenProc, OSLMarkUPP myMarkProc, OSLAdjustMarksUPP myAdjustMarksProc, OSLGetErrDescUPP myGetErrDescProcPtr)
+- proto: OSErr AEResolve(const AEDesc *objectSpecifier, short callbackFlags, AEDesc *theToken)
+- proto: OSErr AEInstallObjectAccessor(DescType desiredClass, DescType containerType, OSLAccessorUPP theAccessor, long accessorRefcon, Boolean isSysHandler)
+- proto: OSErr AERemoveObjectAccessor(DescType desiredClass, DescType containerType, OSLAccessorUPP theAccessor, Boolean isSysHandler)
+- proto: OSErr AEGetObjectAccessor(DescType desiredClass, DescType containerType, OSLAccessorUPP *accessor, long *accessorRefcon, Boolean isSysHandler)
+- proto: OSErr AEDisposeToken(AEDesc *theToken)
+- proto: OSErr AECallObjectAccessor(DescType desiredClass, const AEDesc *containerToken, DescType containerClass, DescType keyForm, const AEDesc *keyData, AEDesc *token)

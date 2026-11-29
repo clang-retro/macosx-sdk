@@ -9,7 +9,11 @@
 #ifndef __UTCORETYPES__
 #define __UTCORETYPES__
 
+#if defined(__has_include) && __has_include(<CarbonCore/CarbonCore.h>)
+#include <CarbonCore/CarbonCore.h>
+#else
 #include <CoreServices/CoreServices.h>
+#endif
 #include <AvailabilityMacros.h>
 #include <CoreFoundation/CoreFoundation.h>
 

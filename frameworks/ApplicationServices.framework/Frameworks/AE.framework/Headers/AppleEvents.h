@@ -11,7 +11,11 @@
 #ifndef __APPLEEVENTS__
 #define __APPLEEVENTS__
 
+#if defined(__has_include) && __has_include(<CarbonCore/CarbonCore.h>)
+#include <CarbonCore/CarbonCore.h>
+#else
 #include <CoreServices/CoreServices.h>
+#endif
 #include <AvailabilityMacros.h>
 
 #ifdef __cplusplus
@@ -20,9 +24,38 @@ extern "C" {
 
 #pragma options align=mac68k
 
+typedef struct AERemoteProcessResolverContext AERemoteProcessResolverContext;
 typedef struct AEDesc AEDesc;
 typedef struct AEKeyDesc AEKeyDesc;
 typedef union AEArrayData AEArrayData;
+
+extern const CFStringRef kAERemoteProcessURLKey AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern const CFStringRef kAERemoteProcessNameKey AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern const CFStringRef kAERemoteProcessUserIDKey AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern const CFStringRef kAERemoteProcessProcessIDKey AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef struct AERemoteProcessResolver *AERemoteProcessResolverRef;
+
+extern AERemoteProcessResolverRef AECreateRemoteProcessResolver(CFAllocatorRef allocator, CFURLRef url) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern void AEDisposeRemoteProcessResolver(AERemoteProcessResolverRef ref) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern CFArrayRef AERemoteProcessResolverGetProcesses(AERemoteProcessResolverRef ref, CFStreamError *outError) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef void (*AERemoteProcessResolverCallback)(AERemoteProcessResolverRef ref, void *info);
+
+struct AERemoteProcessResolverContext {
+    CFIndex version;
+    void *info;
+    CFAllocatorRetainCallBack retain;
+    CFAllocatorReleaseCallBack release;
+    CFAllocatorCopyDescriptionCallBack copyDescription;
+};
+
+extern void AERemoteProcessResolverScheduleWithRunLoop(AERemoteProcessResolverRef ref, CFRunLoopRef runLoop, CFStringRef runLoopMode, AERemoteProcessResolverCallback callback, const AERemoteProcessResolverContext *ctx) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
 typedef SInt32 AEEventClass;
 
@@ -329,20 +362,6 @@ extern OSErr AESizeOfNthItem(AEDescList *list, SInt32 index, DescType *type_out,
 extern OSErr AEPutPtr(AEDescList *list, SInt32 index, DescType type, const void *data, Size data_size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr AEManagerInfo(AEKeyword keyword, SInt32 *resultp) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-extern OSErr AEDisposeToken(AEDesc *theToken) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-extern OSErr AEResolve(AEDesc *objectSpecifier, SInt16 callbackFlags, AEDesc *theToken) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-extern OSErr AERemoveObjectAccessor(DescType desiredClass, DescType containerType, ProcPtr theAccessor, Boolean isSysHandler) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-extern OSErr AEInstallObjectAccessor(DescType desiredClass, DescType containerType, ProcPtr theAccessor, SInt32 refcon, Boolean isSysHandler) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-extern OSErr AEGetObjectAccessor(DescType desiredClass, DescType containerType, ProcPtr *theAccessor, SInt32 *accessorRefcon, Boolean isSysHandler) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-extern OSErr AECallObjectAccessor(DescType desiredClass, AEDesc *containerToken, DescType containerClass, DescType keyForm, AEDesc *keyData, AEDesc *theToken) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-extern OSErr AESetObjectCallbacks(ProcPtr myCompareProc, ProcPtr myCountProc, ProcPtr myDisposeTokenProc, ProcPtr myGetMarkTokenProc, ProcPtr myMarkProc, ProcPtr myAdjustMarksProc, ProcPtr myGetErrDescProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 #pragma options align=reset
 

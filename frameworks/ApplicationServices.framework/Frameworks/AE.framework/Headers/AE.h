@@ -11,6 +11,12 @@
 #ifndef __AE__
 #define __AE__
 
+#include <AE/AEDataModel.h>
+#include <AE/AEHelpers.h>
+#include <AE/AEMach.h>
+#include <AE/AEObjects.h>
+#include <AE/AEPackObject.h>
+#include <AE/AERegistry.h>
 #include <AE/AppleEvents.h>
 
 #endif /* __AE__ */

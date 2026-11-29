@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+# Build descriptors from format strings, print them, and write them as
+# streams.
+- include: stdarg.h
+- typedef: {name: AEBuildErrorCode, type: UInt32}
+- enum:
+    values:
+    - {name: aeBuildSyntaxNoErr, value: 0}
+    - {name: aeBuildSyntaxBadToken, value: 1}
+    - {name: aeBuildSyntaxBadEOF, value: 2}
+    - {name: aeBuildSyntaxNoEOF, value: 3}
+    - {name: aeBuildSyntaxBadNegative, value: 4}
+    - {name: aeBuildSyntaxMissingQuote, value: 5}
+    - {name: aeBuildSyntaxBadHex, value: 6}
+    - {name: aeBuildSyntaxOddHex, value: 7}
+    - {name: aeBuildSyntaxNoCloseHex, value: 8}
+    - {name: aeBuildSyntaxUncoercedHex, value: 9}
+    - {name: aeBuildSyntaxNoCloseString, value: 10}
+    - {name: aeBuildSyntaxBadDesc, value: 11}
+    - {name: aeBuildSyntaxBadData, value: 12}
+    - {name: aeBuildSyntaxNoCloseParen, value: 13}
+    - {name: aeBuildSyntaxNoCloseBracket, value: 14}
+    - {name: aeBuildSyntaxNoCloseBrace, value: 15}
+    - {name: aeBuildSyntaxNoKey, value: 16}
+    - {name: aeBuildSyntaxNoColon, value: 17}
+    - {name: aeBuildSyntaxCoercedList, value: 18}
+    - {name: aeBuildSyntaxUncoercedDoubleAt, value: 19}
+- struct:
+    name: AEBuildError
+    size: 8
+    members:
+    - {name: fError, type: AEBuildErrorCode}
+    - {name: fErrorPos, type: UInt32}
+- proto: OSStatus AEBuildDesc(AEDesc *dst, AEBuildError *error, const char *src, ...)
+- proto: OSStatus vAEBuildDesc(AEDesc *dst, AEBuildError *error, const char *src, va_list args)
+- proto: OSStatus AEBuildParameters(AppleEvent *event, AEBuildError *error, const char *format, ...)
+- proto: OSStatus vAEBuildParameters(AppleEvent *event, AEBuildError *error, const char *format, va_list args)
+- proto: OSStatus AEBuildAppleEvent(AEEventClass theClass, AEEventID theID, DescType addressType, const void *addressData, Size addressLength, SInt16 returnID, SInt32 transactionID, AppleEvent *result, AEBuildError *error, const char *paramsFmt, ...)
+- proto: OSStatus vAEBuildAppleEvent(AEEventClass theClass, AEEventID theID, DescType addressType, const void *addressData, Size addressLength, SInt16 returnID, SInt32 transactionID, AppleEvent *resultEvt, AEBuildError *error, const char *paramsFmt, va_list args)
+- proto: OSStatus AEPrintDescToHandle(const AEDesc *desc, Handle *result)
+- typedef: {name: AEStreamRef, type: struct OpaqueAEStreamRef *}
+- proto: AEStreamRef AEStreamOpen(void)
+- proto: OSStatus AEStreamClose(AEStreamRef ref, AEDesc *desc)
+- proto: OSStatus AEStreamOpenDesc(AEStreamRef ref, DescType newType)
+- proto: OSStatus AEStreamWriteData(AEStreamRef ref, const void *data, Size length)
+- proto: OSStatus AEStreamCloseDesc(AEStreamRef ref)
+- proto: OSStatus AEStreamWriteDesc(AEStreamRef ref, DescType newType, const void *data, Size length)
+- proto: OSStatus AEStreamWriteAEDesc(AEStreamRef ref, const AEDesc *desc)
+- proto: OSStatus AEStreamOpenList(AEStreamRef ref)
+- proto: OSStatus AEStreamCloseList(AEStreamRef ref)
+- proto: OSStatus AEStreamOpenRecord(AEStreamRef ref, DescType newType)
+- proto: OSStatus AEStreamSetRecordType(AEStreamRef ref, DescType newType)
+- proto: OSStatus AEStreamCloseRecord(AEStreamRef ref)
+- proto: OSStatus AEStreamWriteKeyDesc(AEStreamRef ref, AEKeyword key, DescType newType, const void *data, Size length)
+- proto: OSStatus AEStreamOpenKeyDesc(AEStreamRef ref, AEKeyword key, DescType newType)
+- proto: OSStatus AEStreamWriteKey(AEStreamRef ref, AEKeyword key)
+- proto: AEStreamRef AEStreamCreateEvent(AEEventClass clazz, AEEventID id, DescType targetType, const void *targetData, Size targetLength, SInt16 returnID, SInt32 transactionID)
+- proto: AEStreamRef AEStreamOpenEvent(AppleEvent *event)
+- proto: OSStatus AEStreamOptionalParam(AEStreamRef ref, AEKeyword key)

@@ -26,7 +26,21 @@ int main(void)
 
 	if (AECreateDesc(typeSInt32, &value, sizeof value, &desc) != noErr)
 		return 1;
+	if (AEGetDescDataSize(&desc) != sizeof value)
+		return 5;
 	AEDisposeDesc(&desc);
+	{
+		AEBuildError err;
+		AEDesc built, spec, app;
+		AEInitializeDesc(&app);
+		if (AEBuildDesc(&built, &err, "long(@)", (long)1) == noErr) {
+			if (CreateObjSpecifier(cWindow, &app, formAbsolutePosition, &built, false, &spec) == noErr)
+				AEDisposeDesc(&spec);
+			AEDisposeDesc(&built);
+		}
+		(void)AEObjectInit();
+		(void)AEGetRegisteredMachPort();
+	}
 	rgn = NewRgn();
 	SetRectRgn(rgn, 0, 0, 10, 20);
 	GetRegionBounds(rgn, &r);

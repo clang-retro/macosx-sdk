@@ -77,6 +77,10 @@ the script does these steps:
    10.5. The other headers of ApplicationServices include them with a
    `__has_include` test, and use `CoreServices.h` if the test fails.
    A header of Carbon uses `ApplicationServices.h` if the test fails.
+   The headers of AE and LaunchServices include `CarbonCore.h` when
+   it is a sibling framework (10.5), and `CoreServices.h` if it is
+   not. From 10.5, `CoreServices.h` includes these frameworks, so a
+   header of them that included `CoreServices.h` would make a cycle.
    For HIServices, it first tries `<HIToolbox/HIServices.h>`: in 10.0
    and 10.1, `build-sysroot.sh` puts the HIServices headers into
    HIToolbox, because those releases have no HIServices framework.
@@ -113,7 +117,9 @@ The script also writes:
 The headers declare the documented interface of CarbonCore and most of
 OSServices. In ApplicationServices, they declare QuickDraw, the Font
 Manager, FontSync, the ATS font interface, ColorSync, the Carbon Printing Manager
-(PrintCore), the Apple Event Manager, Launch Services, the Process
+(PrintCore), the Apple Event Manager (with the Object Support Library,
+the build and stream functions, the Mach functions and a common part of
+the registry), Launch Services, the Process
 Manager, Icon Services, the Pasteboard Manager, Translation Services,
 the Accessibility API (`AX*`), Universal Access,
 the Speech Synthesis Manager and ATSUI (the `ATSUnicode*.h` headers of

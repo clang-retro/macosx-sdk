@@ -10,7 +10,14 @@
 #define CHECK(type, size) \
     typedef char check_##type[sizeof(type) == (size) ? 1 : -1]
 
+#ifdef __AEHELPERS__
+CHECK(AEBuildError, 8);
+#endif
+#ifdef __AEOBJECTS__
+CHECK(ccntTokenRecord, 12);
+#endif
 #ifdef __APPLEEVENTS__
+CHECK(AERemoteProcessResolverContext, 20);
 CHECK(AEDesc, 8);
 CHECK(AEKeyDesc, 12);
 CHECK(AEArrayData, 12);

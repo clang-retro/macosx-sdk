@@ -1,0 +1,177 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+# The registry of the standard Apple event suites: a common part.
+# The object classes.
+- enum:
+    values:
+    - {name: cAEList, value: "'list'"}
+    - {name: cApplication, value: "'capp'"}
+    - {name: cArc, value: "'carc'"}
+    - {name: cBoolean, value: "'bool'"}
+    - {name: cCell, value: "'ccel'"}
+    - {name: cChar, value: "'cha '"}
+    - {name: cColorTable, value: "'clrt'"}
+    - {name: cColumn, value: "'ccol'"}
+    - {name: cDocument, value: "'docu'"}
+    - {name: cDrawingArea, value: "'cdrw'"}
+    - {name: cEnumeration, value: "'enum'"}
+    - {name: cFile, value: "'file'"}
+    - {name: cFixed, value: "'fixd'"}
+    - {name: cFixedPoint, value: "'fpnt'"}
+    - {name: cFixedRectangle, value: "'frct'"}
+    - {name: cGraphicLine, value: "'glin'"}
+    - {name: cGraphicObject, value: "'cgob'"}
+    - {name: cGraphicShape, value: "'cgsh'"}
+    - {name: cGraphicText, value: "'cgtx'"}
+    - {name: cGroupedGraphic, value: "'cpic'"}
+    - {name: cInsertionLoc, value: "'insl'"}
+    - {name: cInsertionPoint, value: "'cins'"}
+    - {name: cIntlText, value: "'itxt'"}
+    - {name: cIntlWritingCode, value: "'intl'"}
+    - {name: cItem, value: "'citm'"}
+    - {name: cLine, value: "'clin'"}
+    - {name: cLongDateTime, value: "'ldt '"}
+    - {name: cLongFixed, value: "'lfxd'"}
+    - {name: cLongFixedPoint, value: "'lfpt'"}
+    - {name: cLongFixedRectangle, value: "'lfrc'"}
+    - {name: cLongInteger, value: "'long'"}
+    - {name: cLongPoint, value: "'lpnt'"}
+    - {name: cLongRectangle, value: "'lrct'"}
+    - {name: cMachineLoc, value: "'mLoc'"}
+    - {name: cMenu, value: "'cmnu'"}
+    - {name: cMenuItem, value: "'cmen'"}
+    - {name: cObject, value: "'cobj'"}
+    - {name: cObjectSpecifier, value: "'obj '"}
+    - {name: cOpenableObject, value: "'coob'"}
+    - {name: cOval, value: "'covl'"}
+    - {name: cParagraph, value: "'cpar'"}
+    - {name: cPICT, value: "'PICT'"}
+    - {name: cPixel, value: "'cpxl'"}
+    - {name: cPixelMap, value: "'cpix'"}
+    - {name: cPolygon, value: "'cpgn'"}
+    - {name: cProperty, value: "'prop'"}
+    - {name: cQDPoint, value: "'QDpt'"}
+    - {name: cQDRectangle, value: "'qdrt'"}
+    - {name: cRectangle, value: "'crec'"}
+    - {name: cRGBColor, value: "'cRGB'"}
+    - {name: cRotation, value: "'trot'"}
+    - {name: cRoundedRectangle, value: "'crrc'"}
+    - {name: cRow, value: "'crow'"}
+    - {name: cSelection, value: "'csel'"}
+    - {name: cShortInteger, value: "'shor'"}
+    - {name: cTable, value: "'ctbl'"}
+    - {name: cText, value: "'ctxt'"}
+    - {name: cTextFlow, value: "'cflo'"}
+    - {name: cTextStyles, value: "'tsty'"}
+    - {name: cType, value: "'type'"}
+    - {name: cVersion, value: "'vers'"}
+    - {name: cWindow, value: "'cwin'"}
+    - {name: cWord, value: "'cwor'"}
+# The properties.
+- enum:
+    values:
+    - {name: pBestType, value: "'pbst'"}
+    - {name: pBounds, value: "'pbnd'"}
+    - {name: pClass, value: "'pcls'"}
+    - {name: pClipboard, value: "'pcli'"}
+    - {name: pColor, value: "'colr'"}
+    - {name: pContents, value: "'pcnt'"}
+    - {name: pDefaultType, value: "'deft'"}
+    - {name: pFont, value: "'font'"}
+    - {name: pHasCloseBox, value: "'hclb'"}
+    - {name: pHasTitleBar, value: "'ptit'"}
+    - {name: pIndex, value: "'pidx'"}
+    - {name: pIsFloating, value: "'isfl'"}
+    - {name: pIsFrontProcess, value: "'pisf'"}
+    - {name: pIsModal, value: "'pmod'"}
+    - {name: pIsModified, value: "'imod'"}
+    - {name: pIsResizable, value: "'prsz'"}
+    - {name: pIsStationeryPad, value: "'pspd'"}
+    - {name: pIsZoomable, value: "'iszm'"}
+    - {name: pIsZoomed, value: "'pzum'"}
+    - {name: pName, value: "'pnam'"}
+    - {name: pPointSize, value: "'ptsz'"}
+    - {name: pScriptTag, value: "'psct'"}
+    - {name: pSelection, value: "'sele'"}
+    - {name: pTextStyles, value: "'txst'"}
+    - {name: pUserSelection, value: "'pusl'"}
+    - {name: pVersion, value: "'vers'"}
+    - {name: pVisible, value: "'pvis'"}
+# The events of the required, core and miscellaneous suites.
+- enum:
+    values:
+    - {name: kAERequiredSuite, value: "'reqd'"}
+    - {name: kAEMiscStandards, value: "'misc'"}
+    - {name: kAETextSuite, value: "'TEXT'"}
+    - {name: kAETableSuite, value: "'tbls'"}
+    - {name: kAEQDrawSuite, value: "'qdrw'"}
+    - {name: kAEActivate, value: "'actv'"}
+    - {name: kAEClone, value: "'clon'"}
+    - {name: kAEClose, value: "'clos'"}
+    - {name: kAECountElements, value: "'cnte'"}
+    - {name: kAECreateElement, value: "'crel'"}
+    - {name: kAEDelete, value: "'delo'"}
+    - {name: kAEDoObjectsExist, value: "'doex'"}
+    - {name: kAEGetClassInfo, value: "'qobj'"}
+    - {name: kAEGetData, value: "'getd'"}
+    - {name: kAEGetDataSize, value: "'dsiz'"}
+    - {name: kAEGetEventInfo, value: "'gtei'"}
+    - {name: kAEMove, value: "'move'"}
+    - {name: kAEOpen, value: "'odoc'"}
+    - {name: kAEPrint, value: "'pdoc'"}
+    - {name: kAESave, value: "'save'"}
+    - {name: kAESetData, value: "'setd'"}
+    - {name: kAEQuit, value: "'quit'"}
+    - {name: kAEReopenApplication, value: "'rapp'"}
+    - {name: kAEShowPreferences, value: "'pref'"}
+    - {name: kAEApplicationDied, value: "'obit'"}
+    - {name: kAEUndo, value: "'undo'"}
+    - {name: kAERedo, value: "'redo'"}
+    - {name: kAECut, value: "'cut '"}
+    - {name: kAECopy, value: "'copy'"}
+    - {name: kAEPaste, value: "'past'"}
+    - {name: kAESelect, value: "'slct'"}
+    - {name: kAERevert, value: "'rvrt'"}
+    - {name: kAEMakeObjectsVisible, value: "'mvis'"}
+    - {name: kAEDoScript, value: "'dosc'"}
+    - {name: kAEYes, value: "'yes '"}
+    - {name: kAENo, value: "'no  '"}
+    - {name: kAEAsk, value: "'ask '"}
+# The descriptor types of text, dates, points, colors and pictures.
+- enum:
+    values:
+    - {name: typeUnicodeText, value: "'utxt'"}
+    - {name: typeStyledUnicodeText, value: "'sutx'"}
+    - {name: typeUTF8Text, value: "'utf8'"}
+    - {name: typeEncodedString, value: "'encs'"}
+    - {name: typeCString, value: "'cstr'"}
+    - {name: typePString, value: "'pstr'"}
+    - {name: typeUTF16ExternalRepresentation, value: "'ut16'"}
+    - {name: typeStyledText, value: "'STXT'"}
+    - {name: typeIntlText, value: "'itxt'"}
+    - {name: typeIntlWritingCode, value: "'intl'"}
+    - {name: typeTextStyles, value: "'tsty'"}
+    - {name: typeScrapStyles, value: "'styl'"}
+    - {name: typeLongDateTime, value: "'ldt '"}
+    - {name: typeQDPoint, value: "'QDpt'"}
+    - {name: typeFixedPoint, value: "'fpnt'"}
+    - {name: typeFixedRectangle, value: "'frct'"}
+    - {name: typeLongPoint, value: "'lpnt'"}
+    - {name: typeLongRectangle, value: "'lrct'"}
+    - {name: typeLongFixed, value: "'lfxd'"}
+    - {name: typeLongFixedPoint, value: "'lfpt'"}
+    - {name: typeLongFixedRectangle, value: "'lfrc'"}
+    - {name: typeRGBColor, value: "'cRGB'"}
+    - {name: typeColorTable, value: "'clrt'"}
+    - {name: typePixelMap, value: "'cpix'"}
+    - {name: typePict, value: "'PICT'"}
+    - {name: typeTIFF, value: "'TIFF'"}
+    - {name: typeJPEG, value: "'JPEG'"}
+    - {name: typeGIF, value: "'GIFf'"}
+    - {name: typeVersion, value: "'vers'"}
+    - {name: typeElemInfo, value: "'elin'"}
+    - {name: typeEventInfo, value: "'evin'"}
+    - {name: typeParamInfo, value: "'pmin'"}
+    - {name: typePropInfo, value: "'pinf'"}
+    - {name: typeSuiteInfo, value: "'suin'"}
