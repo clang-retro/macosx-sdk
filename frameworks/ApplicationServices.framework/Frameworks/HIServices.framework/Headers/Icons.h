@@ -25,6 +25,14 @@ typedef struct CIcon CIcon;
 typedef struct IconFamilyElement IconFamilyElement;
 typedef struct IconFamilyResource IconFamilyResource;
 
+typedef struct OpaqueIconRef *IconRef;
+
+extern OSStatus GetIconRefFromIconFamilyPtr(const IconFamilyResource *inIconFamilyPtr, Size inSize, IconRef *outIconRef) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef UInt32 IconServicesUsageFlags;
+
+extern OSErr GetIconRefFromTypeInfo(OSType inCreator, OSType inType, CFStringRef inExtension, CFStringRef inMIMEType, IconServicesUsageFlags inUsageFlags, IconRef *outIconRef) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
 enum {
     large1BitMask = 'ICN#',
     large4BitData = 'icl4',
@@ -198,11 +206,7 @@ extern OSErr GetIconCacheProc(Handle cache, IconGetterUPP *proc) AVAILABLE_MAC_O
 
 extern OSErr SetIconCacheProc(Handle cache, IconGetterUPP proc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-typedef struct OpaqueIconRef *IconRef;
-
 typedef Handle IconSuiteRef;
-
-typedef UInt32 IconServicesUsageFlags;
 
 struct IconFamilyElement {
     OSType elementType;

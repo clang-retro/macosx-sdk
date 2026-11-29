@@ -30,6 +30,8 @@ typedef struct CMCWInfoRecord CMCWInfoRecord;
 typedef struct CMMakeAndModel CMMakeAndModel;
 typedef struct CMProfileIterateData CMProfileIterateData;
 typedef struct CMMInfo CMMInfo;
+typedef struct CMSearchRecord CMSearchRecord;
+typedef struct CMProfileIdentifier CMProfileIdentifier;
 
 enum {
     cmProfileIterateDataVersion1 = 65536,
@@ -288,6 +290,56 @@ extern CMError CMConvertXYZToFixedXYZ(const CMXYZColor *src, CMFixedXYZColor *ds
 extern CMError CMConvertFixedXYZToXYZ(const CMFixedXYZColor *src, CMXYZColor *dst, UInt32 count) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern CMError CMConvertXYZToXYZ(const CMColor *src, const CMXYZColor *srcIlluminant, CMColor *dst, const CMXYZColor *dstIlluminant, CMChromaticAdaptation method, UInt32 count) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+enum {
+    cmMatchAnyProfile = 0,
+    cmMatchProfileCMMType = 1,
+    cmMatchProfileClass = 2,
+    cmMatchDataColorSpace = 4,
+    cmMatchProfileConnectionSpace = 8,
+    cmMatchManufacturer = 16,
+    cmMatchModel = 32,
+    cmMatchAttributes = 64,
+    cmMatchProfileFlags = 128,
+};
+
+struct CMSearchRecord {
+    OSType CMMType;
+    OSType profileClass;
+    OSType dataColorSpace;
+    OSType profileConnectionSpace;
+    UInt32 deviceManufacturer;
+    UInt32 deviceModel;
+    UInt32 deviceAttributes[2];
+    UInt32 profileFlags;
+    UInt32 searchMask;
+    CMProfileFilterUPP filter;
+};
+
+struct CMProfileIdentifier {
+    CM2Header profileHeader;
+    CMDateTime calibrationDate;
+    UInt32 ASCIIProfileDescriptionLen;
+    char ASCIIProfileDescription[1];
+};
+
+typedef CMProfileIdentifier *CMProfileIdentifierPtr;
+
+extern CMError CMNewProfileSearch(CMSearchRecord *searchSpec, void *refCon, UInt32 *count, CMProfileSearchRef *searchResult) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError CMUpdateProfileSearch(CMProfileSearchRef search, void *refCon, UInt32 *count) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CMDisposeProfileSearch(CMProfileSearchRef search) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError CMSearchGetIndProfile(CMProfileSearchRef search, UInt32 index, CMProfileRef *prof) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError CMSearchGetIndProfileFileSpec(CMProfileSearchRef search, UInt32 index, FSSpec *spec) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError CMCreateProfileIdentifier(CMProfileRef prof, CMProfileIdentifierPtr ident, UInt32 *size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError CMProfileIdentifierFolderSearch(CMProfileIdentifierPtr ident, UInt32 *matchedCount, CMProfileSearchRef *searchResult) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError CMProfileIdentifierListSearch(CMProfileIdentifierPtr ident, CMProfileRef *profileList, UInt32 listSize, UInt32 *matchedCount, CMProfileRef *matchedList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 #pragma options align=reset
 

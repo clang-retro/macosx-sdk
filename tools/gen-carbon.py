@@ -83,7 +83,7 @@ FORWARD = {
         "PictUtils", "QDAvailability", "QDOffscreen", "QDPictToCGContext",
         "QuickdrawAPI", "QuickdrawText", "QuickdrawTypes",
     ],
-    "ColorSync": ["CMCalibrator", "CMFloatBitmap", "CMMComponent", "CMPRComponent"],
+    "ColorSync": ["CMCalibrator", "CMMComponent", "CMPRComponent"],
     "PrintCore": [
         "PMCoreDeprecated", "PMDefinitionsDeprecated", "PMErrors", "PMPrintAETypes",
         "PMPrintSettingsKeys",

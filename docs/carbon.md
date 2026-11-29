@@ -116,13 +116,15 @@ The script also writes:
 
 The headers declare the documented interface of CarbonCore and most of
 OSServices. In ApplicationServices, they declare QuickDraw, the Font
-Manager, FontSync, the ATS font interface, ColorSync, the Carbon Printing Manager
+Manager, FontSync, the ATS font interface, ColorSync (with the profile search and the float bitmaps of
+10.4), the Carbon Printing Manager
 (PrintCore), the Apple Event Manager (with the Object Support Library,
 the build and stream functions, the Mach functions and a common part of
 the registry), Launch Services, the Process
 Manager, Icon Services, the Pasteboard Manager, Translation Services,
 the Accessibility API (`AX*`), Universal Access,
-the Speech Synthesis Manager, the Language Analysis Manager and the
+the Speech Synthesis Manager (with the callbacks and the Core
+Foundation functions of 10.5), the Language Analysis Manager and the
 Dictionary Manager (LangAnalysis), Find By Content (10.0 to 10.4, PowerPC only) and ATSUI (the `ATSUnicode*.h` headers of
 QD, with the ATS layout types and the SFNT name types). `SFNTLayoutTypes.h`
 has the baseline types and the font feature types, but only some of the

@@ -11,6 +11,7 @@
 
 #include <ColorSync/CMApplication.h>
 #include <ColorSync/CMDeviceIntegration.h>
+#include <ColorSync/CMFloatBitmap.h>
 #include <ColorSync/CMICCProfile.h>
 #include <ColorSync/CMScriptingPlugin.h>
 #include <ColorSync/CMTypes.h>

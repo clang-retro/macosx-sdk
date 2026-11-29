@@ -1,0 +1,152 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The constants, callbacks and
+# Core Foundation functions of the Speech Synthesis Manager.
+- enum:
+    values:
+    - {name: kTextToSpeechSynthType, value: "'ttsc'"}
+    - {name: kTextToSpeechVoiceType, value: "'ttvd'"}
+    - {name: kTextToSpeechVoiceFileType, value: "'ttvf'"}
+    - {name: kTextToSpeechVoiceBundleType, value: "'ttvb'"}
+- enum:
+    values:
+    - {name: kNoEndingProsody, value: 1}
+    - {name: kNoSpeechInterrupt, value: 2}
+    - {name: kPreflightThenPause, value: 4}
+- enum:
+    values:
+    - {name: kImmediate, value: 0}
+    - {name: kEndOfWord, value: 1}
+    - {name: kEndOfSentence, value: 2}
+- enum:
+    values:
+    - {name: soStatus, value: "'stat'"}
+    - {name: soErrors, value: "'erro'"}
+    - {name: soInputMode, value: "'inpt'"}
+    - {name: soCharacterMode, value: "'char'"}
+    - {name: soNumberMode, value: "'nmbr'"}
+    - {name: soRate, value: "'rate'"}
+    - {name: soPitchBase, value: "'pbas'"}
+    - {name: soPitchMod, value: "'pmod'"}
+    - {name: soVolume, value: "'volm'"}
+    - {name: soSynthType, value: "'vers'"}
+    - {name: soRecentSync, value: "'sync'"}
+    - {name: soPhonemeSymbols, value: "'phsy'"}
+    - {name: soCurrentVoice, value: "'cvox'"}
+    - {name: soCommandDelimiter, value: "'dlim'"}
+    - {name: soReset, value: "'rset'"}
+    - {name: soCurrentA5, value: "'myA5'"}
+    - {name: soRefCon, value: "'refc'"}
+    - {name: soTextDoneCallBack, value: "'tdcb'"}
+    - {name: soSpeechDoneCallBack, value: "'sdcb'"}
+    - {name: soSyncCallBack, value: "'sycb'"}
+    - {name: soErrorCallBack, value: "'ercb'"}
+    - {name: soPhonemeCallBack, value: "'phcb'"}
+    - {name: soWordCallBack, value: "'wdcb'"}
+    - {name: soSynthExtension, value: "'xtnd'"}
+    - {name: soSoundOutput, value: "'sndo'"}
+    - {name: soOutputToFileWithCFURL, value: "'opaf'"}
+- enum:
+    values:
+    - {name: modeText, value: "'TEXT'"}
+    - {name: modePhonemes, value: "'PHON'"}
+    - {name: modeNormal, value: "'NORM'"}
+    - {name: modeLiteral, value: "'LTRL'"}
+- enum:
+    values:
+    - {name: soVoiceDescription, value: "'info'"}
+    - {name: soVoiceFile, value: "'fref'"}
+- enum:
+    values:
+    - {name: kNeuter, value: 0}
+    - {name: kMale, value: 1}
+    - {name: kFemale, value: 2}
+- struct:
+    name: SpeechErrorInfo
+    size: 14
+    members:
+    - {name: count, type: SInt16}
+    - {name: oldest, type: OSErr}
+    - {name: oldPos, type: SInt32}
+    - {name: newest, type: OSErr}
+    - {name: newPos, type: SInt32}
+- struct:
+    name: SpeechVersionInfo
+    size: 20
+    members:
+    - {name: synthType, type: OSType}
+    - {name: synthSubType, type: OSType}
+    - {name: synthManufacturer, type: OSType}
+    - {name: synthFlags, type: SInt32}
+    - {name: synthVersion, type: NumVersion}
+- callback: void SpeechTextDoneProcPtr(SpeechChannel chan, long refCon, const void **nextBuf, unsigned long *byteLen, long *controlFlags)
+- callback: void SpeechDoneProcPtr(SpeechChannel chan, long refCon)
+- callback: void SpeechSyncProcPtr(SpeechChannel chan, long refCon, OSType syncMessage)
+- callback: void SpeechErrorProcPtr(SpeechChannel chan, long refCon, OSErr theError, long bytePos)
+- callback: void SpeechPhonemeProcPtr(SpeechChannel chan, long refCon, short phonemeOpcode)
+- callback: void SpeechWordProcPtr(SpeechChannel chan, long refCon, unsigned long wordPos, unsigned short wordLen)
+- callback: void SpeechWordCFProcPtr(SpeechChannel chan, long refCon, CFStringRef aString, CFRange wordRange)
+- proto: OSErr SpeakCFString(SpeechChannel chan, CFStringRef aString, CFDictionaryRef options)
+- proto: OSErr UseSpeechDictionary(SpeechChannel chan, CFDictionaryRef speechDictionary)
+- proto: OSErr CopyPhonemesFromText(SpeechChannel chan, CFStringRef text, CFStringRef *phonemes)
+- proto: OSErr CopySpeechProperty(SpeechChannel chan, CFStringRef property, CFTypeRef *object)
+- proto: OSErr SetSpeechProperty(SpeechChannel chan, CFStringRef property, CFTypeRef object)
+- variable: "const CFStringRef kSpeechStatusProperty"
+- variable: "const CFStringRef kSpeechErrorsProperty"
+- variable: "const CFStringRef kSpeechInputModeProperty"
+- variable: "const CFStringRef kSpeechCharacterModeProperty"
+- variable: "const CFStringRef kSpeechNumberModeProperty"
+- variable: "const CFStringRef kSpeechRateProperty"
+- variable: "const CFStringRef kSpeechPitchBaseProperty"
+- variable: "const CFStringRef kSpeechPitchModProperty"
+- variable: "const CFStringRef kSpeechVolumeProperty"
+- variable: "const CFStringRef kSpeechSynthesizerInfoProperty"
+- variable: "const CFStringRef kSpeechRecentSyncProperty"
+- variable: "const CFStringRef kSpeechPhonemeSymbolsProperty"
+- variable: "const CFStringRef kSpeechCurrentVoiceProperty"
+- variable: "const CFStringRef kSpeechCommandDelimiterProperty"
+- variable: "const CFStringRef kSpeechResetProperty"
+- variable: "const CFStringRef kSpeechOutputToFileURLProperty"
+- variable: "const CFStringRef kSpeechRefConProperty"
+- variable: "const CFStringRef kSpeechTextDoneCallBack"
+- variable: "const CFStringRef kSpeechSpeechDoneCallBack"
+- variable: "const CFStringRef kSpeechSyncCallBack"
+- variable: "const CFStringRef kSpeechPhonemeCallBack"
+- variable: "const CFStringRef kSpeechErrorCFCallBack"
+- variable: "const CFStringRef kSpeechWordCFCallBack"
+- variable: "const CFStringRef kSpeechModeText"
+- variable: "const CFStringRef kSpeechModePhoneme"
+- variable: "const CFStringRef kSpeechModeNormal"
+- variable: "const CFStringRef kSpeechModeLiteral"
+- variable: "const CFStringRef kSpeechNoEndingProsody"
+- variable: "const CFStringRef kSpeechNoSpeechInterrupt"
+- variable: "const CFStringRef kSpeechPreflightThenPause"
+- variable: "const CFStringRef kSpeechStatusOutputBusy"
+- variable: "const CFStringRef kSpeechStatusOutputPaused"
+- variable: "const CFStringRef kSpeechStatusNumberOfCharactersLeft"
+- variable: "const CFStringRef kSpeechStatusPhonemeCode"
+- variable: "const CFStringRef kSpeechErrorCount"
+- variable: "const CFStringRef kSpeechErrorOldest"
+- variable: "const CFStringRef kSpeechErrorOldestCharacterOffset"
+- variable: "const CFStringRef kSpeechErrorNewest"
+- variable: "const CFStringRef kSpeechErrorNewestCharacterOffset"
+- variable: "const CFStringRef kSpeechSynthesizerInfoIdentifier"
+- variable: "const CFStringRef kSpeechSynthesizerInfoVersion"
+- variable: "const CFStringRef kSpeechPhonemeInfoOpcode"
+- variable: "const CFStringRef kSpeechPhonemeInfoSymbol"
+- variable: "const CFStringRef kSpeechPhonemeInfoExample"
+- variable: "const CFStringRef kSpeechPhonemeInfoHiliteStart"
+- variable: "const CFStringRef kSpeechPhonemeInfoHiliteEnd"
+- variable: "const CFStringRef kSpeechVoiceCreator"
+- variable: "const CFStringRef kSpeechVoiceID"
+- variable: "const CFStringRef kSpeechCommandPrefix"
+- variable: "const CFStringRef kSpeechCommandSuffix"
+- variable: "const CFStringRef kSpeechDictionaryLocaleIdentifier"
+- variable: "const CFStringRef kSpeechDictionaryModificationDate"
+- variable: "const CFStringRef kSpeechDictionaryPronunciations"
+- variable: "const CFStringRef kSpeechDictionaryAbbreviations"
+- variable: "const CFStringRef kSpeechDictionaryEntrySpelling"
+- variable: "const CFStringRef kSpeechDictionaryEntryPhonemes"
+- variable: "const CFStringRef kSpeechErrorCallbackSpokenString"
+- variable: "const CFStringRef kSpeechErrorCallbackCharacterOffset"
+- include: "CoreFoundation/CoreFoundation.h"

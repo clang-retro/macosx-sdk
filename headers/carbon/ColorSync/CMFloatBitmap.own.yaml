@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). Float bitmaps of ColorSync (10.4
+# and later).
+- typedef: {name: CMFloatBitmapFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kCMFloatBitmapFlagsNone, value: 0}
+    - {name: kCMFloatBitmapFlagsAlpha, value: 1}
+    - {name: kCMFloatBitmapFlagsAlphaPremul, value: 2}
+    - {name: kCMFloatBitmapFlagsRangeClipped, value: 4}
+- struct:
+    name: CMFloatBitmap
+    size: 92
+    members:
+    - {name: version, type: unsigned long}
+    - {name: buffers, type: "float *[16]"}
+    - {name: height, type: size_t}
+    - {name: width, type: size_t}
+    - {name: rowStride, type: ptrdiff_t}
+    - {name: colStride, type: ptrdiff_t}
+    - {name: space, type: OSType}
+    - {name: flags, type: CMFloatBitmapFlags}
+- variable: "const float[3] kCMIlluminantD50"
+- variable: "const float[3] kCMIlluminantD65"
+- proto: CMFloatBitmap CMFloatBitmapMakeChunky(float *buffer, size_t height, size_t width, OSType space)
+- proto: CMError CMConvertXYZFloatBitmap(const CMFloatBitmap *src, const float srcIlluminantXYZ[3], CMFloatBitmap *dst, const float dstIlluminantXYZ[3], CMChromaticAdaptation method, UInt32 flags)
+- proto: CMError CMConvertRGBFloatBitmap(const CMFloatBitmap *src, CMFloatBitmap *dst, UInt32 flags)
+- proto: CMError CMMatchFloatBitmap(CMWorldRef cw, const CMFloatBitmap *src, CMFloatBitmap *dst)
+- include: "stddef.h"

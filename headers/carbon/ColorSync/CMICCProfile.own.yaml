@@ -129,3 +129,13 @@
     - {name: creator, type: OSType}
     - {name: digest, type: CMProfileMD5}
     - {name: reserved, type: "char[28]"}
+- struct:
+    name: CMDateTime
+    size: 12
+    members:
+    - {name: year, type: UInt16}
+    - {name: month, type: UInt16}
+    - {name: dayOfTheMonth, type: UInt16}
+    - {name: hours, type: UInt16}
+    - {name: minutes, type: UInt16}
+    - {name: seconds, type: UInt16}

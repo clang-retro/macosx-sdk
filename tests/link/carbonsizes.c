@@ -216,6 +216,8 @@ CHECK(CMMInfoRecord, 8);
 CHECK(CMCWInfoRecord, 20);
 CHECK(CMMakeAndModel, 32);
 CHECK(CMMInfo, 888);
+CHECK(CMSearchRecord, 44);
+CHECK(CMProfileIdentifier, 146);
 #endif
 #ifdef __CMDEVICEINTEGRATION__
 CHECK(CMDeviceScope, 8);
@@ -224,12 +226,16 @@ CHECK(CMDeviceProfileInfo, 274);
 CHECK(NCMDeviceProfileInfo, 282);
 CHECK(CMDeviceProfileArray, 278);
 #endif
+#ifdef __CMFLOATBITMAP__
+CHECK(CMFloatBitmap, 92);
+#endif
 #ifdef __CMICCPROFILE__
 CHECK(CMDateTimeType, 12);
 CHECK(CMFixedXYZColor, 12);
 CHECK(CMFixedXYColor, 8);
 CHECK(CM2Header, 128);
 CHECK(CM4Header, 128);
+CHECK(CMDateTime, 12);
 #endif
 #ifdef __CMTYPES__
 CHECK(CMRGBColor, 6);
@@ -496,6 +502,10 @@ CHECK(URLCallbackInfo, 20);
 #ifdef __SPEECHRECOGNITION__
 CHECK(SRCallBackStruct, 20);
 CHECK(SRCallBackParam, 8);
+#endif
+#ifdef __SPEECHSYNTHESIS__
+CHECK(SpeechErrorInfo, 14);
+CHECK(SpeechVersionInfo, 20);
 #endif
 
 int main(void) { return 0; }
