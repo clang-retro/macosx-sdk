@@ -32,9 +32,13 @@ typedef SInt32 AEKeyword;
 
 typedef ResType DescType;
 
+typedef struct OpaqueAEDataStorageType *AEDataStorageType;
+
+typedef AEDataStorageType *AEDataStorage;
+
 struct AEDesc {
     DescType descriptorType;
-    Handle dataHandle;
+    AEDataStorage dataHandle;
 };
 
 typedef AEDesc descriptor_t;

@@ -1,0 +1,122 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: kOSAComponentType, value: "'osa '"}
+    - {name: kOSAGenericScriptingComponentSubtype, value: "'scpt'"}
+    - {name: kOSAFileType, value: "'osas'"}
+    - {name: kOSASuite, value: "'ascr'"}
+    - {name: kOSARecordedText, value: "'recd'"}
+    - {name: kOSAScriptIsModified, value: "'modi'"}
+    - {name: kOSAScriptIsTypeCompiledScript, value: "'cscr'"}
+    - {name: kOSAScriptIsTypeScriptValue, value: "'valu'"}
+    - {name: kOSAScriptIsTypeScriptContext, value: "'cntx'"}
+    - {name: kOSAScriptBestType, value: "'best'"}
+    - {name: kOSACanGetSource, value: "'gsrc'"}
+    - {name: typeOSADialectInfo, value: "'difo'"}
+    - {name: keyOSADialectName, value: "'dnam'"}
+    - {name: keyOSADialectCode, value: "'dcod'"}
+    - {name: keyOSADialectLangCode, value: "'dlcd'"}
+    - {name: keyOSADialectScriptCode, value: "'dscd'"}
+- enum:
+    values:
+    - {name: kOSAScriptResourceType, value: kOSAGenericScriptingComponentSubtype}
+    - {name: typeOSAGenericStorage, value: kOSAScriptResourceType}
+- typedef: {name: OSAError, type: ComponentResult}
+- typedef: {name: OSAID, type: unsigned long}
+- enum:
+    values:
+    - {name: kOSANullScript, value: 0}
+    - {name: kOSANullMode, value: 0}
+    - {name: kOSAModeNull, value: 0}
+- enum:
+    values:
+    - {name: kOSASupportsCompiling, value: 0x0002}
+    - {name: kOSASupportsGetSource, value: 0x0004}
+    - {name: kOSASupportsAECoercion, value: 0x0008}
+    - {name: kOSASupportsAESending, value: 0x0010}
+    - {name: kOSASupportsRecording, value: 0x0020}
+    - {name: kOSASupportsConvenience, value: 0x0040}
+    - {name: kOSASupportsDialects, value: 0x0080}
+    - {name: kOSASupportsEventHandling, value: 0x0100}
+- enum:
+    values:
+    - {name: kOSAModePreventGetSource, value: 0x00000001}
+    - {name: kOSAModeNeverInteract, value: kAENeverInteract}
+    - {name: kOSAModeCanInteract, value: kAECanInteract}
+    - {name: kOSAModeAlwaysInteract, value: kAEAlwaysInteract}
+    - {name: kOSAModeDontReconnect, value: kAEDontReconnect}
+    - {name: kOSAModeCantSwitchLayer, value: 0x00000040}
+    - {name: kOSAModeDoRecord, value: 0x00001000}
+    - {name: kOSAModeCompileIntoContext, value: 0x00000002}
+    - {name: kOSAModeAugmentContext, value: 0x00000004}
+    - {name: kOSAModeDisplayForHumans, value: 0x00000008}
+    - {name: kOSAModeDontStoreParent, value: 0x00010000}
+    - {name: kOSAModeDispatchToDirectObject, value: 0x00020000}
+    - {name: kOSAModeDontGetDataForArguments, value: 0x00040000}
+- enum:
+    values:
+    - {name: kOSAErrorNumber, value: keyErrorNumber}
+    - {name: kOSAErrorMessage, value: keyErrorString}
+    - {name: kOSAErrorBriefMessage, value: "'errb'"}
+    - {name: kOSAErrorApp, value: "'erap'"}
+    - {name: kOSAErrorPartialResult, value: "'ptlr'"}
+    - {name: kOSAErrorOffendingObject, value: "'erob'"}
+    - {name: kOSAErrorExpectedType, value: "'errt'"}
+    - {name: kOSAErrorRange, value: "'erng'"}
+    - {name: typeOSAErrorRange, value: "'erng'"}
+    - {name: keyOSASourceStart, value: "'srcs'"}
+    - {name: keyOSASourceEnd, value: "'srce'"}
+- callback: OSErr OSACreateAppleEventProcPtr(AEEventClass theAEEventClass, AEEventID theAEEventID, const AEAddressDesc *target, short returnID, long transactionID, AppleEvent *result, long refCon)
+- callback: OSErr OSASendProcPtr(const AppleEvent *theAppleEvent, AppleEvent *reply, AESendMode sendMode, AESendPriority sendPriority, long timeOutInTicks, AEIdleUPP idleProc, AEFilterUPP filterProc, long refCon)
+- callback: OSErr OSAActiveProcPtr(long refCon)
+- proto: OSAError OSALoad(ComponentInstance scriptingComponent, const AEDesc *scriptData, long modeFlags, OSAID *resultingScriptID)
+- proto: OSAError OSAStore(ComponentInstance scriptingComponent, OSAID scriptID, DescType desiredType, long modeFlags, AEDesc *resultingScriptData)
+- proto: OSAError OSAExecute(ComponentInstance scriptingComponent, OSAID compiledScriptID, OSAID contextID, long modeFlags, OSAID *resultingScriptValueID)
+- proto: OSAError OSADisplay(ComponentInstance scriptingComponent, OSAID scriptValueID, DescType desiredType, long modeFlags, AEDesc *resultingText)
+- proto: OSAError OSAScriptError(ComponentInstance scriptingComponent, OSType selector, DescType desiredType, AEDesc *resultingErrorDescription)
+- proto: OSAError OSADispose(ComponentInstance scriptingComponent, OSAID scriptID)
+- proto: OSAError OSASetScriptInfo(ComponentInstance scriptingComponent, OSAID scriptID, OSType selector, long value)
+- proto: OSAError OSAGetScriptInfo(ComponentInstance scriptingComponent, OSAID scriptID, OSType selector, long *result)
+- proto: OSAError OSASetActiveProc(ComponentInstance scriptingComponent, OSAActiveUPP activeProc, long refCon)
+- proto: OSAError OSAGetActiveProc(ComponentInstance scriptingComponent, OSAActiveUPP *activeProc, long *refCon)
+- proto: OSAError OSAScriptingComponentName(ComponentInstance scriptingComponent, AEDesc *resultingScriptingComponentName)
+- proto: OSAError OSACompile(ComponentInstance scriptingComponent, const AEDesc *sourceData, long modeFlags, OSAID *previousAndResultingScriptID)
+- proto: OSAError OSACopyID(ComponentInstance scriptingComponent, OSAID fromID, OSAID *toID)
+- proto: OSAError OSAGetSource(ComponentInstance scriptingComponent, OSAID scriptID, DescType desiredType, AEDesc *resultingSourceData)
+- proto: OSAError OSACoerceFromDesc(ComponentInstance scriptingComponent, const AEDesc *scriptData, long modeFlags, OSAID *resultingScriptID)
+- proto: OSAError OSACoerceToDesc(ComponentInstance scriptingComponent, OSAID scriptID, DescType desiredType, long modeFlags, AEDesc *result)
+- proto: OSAError OSASetSendProc(ComponentInstance scriptingComponent, OSASendUPP sendProc, long refCon)
+- proto: OSAError OSAGetSendProc(ComponentInstance scriptingComponent, OSASendUPP *sendProc, long *refCon)
+- proto: OSAError OSASetCreateProc(ComponentInstance scriptingComponent, OSACreateAppleEventUPP createProc, long refCon)
+- proto: OSAError OSAGetCreateProc(ComponentInstance scriptingComponent, OSACreateAppleEventUPP *createProc, long *refCon)
+- proto: OSAError OSASetDefaultTarget(ComponentInstance scriptingComponent, const AEAddressDesc *target)
+- proto: OSAError OSAStartRecording(ComponentInstance scriptingComponent, OSAID *compiledScriptToModifyID)
+- proto: OSAError OSAStopRecording(ComponentInstance scriptingComponent, OSAID compiledScriptID)
+- proto: OSAError OSALoadExecute(ComponentInstance scriptingComponent, const AEDesc *scriptData, OSAID contextID, long modeFlags, OSAID *resultingScriptValueID)
+- proto: OSAError OSACompileExecute(ComponentInstance scriptingComponent, const AEDesc *sourceData, OSAID contextID, long modeFlags, OSAID *resultingScriptValueID)
+- proto: OSAError OSADoScript(ComponentInstance scriptingComponent, const AEDesc *sourceData, OSAID contextID, DescType desiredType, long modeFlags, AEDesc *resultingText)
+- proto: OSAError OSASetCurrentDialect(ComponentInstance scriptingComponent, short dialectCode)
+- proto: OSAError OSAGetCurrentDialect(ComponentInstance scriptingComponent, short *resultingDialectCode)
+- proto: OSAError OSAAvailableDialects(ComponentInstance scriptingComponent, AEDesc *resultingDialectInfo)
+- proto: OSAError OSAGetDialectInfo(ComponentInstance scriptingComponent, short dialectCode, OSType selector, AEDesc *resultingDialectInfo)
+- proto: OSAError OSAAvailableDialectCodeList(ComponentInstance scriptingComponent, AEDesc *resultingDialectCodeList)
+- proto: OSAError OSASetResumeDispatchProc(ComponentInstance scriptingComponent, AEEventHandlerUPP resumeDispatchProc, long refCon)
+- proto: OSAError OSAGetResumeDispatchProc(ComponentInstance scriptingComponent, AEEventHandlerUPP *resumeDispatchProc, long *refCon)
+- proto: OSAError OSAExecuteEvent(ComponentInstance scriptingComponent, const AppleEvent *theAppleEvent, OSAID contextID, long modeFlags, OSAID *resultingScriptValueID)
+- proto: OSAError OSADoEvent(ComponentInstance scriptingComponent, const AppleEvent *theAppleEvent, OSAID contextID, long modeFlags, AppleEvent *reply)
+- proto: OSAError OSAMakeContext(ComponentInstance scriptingComponent, const AEDesc *contextName, OSAID parentContext, OSAID *resultingContextID)
+- proto: OSAError OSAGetHandler(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, const AEDesc *handlerName, OSAID *resultingCompiledScriptID)
+- proto: OSAError OSASetHandler(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, const AEDesc *handlerName, OSAID compiledScriptID)
+- proto: OSAError OSAGetHandlerNames(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, AEDescList *resultingHandlerNames)
+- proto: OSAError OSAGetProperty(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, const AEDesc *variableName, OSAID *resultingScriptValueID)
+- proto: OSAError OSASetProperty(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, const AEDesc *variableName, OSAID scriptValueID)
+- proto: OSAError OSAGetPropertyNames(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, AEDescList *resultingPropertyNames)
+- proto: OSAError OSAGetAppTerminology(ComponentInstance scriptingComponent, long modeFlags, FSSpec *fileSpec, short terminologyID, Boolean *didLaunch, AEDesc *terminologyList)
+- proto: OSAError OSAGetSysTerminology(ComponentInstance scriptingComponent, long modeFlags, short terminologyID, AEDesc *terminologyList)
+- proto: OSAError OSACopyScriptingDefinition(const FSRef *ref, SInt32 modeFlags, CFDataRef *sdef)
+- proto: OSAError OSALoadFile(ComponentInstance scriptingComponent, const FSRef *scriptFile, Boolean *storable, SInt32 modeFlags, OSAID *resultingScriptID)
+- proto: OSAError OSAStoreFile(ComponentInstance scriptingComponent, OSAID scriptID, DescType desiredType, SInt32 modeFlags, const FSRef *scriptFile)
+- proto: OSAError OSALoadExecuteFile(ComponentInstance scriptingComponent, const FSRef *scriptFile, OSAID contextID, SInt32 modeFlags, OSAID *resultingScriptValueID)
+- proto: OSAError OSADoScriptFile(ComponentInstance scriptingComponent, const FSRef *scriptFile, OSAID contextID, DescType desiredType, SInt32 modeFlags, AEDesc *resultingText)
