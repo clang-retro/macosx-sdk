@@ -224,3 +224,6 @@ APPKIT_EXTERN void NSRegisterServicesProvider(id provider, NSString *name);
 APPKIT_EXTERN void NSUnregisterServicesProvider(NSString *name);
 APPKIT_EXTERN BOOL NSShowsServicesMenuItem(NSString *itemName);
 APPKIT_EXTERN int NSSetShowsServicesMenuItem(NSString *itemName, BOOL enabled);
+
+/* Start Cocoa in a Carbon application (10.2). Return YES on success. */
+APPKIT_EXTERN BOOL NSApplicationLoad(void) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;

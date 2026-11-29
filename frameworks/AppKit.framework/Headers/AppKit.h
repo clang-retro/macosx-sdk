@@ -184,3 +184,4 @@
 #import <AppKit/NSDocumentScripting.h>
 #import <AppKit/NSWindowScripting.h>
 #import <AppKit/NSTextStorageScripting.h>
+#import <AppKit/NSErrors.h>

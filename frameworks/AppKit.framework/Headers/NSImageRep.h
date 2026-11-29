@@ -32,3 +32,6 @@
 - (void)setPixelsHigh:(int)anInt;
 - (int)pixelsHigh;
 @end
+
+/* Posted when the registry of image representation classes changes. */
+APPKIT_EXTERN NSString *NSImageRepRegistryDidChangeNotification;

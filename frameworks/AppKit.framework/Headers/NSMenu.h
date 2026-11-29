@@ -39,3 +39,12 @@
 - (id)delegate;
 + (void)popUpContextMenu:(NSMenu *)menu withEvent:(NSEvent *)event forView:(NSView *)view;
 @end
+
+/* The notifications of a menu. */
+APPKIT_EXTERN NSString *NSMenuWillSendActionNotification;
+APPKIT_EXTERN NSString *NSMenuDidSendActionNotification;
+APPKIT_EXTERN NSString *NSMenuDidAddItemNotification;
+APPKIT_EXTERN NSString *NSMenuDidRemoveItemNotification;
+APPKIT_EXTERN NSString *NSMenuDidChangeItemNotification;
+APPKIT_EXTERN NSString *NSMenuDidBeginTrackingNotification AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+APPKIT_EXTERN NSString *NSMenuDidEndTrackingNotification AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;

@@ -25,6 +25,9 @@ APPKIT_EXTERN NSString *NSHTMLPboardType;
 APPKIT_EXTERN NSString *NSPICTPboardType;
 APPKIT_EXTERN NSString *NSURLPboardType;
 APPKIT_EXTERN NSString *NSPDFPboardType;
+APPKIT_EXTERN NSString *NSVCardPboardType;
+APPKIT_EXTERN NSString *NSFilesPromisePboardType AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+APPKIT_EXTERN NSString *NSInkTextPboardType AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 /* The names of the standard pasteboards. */
 APPKIT_EXTERN NSString *NSGeneralPboard;
@@ -55,3 +58,10 @@ APPKIT_EXTERN NSString *NSDragPboard;
 - (BOOL)setString:(NSString *)string forType:(NSString *)dataType;
 - (NSString *)stringForType:(NSString *)dataType;
 @end
+
+/* The pasteboard types for the contents and the names of files of a
+   file type, and back. */
+APPKIT_EXTERN NSString *NSCreateFilenamePboardType(NSString *fileType);
+APPKIT_EXTERN NSString *NSCreateFileContentsPboardType(NSString *fileType);
+APPKIT_EXTERN NSString *NSGetFileType(NSString *pboardType);
+APPKIT_EXTERN NSArray *NSGetFileTypes(NSArray *pboardTypes);
