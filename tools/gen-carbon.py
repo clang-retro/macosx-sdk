@@ -46,6 +46,9 @@ UMBRELLA = {
     "SpeechSynthesis": "ApplicationServices",
     "HIToolbox": "Carbon",
     "NavigationServices": "Carbon",
+    "CommonPanels": "Carbon",
+    "SecurityHI": "Carbon",
+    "Help": "Carbon",
 }
 
 # The frameworks that moved from ApplicationServices to Core Services in

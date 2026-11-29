@@ -65,7 +65,7 @@ LAYOUT = {
     "TimeMgr": {"CarbonCore": "Timer"},
     "ToolboxUtil": {"CarbonCore": "ToolUtils"},
     "UnicodeConverter": {"CarbonCore": "UnicodeConverter"},
-    "Keychain": {"OSServices": "KeychainCore"},
+    "Keychain": {"OSServices": "KeychainCore", "SecurityHI": "KeychainHI"},
     "OpenTransport": {"OSServices": "OpenTransport"},
     "OpenTransportProviders": {"OSServices": "OpenTransportProviders"},
     "Power": {"OSServices": "Power"},
@@ -95,6 +95,7 @@ LAYOUT = {
     "ContextualMenus": {"HIToolbox": "ContextualMenu"},
     "TextServices": {"HIToolbox": "TextServices"},
     "Navigation": {"NavigationServices": "Navigation"},
+    "URLAccess": {"SecurityHI": "URLAccess"},
 }
 
 # The keys of a function or a callback that Mac OS X uses.

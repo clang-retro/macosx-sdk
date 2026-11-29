@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: kAHInternalErr, value: -10790}
+    - {name: kAHInternetConfigPrefErr, value: -10791}
+- typedef: {name: AHTOCType, type: SInt16}
+- enum:
+    values:
+    - {name: kAHInternalHelpTOC, value: 0}
+    - {name: kAHApplicationHelpTOC, value: 1}
+- proto: OSStatus AHSearch(CFStringRef bookname, CFStringRef query)
+- proto: OSStatus AHGotoMainTOC(AHTOCType toctype)
+- proto: OSStatus AHGotoPage(CFStringRef bookname, CFStringRef path, CFStringRef anchor)
+- proto: OSStatus AHLookupAnchor(CFStringRef bookname, CFStringRef anchor)
+- proto: OSStatus AHRegisterHelpBook(const FSRef *appBundleRef)

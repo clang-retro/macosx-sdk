@@ -1,0 +1,72 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: kHICommandShowHideFontPanel, value: "'shfp'"}
+- enum:
+    values:
+    - {name: kEventClassFont, value: "'font'"}
+- enum:
+    values:
+    - {name: kEventFontPanelClosed, value: 1}
+    - {name: kEventFontSelection, value: 2}
+- enum:
+    values:
+    - {name: kEventParamATSUFontID, value: "'auid'"}
+    - {name: kEventParamATSUFontSize, value: "'ausz'"}
+    - {name: kEventParamFMFontFamily, value: "'fmfm'"}
+    - {name: kEventParamFMFontStyle, value: "'fmst'"}
+    - {name: kEventParamFMFontSize, value: "'fmsz'"}
+    - {name: kEventParamFontColor, value: "'fclr'"}
+    - {name: kEventParamDictionary, value: "'dict'"}
+- enum:
+    values:
+    - {name: fontPanelShowErr, value: -8880}
+    - {name: fontPanelSelectionStyleErr, value: -8881}
+    - {name: fontPanelFontSelectionQDStyleVersionErr, value: -8882}
+- enum:
+    values:
+    - {name: kFontSelectionATSUIType, value: "'astl'"}
+    - {name: kFontSelectionQDType, value: "'qstl'"}
+- enum:
+    values:
+    - {name: kFontSelectionQDStyleVersionZero, value: 0}
+- struct:
+    name: FontSelectionQDStyle
+    members:
+    - {name: version, type: UInt32}
+    - {name: instance, type: FMFontFamilyInstance}
+    - {name: size, type: FMFontSize}
+    - {name: hasColor, type: Boolean}
+    - {name: reserved, type: UInt8}
+    - {name: color, type: RGBColor}
+    size: 18
+- typedef: {name: FontSelectionQDStylePtr, type: FontSelectionQDStyle *}
+- proto: Boolean FPIsFontPanelVisible(void)
+- proto: OSStatus FPShowHideFontPanel(void)
+- proto: OSStatus SetFontInfoForSelection(OSType iStyleType, UInt32 iNumStyles, void *iStyles, HIObjectRef iFPEventTarget)
+- variable: const CFStringRef kFontPanelATSUFontIDKey
+- variable: const CFStringRef kFontPanelVariationAxesKey
+- variable: const CFStringRef kFontPanelVariationValuesKey
+- variable: const CFStringRef kFontPanelFeatureTypesKey
+- variable: const CFStringRef kFontPanelFeatureSelectorsKey
+- variable: const CFStringRef kFontPanelAttributesKey
+- variable: const CFStringRef kFontPanelAttributeTagsKey
+- variable: const CFStringRef kFontPanelAttributeSizesKey
+- variable: const CFStringRef kFontPanelAttributeValuesKey
+- typedef: {name: FCFontDescriptorRef, type: struct OpaqueFCFontDescriptorRef *}
+- variable: const CFStringRef kFCFontFamilyAttribute
+- variable: const CFStringRef kFCFontNameAttribute
+- variable: const CFStringRef kFCFontFaceAttribute
+- variable: const CFStringRef kFCFontSizeAttribute
+- variable: const CFStringRef kFCFontVisibleNameAttribute
+- variable: const CFStringRef kFCFontCGColorAttribute
+- proto: CFArrayRef FCCopyCollectionNames(void)
+- proto: CFArrayRef FCCopyFontDescriptorsInCollection(CFStringRef iCollection)
+- proto: OSStatus FCAddCollection(CFStringRef iCollection, UInt32 iCollectionOptions)
+- proto: OSStatus FCRemoveCollection(CFStringRef iCollection)
+- proto: OSStatus FCAddFontDescriptorToCollection(FCFontDescriptorRef iDescriptor, CFStringRef iCollection)
+- proto: OSStatus FCRemoveFontDescriptorFromCollection(FCFontDescriptorRef iDescriptor, CFStringRef iCollection)
+- proto: FCFontDescriptorRef FCFontDescriptorCreateWithFontAttributes(CFDictionaryRef iAttributes)
+- proto: FCFontDescriptorRef FCFontDescriptorCreateWithName(CFStringRef iFontName, float iSize)
