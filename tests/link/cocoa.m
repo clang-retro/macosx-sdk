@@ -105,8 +105,22 @@ SIZE(NSStatusItem, 28);
 SIZE(NSHelpManager, 16);
 SIZE(NSWorkspace, 20);
 SIZE(NSFileWrapper, 40);
+SIZE(NSWindowController, 44);
+SIZE(NSDocument, 60);
+SIZE(NSDocumentController, 28);
+SIZE(NSToolbar, 84);
+SIZE(NSToolbarItem, 104);
+SIZE(NSController, 44);
+SIZE(NSObjectController, 84);
+SIZE(NSArrayController, 132);
+SIZE(NSTreeController, 132);
+SIZE(NSUserDefaultsController, 64);
+SIZE(NSNib, 28);
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 SIZE(NSGradient, 28);
+SIZE(NSToolbarItemGroup, 112);
+SIZE(NSTreeNode, 28);
+SIZE(NSDictionaryController, 164);
 #endif
 
 /* A view with an instance variable of its own, after those of NSView. */
@@ -313,6 +327,34 @@ int main(void) {
       [[[[NSGradient alloc] initWithStartingColor:[NSColor whiteColor] endingColor:[NSColor blackColor]] autorelease] drawInRect:NSMakeRect(0, 0, 8, 8) angle:90];
 #endif
       [fw release]; [sh release];
+    }
+    {
+      /* A document with a window controller, and a toolbar. */
+      NSDocument *doc = [[NSDocument alloc] init];
+      NSWindowController *wc = [[NSWindowController alloc] initWithWindow:win];
+      NSToolbar *bar = [[NSToolbar alloc] initWithIdentifier:@"t"];
+      NSToolbarItem *ti = [[NSToolbarItem alloc] initWithItemIdentifier:NSToolbarSpaceItemIdentifier];
+      [doc addWindowController:wc];
+      [doc updateChangeCount:NSChangeDone];
+      if ([[doc windowControllers] count] != 1 || ![doc isDocumentEdited]) fails++;
+      [doc updateChangeCount:NSChangeCleared];
+      [doc removeWindowController:wc];
+      [bar setDisplayMode:NSToolbarDisplayModeIconOnly];
+      [ti setLabel:@"l"];
+      (void)[[NSDocumentController sharedDocumentController] documents];
+      [ti release]; [bar release]; [wc release]; [doc release];
+    }
+    {
+      /* The bindings controllers. */
+      NSArrayController *ac = [[NSArrayController alloc] initWithContent:[NSMutableArray array]];
+      NSObjectController *oc = [[NSObjectController alloc] initWithContent:ac];
+      [ac addObject:@"a"];
+      if ([[ac arrangedObjects] count] != 1 || [oc content] != ac) fails++;
+      [b bind:NSTitleBinding toObject:ac withKeyPath:@"selection.description" options:nil];
+      [b unbind:NSTitleBinding];
+      (void)[[NSUserDefaultsController sharedUserDefaultsController] values];
+      (void)NSIsControllerMarker(NSNoSelectionMarker);
+      [oc release]; [ac release];
     }
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }

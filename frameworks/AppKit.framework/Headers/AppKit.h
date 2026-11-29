@@ -9,7 +9,7 @@
  * pasteboard, drag and drop, input methods, fonts, the controls and
  * their cells, the text system, the table, outline and browser views,
  * the standard panels, printing, paths and shadows, the workspace,
- * sounds and the status bar.
+ * sounds, the status bar, documents, toolbars and the Cocoa bindings.
  */
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
@@ -129,3 +129,18 @@
 #import <AppKit/NSHelpManager.h>
 #import <AppKit/NSWorkspace.h>
 #import <AppKit/NSFileWrapper.h>
+#import <AppKit/NSWindowController.h>
+#import <AppKit/NSDocument.h>
+#import <AppKit/NSDocumentController.h>
+#import <AppKit/NSToolbar.h>
+#import <AppKit/NSToolbarItem.h>
+#import <AppKit/NSToolbarItemGroup.h>
+#import <AppKit/NSKeyValueBinding.h>
+#import <AppKit/NSController.h>
+#import <AppKit/NSObjectController.h>
+#import <AppKit/NSArrayController.h>
+#import <AppKit/NSTreeController.h>
+#import <AppKit/NSTreeNode.h>
+#import <AppKit/NSUserDefaultsController.h>
+#import <AppKit/NSDictionaryController.h>
+#import <AppKit/NSNib.h>
