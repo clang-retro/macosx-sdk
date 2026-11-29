@@ -58339,6 +58339,7 @@ T __XGConnectionGetMIMEHeaderFromData
 T __XGConnectionGetRangeOfMIMEHeadersFromData
 end
 library /System/Library/Frameworks/vecLib.framework/Versions/A/vecLib
+note reexports: read from the load commands of vecLib on a 10.4 system
 current-version 176.0.0
 compatibility-version 1.0.0
 twolevel yes
@@ -58346,6 +58347,10 @@ sub-library libvMisc
 sub-library libBLAS
 sub-library libLAPACK
 sub-library libvDSP
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
 T _InitMachOLib
 end
 library /usr/lib/libBSDPClient.A.dylib

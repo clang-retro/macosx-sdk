@@ -50274,6 +50274,7 @@ D _WebViewProgressFinishedNotification
 D _WebViewProgressStartedNotification
 end
 library /System/Library/Frameworks/vecLib.framework/Versions/A/vecLib
+note reexports: the load commands of vecLib on 10.4 (the 10.3 media were not read for them)
 current-version 150.0.0
 compatibility-version 1.0.0
 twolevel yes
@@ -50281,6 +50282,10 @@ sub-library libvMisc
 sub-library libBLAS
 sub-library libLAPACK
 sub-library libvDSP
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
 T _InitMachOLib
 end
 library /usr/lib/libBSDPClient.A.dylib

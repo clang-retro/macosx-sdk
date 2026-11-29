@@ -45,6 +45,11 @@ for release in "$@"; do
     build "$arch" "$release" carbonsizes "$here/link/carbonsizes.c" -framework Carbon
     build "$arch" "$release" carbonui "$here/link/carbonui.c" -framework Carbon \
       -framework CoreFoundation
+    build "$arch" "$release" veclib "$here/link/accelerate.c" -framework vecLib
+    case $release in
+    10.0|10.1|10.2) ;;
+    *) build "$arch" "$release" accelerate "$here/link/accelerate.c" -framework Accelerate ;;
+    esac
     case $release in
     10.4|10.5)
       build "$arch" "$release" cocoa "$here/link/cocoa.m" -framework Cocoa -framework ApplicationServices \

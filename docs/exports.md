@@ -47,6 +47,11 @@ the releases came from these sources:
 | 10.4 | An installed system (10.4, PowerPC). |
 | 10.5 | An installed system (10.5.4, PowerPC and Intel). |
 
+The extraction did not find the libraries that vecLib.framework of
+10.3 and 10.4 loads. The load commands were read on a 10.4 system, and
+the `reexport` lines of vecLib were added by hand. The `note` line of
+the block says so.
+
 `tools/derive-exports.py` completes the files:
 
 - `fill PREV CUR NEXT` adds to a release a library that the previous
