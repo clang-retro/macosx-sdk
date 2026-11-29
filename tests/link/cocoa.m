@@ -123,11 +123,25 @@ SIZE(NSPICTImageRep, 48);
 SIZE(NSCIImageRep, 32);
 SIZE(NSAnimation, 76);
 SIZE(NSViewAnimation, 120);
+SIZE(NSTokenFieldCell, 128);
+SIZE(NSTokenField, 120);
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 SIZE(NSGradient, 32);
 SIZE(NSToolbarItemGroup, 84);
 SIZE(NSTreeNode, 32);
 SIZE(NSDictionaryController, 184);
+SIZE(NSViewController, 52);
+SIZE(NSDockTile, 60);
+SIZE(NSTrackingArea, 40);
+SIZE(NSAnimationContext, 32);
+SIZE(NSCollectionViewItem, 68);
+SIZE(NSCollectionView, 272);
+SIZE(NSPathComponentCell, 76);
+SIZE(NSPathCell, 104);
+SIZE(NSPathControl, 112);
+SIZE(NSRuleEditor, 204);
+SIZE(NSPredicateEditor, 240);
+SIZE(NSPredicateEditorRowTemplate, 36);
 #endif
 
 /* A view with an instance variable of its own, after those of NSView. */
@@ -379,6 +393,35 @@ int main(void) {
       NSDisableScreenUpdates();
       NSEnableScreenUpdates();
       [cr release]; [an release]; [gv release]; [pf release];
+    }
+    {
+      /* A token field, and the views and controllers of 10.5. */
+      NSTokenField *tf = [[NSTokenField alloc] initWithFrame:NSMakeRect(0, 0, 64, 16)];
+      [tf setTokenStyle:NSRoundedTokenStyle];
+      [tf setCompletionDelay:0.5];
+      if ([tf tokenStyle] != NSRoundedTokenStyle) fails++;
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+      {
+        NSViewController *vc = [[NSViewController alloc] initWithNibName:nil bundle:nil];
+        NSTrackingArea *ta = [[NSTrackingArea alloc] initWithRect:NSMakeRect(0, 0, 8, 8)
+            options:NSTrackingMouseEnteredAndExited | NSTrackingActiveAlways owner:view userInfo:nil];
+        NSPathControl *pc = [[NSPathControl alloc] initWithFrame:NSMakeRect(0, 0, 64, 16)];
+        NSCollectionView *cv = [[NSCollectionView alloc] initWithFrame:NSMakeRect(0, 0, 64, 64)];
+        NSPredicateEditor *pe = [[NSPredicateEditor alloc] initWithFrame:NSMakeRect(0, 0, 64, 64)];
+        [vc setView:view];
+        [view addTrackingArea:ta];
+        if ([[view trackingAreas] count] != 1 || [ta options] != (NSTrackingMouseEnteredAndExited | NSTrackingActiveAlways)) fails++;
+        [view removeTrackingArea:ta];
+        [pc setPathStyle:NSPathStyleStandard];
+        [pc setURL:[NSURL fileURLWithPath:@"/tmp"]];
+        [cv setMaxNumberOfRows:1];
+        [pe setNestingMode:NSRuleEditorNestingModeSimple];
+        [[NSAnimationContext currentContext] setDuration:0.1];
+        [[NSApp dockTile] setBadgeLabel:nil];
+        [pe release]; [cv release]; [pc release]; [ta release]; [vc release];
+      }
+#endif
+      [tf release];
     }
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }

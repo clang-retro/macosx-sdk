@@ -7,7 +7,7 @@
 #import <AppKit/NSGraphics.h>
 #import <Foundation/NSGeometry.h>
 
-@class NSWindow, NSImage, NSPasteboard, NSEvent, NSArray, NSCursor;
+@class NSWindow, NSImage, NSPasteboard, NSEvent, NSArray, NSCursor, NSTrackingArea;
 
 /* The flags of -setAutoresizingMask:. */
 enum {
@@ -124,6 +124,10 @@ typedef int NSToolTipTag;
 - (void)removeTrackingRect:(NSTrackingRectTag)tag;
 - (void)setToolTip:(NSString *)string;
 - (NSString *)toolTip;
+- (void)addTrackingArea:(NSTrackingArea *)trackingArea AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (void)removeTrackingArea:(NSTrackingArea *)trackingArea AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (NSArray *)trackingAreas AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (void)updateTrackingAreas AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 @end
 
 /* Drags that start in a view. */
