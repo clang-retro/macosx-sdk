@@ -8,7 +8,8 @@
  * windows, views, events, menus, cursors, images, colors, the
  * pasteboard, drag and drop, input methods, fonts, the controls and
  * their cells, the text system, the table, outline and browser views,
- * the standard panels and printing.
+ * the standard panels, printing, paths and shadows, the workspace,
+ * sounds and the status bar.
  */
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
@@ -116,3 +117,15 @@
 #import <AppKit/NSPrintPanel.h>
 #import <AppKit/NSPageLayout.h>
 #import <AppKit/NSDrawer.h>
+#import <AppKit/NSBezierPath.h>
+#import <AppKit/NSAffineTransform.h>
+#import <AppKit/NSShadow.h>
+#import <AppKit/NSColorList.h>
+#import <AppKit/NSColorSpace.h>
+#import <AppKit/NSGradient.h>
+#import <AppKit/NSSound.h>
+#import <AppKit/NSStatusBar.h>
+#import <AppKit/NSStatusItem.h>
+#import <AppKit/NSHelpManager.h>
+#import <AppKit/NSWorkspace.h>
+#import <AppKit/NSFileWrapper.h>
