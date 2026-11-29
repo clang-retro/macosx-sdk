@@ -741,6 +741,34 @@ it. The SDK does not have the Carbon view interface
 (`AudioUnitCarbonView.h`) or the version 1 interface. The headers do not
 declare the properties of the individual Apple units.
 
+## AudioToolbox
+
+`frameworks/AudioToolbox.framework/Headers` holds the AudioToolbox
+headers. They were written for this SDK from the published Audio Toolbox
+documentation.
+
+| Header | Contents |
+| --- | --- |
+| `AudioToolbox.h` | The umbrella header, `CAShow` and the sound bank name functions. |
+| `AUGraph.h` | The audio unit graph: nodes, connections and input callbacks. |
+| `AudioConverter.h` | The audio converter. |
+| `AudioFile.h` | The audio file functions, markers, regions and the global information. |
+| `AudioFileStream.h` | The audio file stream parser (10.5 and later). |
+| `AudioFormat.h` | The audio format and channel layout information (10.3 and later). |
+| `AudioQueue.h` | The audio queue (10.5 and later). |
+| `AudioServices.h` | The System Sound Services and the Audio Hardware Services (10.5 and later). |
+| `AudioUnitUtilities.h` | The parameter and event listeners of audio units. |
+| `AUMIDIController.h` | The MIDI controller of audio units. |
+| `CoreAudioClock.h` | The Core Audio clock (10.4 and later). |
+| `DefaultAudioOutput.h` | Open the default and the system sound output units. |
+| `ExtendedAudioFile.h` | The extended audio file (10.4 and later). |
+| `MusicPlayer.h` | The music player, sequences, tracks, events and event iterators. |
+
+Each function has the availability of the first release that exports
+it. The SDK does not have `AudioFileComponent.h` (the interface of audio
+file plug-ins) or `CAFFile.h`. The headers do not declare the render
+notification functions of the version 1 Audio Unit interface.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or
