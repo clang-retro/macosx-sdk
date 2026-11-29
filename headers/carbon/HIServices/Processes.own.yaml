@@ -1,0 +1,150 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CoreFoundation.h
+- include: sys/types.h
+- enum:
+    values:
+    - {name: kNoProcess, value: 0}
+    - {name: kSystemProcess, value: 1}
+    - {name: kCurrentProcess, value: 2}
+- typedef: {name: LaunchFlags, type: unsigned short}
+- enum:
+    values:
+    - {name: launchContinue, value: 0x4000}
+    - {name: launchNoFileFlags, value: 0x0800}
+    - {name: launchUseMinimum, value: 0x0400}
+    - {name: launchDontSwitch, value: 0x0200}
+    - {name: launchAllow24Bit, value: 0x0100}
+    - {name: launchInhibitDaemon, value: 0x0080}
+- struct:
+    name: AppParameters
+    members:
+    - name: theMsgEvent
+      struct:
+      - {name: what, type: UInt16}
+      - {name: message, type: UInt32}
+      - {name: when, type: UInt32}
+      - {name: where, type: Point}
+      - {name: modifiers, type: UInt16}
+    - {name: eventRefCon, type: UInt32}
+    - {name: messageLength, type: UInt32}
+- typedef: {name: AppParametersPtr, type: AppParameters*}
+- struct:
+    name: LaunchParamBlockRec
+    size: 44
+    members:
+    - {name: reserved1, type: UInt32}
+    - {name: reserved2, type: UInt16}
+    - {name: launchBlockID, type: UInt16}
+    - {name: launchEPBLength, type: UInt32}
+    - {name: launchFileFlags, type: UInt16}
+    - {name: launchControlFlags, type: LaunchFlags}
+    - {name: launchAppSpec, type: FSSpecPtr}
+    - {name: launchProcessSN, type: ProcessSerialNumber}
+    - {name: launchPreferredSize, type: UInt32}
+    - {name: launchMinimumSize, type: UInt32}
+    - {name: launchAvailableSize, type: UInt32}
+    - {name: launchAppParameters, type: AppParametersPtr}
+- typedef: {name: LaunchPBPtr, type: LaunchParamBlockRec*}
+- enum:
+    values:
+    - {name: extendedBlock, value: 0x4C43}
+- enum:
+    values:
+    - {name: extendedBlockLen, value: sizeof(LaunchParamBlockRec) - 12}
+- enum:
+    values:
+    - {name: modeReserved, value: 0x01000000}
+    - {name: modeControlPanel, value: 0x00080000}
+    - {name: modeLaunchDontSwitch, value: 0x00040000}
+    - {name: modeDeskAccessory, value: 0x00020000}
+    - {name: modeMultiLaunch, value: 0x00010000}
+    - {name: modeNeedSuspendResume, value: 0x00004000}
+    - {name: modeCanBackground, value: 0x00001000}
+    - {name: modeDoesActivateOnFGSwitch, value: 0x00000800}
+    - {name: modeOnlyBackground, value: 0x00000400}
+    - {name: modeGetFrontClicks, value: 0x00000200}
+    - {name: modeGetAppDiedMsg, value: 0x00000100}
+    - {name: mode32BitCompatible, value: 0x00000080}
+    - {name: modeHighLevelEventAware, value: 0x00000040}
+    - {name: modeLocalAndRemoteHLEvents, value: 0x00000020}
+    - {name: modeStationeryAware, value: 0x00000010}
+    - {name: modeUseTextEditServices, value: 0x00000008}
+    - {name: modeDisplayManagerAware, value: 0x00000004}
+- struct:
+    name: ProcessInfoRec
+    size: 60
+    members:
+    - {name: processInfoLength, type: UInt32}
+    - {name: processName, type: StringPtr}
+    - {name: processNumber, type: ProcessSerialNumber}
+    - {name: processType, type: UInt32}
+    - {name: processSignature, type: OSType}
+    - {name: processMode, type: UInt32}
+    - {name: processLocation, type: Ptr}
+    - {name: processSize, type: UInt32}
+    - {name: processFreeMem, type: UInt32}
+    - {name: processLauncher, type: ProcessSerialNumber}
+    - {name: processLaunchDate, type: UInt32}
+    - {name: processActiveTime, type: UInt32}
+    - {name: processAppSpec, type: FSSpecPtr}
+- typedef: {name: ProcessInfoRecPtr, type: ProcessInfoRec*}
+- struct:
+    name: ProcessInfoExtendedRec
+    size: 68
+    members:
+    - {name: processInfoLength, type: UInt32}
+    - {name: processName, type: StringPtr}
+    - {name: processNumber, type: ProcessSerialNumber}
+    - {name: processType, type: UInt32}
+    - {name: processSignature, type: OSType}
+    - {name: processMode, type: UInt32}
+    - {name: processLocation, type: Ptr}
+    - {name: processSize, type: UInt32}
+    - {name: processFreeMem, type: UInt32}
+    - {name: processLauncher, type: ProcessSerialNumber}
+    - {name: processLaunchDate, type: UInt32}
+    - {name: processActiveTime, type: UInt32}
+    - {name: processAppSpec, type: FSSpecPtr}
+    - {name: processTempMemTotal, type: UInt32}
+    - {name: processPurgeableTempMemTotal, type: UInt32}
+- typedef: {name: ProcessInfoExtendedRecPtr, type: ProcessInfoExtendedRec*}
+- struct:
+    name: SizeResourceRec
+    size: 10
+    members:
+    - {name: flags, type: UInt16}
+    - {name: preferredHeapSize, type: UInt32}
+    - {name: minimumHeapSize, type: UInt32}
+- typedef: {name: SizeResourceRecPtr, type: SizeResourceRec*}
+- typedef: {name: SizeResourceRecHandle, type: SizeResourceRecPtr*}
+- typedef: {name: ProcessApplicationTransformState, type: UInt32}
+- enum:
+    values:
+    - {name: kProcessTransformToForegroundApplication, value: 1}
+- enum:
+    values:
+    - {name: kSetFrontProcessFrontWindowOnly, value: 1 << 0}
+- enum:
+    values:
+    - {name: kProcessDictionaryIncludeAllInformationMask, value: (long)0xFFFFFFFF}
+- proto: OSErr LaunchApplication(LaunchPBPtr LaunchParams)
+- proto: OSErr GetCurrentProcess(ProcessSerialNumber *PSN)
+- proto: OSErr GetFrontProcess(ProcessSerialNumber *PSN)
+- proto: OSErr GetNextProcess(ProcessSerialNumber *PSN)
+- proto: OSErr GetProcessInformation(const ProcessSerialNumber *PSN, ProcessInfoRec *info)
+- proto: CFDictionaryRef ProcessInformationCopyDictionary(const ProcessSerialNumber *PSN, UInt32 infoToReturn)
+- proto: OSErr SetFrontProcess(const ProcessSerialNumber *PSN)
+- proto: OSStatus SetFrontProcessWithOptions(const ProcessSerialNumber *inProcess, OptionBits inOptions)
+- proto: OSErr WakeUpProcess(const ProcessSerialNumber *PSN)
+- proto: OSErr SameProcess(const ProcessSerialNumber *PSN1, const ProcessSerialNumber *PSN2, Boolean *result)
+- proto: void ExitToShell(void)
+- proto: OSErr KillProcess(const ProcessSerialNumber *inProcess)
+- proto: OSStatus GetProcessBundleLocation(const ProcessSerialNumber *psn, FSRef *location)
+- proto: OSStatus CopyProcessName(const ProcessSerialNumber *psn, CFStringRef *name)
+- proto: OSStatus GetProcessPID(const ProcessSerialNumber *psn, pid_t *pid)
+- proto: OSStatus GetProcessForPID(pid_t pid, ProcessSerialNumber *psn)
+- proto: Boolean IsProcessVisible(const ProcessSerialNumber *psn)
+- proto: OSErr ShowHideProcess(const ProcessSerialNumber *psn, Boolean visible)
+- proto: OSStatus TransformProcessType(const ProcessSerialNumber *psn, ProcessApplicationTransformState transformState)

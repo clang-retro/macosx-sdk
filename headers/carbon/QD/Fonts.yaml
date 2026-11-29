@@ -1,0 +1,417 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/FontMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: systemFont
+      value: 0
+    - name: applFont
+      value: 1
+- enum:
+    values:
+    - name: kFontIDNewYork
+      value: 2
+      old_name: newYork
+    - name: kFontIDGeneva
+      value: 3
+      old_name: geneva
+    - name: kFontIDMonaco
+      value: 4
+      old_name: monaco
+    - name: kFontIDVenice
+      value: 5
+      old_name: venice
+    - name: kFontIDLondon
+      value: 6
+      old_name: london
+    - name: kFontIDAthens
+      value: 7
+      old_name: athens
+    - name: kFontIDSanFrancisco
+      value: 8
+      old_name: sanFran
+    - name: kFontIDToronto
+      value: 9
+      old_name: toronto
+    - name: kFontIDCairo
+      value: 11
+      old_name: cairo
+    - name: kFontIDLosAngeles
+      value: 12
+      old_name: losAngeles
+    - name: kFontIDTimes
+      value: 20
+      old_name: times
+    - name: kFontIDHelvetica
+      value: 21
+      old_name: helvetica
+    - name: kFontIDCourier
+      value: 22
+      old_name: courier
+    - name: kFontIDSymbol
+      value: 23
+      old_name: symbol
+    - name: kFontIDTaliesin
+      value: 24
+      old_name: taliesin
+- enum:
+    values:
+    - name: commandMark
+      value: 17
+    - name: checkMark
+      value: 18
+    - name: diamondMark
+      value: 19
+    - name: appleMark
+      value: 20
+- enum:
+    values:
+    - name: propFont
+      value: 36864
+    - name: prpFntH
+      value: 36865
+    - name: prpFntW
+      value: 36866
+    - name: prpFntHW
+      value: 36867
+- enum:
+    values:
+    - name: fixedFont
+      value: 45056
+    - name: fxdFntH
+      value: 45057
+    - name: fxdFntW
+      value: 45058
+    - name: fxdFntHW
+      value: 45059
+- enum:
+    values:
+    - name: fontWid
+      value: 44208
+- struct:
+    name: FMetricRec
+    members:
+    - name: ascent
+      type: Fixed
+    - name: descent
+      type: Fixed
+    - name: leading
+      type: Fixed
+    - name: widMax
+      type: Fixed
+    - name: wTabHandle
+      type: Handle
+    size: 20
+- struct:
+    name: FamRec
+    members:
+    - name: ffFlags
+      type: INTEGER
+    - name: ffFamID
+      type: INTEGER
+    - name: ffFirstChar
+      type: INTEGER
+    - name: ffLastChar
+      type: INTEGER
+    - name: ffAscent
+      type: INTEGER
+    - name: ffDescent
+      type: INTEGER
+    - name: ffLeading
+      type: INTEGER
+    - name: ffWidMax
+      type: INTEGER
+    - name: ffWTabOff
+      type: LONGINT
+    - name: ffKernOff
+      type: LONGINT
+    - name: ffStylOff
+      type: LONGINT
+    - name: ffProperty
+      type: INTEGER[9]
+    - name: ffIntl
+      type: INTEGER[2]
+    - name: ffVersion
+      type: INTEGER
+    size: 52
+- struct:
+    name: WidthTable
+    members:
+    - name: tabData
+      type: Fixed[256]
+    - name: tabFont
+      type: Handle
+    - name: sExtra
+      type: LONGINT
+    - name: style
+      type: LONGINT
+    - name: fID
+      type: INTEGER
+    - name: fSize
+      type: INTEGER
+    - name: face
+      type: INTEGER
+    - name: device
+      type: INTEGER
+    - name: inNumer
+      type: Point
+    - name: inDenom
+      type: Point
+    - name: aFID
+      type: INTEGER
+    - name: fHand
+      type: Handle
+    - name: usedFam
+      type: Boolean
+    - name: aFace
+      type: Byte
+    - name: vOutput
+      type: INTEGER
+    - name: hOutput
+      type: INTEGER
+    - name: vFactor
+      type: INTEGER
+    - name: hFactor
+      type: INTEGER
+    - name: aSize
+      type: INTEGER
+    - name: tabSize
+      type: INTEGER
+    size: 1072
+- struct:
+    name: FMInput
+    members:
+    - name: family
+      type: INTEGER
+    - name: size
+      type: INTEGER
+    - name: face
+      type: Style
+    - name: needBits
+      type: Boolean
+    - name: device
+      type: INTEGER
+    - name: numer
+      type: Point
+    - name: denom
+      type: Point
+    size: 16
+- struct:
+    name: FMOutput
+    members:
+    - name: errNum
+      type: INTEGER
+    - name: fontHandle
+      type: Handle
+    - name: bold
+      type: Byte
+    - name: italic
+      type: Byte
+    - name: ulOffset
+      type: Byte
+    - name: ulShadow
+      type: Byte
+    - name: ulThick
+      type: Byte
+    - name: shadow
+      type: Byte
+    - name: extra
+      type: SignedByte
+    - name: ascent
+      type: Byte
+    - name: descent
+      type: Byte
+    - name: widMax
+      type: Byte
+    - name: leading
+      type: SignedByte
+    - name: unused
+      type: Byte
+    - name: numer
+      type: Point
+    - name: denom
+      type: Point
+    size: 26
+- typedef:
+    name: FMOutPtr
+    type: FMOutput*
+- struct:
+    name: FontRec
+    members:
+    - name: fontType
+      type: INTEGER
+    - name: firstChar
+      type: INTEGER
+    - name: lastChar
+      type: INTEGER
+    - name: widMax
+      type: INTEGER
+    - name: kernMax
+      type: INTEGER
+    - name: nDescent
+      type: INTEGER
+    - name: fRectWidth
+      type: INTEGER
+    - name: fRectHeight
+      type: INTEGER
+    - name: owTLoc
+      type: INTEGER
+    - name: ascent
+      type: INTEGER
+    - name: descent
+      type: INTEGER
+    - name: leading
+      type: INTEGER
+    - name: rowWords
+      type: INTEGER
+    size: 26
+- typedef:
+    name: FamRecPtr
+    type: FamRec*
+- typedef:
+    name: FamRecHandle
+    type: FamRecPtr*
+- typedef:
+    name: WidthTablePtr
+    type: WidthTable*
+- typedef:
+    name: WidthTableHandle
+    type: WidthTablePtr*
+- function:
+    name: GetFontName
+    args:
+    - name: fnum
+      type: INTEGER
+    - name: fnam
+      type: StringPtr
+- function:
+    name: GetFNum
+    args:
+    - name: fnam
+      type: ConstStringPtr
+    - name: fnum
+      type: INTEGER*
+- function:
+    name: RealFont
+    return: Boolean
+    args:
+    - name: fnum
+      type: INTEGER
+    - name: sz
+      type: INTEGER
+- function:
+    name: FMSwapFont
+    return: FMOutPtr
+    args:
+    - name: fmip
+      type: FMInput*
+- function:
+    name: FontMetrics
+    args:
+    - name: metrp
+      type: FMetricRec*
+- function:
+    name: SetFScaleDisable
+    args:
+    - name: disable
+      type: Boolean
+- function:
+    name: SetFractEnable
+    args:
+    - name: enable
+      type: Boolean
+- function:
+    name: SetOutlinePreferred
+    args:
+    - name: _outline_perferred_p
+      type: Boolean
+- function:
+    name: GetOutlinePreferred
+    return: Boolean
+- function:
+    name: IsOutline
+    return: Boolean
+    args:
+    - name: numer
+      type: Point
+    - name: denom
+      type: Point
+- function:
+    name: OutlineMetrics
+    return: OSErr
+    args:
+    - name: byte_count
+      type: int16_t
+    - name: text
+      type: Ptr
+    - name: numer
+      type: Point
+    - name: denom
+      type: Point
+    - name: y_max
+      type: int16_t*
+    - name: y_min
+      type: int16_t*
+    - name: aw_array
+      type: Fixed*
+    - name: lsb_array
+      type: Fixed*
+    - name: bounds_array
+      type: Rect*
+- function:
+    name: SetPreserveGlyph
+    args:
+    - name: preserve_glyph
+      type: Boolean
+- function:
+    name: GetPreserveGlyph
+    return: Boolean
+- function:
+    name: FlushFonts
+    return: OSErr
+- function:
+    name: GetSysFont
+    return: INTEGER
+- function:
+    name: GetAppFont
+    return: INTEGER
+- function:
+    name: GetDefFontSize
+    return: INTEGER
+- function:
+    name: SetAntiAliasedTextEnabled
+    return: OSStatus
+    args:
+    - name: iEnable
+      type: Boolean
+    - name: iMinFontSize
+      type: SInt16
+- function:
+    name: IsAntiAliasedTextEnabled
+    return: Boolean
+    args:
+    - name: oMinFontSize
+      type: SInt16*
+- function:
+    name: QDTextBounds
+    args:
+    - name: byteCount
+      type: INTEGER
+    - name: textAddr
+      type: const void*
+    - name: bounds
+      type: Rect*
+- function:
+    name: FetchFontInfo
+    return: OSErr
+    args:
+    - name: fontID
+      type: SInt16
+    - name: fontSize
+      type: SInt16
+    - name: fontStyle
+      type: SInt16
+    - name: info
+      type: FontInfo*

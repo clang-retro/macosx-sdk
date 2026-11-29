@@ -1,0 +1,171 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+ *
+ * Made by tools/gen-carbon.py of clang-retro/macosx-sdk from
+ * headers/carbon/LaunchServices/UTCoreTypes*.yaml. Do not change this file: change the
+ * definitions and make the headers again.
+ */
+
+#ifndef __UTCORETYPES__
+#define __UTCORETYPES__
+
+#include <CoreServices/CoreServices.h>
+#include <AvailabilityMacros.h>
+#include <CoreFoundation/CoreFoundation.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#pragma options align=mac68k
+
+
+extern const CFStringRef kUTTypeAliasFile AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeAliasRecord AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeAppleICNS AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeAppleProtectedMPEG4Audio AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeApplication AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeApplicationBundle AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeApplicationFile AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeArchive AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeAudio AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeAudiovisualContent AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeBMP AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeBundle AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeCHeader AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeCPlusPlusHeader AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeCPlusPlusSource AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeCSource AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeCompositeContent AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeContact AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeContent AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeData AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeDatabase AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeDeprecatedApplicationFile AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeDirectory AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeDiskImage AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeFileURL AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeFlatRTFD AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeFolder AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeFramework AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeGIF AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeHTML AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeICO AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeImage AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeInkText AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeItem AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeJPEG AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeJPEG2000 AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeJavaSource AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeMP3 AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeMPEG AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeMPEG4 AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeMPEG4Audio AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeMessage AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeMountPoint AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeMovie AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeObjectiveCPlusPlusSource AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeObjectiveCSource AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypePDF AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypePICT AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypePNG AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypePackage AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypePlainText AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeQuickTimeImage AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeQuickTimeMovie AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeRTF AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeRTFD AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeResolvable AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeSourceCode AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeSymLink AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeTIFF AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeTXNTextAndMultimediaData AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeText AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeTraditionalMacPlainText AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeURL AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeUTF16ExternalPlainText AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeUTF16PlainText AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeUTF8PlainText AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeVCard AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeVideo AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeVolume AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeWebArchive AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kUTTypeXML AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#pragma options align=reset
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __UTCORETYPES__ */

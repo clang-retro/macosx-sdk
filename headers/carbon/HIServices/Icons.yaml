@@ -1,0 +1,1114 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/Iconutil.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: large1BitMask
+      value: '''ICN#'''
+    - name: large4BitData
+      value: '''icl4'''
+    - name: large8BitData
+      value: '''icl8'''
+    - name: small1BitMask
+      value: '''ics#'''
+    - name: small4BitData
+      value: '''ics4'''
+    - name: small8BitData
+      value: '''ics8'''
+    - name: mini1BitMask
+      value: '''icm#'''
+    - name: mini4BitData
+      value: '''icm4'''
+    - name: mini8BitData
+      value: '''icm8'''
+- enum:
+    values:
+    - name: atNone
+      value: 0
+    - name: atVerticalCenter
+      value: 1
+    - name: atTop
+      value: 2
+    - name: atBottom
+      value: 3
+    - name: atHorizontalCenter
+      value: 4
+    - name: atAbsoluteCenter
+      value: atVerticalCenter | atHorizontalCenter
+    - name: atCenterTop
+      value: atTop | atHorizontalCenter
+    - name: atCenterBottom
+      value: atBottom | atHorizontalCenter
+    - name: atLeft
+      value: 8
+    - name: atCenterLeft
+      value: atVerticalCenter | atLeft
+    - name: atTopLeft
+      value: atTop | atLeft
+    - name: atBottomLeft
+      value: atBottom | atLeft
+    - name: atRight
+      value: 12
+    - name: atCenterRight
+      value: atVerticalCenter | atRight
+    - name: atTopRight
+      value: atTop | atRight
+    - name: atBottomRight
+      value: atBottom | atRight
+- enum:
+    values:
+    - name: kAlignNode
+      value: 0
+    - name: kAlignVerticalCenter
+      value: 1
+    - name: kAlignTop
+      value: 2
+    - name: kAlignBottom
+      value: 3
+    - name: kAlignHorizontalCenter
+      value: 4
+    - name: kAlignAbsoluteCenter
+      value: kAlignVerticalCenter | kAlignHorizontalCenter
+- enum:
+    values:
+    - name: ttNone
+      value: 0
+    - name: ttDisabled
+      value: 1
+    - name: ttOffline
+      value: 2
+    - name: ttOpen
+      value: 3
+    - name: ttLabel1
+      value: 256
+    - name: ttLabel2
+      value: 512
+    - name: ttLabel3
+      value: 768
+    - name: ttLabel4
+      value: 1024
+    - name: ttLabel5
+      value: 1280
+    - name: ttLabel6
+      value: 1536
+    - name: ttLabel7
+      value: 1792
+    - name: ttSelected
+      value: 16384
+    - name: ttSelectedDisabled
+      value: ttSelected | ttDisabled
+    - name: ttSelectedOffline
+      value: ttSelected | ttOffline
+    - name: ttSelectedOpen
+      value: ttSelected | ttOpen
+- enum:
+    values:
+    - name: kTransformNone
+      value: 0
+- enum:
+    values:
+    - name: svLarge1Bit
+      value: 1
+    - name: svLarge4Bit
+      value: 2
+    - name: svLarge8Bit
+      value: 4
+    - name: svSmall1Bit
+      value: 256
+    - name: svSmall4Bit
+      value: 512
+    - name: svSmall8Bit
+      value: 1024
+    - name: svMini1Bit
+      value: 65536
+    - name: svMini4Bit
+      value: 131072
+    - name: svMini8Bit
+      value: 262144
+    - name: svAllLargeData
+      value: 255
+    - name: svAllSmallData
+      value: 65280
+    - name: svAllMiniData
+      value: 16711680
+    - name: svAll1BitData
+      value: 65793
+    - name: svAll4BitData
+      value: 131586
+    - name: svAll8BitData
+      value: 263172
+    - name: svAllAvailableData
+      value: 16777215
+- typedef:
+    name: IconActionUPP
+    type: ProcPtr
+- typedef:
+    name: IconGetterUPP
+    type: ProcPtr
+- typedef:
+    name: IconSelectorValue
+    type: uint32_t
+- typedef:
+    name: IconAlignmentType
+    type: int16_t
+- typedef:
+    name: IconTransformType
+    type: int16_t
+- struct:
+    name: CIcon
+    members:
+    - name: iconPMap
+      type: PixMap
+    - name: iconMask
+      type: BitMap
+    - name: iconBMap
+      type: BitMap
+    - name: iconData
+      type: Handle
+    - name: iconMaskData
+      type: int16_t[1]
+    size: 84
+- typedef:
+    name: CIconPtr
+    type: CIcon*
+- typedef:
+    name: CIconHandle
+    type: CIconPtr*
+- function:
+    name: PlotIconID
+    return: OSErr
+    args:
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: tranform
+      type: IconTransformType
+    - name: res_id
+      type: int16_t
+- function:
+    name: PlotIconMethod
+    return: OSErr
+    args:
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: transform
+      type: IconTransformType
+    - name: method
+      type: IconGetterUPP
+    - name: data
+      type: void*
+- function:
+    name: PlotCIcon
+    args:
+    - name: rect
+      type: const Rect*
+    - name: icon
+      type: CIconHandle
+- function:
+    name: PlotIcon
+    args:
+    - name: rect
+      type: const Rect*
+    - name: icon
+      type: Handle
+- function:
+    name: PlotIconHandle
+    return: OSErr
+    args:
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: transform
+      type: IconTransformType
+    - name: icon
+      type: Handle
+- function:
+    name: PlotCIconHandle
+    return: OSErr
+    args:
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: transform
+      type: IconTransformType
+    - name: icon
+      type: CIconHandle
+- function:
+    name: PlotSICNHandle
+    return: OSErr
+    args:
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: transform
+      type: IconTransformType
+    - name: icon
+      type: Handle
+- function:
+    name: GetIcon
+    return: Handle
+    args:
+    - name: icon_id
+      type: int16_t
+- function:
+    name: GetCIcon
+    return: CIconHandle
+    args:
+    - name: icon_id
+      type: int16_t
+- function:
+    name: DisposeCIcon
+    args:
+    - name: icon
+      type: CIconHandle
+- function:
+    name: GetIconSuite
+    return: OSErr
+    args:
+    - name: suite
+      type: Handle*
+    - name: res_id
+      type: int16_t
+    - name: selector
+      type: IconSelectorValue
+- function:
+    name: NewIconSuite
+    return: OSErr
+    args:
+    - name: suite
+      type: Handle*
+- function:
+    name: AddIconToSuite
+    return: OSErr
+    args:
+    - name: icon_data
+      type: Handle
+    - name: suite
+      type: Handle
+    - name: type
+      type: ResType
+- function:
+    name: GetIconFromSuite
+    return: OSErr
+    args:
+    - name: icon_data
+      type: Handle*
+    - name: suite
+      type: Handle
+    - name: type
+      type: ResType
+- function:
+    name: PlotIconSuite
+    return: OSErr
+    args:
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: transform
+      type: IconTransformType
+    - name: suite
+      type: Handle
+- function:
+    name: ForEachIconDo
+    return: OSErr
+    args:
+    - name: suite
+      type: Handle
+    - name: selector
+      type: IconSelectorValue
+    - name: action
+      type: IconActionUPP
+    - name: data
+      type: void*
+- function:
+    name: GetSuiteLabel
+    return: int16_t
+    args:
+    - name: suite
+      type: Handle
+- function:
+    name: SetSuiteLabel
+    return: OSErr
+    args:
+    - name: suite
+      type: Handle
+    - name: label
+      type: int16_t
+- function:
+    name: GetLabel
+    return: OSErr
+    args:
+    - name: label
+      type: int16_t
+    - name: label_color
+      type: RGBColor*
+    - name: label_string
+      type: Str255
+- function:
+    name: DisposeIconSuite
+    return: OSErr
+    args:
+    - name: suite
+      type: Handle
+    - name: dispose_data_p
+      type: Boolean
+- function:
+    name: IconSuiteToRgn
+    return: OSErr
+    args:
+    - name: rgn
+      type: RgnHandle
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: suite
+      type: Handle
+- function:
+    name: IconIDToRgn
+    return: OSErr
+    args:
+    - name: rgn
+      type: RgnHandle
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: icon_id
+      type: int16_t
+- function:
+    name: IconMethodToRgn
+    return: OSErr
+    args:
+    - name: rgn
+      type: RgnHandle
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: method
+      type: IconGetterUPP
+    - name: data
+      type: void*
+- function:
+    name: PtInIconSuite
+    return: Boolean
+    args:
+    - name: test_pt
+      type: Point
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: suite
+      type: Handle
+- function:
+    name: PtInIconID
+    return: Boolean
+    args:
+    - name: test_pt
+      type: Point
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: icon_id
+      type: int16_t
+- function:
+    name: PtInIconMethod
+    return: Boolean
+    args:
+    - name: test_pt
+      type: Point
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: method
+      type: IconGetterUPP
+    - name: data
+      type: void*
+- function:
+    name: RectInIconSuite
+    return: Boolean
+    args:
+    - name: test_rect
+      type: const Rect*
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: suite
+      type: Handle
+- function:
+    name: RectInIconID
+    return: Boolean
+    args:
+    - name: test_rect
+      type: const Rect*
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: icon_id
+      type: int16_t
+- function:
+    name: RectInIconMethod
+    return: Boolean
+    args:
+    - name: test_rect
+      type: const Rect*
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: method
+      type: IconGetterUPP
+    - name: data
+      type: void*
+- function:
+    name: MakeIconCache
+    return: OSErr
+    args:
+    - name: cache
+      type: Handle*
+    - name: make_icon
+      type: IconGetterUPP
+    - name: data
+      type: void*
+- function:
+    name: LoadIconCache
+    return: OSErr
+    args:
+    - name: rect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: transform
+      type: IconTransformType
+    - name: cache
+      type: Handle
+- function:
+    name: GetIconCacheData
+    return: OSErr
+    args:
+    - name: cache
+      type: Handle
+    - name: data
+      type: void**
+- function:
+    name: SetIconCacheData
+    return: OSErr
+    args:
+    - name: cache
+      type: Handle
+    - name: data
+      type: void*
+- function:
+    name: GetIconCacheProc
+    return: OSErr
+    args:
+    - name: cache
+      type: Handle
+    - name: proc
+      type: IconGetterUPP*
+- function:
+    name: SetIconCacheProc
+    return: OSErr
+    args:
+    - name: cache
+      type: Handle
+    - name: proc
+      type: IconGetterUPP
+- typedef:
+    name: IconRef
+    type: struct OpaqueIconRef*
+- typedef:
+    name: IconSuiteRef
+    type: Handle
+- typedef:
+    name: IconServicesUsageFlags
+    type: UInt32
+- struct:
+    name: IconFamilyElement
+    size: 10
+    members:
+    - name: elementType
+      type: OSType
+    - name: elementSize
+      type: Size
+    - name: elementData
+      type: UInt8[1]
+- struct:
+    name: IconFamilyResource
+    size: 18
+    members:
+    - name: resourceType
+      type: OSType
+    - name: resourceSize
+      type: Size
+    - name: elements
+      type: IconFamilyElement[1]
+- typedef:
+    name: IconFamilyPtr
+    type: IconFamilyResource*
+- typedef:
+    name: IconFamilyHandle
+    type: IconFamilyPtr*
+- enum:
+    values:
+    - name: kIconServicesNormalUsageFlag
+      value: 0
+    - name: kIconFamilyType
+      value: '''icns'''
+    - name: kThumbnail32BitData
+      value: '''it32'''
+    - name: kThumbnail8BitMask
+      value: '''t8mk'''
+    - name: kHuge1BitMask
+      value: '''ich#'''
+    - name: kHuge4BitData
+      value: '''ich4'''
+    - name: kHuge8BitData
+      value: '''ich8'''
+    - name: kHuge32BitData
+      value: '''ih32'''
+    - name: kHuge8BitMask
+      value: '''h8mk'''
+    - name: kLarge32BitData
+      value: '''il32'''
+    - name: kLarge8BitMask
+      value: '''l8mk'''
+    - name: kSmall32BitData
+      value: '''is32'''
+    - name: kSmall8BitMask
+      value: '''s8mk'''
+    - name: kTileIconVariant
+      value: '''tile'''
+    - name: kRolloverIconVariant
+      value: '''over'''
+    - name: kDropIconVariant
+      value: '''drop'''
+    - name: kOpenIconVariant
+      value: '''open'''
+    - name: kOpenDropIconVariant
+      value: '''odrp'''
+    - name: kSystemIconsCreator
+      value: '''macs'''
+    - name: kClipboardIcon
+      value: '''CLIP'''
+    - name: kClippingUnknownTypeIcon
+      value: '''clpu'''
+    - name: kClippingPictureTypeIcon
+      value: '''clpp'''
+    - name: kClippingTextTypeIcon
+      value: '''clpt'''
+    - name: kClippingSoundTypeIcon
+      value: '''clps'''
+    - name: kDesktopIcon
+      value: '''desk'''
+    - name: kFinderIcon
+      value: '''FNDR'''
+    - name: kFontSuitcaseIcon
+      value: '''FFIL'''
+    - name: kFullTrashIcon
+      value: '''ftrh'''
+    - name: kGenericApplicationIcon
+      value: '''APPL'''
+    - name: kGenericCDROMIcon
+      value: '''cddr'''
+    - name: kGenericControlPanelIcon
+      value: '''APPC'''
+    - name: kGenericControlStripModuleIcon
+      value: '''sdev'''
+    - name: kGenericComponentIcon
+      value: '''thng'''
+    - name: kGenericDeskAccessoryIcon
+      value: '''APPD'''
+    - name: kGenericDocumentIcon
+      value: '''docu'''
+    - name: kGenericEditionFileIcon
+      value: '''edtf'''
+    - name: kGenericExtensionIcon
+      value: '''INIT'''
+    - name: kGenericFileServerIcon
+      value: '''srvr'''
+    - name: kGenericFontIcon
+      value: '''ffil'''
+    - name: kGenericFontScalerIcon
+      value: '''sclr'''
+    - name: kGenericFloppyIcon
+      value: '''flpy'''
+    - name: kGenericHardDiskIcon
+      value: '''hdsk'''
+    - name: kGenericRemovableMediaIcon
+      value: '''rmov'''
+    - name: kGenericMoverObjectIcon
+      value: '''movr'''
+    - name: kGenericPCCardIcon
+      value: '''pcmc'''
+    - name: kGenericPreferencesIcon
+      value: '''pref'''
+    - name: kGenericQueryDocumentIcon
+      value: '''qery'''
+    - name: kGenericRAMDiskIcon
+      value: '''ramd'''
+    - name: kGenericSharedLibaryIcon
+      value: '''shlb'''
+    - name: kGenericStationeryIcon
+      value: '''sdoc'''
+    - name: kGenericSuitcaseIcon
+      value: '''suit'''
+    - name: kGenericWORMIcon
+      value: '''worm'''
+    - name: kInternationResourcesIcon
+      value: '''ifil'''
+    - name: kKeyboardLayoutIcon
+      value: '''kfil'''
+    - name: kSoundFileIcon
+      value: '''sfil'''
+    - name: kSystemSuitcaseIcon
+      value: '''zsys'''
+    - name: kTrashIcon
+      value: '''trsh'''
+    - name: kTrueTypeFontIcon
+      value: '''tfil'''
+    - name: kTrueTypeFlatFontIcon
+      value: '''sfnt'''
+    - name: kTrueTypeMultiFlatFontIcon
+      value: '''ttcf'''
+    - name: kUserIDiskIcon
+      value: '''udsk'''
+    - name: kGenericFolderIcon
+      value: '''fldr'''
+    - name: kDropFolderIcon
+      value: '''dbox'''
+    - name: kMountedFolderIcon
+      value: '''mntd'''
+    - name: kOpenFolderIcon
+      value: '''ofld'''
+    - name: kOwnedFolderIcon
+      value: '''ownd'''
+    - name: kPrivateFolderIcon
+      value: '''prvf'''
+    - name: kSharedFolderIcon
+      value: '''shfl'''
+    - name: kAppleMenuFolderIcon
+      value: '''amnu'''
+    - name: kApplicationsFolderIcon
+      value: '''apps'''
+    - name: kControlPanelFolderIcon
+      value: '''ctrl'''
+    - name: kDocumentsFolderIcon
+      value: '''docs'''
+    - name: kExtensionsFolderIcon
+      value: '''extn'''
+    - name: kFontsFolderIcon
+      value: '''font'''
+    - name: kHelpFolderIcon
+      value: 3295177840
+    - name: kPreferencesFolderIcon
+      value: '''prff'''
+    - name: kShutdownItemsFolderIcon
+      value: '''shdf'''
+    - name: kStartupItemsFolderIcon
+      value: '''strt'''
+    - name: kSystemFolderIcon
+      value: '''macs'''
+    - name: kAppleScriptBadgeIcon
+      value: '''scrp'''
+    - name: kLockedBadgeIcon
+      value: '''lbdg'''
+    - name: kAliasBadgeIcon
+      value: '''abdg'''
+    - name: kAppleLogoIcon
+      value: '''capl'''
+    - name: kAppleMenuIcon
+      value: '''sapl'''
+    - name: kBackwardArrowIcon
+      value: '''baro'''
+    - name: kForwardArrowIcon
+      value: '''faro'''
+    - name: kHelpIcon
+      value: '''help'''
+    - name: kComputerIcon
+      value: '''root'''
+    - name: kAlertNoteIcon
+      value: '''note'''
+    - name: kAlertCautionIcon
+      value: '''caut'''
+    - name: kAlertStopIcon
+      value: '''stop'''
+    - name: kUnknownFSObjectIcon
+      value: '''unfs'''
+    - name: kNoFilesIcon
+      value: '''nfil'''
+    - name: kGenericNetworkIcon
+      value: '''gnet'''
+    - name: kAppleTalkIcon
+      value: '''atlk'''
+    - name: kAppleTalkZoneIcon
+      value: '''atzn'''
+    - name: kInternetLocationHTTPIcon
+      value: '''ilht'''
+    - name: kInternetLocationFTPIcon
+      value: '''ilft'''
+    - name: kInternetLocationGenericIcon
+      value: '''ilge'''
+    - name: kInternetLocationMailIcon
+      value: '''ilma'''
+    - name: kInternetLocationNewsIcon
+      value: '''ilnw'''
+- function:
+    name: IconRefToIconFamily
+    return: OSErr
+    args:
+    - name: theIconRef
+      type: IconRef
+    - name: whichIcons
+      type: IconSelectorValue
+    - name: iconFamily
+      type: IconFamilyHandle*
+- function:
+    name: IconFamilyToIconSuite
+    return: OSErr
+    args:
+    - name: iconFamily
+      type: IconFamilyHandle
+    - name: whichIcons
+      type: IconSelectorValue
+    - name: iconSuite
+      type: IconSuiteRef*
+- function:
+    name: IconSuiteToIconFamily
+    return: OSErr
+    args:
+    - name: iconSuite
+      type: IconSuiteRef
+    - name: whichIcons
+      type: IconSelectorValue
+    - name: iconFamily
+      type: IconFamilyHandle*
+- function:
+    name: SetIconFamilyData
+    return: OSErr
+    args:
+    - name: iconFamily
+      type: IconFamilyHandle
+    - name: iconType
+      type: OSType
+    - name: h
+      type: Handle
+- function:
+    name: GetIconFamilyData
+    return: OSErr
+    args:
+    - name: iconFamily
+      type: IconFamilyHandle
+    - name: iconType
+      type: OSType
+    - name: h
+      type: Handle
+- function:
+    name: GetIconRefOwners
+    return: OSErr
+    args:
+    - name: theIconRef
+      type: IconRef
+    - name: owners
+      type: UInt16*
+- function:
+    name: AcquireIconRef
+    return: OSErr
+    args:
+    - name: theIconRef
+      type: IconRef
+- function:
+    name: ReleaseIconRef
+    return: OSErr
+    args:
+    - name: theIconRef
+      type: IconRef
+- function:
+    name: GetIconRefFromFile
+    return: OSErr
+    args:
+    - name: theFile
+      type: const FSSpec*
+    - name: theIconRef
+      type: IconRef*
+    - name: theLabel
+      type: SInt16*
+- function:
+    name: GetIconRef
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: SInt16
+    - name: creator
+      type: OSType
+    - name: iconType
+      type: OSType
+    - name: theIconRef
+      type: IconRef*
+- function:
+    name: GetIconRefFromFolder
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: SInt16
+    - name: parentFolderID
+      type: SInt32
+    - name: folderID
+      type: SInt32
+    - name: attributes
+      type: SInt8
+    - name: accessPrivileges
+      type: SInt8
+    - name: theIconRef
+      type: IconRef*
+- function:
+    name: RegisterIconRefFromIconFamily
+    return: OSErr
+    args:
+    - name: creator
+      type: OSType
+    - name: iconType
+      type: OSType
+    - name: iconFamily
+      type: IconFamilyHandle
+    - name: theIconRef
+      type: IconRef*
+- function:
+    name: RegisterIconRefFromResource
+    return: OSErr
+    args:
+    - name: creator
+      type: OSType
+    - name: iconType
+      type: OSType
+    - name: resourceFile
+      type: const FSSpec*
+    - name: resourceID
+      type: SInt16
+    - name: theIconRef
+      type: IconRef*
+- function:
+    name: UnregisterIconRef
+    return: OSErr
+    args:
+    - name: creator
+      type: OSType
+    - name: iconType
+      type: OSType
+- function:
+    name: UpdateIconRef
+    return: OSErr
+    args:
+    - name: theIconRef
+      type: IconRef
+- function:
+    name: OverrideIconRefFromResource
+    return: OSErr
+    args:
+    - name: theIconRef
+      type: IconRef
+    - name: resourceFile
+      type: const FSSpec*
+    - name: resourceID
+      type: SInt16
+- function:
+    name: OverrideIconRef
+    return: OSErr
+    args:
+    - name: oldIconRef
+      type: IconRef
+    - name: newIconRef
+      type: IconRef
+- function:
+    name: RemoveIconRefOverride
+    return: OSErr
+    args:
+    - name: theIconRef
+      type: IconRef
+- function:
+    name: CompositeIconRef
+    return: OSErr
+    args:
+    - name: backgroundIconRef
+      type: IconRef
+    - name: foregroundIconRef
+      type: IconRef
+    - name: compositeIconRef
+      type: IconRef*
+- function:
+    name: IsIconRefComposite
+    return: OSErr
+    args:
+    - name: compositeIconRef
+      type: IconRef
+    - name: backgroundIconRef
+      type: IconRef*
+    - name: foregroundIconRef
+      type: IconRef*
+- function:
+    name: IsValidIconRef
+    return: Boolean
+    args:
+    - name: theIconRef
+      type: IconRef
+- function:
+    name: PlotIconRef
+    return: OSErr
+    args:
+    - name: theRect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: transform
+      type: IconTransformType
+    - name: theIconServicesUsageFlags
+      type: IconServicesUsageFlags
+    - name: theIconRef
+      type: IconRef
+- function:
+    name: PtInIconRef
+    return: Boolean
+    args:
+    - name: testPt
+      type: const Point*
+    - name: iconRect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: theIconServicesUsageFlags
+      type: IconServicesUsageFlags
+    - name: theIconRef
+      type: IconRef
+- function:
+    name: RectInIconRef
+    return: Boolean
+    args:
+    - name: testRect
+      type: const Rect*
+    - name: iconRect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: iconServicesUsageFlags
+      type: IconServicesUsageFlags
+    - name: theIconRef
+      type: IconRef
+- function:
+    name: IconRefToRgn
+    return: OSErr
+    args:
+    - name: theRgn
+      type: RgnHandle
+    - name: iconRect
+      type: const Rect*
+    - name: align
+      type: IconAlignmentType
+    - name: iconServicesUsageFlags
+      type: IconServicesUsageFlags
+    - name: theIconRef
+      type: IconRef
+- function:
+    name: GetIconSizesFromIconRef
+    return: OSErr
+    args:
+    - name: iconSelectorInput
+      type: IconSelectorValue
+    - name: iconSelectorOutputPtr
+      type: IconSelectorValue*
+    - name: iconServicesUsageFlags
+      type: IconServicesUsageFlags
+    - name: theIconRef
+      type: IconRef
+- function:
+    name: FlushIconRefs
+    return: OSErr
+    args:
+    - name: creator
+      type: OSType
+    - name: iconType
+      type: OSType
+- function:
+    name: FlushIconRefsByVolume
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: SInt16
+- function:
+    name: SetCustomIconsEnabled
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: SInt16
+    - name: enableCustomIcons
+      type: Boolean
+- function:
+    name: GetCustomIconsEnabled
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: SInt16
+    - name: customIconsEnabled
+      type: Boolean*
+- function:
+    name: IsIconRefMaskEmpty
+    return: Boolean
+    args:
+    - name: iconRef
+      type: IconRef
+- function:
+    name: GetIconRefVariant
+    return: IconRef
+    args:
+    - name: inIconRef
+      type: IconRef
+    - name: inVariant
+      type: OSType
+    - name: outTransform
+      type: IconTransformType*
+- function:
+    name: RegisterIconRefFromIconFile
+    return: OSErr
+    args:
+    - name: creator
+      type: OSType
+    - name: iconType
+      type: OSType
+    - name: iconFile
+      type: const FSSpec*
+    - name: theIconRef
+      type: IconRef*
+- function:
+    name: ReadIconFile
+    return: OSErr
+    args:
+    - name: iconFile
+      type: const FSSpec*
+    - name: iconFamily
+      type: IconFamilyHandle*
+- function:
+    name: WriteIconFile
+    return: OSErr
+    args:
+    - name: iconFamily
+      type: IconFamilyHandle
+    - name: iconFile
+      type: const FSSpec*
+- enum:
+    values:
+    - name: kAlignNone
+      value: 0

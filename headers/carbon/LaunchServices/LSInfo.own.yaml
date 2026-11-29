@@ -1,0 +1,158 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CoreFoundation.h
+- enum:
+    values:
+    - {name: kLSAppInTrashErr, value: -10660}
+    - {name: kLSUnknownErr, value: -10810}
+    - {name: kLSNotAnApplicationErr, value: -10811}
+    - {name: kLSNotInitializedErr, value: -10812}
+    - {name: kLSDataUnavailableErr, value: -10813}
+    - {name: kLSApplicationNotFoundErr, value: -10814}
+    - {name: kLSUnknownTypeErr, value: -10815}
+    - {name: kLSDataTooOldErr, value: -10816}
+    - {name: kLSDataErr, value: -10817}
+    - {name: kLSLaunchInProgressErr, value: -10818}
+    - {name: kLSNotRegisteredErr, value: -10819}
+    - {name: kLSAppDoesNotClaimTypeErr, value: -10820}
+    - {name: kLSAppDoesNotSupportSchemeWarning, value: -10821}
+    - {name: kLSServerCommunicationErr, value: -10822}
+    - {name: kLSCannotSetInfoErr, value: -10823}
+    - {name: kLSNoRegistrationInfoErr, value: -10824}
+    - {name: kLSIncompatibleSystemVersionErr, value: -10825}
+    - {name: kLSNoLaunchPermissionErr, value: -10826}
+    - {name: kLSNoExecutableErr, value: -10827}
+    - {name: kLSNoClassicEnvironmentErr, value: -10828}
+    - {name: kLSMultipleSessionsNotSupportedErr, value: -10829}
+- typedef: {name: LSInitializeFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSInitializeDefaults, value: 0x00000001}
+- enum:
+    values:
+    - {name: kLSMinCatInfoBitmap, value: kFSCatInfoNodeFlags | kFSCatInfoParentDirID | kFSCatInfoFinderInfo | kFSCatInfoFinderXInfo}
+- enum:
+    values:
+    - {name: kLSInvalidExtensionIndex, value: 0xFFFFFFFF}
+- typedef: {name: LSRequestedInfo, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSRequestExtension, value: 0x00000001}
+    - {name: kLSRequestTypeCreator, value: 0x00000002}
+    - {name: kLSRequestBasicFlagsOnly, value: 0x00000004}
+    - {name: kLSRequestAppTypeFlags, value: 0x00000008}
+    - {name: kLSRequestAllFlags, value: 0x00000010}
+    - {name: kLSRequestIconAndKind, value: 0x00000020}
+    - {name: kLSRequestExtensionFlagsOnly, value: 0x00000040}
+    - {name: kLSRequestAllInfo, value: (LSRequestedInfo)0xFFFFFFFF}
+- typedef: {name: LSItemInfoFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSItemInfoIsPlainFile, value: 0x00000001}
+    - {name: kLSItemInfoIsPackage, value: 0x00000002}
+    - {name: kLSItemInfoIsApplication, value: 0x00000004}
+    - {name: kLSItemInfoIsContainer, value: 0x00000008}
+    - {name: kLSItemInfoIsAliasFile, value: 0x00000010}
+    - {name: kLSItemInfoIsSymlink, value: 0x00000020}
+    - {name: kLSItemInfoIsInvisible, value: 0x00000040}
+    - {name: kLSItemInfoIsNativeApp, value: 0x00000080}
+    - {name: kLSItemInfoIsClassicApp, value: 0x00000100}
+    - {name: kLSItemInfoAppPrefersNative, value: 0x00000200}
+    - {name: kLSItemInfoAppPrefersClassic, value: 0x00000400}
+    - {name: kLSItemInfoAppIsScriptable, value: 0x00000800}
+    - {name: kLSItemInfoIsVolume, value: 0x00001000}
+    - {name: kLSItemInfoExtensionIsHidden, value: 0x00100000}
+- typedef: {name: LSAcceptanceFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSAcceptDefault, value: 0x00000001}
+    - {name: kLSAcceptAllowLoginUI, value: 0x00000002}
+- typedef: {name: LSRolesMask, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSRolesNone, value: 0x00000001}
+    - {name: kLSRolesViewer, value: 0x00000002}
+    - {name: kLSRolesEditor, value: 0x00000004}
+    - {name: kLSRolesShell, value: 0x00000008}
+    - {name: kLSRolesAll, value: (LSRolesMask)0xFFFFFFFF}
+- typedef: {name: LSKindID, type: UInt32}
+- enum:
+    values:
+    - {name: kLSUnknownKindID, value: 0}
+- enum:
+    values:
+    - {name: kLSUnknownType, value: 0}
+    - {name: kLSUnknownCreator, value: 0}
+- struct:
+    name: LSItemInfoRecord
+    size: 24
+    members:
+    - {name: flags, type: LSItemInfoFlags}
+    - {name: filetype, type: OSType}
+    - {name: creator, type: OSType}
+    - {name: extension, type: CFStringRef}
+    - {name: iconFileName, type: CFStringRef}
+    - {name: kindID, type: LSKindID}
+- typedef: {name: LSHandlerOptions, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSHandlerOptionsDefault, value: 0}
+    - {name: kLSHandlerOptionsIgnoreCreator, value: 1}
+- proto: OSStatus LSInit(LSInitializeFlags inFlags)
+- proto: OSStatus LSTerm(void)
+- proto: OSStatus LSCopyItemInfoForRef(const FSRef *inItemRef, LSRequestedInfo inWhichInfo, LSItemInfoRecord *outItemInfo)
+- proto: OSStatus LSCopyItemInfoForURL(CFURLRef inURL, LSRequestedInfo inWhichInfo, LSItemInfoRecord *outItemInfo)
+- proto: OSStatus LSGetExtensionInfo(UniCharCount inNameLen, const UniChar *inNameBuffer, UniCharCount *outExtStartIndex)
+- proto: OSStatus LSCopyDisplayNameForRef(const FSRef *inRef, CFStringRef *outDisplayName)
+- proto: OSStatus LSCopyDisplayNameForURL(CFURLRef inURL, CFStringRef *outDisplayName)
+- proto: OSStatus LSSetExtensionHiddenForRef(const FSRef *inRef, Boolean inHide)
+- proto: OSStatus LSSetExtensionHiddenForURL(CFURLRef inURL, Boolean inHide)
+- proto: OSStatus LSCopyKindStringForRef(const FSRef *inFSRef, CFStringRef *outKindString)
+- proto: OSStatus LSCopyKindStringForURL(CFURLRef inURL, CFStringRef *outKindString)
+- proto: OSStatus LSCopyKindStringForTypeInfo(OSType inType, OSType inCreator, CFStringRef inExtension, CFStringRef *outKindString)
+- proto: OSStatus LSCopyKindStringForMIMEType(CFStringRef inMIMEType, CFStringRef *outKindString)
+- proto: OSStatus LSGetApplicationForItem(const FSRef *inItemRef, LSRolesMask inRoleMask, FSRef *outAppRef, CFURLRef *outAppURL)
+- proto: OSStatus LSGetApplicationForInfo(OSType inType, OSType inCreator, CFStringRef inExtension, LSRolesMask inRoleMask, FSRef *outAppRef, CFURLRef *outAppURL)
+- proto: OSStatus LSCopyApplicationForMIMEType(CFStringRef inMIMEType, LSRolesMask inRoleMask, CFURLRef *outAppURL)
+- proto: OSStatus LSGetApplicationForURL(CFURLRef inURL, LSRolesMask inRoleMask, FSRef *outAppRef, CFURLRef *outAppURL)
+- proto: OSStatus LSFindApplicationForInfo(OSType inCreator, CFStringRef inBundleID, CFStringRef inName, FSRef *outAppRef, CFURLRef *outAppURL)
+- proto: OSStatus LSCanRefAcceptItem(const FSRef *inItemFSRef, const FSRef *inTargetRef, LSRolesMask inRoleMask, LSAcceptanceFlags inFlags, Boolean *outAcceptsItem)
+- proto: OSStatus LSCanURLAcceptURL(CFURLRef inItemURL, CFURLRef inTargetURL, LSRolesMask inRoleMask, LSAcceptanceFlags inFlags, Boolean *outAcceptsItem)
+- proto: OSStatus LSRegisterURL(CFURLRef inURL, Boolean inUpdate)
+- proto: OSStatus LSRegisterFSRef(const FSRef *inRef, Boolean inUpdate)
+- proto: CFArrayRef LSCopyApplicationURLsForURL(CFURLRef inURL, LSRolesMask inRoleMask)
+- proto: OSStatus LSCopyItemAttribute(const FSRef *inItem, LSRolesMask inRoles, CFStringRef inAttributeName, CFTypeRef *outValue)
+- proto: OSStatus LSCopyItemAttributes(const FSRef *inItem, LSRolesMask inRoles, CFArrayRef inAttributeNames, CFDictionaryRef *outValues)
+- proto: CFStringRef LSCopyDefaultRoleHandlerForContentType(CFStringRef inContentType, LSRolesMask inRole)
+- proto: CFArrayRef LSCopyAllRoleHandlersForContentType(CFStringRef inContentType, LSRolesMask inRole)
+- proto: OSStatus LSSetDefaultRoleHandlerForContentType(CFStringRef inContentType, LSRolesMask inRole, CFStringRef inHandlerBundleID)
+- proto: LSHandlerOptions LSGetHandlerOptionsForContentType(CFStringRef inContentType)
+- proto: OSStatus LSSetHandlerOptionsForContentType(CFStringRef inContentType, LSHandlerOptions inOptions)
+- proto: CFStringRef LSCopyDefaultHandlerForURLScheme(CFStringRef inURLScheme)
+- proto: CFArrayRef LSCopyAllHandlersForURLScheme(CFStringRef inURLScheme)
+- proto: OSStatus LSSetDefaultHandlerForURLScheme(CFStringRef inURLScheme, CFStringRef inHandlerBundleID)
+- variable: const CFStringRef kLSItemContentType
+- variable: const CFStringRef kLSItemFileType
+- variable: const CFStringRef kLSItemFileCreator
+- variable: const CFStringRef kLSItemExtension
+- variable: const CFStringRef kLSItemDisplayName
+- variable: const CFStringRef kLSItemDisplayKind
+- variable: const CFStringRef kLSItemRoleHandlerDisplayName
+- variable: const CFStringRef kLSItemIsInvisible
+- variable: const CFStringRef kLSItemExtensionIsHidden
+- variable: const CFStringRef kLSItemDisplayNameIfDifferentFromFSName
+- variable: const CFStringRef kLSItemDisplayNameLocalizationDictionary
+- variable: const CFStringRef kLSItemDisplayKindLocalizationDictionary
+- variable: const CFStringRef kLSItemCanRunInClassicEnvironment
+- variable: const CFStringRef kLSItemCanRunInNativeEnvironment
+- variable: const CFStringRef kLSItemCanSetExtensionHidden
+- variable: const CFStringRef kLSItemIsExecutable
+- variable: const CFStringRef kLSItemIsScriptable
+- variable: const CFStringRef kLSItemOriginalContentType
+- variable: const CFStringRef kLSItemPrefersClassicEnvironment
+- variable: const CFStringRef kLSItemPrefersNativeEnvironment
+- variable: const CFStringRef kLSItemProvidesPasteboardServices
+- variable: const CFStringRef kLSItemRoleHandlerFSRef
+- variable: const CFStringRef kLSDefaultLocalizedValueKey
+- variable: const CFStringRef kLSNotificationDatabaseSeedingComplete

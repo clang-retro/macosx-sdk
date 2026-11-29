@@ -36,7 +36,17 @@ RELEASES = ["10.0", "10.1", "10.2", "10.3", "10.4", "10.5"]
 UMBRELLA = {
     "CarbonCore": "CoreServices",
     "OSServices": "CoreServices",
+    "AE": "ApplicationServices",
+    "HIServices": "ApplicationServices",
+    "LaunchServices": "ApplicationServices",
+    "QD": "ApplicationServices",
+    "SpeechSynthesis": "ApplicationServices",
 }
+
+# The frameworks that moved from ApplicationServices to Core Services in
+# Mac OS X 10.5. The headers of the other frameworks of ApplicationServices
+# include them only if the release has them in ApplicationServices.
+MOVED = {"AE", "LaunchServices"}
 
 # The headers of the framework that we did not write or import yet, and
 # the headers that come from the Darwin sources (headers/frameworks.manifest).
@@ -50,6 +60,20 @@ FORWARD = {
         "Folders", "HFSVolumes", "LowMem", "MacLocales", "MachineExceptions",
         "Math64", "MultiprocessingInfo", "NumberFormatting", "Patches",
         "StringCompare", "TextEncodingPlugin", "UnicodeUtilities", "UTCUtils",
+    ],
+    "AE": [
+        "AE", "AEDataModel", "AEHelpers", "AEMach", "AEObjects", "AEPackObject",
+        "AERegistry", "AEUserTermTypes",
+    ],
+    "HIServices": [
+        "Accessibility", "AXActionConstants", "AXAttributeConstants", "AXErrors",
+        "AXNotificationConstants", "AXRoleConstants", "AXUIElement", "AXValue",
+        "AXValueConstants", "InternetConfig", "Pasteboard", "TranslationServices",
+        "UniversalAccess",
+    ],
+    "QD": [
+        "FontSync", "PictUtils", "QDAvailability", "QDOffscreen", "QDPictToCGContext",
+        "QuickdrawAPI", "QuickdrawText", "QuickdrawTypes",
     ],
     "OSServices": [
         "AppleDiskPartitions", "IconStorage", "IconsCore", "NSLCore",
@@ -372,11 +396,29 @@ class Generator:
                "#define %s" % guard(h.name), ""]
         if h.framework == "CarbonCore":
             out += ["#include <CarbonCore/%s.h>" % b for b in DARWIN["CarbonCore"][:3]]
-        else:
+        elif UMBRELLA[h.framework] == "CoreServices":
             out.append("#include <CarbonCore/CarbonCore.h>")
+        else:
+            out.append("#include <CoreServices/CoreServices.h>")
         out.append("#include <AvailabilityMacros.h>")
+        guarded = set()
         for d in self.deps(h):
-            out.append(d.include())
+            if (UMBRELLA[d.framework] == UMBRELLA[h.framework]
+                    and (d.framework in MOVED) == (h.framework in MOVED)):
+                out.append(d.include())
+            elif UMBRELLA[d.framework] == "CoreServices" and d.framework not in MOVED:
+                # The umbrella header of Core Services is already included.
+                continue
+            elif d.framework not in guarded:
+                guarded.add(d.framework)
+                # The other framework can be in another umbrella framework
+                # in another release, and a header finds a framework only
+                # in its own umbrella. Then the umbrella header of Core
+                # Services has it.
+                out += ["#if !defined(__has_include) || __has_include(<%s/%s.h>)"
+                        % (d.framework, d.framework),
+                        "#include <%s/%s.h>" % (d.framework, d.framework), "#else",
+                        "#include <CoreServices/CoreServices.h>", "#endif"]
         for kind, v in h.items:
             if kind == "include":
                 out.append("#include <%s>" % v["file"])
@@ -384,9 +426,9 @@ class Generator:
                 "#pragma options align=mac68k", ""]
         # The struct types first, so that the callbacks and the functions
         # can use them before the structs are complete.
-        for kind, v in h.items:
-            if kind in ("struct", "union"):
-                out.append("typedef %s %s %s;" % (kind, v["name"], v["name"]))
+        tags = {v["name"]: kind for kind, v in h.items if kind in ("struct", "union")}
+        for name, kind in tags.items():
+            out.append("typedef %s %s %s;" % (kind, name, name))
         out.append("")
         for kind, v in self.order(h):
             self.item(kind, v, out)
@@ -495,7 +537,9 @@ class Generator:
                     if "Made by tools/gen-carbon.py" in f.read(400):
                         os.remove(os.path.join(hdir, name))
             files = {h.name + ".h": self.header(h) for h in hs}
-            files[fw + ".h"] = self.umbrella(fw, [h.name for h in hs])
+            # A framework with a header of its own name (SpeechSynthesis.h)
+            # has no other umbrella header.
+            files.setdefault(fw + ".h", self.umbrella(fw, [h.name for h in hs]))
             for name in FORWARD.get(fw, []):
                 files.setdefault(name + ".h", self.forward(fw, name))
             for name, text in files.items():
@@ -511,13 +555,16 @@ class Generator:
                " * Made by tools/gen-carbon.py. It checks that the structs of the Carbon",
                " * headers have the size that the definitions give, which is the size",
                " * of the classic Mac OS structs (mac68k alignment).", " */",
-               "#include <CoreServices/CoreServices.h>", "",
+               "#include <ApplicationServices/ApplicationServices.h>", "",
                "#define CHECK(type, size) \\",
                "    typedef char check_##type[sizeof(type) == (size) ? 1 : -1]", ""]
         for h in self.headers:
-            for kind, v in h.items:
-                if kind in ("struct", "union") and v.get("size") and v.get("members"):
-                    out.append("CHECK(%s, %d);" % (v["name"], v["size"]))
+            checks = ["CHECK(%s, %d);" % (v["name"], v["size"]) for kind, v in h.items
+                      if kind in ("struct", "union") and v.get("size") and v.get("members")]
+            # A release that does not have the framework does not include
+            # the header. Then the test does not check its structs.
+            if checks:
+                out += ["#ifdef %s" % guard(h.name)] + checks + ["#endif"]
         out += ["", "int main(void) { return 0; }", ""]
         return "\n".join(out)
 

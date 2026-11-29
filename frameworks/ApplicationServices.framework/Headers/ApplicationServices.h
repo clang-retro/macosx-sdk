@@ -1,14 +1,36 @@
 /*
- * ApplicationServices.h: includes the headers of the frameworks of
- * ApplicationServices that this SDK has: CoreGraphics (Quartz 2D) and
- * HIServices.
+ * ApplicationServices.h: the umbrella header of the ApplicationServices
+ * framework.
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
+ *
+ * ApplicationServices holds these frameworks of this SDK: CoreGraphics
+ * (Quartz 2D), QD (QuickDraw), AE (Apple events), LaunchServices (open
+ * documents and applications, Uniform Type Identifiers), HIServices (the
+ * Process Manager, icons and other services of the human interface) and
+ * SpeechSynthesis. It includes Core Services first, as Apple's header
+ * does. Include this header, not the headers of a framework in
+ * ApplicationServices: clang finds a framework in an umbrella framework
+ * only from a header of the umbrella.
  */
 #ifndef __APPLICATIONSERVICES__
 #define __APPLICATIONSERVICES__
 
-#include <CoreFoundation/CoreFoundation.h>
+#include <CoreServices/CoreServices.h>
 #include <CoreGraphics/CoreGraphics.h>
+
+/* AE and LaunchServices moved to Core Services in Mac OS X 10.5. Then
+   CoreServices.h has them. */
+#if !defined(__has_include) || __has_include(<AE/AE.h>)
+#include <AE/AE.h>
+#endif
+#if !defined(__has_include) || __has_include(<LaunchServices/LaunchServices.h>)
+#include <LaunchServices/LaunchServices.h>
+#endif
+#include <QD/QD.h>
+/* Mac OS X 10.0 and 10.1 have no HIServices framework. */
+#if !defined(__has_include) || __has_include(<HIServices/HIServices.h>)
 #include <HIServices/HIServices.h>
+#endif
+#include <SpeechSynthesis/SpeechSynthesis.h>
 
 #endif

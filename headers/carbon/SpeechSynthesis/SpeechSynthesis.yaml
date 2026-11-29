@@ -1,0 +1,297 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/SpeechManager.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- struct:
+    name: VoiceSpec
+    members:
+    - name: creator
+      type: OSType
+    - name: id
+      type: OSType
+- typedef:
+    name: VoiceSpecPtr
+    type: VoiceSpec*
+- struct:
+    name: VoiceFileInfo
+    members:
+    - name: fileSpec
+      type: FSSpec
+    - name: resID
+      type: uint16_t
+- struct:
+    name: SpeechStatusInfo
+    members:
+    - name: outputBusy
+      type: Boolean
+    - name: outputPaused
+      type: Boolean
+    - name: inputBytesLeft
+      type: int32_t
+    - name: phonemeCode
+      type: int16_t
+- struct:
+    name: VoiceDescription
+    members:
+    - name: length
+      type: int32_t
+    - name: voice
+      type: VoiceSpec
+    - name: version
+      type: int32_t
+    - name: name
+      type: Str63
+    - name: comment
+      type: Str255
+    - name: gender
+      type: int16_t
+    - name: age
+      type: int16_t
+    - name: script
+      type: int16_t
+    - name: language
+      type: int16_t
+    - name: region
+      type: int16_t
+    - name: reserved
+      type: int32_t[4]
+- struct:
+    name: SpeechChannelRecord
+    members:
+    - name: data
+      type: LONGINT[1]
+- typedef:
+    name: SpeechChannel
+    type: SpeechChannelRecord*
+- struct:
+    name: PhonemeInfo
+    members:
+    - name: opcode
+      type: int16_t
+    - name: phStr
+      type: Str15
+    - name: exampleStr
+      type: Str31
+    - name: hiliteStart
+      type: int16_t
+    - name: hiliteEnd
+      type: int16_t
+- struct:
+    name: PhonemeDescriptor
+    members:
+    - name: phonemeCount
+      type: int16_t
+    - name: thePhonemes
+      type: PhonemeInfo[1]
+- struct:
+    name: SpeechXtndData
+    members:
+    - name: synthCreator
+      type: OSType
+    - name: synthData
+      type: Byte[2]
+- struct:
+    name: DelimiterInfo
+    members:
+    - name: startDelimiter
+      type: Byte[2]
+    - name: endDelimiter
+      type: Byte[2]
+- function:
+    name: SpeechManagerVersion
+    return: NumVersion
+- function:
+    name: SpeechBusy
+    return: int16_t
+- function:
+    name: SpeechBusySystemWide
+    return: int16_t
+- function:
+    name: CountVoices
+    return: OSErr
+    args:
+    - name: numVoices
+      type: int16_t*
+- function:
+    name: DisposeSpeechChannel
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+- function:
+    name: SpeakString
+    return: OSErr
+    args:
+    - name: textToBeSpoken
+      type: ConstStringPtr
+- function:
+    name: StopSpeech
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+- function:
+    name: ContinueSpeech
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+- function:
+    name: GetIndVoice
+    return: OSErr
+    args:
+    - name: index
+      type: int16_t
+    - name: voice
+      type: VoiceSpec*
+- function:
+    name: NewSpeechChannel
+    return: OSErr
+    args:
+    - name: voice
+      type: VoiceSpec*
+    - name: chan
+      type: SpeechChannel*
+- function:
+    name: StopSpeechAt
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: whereToStop
+      type: int32_t
+- function:
+    name: PauseSpeechAt
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: whereToPause
+      type: int32_t
+- function:
+    name: SetSpeechRate
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: rate
+      type: Fixed
+- function:
+    name: GetSpeechRate
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: rate
+      type: Fixed*
+- function:
+    name: SetSpeechPitch
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: pitch
+      type: Fixed
+- function:
+    name: GetSpeechPitch
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: pitch
+      type: Fixed*
+- function:
+    name: UseDictionary
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: dictionary
+      type: Handle
+- function:
+    name: MakeVoiceSpec
+    return: OSErr
+    args:
+    - name: creator
+      type: OSType
+    - name: id
+      type: OSType
+    - name: voice
+      type: VoiceSpec*
+- function:
+    name: GetVoiceDescription
+    return: OSErr
+    args:
+    - name: voice
+      type: const VoiceSpec*
+    - name: info
+      type: VoiceDescription*
+    - name: infoLength
+      type: LONGINT
+- function:
+    name: GetVoiceInfo
+    return: OSErr
+    args:
+    - name: voice
+      type: const VoiceSpec*
+    - name: selector
+      type: OSType
+    - name: voiceInfo
+      type: void*
+- function:
+    name: SpeakText
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: textBuf
+      type: const void*
+    - name: textBytes
+      type: ULONGINT
+- function:
+    name: SetSpeechInfo
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: selector
+      type: OSType
+    - name: speechInfo
+      type: const void*
+- function:
+    name: GetSpeechInfo
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: selector
+      type: OSType
+    - name: speechInfo
+      type: void*
+- function:
+    name: SpeakBuffer
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: textBuf
+      type: const void*
+    - name: textBytes
+      type: ULONGINT
+    - name: controlFlags
+      type: int32_t
+- function:
+    name: TextToPhonemes
+    return: OSErr
+    args:
+    - name: chan
+      type: SpeechChannel
+    - name: textBuf
+      type: const void*
+    - name: textBytes
+      type: ULONGINT
+    - name: phonemeBuf
+      type: Handle
+    - name: phonemeBytes
+      type: LONGINT*

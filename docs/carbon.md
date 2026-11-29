@@ -60,12 +60,20 @@ The files that we write can also use these short forms:
 
 `tools/gen-carbon.py` makes the headers into
 `frameworks/UMBRELLA.framework/Frameworks/FRAMEWORK.framework/Headers`.
+UMBRELLA is CoreServices for CarbonCore and OSServices, and
+ApplicationServices for QD, AE, LaunchServices, HIServices and
+SpeechSynthesis.
 `tools/install-headers.py` runs it as its last step. For each header,
 the script does these steps:
 
 1. It writes the include guard that Apple's header uses (`__FILES__`
    for `Files.h`). Programs test these guards.
 2. It includes the headers that hold the names that the header uses.
+   A header finds a framework only in its own umbrella framework. Thus
+   a header of ApplicationServices gets the names of Core Services from
+   `CoreServices.h`. AE and LaunchServices are in Core Services from
+   10.5. The other headers of ApplicationServices include them with a
+   `__has_include` test, and use `CoreServices.h` if the test fails.
 3. It declares each struct first. Then it writes the items, each after
    the items that it needs.
 4. It changes the classic C types to the Mac OS X types: `int32_t` and
@@ -88,12 +96,18 @@ The script also writes:
 - a short header for each other header name of the framework in
   Apple's SDK. It includes the umbrella header;
 - `tests/link/carbonsizes.c`, which checks the size of each struct
-  whose definition gives one.
+  whose definition gives one. It checks the structs of a header only if
+  the release has the header (it tests the include guard).
 
 ## Coverage
 
 The headers declare the documented interface of CarbonCore and most of
-OSServices. The names that the frameworks export but that the headers
-do not declare are mostly private. To see them:
+OSServices. In ApplicationServices, they declare QuickDraw, the Apple
+Event Manager, Launch Services, the Process Manager, Icon Services and
+the Speech Synthesis Manager. ATSUI, ColorSync, PrintCore and the other
+headers of HIServices are not there yet. The names that the frameworks
+export but that the headers do not declare are mostly private or not
+done yet. To see them:
 
     CLANG=path/to/clang python3 tools/parity.py --missing CoreServices
+    CLANG=path/to/clang python3 tools/parity.py --missing ApplicationServices

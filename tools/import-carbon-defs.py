@@ -70,6 +70,14 @@ LAYOUT = {
     "OpenTransportProviders": {"OSServices": "OpenTransportProviders"},
     "Power": {"OSServices": "Power"},
     "SCSI": {"OSServices": "SCSI"},
+    "QuickDraw": {"QD": "Quickdraw"},
+    "CQuickDraw": {"QD": "Quickdraw.CQuickDraw"},
+    "FontMgr": {"QD": "Fonts"},
+    "Displays": {"QD": "Displays"},
+    "AppleEvents": {"AE": "AppleEvents"},
+    "SpeechManager": {"SpeechSynthesis": "SpeechSynthesis"},
+    "ProcessMgr": {"HIServices": "Processes"},
+    "Iconutil": {"HIServices": "Icons"},
 }
 
 # The keys of a function or a callback that Mac OS X uses.
@@ -108,12 +116,19 @@ def darwin_names():
     hdir = os.path.join(HERE, "frameworks", "CoreServices.framework", "Frameworks",
                         "CarbonCore.framework", "Headers")
     names = set()
-    for name in os.listdir(hdir):
+    for name in ("ConditionalMacros.h", "MacTypes.h", "MacErrors.h", "Endian.h"):
         with open(os.path.join(hdir, name), encoding="latin-1") as f:
             text = f.read()
         text = re.sub(r"/\*.*?\*/|//[^\n]*", "", text, flags=re.S)
         names.update(re.findall(r"[A-Za-z_]\w*", text))
     return names
+
+
+def defined_names():
+    """Return the names that the definition files in headers/carbon declare."""
+    sys.path.insert(0, os.path.join(HERE, "tools"))
+    gen = __import__("gen-carbon")
+    return set().union(*[h.declared for h in gen.Generator().headers])
 
 
 def classic_only(item):
@@ -143,7 +158,7 @@ def clean_function(v):
     if out.get("callconv") in ("pascal", None):
         out.pop("callconv", None)
     # A TrapBit argument is a bit of the 68k trap word, not an argument.
-    out["args"] = [{"name": a["name"], "type": a["type"]} for a in out.get("args") or []
+    out["args"] = [{"name": a.get("name"), "type": a["type"]} for a in out.get("args") or []
                    if not str(a.get("register", "")).startswith("TrapBit")]
     if not out["args"]:
         del out["args"]
@@ -203,7 +218,7 @@ def main():
     want = set(sys.argv[2:]) or {fw for lay in LAYOUT.values() for fw in lay}
     rev = subprocess.run(["git", "-C", macsdk, "rev-parse", "--short", "HEAD"],
                          capture_output=True, text=True).stdout.strip() or "unknown"
-    exports, skip = exported(), darwin_names()
+    exports, skip = exported(), darwin_names() | defined_names()
     for defs, layout in LAYOUT.items():
         layout = {fw: h for fw, h in layout.items() if fw in want}
         if not layout:
@@ -219,6 +234,8 @@ def main():
                 f.write(NOTICE % (defs, rev))
                 yaml.safe_dump(items[fw], f, sort_keys=False, width=100)
             print("%s: %d items" % (os.path.relpath(dest, HERE), len(items[fw])))
+            # The next definition files do not declare these names again.
+            skip |= defined_names()
 
 
 if __name__ == "__main__":

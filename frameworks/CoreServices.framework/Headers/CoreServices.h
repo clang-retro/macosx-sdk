@@ -22,4 +22,13 @@
 #include <CFNetwork/CFNetwork.h>
 #endif
 
+/* AE and LaunchServices are in Core Services from Mac OS X 10.5.
+   Before, they are in ApplicationServices. */
+#if defined(__has_include) && __has_include(<AE/AE.h>)
+#include <AE/AE.h>
+#endif
+#if defined(__has_include) && __has_include(<LaunchServices/LaunchServices.h>)
+#include <LaunchServices/LaunchServices.h>
+#endif
+
 #endif /* __CORESERVICES__ */

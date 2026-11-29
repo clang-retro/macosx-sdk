@@ -1,13 +1,17 @@
 /*
- * HIServices.h: includes the HIServices headers of this SDK.
- * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
+ * SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
  *
- * HIServices holds the Process Manager and other services of the human
- * interface. This SDK has the Process Manager only.
+ * Made by tools/gen-carbon.py of clang-retro/macosx-sdk from
+ * headers/carbon/HIServices/*.yaml. Do not change this file: change the
+ * definitions and make the headers again.
+ * Parts of the definitions come from Multiversal Interfaces
+ * (LICENSES/COPYING.multiversal).
  */
+
 #ifndef __HISERVICES__
 #define __HISERVICES__
 
+#include <HIServices/Icons.h>
 #include <HIServices/Processes.h>
 
-#endif
+#endif /* __HISERVICES__ */
