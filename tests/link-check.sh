@@ -48,7 +48,8 @@ for release in "$@"; do
     build "$arch" "$release" veclib "$here/link/accelerate.c" -framework vecLib
     case $release in
     10.0|10.1|10.2) ;;
-    *) build "$arch" "$release" accelerate "$here/link/accelerate.c" -framework Accelerate ;;
+    *) build "$arch" "$release" accelerate "$here/link/accelerate.c" -framework Accelerate
+       build "$arch" "$release" vimage "$here/link/vimage.c" -framework Accelerate ;;
     esac
     case $release in
     10.4|10.5)
