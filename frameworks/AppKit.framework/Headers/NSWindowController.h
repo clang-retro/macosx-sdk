@@ -12,7 +12,7 @@
 /* A controller of one window. A document has one or more of them. */
 @interface NSWindowController : NSResponder <NSCoding> {
 @private
-	void *_retro_NSWindowController_reserved[9];
+	void *_retro_NSWindowController_reserved[8];
 }
 - (id)initWithWindow:(NSWindow *)window;
 - (id)initWithWindowNibName:(NSString *)windowNibName;

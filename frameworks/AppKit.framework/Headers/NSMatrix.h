@@ -18,7 +18,7 @@ typedef enum _NSMatrixMode {
 /* A grid of cells of the same size. */
 @interface NSMatrix : NSControl {
 @private
-	void *_retro_NSMatrix_reserved[22];
+	void *_retro_NSMatrix_reserved[21];
 }
 - (id)initWithFrame:(NSRect)frameRect;
 - (id)initWithFrame:(NSRect)frameRect mode:(int)aMode prototype:(NSCell *)aCell numberOfRows:(int)rowsHigh numberOfColumns:(int)colsWide;

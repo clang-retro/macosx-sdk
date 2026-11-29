@@ -13,7 +13,7 @@
 /* A controller of the content object. */
 @interface NSObjectController : NSController {
 @private
-	void *_retro_NSObjectController_reserved[10];
+	void *_retro_NSObjectController_reserved[8];
 }
 - (id)initWithContent:(id)content;
 - (void)setContent:(id)content;

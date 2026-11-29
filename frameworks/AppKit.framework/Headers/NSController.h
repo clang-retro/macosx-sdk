@@ -10,7 +10,7 @@
 /* A controller that registers its editors and commits their changes. */
 @interface NSController : NSObject <NSCoding> {
 @private
-	void *_retro_NSController_reserved[10];
+	void *_retro_NSController_reserved[14];
 }
 - (void)objectDidBeginEditing:(id)editor;
 - (void)objectDidEndEditing:(id)editor;

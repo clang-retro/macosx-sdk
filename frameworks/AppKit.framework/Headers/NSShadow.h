@@ -13,7 +13,7 @@
 /* The offset, the blur radius and the color of a shadow. */
 @interface NSShadow : NSObject <NSCopying, NSCoding> {
 @private
-	void *_retro_NSShadow_reserved[6];
+	void *_retro_NSShadow_reserved[9];
 }
 - (id)init;
 - (NSSize)shadowOffset;

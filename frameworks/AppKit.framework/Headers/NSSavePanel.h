@@ -17,7 +17,7 @@ enum {
 /* A panel that gets a file name and a directory from the user. */
 @interface NSSavePanel : NSPanel {
 @private
-	void *_retro_NSSavePanel_reserved[32];
+	void *_retro_NSSavePanel_reserved[29];
 }
 + (NSSavePanel *)savePanel;
 - (NSURL *)URL;

@@ -12,7 +12,7 @@
 /* The interface to the spelling service and the spelling panel. */
 @interface NSSpellChecker : NSObject {
 @private
-	void *_retro_NSSpellChecker_reserved[25];
+	void *_retro_NSSpellChecker_reserved[20];
 }
 + (NSSpellChecker *)sharedSpellChecker;
 + (BOOL)sharedSpellCheckerExists;

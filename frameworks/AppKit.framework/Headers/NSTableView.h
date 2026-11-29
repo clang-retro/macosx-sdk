@@ -48,7 +48,7 @@ typedef int NSTableViewSelectionHighlightStyle;
 /* A table of rows and columns. A data source gives the values. */
 @interface NSTableView : NSControl <NSUserInterfaceValidations> {
 @private
-	void *_retro_NSTableView_reserved[40];
+	void *_retro_NSTableView_reserved[34];
 }
 - (void)setDataSource:(id)aSource;
 - (id)dataSource;

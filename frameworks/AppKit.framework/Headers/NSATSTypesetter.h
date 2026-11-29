@@ -8,7 +8,7 @@
 /* The typesetter of the text system, made with ATSUI. */
 @interface NSATSTypesetter : NSTypesetter {
 @private
-	void *_retro_NSATSTypesetter_reserved[36];
+	void *_retro_NSATSTypesetter_reserved[22];
 }
 + (id)sharedTypesetter;
 @end

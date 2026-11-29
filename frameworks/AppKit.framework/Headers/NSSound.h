@@ -16,7 +16,7 @@ APPKIT_EXTERN NSString *NSSoundPboardType;
 /* A sound from a file, a URL, data or a pasteboard. */
 @interface NSSound : NSObject <NSCopying, NSCoding> {
 @private
-	void *_retro_NSSound_reserved[6];
+	void *_retro_NSSound_reserved[9];
 }
 + (id)soundNamed:(NSString *)name;
 - (id)initWithContentsOfURL:(NSURL *)url byReference:(BOOL)byRef;

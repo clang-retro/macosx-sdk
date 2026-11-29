@@ -11,7 +11,7 @@
    or directories. */
 @interface NSOpenPanel : NSSavePanel {
 @private
-	void *_retro_NSOpenPanel_reserved[4];
+	void *_retro_NSOpenPanel_reserved[2];
 }
 + (NSOpenPanel *)openPanel;
 - (NSArray *)URLs;

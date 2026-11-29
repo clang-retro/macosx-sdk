@@ -12,7 +12,7 @@
    array. */
 @interface NSArrayController : NSObjectController {
 @private
-	void *_retro_NSArrayController_reserved[12];
+	void *_retro_NSArrayController_reserved[10];
 }
 - (void)rearrangeObjects;
 - (void)setAutomaticallyRearrangesObjects:(BOOL)flag AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;

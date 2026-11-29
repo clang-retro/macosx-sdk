@@ -8,11 +8,11 @@
 
 @class NSPrintInfo, NSView, NSWindow;
 
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
-/* The page setup panel. In 10.5 it is an object that runs a panel. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+/* The page setup panel. From 10.4 it is an object that runs a panel. */
 @interface NSPageLayout : NSObject {
 @private
-	void *_retro_NSPageLayout_reserved[8];
+	void *_retro_NSPageLayout_reserved[46];
 }
 #else
 /* The page setup panel. */

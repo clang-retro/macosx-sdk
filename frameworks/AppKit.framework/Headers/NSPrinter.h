@@ -19,7 +19,7 @@ typedef enum {
 /* A printer. */
 @interface NSPrinter : NSObject <NSCopying, NSCoding> {
 @private
-	void *_retro_NSPrinter_reserved[6];
+	void *_retro_NSPrinter_reserved[11];
 }
 + (NSArray *)printerNames;
 + (NSArray *)printerTypes AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;

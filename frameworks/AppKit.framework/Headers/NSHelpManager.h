@@ -14,7 +14,7 @@
 /* The help manager of the application. */
 @interface NSHelpManager : NSObject {
 @private
-	void *_retro_NSHelpManager_reserved[3];
+	void *_retro_NSHelpManager_reserved[7];
 }
 + (NSHelpManager *)sharedHelpManager;
 + (void)setContextHelpModeActive:(BOOL)active;

@@ -23,7 +23,7 @@ typedef enum {
 /* The abstract typesetter of the text system. */
 @interface NSTypesetter : NSObject {
 @private
-	void *_retro_NSTypesetter_reserved[4];
+	void *_retro_NSTypesetter_reserved[2];
 }
 + (id)sharedSystemTypesetter;
 + (id)sharedSystemTypesetterForBehavior:(NSTypesetterBehavior)theBehavior AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;

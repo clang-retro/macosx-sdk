@@ -29,7 +29,7 @@ typedef enum {
    configuration. */
 @interface NSToolbar : NSObject {
 @private
-	void *_retro_NSToolbar_reserved[20];
+	void *_retro_NSToolbar_reserved[15];
 }
 - (id)initWithIdentifier:(NSString *)identifier;
 - (void)insertItemWithItemIdentifier:(NSString *)itemIdentifier atIndex:(int)index;

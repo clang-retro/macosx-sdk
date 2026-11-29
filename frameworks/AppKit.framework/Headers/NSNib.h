@@ -16,7 +16,7 @@ APPKIT_EXTERN NSString *NSNibTopLevelObjects AVAILABLE_MAC_OS_X_VERSION_10_3_AND
 /* A nib file. */
 @interface NSNib : NSObject <NSCoding> {
 @private
-	void *_retro_NSNib_reserved[6];
+	void *_retro_NSNib_reserved[7];
 }
 - (id)initWithContentsOfURL:(NSURL *)nibFileURL;
 - (id)initWithNibNamed:(NSString *)nibName bundle:(NSBundle *)bundle;

@@ -16,7 +16,7 @@ enum {
    items, which show when the item is expanded. */
 @interface NSOutlineView : NSTableView {
 @private
-	void *_retro_NSOutlineView_reserved[20];
+	void *_retro_NSOutlineView_reserved[26];
 }
 - (void)setOutlineTableColumn:(NSTableColumn *)outlineTableColumn;
 - (NSTableColumn *)outlineTableColumn;

@@ -58,10 +58,7 @@ typedef enum {
 
 /* The view of the text system: it shows the text of a text storage
    and lets the user edit it. */
-@interface NSTextView : NSText <NSTextInput, NSUserInterfaceValidations> {
-@private
-	void *_retro_NSTextView_reserved[10];
-}
+@interface NSTextView : NSText <NSTextInput, NSUserInterfaceValidations>
 - (id)initWithFrame:(NSRect)frameRect textContainer:(NSTextContainer *)container;
 - (id)initWithFrame:(NSRect)frameRect;
 - (NSTextContainer *)textContainer;

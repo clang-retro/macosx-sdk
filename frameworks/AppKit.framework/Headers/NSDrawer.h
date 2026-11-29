@@ -19,7 +19,7 @@ enum {
 /* A view that slides out from an edge of its parent window. */
 @interface NSDrawer : NSResponder {
 @private
-	void *_retro_NSDrawer_reserved[12];
+	void *_retro_NSDrawer_reserved[23];
 }
 - (id)initWithContentSize:(NSSize)contentSize preferredEdge:(NSRectEdge)edge;
 - (void)setParentWindow:(NSWindow *)parent;

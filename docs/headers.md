@@ -334,52 +334,53 @@ These are the instance sizes, in bytes, from the classes of Mac OS X
 | `NSInputManager` | 64 | `NSColor` | 4 |
 | `NSGraphicsContext` | 4 | | |
 
-The sizes of the controls, the cells and the text system come from the 10.4 layout of their
-instance variables, as we know it. We cannot check them against the
-libraries, because the stubs hold only names. A size that is too small
-breaks a subclass. Thus, where we are not sure, the size is the larger
-value.
+The sizes of the other classes were checked against the classes of a
+Mac OS X 10.4 system, with the program of `tools/gen-classsizes.py`
+(see below). These sizes are not checked yet: the OpenGL classes, the
+image representations, the animations, and the classes of 10.5 only
+(`NSGradient`, `NSToolbarItemGroup`, `NSTreeNode` and
+`NSDictionaryController`).
 
 | Class | Size | Class | Size |
 | --- | --- | --- | --- |
-| `NSFont` | 32 | `NSText` | 84 |
+| `NSFont` | 24 | `NSText` | 84 |
 | `NSParagraphStyle` | 48 | `NSCell` | 20 |
 | `NSActionCell` | 36 | `NSControl` | 92 |
 | `NSButtonCell` | 68 | `NSButton` | 92 |
 | `NSTextFieldCell` | 48 | `NSTextField` | 100 |
 | `NSSliderCell` | 104 | `NSImageView` | 104 |
 | `NSBox` | 136 | `NSScroller` | 120 |
-| `NSClipView` | 132 | `NSScrollView` | 112 |
-| `NSProgressIndicator` | 140 | `NSMenuItemCell` | 116 |
-| `NSPopUpButtonCell` | 128 | `NSMatrix` | 180 |
-| `NSTabView` | 128 | `NSFontManager` | 52 |
+| `NSClipView` | 132 | `NSScrollView` | 120 |
+| `NSProgressIndicator` | 144 | `NSMenuItemCell` | 116 |
+| `NSPopUpButtonCell` | 128 | `NSMatrix` | 176 |
+| `NSTabView` | 148 | `NSFontManager` | 52 |
 | `NSFontDescriptor` | 28 | `NSTextStorage` | 28 |
 | `NSTextContainer` | 28 | `NSGlyphInfo` | 8 |
 | `NSTextAttachment` | 16 | `NSTextAttachmentCell` | 24 |
 | `NSTextList` | 20 | `NSRulerMarker` | 32 |
-| `NSRulerView` | 144 | `NSLayoutManager` | 324 |
-| `NSTypesetter` | 20 | `NSATSTypesetter` | 164 |
-| `NSTextView` | 124 | `NSSpellChecker` | 104 |
-| `NSTableColumn` | 52 | `NSTableHeaderView` | 120 |
-| `NSTableHeaderCell` | 48 | `NSTableView` | 252 |
-| `NSOutlineView` | 332 | `NSBrowserCell` | 28 |
-| `NSBrowser` | 212 | `NSPanel` | 132 |
-| `NSSavePanel` | 260 | `NSOpenPanel` | 276 |
-| `NSAlert` | 108 | `NSColorPanel` | 228 |
-| `NSFontPanel` | 260 | `NSPrinter` | 28 |
-| `NSPrintInfo` | 16 | `NSPrintOperation` | 20 |
-| `NSDrawer` | 56 | `NSBezierPath` | 60 |
-| `NSShadow` | 28 | `NSColorList` | 36 |
-| `NSColorSpace` | 28 | `NSSound` | 28 |
-| `NSStatusBar` | 20 | `NSStatusItem` | 28 |
-| `NSHelpManager` | 16 | `NSWorkspace` | 20 |
-| `NSFileWrapper` | 40 | `NSGradient` | 28 |
-| `NSWindowController` | 44 | `NSDocument` | 60 |
-| `NSDocumentController` | 28 | `NSToolbar` | 84 |
-| `NSToolbarItem` | 104 | `NSToolbarItemGroup` | 112 |
-| `NSController` | 44 | `NSObjectController` | 84 |
-| `NSArrayController` | 132 | `NSTreeController` | 132 |
-| `NSUserDefaultsController` | 64 | `NSNib` | 28 |
+| `NSRulerView` | 144 | `NSLayoutManager` | 216 |
+| `NSTypesetter` | 12 | `NSATSTypesetter` | 100 |
+| `NSTextView` | 84 | `NSSpellChecker` | 84 |
+| `NSTableColumn` | 40 | `NSTableHeaderView` | 116 |
+| `NSTableHeaderCell` | 48 | `NSTableView` | 228 |
+| `NSOutlineView` | 332 | `NSBrowserCell` | 20 |
+| `NSBrowser` | 160 | `NSPanel` | 132 |
+| `NSSavePanel` | 248 | `NSOpenPanel` | 256 |
+| `NSAlert` | 120 | `NSColorPanel` | 252 |
+| `NSFontPanel` | 612 | `NSPrinter` | 48 |
+| `NSPrintInfo` | 12 | `NSPrintOperation` | 4 |
+| `NSDrawer` | 100 | `NSBezierPath` | 88 |
+| `NSShadow` | 40 | `NSColorList` | 36 |
+| `NSColorSpace` | 36 | `NSSound` | 40 |
+| `NSStatusBar` | 20 | `NSStatusItem` | 44 |
+| `NSHelpManager` | 32 | `NSWorkspace` | 20 |
+| `NSFileWrapper` | 28 | `NSGradient` | 28 |
+| `NSWindowController` | 40 | `NSDocument` | 52 |
+| `NSDocumentController` | 24 | `NSToolbar` | 64 |
+| `NSToolbarItem` | 72 | `NSToolbarItemGroup` | 80 |
+| `NSController` | 60 | `NSObjectController` | 92 |
+| `NSArrayController` | 132 | `NSTreeController` | 140 |
+| `NSUserDefaultsController` | 84 | `NSNib` | 32 |
 | `NSTreeNode` | 28 | `NSDictionaryController` | 164 |
 | `NSOpenGLPixelFormat` | 20 | `NSOpenGLPixelBuffer` | 28 |
 | `NSOpenGLContext` | 20 | `NSOpenGLView` | 96 |
@@ -398,8 +399,8 @@ run it on that release:
 The program prints `OK` or `DIFF` for each class. It reads only the
 class structures of the runtime.
 
-`NSPrintPanel` and `NSPageLayout` are panels in 10.4 (180 and 164
-bytes). From 10.5 they are subclasses of `NSObject` (52 and 36 bytes).
+`NSPrintPanel` (248 bytes) and `NSPageLayout` (188 bytes) are
+subclasses of `NSObject` from 10.4. Before 10.4 they are panels.
 
 `NSTextInputClient.h` is for 10.5 and later. Use it only when
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more.
