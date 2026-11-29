@@ -704,6 +704,23 @@ have `MIDIDriver.h` (the driver plug-in interface). It does not declare
 the `MIDIConfig` and `MIDIDeviceDB` functions, which are not part of the
 published interface.
 
+## CoreAudio
+
+`frameworks/CoreAudio.framework/Headers` holds the CoreAudio headers.
+They were written for this SDK from the published Core Audio
+documentation.
+
+| Header | Contents |
+| --- | --- |
+| `CoreAudio.h` | The umbrella header. |
+| `CoreAudioTypes.h` | The data types: `AudioStreamBasicDescription`, `AudioBufferList`, `AudioTimeStamp`, `SMPTETime`, the format IDs and flags, and the channel layouts. |
+| `HostTime.h` | The host time functions. |
+| `AudioHardware.h` | The HAL: the system object, devices, streams, IOProcs and their properties. The `AudioObject` functions are in 10.4 and later. |
+
+Each function has the availability of the first release that exports
+it. The SDK does not have `AudioHardwarePlugIn.h` (the interface of HAL
+plug-ins), and the headers do not declare its functions.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

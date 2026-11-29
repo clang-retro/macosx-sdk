@@ -69,7 +69,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | ApplicationServices (AE, LaunchServices, ATS, ColorSync, QD, PrintCore, SpeechSynthesis, LangAnalysis, FindByContent) | mac-sdk definitions, written | To do |
 | Carbon (HIToolbox, CommonPanels, Help, ImageCapture, Ink, NavigationServices, OpenScripting, Print, SecurityHI, SpeechRecognition, CarbonSound, HTMLRendering) | mac-sdk definitions, written | To do |
 | CoreMIDI | Written | Done (no driver interface) |
-| CoreAudio, AudioToolbox, AudioUnit, CoreMIDIServer | Written | To do |
+| CoreAudio | Written | Done (no HAL plug-in interface) |
+| AudioToolbox, AudioUnit, CoreMIDIServer | Written | To do |
 | AGL, ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
 | QuickTime, QTKit | mac-sdk definitions, written | To do |
 | QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | To do |
@@ -98,7 +99,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Automator.framework | no | 83 | 0 | 0% |
 | Carbon.framework | yes | 3516 | 2438 | 69% |
 | Cocoa.framework | yes | 2 | 0 | 0% |
-| CoreAudio.framework | no | 54 | 0 | 0% |
+| CoreAudio.framework | yes | 54 | 40 | 74% |
 | CoreAudioKit.framework | no | 1 | 0 | 0% |
 | CoreData.framework | no | 46 | 0 | 0% |
 | CoreFoundation.framework | yes | 1046 | 865 | 82% |
@@ -180,5 +181,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 23108 | 41% |
+| **All** | | 55919 | 23148 | 41% |
 <!-- parity table end -->
