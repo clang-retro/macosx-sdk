@@ -408,6 +408,20 @@ CFStringRef CFURLCreateStringByReplacingPercentEscapesUsingEncoding(CFAllocatorR
 CF_EXPORT
 CFStringRef CFURLCreateStringByAddingPercentEscapes(CFAllocatorRef allocator, CFStringRef originalString, CFStringRef charactersToLeaveUnescaped, CFStringRef legalURLCharactersToBeEscaped, CFStringEncoding encoding);
 
+/*
+ * clang-retro macosx-sdk added these functions on 2026-11-29. They
+ * convert between a URL and a Carbon file reference.
+ */
+#if defined(__MACH__)
+struct FSRef;
+
+CF_EXPORT
+CFURLRef CFURLCreateFromFSRef(CFAllocatorRef allocator, const struct FSRef *fsRef);
+
+CF_EXPORT
+Boolean CFURLGetFSRef(CFURLRef relativeURL, struct FSRef *fsRef);
+#endif
+
 
 #if defined(__cplusplus)
 }

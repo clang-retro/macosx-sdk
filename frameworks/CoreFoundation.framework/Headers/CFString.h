@@ -206,6 +206,12 @@ CFStringRef CFStringCreateWithCStringNoCopy(CFAllocatorRef alloc, const char *cS
 CF_EXPORT
 CFStringRef CFStringCreateWithCharactersNoCopy(CFAllocatorRef alloc, const UniChar *chars, CFIndex numChars, CFAllocatorRef contentsDeallocator);
 
+/*
+ * clang-retro macosx-sdk added this function of Mac OS X 10.4 on 2026-11-29.
+ */
+CF_EXPORT
+CFStringRef CFStringCreateWithBytesNoCopy(CFAllocatorRef alloc, const UInt8 *bytes, CFIndex numBytes, CFStringEncoding encoding, Boolean isExternalRepresentation, CFAllocatorRef contentsDeallocator) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 /* Create copies of part or all of the string.
 */
 CF_EXPORT

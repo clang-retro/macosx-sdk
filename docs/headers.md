@@ -5,8 +5,9 @@ The headers come from two sources:
 - The Darwin open source projects of Mac OS X 10.4 (Apple Public Source
   License and BSD licenses). These give the C library, the kernel, Mach,
   the Objective-C runtime and CoreFoundation headers.
-- Headers that we wrote. These give Foundation and the small files in
-  `headers/own/`.
+- Headers that we wrote. These give Foundation, the small files in
+  `headers/own/` and the CoreFoundation headers that CF-368.28 does not
+  have, in `headers/own-frameworks/`.
 
 The generated headers are in `include/` and
 `frameworks/CoreFoundation.framework/Headers/`. They are kept in the
@@ -42,6 +43,7 @@ for MIG.
 | `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc` or `xnu`). |
 | `headers/mig.list` | The Mach interface headers to make with MIG, and the `.defs` file of each. |
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
+| `headers/own-frameworks/` | Framework headers that we wrote. The script copies them into `frameworks/`. A header here replaces a Darwin header of the same name. |
 | `headers/patches/` | Patches that the script applies to `include/` at the end, and patches in `headers/patches/frameworks/` that it applies to `frameworks/`. Each patch adds a notice with the change and its date. |
 | `headers/carbon/` | The definitions of the Carbon headers (see [The Carbon headers](carbon.md)). |
 
@@ -266,6 +268,15 @@ Carbon. In those sysroots, the HIServices headers are in HIToolbox.
 `MacTypes.h` of CarbonCore gives the basic types of Carbon (`UInt32`,
 `OSStatus`, `Boolean`, `Str255`, `Point`, `Rect` and the others) to these
 headers and to CoreFoundation.
+
+CF-368.28 does not have all of the public CoreFoundation interface of
+Mac OS X 10.4. Our headers in `headers/own-frameworks/` add
+`CFAttributedString.h`, `CFCalendar.h`, `CFDateFormatter.h`,
+`CFNumberFormatter.h` and `CFNotificationCenter.h`, and a full
+`CFLocale.h` in place of the short Darwin header. The patch
+`CoreFoundation-additions.patch` adds `CFStringCreateWithBytesNoCopy`,
+`CFRunLoopGetMain`, the `FSRef` functions of `CFURL.h` and the new
+headers to `CoreFoundation.h`.
 
 ## Carbon
 

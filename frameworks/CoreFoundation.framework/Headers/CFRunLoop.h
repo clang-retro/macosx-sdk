@@ -151,6 +151,11 @@ CF_EXPORT CFTypeID CFRunLoopGetTypeID(void);
 */
 CF_EXPORT CFRunLoopRef CFRunLoopGetCurrent(void);
 
+/*
+ * clang-retro macosx-sdk added this function of Mac OS X 10.5 on 2026-11-29.
+ */
+CF_EXPORT CFRunLoopRef CFRunLoopGetMain(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 /*!
 	@function CFRunLoopCopyCurrentMode
 	Returns the name of the mode in which the run loop is running.
