@@ -40,7 +40,8 @@ for release in "$@"; do
     build "$arch" "$release" hello "$here/link/hello.c"
     build "$arch" "$release" objc "$here/link/objc.m" -framework Foundation -lobjc
     build "$arch" "$release" carbon "$here/link/carbon.c" -framework CoreServices
-    build "$arch" "$release" appservices "$here/link/appservices.c" -framework ApplicationServices
+    build "$arch" "$release" appservices "$here/link/appservices.c" -framework ApplicationServices \
+      -framework CoreFoundation
     build "$arch" "$release" carbonsizes "$here/link/carbonsizes.c" -framework ApplicationServices
     case $release in
     10.4|10.5)
