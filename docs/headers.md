@@ -278,6 +278,7 @@ Services and ApplicationServices first, as Apple's header does.
   (`URLAccess.h`). `SecCertificateSupport.h` includes
   `<Security/Security.h>`.
 - Help: the Apple Help functions (`AppleHelp.h`).
+- CarbonSound: the Sound Manager (`Sound.h`).
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
 the headers of HIToolbox can use them without a circular include. The

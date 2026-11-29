@@ -171,6 +171,29 @@ CHECK(Int64Bit, 8);
 #ifdef __UNICODECONVERTER__
 CHECK(UnicodeMapping, 12);
 #endif
+#ifdef __SOUND__
+CHECK(SndCommand, 8);
+CHECK(SndChannel, 1060);
+CHECK(ModRef, 6);
+CHECK(SndListResource, 22);
+CHECK(Snd2ListResource, 16);
+CHECK(SoundHeader, 24);
+CHECK(StateBlock, 128);
+CHECK(LeftOverBlock, 36);
+CHECK(CmpSoundHeader, 66);
+CHECK(ExtSoundHeader, 66);
+CHECK(ConversionBlock, 12);
+CHECK(SCStatus, 24);
+CHECK(SMStatus, 6);
+CHECK(AudioSelection, 12);
+CHECK(SoundInfoList, 6);
+CHECK(SoundComponentData, 28);
+CHECK(ExtendedSoundComponentData, 40);
+CHECK(SoundParamBlock, 62);
+CHECK(CompressionInfo, 20);
+CHECK(SoundComponentLink, 28);
+CHECK(SPB, 38);
+#endif
 #ifdef __CMAPPLICATION__
 CHECK(CMAppleProfileHeader, 128);
 CHECK(CMConcatProfileSet, 8);

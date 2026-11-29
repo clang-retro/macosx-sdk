@@ -1,0 +1,616 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: soundListRsrc, value: "'snd '"}
+- enum:
+    values:
+    - {name: rate48khz, value: 0xBB800000}
+    - {name: rate44khz, value: 0xAC440000}
+    - {name: rate32khz, value: 0x7D000000}
+    - {name: rate22050hz, value: 0x56220000}
+    - {name: rate22khz, value: 0x56EE8BA3}
+    - {name: rate16khz, value: 0x3E800000}
+    - {name: rate11khz, value: 0x2B7745D1}
+    - {name: rate11025hz, value: 0x2B110000}
+    - {name: rate8khz, value: 0x1F400000}
+- enum:
+    values:
+    - {name: sampledSynth, value: 5}
+    - {name: squareWaveSynth, value: 1}
+    - {name: waveTableSynth, value: 3}
+- enum:
+    values:
+    - {name: kMiddleC, value: 60}
+- enum:
+    values:
+    - {name: kNoVolume, value: 0}
+    - {name: kFullVolume, value: 256}
+- enum:
+    values:
+    - {name: stdQLength, value: 128}
+- enum:
+    values:
+    - {name: dataOffsetFlag, value: 0x8000}
+- enum:
+    values:
+    - {name: kUseOptionalOutputDevice, value: -1}
+- enum:
+    values:
+    - {name: notCompressed, value: 0}
+    - {name: fixedCompression, value: -1}
+    - {name: variableCompression, value: -2}
+- enum:
+    values:
+    - {name: twoToOne, value: 1}
+    - {name: eightToThree, value: 2}
+    - {name: threeToOne, value: 3}
+    - {name: sixToOne, value: 4}
+    - {name: sixToOnePacketSize, value: 8}
+    - {name: threeToOnePacketSize, value: 16}
+- enum:
+    values:
+    - {name: stateBlockSize, value: 64}
+    - {name: leftOverBlockSize, value: 32}
+- enum:
+    values:
+    - {name: firstSoundFormat, value: 1}
+    - {name: secondSoundFormat, value: 2}
+- enum:
+    values:
+    - {name: dbBufferReady, value: 1}
+    - {name: dbLastBuffer, value: 4}
+- enum:
+    values:
+    - {name: sysBeepDisable, value: 0}
+    - {name: sysBeepEnable, value: 1}
+    - {name: sysBeepSynchronous, value: 2}
+- enum:
+    values:
+    - {name: unitTypeNoSelection, value: 0xFFFF}
+    - {name: unitTypeSeconds, value: 0}
+- enum:
+    values:
+    - {name: stdSH, value: 0}
+    - {name: extSH, value: 255}
+    - {name: cmpSH, value: 254}
+- enum:
+    values:
+    - {name: nullCmd, value: 0}
+    - {name: initCmd, value: 1}
+    - {name: freeCmd, value: 2}
+    - {name: quietCmd, value: 3}
+    - {name: flushCmd, value: 4}
+    - {name: reInitCmd, value: 5}
+    - {name: waitCmd, value: 10}
+    - {name: pauseCmd, value: 11}
+    - {name: resumeCmd, value: 12}
+    - {name: callBackCmd, value: 13}
+    - {name: syncCmd, value: 14}
+    - {name: availableCmd, value: 24}
+    - {name: versionCmd, value: 25}
+    - {name: totalLoadCmd, value: 26}
+    - {name: loadCmd, value: 27}
+    - {name: freqDurationCmd, value: 40}
+    - {name: restCmd, value: 41}
+    - {name: freqCmd, value: 42}
+    - {name: ampCmd, value: 43}
+    - {name: timbreCmd, value: 44}
+    - {name: getAmpCmd, value: 45}
+    - {name: volumeCmd, value: 46}
+    - {name: getVolumeCmd, value: 47}
+    - {name: clockComponentCmd, value: 50}
+    - {name: getClockComponentCmd, value: 51}
+    - {name: scheduledSoundCmd, value: 52}
+    - {name: linkSoundComponentsCmd, value: 53}
+    - {name: waveTableCmd, value: 60}
+    - {name: phaseCmd, value: 61}
+    - {name: soundCmd, value: 80}
+    - {name: bufferCmd, value: 81}
+    - {name: rateCmd, value: 82}
+    - {name: continueCmd, value: 83}
+    - {name: doubleBufferCmd, value: 84}
+    - {name: getRateCmd, value: 85}
+    - {name: rateMultiplierCmd, value: 86}
+    - {name: getRateMultiplierCmd, value: 87}
+    - {name: sizeCmd, value: 90}
+    - {name: convertCmd, value: 91}
+- enum:
+    values:
+    - {name: initChanLeft, value: 2}
+    - {name: initChanRight, value: 3}
+    - {name: initNoInterp, value: 4}
+    - {name: initNoDrop, value: 8}
+    - {name: initMono, value: 128}
+    - {name: initStereo, value: 192}
+    - {name: initMACE3, value: 768}
+    - {name: initMACE6, value: 1024}
+    - {name: initPanMask, value: 3}
+    - {name: initSRateMask, value: 48}
+    - {name: initStereoMask, value: 192}
+    - {name: initCompMask, value: 65280}
+- enum:
+    values:
+    - {name: kSoundNotCompressed, value: "'NONE'"}
+    - {name: k8BitOffsetBinaryFormat, value: "'raw '"}
+    - {name: k16BitBigEndianFormat, value: "'twos'"}
+    - {name: k16BitLittleEndianFormat, value: "'sowt'"}
+    - {name: kFloat32Format, value: "'fl32'"}
+    - {name: kFloat64Format, value: "'fl64'"}
+    - {name: k24BitFormat, value: "'in24'"}
+    - {name: k32BitFormat, value: "'in32'"}
+    - {name: k32BitLittleEndianFormat, value: "'23ni'"}
+    - {name: kMACE3Compression, value: "'MAC3'"}
+    - {name: kMACE6Compression, value: "'MAC6'"}
+    - {name: kCDXA4Compression, value: "'cdx4'"}
+    - {name: kCDXA2Compression, value: "'cdx2'"}
+    - {name: kIMACompression, value: "'ima4'"}
+    - {name: kULawCompression, value: "'ulaw'"}
+    - {name: kALawCompression, value: "'alaw'"}
+    - {name: kDVAudioFormat, value: "'dvca'"}
+    - {name: kQDesignCompression, value: "'QDMC'"}
+    - {name: kQDesign2Compression, value: "'QDM2'"}
+    - {name: kQUALCOMMCompression, value: "'Qclp'"}
+    - {name: kFullMPEGLay3Format, value: "'.mp3'"}
+    - {name: kMicrosoftADPCMFormat, value: 0x6D730002}
+    - {name: kDVIIntelIMAFormat, value: 0x6D730011}
+    - {name: kMPEGLayer3Format, value: 0x6D730055}
+- enum:
+    values:
+    - {name: kOffsetBinary, value: k8BitOffsetBinaryFormat}
+    - {name: kTwosComplement, value: k16BitBigEndianFormat}
+    - {name: kLittleEndianFormat, value: k16BitLittleEndianFormat}
+- enum:
+    values:
+    - {name: siActiveChannels, value: "'chac'"}
+    - {name: siActiveLevels, value: "'lmac'"}
+    - {name: siAGCOnOff, value: "'agc '"}
+    - {name: siAsync, value: "'asyn'"}
+    - {name: siAVDisplayBehavior, value: "'avdb'"}
+    - {name: siChannelAvailable, value: "'chav'"}
+    - {name: siCompressionAvailable, value: "'cmav'"}
+    - {name: siCompressionFactor, value: "'cmfa'"}
+    - {name: siCompressionHeader, value: "'cmhd'"}
+    - {name: siCompressionNames, value: "'cnam'"}
+    - {name: siCompressionParams, value: "'evaw'"}
+    - {name: siCompressionSampleRate, value: "'cprt'"}
+    - {name: siCompressionChannels, value: "'cpct'"}
+    - {name: siCompressionOutputSampleRate, value: "'cort'"}
+    - {name: siCompressionInputRateList, value: "'crtl'"}
+    - {name: siCompressionType, value: "'comp'"}
+    - {name: siCompressionConfiguration, value: "'ccfg'"}
+    - {name: siContinuous, value: "'cont'"}
+    - {name: siDecompressionParams, value: "'wave'"}
+    - {name: siDecompressionConfiguration, value: "'dcfg'"}
+    - {name: siDecompressionOutputFormat, value: "'dcof'"}
+    - {name: siDeviceBufferInfo, value: "'dbin'"}
+    - {name: siDeviceConnected, value: "'dcon'"}
+    - {name: siDeviceIcon, value: "'icon'"}
+    - {name: siDeviceName, value: "'name'"}
+    - {name: siEQSpectrumBands, value: "'eqsb'"}
+    - {name: siEQSpectrumLevels, value: "'eqlv'"}
+    - {name: siEQSpectrumOnOff, value: "'eqlo'"}
+    - {name: siEQSpectrumResolution, value: "'eqrs'"}
+    - {name: siEQToneControlGain, value: "'eqtg'"}
+    - {name: siEQToneControlOnOff, value: "'eqtc'"}
+    - {name: siHardwareBalance, value: "'hbal'"}
+    - {name: siHardwareBalanceSteps, value: "'hbls'"}
+    - {name: siHardwareBass, value: "'hbas'"}
+    - {name: siHardwareBassSteps, value: "'hbst'"}
+    - {name: siHardwareBusy, value: "'hwbs'"}
+    - {name: siHardwareFormat, value: "'hwfm'"}
+    - {name: siHardwareMute, value: "'hmut'"}
+    - {name: siHardwareMuteNoPrefs, value: "'hmnp'"}
+    - {name: siHardwareTreble, value: "'htrb'"}
+    - {name: siHardwareTrebleSteps, value: "'hwts'"}
+    - {name: siHardwareVolume, value: "'hvol'"}
+    - {name: siHardwareVolumeSteps, value: "'hstp'"}
+    - {name: siHeadphoneMute, value: "'pmut'"}
+    - {name: siHeadphoneVolume, value: "'pvol'"}
+    - {name: siHeadphoneVolumeSteps, value: "'hdst'"}
+    - {name: siInputAvailable, value: "'inav'"}
+    - {name: siInputGain, value: "'gain'"}
+    - {name: siInputSource, value: "'sour'"}
+    - {name: siInputSourceNames, value: "'snam'"}
+    - {name: siLevelMeterOnOff, value: "'lmet'"}
+    - {name: siModemGain, value: "'mgai'"}
+    - {name: siMonitorAvailable, value: "'mnav'"}
+    - {name: siMonitorSource, value: "'mons'"}
+    - {name: siNumberChannels, value: "'chan'"}
+    - {name: siOptionsDialog, value: "'optd'"}
+    - {name: siOSTypeInputSource, value: "'inpt'"}
+    - {name: siOSTypeInputAvailable, value: "'inav'"}
+    - {name: siOutputDeviceName, value: "'onam'"}
+    - {name: siPlayThruOnOff, value: "'plth'"}
+    - {name: siPostMixerSoundComponent, value: "'psmx'"}
+    - {name: siPreMixerSoundComponent, value: "'prmx'"}
+    - {name: siQuality, value: "'qual'"}
+    - {name: siRateMultiplier, value: "'rmul'"}
+    - {name: siRecordingQuality, value: "'qual'"}
+    - {name: siSampleRate, value: "'srat'"}
+    - {name: siSampleRateAvailable, value: "'srav'"}
+    - {name: siSampleSize, value: "'ssiz'"}
+    - {name: siSampleSizeAvailable, value: "'ssav'"}
+    - {name: siSetupCDAudio, value: "'sucd'"}
+    - {name: siSetupModemAudio, value: "'sumd'"}
+    - {name: siSlopeAndIntercept, value: "'flap'"}
+    - {name: siSoundClock, value: "'sclk'"}
+    - {name: siUseThisSoundClock, value: "'sclc'"}
+    - {name: siSpeakerMute, value: "'smut'"}
+    - {name: siSpeakerVolume, value: "'svol'"}
+    - {name: siSSpCPULoadLimit, value: "'3dll'"}
+    - {name: siSSpLocalization, value: "'3dif'"}
+    - {name: siSSpSpeakerSetup, value: "'3dst'"}
+    - {name: siStereoInputGain, value: "'sgai'"}
+    - {name: siSubwooferMute, value: "'bmut'"}
+    - {name: siTerminalType, value: "'ttyp'"}
+    - {name: siTwosComplementOnOff, value: "'twos'"}
+    - {name: siVendorProduct, value: "'vpro'"}
+    - {name: siVolume, value: "'volu'"}
+    - {name: siVoxRecordInfo, value: "'voxr'"}
+    - {name: siVoxStopInfo, value: "'voxs'"}
+    - {name: siWideStereo, value: "'wide'"}
+    - {name: siSupportedExtendedFlags, value: "'exfl'"}
+    - {name: siRateConverterRollOffSlope, value: "'rcdb'"}
+    - {name: siOutputLatency, value: "'olte'"}
+    - {name: siHALAudioDeviceID, value: "'hlid'"}
+    - {name: siHALAudioDeviceUniqueID, value: "'huid'"}
+    - {name: siClientAcceptsVBR, value: "'cvbr'"}
+    - {name: siSourceIsExhausted, value: "'srcx'"}
+    - {name: siMediaContextID, value: "'uuid'"}
+    - {name: siCompressionMaxPacketSize, value: "'cmxp'"}
+- enum:
+    values:
+    - {name: siCloseDriver, value: "'clos'"}
+    - {name: siInitializeDriver, value: "'init'"}
+    - {name: siPauseRecording, value: "'paus'"}
+    - {name: siUserInterruptProc, value: "'user'"}
+- enum:
+    values:
+    - {name: siBestQuality, value: "'best'"}
+    - {name: siBetterQuality, value: "'betr'"}
+    - {name: siGoodQuality, value: "'good'"}
+    - {name: siNoneQuality, value: "'none'"}
+- enum:
+    values:
+    - {name: siDeviceIsConnected, value: 1}
+    - {name: siDeviceNotConnected, value: 0}
+    - {name: siDontKnowIfConnected, value: -1}
+    - {name: siReadPermission, value: 0}
+    - {name: siWritePermission, value: 1}
+- struct:
+    name: SndCommand
+    members:
+    - {name: cmd, type: "unsigned short"}
+    - {name: param1, type: "short"}
+    - {name: param2, type: "long"}
+    size: 8
+- typedef: {name: SndChannelPtr, type: "struct SndChannel *"}
+- callback: void SndCallBackProcPtr(SndChannelPtr chan, SndCommand *cmd)
+- struct:
+    name: SndChannel
+    members:
+    - {name: nextChan, type: "SndChannelPtr"}
+    - {name: firstMod, type: "Ptr"}
+    - {name: callBack, type: "SndCallBackUPP"}
+    - {name: userInfo, type: "long"}
+    - {name: wait, type: "long"}
+    - {name: cmdInProgress, type: "SndCommand"}
+    - {name: flags, type: "short"}
+    - {name: qLength, type: "short"}
+    - {name: qHead, type: "short"}
+    - {name: qTail, type: "short"}
+    - {name: queue, type: "SndCommand[128]"}
+    size: 1060
+- struct:
+    name: ModRef
+    members:
+    - {name: modNumber, type: "unsigned short"}
+    - {name: modInit, type: "long"}
+    size: 6
+- struct:
+    name: SndListResource
+    members:
+    - {name: format, type: "short"}
+    - {name: numModifiers, type: "short"}
+    - {name: modifierPart, type: "ModRef[1]"}
+    - {name: numCommands, type: "short"}
+    - {name: commandPart, type: "SndCommand[1]"}
+    - {name: dataPart, type: "UInt8[1]"}
+    size: 22
+- typedef: {name: SndListPtr, type: "SndListResource *"}
+- typedef: {name: SndListHandle, type: "SndListPtr *"}
+- typedef: {name: SndListHndl, type: "SndListHandle"}
+- struct:
+    name: Snd2ListResource
+    members:
+    - {name: format, type: "short"}
+    - {name: refCount, type: "short"}
+    - {name: numCommands, type: "short"}
+    - {name: commandPart, type: "SndCommand[1]"}
+    - {name: dataPart, type: "UInt8[1]"}
+    size: 16
+- typedef: {name: Snd2ListPtr, type: "Snd2ListResource *"}
+- typedef: {name: Snd2ListHandle, type: "Snd2ListPtr *"}
+- typedef: {name: Snd2ListHndl, type: "Snd2ListHandle"}
+- struct:
+    name: SoundHeader
+    members:
+    - {name: samplePtr, type: "Ptr"}
+    - {name: length, type: "unsigned long"}
+    - {name: sampleRate, type: "UnsignedFixed"}
+    - {name: loopStart, type: "unsigned long"}
+    - {name: loopEnd, type: "unsigned long"}
+    - {name: encode, type: "UInt8"}
+    - {name: baseFrequency, type: "UInt8"}
+    - {name: sampleArea, type: "UInt8[1]"}
+    size: 24
+- typedef: {name: SoundHeaderPtr, type: "SoundHeader *"}
+- struct:
+    name: StateBlock
+    members:
+    - {name: stateVar, type: "short[64]"}
+    size: 128
+- typedef: {name: StateBlockPtr, type: "StateBlock *"}
+- struct:
+    name: LeftOverBlock
+    members:
+    - {name: count, type: "unsigned long"}
+    - {name: sampleArea, type: "SInt8[32]"}
+    size: 36
+- typedef: {name: LeftOverBlockPtr, type: "LeftOverBlock *"}
+- struct:
+    name: CmpSoundHeader
+    members:
+    - {name: samplePtr, type: "Ptr"}
+    - {name: numChannels, type: "unsigned long"}
+    - {name: sampleRate, type: "UnsignedFixed"}
+    - {name: loopStart, type: "unsigned long"}
+    - {name: loopEnd, type: "unsigned long"}
+    - {name: encode, type: "UInt8"}
+    - {name: baseFrequency, type: "UInt8"}
+    - {name: numFrames, type: "unsigned long"}
+    - {name: AIFFSampleRate, type: "extended80"}
+    - {name: markerChunk, type: "Ptr"}
+    - {name: format, type: "OSType"}
+    - {name: futureUse2, type: "unsigned long"}
+    - {name: stateVars, type: "StateBlockPtr"}
+    - {name: leftOverSamples, type: "LeftOverBlockPtr"}
+    - {name: compressionID, type: "short"}
+    - {name: packetSize, type: "unsigned short"}
+    - {name: snthID, type: "unsigned short"}
+    - {name: sampleSize, type: "unsigned short"}
+    - {name: sampleArea, type: "UInt8[1]"}
+    size: 66
+- typedef: {name: CmpSoundHeaderPtr, type: "CmpSoundHeader *"}
+- struct:
+    name: ExtSoundHeader
+    members:
+    - {name: samplePtr, type: "Ptr"}
+    - {name: numChannels, type: "unsigned long"}
+    - {name: sampleRate, type: "UnsignedFixed"}
+    - {name: loopStart, type: "unsigned long"}
+    - {name: loopEnd, type: "unsigned long"}
+    - {name: encode, type: "UInt8"}
+    - {name: baseFrequency, type: "UInt8"}
+    - {name: numFrames, type: "unsigned long"}
+    - {name: AIFFSampleRate, type: "extended80"}
+    - {name: markerChunk, type: "Ptr"}
+    - {name: instrumentChunks, type: "Ptr"}
+    - {name: AESRecording, type: "Ptr"}
+    - {name: sampleSize, type: "unsigned short"}
+    - {name: futureUse1, type: "unsigned short"}
+    - {name: futureUse2, type: "unsigned long"}
+    - {name: futureUse3, type: "unsigned long"}
+    - {name: futureUse4, type: "unsigned long"}
+    - {name: sampleArea, type: "UInt8[1]"}
+    size: 66
+- typedef: {name: ExtSoundHeaderPtr, type: "ExtSoundHeader *"}
+- struct:
+    name: ConversionBlock
+    members:
+    - {name: destination, type: "short"}
+    - {name: unused, type: "short"}
+    - {name: inputPtr, type: "CmpSoundHeaderPtr"}
+    - {name: outputPtr, type: "CmpSoundHeaderPtr"}
+    size: 12
+- typedef: {name: ConversionBlockPtr, type: "ConversionBlock *"}
+- struct:
+    name: SCStatus
+    members:
+    - {name: scStartTime, type: "UnsignedFixed"}
+    - {name: scEndTime, type: "UnsignedFixed"}
+    - {name: scCurrentTime, type: "UnsignedFixed"}
+    - {name: scChannelBusy, type: "Boolean"}
+    - {name: scChannelDisposed, type: "Boolean"}
+    - {name: scChannelPaused, type: "Boolean"}
+    - {name: scUnused, type: "Boolean"}
+    - {name: scChannelAttributes, type: "unsigned long"}
+    - {name: scCPULoad, type: "long"}
+    size: 24
+- typedef: {name: SCStatusPtr, type: "SCStatus *"}
+- struct:
+    name: SMStatus
+    members:
+    - {name: smMaxCPULoad, type: "short"}
+    - {name: smNumChannels, type: "short"}
+    - {name: smCurCPULoad, type: "short"}
+    size: 6
+- typedef: {name: SMStatusPtr, type: "SMStatus *"}
+- struct:
+    name: AudioSelection
+    members:
+    - {name: unitType, type: "long"}
+    - {name: selStart, type: "UnsignedFixed"}
+    - {name: selEnd, type: "UnsignedFixed"}
+    size: 12
+- typedef: {name: AudioSelectionPtr, type: "AudioSelection *"}
+- struct:
+    name: SoundInfoList
+    members:
+    - {name: count, type: "short"}
+    - {name: infoHandle, type: "Handle"}
+    size: 6
+- typedef: {name: SoundInfoListPtr, type: "SoundInfoList *"}
+- struct:
+    name: SoundComponentData
+    members:
+    - {name: flags, type: "long"}
+    - {name: format, type: "OSType"}
+    - {name: numChannels, type: "short"}
+    - {name: sampleSize, type: "short"}
+    - {name: sampleRate, type: "UnsignedFixed"}
+    - {name: sampleCount, type: "long"}
+    - {name: buffer, type: "Byte *"}
+    - {name: reserved, type: "long"}
+    size: 28
+- typedef: {name: SoundComponentDataPtr, type: "SoundComponentData *"}
+- struct:
+    name: ExtendedSoundComponentData
+    members:
+    - {name: desc, type: "SoundComponentData"}
+    - {name: recordSize, type: "long"}
+    - {name: extendedFlags, type: "long"}
+    - {name: bufferSize, type: "long"}
+    size: 40
+- typedef: {name: ExtendedSoundComponentDataPtr, type: "ExtendedSoundComponentData *"}
+- typedef: {name: SoundParamBlockPtr, type: "struct SoundParamBlock *"}
+- callback: Boolean SoundParamProcPtr(SoundParamBlockPtr *pb)
+- struct:
+    name: SoundParamBlock
+    members:
+    - {name: recordSize, type: "long"}
+    - {name: desc, type: "SoundComponentData"}
+    - {name: rateMultiplier, type: "UnsignedFixed"}
+    - {name: leftVolume, type: "short"}
+    - {name: rightVolume, type: "short"}
+    - {name: quality, type: "long"}
+    - {name: filter, type: "ComponentInstance"}
+    - {name: moreRtn, type: "SoundParamUPP"}
+    - {name: completionRtn, type: "SoundParamUPP"}
+    - {name: refCon, type: "long"}
+    - {name: result, type: "short"}
+    size: 62
+- struct:
+    name: CompressionInfo
+    members:
+    - {name: recordSize, type: "long"}
+    - {name: format, type: "OSType"}
+    - {name: compressionID, type: "short"}
+    - {name: samplesPerPacket, type: "unsigned short"}
+    - {name: bytesPerPacket, type: "unsigned short"}
+    - {name: bytesPerFrame, type: "unsigned short"}
+    - {name: bytesPerSample, type: "unsigned short"}
+    - {name: futureUse1, type: "unsigned short"}
+    size: 20
+- typedef: {name: CompressionInfoPtr, type: "CompressionInfo *"}
+- typedef: {name: CompressionInfoHandle, type: "CompressionInfoPtr *"}
+- typedef: {name: SoundSource, type: "struct SoundSourceOpaque *"}
+- typedef: {name: SoundSourcePtr, type: "SoundSource *"}
+- struct:
+    name: SoundComponentLink
+    members:
+    - {name: description, type: "ComponentDescription"}
+    - {name: mixerID, type: "SoundSource"}
+    - {name: linkID, type: "SoundSource *"}
+    size: 28
+- typedef: {name: SoundComponentLinkPtr, type: "SoundComponentLink *"}
+- typedef: {name: SPBPtr, type: "struct SPB *"}
+- callback: void SICompletionProcPtr(SPBPtr inParamPtr)
+- callback: void SIInterruptProcPtr(SPBPtr inParamPtr, Ptr dataBuffer, short peakAmplitude, long sampleSize)
+- struct:
+    name: SPB
+    members:
+    - {name: inRefNum, type: "long"}
+    - {name: count, type: "unsigned long"}
+    - {name: milliseconds, type: "unsigned long"}
+    - {name: bufferLength, type: "unsigned long"}
+    - {name: bufferPtr, type: "Ptr"}
+    - {name: completionRoutine, type: "SICompletionUPP"}
+    - {name: interruptRoutine, type: "SIInterruptUPP"}
+    - {name: userLong, type: "long"}
+    - {name: error, type: "OSErr"}
+    - {name: unused1, type: "long"}
+    size: 38
+- typedef: {name: SoundConverter, type: "struct OpaqueSoundConverter *"}
+- callback: Boolean SoundConverterFillBufferDataProcPtr(SoundComponentDataPtr *data, void *refCon)
+- proto: void SysBeep(short duration)
+- proto: OSErr SndDoCommand(SndChannelPtr chan, const SndCommand *cmd, Boolean noWait)
+- proto: OSErr SndDoImmediate(SndChannelPtr chan, const SndCommand *cmd)
+- proto: OSErr SndNewChannel(SndChannelPtr *chan, short synth, long init, SndCallBackUPP userRoutine)
+- proto: OSErr SndDisposeChannel(SndChannelPtr chan, Boolean quietNow)
+- proto: OSErr SndPlay(SndChannelPtr chan, SndListHandle sndHandle, Boolean async)
+- proto: NumVersion SndSoundManagerVersion(void)
+- proto: OSErr SndChannelStatus(SndChannelPtr chan, short theLength, SCStatusPtr theStatus)
+- proto: OSErr SndManagerStatus(short theLength, SMStatusPtr theStatus)
+- proto: void SndGetSysBeepState(short *sysBeepState)
+- proto: OSErr SndSetSysBeepState(short sysBeepState)
+- proto: OSErr GetSysBeepVolume(long *level)
+- proto: OSErr SetSysBeepVolume(long level)
+- proto: OSErr GetDefaultOutputVolume(long *level)
+- proto: OSErr SetDefaultOutputVolume(long level)
+- proto: OSErr GetSoundHeaderOffset(SndListHandle sndHandle, long *offset)
+- proto: OSErr GetCompressionInfo(short compressionID, OSType format, short numChannels, short sampleSize, CompressionInfoPtr cp)
+- proto: OSErr SetSoundPreference(OSType theType, Str255 name, Handle settings)
+- proto: OSErr GetSoundPreference(OSType theType, Str255 name, Handle settings)
+- proto: OSErr OpenMixerSoundComponent(SoundComponentDataPtr outputDescription, long outputFlags, ComponentInstance *mixerComponent)
+- proto: OSErr CloseMixerSoundComponent(ComponentInstance ci)
+- proto: OSErr SndGetInfo(SndChannelPtr chan, OSType selector, void *infoPtr)
+- proto: OSErr SndSetInfo(SndChannelPtr chan, OSType selector, const void *infoPtr)
+- proto: OSErr GetSoundOutputInfo(Component outputDevice, OSType selector, void *infoPtr)
+- proto: OSErr SetSoundOutputInfo(Component outputDevice, OSType selector, const void *infoPtr)
+- proto: OSErr GetCompressionName(OSType compressionType, Str255 compressionName)
+- proto: OSErr SoundConverterOpen(const SoundComponentData *inputFormat, const SoundComponentData *outputFormat, SoundConverter *sc)
+- proto: OSErr SoundConverterClose(SoundConverter sc)
+- proto: OSErr SoundConverterGetBufferSizes(SoundConverter sc, unsigned long inputBytesTarget, unsigned long *inputFrames, unsigned long *inputBytes, unsigned long *outputBytes)
+- proto: OSErr SoundConverterBeginConversion(SoundConverter sc)
+- proto: OSErr SoundConverterConvertBuffer(SoundConverter sc, const void *inputPtr, unsigned long inputFrames, void *outputPtr, unsigned long *outputFrames, unsigned long *outputBytes)
+- proto: OSErr SoundConverterEndConversion(SoundConverter sc, void *outputPtr, unsigned long *outputFrames, unsigned long *outputBytes)
+- proto: OSErr SoundConverterGetInfo(SoundConverter sc, OSType selector, void *infoPtr)
+- proto: OSErr SoundConverterSetInfo(SoundConverter sc, OSType selector, void *infoPtr)
+- proto: OSErr SoundConverterFillBuffer(SoundConverter sc, SoundConverterFillBufferDataUPP fillBufferDataUPP, void *fillBufferDataRefCon, void *outputBuffer, unsigned long outputBufferByteSize, unsigned long *bytesWritten, unsigned long *framesWritten, unsigned long *outputFlags)
+- proto: OSErr SoundManagerGetInfo(OSType selector, void *infoPtr)
+- proto: OSErr SoundManagerSetInfo(OSType selector, const void *infoPtr)
+- proto: ComponentResult SoundComponentInitOutputDevice(ComponentInstance ti, long actions)
+- proto: ComponentResult SoundComponentSetSource(ComponentInstance ti, SoundSource sourceID, ComponentInstance source)
+- proto: ComponentResult SoundComponentGetSource(ComponentInstance ti, SoundSource sourceID, ComponentInstance *source)
+- proto: ComponentResult SoundComponentGetSourceData(ComponentInstance ti, SoundComponentDataPtr *sourceData)
+- proto: ComponentResult SoundComponentSetOutput(ComponentInstance ti, SoundComponentDataPtr requested, SoundComponentDataPtr *actual)
+- proto: ComponentResult SoundComponentAddSource(ComponentInstance ti, SoundSource *sourceID)
+- proto: ComponentResult SoundComponentRemoveSource(ComponentInstance ti, SoundSource sourceID)
+- proto: ComponentResult SoundComponentGetInfo(ComponentInstance ti, SoundSource sourceID, OSType selector, void *infoPtr)
+- proto: ComponentResult SoundComponentSetInfo(ComponentInstance ti, SoundSource sourceID, OSType selector, void *infoPtr)
+- proto: ComponentResult SoundComponentStartSource(ComponentInstance ti, short count, SoundSource *sources)
+- proto: ComponentResult SoundComponentStopSource(ComponentInstance ti, short count, SoundSource *sources)
+- proto: ComponentResult SoundComponentPauseSource(ComponentInstance ti, short count, SoundSource *sources)
+- proto: ComponentResult SoundComponentPlaySourceBuffer(ComponentInstance ti, SoundSource sourceID, SoundParamBlockPtr pb, long actions)
+- proto: OSErr SndRecord(ModalFilterUPP filterProc, Point corner, OSType quality, SndListHandle *sndHandle)
+- proto: NumVersion SPBVersion(void)
+- proto: OSErr SPBSignInDevice(short deviceRefNum, ConstStr255Param deviceName)
+- proto: OSErr SPBSignOutDevice(short deviceRefNum)
+- proto: OSErr SPBGetIndexedDevice(short count, Str255 deviceName, Handle *deviceIconHandle)
+- proto: OSErr SPBOpenDevice(ConstStr255Param deviceName, short permission, long *inRefNum)
+- proto: OSErr SPBCloseDevice(long inRefNum)
+- proto: OSErr SPBRecord(SPBPtr inParamPtr, Boolean asynchFlag)
+- proto: OSErr SPBPauseRecording(long inRefNum)
+- proto: OSErr SPBResumeRecording(long inRefNum)
+- proto: OSErr SPBStopRecording(long inRefNum)
+- proto: OSErr SPBGetRecordingStatus(long inRefNum, short *recordingStatus, short *meterLevel, unsigned long *totalSamplesToRecord, unsigned long *numberOfSamplesRecorded, unsigned long *totalMsecsToRecord, unsigned long *numberOfMsecsRecorded)
+- proto: OSErr SPBGetDeviceInfo(long inRefNum, OSType infoType, void *infoData)
+- proto: OSErr SPBSetDeviceInfo(long inRefNum, OSType infoType, void *infoData)
+- proto: OSErr SPBMillisecondsToBytes(long inRefNum, long *milliseconds)
+- proto: OSErr SPBBytesToMilliseconds(long inRefNum, long *byteCount)
+- proto: OSErr SetupSndHeader(SndListHandle sndHandle, short numChannels, UnsignedFixed sampleRate, short sampleSize, OSType compressionType, short baseNote, unsigned long numBytes, short *headerLen)
+- proto: OSErr SetupAIFFHeader(short fRefNum, short numChannels, UnsignedFixed sampleRate, short sampleSize, OSType compressionType, unsigned long numBytes, unsigned long numFrames)
+- proto: OSErr ParseAIFFHeader(short fRefNum, SoundComponentData *sndInfo, unsigned long *numFrames, unsigned long *dataOffset)
+- proto: OSErr ParseSndHeader(SndListHandle sndHandle, SoundComponentData *sndInfo, unsigned long *numFrames, unsigned long *dataOffset)
+- proto: ComponentResult SndInputReadAsync(ComponentInstance self, SPBPtr pb)
+- proto: ComponentResult SndInputReadSync(ComponentInstance self, SPBPtr pb)
+- proto: ComponentResult SndInputPauseRecording(ComponentInstance self)
+- proto: ComponentResult SndInputResumeRecording(ComponentInstance self)
+- proto: ComponentResult SndInputStopRecording(ComponentInstance self)
+- proto: ComponentResult SndInputGetStatus(ComponentInstance self, short *recordingStatus, unsigned long *totalSamplesToRecord, unsigned long *numberOfSamplesRecorded)
+- proto: ComponentResult SndInputGetDeviceInfo(ComponentInstance self, OSType infoType, void *infoData)
+- proto: ComponentResult SndInputSetDeviceInfo(ComponentInstance self, OSType infoType, void *infoData)
+- proto: ComponentResult SndInputInitHardware(ComponentInstance self)
