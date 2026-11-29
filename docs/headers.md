@@ -601,6 +601,7 @@ of the link.
 | `vecLib.h` | The umbrella header. |
 | `vecLibTypes.h` | The vector types (`vFloat`, `vUInt32` and the others). On PowerPC they need `-maltivec`. |
 | `cblas.h`, `vBLAS.h` | The BLAS. Mac OS X 10.0 has 11 functions. 10.2 and later have all of them. |
+| `vDSP.h` | The signal processing functions: Fourier transforms, convolution, and vector and matrix arithmetic. The names with the `vDSP_` prefix are in 10.4 and later. The names without the prefix are in 10.0 and later. |
 | `vForce.h` | The array math functions (`vvsinf` and the others) of 10.4 and later. |
 
 Each function has the availability of the first release that exports
