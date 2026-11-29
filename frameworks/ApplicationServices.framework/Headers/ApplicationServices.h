@@ -8,7 +8,8 @@
  * events), LaunchServices (open documents and applications, Uniform Type
  * Identifiers), HIServices (the Process Manager, icons and other
  * services of the human interface), PrintCore (the Carbon Printing
- * Manager), SpeechSynthesis, ImageIO (image sources and destinations,
+ * Manager), SpeechSynthesis, LangAnalysis (the Language Analysis and
+ * Dictionary Managers), FindByContent (to 10.4), ImageIO (image sources and destinations,
  * 10.4 and later) and CoreText (text layout, 10.5 and later). It includes Core Services first, as
  * Apple's header does. Include this header, not the headers of a
  * framework in ApplicationServices: clang finds a framework in an
@@ -37,6 +38,11 @@
 #endif
 #include <PrintCore/PrintCore.h>
 #include <SpeechSynthesis/SpeechSynthesis.h>
+#include <LangAnalysis/LangAnalysis.h>
+/* Mac OS X 10.5 has no FindByContent framework. */
+#if !defined(__has_include) || __has_include(<FindByContent/FindByContent.h>)
+#include <FindByContent/FindByContent.h>
+#endif
 /* Image I/O is in Mac OS X 10.4 and later. */
 #if !defined(__has_include) || __has_include(<ImageIO/ImageIO.h>)
 #include <ImageIO/ImageIO.h>

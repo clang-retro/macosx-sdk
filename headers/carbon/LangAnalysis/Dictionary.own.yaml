@@ -1,0 +1,79 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The Dictionary Manager keeps the
+# records of the dictionaries of the Language Analysis Manager.
+- typedef: {name: DCMObjectID, type: UInt32}
+- typedef: {name: DCMAccessMethodID, type: DCMObjectID}
+- typedef: {name: DCMDictionaryID, type: DCMObjectID}
+- typedef: {name: DCMObjectRef, type: struct OpaqueDCMObjectRef *}
+- typedef: {name: DCMDictionaryRef, type: DCMObjectRef}
+- typedef: {name: DCMObjectIterator, type: struct OpaqueDCMObjectIterator *}
+- typedef: {name: DCMAccessMethodIterator, type: DCMObjectIterator}
+- typedef: {name: DCMDictionaryIterator, type: DCMObjectIterator}
+- typedef: {name: DCMFoundRecordIterator, type: struct OpaqueDCMFoundRecordIterator *}
+- typedef: {name: DCMFieldTag, type: DescType}
+- typedef: {name: DCMFieldType, type: DescType}
+- typedef: {name: DCMUniqueID, type: UInt32}
+- typedef: {name: DCMFindMethod, type: OSType}
+- enum:
+    values:
+    - {name: kDCMFindMethodExactMatch, value: "'=   '"}
+    - {name: kDCMFindMethodBeginningMatch, value: "'bgwt'"}
+    - {name: kDCMFindMethodContainsMatch, value: "'cont'"}
+    - {name: kDCMFindMethodEndingMatch, value: "'ends'"}
+    - {name: kDCMFindMethodForwardTrie, value: "'ftri'"}
+    - {name: kDCMFindMethodBackwardTrie, value: "'btri'"}
+- typedef: {name: DCMFieldAttributes, type: OptionBits}
+- enum:
+    values:
+    - {name: kDCMIndexedFieldMask, value: 0x00000001}
+    - {name: kDCMRequiredFieldMask, value: 0x00000002}
+    - {name: kDCMIdentifyFieldMask, value: 0x00000004}
+    - {name: kDCMFixedSizeFieldMask, value: 0x00000008}
+    - {name: kDCMHiddenFieldMask, value: 0x80000000}
+- callback: Boolean DCMProgressFilterProcPtr(Boolean determinateProcess, UInt16 percentageComplete, UInt32 callbackUD)
+- proto: UInt32 DCMLibraryVersion(void)
+- proto: OSStatus DCMNewDictionary(DCMAccessMethodID accessMethodID, const FSSpec *newDictionaryFile, ScriptCode scriptTag, const AEDesc *listOfFieldInfoRecords, Boolean invisible, ItemCount recordCapacity, DCMDictionaryID *newDictionary)
+- proto: OSStatus DCMDeriveNewDictionary(DCMDictionaryID srcDictionary, const FSSpec *newDictionaryFile, ScriptCode scriptTag, Boolean invisible, ItemCount recordCapacity, DCMDictionaryID *newDictionary)
+- proto: OSStatus DCMDeleteDictionary(DCMDictionaryID dictionaryID)
+- proto: OSStatus DCMRegisterDictionaryFile(const FSSpec *dictionaryFile, DCMDictionaryID *dictionaryID)
+- proto: OSStatus DCMUnregisterDictionary(DCMDictionaryID dictionaryID)
+- proto: OSStatus DCMOpenDictionary(DCMDictionaryID dictionaryID, ByteCount protectKeySize, ConstLogicalAddress protectKey, DCMDictionaryRef *dictionaryRef)
+- proto: OSStatus DCMCloseDictionary(DCMDictionaryRef dictionaryRef)
+- proto: OSStatus DCMGetDictionaryWriteAccess(DCMDictionaryRef dictionaryRef, Duration timeOutDuration)
+- proto: OSStatus DCMReleaseDictionaryWriteAccess(DCMDictionaryRef dictionaryRef, Boolean commitTransaction)
+- proto: OSStatus DCMFindRecords(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMFindMethod findMethod, ItemCount preFetchedDataNum, DCMFieldTag preFetchedData[], ItemCount skipCount, ItemCount maxRecordCount, DCMFoundRecordIterator *recordIterator)
+- proto: ItemCount DCMCountRecordIterator(DCMFoundRecordIterator recordIterator)
+- proto: OSStatus DCMIterateFoundRecord(DCMFoundRecordIterator recordIterator, ByteCount maxKeySize, ByteCount *actualKeySize, LogicalAddress keyData, DCMUniqueID *uniqueID, AEDesc *dataList)
+- proto: OSStatus DCMDisposeRecordIterator(DCMFoundRecordIterator recordIterator)
+- proto: OSStatus DCMCountRecord(DCMDictionaryID dictionaryID, ItemCount *count)
+- proto: OSStatus DCMGetRecordSequenceNumber(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID, ItemCount *sequenceNum)
+- proto: OSStatus DCMGetNthRecord(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ItemCount serialNum, ByteCount maxKeySize, ByteCount *keySize, LogicalAddress keyData, DCMUniqueID *uniqueID)
+- proto: OSStatus DCMGetNextRecord(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID, ByteCount maxKeySize, ByteCount *nextKeySize, LogicalAddress nextKeyData, DCMUniqueID *nextUniqueID)
+- proto: OSStatus DCMGetPrevRecord(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID, ByteCount maxKeySize, ByteCount *prevKeySize, LogicalAddress prevKeyData, DCMUniqueID *prevUniqueID)
+- proto: OSStatus DCMGetFieldData(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID, ItemCount numOfData, const DCMFieldTag dataTag[], AEDesc *dataList)
+- proto: OSStatus DCMSetFieldData(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID, const AEDesc *dataList)
+- proto: OSStatus DCMAddRecord(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, Boolean checkOnly, const AEDesc *dataList, DCMUniqueID *newUniqueID)
+- proto: OSStatus DCMDeleteRecord(DCMDictionaryRef dictionaryRef, DCMFieldTag keyFieldTag, ByteCount keySize, ConstLogicalAddress keyData, DCMUniqueID uniqueID)
+- proto: OSStatus DCMReorganizeDictionary(DCMDictionaryID dictionaryID, ItemCount extraCapacity, DCMProgressFilterUPP progressProc, UInt32 userData)
+- proto: OSStatus DCMCompactDictionary(DCMDictionaryID dictionaryID, DCMProgressFilterUPP progressProc, UInt32 userData)
+- proto: OSStatus DCMGetFileFromDictionaryID(DCMDictionaryID dictionaryID, FSSpec *fileRef)
+- proto: OSStatus DCMGetDictionaryIDFromFile(const FSSpec *fileRef, DCMDictionaryID *dictionaryID)
+- proto: DCMDictionaryID DCMGetDictionaryIDFromRef(DCMDictionaryRef dictionaryRef)
+- proto: OSStatus DCMGetDictionaryFieldInfo(DCMDictionaryID dictionaryID, DCMFieldTag fieldTag, AEDesc *fieldInfoRecord)
+- proto: OSStatus DCMGetFieldTagAndType(const AEDesc *fieldInfoRecord, DCMFieldTag *fieldTag, DCMFieldType *fieldType)
+- proto: OSStatus DCMGetFieldMaxRecordSize(const AEDesc *fieldInfoRecord, ByteCount *maxRecordSize)
+- proto: OSStatus DCMGetFieldAttributes(const AEDesc *fieldInfoRecord, DCMFieldAttributes *attributes)
+- proto: OSStatus DCMGetFieldDefaultData(const AEDesc *fieldInfoRecord, DescType desiredType, AEDesc *fieldDefaultData)
+- proto: OSStatus DCMGetFieldFindMethods(const AEDesc *fieldInfoRecord, ItemCount findMethodsArrayMaxSize, DCMFindMethod findMethodsArray[], ItemCount *actualNumberOfFindMethods)
+- proto: OSStatus DCMCreateFieldInfoRecord(DescType fieldTag, DescType fieldType, ByteCount maxRecordSize, DCMFieldAttributes fieldAttributes, AEDesc *fieldDefaultData, ItemCount numberOfFindMethods, DCMFindMethod findMethods[], AEDesc *fieldInfoRecord)
+- proto: OSStatus DCMGetDictionaryProperty(DCMDictionaryID dictionaryID, DCMFieldTag propertyTag, ByteCount maxPropertySize, ByteCount *actualSize, LogicalAddress propertyValue)
+- proto: OSStatus DCMSetDictionaryProperty(DCMDictionaryID dictionaryID, DCMFieldTag propertyTag, ByteCount propertySize, ConstLogicalAddress propertyValue)
+- proto: OSStatus DCMGetDictionaryPropertyList(DCMDictionaryID dictionaryID, ItemCount maxPropertyNum, ItemCount *numProperties, DCMFieldTag propertyTag[])
+- proto: OSStatus DCMCreateDictionaryIterator(DCMDictionaryIterator *dictionaryIterator)
+- proto: OSStatus DCMCreateAccessMethodIterator(DCMAccessMethodIterator *accessMethodIterator)
+- proto: ItemCount DCMCountObjectIterator(DCMObjectIterator iterator)
+- proto: OSStatus DCMIterateObject(DCMObjectIterator iterator, DCMObjectID *objectID)
+- proto: OSStatus DCMResetObjectIterator(DCMObjectIterator iterator)
+- proto: OSStatus DCMDisposeObjectIterator(DCMObjectIterator iterator)
+- proto: OSStatus DCMGetAccessMethodIDFromName(ConstStr63Param accessMethodName, DCMAccessMethodID *accessMethodID)

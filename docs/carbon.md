@@ -62,7 +62,7 @@ The files that we write can also use these short forms:
 `frameworks/UMBRELLA.framework/Frameworks/FRAMEWORK.framework/Headers`.
 UMBRELLA is CoreServices for CarbonCore and OSServices,
 ApplicationServices for ATS, ColorSync, QD, AE, LaunchServices,
-HIServices, PrintCore and SpeechSynthesis, and Carbon for HIToolbox,
+HIServices, PrintCore, SpeechSynthesis, LangAnalysis and FindByContent, and Carbon for HIToolbox,
 CarbonSound, OpenScripting, Print, NavigationServices, HTMLRendering,
 SpeechRecognition, Ink, CommonPanels, SecurityHI and Help.
 `tools/install-headers.py` runs it as its last step. For each header,
@@ -122,7 +122,8 @@ the build and stream functions, the Mach functions and a common part of
 the registry), Launch Services, the Process
 Manager, Icon Services, the Pasteboard Manager, Translation Services,
 the Accessibility API (`AX*`), Universal Access,
-the Speech Synthesis Manager and ATSUI (the `ATSUnicode*.h` headers of
+the Speech Synthesis Manager, the Language Analysis Manager and the
+Dictionary Manager (LangAnalysis), Find By Content (10.0 to 10.4, PowerPC only) and ATSUI (the `ATSUnicode*.h` headers of
 QD, with the ATS layout types and the SFNT name types). `SFNTLayoutTypes.h`
 has the baseline types and the font feature types, but only some of the
 feature selectors. In Carbon, HIToolbox has Carbon
