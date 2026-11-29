@@ -1,0 +1,95 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: InkTextRef, type: struct OpaqueInkTextRef *}
+- typedef: {name: InkStrokeRef, type: struct OpaqueInkStrokeRef *}
+- struct:
+    name: InkPoint
+    members:
+    - {name: point, type: HIPoint}
+    - {name: tabletPointData, type: TabletPointRec}
+    - {name: keyModifiers, type: UInt32}
+    size: 44
+- typedef: {name: InkUserWritingModeType, type: UInt32}
+- enum:
+    values:
+    - {name: kInkWriteNowhere, value: 0}
+    - {name: kInkWriteAnywhere, value: 1}
+    - {name: kInkWriteInInkAwareAppsOnly, value: 2}
+- typedef: {name: InkApplicationWritingModeType, type: UInt32}
+- enum:
+    values:
+    - {name: kInkWriteNowhereInApp, value: 0}
+    - {name: kInkWriteAnywhereInApp, value: 1}
+- typedef: {name: InkRecognitionType, type: UInt32}
+- enum:
+    values:
+    - {name: kInkRecognitionNone, value: 0}
+    - {name: kInkRecognitionCharacter, value: 1}
+    - {name: kInkRecognitionGesture, value: 2}
+    - {name: kInkRecognitionDefault, value: 3}
+- typedef: {name: InkSourceType, type: UInt32}
+- enum:
+    values:
+    - {name: kInkSourceUser, value: 1}
+    - {name: kInkSourceApplication, value: 2}
+- typedef: {name: InkTerminationType, type: UInt32}
+- enum:
+    values:
+    - {name: kInkTerminationNone, value: 0}
+    - {name: kInkTerminationTimeOut, value: 1}
+    - {name: kInkTerminationOutOfProximity, value: 2}
+    - {name: kInkTerminationRecognizerHorizontalBreak, value: 4}
+    - {name: kInkTerminationRecognizerVerticalBreak, value: 8}
+    - {name: kInkTerminationStroke, value: 16}
+    - {name: kInkTerminationAll, value: 0xFFFFFFFF}
+- typedef: {name: InkDrawingModeType, type: UInt32}
+- enum:
+    values:
+    - {name: kInkDrawNothing, value: 0}
+    - {name: kInkDrawInkOnly, value: 1}
+    - {name: kInkDrawInkAndWritingGuides, value: 2}
+- typedef: {name: InkTextDrawFlagsType, type: UInt32}
+- enum:
+    values:
+    - {name: kInkTextDrawDefault, value: 0}
+    - {name: kInkTextDrawIgnorePressure, value: 1}
+    - {name: kInkTextDrawHonorContext, value: 2}
+- enum:
+    values:
+    - {name: kEventClassInk, value: "'ink '"}
+- enum:
+    values:
+    - {name: kEventInkPoint, value: 10}
+    - {name: kEventInkGesture, value: 11}
+    - {name: kEventInkText, value: 12}
+- enum:
+    values:
+    - {name: kEventParamInkTextRef, value: "'iwrd'"}
+    - {name: kEventParamInkKeyboardShortcut, value: "'ikbd'"}
+    - {name: kEventParamInkGestureKind, value: "'gknd'"}
+    - {name: kEventParamInkGestureBounds, value: "'gbnd'"}
+    - {name: kEventParamInkGestureHotspot, value: "'ghot'"}
+- proto: InkUserWritingModeType InkUserWritingMode(void)
+- proto: void InkSetApplicationWritingMode(InkApplicationWritingModeType iWriteWhere)
+- proto: void InkSetApplicationRecognitionMode(InkRecognitionType iRecognitionType)
+- proto: void InkSetPhraseTerminationMode(InkSourceType iSource, InkTerminationType iAllowedTerminationTypes)
+- proto: void InkTerminateCurrentPhrase(InkSourceType iSource)
+- proto: void InkSetDrawingMode(InkDrawingModeType iDrawingMode)
+- proto: void InkAddStrokeToCurrentPhrase(InkSourceType iSource, InkStrokeRef iStrokeRef)
+- proto: Boolean InkIsPhraseInProgress(void)
+- proto: CFTypeID InkTextGetTypeID(void)
+- proto: CFTypeID InkStrokeGetTypeID(void)
+- proto: CFStringRef InkTextCreateCFString(InkTextRef iTextRef, CFIndex iAlternateIndex)
+- proto: CFIndex InkTextAlternatesCount(InkTextRef iTextRef)
+- proto: ItemCount InkTextInsertAlternatesInMenu(InkTextRef iTextRef, MenuRef iMenuRef, MenuItemIndex iAfterItem)
+- proto: CFIndex InkTextGetStrokeCount(InkTextRef iTextRef)
+- proto: InkStrokeRef InkTextGetStroke(InkTextRef iTextRef, CFIndex iStrokeIndex)
+- proto: HIRect InkTextBounds(InkTextRef iTextRef)
+- proto: void InkTextDraw(InkTextRef iTextRef, CGContextRef iContext, const CGRect *iBounds, InkTextDrawFlagsType iFlags)
+- proto: InkTextRef InkTextCopy(InkTextRef iTextRef)
+- proto: CFIndex InkTextFlatten(InkTextRef iTextRef, CFMutableDataRef ioDataRef, CFIndex iIndex)
+- proto: InkTextRef InkTextCreateFromCFData(CFDataRef iFlattenedInkText, CFIndex iIndex)
+- proto: UInt32 InkTextKeyModifiers(InkTextRef iTextRef)
+- proto: CFIndex InkStrokeGetPointCount(InkStrokeRef iStrokeRef)
+- proto: InkPoint *InkStrokeGetPoints(InkStrokeRef iStrokeRef, InkPoint *oPointBuffer)

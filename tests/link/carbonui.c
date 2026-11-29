@@ -131,5 +131,9 @@ int main(void)
 			events++;
 	}
 #endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1030
+	if (InkUserWritingMode() == kInkWriteAnywhere)
+		events++;
+#endif
 	return events;
 }
