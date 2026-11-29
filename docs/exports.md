@@ -58,7 +58,9 @@ the releases came from these sources:
   a symbol that only Intel 10.4 had. It does not add a symbol that 10.4
   did not have. `INTEL_ONLY_10_4` in the script lists the Intel-only
   symbols that the Darwin source of 10.4 shows (for example
-  `objc_msgSend_fpret` in objc4-274). The script adds them. Some symbols moved to another library in 10.5 (for
+  `objc_msgSend_fpret` in objc4-274, and the C99 complex helpers
+  `__mulsc3` to `__divxc3` and the x87 `long double` conversions of
+  `libgcc_s.1.dylib`, from GCC 4.0.1 on Intel 10.4). The script adds them. Some symbols moved to another library in 10.5 (for
   example from Foundation to CoreFoundation). The 10.5 library that had
   the symbol on 10.4 marks it with `$ld$add$os10.4$`, so the 10.4 library
   keeps it. Some libraries moved or got a new name in 10.5 (AE and
