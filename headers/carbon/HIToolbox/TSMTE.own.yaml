@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: kTSMTESignature, value: "'tmTE'"}
+    - {name: kTSMTEDialog, value: "'tmDI'"}
+- enum:
+    values:
+    - {name: kTSMTEAutoScroll, value: 1}
+- callback: void TSMTEPreUpdateProcPtr(TEHandle textH, long refCon)
+- callback: void TSMTEPostUpdateProcPtr(TEHandle textH, long fixLen, long inputAreaStart, long inputAreaEnd, long pinStart, long pinEnd, long refCon)
+- struct:
+    name: TSMTERec
+    members:
+    - {name: textH, type: TEHandle}
+    - {name: preUpdateProc, type: TSMTEPreUpdateUPP}
+    - {name: postUpdateProc, type: TSMTEPostUpdateUPP}
+    - {name: updateFlag, type: long}
+    - {name: refCon, type: long}
+    size: 20
+- typedef: {name: TSMTERecPtr, type: TSMTERec *}
+- typedef: {name: TSMTERecHandle, type: TSMTERecPtr *}
+- proto: Boolean IsTSMTEDialog(DialogRef dialog)
+- proto: TSMDocumentID GetTSMTEDialogDocumentID(DialogRef dialog)
+- proto: TSMTERecHandle GetTSMTEDialogTSMTERecHandle(DialogRef dialog)
+- proto: void SetTSMTEDialogDocumentID(DialogRef dialog, TSMDocumentID documentID)
+- proto: void SetTSMTEDialogTSMTERecHandle(DialogRef dialog, TSMTERecHandle tsmteRecHandle)

@@ -260,13 +260,15 @@ Services and ApplicationServices first, as Apple's header does.
   HIShape, HIView, HIToolbar and HITheme are the interfaces of 10.2 and
   later. `DataBrowser.h` has the Data Browser control. `MacTextEditor.h`
   has MLTE (the TXN functions) and HITextView.
+  `TextServices.h`, `TSMTE.h`, `Keyboards.h`, `TypeSelect.h` and
+  `Translation.h` have the Text Services Manager, the keyboard layout
+  functions, type selection and the Translation Manager.
 - NavigationServices: the Navigation Services functions of the classic
-  Mac OS.
+  Mac OS, and the dialog functions of 10.1 and later.
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
 the headers of HIToolbox can use them without a circular include. The
-Text Services Manager and the other frameworks of Carbon are not there
-yet.
+other frameworks of Carbon are not there yet.
 
 ## OpenGL and GLUT
 

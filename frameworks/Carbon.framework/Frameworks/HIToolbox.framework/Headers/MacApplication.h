@@ -76,6 +76,8 @@ extern ScriptCode GetApplicationScript(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND
 
 extern OSStatus HIAboutBox(CFDictionaryRef inOptions) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+extern OSStatus HISearchWindowShow(CFStringRef inSearchString, OptionBits inFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

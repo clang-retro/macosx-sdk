@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: kNavDialogCreationOptionsVersion, value: 0}
+- struct:
+    name: NavDialogCreationOptions
+    members:
+    - {name: version, type: UInt16}
+    - {name: optionFlags, type: NavDialogOptionFlags}
+    - {name: location, type: Point}
+    - {name: clientName, type: CFStringRef}
+    - {name: windowTitle, type: CFStringRef}
+    - {name: actionButtonLabel, type: CFStringRef}
+    - {name: cancelButtonLabel, type: CFStringRef}
+    - {name: saveFileName, type: CFStringRef}
+    - {name: message, type: CFStringRef}
+    - {name: preferenceKey, type: UInt32}
+    - {name: popupExtension, type: CFArrayRef}
+    - {name: modality, type: WindowModality}
+    - {name: parentWindow, type: WindowRef}
+    - {name: reserved, type: "char[16]"}
+    size: 66
+- proto: OSErr NavGetDefaultDialogOptions(NavDialogOptions *dialogOptions)
+- proto: OSStatus NavGetDefaultDialogCreationOptions(NavDialogCreationOptions *outOptions)
+- proto: OSStatus NavCreateGetFileDialog(const NavDialogCreationOptions *inOptions, NavTypeListHandle inTypeList, NavEventUPP inEventProc, NavPreviewUPP inPreviewProc, NavObjectFilterUPP inFilterProc, void *inClientData, NavDialogRef *outDialog)
+- proto: OSStatus NavCreatePutFileDialog(const NavDialogCreationOptions *inOptions, OSType inFileType, OSType inFileCreator, NavEventUPP inEventProc, void *inClientData, NavDialogRef *outDialog)
+- proto: OSStatus NavCreateAskReviewDocumentsDialog(const NavDialogCreationOptions *inOptions, UInt32 inDocumentCount, NavEventUPP inEventProc, void *inClientData, NavDialogRef *outDialog)
+- proto: OSStatus NavCreateAskSaveChangesDialog(const NavDialogCreationOptions *inOptions, NavAskSaveChangesAction inAction, NavEventUPP inEventProc, void *inClientData, NavDialogRef *outDialog)
+- proto: OSStatus NavCreateAskDiscardChangesDialog(const NavDialogCreationOptions *inOptions, NavEventUPP inEventProc, void *inClientData, NavDialogRef *outDialog)
+- proto: OSStatus NavCreateChooseFileDialog(const NavDialogCreationOptions *inOptions, NavTypeListHandle inTypeList, NavEventUPP inEventProc, NavPreviewUPP inPreviewProc, NavObjectFilterUPP inFilterProc, void *inClientData, NavDialogRef *outDialog)
+- proto: OSStatus NavCreateChooseFolderDialog(const NavDialogCreationOptions *inOptions, NavEventUPP inEventProc, NavObjectFilterUPP inFilterProc, void *inClientData, NavDialogRef *outDialog)
+- proto: OSStatus NavCreateChooseVolumeDialog(const NavDialogCreationOptions *inOptions, NavEventUPP inEventProc, NavObjectFilterUPP inFilterProc, void *inClientData, NavDialogRef *outDialog)
+- proto: OSStatus NavCreateChooseObjectDialog(const NavDialogCreationOptions *inOptions, NavEventUPP inEventProc, NavPreviewUPP inPreviewProc, NavObjectFilterUPP inFilterProc, void *inClientData, NavDialogRef *outDialog)
+- proto: OSStatus NavCreateNewFolderDialog(const NavDialogCreationOptions *inOptions, NavEventUPP inEventProc, void *inClientData, NavDialogRef *outDialog)
+- proto: OSStatus NavDialogRun(NavDialogRef inDialog)
+- proto: void NavDialogDispose(NavDialogRef inDialog)
+- proto: WindowRef NavDialogGetWindow(NavDialogRef inDialog)
+- proto: NavUserAction NavDialogGetUserAction(NavDialogRef inDialog)
+- proto: OSStatus NavDialogGetReply(NavDialogRef inDialog, NavReplyRecord *outReply)
+- proto: CFStringRef NavDialogGetSaveFileName(NavDialogRef inPutFileDialog)
+- proto: OSStatus NavDialogSetSaveFileName(NavDialogRef inPutFileDialog, CFStringRef inFileName)
+- proto: Boolean NavDialogGetSaveFileExtensionHidden(NavDialogRef inPutFileDialog)
+- proto: OSStatus NavDialogSetSaveFileExtensionHidden(NavDialogRef inPutFileDialog, Boolean inHidden)
+- proto: OSStatus NavDialogSetFilterTypeIdentifiers(NavDialogRef inGetFileDialog, CFArrayRef inTypeIdentifiers)

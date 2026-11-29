@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: TSMDocumentPropertyTag, type: OSType}
+- enum:
+    values:
+    - {name: kTSMDocumentPropertySupportGlyphInfo, value: "'dpgi'"}
+    - {name: kTSMDocumentPropertyUnicodeInputWindow, value: "'dpub'"}
+    - {name: kTSMDocumentRefconPropertyTag, value: "'refc'"}
+    - {name: kTSMDocumentInputModePropertyTag, value: "'imim'"}
+    - {name: kTSMDocumentWindowLevelPropertyTag, value: "'twlp'"}
+    - {name: kTSMDocumentTextServicePropertyTag, value: "'tssp'"}
+    - {name: kTSMDocumentUnicodePropertyTag, value: "'uprp'"}
+    - {name: kTSMDocumentTSMTEPropertyTag, value: "'tmte'"}
+    - {name: kTSMDocumentSupportDocumentAccessPropertyTag, value: "'dapy'"}
+    - {name: kTSMDocumentUseFloatingWindowPropertyTag, value: "'uswm'"}
+- typedef: {name: TextServiceClass, type: OSType}
+- enum:
+    values:
+    - {name: kKeyboardInputMethodClass, value: "'inpm'"}
+    - {name: kInkInputMethodClass, value: "'ink '"}
+    - {name: kCharacterPaletteInputMethodClass, value: "'cplt'"}
+- proto: TSMDocumentID TSMGetActiveDocument(void)
+- proto: OSStatus TSMSetDocumentProperty(TSMDocumentID docID, TSMDocumentPropertyTag propertyTag, UInt32 propertySize, void *propertyData)
+- proto: OSStatus TSMGetDocumentProperty(TSMDocumentID docID, TSMDocumentPropertyTag propertyTag, UInt32 bufferSize, UInt32 *actualSize, void *propertyBuffer)
+- proto: OSStatus TSMRemoveDocumentProperty(TSMDocumentID docID, TSMDocumentPropertyTag propertyTag)
+- proto: OSStatus TSMSetInlineInputRegion(TSMDocumentID inTSMDocument, WindowRef inWindow, RgnHandle inRegion)
+- proto: OSStatus TSMProcessRawKeyEvent(EventRef inEvent)
+- proto: OSErr GetTextServiceProperty(ComponentInstance ts, OSType propertySelector, SInt32 *result)
+- proto: OSErr SetTextServiceProperty(ComponentInstance ts, OSType propertySelector, SInt32 value)
+- proto: OSErr GetDefaultInputMethodOfClass(Component *aComp, ScriptLanguageRecord *slRecPtr, TextServiceClass tsClass)
+- proto: OSErr SetDefaultInputMethodOfClass(Component aComp, ScriptLanguageRecord *slRecPtr, TextServiceClass tsClass)
+- proto: OSStatus SelectTextService(Component aComp)
+- proto: OSStatus DeselectTextService(Component aComp)
+- proto: OSStatus EnableTextService(Component aComp, Boolean enableService)
+- proto: void KeyScript(short code)

@@ -120,12 +120,14 @@ the Carbon Scrap Manager, the Drag Manager, Appearance, Help Tags,
 Interface Builder nibs, the Apple Event interaction functions and the
 dock tile and system UI mode functions, HIObject, HIArchive, HIShape,
 HIView (with the scroll, image, combo box, search field and segmented
-views), HIToolbar, HITheme, the Data Browser, MLTE and HITextView.
-NavigationServices has the
-classic Navigation Services functions. ATSUI, the ColorSync CMM
+views), HIToolbar, HITheme, the Data Browser, MLTE and HITextView,
+the Text Services Manager (with TSMTE), the keyboard layout functions,
+TypeSelect and the Translation Manager. NavigationServices has the
+classic Navigation Services functions and the dialog functions of 10.1
+and later (`NavCreateGetFileDialog` and the others). ATSUI, the ColorSync CMM
 interface, the PrintCore driver interface (tickets, templates, plug-ins),
-the other headers of HIServices, the Text Services Manager and the
-other frameworks of Carbon are not there yet. The names that the frameworks
+the other headers of HIServices and the other frameworks of Carbon
+are not there yet. The names that the frameworks
 export but that the headers do not declare are mostly private or not
 done yet. To see them:
 

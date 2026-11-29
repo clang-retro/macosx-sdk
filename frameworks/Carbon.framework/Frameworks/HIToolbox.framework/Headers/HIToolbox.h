@@ -30,6 +30,7 @@
 #include <HIToolbox/HIToolbar.h>
 #include <HIToolbox/HIView.h>
 #include <HIToolbox/IBCarbonRuntime.h>
+#include <HIToolbox/Keyboards.h>
 #include <HIToolbox/Lists.h>
 #include <HIToolbox/MacApplication.h>
 #include <HIToolbox/MacHelp.h>
@@ -38,7 +39,10 @@
 #include <HIToolbox/Menus.h>
 #include <HIToolbox/Notification.h>
 #include <HIToolbox/Scrap.h>
+#include <HIToolbox/TSMTE.h>
 #include <HIToolbox/TextEdit.h>
 #include <HIToolbox/TextServices.h>
+#include <HIToolbox/Translation.h>
+#include <HIToolbox/TypeSelect.h>
 
 #endif /* __HITOOLBOX__ */

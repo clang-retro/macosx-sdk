@@ -33,3 +33,4 @@
 - proto: TextEncoding GetApplicationTextEncoding(void)
 - proto: ScriptCode GetApplicationScript(void)
 - proto: OSStatus HIAboutBox(CFDictionaryRef inOptions)
+- proto: OSStatus HISearchWindowShow(CFStringRef inSearchString, OptionBits inFlags)

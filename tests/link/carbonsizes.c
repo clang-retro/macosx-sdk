@@ -292,6 +292,9 @@ CHECK(NMRec, 36);
 #ifdef __SCRAP__
 CHECK(ScrapFlavorInfo, 8);
 #endif
+#ifdef __TSMTE__
+CHECK(TSMTERec, 20);
+#endif
 #ifdef __TEXTEDIT__
 CHECK(TERec, 98);
 CHECK(StyleRun, 4);
@@ -309,6 +312,13 @@ CHECK(ScriptLanguageSupport, 6);
 CHECK(TextServiceInfo, 260);
 CHECK(TextServiceList, 262);
 #endif
+#ifdef __TRANSLATION__
+CHECK(FileTypeSpec, 18);
+CHECK(FileTranslationSpec, 44);
+#endif
+#ifdef __TYPESELECT__
+CHECK(TypeSelectRecord, 70);
+#endif
 #ifdef __LSINFO__
 CHECK(LSItemInfoRecord, 24);
 #endif
@@ -316,6 +326,13 @@ CHECK(LSItemInfoRecord, 24);
 CHECK(LSLaunchFSRefSpec, 24);
 CHECK(LSLaunchURLSpec, 20);
 CHECK(LSApplicationParameters, 28);
+#endif
+#ifdef __NAVIGATION__
+CHECK(NavDialogCreationOptions, 66);
+CHECK(NavReplyRecord, 256);
+CHECK(NavMenuItemSpec, 512);
+CHECK(NavDialogOptions, 2048);
+CHECK(NavCBRec, 254);
 #endif
 #ifdef __KEYCHAINCORE__
 CHECK(KCAttribute, 12);

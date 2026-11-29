@@ -74,6 +74,17 @@ extern OSStatus GetDragDropAction(DragRef theDrag, DragActions *outAction) AVAIL
 
 extern OSStatus SetDragDropAction(DragRef theDrag, DragActions inAction) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 
+typedef OSType StandardDropLocation;
+
+enum {
+    kDragStandardDropLocationTrash = 'trsh',
+    kDragStandardDropLocationUnknown = 'unkn',
+};
+
+extern OSStatus SetStandardDropLocation(DragRef theDrag, StandardDropLocation location) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus GetStandardDropLocation(DragRef theDrag, StandardDropLocation *outDropLocation) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
 typedef UInt32 DragItemRef;
 
 typedef OSType FlavorType;

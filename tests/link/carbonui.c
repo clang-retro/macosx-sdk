@@ -92,5 +92,21 @@ int main(void)
 	if (GetDataBrowserItemCount(NULL, kDataBrowserNoItem, false, kDataBrowserItemAnyState,
 	                            &itemCount) == noErr)
 		return 15;
+	{
+		TypeSelectRecord tsr;
+
+		TypeSelectClear(&tsr);
+	}
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
+	{
+		NavDialogCreationOptions navOptions;
+		CFIndex layouts;
+
+		if (NavGetDefaultDialogCreationOptions(&navOptions) != noErr)
+			return 16;
+		if (KLGetKeyboardLayoutCount(&layouts) != noErr)
+			return 17;
+	}
+#endif
 	return events;
 }
