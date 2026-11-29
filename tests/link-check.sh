@@ -42,7 +42,10 @@ for release in "$@"; do
     case $release in
     10.4|10.5)
       build "$arch" "$release" cocoa "$here/link/cocoa.m" -framework Cocoa -framework ApplicationServices \
-        -framework OpenGL -framework GLUT -lobjc ;;
+        -framework OpenGL -framework GLUT -lobjc
+      build "$arch" "$release" frameworks "$here/link/frameworks.c" -framework CoreServices \
+        -framework IOKit -framework DiskArbitration -framework SystemConfiguration \
+        -framework Security -framework DirectoryService ;;
     esac
   done
 done
