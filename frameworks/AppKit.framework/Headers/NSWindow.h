@@ -8,7 +8,7 @@
 #import <Foundation/NSGeometry.h>
 #import <ApplicationServices/ApplicationServices.h>
 
-@class NSColor, NSEvent, NSImage, NSScreen, NSView, NSGraphicsContext, NSString, NSNotification, NSButton,
+@class NSColor, NSDate, NSEvent, NSImage, NSScreen, NSView, NSGraphicsContext, NSString, NSNotification, NSButton,
     NSPasteboard;
 
 /* The style of a window: its title bar and its border. */

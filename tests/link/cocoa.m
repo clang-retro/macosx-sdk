@@ -35,6 +35,27 @@ SIZE(NSMethodSignature, 32);
 SIZE(NSNotificationCenter, 56);
 SIZE(NSProcessInfo, 24);
 SIZE(NSRunLoop, 48);
+SIZE(NSFont, 32);
+SIZE(NSText, 84);
+SIZE(NSParagraphStyle, 48);
+SIZE(NSCell, 20);
+SIZE(NSActionCell, 36);
+SIZE(NSControl, 92);
+SIZE(NSButtonCell, 68);
+SIZE(NSButton, 92);
+SIZE(NSTextFieldCell, 48);
+SIZE(NSTextField, 100);
+SIZE(NSSliderCell, 104);
+SIZE(NSImageView, 104);
+SIZE(NSBox, 136);
+SIZE(NSScroller, 120);
+SIZE(NSClipView, 132);
+SIZE(NSScrollView, 112);
+SIZE(NSProgressIndicator, 140);
+SIZE(NSMenuItemCell, 116);
+SIZE(NSPopUpButtonCell, 128);
+SIZE(NSMatrix, 180);
+SIZE(NSTabView, 128);
 
 /* A view with an instance variable of its own, after those of NSView. */
 @interface TestView : NSView <NSTextInput> {
@@ -125,6 +146,46 @@ int main(void) {
   [[NSPasteboard generalPasteboard] declareTypes:[NSArray arrayWithObject:NSStringPboardType] owner:nil];
   [[NSCursor arrowCursor] set];
   int fails = offscreen();
+  {
+    /* The controls of AppKit, in a window. */
+    NSButton *b = [[NSButton alloc] initWithFrame:NSMakeRect(0, 0, 40, 20)];
+    NSTextField *t = [[NSTextField alloc] initWithFrame:NSMakeRect(0, 20, 40, 20)];
+    NSScrollView *sv = [[NSScrollView alloc] initWithFrame:NSMakeRect(0, 0, 64, 64)];
+    NSPopUpButton *pb = [[NSPopUpButton alloc] initWithFrame:NSMakeRect(0, 40, 40, 20) pullsDown:NO];
+    NSMatrix *m = [[NSMatrix alloc] initWithFrame:NSZeroRect mode:NSRadioModeMatrix cellClass:[NSButtonCell class] numberOfRows:2 numberOfColumns:1];
+    NSTabView *tv = [[NSTabView alloc] initWithFrame:NSMakeRect(0, 0, 64, 64)];
+    NSTabViewItem *item = [[NSTabViewItem alloc] initWithIdentifier:@"a"];
+    [b setButtonType:NSSwitchButton];
+    [b setTitle:@"b"];
+    [b setState:NSOnState];
+    [t setStringValue:@"12"];
+    [t setFont:[NSFont systemFontOfSize:[NSFont smallSystemFontSize]]];
+    [sv setHasVerticalScroller:YES];
+    [sv setDocumentView:t];
+    [pb addItemsWithTitles:[NSArray arrayWithObjects:@"x", @"y", nil]];
+    [pb selectItemAtIndex:1];
+    [tv addTabViewItem:item];
+    [view addSubview:b];
+    [view addSubview:sv];
+    [view addSubview:pb];
+    if ([b state] != NSOnState || [t intValue] != 12 || [pb indexOfSelectedItem] != 1) fails++;
+    if ([m numberOfRows] != 2 || [[[NSParagraphStyle defaultParagraphStyle] tabStops] count] == 0) fails++;
+    (void)[[[NSSlider alloc] init] autorelease];
+    (void)[[[NSProgressIndicator alloc] init] autorelease];
+    (void)[[[NSSegmentedControl alloc] init] autorelease];
+    (void)[[[NSSearchField alloc] init] autorelease];
+    (void)[[[NSComboBox alloc] init] autorelease];
+    (void)[[[NSStepper alloc] init] autorelease];
+    (void)[[[NSLevelIndicator alloc] init] autorelease];
+    (void)[[[NSDatePicker alloc] init] autorelease];
+    (void)[[[NSSplitView alloc] init] autorelease];
+    (void)[[[NSColorWell alloc] init] autorelease];
+    (void)[[[NSImageView alloc] init] autorelease];
+    (void)[[[NSBox alloc] init] autorelease];
+    (void)[[[NSForm alloc] init] autorelease];
+    (void)[[[NSSecureTextField alloc] init] autorelease];
+    [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
+  }
   [win close];
   [view release];
   [pool release];
