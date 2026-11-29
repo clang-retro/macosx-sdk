@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: FMGeneration, type: UInt32}
+- typedef: {name: FMFontFamily, type: SInt16}
+- typedef: {name: FMFontStyle, type: SInt16}
+- typedef: {name: FMFontSize, type: SInt16}
+- typedef: {name: FMFont, type: UInt32}
+- struct:
+    name: FMFontFamilyInstance
+    size: 4
+    members:
+    - {name: fontFamily, type: FMFontFamily}
+    - {name: fontStyle, type: FMFontStyle}
+- struct:
+    name: FMFontFamilyIterator
+    size: 64
+    members:
+    - {name: reserved, type: "UInt32[16]"}
+- struct:
+    name: FMFontIterator
+    size: 64
+    members:
+    - {name: reserved, type: "UInt32[16]"}
+- struct:
+    name: FMFontFamilyInstanceIterator
+    size: 64
+    members:
+    - {name: reserved, type: "UInt32[16]"}
+- enum:
+    values:
+    - {name: kInvalidGeneration, value: 0}
+    - {name: kInvalidFontFamily, value: -1}
+    - {name: kInvalidFont, value: 0}
+- enum:
+    values:
+    - {name: kFMCurrentFilterFormat, value: 0}
+- typedef: {name: FMFilterSelector, type: UInt32}
+- enum:
+    values:
+    - {name: kFMFontTechnologyFilterSelector, value: 1}
+    - {name: kFMFontContainerFilterSelector, value: 2}
+    - {name: kFMGenerationFilterSelector, value: 3}
+    - {name: kFMFontFamilyCallbackFilterSelector, value: 4}
+    - {name: kFMFontCallbackFilterSelector, value: 5}
+    - {name: kFMFontDirectoryFilterSelector, value: 6}
+- enum:
+    values:
+    - {name: kFMTrueTypeFontTechnology, value: "'true'"}
+    - {name: kFMPostScriptFontTechnology, value: "'typ1'"}
+- callback: OSStatus FMFontFamilyCallbackFilterProcPtr(FMFontFamily iFontFamily, void *iRefCon)
+- callback: OSStatus FMFontCallbackFilterProcPtr(FMFont iFont, void *iRefCon)
+- struct:
+    name: FMFontDirectoryFilter
+    size: 10
+    members:
+    - {name: fontFolderDomain, type: SInt16}
+    - {name: reserved, type: "UInt32[2]"}
+- struct:
+    name: FMFilter
+    size: 78
+    members:
+    - {name: format, type: UInt32}
+    - {name: selector, type: FMFilterSelector}
+    - name: filter
+      union:
+      - {name: fontTechnologyFilter, type: FourCharCode}
+      - {name: fontContainerFilter, type: FSSpec}
+      - {name: generationFilter, type: FMGeneration}
+      - {name: fontFamilyCallbackFilter, type: FMFontFamilyCallbackFilterUPP}
+      - {name: fontCallbackFilter, type: FMFontCallbackFilterUPP}
+      - {name: fontDirectoryFilter, type: FMFontDirectoryFilter}
+- typedef: {name: ATSOptionFlags, type: OptionBits}
+- typedef: {name: ATSGeneration, type: UInt32}
+- typedef: {name: ATSFontContainerRef, type: UInt32}
+- typedef: {name: ATSFontFamilyRef, type: UInt32}
+- typedef: {name: ATSFontRef, type: UInt32}
+- typedef: {name: ATSGlyphRef, type: UInt16}
+- typedef: {name: ATSFontSize, type: Float32}
+- enum:
+    values:
+    - {name: kATSGenerationUnspecified, value: 0}
+    - {name: kATSFontContainerRefUnspecified, value: 0}
+    - {name: kATSFontFamilyRefUnspecified, value: 0}
+    - {name: kATSFontRefUnspecified, value: 0}
+- struct:
+    name: ATSFontMetrics
+    size: 60
+    members:
+    - {name: version, type: UInt32}
+    - {name: ascent, type: Float32}
+    - {name: descent, type: Float32}
+    - {name: leading, type: Float32}
+    - {name: avgAdvanceWidth, type: Float32}
+    - {name: maxAdvanceWidth, type: Float32}
+    - {name: minLeftSideBearing, type: Float32}
+    - {name: minRightSideBearing, type: Float32}
+    - {name: stemWidth, type: Float32}
+    - {name: stemHeight, type: Float32}
+    - {name: capHeight, type: Float32}
+    - {name: xHeight, type: Float32}
+    - {name: italicAngle, type: Float32}
+    - {name: underlinePosition, type: Float32}
+    - {name: underlineThickness, type: Float32}
+- enum:
+    values:
+    - {name: kATSItalicQDSkew, value: (1 << 16) / 4}
+    - {name: kATSBoldQDStretch, value: (1 << 16) * 3 / 2}
+    - {name: kATSRadiansFactor, value: 1144}
+- typedef: {name: ATSCurveType, type: UInt16}
+- enum:
+    values:
+    - {name: kATSCubicCurveType, value: 0x0001}
+    - {name: kATSQuadCurveType, value: 0x0002}
+    - {name: kATSOtherCurveType, value: 0x0003}
+- enum:
+    values:
+    - {name: kATSDeletedGlyphcode, value: 0xFFFF}
+- struct:
+    name: ATSUCurvePath
+    size: 16
+    members:
+    - {name: vectors, type: UInt32}
+    - {name: controlBits, type: "UInt32[1]"}
+    - {name: vector, type: "Float32Point[1]"}
+- struct:
+    name: ATSUCurvePaths
+    size: 20
+    members:
+    - {name: contours, type: UInt32}
+    - {name: contour, type: "ATSUCurvePath[1]"}
+- struct:
+    name: ATSGlyphIdealMetrics
+    size: 24
+    members:
+    - {name: advance, type: Float32Point}
+    - {name: sideBearing, type: Float32Point}
+    - {name: otherSideBearing, type: Float32Point}
+- struct:
+    name: ATSGlyphScreenMetrics
+    size: 40
+    members:
+    - {name: deviceAdvance, type: Float32Point}
+    - {name: topLeft, type: Float32Point}
+    - {name: height, type: UInt32}
+    - {name: width, type: UInt32}
+    - {name: sideBearing, type: Float32Point}
+    - {name: otherSideBearing, type: Float32Point}
+- typedef: {name: GlyphID, type: ATSGlyphRef}

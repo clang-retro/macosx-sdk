@@ -1,0 +1,18 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+ *
+ * Made by tools/gen-carbon.py of clang-retro/macosx-sdk from
+ * headers/carbon/ColorSync/*.yaml. Do not change this file: change the
+ * definitions and make the headers again.
+ */
+
+#ifndef __COLORSYNC__
+#define __COLORSYNC__
+
+#include <ColorSync/CMApplication.h>
+#include <ColorSync/CMDeviceIntegration.h>
+#include <ColorSync/CMICCProfile.h>
+#include <ColorSync/CMScriptingPlugin.h>
+#include <ColorSync/CMTypes.h>
+
+#endif /* __COLORSYNC__ */

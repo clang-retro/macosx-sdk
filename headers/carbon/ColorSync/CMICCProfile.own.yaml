@@ -1,0 +1,131 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: cmMagicNumber, value: "'acsp'"}
+- enum:
+    values:
+    - {name: cmCS1ProfileVersion, value: 0x00000100}
+    - {name: cmCS2ProfileVersion, value: 0x02200000}
+    - {name: cmProfileMajorVersionMask, value: 0xFF000000}
+- enum:
+    values:
+    - {name: cmPerceptual, value: 0}
+    - {name: cmRelativeColorimetric, value: 1}
+    - {name: cmSaturation, value: 2}
+    - {name: cmAbsoluteColorimetric, value: 3}
+- enum:
+    values:
+    - {name: cmInputClass, value: "'scnr'"}
+    - {name: cmDisplayClass, value: "'mntr'"}
+    - {name: cmOutputClass, value: "'prtr'"}
+    - {name: cmLinkClass, value: "'link'"}
+    - {name: cmAbstractClass, value: "'abst'"}
+    - {name: cmColorSpaceClass, value: "'spac'"}
+    - {name: cmNamedColorClass, value: "'nmcl'"}
+- enum:
+    values:
+    - {name: cmXYZData, value: "'XYZ '"}
+    - {name: cmLabData, value: "'Lab '"}
+    - {name: cmLuvData, value: "'Luv '"}
+    - {name: cmYCbCrData, value: "'YCbr'"}
+    - {name: cmYxyData, value: "'Yxy '"}
+    - {name: cmRGBData, value: "'RGB '"}
+    - {name: cmSRGBData, value: "'sRGB'"}
+    - {name: cmGrayData, value: "'GRAY'"}
+    - {name: cmHSVData, value: "'HSV '"}
+    - {name: cmHLSData, value: "'HLS '"}
+    - {name: cmCMYKData, value: "'CMYK'"}
+    - {name: cmCMYData, value: "'CMY '"}
+- enum:
+    values:
+    - {name: cmCopyrightTag, value: "'cprt'"}
+    - {name: cmProfileDescriptionTag, value: "'desc'"}
+    - {name: cmMediaWhitePointTag, value: "'wtpt'"}
+    - {name: cmMediaBlackPointTag, value: "'bkpt'"}
+    - {name: cmRedColorantTag, value: "'rXYZ'"}
+    - {name: cmGreenColorantTag, value: "'gXYZ'"}
+    - {name: cmBlueColorantTag, value: "'bXYZ'"}
+    - {name: cmRedTRCTag, value: "'rTRC'"}
+    - {name: cmGreenTRCTag, value: "'gTRC'"}
+    - {name: cmBlueTRCTag, value: "'bTRC'"}
+    - {name: cmGrayTRCTag, value: "'kTRC'"}
+    - {name: cmAToB0Tag, value: "'A2B0'"}
+    - {name: cmAToB1Tag, value: "'A2B1'"}
+    - {name: cmAToB2Tag, value: "'A2B2'"}
+    - {name: cmBToA0Tag, value: "'B2A0'"}
+    - {name: cmBToA1Tag, value: "'B2A1'"}
+    - {name: cmBToA2Tag, value: "'B2A2'"}
+    - {name: cmGamutTag, value: "'gamt'"}
+    - {name: cmNamedColor2Tag, value: "'ncl2'"}
+    - {name: cmDeviceMfgDescTag, value: "'dmnd'"}
+    - {name: cmDeviceModelDescTag, value: "'dmdd'"}
+- struct:
+    name: CMDateTimeType
+    size: 12
+    members:
+    - {name: year, type: UInt16}
+    - {name: month, type: UInt16}
+    - {name: dayOfTheMonth, type: UInt16}
+    - {name: hours, type: UInt16}
+    - {name: minutes, type: UInt16}
+    - {name: seconds, type: UInt16}
+- struct:
+    name: CMFixedXYZColor
+    size: 12
+    members:
+    - {name: X, type: Fixed}
+    - {name: Y, type: Fixed}
+    - {name: Z, type: Fixed}
+- struct:
+    name: CMFixedXYColor
+    size: 8
+    members:
+    - {name: x, type: Fixed}
+    - {name: y, type: Fixed}
+- typedef: {name: CMProfileMD5, type: "unsigned char[16]"}
+- typedef: {name: CMProfileMD5Ptr, type: CMProfileMD5 *}
+- struct:
+    name: CM2Header
+    size: 128
+    members:
+    - {name: size, type: UInt32}
+    - {name: CMMType, type: OSType}
+    - {name: profileVersion, type: UInt32}
+    - {name: profileClass, type: OSType}
+    - {name: dataColorSpace, type: OSType}
+    - {name: profileConnectionSpace, type: OSType}
+    - {name: dateTime, type: CMDateTimeType}
+    - {name: CS2profileSignature, type: OSType}
+    - {name: platform, type: OSType}
+    - {name: flags, type: UInt32}
+    - {name: deviceManufacturer, type: OSType}
+    - {name: deviceModel, type: UInt32}
+    - {name: deviceAttributes, type: "UInt32[2]"}
+    - {name: renderingIntent, type: UInt32}
+    - {name: white, type: CMFixedXYZColor}
+    - {name: creator, type: OSType}
+    - {name: reserved, type: "char[44]"}
+- struct:
+    name: CM4Header
+    size: 128
+    members:
+    - {name: size, type: UInt32}
+    - {name: CMMType, type: OSType}
+    - {name: profileVersion, type: UInt32}
+    - {name: profileClass, type: OSType}
+    - {name: dataColorSpace, type: OSType}
+    - {name: profileConnectionSpace, type: OSType}
+    - {name: dateTime, type: CMDateTimeType}
+    - {name: CS2profileSignature, type: OSType}
+    - {name: platform, type: OSType}
+    - {name: flags, type: UInt32}
+    - {name: deviceManufacturer, type: OSType}
+    - {name: deviceModel, type: UInt32}
+    - {name: deviceAttributes, type: "UInt32[2]"}
+    - {name: renderingIntent, type: UInt32}
+    - {name: white, type: CMFixedXYZColor}
+    - {name: creator, type: OSType}
+    - {name: digest, type: CMProfileMD5}
+    - {name: reserved, type: "char[28]"}

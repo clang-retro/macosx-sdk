@@ -16,6 +16,22 @@ CHECK(AEKeyDesc, 12);
 CHECK(AEArrayData, 12);
 CHECK(AE_info_t, 596);
 #endif
+#ifdef __ATSFONT__
+CHECK(ATSFontFilter, 12);
+#endif
+#ifdef __ATSTYPES__
+CHECK(FMFontFamilyInstance, 4);
+CHECK(FMFontFamilyIterator, 64);
+CHECK(FMFontIterator, 64);
+CHECK(FMFontFamilyInstanceIterator, 64);
+CHECK(FMFontDirectoryFilter, 10);
+CHECK(FMFilter, 78);
+CHECK(ATSFontMetrics, 60);
+CHECK(ATSUCurvePath, 16);
+CHECK(ATSUCurvePaths, 20);
+CHECK(ATSGlyphIdealMetrics, 24);
+CHECK(ATSGlyphScreenMetrics, 40);
+#endif
 #ifdef __ALIASES__
 CHECK(AliasRecord, 6);
 CHECK(FolderDesc, 96);
@@ -156,6 +172,57 @@ CHECK(Int64Bit, 8);
 #ifdef __UNICODECONVERTER__
 CHECK(UnicodeMapping, 12);
 #endif
+#ifdef __CMAPPLICATION__
+CHECK(CMAppleProfileHeader, 128);
+CHECK(CMConcatProfileSet, 8);
+CHECK(NCMConcatProfileSpec, 12);
+CHECK(NCMConcatProfileSet, 28);
+CHECK(CMMInfoRecord, 8);
+CHECK(CMCWInfoRecord, 20);
+CHECK(CMMakeAndModel, 32);
+CHECK(CMMInfo, 888);
+#endif
+#ifdef __CMDEVICEINTEGRATION__
+CHECK(CMDeviceScope, 8);
+CHECK(CMDeviceInfo, 40);
+CHECK(CMDeviceProfileInfo, 274);
+CHECK(NCMDeviceProfileInfo, 282);
+CHECK(CMDeviceProfileArray, 278);
+#endif
+#ifdef __CMICCPROFILE__
+CHECK(CMDateTimeType, 12);
+CHECK(CMFixedXYZColor, 12);
+CHECK(CMFixedXYColor, 8);
+CHECK(CM2Header, 128);
+CHECK(CM4Header, 128);
+#endif
+#ifdef __CMTYPES__
+CHECK(CMRGBColor, 6);
+CHECK(CMCMYKColor, 8);
+CHECK(CMCMYColor, 6);
+CHECK(CMHLSColor, 6);
+CHECK(CMHSVColor, 6);
+CHECK(CMLabColor, 6);
+CHECK(CMLuvColor, 6);
+CHECK(CMYxyColor, 6);
+CHECK(CMGrayColor, 2);
+CHECK(CMXYZColor, 6);
+CHECK(CMMultichannel5Color, 6);
+CHECK(CMMultichannel6Color, 6);
+CHECK(CMMultichannel7Color, 8);
+CHECK(CMMultichannel8Color, 8);
+CHECK(CMNamedColor, 4);
+CHECK(CMColor, 8);
+CHECK(CMBitmap, 32);
+CHECK(CMFileLocation, 70);
+CHECK(CMHandleLocation, 4);
+CHECK(CMPtrLocation, 4);
+CHECK(CMProcedureLocation, 8);
+CHECK(CMPathLocation, 256);
+CHECK(CMBufferLocation, 8);
+CHECK(CMProfLoc, 256);
+CHECK(CMProfileLocation, 258);
+#endif
 #ifdef __ICONS__
 CHECK(CIcon, 84);
 CHECK(IconFamilyElement, 10);
@@ -222,6 +289,11 @@ CHECK(CDB, 16);
 CHECK(SGRecord, 8);
 CHECK(SCSIHdr, 36);
 CHECK(SCSIExecIOPB, 176);
+#endif
+#ifdef __PMDEFINITIONS__
+CHECK(PMRect, 32);
+CHECK(PMResolution, 16);
+CHECK(PMLanguageInfo, 100);
 #endif
 #ifdef __FONTS__
 CHECK(FMetricRec, 20);

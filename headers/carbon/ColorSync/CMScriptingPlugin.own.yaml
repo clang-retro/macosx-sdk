@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- proto: CMError CMValidImage(const FSSpec *spec)
+- proto: CMError CMGetImageSpace(const FSSpec *spec, OSType *space)
+- proto: CMError CMEmbedImage(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, CMProfileRef embProf)
+- proto: CMError CMUnembedImage(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl)
+- proto: CMError CMMatchImage(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, UInt32 qual, CMProfileRef srcProf, UInt32 srcIntent, CMProfileRef dstProf)
+- proto: CMError CMProofImage(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, UInt32 qual, CMProfileRef srcProf, UInt32 srcIntent, CMProfileRef dstProf, CMProfileRef prfProf)
+- proto: CMError CMLinkImage(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, UInt32 qual, CMProfileRef lnkProf, UInt32 lnkIntent)
+- proto: CMError CMCountImageProfiles(const FSSpec *spec, UInt32 *count)
+- proto: CMError CMGetIndImageProfile(const FSSpec *spec, UInt32 index, CMProfileRef *prof)
+- proto: CMError CMSetIndImageProfile(const FSSpec *specFrom, const FSSpec *specInto, Boolean repl, UInt32 index, CMProfileRef prof)

@@ -1,0 +1,137 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CoreFoundation.h
+- enum:
+    values:
+    - {name: kATSOptionFlagsDefault, value: kNilOptions}
+    - {name: kATSOptionFlagsComposeFontPostScriptName, value: 1 << 0}
+    - {name: kATSOptionFlagsUseDataForkAsResourceFork, value: 1 << 8}
+    - {name: kATSOptionFlagsUseResourceFork, value: 2 << 8}
+    - {name: kATSOptionFlagsUseDataFork, value: 3 << 8}
+- enum:
+    values:
+    - {name: kATSIterationCompleted, value: -980}
+    - {name: kATSInvalidFontFamilyAccess, value: -981}
+    - {name: kATSInvalidFontAccess, value: -982}
+    - {name: kATSIterationScopeModified, value: -983}
+    - {name: kATSInvalidFontTableAccess, value: -984}
+    - {name: kATSInvalidFontContainerAccess, value: -985}
+    - {name: kATSInvalidGlyphAccess, value: -986}
+- typedef: {name: ATSFontContext, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontContextUnspecified, value: 0}
+    - {name: kATSFontContextGlobal, value: 1}
+    - {name: kATSFontContextLocal, value: 2}
+- enum:
+    values:
+    - {name: kATSOptionFlagsActivateDisabled, value: 0x00000001 << 5}
+    - {name: kATSOptionFlagsProcessSubdirectories, value: 0x00000001 << 6}
+    - {name: kATSOptionFlagsDoNotNotify, value: 0x00000001 << 7}
+- enum:
+    values:
+    - {name: kATSOptionFlagsIterateByPrecedenceMask, value: 0x00000001 << 5}
+    - {name: kATSOptionFlagsIncludeDisabledMask, value: 0x00000001 << 7}
+    - {name: kATSOptionFlagsIterationScopeMask, value: 0x00000007 << 12}
+    - {name: kATSOptionFlagsDefaultScope, value: 0x00000000 << 12}
+    - {name: kATSOptionFlagsUnRestrictedScope, value: 0x00000001 << 12}
+    - {name: kATSOptionFlagsRestrictedScope, value: 0x00000002 << 12}
+- typedef: {name: ATSFontFormat, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontFormatUnspecified, value: 0}
+- callback: OSStatus ATSFontFamilyApplierFunction(ATSFontFamilyRef iFamily, void *iRefCon)
+- callback: OSStatus ATSFontApplierFunction(ATSFontRef iFont, void *iRefCon)
+- typedef: {name: ATSFontFamilyIterator, type: struct ATSFontFamilyIterator_ *}
+- typedef: {name: ATSFontIterator, type: struct ATSFontIterator_ *}
+- enum:
+    values:
+    - {name: kATSFontFilterCurrentVersion, value: 0}
+- typedef: {name: ATSFontFilterSelector, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontFilterSelectorUnspecified, value: 0}
+    - {name: kATSFontFilterSelectorGeneration, value: 3}
+    - {name: kATSFontFilterSelectorFontFamily, value: 7}
+    - {name: kATSFontFilterSelectorFontFamilyApplierFunction, value: 8}
+    - {name: kATSFontFilterSelectorFontApplierFunction, value: 9}
+    - {name: kATSFileReferenceFilterSelector, value: 10}
+- struct:
+    name: ATSFontFilter
+    size: 12
+    members:
+    - {name: version, type: UInt32}
+    - {name: filterSelector, type: ATSFontFilterSelector}
+    - name: filter
+      union:
+      - {name: generationFilter, type: ATSGeneration}
+      - {name: fontFamilyFilter, type: ATSFontFamilyRef}
+      - {name: fontFamilyApplierFunctionFilter, type: ATSFontFamilyApplierFunction}
+      - {name: fontApplierFunctionFilter, type: ATSFontApplierFunction}
+      - {name: fontFileRefFilter, type: const FSRef *}
+- typedef: {name: ATSFontNotificationRef, type: struct ATSFontNotificationRefPrivate *}
+- typedef: {name: ATSFontNotificationInfoRef, type: struct ATSFontNotificationInfoRefPrivate *}
+- typedef: {name: ATSFontNotifyOption, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontNotifyOptionDefault, value: 0}
+    - {name: kATSFontNotifyOptionReceiveWhileSuspended, value: 1 << 0}
+- typedef: {name: ATSFontNotifyAction, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontNotifyActionFontsChanged, value: 1}
+    - {name: kATSFontNotifyActionDirectoriesChanged, value: 2}
+- callback: void ATSNotificationCallback(ATSFontNotificationInfoRef info, void *refCon)
+- typedef: {name: ATSFontAutoActivationSetting, type: UInt32}
+- enum:
+    values:
+    - {name: kATSFontAutoActivationDefault, value: 0}
+    - {name: kATSFontAutoActivationDisabled, value: 1}
+    - {name: kATSFontAutoActivationEnabled, value: 2}
+    - {name: kATSFontAutoActivationAsk, value: 4}
+- proto: ATSGeneration ATSGetGeneration(void)
+- proto: OSStatus ATSFontActivateFromFileSpecification(const FSSpec *iFile, ATSFontContext iContext, ATSFontFormat iFormat, void *iReserved, ATSOptionFlags iOptions, ATSFontContainerRef *oContainer)
+- proto: OSStatus ATSFontActivateFromFileReference(const FSRef *iFile, ATSFontContext iContext, ATSFontFormat iFormat, void *iRefCon, ATSOptionFlags iOptions, ATSFontContainerRef *oContainer)
+- proto: OSStatus ATSFontActivateFromMemory(LogicalAddress iData, ByteCount iLength, ATSFontContext iContext, ATSFontFormat iFormat, void *iReserved, ATSOptionFlags iOptions, ATSFontContainerRef *oContainer)
+- proto: OSStatus ATSFontDeactivate(ATSFontContainerRef iContainer, void *iRefCon, ATSOptionFlags iOptions)
+- proto: OSStatus ATSFontGetContainerFromFileReference(const FSRef *iFile, ATSFontContext iContext, ATSOptionFlags iOptions, ATSFontContainerRef *oContainer)
+- proto: OSStatus ATSFontGetContainer(ATSFontRef iFont, ATSOptionFlags iOptions, ATSFontContainerRef *oContainer)
+- proto: OSStatus ATSFontSetEnabled(ATSFontRef iFont, ATSOptionFlags iOptions, Boolean iEnabled)
+- proto: Boolean ATSFontIsEnabled(ATSFontRef iFont)
+- proto: OSStatus ATSFontFamilyApplyFunction(ATSFontFamilyApplierFunction iFunction, void *iRefCon)
+- proto: OSStatus ATSFontFamilyIteratorCreate(ATSFontContext iContext, const ATSFontFilter *iFilter, void *iRefCon, ATSOptionFlags iOptions, ATSFontFamilyIterator *ioIterator)
+- proto: OSStatus ATSFontFamilyIteratorRelease(ATSFontFamilyIterator *ioIterator)
+- proto: OSStatus ATSFontFamilyIteratorReset(ATSFontContext iContext, const ATSFontFilter *iFilter, void *iRefCon, ATSOptionFlags iOptions, ATSFontFamilyIterator *ioIterator)
+- proto: OSStatus ATSFontFamilyIteratorNext(ATSFontFamilyIterator iIterator, ATSFontFamilyRef *oFamily)
+- proto: ATSFontFamilyRef ATSFontFamilyFindFromName(CFStringRef iName, ATSOptionFlags iOptions)
+- proto: ATSGeneration ATSFontFamilyGetGeneration(ATSFontFamilyRef iFamily)
+- proto: OSStatus ATSFontFamilyGetName(ATSFontFamilyRef iFamily, ATSOptionFlags iOptions, CFStringRef *oName)
+- proto: TextEncoding ATSFontFamilyGetEncoding(ATSFontFamilyRef iFamily)
+- proto: OSStatus ATSFontApplyFunction(ATSFontApplierFunction iFunction, void *iRefCon)
+- proto: OSStatus ATSFontIteratorCreate(ATSFontContext iContext, const ATSFontFilter *iFilter, void *iRefCon, ATSOptionFlags iOptions, ATSFontIterator *ioIterator)
+- proto: OSStatus ATSFontIteratorRelease(ATSFontIterator *ioIterator)
+- proto: OSStatus ATSFontIteratorReset(ATSFontContext iContext, const ATSFontFilter *iFilter, void *iRefCon, ATSOptionFlags iOptions, ATSFontIterator *ioIterator)
+- proto: OSStatus ATSFontIteratorNext(ATSFontIterator iIterator, ATSFontRef *oFont)
+- proto: ATSFontRef ATSFontFindFromName(CFStringRef iName, ATSOptionFlags iOptions)
+- proto: ATSFontRef ATSFontFindFromPostScriptName(CFStringRef iName, ATSOptionFlags iOptions)
+- proto: OSStatus ATSFontFindFromContainer(ATSFontContainerRef iContainer, ATSOptionFlags iOptions, ItemCount iCount, ATSFontRef *ioArray, ItemCount *oCount)
+- proto: ATSGeneration ATSFontGetGeneration(ATSFontRef iFont)
+- proto: OSStatus ATSFontGetName(ATSFontRef iFont, ATSOptionFlags iOptions, CFStringRef *oName)
+- proto: OSStatus ATSFontGetPostScriptName(ATSFontRef iFont, ATSOptionFlags iOptions, CFStringRef *oName)
+- proto: OSStatus ATSFontGetTableDirectory(ATSFontRef iFont, ByteCount iBufferSize, void *ioBuffer, ByteCount *oSize)
+- proto: OSStatus ATSFontGetTable(ATSFontRef iFont, FourCharCode iTag, ByteOffset iOffset, ByteCount iBufferSize, void *ioBuffer, ByteCount *oSize)
+- proto: OSStatus ATSFontGetHorizontalMetrics(ATSFontRef iFont, ATSOptionFlags iOptions, ATSFontMetrics *oMetrics)
+- proto: OSStatus ATSFontGetVerticalMetrics(ATSFontRef iFont, ATSOptionFlags iOptions, ATSFontMetrics *oMetrics)
+- proto: ATSFontFamilyRef ATSFontFamilyFindFromQuickDrawName(ConstStr255Param iName)
+- proto: OSStatus ATSFontFamilyGetQuickDrawName(ATSFontFamilyRef iFamily, Str255 oName)
+- proto: OSStatus ATSFontGetFileSpecification(ATSFontRef iFont, FSSpec *oFile)
+- proto: OSStatus ATSFontGetFileReference(ATSFontRef iFont, FSRef *oFile)
+- proto: OSStatus ATSFontGetFontFamilyResource(ATSFontRef iFont, ByteCount iBufferSize, void *ioBuffer, ByteCount *oSize)
+- proto: OSStatus ATSFontNotify(ATSFontNotifyAction action, void *info)
+- proto: OSStatus ATSFontNotificationSubscribe(ATSNotificationCallback callback, ATSFontNotifyOption options, void *iRefcon, ATSFontNotificationRef *oNotificationRef)
+- proto: OSStatus ATSFontNotificationUnsubscribe(ATSFontNotificationRef notificationRef)
+- proto: ATSFontAutoActivationSetting ATSFontGetAutoActivationSettingForApplication(CFURLRef iApplicationFileURL)
+- proto: OSStatus ATSFontSetAutoActivationSettingForApplication(ATSFontAutoActivationSetting iSetting, CFURLRef iApplicationFileURL)
+- proto: ATSFontAutoActivationSetting ATSFontGetGlobalAutoActivationSetting(void)
+- proto: OSStatus ATSFontSetGlobalAutoActivationSetting(ATSFontAutoActivationSetting iSetting)

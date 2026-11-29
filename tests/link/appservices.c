@@ -1,8 +1,9 @@
 /*
  * appservices.c: include the Carbon headers of ApplicationServices (QD,
- * AE, LaunchServices, HIServices and SpeechSynthesis) and call some of
- * their functions, so that the program links against the stubs. It uses
- * only functions of Mac OS X 10.0, so that it links for each release.
+ * AE, LaunchServices, HIServices, ATS, ColorSync, PrintCore and
+ * SpeechSynthesis) and call some of their functions, so that the
+ * program links against the stubs. It uses only functions of Mac OS X
+ * 10.0, so that it links for each release.
  */
 #include <ApplicationServices/ApplicationServices.h>
 
@@ -16,6 +17,8 @@ int main(void)
 	CGrafPtr port;
 	FSRef app;
 	NumVersion v;
+	PMPrintSession session;
+	CMProfileRef prof;
 
 	if (AECreateDesc(typeSInt32, &value, sizeof value, &desc) != noErr)
 		return 1;
@@ -33,6 +36,12 @@ int main(void)
 	                              kLSRolesAll, &app, NULL);
 	v = SpeechManagerVersion();
 	(void)v;
+	(void)ATSGetGeneration();
+	(void)FMGetGeneration();
+	if (CMGetSystemProfile(&prof) == noErr)
+		CMCloseProfile(prof);
+	if (PMCreateSession(&session) == noErr)
+		PMRelease(session);
 #ifdef __PROCESSES__
 	{
 		ProcessSerialNumber psn;

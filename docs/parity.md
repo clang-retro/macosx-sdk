@@ -89,7 +89,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AppleShareClient.framework | no | 14 | 0 | 0% |
 | AppleShareClientCore.framework | no | 44 | 0 | 0% |
 | AppleTalk.framework | no | 104 | 0 | 0% |
-| ApplicationServices.framework | yes | 7247 | 966 | 13% |
+| ApplicationServices.framework | yes | 7247 | 1350 | 18% |
 | AudioToolbox.framework | no | 259 | 0 | 0% |
 | AudioUnit.framework | no | 35 | 0 | 0% |
 | Automator.framework | no | 83 | 0 | 0% |
@@ -177,5 +177,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 14145 | 25% |
+| **All** | | 55919 | 14529 | 25% |
 <!-- parity table end -->

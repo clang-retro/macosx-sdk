@@ -39,6 +39,9 @@ UMBRELLA = {
     "AE": "ApplicationServices",
     "HIServices": "ApplicationServices",
     "LaunchServices": "ApplicationServices",
+    "PrintCore": "ApplicationServices",
+    "ColorSync": "ApplicationServices",
+    "ATS": "ApplicationServices",
     "QD": "ApplicationServices",
     "SpeechSynthesis": "ApplicationServices",
 }
@@ -74,6 +77,12 @@ FORWARD = {
     "QD": [
         "FontSync", "PictUtils", "QDAvailability", "QDOffscreen", "QDPictToCGContext",
         "QuickdrawAPI", "QuickdrawText", "QuickdrawTypes",
+    ],
+    "ATS": ["ATSLayoutTypes", "SFNTLayoutTypes", "SFNTTypes"],
+    "ColorSync": ["CMCalibrator", "CMFloatBitmap", "CMMComponent", "CMPRComponent"],
+    "PrintCore": [
+        "PMCoreDeprecated", "PMDefinitionsDeprecated", "PMErrors", "PMPrintAETypes",
+        "PMPrintSettingsKeys",
     ],
     "OSServices": [
         "AppleDiskPartitions", "IconStorage", "IconsCore", "NSLCore",

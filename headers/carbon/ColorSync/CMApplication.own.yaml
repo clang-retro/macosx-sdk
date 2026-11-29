@@ -1,0 +1,175 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CoreFoundation.h
+- enum:
+    values:
+    - {name: cmProfileIterateDataVersion1, value: 0x00010000}
+    - {name: cmProfileIterateDataVersion2, value: 0x00020000}
+    - {name: cmProfileIterateDataVersion3, value: 0x00030000}
+- union:
+    name: CMAppleProfileHeader
+    size: 128
+    members:
+    - {name: cm2, type: CM2Header}
+    - {name: cm4, type: CM4Header}
+- struct:
+    name: CMConcatProfileSet
+    size: 8
+    members:
+    - {name: keyIndex, type: UInt16}
+    - {name: count, type: UInt16}
+    - {name: profileSet, type: "CMProfileRef[1]"}
+- struct:
+    name: NCMConcatProfileSpec
+    size: 12
+    members:
+    - {name: renderingIntent, type: UInt32}
+    - {name: transformTag, type: UInt32}
+    - {name: profile, type: CMProfileRef}
+- struct:
+    name: NCMConcatProfileSet
+    size: 28
+    members:
+    - {name: cmm, type: OSType}
+    - {name: flags, type: UInt32}
+    - {name: flagsMask, type: UInt32}
+    - {name: profileCount, type: UInt32}
+    - {name: profileSpecs, type: "NCMConcatProfileSpec[1]"}
+- struct:
+    name: CMMInfoRecord
+    size: 8
+    members:
+    - {name: CMMType, type: OSType}
+    - {name: CMMVersion, type: long}
+- struct:
+    name: CMCWInfoRecord
+    size: 20
+    members:
+    - {name: cmmCount, type: UInt32}
+    - {name: cmmInfo, type: "CMMInfoRecord[2]"}
+- struct:
+    name: CMMakeAndModel
+    size: 32
+    members:
+    - {name: manufacturer, type: OSType}
+    - {name: model, type: UInt32}
+    - {name: serialNumber, type: UInt32}
+    - {name: manufactureDate, type: UInt32}
+    - {name: reserved1, type: UInt32}
+    - {name: reserved2, type: UInt32}
+    - {name: reserved3, type: UInt32}
+    - {name: reserved4, type: UInt32}
+- struct:
+    name: CMProfileIterateData
+    members:
+    - {name: dataVersion, type: UInt32}
+    - {name: header, type: CM2Header}
+    - {name: code, type: ScriptCode}
+    - {name: name, type: Str255}
+    - {name: location, type: CMProfileLocation}
+    - {name: uniCodeNameCount, type: UniCharCount}
+    - {name: uniCodeName, type: UniChar *}
+    - {name: asciiName, type: unsigned char *}
+    - {name: makeAndModel, type: CMMakeAndModel *}
+    - {name: digest, type: CMProfileMD5Ptr}
+- struct:
+    name: CMMInfo
+    size: 888
+    members:
+    - {name: dataSize, type: UInt32}
+    - {name: CMMType, type: OSType}
+    - {name: CMMMfr, type: OSType}
+    - {name: CMMVersion, type: UInt32}
+    - {name: ASCIIName, type: "unsigned char[32]"}
+    - {name: ASCIIDesc, type: "unsigned char[256]"}
+    - {name: UniCodeNameCount, type: UniCharCount}
+    - {name: UniCodeName, type: "UniChar[32]"}
+    - {name: UniCodeDescCount, type: UniCharCount}
+    - {name: UniCodeDesc, type: "UniChar[256]"}
+- callback: OSErr CMProfileIterateProcPtr(CMProfileIterateData *iterateData, void *refCon)
+- callback: OSErr CMMIterateProcPtr(CMMInfo *iterateData, void *refCon)
+- proto: CMError CMNewProfile(CMProfileRef *prof, const CMProfileLocation *theProfile)
+- proto: CMError CMOpenProfile(CMProfileRef *prof, const CMProfileLocation *theProfile)
+- proto: CMError CMCloseProfile(CMProfileRef prof)
+- proto: CMError CMUpdateProfile(CMProfileRef prof)
+- proto: CMError CMCopyProfile(CMProfileRef *targetProf, const CMProfileLocation *targetLocation, CMProfileRef srcProf)
+- proto: CMError CMValidateProfile(CMProfileRef prof, Boolean *valid, Boolean *preferredCMMnotfound)
+- proto: CMError CMGetProfileLocation(CMProfileRef prof, CMProfileLocation *theProfile)
+- proto: CMError NCMGetProfileLocation(CMProfileRef prof, CMProfileLocation *theProfile, UInt32 *locationSize)
+- proto: CMError CMProfileCopyICCData(CFAllocatorRef allocator, CMProfileRef prof, CFDataRef *data)
+- proto: CMError CMFlattenProfile(CMProfileRef prof, UInt32 flags, CMFlattenUPP proc, void *refCon, Boolean *preferredCMMnotfound)
+- proto: CMError NCMUnflattenProfile(CMProfileLocation *targetLocation, CMFlattenUPP proc, void *refCon, Boolean *preferredCMMnotfound)
+- proto: CMError CMGetProfileHeader(CMProfileRef prof, CMAppleProfileHeader *header)
+- proto: CMError CMSetProfileHeader(CMProfileRef prof, const CMAppleProfileHeader *header)
+- proto: CMError CMCloneProfileRef(CMProfileRef prof)
+- proto: CMError CMGetProfileRefCount(CMProfileRef prof, long *count)
+- proto: CMError CMProfileModified(CMProfileRef prof, Boolean *modified)
+- proto: CMError CMGetProfileMD5(CMProfileRef prof, CMProfileMD5 digest)
+- proto: CMError CMCountProfileElements(CMProfileRef prof, UInt32 *elementCount)
+- proto: CMError CMProfileElementExists(CMProfileRef prof, OSType tag, Boolean *found)
+- proto: CMError CMGetProfileElement(CMProfileRef prof, OSType tag, UInt32 *elementSize, void *elementData)
+- proto: CMError CMSetProfileElement(CMProfileRef prof, OSType tag, UInt32 elementSize, const void *elementData)
+- proto: CMError CMSetProfileElementSize(CMProfileRef prof, OSType tag, UInt32 elementSize)
+- proto: CMError CMSetProfileElementReference(CMProfileRef prof, OSType elementTag, OSType referenceTag)
+- proto: CMError CMGetPartialProfileElement(CMProfileRef prof, OSType tag, UInt32 offset, UInt32 *byteCount, void *elementData)
+- proto: CMError CMSetPartialProfileElement(CMProfileRef prof, OSType tag, UInt32 offset, UInt32 byteCount, const void *elementData)
+- proto: CMError CMGetIndProfileElementInfo(CMProfileRef prof, UInt32 index, OSType *tag, UInt32 *elementSize, Boolean *refs)
+- proto: CMError CMGetIndProfileElement(CMProfileRef prof, UInt32 index, UInt32 *elementSize, void *elementData)
+- proto: CMError CMRemoveProfileElement(CMProfileRef prof, OSType tag)
+- proto: CMError CMGetScriptProfileDescription(CMProfileRef prof, Str255 name, ScriptCode *code)
+- proto: CMError CMGetProfileDescriptions(CMProfileRef prof, char *aName, UInt32 *aCount, Str255 mName, ScriptCode *mCode, UniChar *uName, UniCharCount *uCount)
+- proto: CMError CMSetProfileDescriptions(CMProfileRef prof, const char *aName, UInt32 aCount, ConstStr255Param mName, ScriptCode mCode, const UniChar *uName, UniCharCount uCount)
+- proto: CMError CMCopyProfileLocalizedStringDictionary(CMProfileRef prof, OSType tag, CFDictionaryRef *theDict)
+- proto: CMError CMSetProfileLocalizedStringDictionary(CMProfileRef prof, OSType tag, CFDictionaryRef theDict)
+- proto: CMError CMCopyProfileLocalizedString(CMProfileRef prof, OSType tag, CFStringRef reqLocale, CFStringRef *locale, CFStringRef *str)
+- proto: CMError CMCopyProfileDescriptionString(CMProfileRef prof, CFStringRef *str)
+- proto: CMError CMGetNamedColorInfo(CMProfileRef prof, UInt32 *deviceChannels, OSType *deviceColorSpace, OSType *PCSColorSpace, UInt32 *count, StringPtr prefix, StringPtr suffix)
+- proto: CMError CMGetNamedColorValue(CMProfileRef prof, StringPtr name, CMColor *deviceColor, CMColor *PCSColor)
+- proto: CMError CMGetIndNamedColorValue(CMProfileRef prof, UInt32 index, CMColor *deviceColor, CMColor *PCSColor)
+- proto: CMError CMGetNamedColorIndex(CMProfileRef prof, StringPtr name, UInt32 *index)
+- proto: CMError CMGetNamedColorName(CMProfileRef prof, UInt32 index, StringPtr name)
+- proto: CMError NCWNewColorWorld(CMWorldRef *cw, CMProfileRef src, CMProfileRef dst)
+- proto: CMError CWConcatColorWorld(CMWorldRef *cw, CMConcatProfileSet *profileSet)
+- proto: CMError NCWConcatColorWorld(CMWorldRef *cw, NCMConcatProfileSet *profileSet, CMConcatCallBackUPP proc, void *refCon)
+- proto: CMError CMGetCWInfo(CMWorldRef cw, CMCWInfoRecord *info)
+- proto: void CWDisposeColorWorld(CMWorldRef cw)
+- proto: CMError CWMatchColors(CMWorldRef cw, CMColor *myColors, UInt32 count)
+- proto: CMError CWCheckColors(CMWorldRef cw, CMColor *myColors, UInt32 count, UInt32 *result)
+- proto: CMError CWMatchBitmap(CMWorldRef cw, CMBitmap *bitmap, CMBitmapCallBackUPP progressProc, void *refCon, CMBitmap *matchedBitmap)
+- proto: CMError CWCheckBitmap(CMWorldRef cw, const CMBitmap *bitmap, CMBitmapCallBackUPP progressProc, void *refCon, CMBitmap *resultBitmap)
+- proto: CMError CWNewLinkProfile(CMProfileRef *prof, const CMProfileLocation *targetLocation, CMConcatProfileSet *profileSet)
+- proto: CMError NCWNewLinkProfile(CMProfileRef *prof, const CMProfileLocation *targetLocation, NCMConcatProfileSet *profileSet, CMConcatCallBackUPP proc, void *refCon)
+- proto: CMError CMGetSystemProfile(CMProfileRef *prof)
+- proto: CMError CMSetSystemProfile(const FSSpec *profileFileSpec)
+- proto: CMError NCMSetSystemProfile(const CMProfileLocation *profLoc)
+- proto: CMError CMGetDefaultProfileBySpace(OSType dataColorSpace, CMProfileRef *prof)
+- proto: CMError CMSetDefaultProfileBySpace(OSType dataColorSpace, CMProfileRef prof)
+- proto: CMError CMGetDefaultProfileByUse(OSType use, CMProfileRef *prof)
+- proto: CMError CMSetDefaultProfileByUse(OSType use, CMProfileRef prof)
+- proto: CMError CMGetProfileByAVID(CMDisplayIDType theID, CMProfileRef *prof)
+- proto: CMError CMSetProfileByAVID(CMDisplayIDType theID, CMProfileRef prof)
+- proto: CMError CMGetColorSyncFolderSpec(short vRefNum, Boolean createFolder, short *foundVRefNum, long *foundDirID)
+- proto: CMError CMIterateColorSyncFolder(CMProfileIterateUPP proc, UInt32 *seed, UInt32 *count, void *refCon)
+- proto: CMError CMLaunchControlPanel(UInt32 flags)
+- proto: CMError CMIterateCMMInfo(CMMIterateUPP proc, UInt32 *count, void *refCon)
+- proto: CMError CMGetPreferredCMM(OSType *cmmType, Boolean *prefCMMnotfound)
+- proto: CMError CMMakeProfile(CMProfileRef prof, CFDictionaryRef spec)
+- proto: CMError CMGetPS2ColorSpace(CMProfileRef srcProf, UInt32 flags, CMFlattenUPP proc, void *refCon, Boolean *preferredCMMnotfound)
+- proto: CMError CMGetPS2ColorRenderingIntent(CMProfileRef srcProf, UInt32 flags, CMFlattenUPP proc, void *refCon, Boolean *preferredCMMnotfound)
+- proto: CMError CMGetPS2ColorRendering(CMProfileRef srcProf, CMProfileRef dstProf, UInt32 flags, CMFlattenUPP proc, void *refCon, Boolean *preferredCMMnotfound)
+- proto: CMError CMGetPS2ColorRenderingVMSize(CMProfileRef srcProf, CMProfileRef dstProf, UInt32 *vmSize, Boolean *preferredCMMnotfound)
+- proto: CMError CMConvertXYZToLab(const CMColor *src, const CMXYZColor *white, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertLabToXYZ(const CMColor *src, const CMXYZColor *white, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertXYZToLuv(const CMColor *src, const CMXYZColor *white, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertLuvToXYZ(const CMColor *src, const CMXYZColor *white, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertXYZToYxy(const CMColor *src, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertYxyToXYZ(const CMColor *src, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertRGBToHLS(const CMColor *src, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertHLSToRGB(const CMColor *src, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertRGBToHSV(const CMColor *src, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertHSVToRGB(const CMColor *src, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertRGBToGray(const CMColor *src, CMColor *dst, UInt32 count)
+- proto: CMError CMConvertXYZToFixedXYZ(const CMXYZColor *src, CMFixedXYZColor *dst, UInt32 count)
+- proto: CMError CMConvertFixedXYZToXYZ(const CMFixedXYZColor *src, CMXYZColor *dst, UInt32 count)
+- proto: CMError CMConvertXYZToXYZ(const CMColor *src, const CMXYZColor *srcIlluminant, CMColor *dst, const CMXYZColor *dstIlluminant, CMChromaticAdaptation method, UInt32 count)
