@@ -157,6 +157,34 @@ int main(void)
 		}
 	}
 #endif
+	{
+		SpeechDoneUPP done = NewSpeechDoneUPP(NULL);
+		CMSearchRecord search;
+		CMProfileSearchRef found;
+		UInt32 nfound = 0;
+		DisposeSpeechDoneUPP(done);
+		search.searchMask = cmMatchAnyProfile;
+		search.filter = NULL;
+		if (CMNewProfileSearch(&search, NULL, &nfound, &found) == noErr)
+			CMDisposeProfileSearch(found);
+	}
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
+	{
+		float px[3] = {0.5f, 0.5f, 0.5f};
+		CMFloatBitmap fb = CMFloatBitmapMakeChunky(px, 1, 1, cmRGBData);
+		if (fb.width != 1 || kCMIlluminantD50[1] == 0)
+			return 6;
+	}
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+	{
+		IconRef icon;
+		if (GetIconRefFromTypeInfo(0, 0, CFSTR("txt"), NULL, kIconServicesNormalUsageFlag, &icon) == noErr)
+			ReleaseIconRef(icon);
+		if (kSpeechRateProperty == NULL)
+			return 6;
+	}
+#endif
 	(void)LALibraryVersion();
 	(void)DCMLibraryVersion();
 /* The i386 releases have no FindByContent library. */

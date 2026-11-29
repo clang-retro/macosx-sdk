@@ -173,3 +173,45 @@
 - proto: CMError CMConvertXYZToFixedXYZ(const CMXYZColor *src, CMFixedXYZColor *dst, UInt32 count)
 - proto: CMError CMConvertFixedXYZToXYZ(const CMFixedXYZColor *src, CMXYZColor *dst, UInt32 count)
 - proto: CMError CMConvertXYZToXYZ(const CMColor *src, const CMXYZColor *srcIlluminant, CMColor *dst, const CMXYZColor *dstIlluminant, CMChromaticAdaptation method, UInt32 count)
+- enum:
+    values:
+    - {name: cmMatchAnyProfile, value: 0x00000000}
+    - {name: cmMatchProfileCMMType, value: 0x00000001}
+    - {name: cmMatchProfileClass, value: 0x00000002}
+    - {name: cmMatchDataColorSpace, value: 0x00000004}
+    - {name: cmMatchProfileConnectionSpace, value: 0x00000008}
+    - {name: cmMatchManufacturer, value: 0x00000010}
+    - {name: cmMatchModel, value: 0x00000020}
+    - {name: cmMatchAttributes, value: 0x00000040}
+    - {name: cmMatchProfileFlags, value: 0x00000080}
+- struct:
+    name: CMSearchRecord
+    size: 44
+    members:
+    - {name: CMMType, type: OSType}
+    - {name: profileClass, type: OSType}
+    - {name: dataColorSpace, type: OSType}
+    - {name: profileConnectionSpace, type: OSType}
+    - {name: deviceManufacturer, type: UInt32}
+    - {name: deviceModel, type: UInt32}
+    - {name: deviceAttributes, type: "UInt32[2]"}
+    - {name: profileFlags, type: UInt32}
+    - {name: searchMask, type: UInt32}
+    - {name: filter, type: CMProfileFilterUPP}
+- struct:
+    name: CMProfileIdentifier
+    size: 146
+    members:
+    - {name: profileHeader, type: CM2Header}
+    - {name: calibrationDate, type: CMDateTime}
+    - {name: ASCIIProfileDescriptionLen, type: UInt32}
+    - {name: ASCIIProfileDescription, type: "char[1]"}
+- typedef: {name: CMProfileIdentifierPtr, type: CMProfileIdentifier *}
+- proto: CMError CMNewProfileSearch(CMSearchRecord *searchSpec, void *refCon, UInt32 *count, CMProfileSearchRef *searchResult)
+- proto: CMError CMUpdateProfileSearch(CMProfileSearchRef search, void *refCon, UInt32 *count)
+- proto: void CMDisposeProfileSearch(CMProfileSearchRef search)
+- proto: CMError CMSearchGetIndProfile(CMProfileSearchRef search, UInt32 index, CMProfileRef *prof)
+- proto: CMError CMSearchGetIndProfileFileSpec(CMProfileSearchRef search, UInt32 index, FSSpec *spec)
+- proto: CMError CMCreateProfileIdentifier(CMProfileRef prof, CMProfileIdentifierPtr ident, UInt32 *size)
+- proto: CMError CMProfileIdentifierFolderSearch(CMProfileIdentifierPtr ident, UInt32 *matchedCount, CMProfileSearchRef *searchResult)
+- proto: CMError CMProfileIdentifierListSearch(CMProfileIdentifierPtr ident, CMProfileRef *profileList, UInt32 listSize, UInt32 *matchedCount, CMProfileRef *matchedList)

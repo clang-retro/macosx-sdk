@@ -23,6 +23,7 @@ typedef struct CMFixedXYZColor CMFixedXYZColor;
 typedef struct CMFixedXYColor CMFixedXYColor;
 typedef struct CM2Header CM2Header;
 typedef struct CM4Header CM4Header;
+typedef struct CMDateTime CMDateTime;
 
 enum {
     cmMagicNumber = 'acsp',
@@ -153,6 +154,15 @@ struct CM4Header {
     OSType creator;
     CMProfileMD5 digest;
     char reserved[28];
+};
+
+struct CMDateTime {
+    UInt16 year;
+    UInt16 month;
+    UInt16 dayOfTheMonth;
+    UInt16 hours;
+    UInt16 minutes;
+    UInt16 seconds;
 };
 
 #pragma options align=reset
