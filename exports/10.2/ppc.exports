@@ -24098,6 +24098,8 @@ compatibility-version 1.0.0
 twolevel yes
 sub-library libGLU
 sub-library libGL
+reexport /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLU.dylib
+reexport /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
 T _CGLChoosePixelFormat
 T _CGLClearDrawable
 T _CGLCopyContext
