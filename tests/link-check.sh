@@ -48,6 +48,7 @@ for release in "$@"; do
     build "$arch" "$release" veclib "$here/link/accelerate.c" -framework vecLib
     build "$arch" "$release" coremidi "$here/link/coremidi.c" -framework CoreMIDI -framework CoreFoundation
     build "$arch" "$release" coreaudio "$here/link/coreaudio.c" -framework CoreAudio
+    build "$arch" "$release" audiounit "$here/link/audiounit.c" -framework AudioUnit -framework CoreServices
     case $release in
     10.0|10.1|10.2) ;;
     *) build "$arch" "$release" accelerate "$here/link/accelerate.c" -framework Accelerate
