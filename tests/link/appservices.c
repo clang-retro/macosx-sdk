@@ -68,6 +68,15 @@ int main(void)
 	}
 #endif
 	CGContextRelease(ctx);
+	if (CGDisplayPixelsWide(CGMainDisplayID()) == 0)
+		(void)CGDisplayBounds(CGMainDisplayID());
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
+	{
+		CGEventSourceRef src = CGEventSourceCreate(kCGEventSourceStateHIDSystemState);
+		if (src != NULL)
+			CFRelease(src);
+	}
+#endif
 #ifdef __PROCESSES__
 	{
 		ProcessSerialNumber psn;

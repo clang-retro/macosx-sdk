@@ -231,11 +231,16 @@ umbrella framework.
   providers and consumers, the drawing context, bitmap contexts,
   layers, the PDF interface (documents, pages, objects, PDF contexts
   and the scanner), the PostScript converter, the OpenGL context and
-  the window levels. Each function has the availability macro of the
-  first release that exports it. The blend modes of 10.5 are only
-  declared when `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more. These
-  headers were written for this SDK. The display, event and remote
-  operation functions are not there yet.
+  the window levels. It also has Quartz Display Services (displays,
+  modes, gamma tables, capture, palettes, configuration and fades),
+  Quartz Event Services (events, event sources and event taps), the
+  remote operation functions, the session dictionary and the window
+  list of 10.5. Each function has the availability macro of the first
+  release that exports it. The blend modes of 10.5 are only declared
+  when `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more. In the same
+  way, `CGDirectDisplayID` is a pointer type before 10.5 and a
+  `uint32_t` from 10.5, as in the SDKs of those releases. These headers
+  were written for this SDK.
 - ATS, ColorSync, QD, AE, LaunchServices, HIServices, PrintCore and
   SpeechSynthesis: Carbon headers made from definition files (see
   [The Carbon headers](carbon.md)). QuickDraw has the opaque port and
