@@ -50,6 +50,8 @@ architecture/ppc/reg_help.h	xnu-792.25.20/EXTERNAL_HEADERS/architecture/ppc/reg_
 architecture/zs85C30.h	architecture-237/zs85C30.h	copy
 arpa/ftp.h	Libc-391.5.22/include/arpa/ftp.h	copy
 arpa/inet.h	Libinfo-222.4.12/dns.subproj/inet.h	copy
+arpa/nameser.h	libresolv-19/nameser.h	copy
+arpa/nameser8_compat.h	Libinfo-222.4.12/dns.subproj/nameser8_compat.h	copy
 arpa/nameser_compat.h	Libc-391.5.22/include/arpa/nameser_compat.h	copy
 arpa/telnet.h	Libc-391.5.22/include/arpa/telnet.h	copy
 arpa/tftp.h	Libc-391.5.22/include/arpa/tftp.h	copy
@@ -88,7 +90,9 @@ device/device_types.h	xnu-792.25.20/osfmk/device/device_types.h	copy
 dirent.h	Libc-391.5.22/include/dirent.h	copy
 disktab.h	Libc-391.5.22/include/disktab.h	copy
 dlfcn.h	dyld-46.16/include/dlfcn.h	copy
+dns.h	libresolv-19/dns.h	copy
 dns_sd.h	Libinfo-222.4.12/mdns.subproj/dns_sd.h	copy
+dns_util.h	libresolv-19/dns_util.h	copy
 err.h	Libc-391.5.22/include/err.h	copy
 errno.h	Libc-391.5.22/include/errno.h	copy
 fcntl.h	Libc-391.5.22/include/fcntl.h	copy
@@ -313,6 +317,7 @@ miscfs/union/union.h	xnu-792.25.20/bsd/miscfs/union/union.h	xnu
 monetary.h	Libc-391.5.22/include/monetary.h	copy
 monitor.h	Libc-391.5.22/include/monitor.h	copy
 mpool.h	Libc-391.5.22/include/mpool.h	copy
+nameser.h	libresolv-19/nameser.h	copy
 nameser8_compat.h	Libinfo-222.4.12/dns.subproj/nameser8_compat.h	copy
 ndbm.h	Libc-391.5.22/include/ndbm.h	copy
 net/bpf.h	xnu-792.25.20/bsd/net/bpf.h	xnu
@@ -449,6 +454,7 @@ pwd.h	Libc-391.5.22/include/pwd.h	copy
 ranlib.h	Libc-391.5.22/include/ranlib.h	copy
 readpassphrase.h	Libc-391.5.22/include/readpassphrase.h	copy
 regex.h	Libc-391.5.22/include/regex.h	copy
+resolv.h	libresolv-19/resolv.h	copy
 resolv8_compat.h	Libinfo-222.4.12/dns.subproj/resolv8_compat.h	copy
 rpc/auth.h	Libinfo-222.4.12/rpc.subproj/auth.h	copy
 rpc/auth_unix.h	Libinfo-222.4.12/rpc.subproj/auth_unix.h	copy
@@ -464,6 +470,13 @@ rpc/types.h	Libinfo-222.4.12/rpc.subproj/types.h	copy
 rpc/xdr.h	Libinfo-222.4.12/rpc.subproj/xdr.h	copy
 rune.h	Libc-391.5.22/include/rune.h	copy
 runetype.h	Libc-391.5.22/include/runetype.h	copy
+sasl/hmac-md5.h	passwordserver_sasl-59.4/cyrus_sasl/include/hmac-md5.h	copy
+sasl/md5.h	passwordserver_sasl-59.4/cyrus_sasl/include/md5.h	copy
+sasl/md5global.h	passwordserver_sasl-59.4/cyrus_sasl/include/md5global.h	copy
+sasl/prop.h	passwordserver_sasl-59.4/cyrus_sasl/include/prop.h	copy
+sasl/sasl.h	passwordserver_sasl-59.4/cyrus_sasl/include/sasl.h	copy
+sasl/saslplug.h	passwordserver_sasl-59.4/cyrus_sasl/include/saslplug.h	copy
+sasl/saslutil.h	passwordserver_sasl-59.4/cyrus_sasl/include/saslutil.h	copy
 sched.h	Libc-391.5.22/pthreads/sched.h	copy
 search.h	Libc-391.5.22/include/search.h	copy
 semaphore.h	Libc-391.5.22/include/semaphore.h	copy
