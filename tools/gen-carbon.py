@@ -79,11 +79,7 @@ FORWARD = {
         "AE", "AEDataModel", "AEHelpers", "AEMach", "AEObjects", "AEPackObject",
         "AERegistry", "AEUserTermTypes",
     ],
-    "HIServices": [
-        "Accessibility", "AXActionConstants", "AXAttributeConstants", "AXErrors",
-        "AXNotificationConstants", "AXRoleConstants", "AXUIElement", "AXValue",
-        "AXValueConstants", "InternetConfig", "UniversalAccess",
-    ],
+    "HIServices": ["InternetConfig"],
     "QD": [
         "FontSync", "PictUtils", "QDAvailability", "QDOffscreen", "QDPictToCGContext",
         "QuickdrawAPI", "QuickdrawText", "QuickdrawTypes",

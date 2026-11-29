@@ -11,9 +11,19 @@
 #ifndef __HISERVICES__
 #define __HISERVICES__
 
+#include <HIServices/AXActionConstants.h>
+#include <HIServices/AXAttributeConstants.h>
+#include <HIServices/AXErrors.h>
+#include <HIServices/AXNotificationConstants.h>
+#include <HIServices/AXRoleConstants.h>
+#include <HIServices/AXUIElement.h>
+#include <HIServices/AXValue.h>
+#include <HIServices/AXValueConstants.h>
+#include <HIServices/Accessibility.h>
 #include <HIServices/Icons.h>
 #include <HIServices/Pasteboard.h>
 #include <HIServices/Processes.h>
 #include <HIServices/TranslationServices.h>
+#include <HIServices/UniversalAccess.h>
 
 #endif /* __HISERVICES__ */

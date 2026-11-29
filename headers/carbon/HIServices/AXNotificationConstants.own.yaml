@@ -1,0 +1,32 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- define: {name: kAXMainWindowChangedNotification, value: 'CFSTR("AXMainWindowChanged")'}
+- define: {name: kAXFocusedWindowChangedNotification, value: 'CFSTR("AXFocusedWindowChanged")'}
+- define: {name: kAXFocusedUIElementChangedNotification, value: 'CFSTR("AXFocusedUIElementChanged")'}
+- define: {name: kAXApplicationActivatedNotification, value: 'CFSTR("AXApplicationActivated")'}
+- define: {name: kAXApplicationDeactivatedNotification, value: 'CFSTR("AXApplicationDeactivated")'}
+- define: {name: kAXApplicationHiddenNotification, value: 'CFSTR("AXApplicationHidden")'}
+- define: {name: kAXApplicationShownNotification, value: 'CFSTR("AXApplicationShown")'}
+- define: {name: kAXWindowCreatedNotification, value: 'CFSTR("AXWindowCreated")'}
+- define: {name: kAXWindowMovedNotification, value: 'CFSTR("AXWindowMoved")'}
+- define: {name: kAXWindowResizedNotification, value: 'CFSTR("AXWindowResized")'}
+- define: {name: kAXWindowMiniaturizedNotification, value: 'CFSTR("AXWindowMiniaturized")'}
+- define: {name: kAXWindowDeminiaturizedNotification, value: 'CFSTR("AXWindowDeminiaturized")'}
+- define: {name: kAXDrawerCreatedNotification, value: 'CFSTR("AXDrawerCreated")'}
+- define: {name: kAXSheetCreatedNotification, value: 'CFSTR("AXSheetCreated")'}
+- define: {name: kAXUIElementDestroyedNotification, value: 'CFSTR("AXUIElementDestroyed")'}
+- define: {name: kAXValueChangedNotification, value: 'CFSTR("AXValueChanged")'}
+- define: {name: kAXTitleChangedNotification, value: 'CFSTR("AXTitleChanged")'}
+- define: {name: kAXResizedNotification, value: 'CFSTR("AXResized")'}
+- define: {name: kAXMovedNotification, value: 'CFSTR("AXMoved")'}
+- define: {name: kAXCreatedNotification, value: 'CFSTR("AXCreated")'}
+- define: {name: kAXHelpTagCreatedNotification, value: 'CFSTR("AXHelpTagCreated")'}
+- define: {name: kAXSelectedTextChangedNotification, value: 'CFSTR("AXSelectedTextChanged")'}
+- define: {name: kAXRowCountChangedNotification, value: 'CFSTR("AXRowCountChanged")'}
+- define: {name: kAXSelectedChildrenChangedNotification, value: 'CFSTR("AXSelectedChildrenChanged")'}
+- define: {name: kAXSelectedRowsChangedNotification, value: 'CFSTR("AXSelectedRowsChanged")'}
+- define: {name: kAXSelectedColumnsChangedNotification, value: 'CFSTR("AXSelectedColumnsChanged")'}
+- define: {name: kAXMenuOpenedNotification, value: 'CFSTR("AXMenuOpened")'}
+- define: {name: kAXMenuClosedNotification, value: 'CFSTR("AXMenuClosed")'}
+- define: {name: kAXMenuItemSelectedNotification, value: 'CFSTR("AXMenuItemSelected")'}

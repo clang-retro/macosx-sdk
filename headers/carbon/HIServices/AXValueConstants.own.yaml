@@ -1,0 +1,9 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- define: {name: kAXHorizontalOrientationValue, value: 'CFSTR("AXHorizontalOrientation")'}
+- define: {name: kAXVerticalOrientationValue, value: 'CFSTR("AXVerticalOrientation")'}
+- define: {name: kAXUnknownOrientationValue, value: 'CFSTR("AXUnknownOrientation")'}
+- define: {name: kAXAscendingSortDirectionValue, value: 'CFSTR("AXAscendingSortDirection")'}
+- define: {name: kAXDescendingSortDirectionValue, value: 'CFSTR("AXDescendingSortDirection")'}
+- define: {name: kAXUnknownSortDirectionValue, value: 'CFSTR("AXUnknownSortDirection")'}

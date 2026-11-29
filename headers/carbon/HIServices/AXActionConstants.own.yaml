@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- define: {name: kAXPressAction, value: 'CFSTR("AXPress")'}
+- define: {name: kAXIncrementAction, value: 'CFSTR("AXIncrement")'}
+- define: {name: kAXDecrementAction, value: 'CFSTR("AXDecrement")'}
+- define: {name: kAXConfirmAction, value: 'CFSTR("AXConfirm")'}
+- define: {name: kAXCancelAction, value: 'CFSTR("AXCancel")'}
+- define: {name: kAXRaiseAction, value: 'CFSTR("AXRaise")'}
+- define: {name: kAXShowMenuAction, value: 'CFSTR("AXShowMenu")'}
+- define: {name: kAXPickAction, value: 'CFSTR("AXPick")'}

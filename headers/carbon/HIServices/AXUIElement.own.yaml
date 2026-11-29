@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: ApplicationServices/ApplicationServices.h
+- proto: "Boolean AXAPIEnabled(void)"
+- proto: "Boolean AXIsProcessTrusted(void)"
+- proto: "AXError AXMakeProcessTrusted(CFStringRef executablePath)"
+- typedef: {name: AXUIElementRef, type: const struct __AXUIElement *}
+- typedef: {name: AXCopyMultipleAttributeOptions, type: UInt32}
+- enum:
+    values:
+    - {name: kAXCopyMultipleAttributeOptionStopOnError, value: 0x1}
+- proto: "CFTypeID AXUIElementGetTypeID(void)"
+- proto: "AXError AXUIElementCopyAttributeNames(AXUIElementRef element, CFArrayRef *names)"
+- proto: "AXError AXUIElementCopyAttributeValue(AXUIElementRef element, CFStringRef attribute, CFTypeRef *value)"
+- proto: "AXError AXUIElementGetAttributeValueCount(AXUIElementRef element, CFStringRef attribute, CFIndex *count)"
+- proto: "AXError AXUIElementCopyAttributeValues(AXUIElementRef element, CFStringRef attribute, CFIndex index, CFIndex maxValues, CFArrayRef *values)"
+- proto: "AXError AXUIElementIsAttributeSettable(AXUIElementRef element, CFStringRef attribute, Boolean *settable)"
+- proto: "AXError AXUIElementSetAttributeValue(AXUIElementRef element, CFStringRef attribute, CFTypeRef value)"
+- proto: "AXError AXUIElementCopyMultipleAttributeValues(AXUIElementRef element, CFArrayRef attributes, AXCopyMultipleAttributeOptions options, CFArrayRef *values)"
+- proto: "AXError AXUIElementCopyParameterizedAttributeNames(AXUIElementRef element, CFArrayRef *names)"
+- proto: "AXError AXUIElementCopyParameterizedAttributeValue(AXUIElementRef element, CFStringRef parameterizedAttribute, CFTypeRef parameter, CFTypeRef *result)"
+- proto: "AXError AXUIElementCopyActionNames(AXUIElementRef element, CFArrayRef *names)"
+- proto: "AXError AXUIElementCopyActionDescription(AXUIElementRef element, CFStringRef action, CFStringRef *description)"
+- proto: "AXError AXUIElementPerformAction(AXUIElementRef element, CFStringRef action)"
+- proto: "AXError AXUIElementCopyElementAtPosition(AXUIElementRef application, float x, float y, AXUIElementRef *element)"
+- proto: "AXUIElementRef AXUIElementCreateApplication(pid_t pid)"
+- proto: "AXUIElementRef AXUIElementCreateSystemWide(void)"
+- proto: "AXError AXUIElementGetPid(AXUIElementRef element, pid_t *pid)"
+- proto: "AXError AXUIElementSetMessagingTimeout(AXUIElementRef element, float timeoutInSeconds)"
+- proto: "AXError AXUIElementPostKeyboardEvent(AXUIElementRef application, CGCharCode keyChar, CGKeyCode virtualKey, Boolean keyDown)"
+- typedef: {name: AXObserverRef, type: struct __AXObserver *}
+- callback: "void AXObserverCallback(AXObserverRef observer, AXUIElementRef element, CFStringRef notification, void *refcon)"
+- proto: "CFTypeID AXObserverGetTypeID(void)"
+- proto: "AXError AXObserverCreate(pid_t application, AXObserverCallback callback, AXObserverRef *outObserver)"
+- proto: "AXError AXObserverAddNotification(AXObserverRef observer, AXUIElementRef element, CFStringRef notification, void *refcon)"
+- proto: "AXError AXObserverRemoveNotification(AXObserverRef observer, AXUIElementRef element, CFStringRef notification)"
+- proto: "CFRunLoopSourceRef AXObserverGetRunLoopSource(AXObserverRef observer)"

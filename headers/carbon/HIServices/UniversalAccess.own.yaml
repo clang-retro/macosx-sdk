@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: ApplicationServices/ApplicationServices.h
+- typedef: {name: UAZoomChangeFocusType, type: UInt32}
+- enum:
+    values:
+    - {name: kUAZoomFocusTypeOther, value: 0}
+    - {name: kUAZoomFocusTypeInsertionPoint, value: 1}
+- proto: "Boolean UAZoomEnabled(void)"
+- proto: "OSStatus UAZoomChangeFocus(const CGRect *inRect, const CGRect *inHighlightRect, UAZoomChangeFocusType inType)"

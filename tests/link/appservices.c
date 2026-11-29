@@ -92,6 +92,17 @@ int main(void)
 			ATSUDisposeStyle(style);
 		}
 	}
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
+	if (AXAPIEnabled()) {
+		AXUIElementRef sys = AXUIElementCreateSystemWide();
+		CFTypeRef focused = NULL;
+		if (sys != NULL) {
+			if (AXUIElementCopyAttributeValue(sys, kAXFocusedApplicationAttribute, &focused) == kAXErrorSuccess)
+				CFRelease(focused);
+			CFRelease(sys);
+		}
+	}
+#endif
 #ifdef __PROCESSES__
 	{
 		ProcessSerialNumber psn;

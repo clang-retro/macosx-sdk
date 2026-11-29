@@ -1,0 +1,148 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- define: {name: kAXRoleAttribute, value: 'CFSTR("AXRole")'}
+- define: {name: kAXSubroleAttribute, value: 'CFSTR("AXSubrole")'}
+- define: {name: kAXRoleDescriptionAttribute, value: 'CFSTR("AXRoleDescription")'}
+- define: {name: kAXHelpAttribute, value: 'CFSTR("AXHelp")'}
+- define: {name: kAXTitleAttribute, value: 'CFSTR("AXTitle")'}
+- define: {name: kAXValueAttribute, value: 'CFSTR("AXValue")'}
+- define: {name: kAXMinValueAttribute, value: 'CFSTR("AXMinValue")'}
+- define: {name: kAXMaxValueAttribute, value: 'CFSTR("AXMaxValue")'}
+- define: {name: kAXValueIncrementAttribute, value: 'CFSTR("AXValueIncrement")'}
+- define: {name: kAXAllowedValuesAttribute, value: 'CFSTR("AXAllowedValues")'}
+- define: {name: kAXEnabledAttribute, value: 'CFSTR("AXEnabled")'}
+- define: {name: kAXFocusedAttribute, value: 'CFSTR("AXFocused")'}
+- define: {name: kAXParentAttribute, value: 'CFSTR("AXParent")'}
+- define: {name: kAXChildrenAttribute, value: 'CFSTR("AXChildren")'}
+- define: {name: kAXSelectedChildrenAttribute, value: 'CFSTR("AXSelectedChildren")'}
+- define: {name: kAXVisibleChildrenAttribute, value: 'CFSTR("AXVisibleChildren")'}
+- define: {name: kAXWindowAttribute, value: 'CFSTR("AXWindow")'}
+- define: {name: kAXTopLevelUIElementAttribute, value: 'CFSTR("AXTopLevelUIElement")'}
+- define: {name: kAXPositionAttribute, value: 'CFSTR("AXPosition")'}
+- define: {name: kAXSizeAttribute, value: 'CFSTR("AXSize")'}
+- define: {name: kAXOrientationAttribute, value: 'CFSTR("AXOrientation")'}
+- define: {name: kAXDescriptionAttribute, value: 'CFSTR("AXDescription")'}
+- define: {name: kAXSelectedTextAttribute, value: 'CFSTR("AXSelectedText")'}
+- define: {name: kAXSelectedTextRangeAttribute, value: 'CFSTR("AXSelectedTextRange")'}
+- define: {name: kAXSelectedTextRangesAttribute, value: 'CFSTR("AXSelectedTextRanges")'}
+- define: {name: kAXVisibleCharacterRangeAttribute, value: 'CFSTR("AXVisibleCharacterRange")'}
+- define: {name: kAXNumberOfCharactersAttribute, value: 'CFSTR("AXNumberOfCharacters")'}
+- define: {name: kAXSharedTextUIElementsAttribute, value: 'CFSTR("AXSharedTextUIElements")'}
+- define: {name: kAXSharedCharacterRangeAttribute, value: 'CFSTR("AXSharedCharacterRange")'}
+- define: {name: kAXInsertionPointLineNumberAttribute, value: 'CFSTR("AXInsertionPointLineNumber")'}
+- define: {name: kAXMainAttribute, value: 'CFSTR("AXMain")'}
+- define: {name: kAXMinimizedAttribute, value: 'CFSTR("AXMinimized")'}
+- define: {name: kAXCloseButtonAttribute, value: 'CFSTR("AXCloseButton")'}
+- define: {name: kAXZoomButtonAttribute, value: 'CFSTR("AXZoomButton")'}
+- define: {name: kAXMinimizeButtonAttribute, value: 'CFSTR("AXMinimizeButton")'}
+- define: {name: kAXToolbarButtonAttribute, value: 'CFSTR("AXToolbarButton")'}
+- define: {name: kAXProxyAttribute, value: 'CFSTR("AXProxy")'}
+- define: {name: kAXGrowAreaAttribute, value: 'CFSTR("AXGrowArea")'}
+- define: {name: kAXModalAttribute, value: 'CFSTR("AXModal")'}
+- define: {name: kAXDefaultButtonAttribute, value: 'CFSTR("AXDefaultButton")'}
+- define: {name: kAXCancelButtonAttribute, value: 'CFSTR("AXCancelButton")'}
+- define: {name: kAXMenuItemCmdCharAttribute, value: 'CFSTR("AXMenuItemCmdChar")'}
+- define: {name: kAXMenuItemCmdVirtualKeyAttribute, value: 'CFSTR("AXMenuItemCmdVirtualKey")'}
+- define: {name: kAXMenuItemCmdGlyphAttribute, value: 'CFSTR("AXMenuItemCmdGlyph")'}
+- define: {name: kAXMenuItemCmdModifiersAttribute, value: 'CFSTR("AXMenuItemCmdModifiers")'}
+- define: {name: kAXMenuItemMarkCharAttribute, value: 'CFSTR("AXMenuItemMarkChar")'}
+- define: {name: kAXMenuItemPrimaryUIElementAttribute, value: 'CFSTR("AXMenuItemPrimaryUIElement")'}
+- define: {name: kAXMenuBarAttribute, value: 'CFSTR("AXMenuBar")'}
+- define: {name: kAXWindowsAttribute, value: 'CFSTR("AXWindows")'}
+- define: {name: kAXFrontmostAttribute, value: 'CFSTR("AXFrontmost")'}
+- define: {name: kAXHiddenAttribute, value: 'CFSTR("AXHidden")'}
+- define: {name: kAXMainWindowAttribute, value: 'CFSTR("AXMainWindow")'}
+- define: {name: kAXFocusedWindowAttribute, value: 'CFSTR("AXFocusedWindow")'}
+- define: {name: kAXFocusedUIElementAttribute, value: 'CFSTR("AXFocusedUIElement")'}
+- define: {name: kAXFocusedApplicationAttribute, value: 'CFSTR("AXFocusedApplication")'}
+- define: {name: kAXHeaderAttribute, value: 'CFSTR("AXHeader")'}
+- define: {name: kAXEditedAttribute, value: 'CFSTR("AXEdited")'}
+- define: {name: kAXValueWrapsAttribute, value: 'CFSTR("AXValueWraps")'}
+- define: {name: kAXTabsAttribute, value: 'CFSTR("AXTabs")'}
+- define: {name: kAXTitleUIElementAttribute, value: 'CFSTR("AXTitleUIElement")'}
+- define: {name: kAXHorizontalScrollBarAttribute, value: 'CFSTR("AXHorizontalScrollBar")'}
+- define: {name: kAXVerticalScrollBarAttribute, value: 'CFSTR("AXVerticalScrollBar")'}
+- define: {name: kAXOverflowButtonAttribute, value: 'CFSTR("AXOverflowButton")'}
+- define: {name: kAXFilenameAttribute, value: 'CFSTR("AXFilename")'}
+- define: {name: kAXExpandedAttribute, value: 'CFSTR("AXExpanded")'}
+- define: {name: kAXSelectedAttribute, value: 'CFSTR("AXSelected")'}
+- define: {name: kAXSplittersAttribute, value: 'CFSTR("AXSplitters")'}
+- define: {name: kAXNextContentsAttribute, value: 'CFSTR("AXNextContents")'}
+- define: {name: kAXDocumentAttribute, value: 'CFSTR("AXDocument")'}
+- define: {name: kAXDecrementButtonAttribute, value: 'CFSTR("AXDecrementButton")'}
+- define: {name: kAXIncrementButtonAttribute, value: 'CFSTR("AXIncrementButton")'}
+- define: {name: kAXPreviousContentsAttribute, value: 'CFSTR("AXPreviousContents")'}
+- define: {name: kAXContentsAttribute, value: 'CFSTR("AXContents")'}
+- define: {name: kAXIncrementorAttribute, value: 'CFSTR("AXIncrementor")'}
+- define: {name: kAXHourFieldAttribute, value: 'CFSTR("AXHourField")'}
+- define: {name: kAXMinuteFieldAttribute, value: 'CFSTR("AXMinuteField")'}
+- define: {name: kAXSecondFieldAttribute, value: 'CFSTR("AXSecondField")'}
+- define: {name: kAXAMPMFieldAttribute, value: 'CFSTR("AXAMPMField")'}
+- define: {name: kAXDayFieldAttribute, value: 'CFSTR("AXDayField")'}
+- define: {name: kAXMonthFieldAttribute, value: 'CFSTR("AXMonthField")'}
+- define: {name: kAXYearFieldAttribute, value: 'CFSTR("AXYearField")'}
+- define: {name: kAXColumnTitleAttribute, value: 'CFSTR("AXColumnTitles")'}
+- define: {name: kAXURLAttribute, value: 'CFSTR("AXURL")'}
+- define: {name: kAXLabelUIElementsAttribute, value: 'CFSTR("AXLabelUIElements")'}
+- define: {name: kAXLabelValueAttribute, value: 'CFSTR("AXLabelValue")'}
+- define: {name: kAXShownMenuUIElementAttribute, value: 'CFSTR("AXShownMenuUIElement")'}
+- define: {name: kAXServesAsTitleForUIElementsAttribute, value: 'CFSTR("AXServesAsTitleForUIElements")'}
+- define: {name: kAXLinkedUIElementsAttribute, value: 'CFSTR("AXLinkedUIElements")'}
+- define: {name: kAXRowsAttribute, value: 'CFSTR("AXRows")'}
+- define: {name: kAXVisibleRowsAttribute, value: 'CFSTR("AXVisibleRows")'}
+- define: {name: kAXSelectedRowsAttribute, value: 'CFSTR("AXSelectedRows")'}
+- define: {name: kAXColumnsAttribute, value: 'CFSTR("AXColumns")'}
+- define: {name: kAXVisibleColumnsAttribute, value: 'CFSTR("AXVisibleColumns")'}
+- define: {name: kAXSelectedColumnsAttribute, value: 'CFSTR("AXSelectedColumns")'}
+- define: {name: kAXSortDirectionAttribute, value: 'CFSTR("AXSortDirection")'}
+- define: {name: kAXIndexAttribute, value: 'CFSTR("AXIndex")'}
+- define: {name: kAXDisclosingAttribute, value: 'CFSTR("AXDisclosing")'}
+- define: {name: kAXDisclosedRowsAttribute, value: 'CFSTR("AXDisclosedRows")'}
+- define: {name: kAXDisclosedByRowAttribute, value: 'CFSTR("AXDisclosedByRow")'}
+- define: {name: kAXDisclosureLevelAttribute, value: 'CFSTR("AXDisclosureLevel")'}
+- define: {name: kAXMatteHoleAttribute, value: 'CFSTR("AXMatteHole")'}
+- define: {name: kAXMatteContentUIElementAttribute, value: 'CFSTR("AXMatteContentUIElement")'}
+- define: {name: kAXMarkerUIElementsAttribute, value: 'CFSTR("AXMarkerUIElements")'}
+- define: {name: kAXUnitsAttribute, value: 'CFSTR("AXUnits")'}
+- define: {name: kAXUnitDescriptionAttribute, value: 'CFSTR("AXUnitDescription")'}
+- define: {name: kAXMarkerTypeAttribute, value: 'CFSTR("AXMarkerType")'}
+- define: {name: kAXMarkerTypeDescriptionAttribute, value: 'CFSTR("AXMarkerTypeDescription")'}
+- define: {name: kAXIsApplicationRunningAttribute, value: 'CFSTR("AXIsApplicationRunning")'}
+- define: {name: kAXSearchButtonAttribute, value: 'CFSTR("AXSearchButton")'}
+- define: {name: kAXClearButtonAttribute, value: 'CFSTR("AXClearButton")'}
+- define: {name: kAXLineForIndexParameterizedAttribute, value: 'CFSTR("AXLineForIndex")'}
+- define: {name: kAXRangeForLineParameterizedAttribute, value: 'CFSTR("AXRangeForLine")'}
+- define: {name: kAXStringForRangeParameterizedAttribute, value: 'CFSTR("AXStringForRange")'}
+- define: {name: kAXRangeForPositionParameterizedAttribute, value: 'CFSTR("AXRangeForPosition")'}
+- define: {name: kAXRangeForIndexParameterizedAttribute, value: 'CFSTR("AXRangeForIndex")'}
+- define: {name: kAXBoundsForRangeParameterizedAttribute, value: 'CFSTR("AXBoundsForRange")'}
+- define: {name: kAXRTFForRangeParameterizedAttribute, value: 'CFSTR("AXRTFForRange")'}
+- define: {name: kAXAttributedStringForRangeParameterizedAttribute, value: 'CFSTR("AXAttributedStringForRange")'}
+- define: {name: kAXStyleRangeForIndexParameterizedAttribute, value: 'CFSTR("AXStyleRangeForIndex")'}
+- variable: const CFStringRef kAXFontTextAttribute
+- variable: const CFStringRef kAXForegroundColorTextAttribute
+- variable: const CFStringRef kAXForegoundColorTextAttribute
+- variable: const CFStringRef kAXBackgroundColorTextAttribute
+- variable: const CFStringRef kAXUnderlineColorTextAttribute
+- variable: const CFStringRef kAXStrikethroughColorTextAttribute
+- variable: const CFStringRef kAXUnderlineTextAttribute
+- variable: const CFStringRef kAXSuperscriptTextAttribute
+- variable: const CFStringRef kAXStrikethroughTextAttribute
+- variable: const CFStringRef kAXShadowTextAttribute
+- variable: const CFStringRef kAXAttachmentTextAttribute
+- variable: const CFStringRef kAXLinkTextAttribute
+- variable: const CFStringRef kAXNaturalLanguageTextAttribute
+- variable: const CFStringRef kAXReplacementStringTextAttribute
+- variable: const CFStringRef kAXMisspelledTextAttribute
+- variable: const CFStringRef kAXFontNameKey
+- variable: const CFStringRef kAXFontFamilyKey
+- variable: const CFStringRef kAXVisibleNameKey
+- variable: const CFStringRef kAXFontSizeKey
+- typedef: {name: AXUnderlineStyle, type: UInt32}
+- enum:
+    values:
+    - {name: kAXUnderlineStyleNone, value: 0x0}
+    - {name: kAXUnderlineStyleSingle, value: 0x1}
+    - {name: kAXUnderlineStyleThick, value: 0x2}
+    - {name: kAXUnderlineStyleDouble, value: 0x9}
