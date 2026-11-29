@@ -7,7 +7,8 @@
  * functions of AppKit for Mac OS X 10.0 to 10.5: the application, its
  * windows, views, events, menus, cursors, images, colors, the
  * pasteboard, drag and drop, input methods, fonts, the controls and
- * their cells, and the text system.
+ * their cells, the text system, and the table, outline and browser
+ * views.
  */
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
@@ -94,3 +95,10 @@
 #import <AppKit/NSATSTypesetter.h>
 #import <AppKit/NSTextView.h>
 #import <AppKit/NSSpellChecker.h>
+#import <AppKit/NSTableHeaderCell.h>
+#import <AppKit/NSTableColumn.h>
+#import <AppKit/NSTableHeaderView.h>
+#import <AppKit/NSTableView.h>
+#import <AppKit/NSOutlineView.h>
+#import <AppKit/NSBrowserCell.h>
+#import <AppKit/NSBrowser.h>

@@ -276,6 +276,11 @@ attributes and the string drawing methods), `NSTextStorage`,
 `NSRulerMarker`, with `NSFontManager`, `NSFontDescriptor`,
 `NSSpellChecker` and the `NSUserInterfaceValidations` protocol.
 
+For lists and trees there are `NSTableView`, `NSTableColumn`,
+`NSTableHeaderView`, `NSTableHeaderCell`, `NSOutlineView`, `NSBrowser`
+and `NSBrowserCell`, with the informal protocols of their data sources
+and delegates.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the
@@ -325,6 +330,10 @@ value.
 | `NSRulerView` | 144 | `NSLayoutManager` | 324 |
 | `NSTypesetter` | 20 | `NSATSTypesetter` | 164 |
 | `NSTextView` | 124 | `NSSpellChecker` | 104 |
+| `NSTableColumn` | 52 | `NSTableHeaderView` | 120 |
+| `NSTableHeaderCell` | 48 | `NSTableView` | 252 |
+| `NSOutlineView` | 332 | `NSBrowserCell` | 28 |
+| `NSBrowser` | 212 |  |  |
 
 `NSTextInputClient.h` is for 10.5 and later. Use it only when
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more.
