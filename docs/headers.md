@@ -268,6 +268,14 @@ The headers also hold the controls and their cells: `NSCell`,
 `NSLevelIndicator`, `NSDatePicker`, `NSSplitView` and `NSTabView`, with
 `NSFont`, `NSText` and `NSParagraphStyle`.
 
+The text system is there too: `NSAttributedString` (the AppKit
+attributes and the string drawing methods), `NSTextStorage`,
+`NSLayoutManager`, `NSTextContainer`, `NSTypesetter`,
+`NSATSTypesetter`, `NSGlyphGenerator`, `NSGlyphInfo`, `NSTextView`,
+`NSTextAttachment`, `NSTextList`, `NSTextTable`, `NSRulerView` and
+`NSRulerMarker`, with `NSFontManager`, `NSFontDescriptor`,
+`NSSpellChecker` and the `NSUserInterfaceValidations` protocol.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the
@@ -291,7 +299,7 @@ These are the instance sizes, in bytes, from the classes of Mac OS X
 | `NSInputManager` | 64 | `NSColor` | 4 |
 | `NSGraphicsContext` | 4 | | |
 
-The sizes of the controls and cells come from the 10.4 layout of their
+The sizes of the controls, the cells and the text system come from the 10.4 layout of their
 instance variables, as we know it. We cannot check them against the
 libraries, because the stubs hold only names. A size that is too small
 breaks a subclass. Thus, where we are not sure, the size is the larger
@@ -309,7 +317,14 @@ value.
 | `NSClipView` | 132 | `NSScrollView` | 112 |
 | `NSProgressIndicator` | 140 | `NSMenuItemCell` | 116 |
 | `NSPopUpButtonCell` | 128 | `NSMatrix` | 180 |
-| `NSTabView` | 128 | | |
+| `NSTabView` | 128 | `NSFontManager` | 52 |
+| `NSFontDescriptor` | 28 | `NSTextStorage` | 28 |
+| `NSTextContainer` | 28 | `NSGlyphInfo` | 8 |
+| `NSTextAttachment` | 16 | `NSTextAttachmentCell` | 24 |
+| `NSTextList` | 20 | `NSRulerMarker` | 32 |
+| `NSRulerView` | 144 | `NSLayoutManager` | 324 |
+| `NSTypesetter` | 20 | `NSATSTypesetter` | 164 |
+| `NSTextView` | 124 | `NSSpellChecker` | 104 |
 
 `NSTextInputClient.h` is for 10.5 and later. Use it only when
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more.

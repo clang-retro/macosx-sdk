@@ -6,8 +6,8 @@
  * programming interface. They hold a subset of the classes and
  * functions of AppKit for Mac OS X 10.0 to 10.5: the application, its
  * windows, views, events, menus, cursors, images, colors, the
- * pasteboard, drag and drop, input methods, fonts, and the controls and
- * their cells.
+ * pasteboard, drag and drop, input methods, fonts, the controls and
+ * their cells, and the text system.
  */
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
@@ -75,3 +75,22 @@
 #import <AppKit/NSSplitView.h>
 #import <AppKit/NSTabViewItem.h>
 #import <AppKit/NSTabView.h>
+#import <AppKit/NSUserInterfaceValidation.h>
+#import <AppKit/NSAttributedString.h>
+#import <AppKit/NSStringDrawing.h>
+#import <AppKit/NSFontManager.h>
+#import <AppKit/NSFontDescriptor.h>
+#import <AppKit/NSTextStorage.h>
+#import <AppKit/NSTextContainer.h>
+#import <AppKit/NSGlyphGenerator.h>
+#import <AppKit/NSGlyphInfo.h>
+#import <AppKit/NSTextAttachment.h>
+#import <AppKit/NSTextList.h>
+#import <AppKit/NSTextTable.h>
+#import <AppKit/NSRulerMarker.h>
+#import <AppKit/NSRulerView.h>
+#import <AppKit/NSLayoutManager.h>
+#import <AppKit/NSTypesetter.h>
+#import <AppKit/NSATSTypesetter.h>
+#import <AppKit/NSTextView.h>
+#import <AppKit/NSSpellChecker.h>
