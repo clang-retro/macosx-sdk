@@ -30,6 +30,9 @@ CG_EXTERN CGAffineTransform CGAffineTransformInvert(CGAffineTransform t);
 CG_EXTERN CGAffineTransform CGAffineTransformConcat(CGAffineTransform t1, CGAffineTransform t2);
 CG_EXTERN CGPoint CGPointApplyAffineTransform(CGPoint point, CGAffineTransform t);
 CG_EXTERN CGSize CGSizeApplyAffineTransform(CGSize size, CGAffineTransform t);
+CG_EXTERN bool CGAffineTransformIsIdentity(CGAffineTransform t);
+CG_EXTERN bool CGAffineTransformEqualToTransform(CGAffineTransform t1, CGAffineTransform t2) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN CGRect CGRectApplyAffineTransform(CGRect rect, CGAffineTransform t);
 
 CG_EXTERN_C_END
 

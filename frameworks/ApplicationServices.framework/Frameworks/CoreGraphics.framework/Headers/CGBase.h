@@ -11,6 +11,7 @@
 #include <stdbool.h>
 #include <float.h>
 #include <AvailabilityMacros.h>
+#include <CoreFoundation/CoreFoundation.h>
 
 #if defined(__cplusplus)
 #define CG_EXTERN_C_BEGIN extern "C" {
