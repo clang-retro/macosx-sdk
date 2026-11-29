@@ -618,6 +618,27 @@ has AltiVec (`-maltivec`) or SSE2. `vectorOps.h` does not declare
 `vec_sdot`, because the `vec_` names belong to the AltiVec compiler
 interface.
 
+`frameworks/Accelerate.framework/Frameworks/vImage.framework/Headers`
+holds the vImage headers of 10.3 and later. They were written for this
+SDK from the published vImage documentation. A program includes
+`<Accelerate/Accelerate.h>`, which includes `vImage.h`.
+
+| Header | Contents |
+| --- | --- |
+| `vImage.h` | The umbrella header. |
+| `vImage_Types.h` | The pixel types, `vImage_Buffer`, `vImage_AffineTransform`, the error codes and the flags. |
+| `Alpha.h` | Alpha compositing, premultiplication and clipping to alpha. |
+| `Conversion.h` | Conversion between pixel formats, table lookup and channel operations. |
+| `Convolution.h` | Convolution, box and tent filters, and Richardson-Lucy deconvolution. |
+| `Geometry.h` | Rotation, scaling, affine warp, reflection, shear and resampling filters. |
+| `Histogram.h` | Histograms, equalization and contrast stretch. |
+| `Morphology.h` | Dilation, erosion, and maximum and minimum filters. |
+| `Transform.h` | Color matrix, gamma, polynomial and table transforms. |
+
+The headers do not declare `Init_vImage`, `SetvImageThreadState`,
+`SetvImageThreadCount` and `SetvImageVectorAvailable`. Accelerate
+exports them, but they are not part of the published interface.
+
 Before 10.5, an umbrella framework names the libraries that it
 re-exports with LC_SUB_UMBRELLA and LC_SUB_LIBRARY. The linker does not
 find a symbol through two such umbrellas (Accelerate, then vecLib, then
