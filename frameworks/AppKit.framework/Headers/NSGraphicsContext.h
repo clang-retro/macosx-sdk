@@ -8,6 +8,13 @@
 
 @class NSWindow, NSDictionary, NSBitmapImageRep;
 
+/* The keys and values of the attributes of
+   +graphicsContextWithAttributes:. */
+APPKIT_EXTERN NSString *NSGraphicsContextDestinationAttributeName;
+APPKIT_EXTERN NSString *NSGraphicsContextRepresentationFormatAttributeName;
+APPKIT_EXTERN NSString *NSGraphicsContextPSFormat;
+APPKIT_EXTERN NSString *NSGraphicsContextPDFFormat;
+
 /* How images are scaled when they are drawn. */
 typedef enum NSImageInterpolation {
 	NSImageInterpolationDefault,

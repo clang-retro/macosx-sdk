@@ -475,6 +475,13 @@ int main(void) {
     (void)[NSApp orderedDocuments];
     (void)[win isZoomable];
     (void)[win orderedIndex];
+    /* Exceptions, notifications and pasteboard functions. */
+    if (NSAbortModalException == nil || NSMenuDidAddItemNotification == nil || NSImageCompressionFactor == nil) fails++;
+    if (![NSGetFileType(NSCreateFilenamePboardType(@"txt")) isEqualToString:@"txt"]) fails++;
+    (void)NSGraphicsContextPDFFormat;
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
+    (void)NSApplicationLoad();
+#endif
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }
   [win close];

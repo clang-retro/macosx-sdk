@@ -172,3 +172,8 @@ APPKIT_EXTERN NSString *NSPrefixSpacesDocumentAttribute AVAILABLE_MAC_OS_X_VERSI
 - (void)fixParagraphStyleAttributeInRange:(NSRange)range;
 - (void)fixAttachmentAttributeInRange:(NSRange)range;
 @end
+
+/* More document attributes and the document type option (10.4). */
+APPKIT_EXTERN NSString *NSCocoaVersionDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+APPKIT_EXTERN NSString *NSConvertedDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+APPKIT_EXTERN NSString *NSDocumentTypeDocumentOption AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;

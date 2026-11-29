@@ -337,6 +337,8 @@ methods of the application, documents, windows and text storage are in
 `NSApplicationScripting.h`, `NSDocumentScripting.h`,
 `NSWindowScripting.h` and `NSTextStorageScripting.h`.
 
+`NSErrors.h` has the names of the exceptions of the Application Kit.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the

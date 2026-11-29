@@ -17,6 +17,23 @@ typedef enum _NSBitmapImageFileType {
 	NSJPEG2000FileType
 } NSBitmapImageFileType;
 
+/* The keys of the properties of -representationUsingType:properties:
+   and -valueForProperty:. */
+APPKIT_EXTERN NSString *NSImageCompressionMethod;
+APPKIT_EXTERN NSString *NSImageCompressionFactor;
+APPKIT_EXTERN NSString *NSImageDitherTransparency;
+APPKIT_EXTERN NSString *NSImageRGBColorTable;
+APPKIT_EXTERN NSString *NSImageInterlaced;
+APPKIT_EXTERN NSString *NSImageColorSyncProfileData;
+APPKIT_EXTERN NSString *NSImageFrameCount AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+APPKIT_EXTERN NSString *NSImageCurrentFrame AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+APPKIT_EXTERN NSString *NSImageCurrentFrameDuration AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+APPKIT_EXTERN NSString *NSImageLoopCount AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+APPKIT_EXTERN NSString *NSImageGamma AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+APPKIT_EXTERN NSString *NSImageProgressive AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+APPKIT_EXTERN NSString *NSImageEXIFData AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+APPKIT_EXTERN NSString *NSImageFallbackBackgroundColor AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 /* The flags of the 10.4 initializer with a bitmap format. */
 typedef enum {
 	NSAlphaFirstBitmapFormat = 1 << 0,

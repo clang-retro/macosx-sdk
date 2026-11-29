@@ -41,3 +41,6 @@
 - (float)alphaComponent;
 - (void)getRed:(float *)red green:(float *)green blue:(float *)blue alpha:(float *)alpha;
 @end
+
+/* Posted when the user changes a system color. */
+APPKIT_EXTERN NSString *NSSystemColorsDidChangeNotification;
