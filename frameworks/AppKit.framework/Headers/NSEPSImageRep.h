@@ -11,7 +11,7 @@
 /* An image from EPS data. */
 @interface NSEPSImageRep : NSImageRep {
 @private
-	void *_retro_NSEPSImageRep_reserved[6];
+	void *_retro_NSEPSImageRep_reserved[4];
 }
 + (id)imageRepWithData:(NSData *)epsData;
 - (id)initWithData:(NSData *)epsData;

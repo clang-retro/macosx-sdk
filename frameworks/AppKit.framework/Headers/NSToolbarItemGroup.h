@@ -12,7 +12,7 @@
 /* A group of toolbar items that show as one item. */
 @interface NSToolbarItemGroup : NSToolbarItem {
 @private
-	void *_retro_NSToolbarItemGroup_reserved[2];
+	void *_retro_NSToolbarItemGroup_reserved[3];
 }
 - (void)setSubitems:(NSArray *)subitems;
 - (NSArray *)subitems;

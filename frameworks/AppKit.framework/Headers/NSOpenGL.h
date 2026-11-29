@@ -67,7 +67,7 @@ typedef uint32_t NSOpenGLPixelFormatAttribute;
 /* A pixel format: the buffers and the renderers of a context. */
 @interface NSOpenGLPixelFormat : NSObject <NSCoding> {
 @private
-	void *_retro_NSOpenGLPixelFormat_reserved[4];
+	void *_retro_NSOpenGLPixelFormat_reserved[5];
 }
 - (id)initWithAttributes:(const NSOpenGLPixelFormatAttribute *)attribs;
 - (id)initWithData:(NSData *)attribs;
@@ -82,7 +82,7 @@ typedef uint32_t NSOpenGLPixelFormatAttribute;
 /* An off-screen buffer that a context can draw into (10.3 and later). */
 @interface NSOpenGLPixelBuffer : NSObject {
 @private
-	void *_retro_NSOpenGLPixelBuffer_reserved[6];
+	void *_retro_NSOpenGLPixelBuffer_reserved[3];
 }
 - (id)initWithTextureTarget:(GLenum)target textureInternalFormat:(GLenum)format textureMaxMipMapLevel:(GLint)maxLevel pixelsWide:(GLsizei)pixelsWide pixelsHigh:(GLsizei)pixelsHigh;
 - (id)initWithCGLPBufferObj:(void *)pbuffer AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
@@ -109,7 +109,7 @@ typedef enum {
    buffer. */
 @interface NSOpenGLContext : NSObject {
 @private
-	void *_retro_NSOpenGLContext_reserved[4];
+	void *_retro_NSOpenGLContext_reserved[2];
 }
 - (id)initWithFormat:(NSOpenGLPixelFormat *)format shareContext:(NSOpenGLContext *)share;
 - (id)initWithCGLContextObj:(void *)context AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;

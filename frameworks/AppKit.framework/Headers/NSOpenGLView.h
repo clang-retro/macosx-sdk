@@ -9,7 +9,7 @@
 /* A view with an OpenGL context and a pixel format. */
 @interface NSOpenGLView : NSView {
 @private
-	void *_retro_NSOpenGLView_reserved[4];
+	void *_retro_NSOpenGLView_reserved[5];
 }
 + (NSOpenGLPixelFormat *)defaultPixelFormat;
 - (id)initWithFrame:(NSRect)frameRect pixelFormat:(NSOpenGLPixelFormat *)format;

@@ -111,23 +111,23 @@ SIZE(NSArrayController, 132);
 SIZE(NSTreeController, 140);
 SIZE(NSUserDefaultsController, 84);
 SIZE(NSNib, 32);
-SIZE(NSOpenGLPixelFormat, 20);
-SIZE(NSOpenGLPixelBuffer, 28);
-SIZE(NSOpenGLContext, 20);
-SIZE(NSOpenGLView, 96);
-SIZE(NSCachedImageRep, 56);
+SIZE(NSOpenGLPixelFormat, 24);
+SIZE(NSOpenGLPixelBuffer, 16);
+SIZE(NSOpenGLContext, 12);
+SIZE(NSOpenGLView, 100);
+SIZE(NSCachedImageRep, 44);
 SIZE(NSCustomImageRep, 40);
-SIZE(NSEPSImageRep, 52);
-SIZE(NSPDFImageRep, 40);
-SIZE(NSPICTImageRep, 68);
+SIZE(NSEPSImageRep, 44);
+SIZE(NSPDFImageRep, 44);
+SIZE(NSPICTImageRep, 48);
 SIZE(NSCIImageRep, 32);
-SIZE(NSAnimation, 68);
-SIZE(NSViewAnimation, 92);
+SIZE(NSAnimation, 76);
+SIZE(NSViewAnimation, 120);
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
-SIZE(NSGradient, 28);
-SIZE(NSToolbarItemGroup, 80);
-SIZE(NSTreeNode, 28);
-SIZE(NSDictionaryController, 164);
+SIZE(NSGradient, 32);
+SIZE(NSToolbarItemGroup, 84);
+SIZE(NSTreeNode, 32);
+SIZE(NSDictionaryController, 184);
 #endif
 
 /* A view with an instance variable of its own, after those of NSView. */
