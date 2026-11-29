@@ -1,0 +1,151 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: kSRDefaultRecognitionSystemID, value: 0}
+- enum:
+    values:
+    - {name: kSRDefaultSpeechSource, value: 0}
+    - {name: kSRLiveDesktopSpeechSource, value: "'dklv'"}
+    - {name: kSRCanned22kHzSpeechSource, value: "'ca22'"}
+- enum:
+    values:
+    - {name: kSRNotifyRecognitionBeginning, value: 1L << 0}
+    - {name: kSRNotifyRecognitionDone, value: 1L << 1}
+- enum:
+    values:
+    - {name: kAESpeechSuite, value: "'sprc'"}
+    - {name: kAESpeechDone, value: "'srsd'"}
+    - {name: kAESpeechDetected, value: "'srbd'"}
+    - {name: keySRRecognizer, value: "'krec'"}
+    - {name: keySRSpeechResult, value: "'kspr'"}
+    - {name: keySRSpeechStatus, value: "'ksst'"}
+    - {name: typeSRRecognizer, value: "'trec'"}
+    - {name: typeSRSpeechResult, value: "'tspr'"}
+- enum:
+    values:
+    - {name: kSRNotificationParam, value: "'noti'"}
+    - {name: kSRCallBackParam, value: "'call'"}
+    - {name: kSRSearchStatusParam, value: "'stat'"}
+    - {name: kSRAutoFinishingParam, value: "'afin'"}
+    - {name: kSRForegroundOnly, value: "'fgon'"}
+    - {name: kSRBlockBackground, value: "'blbg'"}
+    - {name: kSRBlockModally, value: "'blmd'"}
+    - {name: kSRWantsResultTextDrawn, value: "'txfb'"}
+    - {name: kSRWantsAutoFBGestures, value: "'dfbr'"}
+    - {name: kSRSoundInVolume, value: "'volu'"}
+    - {name: kSRReadAudioFSSpec, value: "'aurd'"}
+    - {name: kSRCancelOnSoundOut, value: "'caso'"}
+    - {name: kSRSpeedVsAccuracyParam, value: "'sped'"}
+- enum:
+    values:
+    - {name: kSRUseToggleListen, value: 0}
+    - {name: kSRUsePushToTalk, value: 1}
+- enum:
+    values:
+    - {name: kSRListenKeyMode, value: "'lkmd'"}
+    - {name: kSRListenKeyCombo, value: "'lkey'"}
+    - {name: kSRListenKeyName, value: "'lnam'"}
+    - {name: kSRKeyWord, value: "'kwrd'"}
+    - {name: kSRKeyExpected, value: "'kexp'"}
+- enum:
+    values:
+    - {name: kSRIdleRecognizer, value: 1L << 0}
+    - {name: kSRSearchInProgress, value: 1L << 1}
+    - {name: kSRSearchWaitForAllClients, value: 1L << 2}
+    - {name: kSRMustCancelSearch, value: 1L << 3}
+    - {name: kSRPendingSearch, value: 1L << 4}
+- enum:
+    values:
+    - {name: kSRTEXTFormat, value: "'TEXT'"}
+    - {name: kSRPhraseFormat, value: "'lmph'"}
+    - {name: kSRPathFormat, value: "'lmpt'"}
+    - {name: kSRLanguageModelFormat, value: "'lmfm'"}
+- enum:
+    values:
+    - {name: kSRSpelling, value: "'spel'"}
+    - {name: kSRLMObjType, value: "'lmtp'"}
+    - {name: kSRRefCon, value: "'refc'"}
+    - {name: kSROptional, value: "'optl'"}
+    - {name: kSREnabled, value: "'enbl'"}
+    - {name: kSRRepeatable, value: "'rptb'"}
+    - {name: kSRRejectable, value: "'rjbl'"}
+    - {name: kSRRejectionLevel, value: "'rjct'"}
+- enum:
+    values:
+    - {name: kSRLanguageModelType, value: "'lmob'"}
+    - {name: kSRPathType, value: "'path'"}
+    - {name: kSRPhraseType, value: "'phra'"}
+    - {name: kSRWordType, value: "'word'"}
+- enum:
+    values:
+    - {name: kSRDefaultRejectionLevel, value: 50}
+- typedef: {name: SRObject, type: struct OpaqueSRSpeechObject *}
+- typedef: {name: SRRecognitionSystem, type: SRObject}
+- typedef: {name: SRRecognizer, type: SRObject}
+- typedef: {name: SRSpeechSource, type: SRObject}
+- typedef: {name: SRRecognitionResult, type: SRSpeechSource}
+- typedef: {name: SRLanguageObject, type: SRObject}
+- typedef: {name: SRLanguageModel, type: SRLanguageObject}
+- typedef: {name: SRPath, type: SRLanguageObject}
+- typedef: {name: SRPhrase, type: SRLanguageObject}
+- typedef: {name: SRWord, type: SRLanguageObject}
+- typedef: {name: SRSpeedSetting, type: unsigned short}
+- typedef: {name: SRRejectionLevel, type: unsigned short}
+- struct:
+    name: SRCallBackStruct
+    members:
+    - {name: what, type: long}
+    - {name: message, type: long}
+    - {name: instance, type: SRRecognizer}
+    - {name: status, type: OSErr}
+    - {name: flags, type: short}
+    - {name: refCon, type: long}
+    size: 20
+- callback: void SRCallBackProcPtr(SRCallBackStruct *param)
+- struct:
+    name: SRCallBackParam
+    members:
+    - {name: callBack, type: SRCallBackUPP}
+    - {name: refCon, type: long}
+    size: 8
+- proto: OSErr SROpenRecognitionSystem(SRRecognitionSystem *system, OSType systemID)
+- proto: OSErr SRCloseRecognitionSystem(SRRecognitionSystem system)
+- proto: OSErr SRSetProperty(SRObject srObject, OSType selector, const void *property, Size propertyLen)
+- proto: OSErr SRGetProperty(SRObject srObject, OSType selector, void *property, Size *propertyLen)
+- proto: OSErr SRReleaseObject(SRObject srObject)
+- proto: OSErr SRGetReference(SRObject srObject, SRObject *newObjectRef)
+- proto: OSErr SRNewRecognizer(SRRecognitionSystem system, SRRecognizer *recognizer, OSType sourceID)
+- proto: OSErr SRStartListening(SRRecognizer recognizer)
+- proto: OSErr SRStopListening(SRRecognizer recognizer)
+- proto: OSErr SRSetLanguageModel(SRRecognizer recognizer, SRLanguageModel languageModel)
+- proto: OSErr SRGetLanguageModel(SRRecognizer recognizer, SRLanguageModel *languageModel)
+- proto: OSErr SRContinueRecognition(SRRecognizer recognizer)
+- proto: OSErr SRCancelRecognition(SRRecognizer recognizer)
+- proto: OSErr SRIdle(void)
+- proto: OSErr SRNewLanguageModel(SRRecognitionSystem system, SRLanguageModel *model, const void *name, Size nameLength)
+- proto: OSErr SRNewPath(SRRecognitionSystem system, SRPath *path)
+- proto: OSErr SRNewPhrase(SRRecognitionSystem system, SRPhrase *phrase, const void *text, Size textLength)
+- proto: OSErr SRNewWord(SRRecognitionSystem system, SRWord *word, const void *text, Size textLength)
+- proto: OSErr SRPutLanguageObjectIntoHandle(SRLanguageObject languageObject, Handle lobjHandle)
+- proto: OSErr SRPutLanguageObjectIntoDataFile(SRLanguageObject languageObject, short fRefNum)
+- proto: OSErr SRNewLanguageObjectFromHandle(SRRecognitionSystem system, SRLanguageObject *languageObject, Handle lObjHandle)
+- proto: OSErr SRNewLanguageObjectFromDataFile(SRRecognitionSystem system, SRLanguageObject *languageObject, short fRefNum)
+- proto: OSErr SREmptyLanguageObject(SRLanguageObject languageObject)
+- proto: OSErr SRChangeLanguageObject(SRLanguageObject languageObject, const void *text, Size textLength)
+- proto: OSErr SRAddLanguageObject(SRLanguageObject base, SRLanguageObject addon)
+- proto: OSErr SRAddText(SRLanguageObject base, const void *text, Size textLength, long refCon)
+- proto: OSErr SRRemoveLanguageObject(SRLanguageObject base, SRLanguageObject toRemove)
+- proto: OSErr SRCountItems(SRObject container, long *count)
+- proto: OSErr SRGetIndexedItem(SRObject container, SRObject *item, long index)
+- proto: OSErr SRSetIndexedItem(SRObject container, SRObject item, long index)
+- proto: OSErr SRRemoveIndexedItem(SRObject container, long index)
+- proto: OSErr SRDrawText(SRRecognizer recognizer, const void *dispText, Size dispLength)
+- proto: OSErr SRDrawRecognizedText(SRRecognizer recognizer, const void *dispText, Size dispLength)
+- proto: OSErr SRSpeakText(SRRecognizer recognizer, const void *speakText, Size speakLength)
+- proto: OSErr SRSpeakAndDrawText(SRRecognizer recognizer, const void *text, Size textLength)
+- proto: OSErr SRStopSpeech(SRRecognizer recognizer)
+- proto: Boolean SRSpeechBusy(SRRecognizer recognizer)
+- proto: OSErr SRProcessBegin(SRRecognizer recognizer, Boolean failed)
+- proto: OSErr SRProcessEnd(SRRecognizer recognizer, Boolean failed)

@@ -1,0 +1,86 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: HRReference, type: struct OpaqueHRReference *}
+- enum:
+    values:
+    - {name: kHRRendererHTML32Type, value: "'ht32'"}
+- typedef: {name: HRScrollbarState, type: SInt16}
+- enum:
+    values:
+    - {name: eHRScrollbarOn, value: 0}
+    - {name: eHRScrollbarOff, value: 1}
+    - {name: eHRScrollbarAuto, value: 2}
+- typedef: {name: URLSourceType, type: UInt16}
+- enum:
+    values:
+    - {name: kHRLookingForHTMLSource, value: 1}
+    - {name: kHRLookingForImage, value: 2}
+    - {name: kHRLookingForEmbedded, value: 3}
+    - {name: kHRLookingForImageMap, value: 4}
+    - {name: kHRLookingForFrame, value: 5}
+- proto: OSStatus HRGetHTMLRenderingLibVersion(NumVersion *returnVers)
+- proto: OSStatus HRNewReference(HRReference *hrRef, OSType rendererType, GrafPtr grafPtr)
+- proto: OSStatus HRNewReferenceInWindow(HRReference *hrRef, OSType rendererType, WindowRef inWindowRef)
+- proto: OSStatus HRDisposeReference(HRReference hrRef)
+- proto: SInt32 HRFreeMemory(Size inBytesNeeded)
+- proto: void HRScreenConfigurationChanged(void)
+- proto: Boolean HRIsHREvent(const EventRecord *eventRecord)
+- proto: OSStatus HRSetGrafPtr(HRReference hrRef, GrafPtr grafPtr)
+- proto: OSStatus HRSetWindowRef(HRReference hrRef, WindowRef windowRef)
+- proto: OSStatus HRSetEmbeddingControl(HRReference hrRef, ControlRef controlRef)
+- proto: OSStatus HRActivate(HRReference hrRef)
+- proto: OSStatus HRDeactivate(HRReference hrRef)
+- proto: OSStatus HRDraw(HRReference hrRef, RgnHandle updateRgnH)
+- proto: OSStatus HRDrawInPort(HRReference hrRef, RgnHandle updateRgnH, CGrafPtr grafPtr)
+- proto: OSStatus HRSetRenderingRect(HRReference hrRef, const Rect *renderingRect)
+- proto: OSStatus HRGetRenderedImageSize(HRReference hrRef, Point *renderingSize)
+- proto: OSStatus HRGetRenderedImageSize32(HRReference hrRef, UInt32 *height, UInt32 *width)
+- proto: OSStatus HRScrollToLocation(HRReference hrRef, Point *location)
+- proto: OSStatus HRScrollToImageLocation32(HRReference hrRef, SInt32 h, SInt32 v)
+- proto: OSStatus HRForceQuickdraw(HRReference hrRef, Boolean forceQuickdraw)
+- proto: OSStatus HRSetScrollbarState(HRReference hrRef, HRScrollbarState hScrollbarState, HRScrollbarState vScrollbarState)
+- proto: OSStatus HRSetDrawBorder(HRReference hrRef, Boolean drawBorder)
+- proto: OSStatus HRSetGrowboxCutout(HRReference hrRef, Boolean allowCutout)
+- proto: OSStatus HRGoToFile(HRReference hrRef, const FSSpec *fsspec, Boolean addToHistory, Boolean forceRefresh)
+- proto: OSStatus HRGoToURL(HRReference hrRef, const char *url, Boolean addToHistory, Boolean forceRefresh)
+- proto: OSStatus HRGoToAnchor(HRReference hrRef, const char *anchorName)
+- proto: OSStatus HRGoToPtr(HRReference hrRef, char *buffer, UInt32 bufferSize, Boolean addToHistory, Boolean forceRefresh)
+- proto: OSStatus HRGoToFSRef(HRReference hrRef, const FSRef *fref, Boolean addToHistory, Boolean forceRefresh)
+- proto: OSStatus HRGoToCFURL(HRReference hrRef, CFURLRef url, Boolean addToHistory, Boolean forceRefresh)
+- proto: OSStatus HRGoToAnchorCFString(HRReference hrRef, CFStringRef anchorName)
+- proto: OSStatus HRGoToData(HRReference hrRef, CFDataRef data, Boolean addToHistory, Boolean forceRefresh)
+- proto: OSStatus HRGetRootURL(HRReference hrRef, Handle rootURLH)
+- proto: OSStatus HRGetBaseURL(HRReference hrRef, Handle baseURLH)
+- proto: OSStatus HRGetHTMLURL(HRReference hrRef, Handle HTMLURLH)
+- proto: OSStatus HRGetTitle(HRReference hrRef, StringPtr title)
+- proto: OSStatus HRGetHTMLFile(HRReference hrRef, FSSpec *fsspec)
+- proto: OSStatus HRGetRootURLAsCFString(HRReference hrRef, CFStringRef *rootString)
+- proto: OSStatus HRGetBaseURLAsCFString(HRReference hrRef, CFStringRef *baseString)
+- proto: OSStatus HRGetHTMLURLAsCFURL(HRReference hrRef, CFURLRef *theURL)
+- proto: OSStatus HRGetTitleAsCFString(HRReference hrRef, CFStringRef *title)
+- proto: OSStatus HRGetHTMLFileAsFSRef(HRReference hrRef, FSRef *fref)
+- proto: OSStatus HRUtilCreateFullURL(const char *rootURL, const char *linkURL, Handle fullURLH)
+- proto: OSStatus HRUtilGetFSSpecFromURL(const char *rootURL, const char *linkURL, FSSpec *destSpec)
+- proto: OSStatus HRUtilGetURLFromFSSpec(const FSSpec *fsspec, Handle urlHandle)
+- proto: OSStatus HRUtilCreateFullCFURL(CFStringRef rootString, CFStringRef linkString, CFURLRef *url)
+- proto: OSStatus HRUtilGetFSRefFromURL(CFStringRef rootString, CFStringRef linkString, FSRef *destRef)
+- proto: OSStatus HRUtilGetURLFromFSRef(const FSRef *fileRef, CFURLRef *url)
+- callback: Boolean HRWasURLVisitedProcPtr(const char *url, void *refCon)
+- proto: void HRRegisterWasURLVisitedUPP(HRWasURLVisitedUPP inWasURLVisitedUPP, HRReference hrRef, void *inRefCon)
+- proto: void HRUnregisterWasURLVisitedUPP(HRReference hrRef)
+- callback: Boolean HRWasCFURLVisitedProcPtr(CFURLRef url, void *refCon)
+- proto: void HRRegisterWasCFURLVisitedUPP(HRWasCFURLVisitedUPP inWasCFURLVisitedUPP, HRReference hrRef, void *inRefCon)
+- proto: void HRUnregisterWasCFURLVisitedUPP(HRReference hrRef)
+- callback: OSStatus HRNewURLProcPtr(const char *url, const char *targetFrame, Boolean addToHistory, void *refCon)
+- proto: void HRRegisterNewURLUPP(HRNewURLUPP inNewURLUPP, HRReference hrRef, void *inRefCon)
+- proto: void HRUnregisterNewURLUPP(HRReference hrRef)
+- callback: OSStatus HRNewCFURLProcPtr(CFURLRef url, CFStringRef targetString, Boolean addToHistory, void *refCon)
+- proto: void HRRegisterNewCFURLUPP(HRNewCFURLUPP inURLUPP, HRReference hrRef, void *inRefCon)
+- proto: void HRUnregisterNewCFURLUPP(HRReference hrRef)
+- callback: OSStatus HRURLToFSSpecProcPtr(const char *rootURL, const char *linkURL, FSSpec *fsspec, URLSourceType urlSourceType, void *refCon)
+- proto: void HRRegisterURLToFSSpecUPP(HRURLToFSSpecUPP inURLToFSSpecUPP, HRReference hrRef, void *inRefCon)
+- proto: void HRUnregisterURLToFSSpecUPP(HRReference hrRef)
+- callback: OSStatus HRURLToFSRefProcPtr(CFStringRef rootString, CFStringRef linkString, FSRef *fref, URLSourceType urlSourceType, void *refCon)
+- proto: void HRRegisterURLToFSRefUPP(HRURLToFSRefUPP inURLToFSRefUPP, HRReference hrRef, void *inRefCon)
+- proto: void HRUnregisterURLToFSRefUPP(HRReference hrRef)

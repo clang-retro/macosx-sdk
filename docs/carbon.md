@@ -63,7 +63,8 @@ The files that we write can also use these short forms:
 UMBRELLA is CoreServices for CarbonCore and OSServices,
 ApplicationServices for ATS, ColorSync, QD, AE, LaunchServices,
 HIServices, PrintCore and SpeechSynthesis, and Carbon for HIToolbox,
-CarbonSound, OpenScripting, NavigationServices, CommonPanels, SecurityHI and Help.
+CarbonSound, OpenScripting, Print, NavigationServices, HTMLRendering,
+SpeechRecognition, CommonPanels, SecurityHI and Help.
 `tools/install-headers.py` runs it as its last step. For each header,
 the script does these steps:
 
@@ -133,11 +134,14 @@ channels, sound headers, the sound converter, sound components and
 recording. OpenScripting has the Open Scripting Architecture (`OSA.h`,
 `OSAComp.h`, `OSAGeneric.h`) and the AppleScript functions
 (`AppleScript.h`, `ASDebugging.h`). The constants of `ASRegistry.h`,
-`FinderRegistry.h` and `DigitalHubRegistry.h` are not there yet. ATSUI, the ColorSync CMM
+`FinderRegistry.h` and `DigitalHubRegistry.h` are not there yet. Print
+has the print dialogs and the page and document functions of the
+Carbon Printing Manager (`PMApplication.h`). HTMLRendering has the HTML
+Rendering Library. SpeechRecognition has the Speech Recognition
+Manager. ATSUI, the ColorSync CMM
 interface, the PrintCore driver interface (tickets, templates, plug-ins),
 the other headers of HIServices, `PickColor` and `NPickColor`, and the
-other frameworks of Carbon (Print,
-HTMLRendering, SpeechRecognition, Ink and ImageCapture) are not there
+other frameworks of Carbon (Ink and ImageCapture) are not there
 yet. The names that the frameworks
 export but that the headers do not declare are mostly private or not
 done yet. To see them:
