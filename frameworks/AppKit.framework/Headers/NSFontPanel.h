@@ -38,7 +38,7 @@ enum {
 /* The font panel of the application. */
 @interface NSFontPanel : NSPanel {
 @private
-	void *_retro_NSFontPanel_reserved[32];
+	void *_retro_NSFontPanel_reserved[120];
 }
 + (NSFontPanel *)sharedFontPanel;
 + (BOOL)sharedFontPanelExists;

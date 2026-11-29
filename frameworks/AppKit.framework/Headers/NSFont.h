@@ -42,7 +42,7 @@ APPKIT_EXTERN const float *NSFontIdentityMatrix;
 /* A font of a family, a face and a size. */
 @interface NSFont : NSObject <NSCopying, NSCoding> {
 @private
-	void *_retro_NSFont_reserved[7];
+	void *_retro_NSFont_reserved[5];
 }
 + (NSFont *)fontWithName:(NSString *)fontName size:(float)fontSize;
 + (NSFont *)fontWithName:(NSString *)fontName matrix:(const float *)fontMatrix;

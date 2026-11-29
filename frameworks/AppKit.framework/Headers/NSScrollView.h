@@ -11,7 +11,7 @@
 /* A view with a clip view, scrollers and rulers. */
 @interface NSScrollView : NSView {
 @private
-	void *_retro_NSScrollView_reserved[8];
+	void *_retro_NSScrollView_reserved[10];
 }
 + (NSSize)frameSizeForContentSize:(NSSize)cSize hasHorizontalScroller:(BOOL)hFlag hasVerticalScroller:(BOOL)vFlag borderType:(NSBorderType)aType;
 + (NSSize)contentSizeForFrameSize:(NSSize)fSize hasHorizontalScroller:(BOOL)hFlag hasVerticalScroller:(BOOL)vFlag borderType:(NSBorderType)aType;

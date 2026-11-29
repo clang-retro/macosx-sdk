@@ -22,7 +22,7 @@ enum {
 /* An item of a toolbar: an image or a view, with a label. */
 @interface NSToolbarItem : NSObject <NSCopying, NSValidatedUserInterfaceItem> {
 @private
-	void *_retro_NSToolbarItem_reserved[25];
+	void *_retro_NSToolbarItem_reserved[17];
 }
 - (id)initWithItemIdentifier:(NSString *)itemIdentifier;
 - (NSString *)itemIdentifier;

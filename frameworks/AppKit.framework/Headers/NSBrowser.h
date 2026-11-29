@@ -18,7 +18,7 @@ typedef enum _NSBrowserColumnResizingType {
 /* A tree in columns. Each column is a matrix of browser cells. */
 @interface NSBrowser : NSControl {
 @private
-	void *_retro_NSBrowser_reserved[30];
+	void *_retro_NSBrowser_reserved[17];
 }
 + (Class)cellClass;
 - (void)loadColumnZero;

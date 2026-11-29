@@ -31,7 +31,7 @@ typedef enum _NSSaveOperationType {
 /* A document: its data, its file and its windows. Subclass it. */
 @interface NSDocument : NSObject <NSUserInterfaceValidations> {
 @private
-	void *_retro_NSDocument_reserved[14];
+	void *_retro_NSDocument_reserved[12];
 }
 - (id)init;
 - (id)initWithType:(NSString *)typeName error:(NSError **)outError AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;

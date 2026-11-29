@@ -26,10 +26,13 @@ enum {
 };
 typedef int NSPrintPanelOptions;
 
-/* The print panel. In 10.5 it is an object that runs a panel. */
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+/* The print panel. From 10.4 it is an object that runs a panel. */
 @interface NSPrintPanel : NSObject {
 @private
-	void *_retro_NSPrintPanel_reserved[12];
+	void *_retro_NSPrintPanel_reserved[61];
 }
 #else
 /* The print panel. */

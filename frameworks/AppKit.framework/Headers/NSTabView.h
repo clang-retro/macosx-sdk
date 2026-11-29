@@ -25,7 +25,7 @@ typedef enum _NSTabViewType {
 /* A view that shows one view of a set, with tabs to select it. */
 @interface NSTabView : NSView {
 @private
-	void *_retro_NSTabView_reserved[12];
+	void *_retro_NSTabView_reserved[17];
 }
 - (void)selectTabViewItem:(NSTabViewItem *)tabViewItem;
 - (void)selectTabViewItemAtIndex:(int)index;

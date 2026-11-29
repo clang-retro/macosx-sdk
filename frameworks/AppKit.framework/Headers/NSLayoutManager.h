@@ -44,7 +44,7 @@ enum {
    text containers and draws them. */
 @interface NSLayoutManager : NSObject <NSCoding, NSGlyphStorage> {
 @private
-	void *_retro_NSLayoutManager_reserved[80];
+	void *_retro_NSLayoutManager_reserved[53];
 }
 - (id)init;
 - (NSTextStorage *)textStorage;

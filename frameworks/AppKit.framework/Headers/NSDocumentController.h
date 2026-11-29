@@ -15,7 +15,7 @@
 /* The shared controller of the documents of the application. */
 @interface NSDocumentController : NSObject <NSUserInterfaceValidations> {
 @private
-	void *_retro_NSDocumentController_reserved[6];
+	void *_retro_NSDocumentController_reserved[5];
 }
 + (id)sharedDocumentController;
 - (id)init;

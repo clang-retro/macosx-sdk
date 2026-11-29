@@ -26,7 +26,7 @@ typedef enum {
    color space. */
 @interface NSColorSpace : NSObject <NSCoding> {
 @private
-	void *_retro_NSColorSpace_reserved[6];
+	void *_retro_NSColorSpace_reserved[8];
 }
 - (id)initWithICCProfileData:(NSData *)iccData;
 - (NSData *)ICCProfileData;

@@ -25,10 +25,7 @@ typedef enum {
 APPKIT_EXTERN NSString *NSPrintOperationExistsException;
 
 /* The operation that prints a view. */
-@interface NSPrintOperation : NSObject {
-@private
-	void *_retro_NSPrintOperation_reserved[4];
-}
+@interface NSPrintOperation : NSObject
 + (NSPrintOperation *)printOperationWithView:(NSView *)aView printInfo:(NSPrintInfo *)aPrintInfo;
 + (NSPrintOperation *)PDFOperationWithView:(NSView *)aView insideRect:(NSRect)rect toData:(NSMutableData *)data printInfo:(NSPrintInfo *)aPrintInfo;
 + (NSPrintOperation *)PDFOperationWithView:(NSView *)aView insideRect:(NSRect)rect toPath:(NSString *)path printInfo:(NSPrintInfo *)aPrintInfo;

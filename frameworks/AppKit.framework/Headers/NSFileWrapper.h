@@ -11,7 +11,7 @@
 /* The contents and the attributes of a file system node. */
 @interface NSFileWrapper : NSObject <NSCoding> {
 @private
-	void *_retro_NSFileWrapper_reserved[9];
+	void *_retro_NSFileWrapper_reserved[6];
 }
 - (id)initDirectoryWithFileWrappers:(NSDictionary *)docs;
 - (id)initRegularFileWithContents:(NSData *)data;

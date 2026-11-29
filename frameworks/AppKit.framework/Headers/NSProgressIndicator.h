@@ -24,7 +24,7 @@ typedef enum _NSProgressIndicatorStyle {
 /* A view that shows the progress of a task. */
 @interface NSProgressIndicator : NSView {
 @private
-	void *_retro_NSProgressIndicator_reserved[15];
+	void *_retro_NSProgressIndicator_reserved[16];
 }
 - (BOOL)isIndeterminate;
 - (void)setIndeterminate:(BOOL)flag;

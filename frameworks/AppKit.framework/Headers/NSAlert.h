@@ -26,7 +26,7 @@ enum {
 /* An alert: a message, informative text, an icon and buttons. */
 @interface NSAlert : NSObject {
 @private
-	void *_retro_NSAlert_reserved[26];
+	void *_retro_NSAlert_reserved[29];
 }
 + (NSAlert *)alertWithError:(NSError *)error AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 + (NSAlert *)alertWithMessageText:(NSString *)message defaultButton:(NSString *)defaultButton alternateButton:(NSString *)alternateButton otherButton:(NSString *)otherButton informativeTextWithFormat:(NSString *)format, ...;

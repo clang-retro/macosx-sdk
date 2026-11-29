@@ -9,10 +9,7 @@
 
 /* A cell that shows one item of a browser column. A branch cell shows
    an arrow. */
-@interface NSBrowserCell : NSCell {
-@private
-	void *_retro_NSBrowserCell_reserved[2];
-}
+@interface NSBrowserCell : NSCell
 + (NSImage *)branchImage;
 + (NSImage *)highlightedBranchImage;
 - (NSColor *)highlightColorInView:(NSView *)controlView;

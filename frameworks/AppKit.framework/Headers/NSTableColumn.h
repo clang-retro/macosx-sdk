@@ -20,7 +20,7 @@ enum {
    column. */
 @interface NSTableColumn : NSObject <NSCoding> {
 @private
-	void *_retro_NSTableColumn_reserved[12];
+	void *_retro_NSTableColumn_reserved[9];
 }
 - (id)initWithIdentifier:(id)identifier;
 - (void)setIdentifier:(id)identifier;

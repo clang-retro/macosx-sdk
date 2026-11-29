@@ -37,7 +37,7 @@ enum {
 /* The color panel of the application. */
 @interface NSColorPanel : NSPanel {
 @private
-	void *_retro_NSColorPanel_reserved[24];
+	void *_retro_NSColorPanel_reserved[30];
 }
 + (NSColorPanel *)sharedColorPanel;
 + (BOOL)sharedColorPanelExists;

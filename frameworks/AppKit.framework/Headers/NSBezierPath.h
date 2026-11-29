@@ -41,7 +41,7 @@ typedef enum {
 /* A path of lines and Bezier curves. */
 @interface NSBezierPath : NSObject <NSCopying, NSCoding> {
 @private
-	void *_retro_NSBezierPath_reserved[14];
+	void *_retro_NSBezierPath_reserved[21];
 }
 + (NSBezierPath *)bezierPath;
 + (NSBezierPath *)bezierPathWithRect:(NSRect)rect;

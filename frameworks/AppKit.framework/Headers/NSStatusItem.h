@@ -13,7 +13,7 @@
 /* An item of the status bar: a title, an image, a menu or a view. */
 @interface NSStatusItem : NSObject {
 @private
-	void *_retro_NSStatusItem_reserved[6];
+	void *_retro_NSStatusItem_reserved[10];
 }
 - (NSStatusBar *)statusBar;
 - (float)length;

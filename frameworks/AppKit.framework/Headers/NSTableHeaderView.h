@@ -11,7 +11,7 @@
 /* The header view above a table view. */
 @interface NSTableHeaderView : NSView {
 @private
-	void *_retro_NSTableHeaderView_reserved[10];
+	void *_retro_NSTableHeaderView_reserved[9];
 }
 - (void)setTableView:(NSTableView *)tableView;
 - (NSTableView *)tableView;

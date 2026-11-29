@@ -62,7 +62,7 @@ APPKIT_EXTERN NSString *NSPrintCancelJob;
    print job. */
 @interface NSPrintInfo : NSObject <NSCopying, NSCoding> {
 @private
-	void *_retro_NSPrintInfo_reserved[3];
+	void *_retro_NSPrintInfo_reserved[2];
 }
 + (void)setSharedPrintInfo:(NSPrintInfo *)printInfo;
 + (NSPrintInfo *)sharedPrintInfo;

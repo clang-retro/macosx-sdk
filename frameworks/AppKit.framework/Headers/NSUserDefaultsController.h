@@ -11,7 +11,7 @@
 /* A controller whose values are the user defaults. */
 @interface NSUserDefaultsController : NSController {
 @private
-	void *_retro_NSUserDefaultsController_reserved[5];
+	void *_retro_NSUserDefaultsController_reserved[6];
 }
 + (id)sharedUserDefaultsController;
 - (id)initWithDefaults:(NSUserDefaults *)defaults initialValues:(NSDictionary *)initialValues;
