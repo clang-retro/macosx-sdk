@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: JustificationFlags, type: UInt16}
+- typedef: {name: BslnBaselineClass, type: UInt32}
+- typedef: {name: BslnBaselineRecord, type: "Fixed[32]"}
+- enum:
+    values:
+    - {name: kBSLNRomanBaseline, value: 0}
+    - {name: kBSLNIdeographicCenterBaseline, value: 1}
+    - {name: kBSLNIdeographicLowBaseline, value: 2}
+    - {name: kBSLNHangingBaseline, value: 3}
+    - {name: kBSLNMathBaseline, value: 4}
+    - {name: kBSLNLastBaseline, value: 31}
+    - {name: kBSLNNumBaselineClasses, value: 32}
+    - {name: kBSLNNoBaselineOverride, value: 255}
+- enum:
+    values:
+    - {name: kAllTypographicFeaturesType, value: 0}
+    - {name: kLigaturesType, value: 1}
+    - {name: kCursiveConnectionType, value: 2}
+    - {name: kLetterCaseType, value: 3}
+    - {name: kVerticalSubstitutionType, value: 4}
+    - {name: kLinguisticRearrangementType, value: 5}
+    - {name: kNumberSpacingType, value: 6}
+    - {name: kSmartSwashType, value: 8}
+    - {name: kDiacriticsType, value: 9}
+    - {name: kVerticalPositionType, value: 10}
+    - {name: kFractionsType, value: 11}
+    - {name: kOverlappingCharactersType, value: 13}
+    - {name: kTypographicExtrasType, value: 14}
+    - {name: kMathematicalExtrasType, value: 15}
+    - {name: kOrnamentSetsType, value: 16}
+    - {name: kCharacterAlternativesType, value: 17}
+    - {name: kDesignComplexityType, value: 18}
+    - {name: kStyleOptionsType, value: 19}
+    - {name: kCharacterShapeType, value: 20}
+    - {name: kNumberCaseType, value: 21}
+    - {name: kTextSpacingType, value: 22}
+    - {name: kTransliterationType, value: 23}
+    - {name: kAnnotationType, value: 24}
+    - {name: kKanaSpacingType, value: 25}
+    - {name: kIdeographicSpacingType, value: 26}
+    - {name: kUnicodeDecompositionType, value: 27}
+    - {name: kRubyKanaType, value: 28}
+    - {name: kCJKSymbolAlternativesType, value: 29}
+    - {name: kIdeographicAlternativesType, value: 30}
+    - {name: kCJKVerticalRomanPlacementType, value: 31}
+    - {name: kItalicCJKRomanType, value: 32}
+    - {name: kCJKRomanSpacingType, value: 103}
+    - {name: kLastFeatureType, value: -1}
+- enum:
+    values:
+    - {name: kAllTypeFeaturesOnSelector, value: 0}
+    - {name: kAllTypeFeaturesOffSelector, value: 1}
+- enum:
+    values:
+    - {name: kRequiredLigaturesOnSelector, value: 0}
+    - {name: kRequiredLigaturesOffSelector, value: 1}
+    - {name: kCommonLigaturesOnSelector, value: 2}
+    - {name: kCommonLigaturesOffSelector, value: 3}
+    - {name: kRareLigaturesOnSelector, value: 4}
+    - {name: kRareLigaturesOffSelector, value: 5}
+    - {name: kLogosOnSelector, value: 6}
+    - {name: kLogosOffSelector, value: 7}
+    - {name: kRebusPicturesOnSelector, value: 8}
+    - {name: kRebusPicturesOffSelector, value: 9}
+    - {name: kDiphthongLigaturesOnSelector, value: 10}
+    - {name: kDiphthongLigaturesOffSelector, value: 11}
+    - {name: kSquaredLigaturesOnSelector, value: 12}
+    - {name: kSquaredLigaturesOffSelector, value: 13}
+    - {name: kAbbrevSquaredLigaturesOnSelector, value: 14}
+    - {name: kAbbrevSquaredLigaturesOffSelector, value: 15}
+    - {name: kSymbolLigaturesOnSelector, value: 16}
+    - {name: kSymbolLigaturesOffSelector, value: 17}
+- enum:
+    values:
+    - {name: kMonospacedNumbersSelector, value: 0}
+    - {name: kProportionalNumbersSelector, value: 1}
+    - {name: kThirdWidthNumbersSelector, value: 2}
+    - {name: kQuarterWidthNumbersSelector, value: 3}
+- enum:
+    values:
+    - {name: kNormalPositionSelector, value: 0}
+    - {name: kSuperiorsSelector, value: 1}
+    - {name: kInferiorsSelector, value: 2}
+    - {name: kOrdinalsSelector, value: 3}
+- enum:
+    values:
+    - {name: kNoFractionsSelector, value: 0}
+    - {name: kVerticalFractionsSelector, value: 1}
+    - {name: kDiagonalFractionsSelector, value: 2}
+- enum:
+    values:
+    - {name: kLowerCaseNumbersSelector, value: 0}
+    - {name: kUpperCaseNumbersSelector, value: 1}

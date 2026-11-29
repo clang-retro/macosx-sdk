@@ -1,0 +1,108 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: kATSUseGlyphAdvance, value: 0x7FFFFFFF}
+    - {name: kATSUseLineHeight, value: 0x7FFFFFFF}
+    - {name: kATSNoTracking, value: 0x80000000}
+- typedef: {name: ATSLineLayoutOptions, type: UInt32}
+- enum:
+    values:
+    - {name: kATSLineNoLayoutOptions, value: 0x00000000}
+    - {name: kATSLineIsDisplayOnly, value: 0x00000001}
+    - {name: kATSLineHasNoHangers, value: 0x00000002}
+    - {name: kATSLineHasNoOpticalAlignment, value: 0x00000004}
+    - {name: kATSLineKeepSpacesOutOfMargin, value: 0x00000008}
+    - {name: kATSLineNoSpecialJustification, value: 0x00000010}
+    - {name: kATSLineLastNoJustification, value: 0x00000020}
+    - {name: kATSLineFractDisable, value: 0x00000040}
+    - {name: kATSLineImposeNoAngleForEnds, value: 0x00000080}
+    - {name: kATSLineFillOutToWidth, value: 0x00000100}
+    - {name: kATSLineTabAdjustEnabled, value: 0x00000200}
+    - {name: kATSLineIgnoreFontLeading, value: 0x00000400}
+    - {name: kATSLineApplyAntiAliasing, value: 0x00000800}
+    - {name: kATSLineNoAntiAliasing, value: 0x00001000}
+    - {name: kATSLineDisableNegativeJustification, value: 0x00002000}
+    - {name: kATSLineDisableAutoAdjustDisplayPos, value: 0x00004000}
+    - {name: kATSLineUseQDRendering, value: 0x00008000}
+    - {name: kATSLineDisableAllJustification, value: 0x00010000}
+    - {name: kATSLineDisableAllGlyphMorphing, value: 0x00020000}
+    - {name: kATSLineDisableAllKerningAdjustments, value: 0x00040000}
+    - {name: kATSLineDisableAllBaselineAdjustments, value: 0x00080000}
+    - {name: kATSLineDisableAllTrackingAdjustments, value: 0x00100000}
+    - {name: kATSLineDisableAllLayoutOperations, value: 0x001F0000}
+    - {name: kATSLineUseDeviceMetrics, value: 0x01000000}
+    - {name: kATSLineBreakToNearestCharacter, value: 0x02000000}
+    - {name: kATSLineAppleReserved, value: 0xFCE00000}
+- typedef: {name: ATSStyleRenderingOptions, type: UInt32}
+- enum:
+    values:
+    - {name: kATSStyleNoOptions, value: 0x00000000}
+    - {name: kATSStyleNoHinting, value: 0x00000001}
+    - {name: kATSStyleApplyAntiAliasing, value: 0x00000002}
+    - {name: kATSStyleNoAntiAliasing, value: 0x00000004}
+    - {name: kATSStyleAppleReserved, value: 0xFFFFFFF8}
+    - {name: kATSStyleApplyHints, value: 0x00000000}
+- typedef: {name: ATSGlyphInfoFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kATSGlyphInfoAppleReserved, value: 0x1FFBFFE8}
+    - {name: kATSGlyphInfoIsAttachment, value: 0x80000000}
+    - {name: kATSGlyphInfoIsLTHanger, value: 0x40000000}
+    - {name: kATSGlyphInfoIsRBHanger, value: 0x20000000}
+    - {name: kATSGlyphInfoTerminatorGlyph, value: 0x00080000}
+    - {name: kATSGlyphInfoIsWhiteSpace, value: 0x00040000}
+    - {name: kATSGlyphInfoHasImposedWidth, value: 0x00000010}
+    - {name: kATSGlyphInfoByteSizeMask, value: 0x00000007}
+- struct:
+    name: ATSLayoutRecord
+    size: 14
+    members:
+    - {name: glyphID, type: ATSGlyphRef}
+    - {name: flags, type: ATSGlyphInfoFlags}
+    - {name: originalOffset, type: ByteCount}
+    - {name: realPos, type: Fixed}
+- struct:
+    name: ATSTrapezoid
+    size: 32
+    members:
+    - {name: upperLeft, type: FixedPoint}
+    - {name: upperRight, type: FixedPoint}
+    - {name: lowerRight, type: FixedPoint}
+    - {name: lowerLeft, type: FixedPoint}
+- struct:
+    name: ATSJustWidthDeltaEntryOverride
+    size: 20
+    members:
+    - {name: beforeGrowLimit, type: Fixed}
+    - {name: beforeShrinkLimit, type: Fixed}
+    - {name: afterGrowLimit, type: Fixed}
+    - {name: afterShrinkLimit, type: Fixed}
+    - {name: growFlags, type: JustificationFlags}
+    - {name: shrinkFlags, type: JustificationFlags}
+- typedef: {name: ATSJustPriorityWidthDeltaOverrides, type: "ATSJustWidthDeltaEntryOverride[4]"}
+- typedef: {name: ATSULineRef, type: struct ATSGlyphVector *}
+- typedef: {name: ATSULayoutOperationSelector, type: UInt32}
+- enum:
+    values:
+    - {name: kATSULayoutOperationNone, value: 0x00000000}
+    - {name: kATSULayoutOperationJustification, value: 0x00000001}
+    - {name: kATSULayoutOperationMorph, value: 0x00000002}
+    - {name: kATSULayoutOperationKerningAdjustment, value: 0x00000004}
+    - {name: kATSULayoutOperationBaselineAdjustment, value: 0x00000008}
+    - {name: kATSULayoutOperationTrackingAdjustment, value: 0x00000010}
+    - {name: kATSULayoutOperationPostLayoutAdjustment, value: 0x00000020}
+    - {name: kATSULayoutOperationAppleReserved, value: 0xFFFFFFC0}
+- typedef: {name: ATSULayoutOperationCallbackStatus, type: UInt32}
+- enum:
+    values:
+    - {name: kATSULayoutOperationCallbackStatusHandled, value: 0x00000000}
+    - {name: kATSULayoutOperationCallbackStatusContinue, value: 0x00000001}
+- callback: OSStatus ATSUDirectLayoutOperationOverrideProcPtr(ATSULayoutOperationSelector iCurrentOperation, ATSULineRef iLineRef, UInt32 iRefCon, void *iOperationCallbackParameterPtr, ATSULayoutOperationCallbackStatus *oCallbackStatus)
+- struct:
+    name: ATSULayoutOperationOverrideSpecifier
+    size: 8
+    members:
+    - {name: operationSelector, type: ATSULayoutOperationSelector}
+    - {name: overrideUPP, type: ATSUDirectLayoutOperationOverrideUPP}

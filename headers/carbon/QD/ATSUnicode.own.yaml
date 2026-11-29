@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: QD/ATSUnicodeTypes.h
+- include: QD/ATSUnicodeObjects.h
+- include: QD/ATSUnicodeDrawing.h
+- include: QD/ATSUnicodeFonts.h
+- include: QD/ATSUnicodeGlyphs.h
+- include: QD/ATSUnicodeFlattening.h
+- include: QD/ATSUnicodeDirectAccess.h

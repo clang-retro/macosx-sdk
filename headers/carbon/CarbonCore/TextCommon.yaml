@@ -19,6 +19,9 @@
     name: ConstUniCharArrayPtr
     type: const UniChar*
 - typedef:
+    name: UniCharArrayHandle
+    type: UniCharArrayPtr *
+- typedef:
     name: UniCharArrayOffset
     type: UInt32
 - typedef:
