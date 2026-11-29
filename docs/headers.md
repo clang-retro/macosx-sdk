@@ -223,7 +223,7 @@ These are the instance sizes, in bytes, from the classes of Mac OS X
 
 The ApplicationServices umbrella framework holds CoreGraphics, ATS,
 ColorSync, QD, AE, LaunchServices, HIServices, PrintCore,
-SpeechSynthesis and ImageIO in its `Frameworks` folder. Include `<ApplicationServices/ApplicationServices.h>`. Clang
+SpeechSynthesis, ImageIO and CoreText in its `Frameworks` folder. Include `<ApplicationServices/ApplicationServices.h>`. Clang
 finds a framework in an umbrella framework only from a header of the
 umbrella framework.
 
@@ -257,6 +257,14 @@ umbrella framework.
 - ImageIO (10.4 and later): image sources (`CGImageSource.h`), image
   destinations (`CGImageDestination.h`) and the keys of the image
   property dictionaries (`CGImageProperties.h`). These headers were
+  written for this SDK.
+- CoreText (10.5 and later): fonts, font descriptors and collections,
+  glyph info, attributed string keys, run delegates, paragraph styles,
+  tabs, runs, lines, typesetters, frames and framesetters. Mac OS X 10.4
+  has a private framework of the same name, so the 10.4 sysroot has the
+  headers too. All of the functions are marked 10.5 and later, and
+  `ApplicationServices.h` includes `CoreText.h` only when
+  `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more. These headers were
   written for this SDK.
 
 Mac OS X 10.5 moved AE and LaunchServices to Core Services. Then

@@ -97,6 +97,30 @@ int main(void)
 			ATSUDisposeStyle(style);
 		}
 	}
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+	{
+		CTFontRef font = CTFontCreateWithName(CFSTR("Helvetica"), 12, NULL);
+		CFStringRef keys[1];
+		CFTypeRef values[1];
+		CFDictionaryRef attrs;
+		CFAttributedStringRef str;
+		keys[0] = kCTFontAttributeName;
+		values[0] = font;
+		attrs = CFDictionaryCreate(kCFAllocatorDefault, (const void **)keys, values, 1,
+		                           &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+		str = CFAttributedStringCreate(kCFAllocatorDefault, CFSTR("a"), attrs);
+		if (str != NULL) {
+			CTLineRef line = CTLineCreateWithAttributedString(str);
+			if (line != NULL)
+				CFRelease(line);
+			CFRelease(str);
+		}
+		if (attrs != NULL)
+			CFRelease(attrs);
+		if (font != NULL)
+			CFRelease(font);
+	}
+#endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
 	if (AXAPIEnabled()) {
 		AXUIElementRef sys = AXUIElementCreateSystemWide();
