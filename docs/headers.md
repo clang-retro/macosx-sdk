@@ -645,6 +645,27 @@ find a symbol through two such umbrellas (Accelerate, then vecLib, then
 libBLAS). Thus `tools/make-stubs.py` lets the stub of an umbrella also
 load and name the libraries in the folder of each sub-framework.
 
+## OpenAL
+
+`frameworks/OpenAL.framework/Headers` holds the OpenAL headers of 10.4
+and later. They were written for this SDK from the OpenAL 1.1
+specification.
+
+| Header | Contents |
+| --- | --- |
+| `al.h` | The core interface: the listener, sources, buffers and state. |
+| `alc.h` | Devices, contexts and capture. Capture is in 10.5 and later. |
+| `alut.h` | The utility functions of Mac OS X: `alutInit`, `alutExit` and the WAV loaders. |
+| `MacOSX_OALExtensions.h` | The Mac OS X extensions of 10.5 and later (`alBufferDataStatic` and the mixer settings). |
+
+The prototypes follow OpenAL 1.1. Mac OS X 10.4 implements OpenAL 1.0,
+where some functions have other return types (for example,
+`alcCloseDevice` returns no value). The calling convention is the same,
+but do not use those return values on 10.4. The `alut` WAV loaders
+of Mac OS X do not have the `loop` argument of other implementations.
+The headers do not declare `alSetInteger` and `alSetDouble`, which are
+not part of the published interface.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

@@ -52,6 +52,9 @@ for release in "$@"; do
        build "$arch" "$release" vimage "$here/link/vimage.c" -framework Accelerate ;;
     esac
     case $release in
+    10.4|10.5) build "$arch" "$release" openal "$here/link/openal.c" -framework OpenAL ;;
+    esac
+    case $release in
     10.4|10.5)
       build "$arch" "$release" cocoa "$here/link/cocoa.m" -framework Cocoa -framework ApplicationServices \
         -framework OpenGL -framework GLUT -lobjc
