@@ -1,0 +1,26 @@
+--- a/objc/objc.h
++++ b/objc/objc.h
+@@ -48,12 +48,21 @@
+ #define YES             (BOOL)1
+ #define NO              (BOOL)0
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-29: Nil and nil are
++ * __DARWIN_NULL, a null pointer, as in the objc.h of Mac OS X 10.5. They
++ * were 0, an int. A 0 does not end the argument list of a method with
++ * the sentinel attribute (such as +[NSArray arrayWithObjects:]), so the
++ * compiler gave a warning, and on a 64-bit host the value is too short.
++ */
++#include <sys/_types.h>
++
+ #ifndef Nil
+-#define Nil 0		/* id of Nil class */
++#define Nil __DARWIN_NULL	/* id of Nil class */
+ #endif
+ 
+ #ifndef nil
+-#define nil 0		/* id of Nil instance */
++#define nil __DARWIN_NULL	/* id of Nil instance */
+ #endif
+ 
+ #ifndef __OBJC_GC__
