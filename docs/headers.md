@@ -666,6 +666,25 @@ of Mac OS X do not have the `loop` argument of other implementations.
 The headers do not declare `alSetInteger` and `alSetDouble`, which are
 not part of the published interface.
 
+## Tcl and Tk
+
+`frameworks/Tcl.framework/Headers` and `frameworks/Tk.framework/Headers`
+hold the public headers of Tcl and Tk 8.4.7, the version of Mac OS X
+10.4 and 10.5. They are copied without change from the Tcl and Tk
+source releases (`generic/` and `xlib/X11/`). Mac OS X 10.3 has Tcl
+8.4 and no Tk.
+
+| Header | Contents |
+| --- | --- |
+| `tcl.h`, `tclDecls.h`, `tclPlatDecls.h` | The Tcl interface. |
+| `tk.h`, `tkDecls.h`, `tkPlatDecls.h` | The Tk interface. |
+| `X11/*.h`, `tkIntXlibDecls.h` | The Xlib subset that Tk for Mac OS X uses. |
+
+The headers include each other by their short names (`<tcl.h>`,
+`<X11/Xlib.h>`). Thus a program gives `-I` options for the two Headers
+folders, as on Mac OS X. A program that uses Tk also defines
+`MAC_OSX_TK`.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

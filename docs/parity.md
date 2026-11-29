@@ -60,7 +60,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | DirectoryService | Darwin | Done |
 | Kerberos, LDAP, PCSC | Darwin | To do |
 | OpenAL | Written (OpenAL 1.1 specification) | Done |
-| Tcl, Tk, Python | Free projects | To do |
+| Tcl, Tk | Tcl and Tk 8.4.7 (BSD-style license) | Done |
+| Python | Python 2.3.5 and 2.5 (PSF license) | To do |
 | `/usr/include` libraries (zlib, bzip2, iconv, libxml2, libxslt, OpenSSL, curl, ncurses, libedit, PAM, pcap, SQLite, tidy, iODBC, CUPS, BSM) | Darwin and free projects | Done |
 | SASL, libresolv | Darwin and free projects | To do |
 | CoreServices: CarbonCore, OSServices | mac-sdk definitions, written (`tools/gen-carbon.py`) | Part: CarbonCore done, OSServices part |
@@ -142,8 +143,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | SecurityInterface.framework | no | 22 | 0 | 0% |
 | SyncServices.framework | no | 440 | 0 | 0% |
 | SystemConfiguration.framework | yes | 486 | 393 | 80% |
-| Tcl.framework | no | 970 | 0 | 0% |
-| Tk.framework | no | 924 | 0 | 0% |
+| Tcl.framework | yes | 970 | 499 | 51% |
+| Tk.framework | yes | 924 | 364 | 39% |
 | TWAIN.framework | no | 1 | 0 | 0% |
 | vecLib.framework | yes | 1 | 0 | 0% |
 | WebKit.framework | no | 238 | 0 | 0% |
@@ -178,5 +179,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 22132 | 39% |
+| **All** | | 55919 | 22995 | 41% |
 <!-- parity table end -->

@@ -81,6 +81,13 @@ NO_HEADERS = {
 }
 
 # Frameworks whose umbrella header has another name than FRAMEWORK.h.
+# Extra compiler flags for frameworks whose headers include each other
+# by short names. FW is replaced with the Frameworks folder.
+FLAGS = {
+    "Tcl": ["-IFW/Tcl.framework/Headers"],
+    "Tk": ["-DMAC_OSX_TK", "-IFW/Tcl.framework/Headers", "-IFW/Tk.framework/Headers"],
+}
+
 UMBRELLAS = {
     "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h"],
     "GLUT": ["glut.h"],
@@ -184,14 +191,14 @@ def headers_of(fwdir, name):
     return sorted(out)
 
 
-def declared(clang, root, includes, release, arch):
-    """Preprocess INCLUDES and return (identifiers, classes, ok)."""
+def declared(clang, root, includes, release, arch, flags=()):
+    """Preprocess INCLUDES with the extra FLAGS and return (identifiers, classes, ok)."""
     if not includes:
         return set(), set(), False
     triple = "%s-apple-macosx%s" % ("powerpc" if arch == "ppc" else arch, release)
     text = "".join("#import <%s>\n" % h for h in includes)
     p = subprocess.run([clang, "--target=" + triple, "-isysroot", root,
-                        "-isystem", os.path.join(root, "usr", "include", "libxml2"), "-E", "-P",
+                        "-isystem", os.path.join(root, "usr", "include", "libxml2")] + list(flags) + ["-E", "-P",
                         "-x", "objective-c", "-w", "-ferror-limit=0", "-"],
                        input=text, capture_output=True, text=True)
     out = p.stdout
@@ -249,7 +256,8 @@ def main():
                 includes = headers_of(os.path.join(fwroot, name + ".framework"), name)
             else:
                 includes = lib_includes(name)
-            idents, iclasses, ok = declared(args.clang, tmp, includes, args.release, args.arch)
+            flags = [f.replace("FW", fwroot) for f in FLAGS.get(name, [])] if kind == "framework" else []
+            idents, iclasses, ok = declared(args.clang, tmp, includes, args.release, args.arch, flags)
             if kind == "lib" and name == "libSystem":
                 # The C library has no umbrella header: read every header.
                 idents |= raw_idents(os.path.join(HERE, "include"))
