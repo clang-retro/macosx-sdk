@@ -31,6 +31,8 @@ int main(void)
 	ControlRef button;
 	MenuRef menu;
 	ScrapRef scrap;
+	TXNFeatureBits txnFeatures;
+	UInt32 itemCount;
 	SInt32 metric;
 	Rect r = {100, 100, 300, 400};
 
@@ -85,5 +87,10 @@ int main(void)
 		CFRelease(toolbar);
 	}
 #endif
+	if (TXNVersionInformation(&txnFeatures) == 0)
+		return 14;
+	if (GetDataBrowserItemCount(NULL, kDataBrowserNoItem, false, kDataBrowserItemAnyState,
+	                            &itemCount) == noErr)
+		return 15;
 	return events;
 }

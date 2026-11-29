@@ -1,0 +1,451 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: TXNObject, type: struct OpaqueTXNObject *}
+- typedef: {name: TXNFontMenuObject, type: struct OpaqueTXNFontMenuObject *}
+- typedef: {name: TXNFrameID, type: UInt32}
+- typedef: {name: TXNVersionValue, type: UInt32}
+- typedef: {name: TXNFeatureBits, type: OptionBits}
+- typedef: {name: TXNInitOptions, type: OptionBits}
+- typedef: {name: TXNFrameOptions, type: OptionBits}
+- typedef: {name: TXNFileType, type: OSType}
+- typedef: {name: TXNFrameType, type: UInt32}
+- typedef: {name: TXNDataType, type: OSType}
+- typedef: {name: TXNOffset, type: UInt32}
+- typedef: {name: TXNTypeRunAttributes, type: OSType}
+- typedef: {name: TXNTypeRunAttributeSizes, type: ByteCount}
+- typedef: {name: TXNObjectRefcon, type: void *}
+- typedef: {name: TXNControlTag, type: FourCharCode}
+- typedef: {name: TXNActionKey, type: UInt32}
+- typedef: {name: TXNScrollUnit, type: UInt32}
+- typedef: {name: TXNScrollBarOrientation, type: UInt32}
+- typedef: {name: TXNScrollBarState, type: Boolean}
+- typedef: {name: TXNMatchOptions, type: OptionBits}
+- typedef: {name: TXNPermanentTextEncodingType, type: UInt32}
+- typedef: {name: TXNContinuousFlags, type: OptionBits}
+- typedef: {name: TXNCountOptions, type: OptionBits}
+- typedef: {name: TXNDrawItems, type: OptionBits}
+- typedef: {name: TXNRectKey, type: UInt32}
+- typedef: {name: TXNCommandEventSupportOptions, type: OptionBits}
+- typedef: {name: TXNBackgroundType, type: UInt32}
+- typedef: {name: TXNTabType, type: SInt8}
+- enum:
+    values:
+    - {name: kTXNTextEditStyleFrameType, value: "1"}
+    - {name: kTXNPageFrameType, value: "2"}
+    - {name: kTXNMultipleFrameType, value: "3"}
+- enum:
+    values:
+    - {name: kTXNTextData, value: "'TEXT'"}
+    - {name: kTXNPictureData, value: "'PICT'"}
+    - {name: kTXNMovieData, value: "'moov'"}
+    - {name: kTXNSoundData, value: "'snd '"}
+    - {name: kTXNUnicodeTextData, value: "'utxt'"}
+    - {name: kTXNRichTextFormatData, value: "'RTF '"}
+- enum:
+    values:
+    - {name: kTXNTextensionFile, value: "'txtn'"}
+    - {name: kTXNTextFile, value: "'TEXT'"}
+    - {name: kTXNPictureFile, value: "'PICT'"}
+    - {name: kTXNMovieFile, value: "'MooV'"}
+    - {name: kTXNSoundFile, value: "'sfil'"}
+    - {name: kTXNAIFFFile, value: "'AIFF'"}
+    - {name: kTXNUnicodeTextFile, value: "'utxt'"}
+- enum:
+    values:
+    - {name: kTXNSystemDefaultEncoding, value: "0"}
+    - {name: kTXNMacOSEncoding, value: "1"}
+    - {name: kTXNUnicodeEncoding, value: "2"}
+- enum:
+    values:
+    - {name: kTXNStartOffset, value: "0"}
+    - {name: kTXNEndOffset, value: "0x7FFFFFFF"}
+- define: {name: kTXNUseCurrentSelection, value: "((TXNOffset)0xFFFFFFFF)"}
+- enum:
+    values:
+    - {name: kTXNWantMoviesMask, value: "1 << 0"}
+    - {name: kTXNWantSoundMask, value: "1 << 1"}
+    - {name: kTXNWantGraphicsMask, value: "1 << 2"}
+    - {name: kTXNAlwaysUseQuickDrawTextMask, value: "1 << 3"}
+    - {name: kTXNUseTemporaryMemoryMask, value: "1 << 4"}
+- enum:
+    values:
+    - {name: kTXNReadOnlyMask, value: "1 << 5"}
+    - {name: kTXNNoSelectionMask, value: "1 << 7"}
+    - {name: kTXNAlwaysWrapAtViewEdgeMask, value: "1 << 11"}
+    - {name: kTXNSingleLineOnlyMask, value: "1 << 14"}
+    - {name: kTXNDisableDragAndDropMask, value: "1 << 15"}
+    - {name: kTXNMonostyledTextMask, value: "1 << 17"}
+    - {name: kTXNDrawGrowIconMask, value: "1 << 20"}
+    - {name: kTXNShowWindowMask, value: "1 << 22"}
+    - {name: kTXNWantVScrollBarMask, value: "1 << 28"}
+    - {name: kTXNWantHScrollBarMask, value: "1 << 29"}
+- enum:
+    values:
+    - {name: kTXNQDFontNameAttribute, value: "'fntn'"}
+    - {name: kTXNQDFontFamilyIDAttribute, value: "'font'"}
+    - {name: kTXNQDFontSizeAttribute, value: "'size'"}
+    - {name: kTXNQDFontStyleAttribute, value: "'face'"}
+    - {name: kTXNQDFontColorAttribute, value: "'klor'"}
+    - {name: kTXNTextEncodingAttribute, value: "'encd'"}
+    - {name: kTXNATSUIFontFeaturesAttribute, value: "'atfe'"}
+    - {name: kTXNATSUIFontVariationsAttribute, value: "'atva'"}
+    - {name: kTXNURLAttribute, value: "'urla'"}
+    - {name: kTXNATSUIStyle, value: "'astl'"}
+- define: {name: kTXNQDFontNameAttributeSize, value: "sizeof(Str255)"}
+- define: {name: kTXNQDFontFamilyIDAttributeSize, value: "sizeof(SInt16)"}
+- define: {name: kTXNQDFontSizeAttributeSize, value: "sizeof(SInt16)"}
+- define: {name: kTXNQDFontStyleAttributeSize, value: "sizeof(Style)"}
+- define: {name: kTXNQDFontColorAttributeSize, value: "sizeof(RGBColor)"}
+- define: {name: kTXNTextEncodingAttributeSize, value: "sizeof(TextEncoding)"}
+- define: {name: kTXNDefaultFontName, value: "((StringPtr)NULL)"}
+- enum:
+    values:
+    - {name: kTXNDefaultFontSize, value: "0x000C0000"}
+    - {name: kTXNDefaultFontStyle, value: "0"}
+- union:
+    name: TXNAttributeData
+    members:
+    - {name: dataPtr, type: void *}
+    - {name: dataValue, type: UInt32}
+    - {name: atsuFeatures, type: void *}
+    - {name: atsuVariations, type: void *}
+    - {name: urlReference, type: CFURLRef}
+- struct:
+    name: TXNTypeAttributes
+    members:
+    - {name: tag, type: TXNTypeRunAttributes}
+    - {name: size, type: ByteCount}
+    - {name: data, type: TXNAttributeData}
+- struct:
+    name: TXNMacOSPreferredFontDescription
+    members:
+    - {name: fontID, type: UInt32}
+    - {name: pointSize, type: Fixed}
+    - {name: encoding, type: TextEncoding}
+    - {name: fontStyle, type: Style}
+- struct:
+    name: TXNMatchTextRecord
+    members:
+    - {name: iTextPtr, type: const void *}
+    - {name: iTextToMatchLength, type: SInt32}
+    - {name: iTextEncoding, type: TextEncoding}
+- enum:
+    values:
+    - {name: kTXNBackgroundTypeRGB, value: "1"}
+- union:
+    name: TXNBackgroundData
+    members:
+    - {name: color, type: RGBColor}
+- struct:
+    name: TXNBackground
+    members:
+    - {name: bgType, type: TXNBackgroundType}
+    - {name: bg, type: TXNBackgroundData}
+- struct:
+    name: TXNLongRect
+    members:
+    - {name: top, type: SInt32}
+    - {name: left, type: SInt32}
+    - {name: bottom, type: SInt32}
+    - {name: right, type: SInt32}
+- enum:
+    values:
+    - {name: kTXNRightTab, value: "-1"}
+    - {name: kTXNLeftTab, value: "0"}
+    - {name: kTXNCenterTab, value: "1"}
+- struct:
+    name: TXNTab
+    members:
+    - {name: value, type: SInt16}
+    - {name: tabType, type: TXNTabType}
+    - {name: filler, type: UInt8}
+- struct:
+    name: TXNMargins
+    members:
+    - {name: topMargin, type: SInt16}
+    - {name: leftMargin, type: SInt16}
+    - {name: bottomMargin, type: SInt16}
+    - {name: rightMargin, type: SInt16}
+- union:
+    name: TXNControlData
+    members:
+    - {name: uValue, type: UInt32}
+    - {name: sValue, type: SInt32}
+    - {name: tabValue, type: TXNTab}
+    - {name: marginsPtr, type: TXNMargins *}
+- struct:
+    name: TXNCarbonEventInfo
+    members:
+    - {name: useCarbonEvents, type: Boolean}
+    - {name: filler, type: UInt8}
+    - {name: flags, type: UInt16}
+    - {name: fDictionary, type: CFDictionaryRef}
+- define: {name: kTXNTextHandlerKey, value: "CFSTR(\"TextInput\")"}
+- define: {name: kTXNWindowEventHandlerKey, value: "CFSTR(\"WindowEvent\")"}
+- define: {name: kTXNWindowResizeEventHandlerKey, value: "CFSTR(\"WindowResize\")"}
+- define: {name: kTXNCommandTargetKey, value: "CFSTR(\"CommandTarget\")"}
+- define: {name: kTXNCommandUpdateKey, value: "CFSTR(\"CommandUpdate\")"}
+- define: {name: kTXNFontMenuRefKey, value: "CFSTR(\"FontMenuRef\")"}
+- define: {name: kTXNFontMenuObjectKey, value: "CFSTR(\"FontMenuObject\")"}
+- define: {name: kTXNActionKeyMapperKey, value: "CFSTR(\"ActionKeyMapper\")"}
+- define: {name: kTXNWheelMouseEventHandlerKey, value: "CFSTR(\"WheelMouseEvent\")"}
+- define: {name: kTXNTSMDocumentAccessHandlerKey, value: "CFSTR(\"TSMDocumentAccess\")"}
+- define: {name: kTXNFontPanelEventHandlerKey, value: "CFSTR(\"FontPanel\")"}
+- enum:
+    values:
+    - {name: kTXNLineDirectionTag, value: "'lndr'"}
+    - {name: kTXNJustificationTag, value: "'just'"}
+    - {name: kTXNIOPrivilegesTag, value: "'iopv'"}
+    - {name: kTXNSelectionStateTag, value: "'slst'"}
+    - {name: kTXNInlineStateTag, value: "'inst'"}
+    - {name: kTXNWordWrapStateTag, value: "'wwrs'"}
+    - {name: kTXNKeyboardSyncStateTag, value: "'kbsy'"}
+    - {name: kTXNAutoIndentStateTag, value: "'auin'"}
+    - {name: kTXNTabSettingsTag, value: "'tabs'"}
+    - {name: kTXNRefConTag, value: "'rfcn'"}
+    - {name: kTXNMarginsTag, value: "'marg'"}
+    - {name: kTXNFlattenMoviesTag, value: "'flat'"}
+    - {name: kTXNDoFontSubstitution, value: "'fSub'"}
+    - {name: kTXNNoUserIOTag, value: "'nuio'"}
+    - {name: kTXNUseCarbonEvents, value: "'cbcb'"}
+    - {name: kTXNDrawCaretWhenInactiveTag, value: "'dcrt'"}
+    - {name: kTXNDrawSelectionWhenInactiveTag, value: "'dsln'"}
+    - {name: kTXNDisableDragAndDropTag, value: "'drag'"}
+    - {name: kTXNSingleLevelUndoTag, value: "'undo'"}
+    - {name: kTXNVisibilityTag, value: "'visb'"}
+- enum:
+    values:
+    - {name: kTXNAutoWrap, value: "0"}
+    - {name: kTXNNoAutoWrap, value: "1"}
+- enum:
+    values:
+    - {name: kTXNFlushDefault, value: "0"}
+    - {name: kTXNFlushLeft, value: "1"}
+    - {name: kTXNFlushRight, value: "2"}
+    - {name: kTXNCenter, value: "4"}
+    - {name: kTXNFullJust, value: "8"}
+    - {name: kTXNForceFullJust, value: "16"}
+- enum:
+    values:
+    - {name: kTXNReadWrite, value: "false"}
+    - {name: kTXNReadOnly, value: "true"}
+- enum:
+    values:
+    - {name: kTXNScrollUnitsInPixels, value: "0"}
+    - {name: kTXNScrollUnitsInLines, value: "1"}
+    - {name: kTXNScrollUnitsInViewRects, value: "2"}
+- enum:
+    values:
+    - {name: kTXNHorizontal, value: "0"}
+    - {name: kTXNVertical, value: "1"}
+- enum:
+    values:
+    - {name: kScrollBarsAlwaysActive, value: "true"}
+    - {name: kScrollBarsSyncWithFocus, value: "false"}
+- enum:
+    values:
+    - {name: kTXNTypingAction, value: "0"}
+    - {name: kTXNCutAction, value: "1"}
+    - {name: kTXNPasteAction, value: "2"}
+    - {name: kTXNClearAction, value: "3"}
+    - {name: kTXNChangeFontAction, value: "4"}
+    - {name: kTXNChangeFontColorAction, value: "5"}
+    - {name: kTXNChangeFontSizeAction, value: "6"}
+    - {name: kTXNChangeStyleAction, value: "7"}
+    - {name: kTXNAlignLeftAction, value: "8"}
+    - {name: kTXNAlignCenterAction, value: "9"}
+    - {name: kTXNAlignRightAction, value: "10"}
+    - {name: kTXNDropAction, value: "11"}
+    - {name: kTXNMoveAction, value: "12"}
+    - {name: kTXNChangeFontFeatureAction, value: "13"}
+    - {name: kTXNChangeFontVariationAction, value: "14"}
+    - {name: kTXNChangeGlyphVariationAction, value: "15"}
+    - {name: kTXNChangeTextPositionAction, value: "16"}
+    - {name: kTXNUndoLastAction, value: "1024"}
+- enum:
+    values:
+    - {name: kTXNViewRectKey, value: "0"}
+    - {name: kTXNDestinationRectKey, value: "1"}
+    - {name: kTXNTextRectKey, value: "2"}
+    - {name: kTXNVerticalScrollBarRectKey, value: "3"}
+    - {name: kTXNHorizontalScrollBarRectKey, value: "4"}
+- enum:
+    values:
+    - {name: kTXNDrawItemScrollbarsMask, value: "1 << 0"}
+    - {name: kTXNDrawItemTextMask, value: "1 << 1"}
+    - {name: kTXNDrawItemTextAndSelectionMask, value: "1 << 2"}
+- define: {name: kTXNDrawItemAllMask, value: "((TXNDrawItems)0xFFFFFFFF)"}
+- enum:
+    values:
+    - {name: kTXNSupportNone, value: "0"}
+    - {name: kTXNSupportEditCommandProcessing, value: "1 << 0"}
+    - {name: kTXNSupportEditCommandUpdating, value: "1 << 1"}
+    - {name: kTXNSupportSpellCheckCommandProcessing, value: "1 << 2"}
+    - {name: kTXNSupportSpellCheckCommandUpdating, value: "1 << 3"}
+    - {name: kTXNSupportFontCommandProcessing, value: "1 << 4"}
+    - {name: kTXNSupportFontCommandUpdating, value: "1 << 5"}
+- enum:
+    values:
+    - {name: kTXNFontContinuousMask, value: "1 << 0"}
+    - {name: kTXNSizeContinuousMask, value: "1 << 1"}
+    - {name: kTXNStyleContinuousMask, value: "1 << 2"}
+    - {name: kTXNColorContinuousMask, value: "1 << 3"}
+- enum:
+    values:
+    - {name: kTXNIgnoreCaseMask, value: "1 << 0"}
+    - {name: kTXNEntireWordMask, value: "1 << 1"}
+- define: {name: kTXNUseEncodingWordRulesMask, value: "((TXNMatchOptions)0x80000000)"}
+- variable: const CFStringRef kTXNActionAlignCenter
+- variable: const CFStringRef kTXNActionAlignLeft
+- variable: const CFStringRef kTXNActionAlignRight
+- variable: const CFStringRef kTXNActionChangeColor
+- variable: const CFStringRef kTXNActionChangeFont
+- variable: const CFStringRef kTXNActionChangeFontFeature
+- variable: const CFStringRef kTXNActionChangeFontVariation
+- variable: const CFStringRef kTXNActionChangeGlyphVariation
+- variable: const CFStringRef kTXNActionChangeSize
+- variable: const CFStringRef kTXNActionChangeStyle
+- variable: const CFStringRef kTXNActionChangeTextPosition
+- variable: const CFStringRef kTXNActionClear
+- variable: const CFStringRef kTXNActionCountOfAllChanges
+- variable: const CFStringRef kTXNActionCountOfStyleChanges
+- variable: const CFStringRef kTXNActionCountOfTextChanges
+- variable: const CFStringRef kTXNActionCut
+- variable: const CFStringRef kTXNActionDrop
+- variable: const CFStringRef kTXNActionMove
+- variable: const CFStringRef kTXNActionPaste
+- variable: const CFStringRef kTXNActionTyping
+- variable: const CFStringRef kTXNActionUndoLast
+- variable: const CFStringRef kTXNDataOptionCharacterEncodingKey
+- variable: const CFStringRef kTXNDataOptionDocumentTypeKey
+- variable: const CFStringRef kTXNDocumentAttributeAuthorKey
+- variable: const CFStringRef kTXNDocumentAttributeCommentKey
+- variable: const CFStringRef kTXNDocumentAttributeCompanyNameKey
+- variable: const CFStringRef kTXNDocumentAttributeCopyrightKey
+- variable: const CFStringRef kTXNDocumentAttributeCreationTimeKey
+- variable: const CFStringRef kTXNDocumentAttributeEditorKey
+- variable: const CFStringRef kTXNDocumentAttributeKeywordsKey
+- variable: const CFStringRef kTXNDocumentAttributeModificationTimeKey
+- variable: const CFStringRef kTXNDocumentAttributeSubjectKey
+- variable: const CFStringRef kTXNDocumentAttributeTitleKey
+- variable: const CFStringRef kTXNMLTEDocumentType
+- variable: const CFStringRef kTXNPlainTextDocumentType
+- variable: const CFStringRef kTXNQuickTimeDocumentType
+- variable: const CFStringRef kTXNRTFDDocumentType
+- variable: const CFStringRef kTXNRTFDocumentType
+- callback: OSStatus TXNFindProcPtr(const TXNMatchTextRecord *matchData, TXNDataType iDataType, TXNMatchOptions iMatchOptions, const void *iSearchTextPtr, TextEncoding encoding, TXNOffset absStartOffset, ByteCount searchTextLength, TXNOffset *oStartMatch, TXNOffset *oEndMatch, Boolean *ofound, UInt32 refCon)
+- callback: CFStringRef TXNActionKeyMapperProcPtr(TXNActionKey actionKey, UInt32 commandID)
+- callback: CFStringRef TXNActionNameMapperProcPtr(CFStringRef actionName, UInt32 commandID, void *inUserData)
+- callback: void TXNContextualMenuSetupProcPtr(MenuRef iContextualMenu, TXNObject object, void *inUserData)
+- callback: void TXNScrollInfoProcPtr(SInt32 iValue, SInt32 iMaximumValue, TXNScrollBarOrientation iScrollBarOrientation, SInt32 iRefCon)
+- proto: OSStatus TXNNewObject(const FSSpec *iFileSpec, WindowRef iWindow, const Rect *iFrame, TXNFrameOptions iFrameOptions, TXNFrameType iFrameType, TXNFileType iFileType, TXNPermanentTextEncodingType iPermanentEncoding, TXNObject *oTXNObject, TXNFrameID *oTXNFrameID, TXNObjectRefcon iRefCon)
+- proto: OSStatus TXNCreateObject(const HIRect *iFrameRect, TXNFrameOptions iFrameOptions, TXNObject *oTXNObject)
+- proto: void TXNDeleteObject(TXNObject iTXNObject)
+- proto: void TXNResizeFrame(TXNObject iTXNObject, UInt32 iWidth, UInt32 iHeight, TXNFrameID iTXNFrameID)
+- proto: void TXNSetFrameBounds(TXNObject iTXNObject, SInt32 iTop, SInt32 iLeft, SInt32 iBottom, SInt32 iRight, TXNFrameID iTXNFrameID)
+- proto: OSStatus TXNInitTextension(const TXNMacOSPreferredFontDescription iDefaultFonts[], ItemCount iCountDefaultFonts, TXNInitOptions iUsageFlags)
+- proto: void TXNTerminateTextension(void)
+- proto: void TXNKeyDown(TXNObject iTXNObject, const EventRecord *iEvent)
+- proto: void TXNAdjustCursor(TXNObject iTXNObject, RgnHandle ioCursorRgn)
+- proto: void TXNClick(TXNObject iTXNObject, const EventRecord *iEvent)
+- proto: void TXNSelectAll(TXNObject iTXNObject)
+- proto: void TXNFocus(TXNObject iTXNObject, Boolean iBecomingFocused)
+- proto: void TXNUpdate(TXNObject iTXNObject)
+- proto: void TXNDraw(TXNObject iTXNObject, GWorldPtr iDrawPort)
+- proto: void TXNForceUpdate(TXNObject iTXNObject)
+- proto: UInt32 TXNGetSleepTicks(TXNObject iTXNObject)
+- proto: void TXNIdle(TXNObject iTXNObject)
+- proto: void TXNGrowWindow(TXNObject iTXNObject, const EventRecord *iEvent)
+- proto: void TXNZoomWindow(TXNObject iTXNObject, SInt16 iPart)
+- proto: Boolean TXNCanUndo(TXNObject iTXNObject, TXNActionKey *oTXNActionKey)
+- proto: void TXNUndo(TXNObject iTXNObject)
+- proto: Boolean TXNCanRedo(TXNObject iTXNObject, TXNActionKey *oTXNActionKey)
+- proto: void TXNRedo(TXNObject iTXNObject)
+- proto: OSStatus TXNCut(TXNObject iTXNObject)
+- proto: OSStatus TXNCopy(TXNObject iTXNObject)
+- proto: OSStatus TXNPaste(TXNObject iTXNObject)
+- proto: OSStatus TXNClear(TXNObject iTXNObject)
+- proto: void TXNGetSelection(TXNObject iTXNObject, TXNOffset *oStartOffset, TXNOffset *oEndOffset)
+- proto: void TXNShowSelection(TXNObject iTXNObject, Boolean iShowEnd)
+- proto: Boolean TXNIsSelectionEmpty(TXNObject iTXNObject)
+- proto: OSStatus TXNSetSelection(TXNObject iTXNObject, TXNOffset iStartOffset, TXNOffset iEndOffset)
+- proto: OSStatus TXNGetContinuousTypeAttributes(TXNObject iTXNObject, TXNContinuousFlags *oContinuousFlags, ItemCount iCount, TXNTypeAttributes ioTypeAttributes[])
+- proto: OSStatus TXNSetTypeAttributes(TXNObject iTXNObject, ItemCount iAttrCount, const TXNTypeAttributes iAttributes[], TXNOffset iStartOffset, TXNOffset iEndOffset)
+- proto: OSStatus TXNSetTXNObjectControls(TXNObject iTXNObject, Boolean iClearAll, ItemCount iControlCount, const TXNControlTag iControlTags[], const TXNControlData iControlData[])
+- proto: OSStatus TXNGetTXNObjectControls(TXNObject iTXNObject, ItemCount iControlCount, const TXNControlTag iControlTags[], TXNControlData oControlData[])
+- proto: OSStatus TXNCountRunsInRange(TXNObject iTXNObject, TXNOffset iStartOffset, TXNOffset iEndOffset, ItemCount *oRunCount)
+- proto: OSStatus TXNGetIndexedRunInfoFromRange(TXNObject iTXNObject, ItemCount iIndex, TXNOffset iStartOffset, TXNOffset iEndOffset, TXNOffset *oRunStartOffset, TXNOffset *oRunEndOffset, TXNDataType *oRunDataType, ItemCount iTypeAttributeCount, TXNTypeAttributes *ioTypeAttributes)
+- proto: ByteCount TXNDataSize(TXNObject iTXNObject)
+- proto: OSStatus TXNGetData(TXNObject iTXNObject, TXNOffset iStartOffset, TXNOffset iEndOffset, Handle *oDataHandle)
+- proto: OSStatus TXNGetDataEncoded(TXNObject iTXNObject, TXNOffset iStartOffset, TXNOffset iEndOffset, Handle *oDataHandle, TXNDataType iEncoding)
+- proto: OSStatus TXNSetDataFromFile(TXNObject iTXNObject, SInt16 iFileRefNum, OSType iFileType, ByteCount iFileLength, TXNOffset iStartOffset, TXNOffset iEndOffset)
+- proto: OSStatus TXNSetData(TXNObject iTXNObject, TXNDataType iDataType, const void *iDataPtr, ByteCount iDataSize, TXNOffset iStartOffset, TXNOffset iEndOffset)
+- proto: ItemCount TXNGetChangeCount(TXNObject iTXNObject)
+- proto: OSStatus TXNSave(TXNObject iTXNObject, TXNFileType iType, OSType iResType, TXNPermanentTextEncodingType iPermanentEncoding, const FSSpec *iFileSpecification, SInt16 iDataReference, SInt16 iResourceReference)
+- proto: OSStatus TXNRevert(TXNObject iTXNObject)
+- proto: OSStatus TXNPageSetup(TXNObject iTXNObject)
+- proto: OSStatus TXNPrint(TXNObject iTXNObject)
+- proto: Boolean TXNIsScrapPastable(void)
+- proto: OSStatus TXNConvertToPublicScrap(void)
+- proto: OSStatus TXNConvertFromPublicScrap(void)
+- proto: void TXNGetViewRect(TXNObject iTXNObject, Rect *oViewRect)
+- proto: void TXNSetViewRect(TXNObject iTXNObject, const Rect *iViewRect)
+- proto: OSStatus TXNFind(TXNObject iTXNObject, const TXNMatchTextRecord *iMatchTextDataPtr, TXNDataType iDataType, TXNMatchOptions iMatchOptions, TXNOffset iStartSearchOffset, TXNOffset iEndSearchOffset, TXNFindUPP iFindProc, SInt32 iRefCon, TXNOffset *oStartMatchOffset, TXNOffset *oEndMatchOffset)
+- proto: OSStatus TXNSetFontDefaults(TXNObject iTXNObject, ItemCount iCount, const TXNMacOSPreferredFontDescription iFontDefaults[])
+- proto: OSStatus TXNGetFontDefaults(TXNObject iTXNObject, ItemCount *ioCount, TXNMacOSPreferredFontDescription iFontDefaults[])
+- proto: OSStatus TXNAttachObjectToWindow(TXNObject iTXNObject, GWorldPtr iWindow, Boolean iIsActualWindow)
+- proto: Boolean TXNIsObjectAttachedToWindow(TXNObject iTXNObject)
+- proto: OSErr TXNDragTracker(TXNObject iTXNObject, TXNFrameID iTXNFrameID, DragTrackingMessage iMessage, WindowRef iWindow, DragReference iDragReference, Boolean iDifferentObjectSameWindow)
+- proto: OSErr TXNDragReceiver(TXNObject iTXNObject, TXNFrameID iTXNFrameID, WindowRef iWindow, DragReference iDragReference, Boolean iDifferentObjectSameWindow)
+- proto: OSStatus TXNActivate(TXNObject iTXNObject, TXNFrameID iTXNFrameID, TXNScrollBarState iActiveState)
+- proto: OSStatus TXNEchoMode(TXNObject iTXNObject, UniChar iEchoCharacter, TextEncoding iEncoding, Boolean iOn)
+- proto: OSStatus TXNNewFontMenuObject(MenuRef iFontMenuHandle, SInt16 iMenuID, SInt16 iStartHierMenuID, TXNFontMenuObject *oTXNFontMenuObject)
+- proto: OSStatus TXNGetFontMenuHandle(TXNFontMenuObject iTXNFontMenuObject, MenuRef *oFontMenuHandle)
+- proto: OSStatus TXNDisposeFontMenuObject(TXNFontMenuObject iTXNFontMenuObject)
+- proto: OSStatus TXNDoFontMenuSelection(TXNObject iTXNObject, TXNFontMenuObject iTXNFontMenuObject, SInt16 iMenuID, SInt16 iMenuItem)
+- proto: OSStatus TXNPrepareFontMenu(TXNObject iTXNObject, TXNFontMenuObject iTXNFontMenuObject)
+- proto: OSStatus TXNGetLineCount(TXNObject iTXNObject, ItemCount *oLineTotal)
+- proto: OSStatus TXNGetLineMetrics(TXNObject iTXNObject, UInt32 iLineNumber, Fixed *oLineWidth, Fixed *oLineHeight)
+- proto: OSStatus TXNGetActionChangeCount(TXNObject iTXNObject, TXNCountOptions iOptions, ItemCount *oCount)
+- proto: OSStatus TXNClearActionChangeCount(TXNObject iTXNObject, TXNCountOptions iOptions)
+- proto: WindowRef TXNGetWindowRef(TXNObject iTXNObject)
+- proto: OSStatus TXNSetBackground(TXNObject iTXNObject, const TXNBackground *iBackgroundInfo)
+- proto: OSStatus TXNRecalcTextLayout(TXNObject iTXNObject)
+- proto: OSStatus TXNScroll(TXNObject iTXNObject, TXNScrollUnit iVerticalScrollUnit, TXNScrollUnit iHorizontalScrollUnit, SInt32 *ioVerticalDelta, SInt32 *ioHorizontalDelta)
+- proto: void TXNRegisterScrollInfoProc(TXNObject iTXNObject, TXNScrollInfoUPP iTXNScrollInfoUPP, SInt32 iRefCon)
+- proto: OSStatus TXNClearUndo(TXNObject iTXNObject)
+- proto: OSStatus TXNSetCommandEventSupport(TXNObject iTXNObject, TXNCommandEventSupportOptions iOptions)
+- proto: OSStatus TXNGetCommandEventSupport(TXNObject iTXNObject, TXNCommandEventSupportOptions *oOptions)
+- proto: OSStatus TXNSetSpellCheckAsYouType(TXNObject iTXNObject, Boolean iActivate)
+- proto: Boolean TXNGetSpellCheckAsYouType(TXNObject iTXNObject)
+- proto: void TXNSetActionNameMapper(TXNObject iTXNObject, TXNActionNameMapperUPP iStringForKeyProc, const void *iUserData)
+- proto: void TXNSetContextualMenuSetup(TXNObject iTXNObject, TXNContextualMenuSetupUPP iMenuSetupProc, const void *iUserData)
+- proto: OSStatus TXNGetAccessibilityHIObject(TXNObject iTXNObject, HIObjectRef *oHIObjectRef)
+- proto: OSStatus TXNGetHIRect(TXNObject iTXNObject, TXNRectKey iTXNRectKey, HIRect *oRectangle)
+- proto: void TXNSetHIRectBounds(TXNObject iTXNObject, const HIRect *iViewRect, const HIRect *iDestinationRect, Boolean iUpdate)
+- proto: OSStatus TXNGetRectBounds(TXNObject iTXNObject, Rect *oViewRect, TXNLongRect *oDestinationRect, TXNLongRect *oTextRect)
+- proto: void TXNSetRectBounds(TXNObject iTXNObject, const Rect *iViewRect, const TXNLongRect *iDestinationRect, Boolean iUpdate)
+- proto: OSStatus TXNHIPointToOffset(TXNObject iTXNObject, const HIPoint *iHIPoint, TXNOffset *oOffset)
+- proto: OSStatus TXNOffsetToHIPoint(TXNObject iTXNObject, TXNOffset iOffset, HIPoint *oHIPoint)
+- proto: OSStatus TXNPointToOffset(TXNObject iTXNObject, Point iPoint, TXNOffset *oOffset)
+- proto: OSStatus TXNOffsetToPoint(TXNObject iTXNObject, TXNOffset iOffset, Point *oPoint)
+- proto: OSStatus TXNDrawObject(TXNObject iTXNObject, const HIRect *iClipRect, TXNDrawItems iDrawItems)
+- proto: OSStatus TXNSetEventTarget(TXNObject iTXNObject, HIObjectRef iEventTarget)
+- proto: OSStatus TXNGetEventTarget(TXNObject iTXNObject, HIObjectRef *oEventTarget)
+- proto: OSStatus TXNSetScrollbarState(TXNObject iTXNObject, TXNScrollBarState iActiveState)
+- proto: OSStatus TXNAttachObjectToWindowRef(TXNObject iTXNObject, WindowRef iWindowRef)
+- proto: OSStatus TXNSetDataFromCFURLRef(TXNObject iTXNObject, CFURLRef iURL, TXNOffset iStartOffset, TXNOffset iEndOffset)
+- proto: OSStatus TXNFlattenObjectToCFDataRef(TXNObject iTXNObject, TXNDataType iTXNDataType, CFDataRef *oDataRef)
+- proto: OSStatus TXNReadFromCFURL(TXNObject iTXNObject, TXNOffset iStartOffset, TXNOffset iEndOffset, CFDictionaryRef iDataOptions, CFURLRef iFileURL, CFDictionaryRef *oDocumentAttributes)
+- proto: OSStatus TXNWriteRangeToCFURL(TXNObject iTXNObject, TXNOffset iStartOffset, TXNOffset iEndOffset, CFDictionaryRef iDataOptions, CFDictionaryRef iDocumentAttributes, CFURLRef iFileURL)
+- proto: OSStatus TXNCopyTypeIdentifiersForRange(TXNObject iTXNObject, TXNOffset iStartOffset, TXNOffset iEndOffset, CFArrayRef *oTypeIdentifiersForRange)
+- proto: OSStatus TXNBeginActionGroup(TXNObject iTXNObject, CFStringRef iActionGroupName)
+- proto: OSStatus TXNEndActionGroup(TXNObject iTXNObject)
+- proto: Boolean TXNCanUndoAction(TXNObject iTXNObject, CFStringRef *oActionName)
+- proto: Boolean TXNCanRedoAction(TXNObject iTXNObject, CFStringRef *oActionName)
+- proto: OSStatus TXNGetCountForActionType(TXNObject iTXNObject, CFStringRef iActionTypeName, ItemCount *oCount)
+- proto: OSStatus TXNClearCountForActionType(TXNObject iTXNObject, CFStringRef iActionTypeName)
+- proto: TXNVersionValue TXNVersionInformation(TXNFeatureBits *oFeatureFlags)
+- proto: OSStatus HITextViewCreate(const HIRect *inBoundsRect, OptionBits inOptions, TXNFrameOptions inTXNFrameOptions, HIViewRef *outTextView)
+- proto: TXNObject HITextViewGetTXNObject(HIViewRef inTextView)
