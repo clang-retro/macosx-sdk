@@ -52,7 +52,15 @@ for release in "$@"; do
        build "$arch" "$release" vimage "$here/link/vimage.c" -framework Accelerate ;;
     esac
     case $release in
-    10.4|10.5) build "$arch" "$release" openal "$here/link/openal.c" -framework OpenAL ;;
+    10.4|10.5) build "$arch" "$release" openal "$here/link/openal.c" -framework OpenAL
+       build "$arch" "$release" tk "$here/link/tcltk.c" -DHAVE_TK -DMAC_OSX_TK \
+         -I"$SYSROOTS/macosx$release/System/Library/Frameworks/Tcl.framework/Headers" \
+         -I"$SYSROOTS/macosx$release/System/Library/Frameworks/Tk.framework/Headers" \
+         -framework Tk -framework Tcl ;;
+    esac
+    case $release in
+    10.3|10.4|10.5) build "$arch" "$release" tcl "$here/link/tcltk.c" \
+         -I"$SYSROOTS/macosx$release/System/Library/Frameworks/Tcl.framework/Headers" -framework Tcl ;;
     esac
     case $release in
     10.4|10.5)
