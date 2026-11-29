@@ -85,3 +85,15 @@ FOUNDATION_EXPORT BOOL NSShouldRetainWithZone(id anObject, NSZone *requestedZone
 FOUNDATION_EXPORT void NSIncrementExtraRefCount(id object);
 FOUNDATION_EXPORT BOOL NSDecrementExtraRefCountWasZero(id object);
 FOUNDATION_EXPORT unsigned NSExtraRefCount(id object);
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#include <CoreFoundation/CFBase.h>
+
+/* NSMakeCollectable: give a Core Foundation object to the garbage
+   collector and return it as an Objective-C object (10.5 and later).
+   It returns nil for NULL. */
+static __inline__ __attribute__((always_inline)) id NSMakeCollectable(CFTypeRef cf)
+{
+	return cf ? (id)CFMakeCollectable(cf) : nil;
+}
+#endif

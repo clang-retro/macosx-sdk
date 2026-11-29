@@ -27,3 +27,14 @@ FOUNDATION_EXPORT void *NSAllocateMemoryPages(unsigned bytes);
 FOUNDATION_EXPORT void NSDeallocateMemoryPages(void *ptr, unsigned bytes);
 FOUNDATION_EXPORT void NSCopyMemoryPages(const void *source, void *dest, unsigned bytes);
 FOUNDATION_EXPORT unsigned NSRealMemoryAvailable(void);
+
+/* The options of the allocation functions of the garbage collector. */
+enum {
+	NSScannedOption = (1 << 0),
+	NSCollectorDisabledOption = (1 << 1)
+};
+
+/* Allocate and reallocate memory that the garbage collector controls
+   (10.4 and later). Without garbage collection, they use malloc. */
+FOUNDATION_EXPORT void *NSAllocateCollectable(NSUInteger size, NSUInteger options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+FOUNDATION_EXPORT void *NSReallocateCollectable(void *ptr, NSUInteger size, NSUInteger options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;

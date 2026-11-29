@@ -132,4 +132,6 @@
 #import <Foundation/NSScriptStandardSuiteCommands.h>
 #import <Foundation/NSScriptSuiteRegistry.h>
 #import <Foundation/NSScriptWhoseTests.h>
+#import <Foundation/NSHFSFileTypes.h>
+#import <Foundation/NSJavaSetup.h>
 #import <Foundation/NSObjectScripting.h>

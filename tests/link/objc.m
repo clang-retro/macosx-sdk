@@ -2,6 +2,7 @@
  * collections and NS_DURING. tests/link-check.sh links it for each
  * release. */
 #import <Foundation/Foundation.h>
+#include <stdlib.h>
 
 /* A class with one counter. */
 @interface Counter : NSObject {
@@ -125,6 +126,9 @@ int main(void) {
     [wt release];
     [spec release];
   }
+  {
+    if (NSHFSTypeCodeFromFileType(NSFileTypeForHFSTypeCode('TEXT')) != 'TEXT') fails++;
+  }
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
   {
     NSAppleScript *as = [[NSAppleScript alloc] initWithSource:@"return 1"];
@@ -186,6 +190,11 @@ int main(void) {
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
   {
+    void *mem = NSAllocateCollectable(16, 0);
+    if (mem == NULL) fails++;
+    free(mem);
+  }
+  {
     NSPredicate *pr = [NSPredicate predicateWithFormat:@"length > 1"];
     NSXMLElement *el = [NSXMLElement elementWithName:@"a" stringValue:@"b"];
     NSXMLDocument *doc = [[NSXMLDocument alloc] initWithRootElement:el];
@@ -213,6 +222,12 @@ int main(void) {
   }
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+  {
+    CFStringRef cfs = CFStringCreateWithCString(NULL, "gc", kCFStringEncodingASCII);
+    id gs = NSMakeCollectable(cfs);
+    if ([gs length] != 2) fails++;
+    [gs release];
+  }
   {
     NSOperationQueue *q = [[NSOperationQueue alloc] init];
     NSInvocationOperation *op = [[NSInvocationOperation alloc] initWithTarget:list selector:@selector(count) object:nil];

@@ -11,6 +11,12 @@
 
 FOUNDATION_EXPORT NSString * const NSUndefinedKeyException;
 
+/* The old exception of an unknown key, and the keys of its user info
+   dictionary. Use NSUndefinedKeyException in new programs. */
+FOUNDATION_EXPORT NSString *NSUnknownKeyException DEPRECATED_IN_MAC_OS_X_VERSION_10_3_AND_LATER;
+FOUNDATION_EXPORT NSString *NSTargetObjectUserInfoKey DEPRECATED_IN_MAC_OS_X_VERSION_10_3_AND_LATER;
+FOUNDATION_EXPORT NSString *NSUnknownUserInfoKey DEPRECATED_IN_MAC_OS_X_VERSION_10_3_AND_LATER;
+
 /* The operators of a key path, such as @sum. */
 FOUNDATION_EXPORT NSString * const NSAverageKeyValueOperator;
 FOUNDATION_EXPORT NSString * const NSCountKeyValueOperator;

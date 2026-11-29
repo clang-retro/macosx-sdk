@@ -4,6 +4,7 @@
  * Written from the published Foundation documentation.
  */
 #import <Foundation/NSClassDescription.h>
+#include <CoreFoundation/CFBase.h>
 
 @class NSScriptCommandDescription, NSString, NSDictionary;
 

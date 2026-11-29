@@ -236,6 +236,9 @@ They also have these groups:
   `NSScriptSuiteRegistry`, `NSScriptCoercionHandler`,
   `NSScriptExecutionContext`, the object specifiers, the whose tests,
   and the scripting categories of `NSObject`.
+- Other functions: the garbage collector allocation functions of
+  `NSZone.h`, `NSMakeCollectable` (10.5), the HFS file type functions of
+  `NSHFSFileTypes.h` and the Java bridge of `NSJavaSetup.h`.
 
 A class that programs can subclass has instance variables of the size
 that it has on 10.4, or more. Some classes do not have the same size on
