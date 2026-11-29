@@ -53,3 +53,6 @@
 - proto: Size AESizeOfFlattenedDesc(const AEDesc *theAEDesc)
 - proto: OSStatus AEFlattenDesc(const AEDesc *theAEDesc, Ptr buffer, Size bufferSize, Size *actualSize)
 - proto: OSStatus AEUnflattenDesc(Ptr buffer, AEDesc *result)
+# The types of the return ID and the transaction ID of an Apple event.
+- typedef: {name: AEReturnID, type: SInt16}
+- typedef: {name: AETransactionID, type: SInt32}

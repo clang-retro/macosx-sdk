@@ -216,6 +216,21 @@ They also have these groups:
   `NSNetServiceBrowser`.
 - Distributed objects: `NSConnection`, `NSDistantObject`,
   `NSDistantObjectRequest`, `NSProtocolChecker` and `NSPortCoder`.
+- Predicates (10.4 and later): `NSPredicate`, `NSComparisonPredicate`,
+  `NSCompoundPredicate` and `NSExpression`.
+- XML: `NSXMLParser` (10.3 and later), and the XML tree classes
+  `NSXMLNode`, `NSXMLElement`, `NSXMLDocument`, `NSXMLDTD` and
+  `NSXMLDTDNode` (10.4 and later).
+- Apple events and scripts: `NSAppleEventDescriptor`,
+  `NSAppleEventManager` and `NSAppleScript`. `NSAppleEventDescriptor.h`
+  includes `CoreServices.h`. Before 10.5, the Apple Event Manager is in
+  ApplicationServices, thus the header also includes
+  `ApplicationServices.h` on those releases.
+- Spotlight (10.4 and later): `NSMetadataQuery`, `NSMetadataItem` and
+  the result classes.
+- `NSOperation`, `NSInvocationOperation`, `NSOperationQueue` and
+  `NSGarbageCollector` (10.5 and later).
+- `NSClassDescription` and `NSSpellServer`.
 
 A class that programs can subclass has instance variables of the size
 that it has on 10.4, or more. Some classes do not have the same size on

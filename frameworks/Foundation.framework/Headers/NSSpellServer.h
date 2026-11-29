@@ -1,0 +1,43 @@
+/*
+ * NSSpellServer.h: the server side of a spelling checker.
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
+ * Written from the published Foundation documentation.
+ */
+#import <Foundation/NSObject.h>
+#import <Foundation/NSRange.h>
+
+@class NSArray, NSString;
+
+/* A spelling server: it registers languages and sends the requests of
+   the clients to its delegate. */
+@interface NSSpellServer : NSObject {
+@private
+	id _retro_delegate;
+	NSInteger _retro_caseSensitive;
+	id _retro_spellServerConnection;
+	id _retro_dictionaries;
+	NSArray *_retro_learnedDictionaries;
+	struct {
+		unsigned int delegateLearnsWords:1;
+		unsigned int delegateForgetsWords:1;
+		unsigned int busy:1;
+		unsigned int _reserved:29;
+	} _retro_ssFlags;
+	id _retro_checker;
+	void *_retro_reserved;
+}
+- (void)setDelegate:(id)anObject;
+- (id)delegate;
+- (BOOL)registerLanguage:(NSString *)language byVendor:(NSString *)vendor;
+- (BOOL)isWordInUserDictionaries:(NSString *)word caseSensitive:(BOOL)flag;
+- (void)run;
+@end
+
+/* The methods that the delegate of a spelling server can have. */
+@interface NSObject (NSSpellServerDelegate)
+- (NSRange)spellServer:(NSSpellServer *)sender findMisspelledWordInString:(NSString *)stringToCheck language:(NSString *)language wordCount:(NSInteger *)wordCount countOnly:(BOOL)countOnly;
+- (NSArray *)spellServer:(NSSpellServer *)sender suggestGuessesForWord:(NSString *)word inLanguage:(NSString *)language;
+- (void)spellServer:(NSSpellServer *)sender didLearnWord:(NSString *)word inLanguage:(NSString *)language;
+- (void)spellServer:(NSSpellServer *)sender didForgetWord:(NSString *)word inLanguage:(NSString *)language;
+- (NSArray *)spellServer:(NSSpellServer *)sender suggestCompletionsForPartialWordRange:(NSRange)range inString:(NSString *)string language:(NSString *)language AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+@end
