@@ -250,7 +250,8 @@ umbrella framework.
   types. ColorSync has the profile, color world, conversion and
   device functions. PrintCore has `PMCore.h` and `PMDefinitions.h`.
   HIServices has the Process Manager, Icon Services, the Pasteboard
-  Manager and Translation Services.
+  Manager, Translation Services, the Accessibility API (`AXUIElement.h`,
+  `AXValue.h` and the `AX*Constants.h` names) and Universal Access.
 
 Mac OS X 10.5 moved AE and LaunchServices to Core Services. Then
 `CoreServices.h` includes them, and `ApplicationServices.h` includes

@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: ApplicationServices/ApplicationServices.h
+- typedef: {name: AXValueType, type: UInt32}
+- enum:
+    values:
+    - {name: kAXValueIllegalType, value: 0}
+    - {name: kAXValueCGPointType, value: 1}
+    - {name: kAXValueCGSizeType, value: 2}
+    - {name: kAXValueCGRectType, value: 3}
+    - {name: kAXValueCFRangeType, value: 4}
+    - {name: kAXValueAXErrorType, value: 5}
+- typedef: {name: AXValueRef, type: struct __AXValue *}
+- proto: "CFTypeID AXValueGetTypeID(void)"
+- proto: "AXValueRef AXValueCreate(AXValueType theType, const void *valuePtr)"
+- proto: "AXValueType AXValueGetType(AXValueRef value)"
+- proto: "Boolean AXValueGetValue(AXValueRef value, AXValueType theType, void *valuePtr)"

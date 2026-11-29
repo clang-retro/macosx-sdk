@@ -115,6 +115,7 @@ OSServices. In ApplicationServices, they declare QuickDraw, the Font
 Manager, the ATS font interface, ColorSync, the Carbon Printing Manager
 (PrintCore), the Apple Event Manager, Launch Services, the Process
 Manager, Icon Services, the Pasteboard Manager, Translation Services,
+the Accessibility API (`AX*`), Universal Access,
 the Speech Synthesis Manager and ATSUI (the `ATSUnicode*.h` headers of
 QD, with the ATS layout types and the SFNT name types). `SFNTLayoutTypes.h`
 has the baseline types and the font feature types, but only some of the

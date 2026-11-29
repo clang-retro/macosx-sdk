@@ -1,0 +1,22 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: AXError, type: SInt32}
+- enum:
+    values:
+    - {name: kAXErrorSuccess, value: 0}
+    - {name: kAXErrorFailure, value: -25200}
+    - {name: kAXErrorIllegalArgument, value: -25201}
+    - {name: kAXErrorInvalidUIElement, value: -25202}
+    - {name: kAXErrorInvalidUIElementObserver, value: -25203}
+    - {name: kAXErrorCannotComplete, value: -25204}
+    - {name: kAXErrorAttributeUnsupported, value: -25205}
+    - {name: kAXErrorActionUnsupported, value: -25206}
+    - {name: kAXErrorNotificationUnsupported, value: -25207}
+    - {name: kAXErrorNotImplemented, value: -25208}
+    - {name: kAXErrorNotificationAlreadyRegistered, value: -25209}
+    - {name: kAXErrorNotificationNotRegistered, value: -25210}
+    - {name: kAXErrorAPIDisabled, value: -25211}
+    - {name: kAXErrorNoValue, value: -25212}
+    - {name: kAXErrorParameterizedAttributeUnsupported, value: -25213}
+    - {name: kAXErrorNotEnoughPrecision, value: -25214}
