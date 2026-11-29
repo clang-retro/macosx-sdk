@@ -77,8 +77,13 @@ int main(void)
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
 	{
 		CGEventSourceRef src = CGEventSourceCreate(kCGEventSourceStateHIDSystemState);
+		CFArrayRef types = CGImageSourceCopyTypeIdentifiers();
 		if (src != NULL)
 			CFRelease(src);
+		if (types != NULL)
+			CFRelease(types);
+		if (CGImageDestinationGetTypeID() == 0 || kCGImagePropertyPixelWidth == NULL)
+			return 4;
 	}
 #endif
 	{

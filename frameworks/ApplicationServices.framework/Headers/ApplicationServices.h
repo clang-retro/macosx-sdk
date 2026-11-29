@@ -8,7 +8,8 @@
  * events), LaunchServices (open documents and applications, Uniform Type
  * Identifiers), HIServices (the Process Manager, icons and other
  * services of the human interface), PrintCore (the Carbon Printing
- * Manager) and SpeechSynthesis. It includes Core Services first, as
+ * Manager), SpeechSynthesis and ImageIO (image sources and destinations,
+ * 10.4 and later). It includes Core Services first, as
  * Apple's header does. Include this header, not the headers of a
  * framework in ApplicationServices: clang finds a framework in an
  * umbrella framework only from a header of the umbrella.
@@ -36,5 +37,9 @@
 #endif
 #include <PrintCore/PrintCore.h>
 #include <SpeechSynthesis/SpeechSynthesis.h>
+/* Image I/O is in Mac OS X 10.4 and later. */
+#if !defined(__has_include) || __has_include(<ImageIO/ImageIO.h>)
+#include <ImageIO/ImageIO.h>
+#endif
 
 #endif
