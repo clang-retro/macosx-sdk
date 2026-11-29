@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: HIToolbarRef, type: HIObjectRef}
+- typedef: {name: HIToolbarItemRef, type: HIObjectRef}
+- define: {name: kHIToolbarClassID, value: "CFSTR(\"com.apple.hitoolbar\")"}
+- define: {name: kHIToolbarItemClassID, value: "CFSTR(\"com.apple.hitoolbaritem\")"}
+- define: {name: kHIToolbarSeparatorIdentifier, value: "CFSTR(\"com.apple.hitoolbox.toolbar.separator\")"}
+- define: {name: kHIToolbarSpaceIdentifier, value: "CFSTR(\"com.apple.hitoolbox.toolbar.space\")"}
+- define: {name: kHIToolbarFlexibleSpaceIdentifier, value: "CFSTR(\"com.apple.hitoolbox.toolbar.flexiblespace\")"}
+- define: {name: kHIToolbarCustomizeIdentifier, value: "CFSTR(\"com.apple.hitoolbox.toolbar.customize\")"}
+- define: {name: kHIToolbarPrintItemIdentifier, value: "CFSTR(\"com.apple.hitoolbox.toolbar.print\")"}
+- define: {name: kHIToolbarFontsItemIdentifier, value: "CFSTR(\"com.apple.hitoolbox.toolbar.fonts\")"}
+- typedef: {name: HIToolbarDisplayMode, type: UInt32}
+- enum:
+    values:
+    - {name: kHIToolbarDisplayModeDefault, value: 0}
+    - {name: kHIToolbarDisplayModeIconAndLabel, value: 1}
+    - {name: kHIToolbarDisplayModeIconOnly, value: 2}
+    - {name: kHIToolbarDisplayModeLabelOnly, value: 3}
+- typedef: {name: HIToolbarDisplaySize, type: UInt32}
+- enum:
+    values:
+    - {name: kHIToolbarDisplaySizeDefault, value: 0}
+    - {name: kHIToolbarDisplaySizeNormal, value: 1}
+    - {name: kHIToolbarDisplaySizeSmall, value: 2}
+- enum:
+    values:
+    - {name: kHIToolbarNoAttributes, value: 0}
+    - {name: kHIToolbarAutoSavesConfig, value: 1 << 0}
+    - {name: kHIToolbarIsConfigurable, value: 1 << 2}
+- enum:
+    values:
+    - {name: kHIToolbarItemNoAttributes, value: 0}
+    - {name: kHIToolbarItemAllowDuplicates, value: 1 << 0}
+    - {name: kHIToolbarItemCantBeRemoved, value: 1 << 1}
+    - {name: kHIToolbarItemAnchoredLeft, value: 1 << 2}
+    - {name: kHIToolbarItemIsSeparator, value: 1 << 3}
+    - {name: kHIToolbarItemSendCmdToUserFocus, value: 1 << 4}
+    - {name: kHIToolbarItemLabelDisabled, value: 1 << 5}
+    - {name: kHIToolbarItemDisabled, value: 1 << 6}
+    - {name: kHIToolbarItemSelected, value: 1 << 7}
+- proto: OSStatus HIToolbarCreate(CFStringRef inIdentifier, OptionBits inAttributes, HIToolbarRef *outToolbar)
+- proto: OSStatus HIToolbarGetAttributes(HIToolbarRef inToolbar, OptionBits *outAttributes)
+- proto: OSStatus HIToolbarChangeAttributes(HIToolbarRef inToolbar, OptionBits inAttrsToSet, OptionBits inAttrsToClear)
+- proto: OSStatus HIToolbarGetDisplayMode(HIToolbarRef inToolbar, HIToolbarDisplayMode *outDisplayMode)
+- proto: OSStatus HIToolbarSetDisplayMode(HIToolbarRef inToolbar, HIToolbarDisplayMode inDisplayMode)
+- proto: OSStatus HIToolbarGetDisplaySize(HIToolbarRef inToolbar, HIToolbarDisplaySize *outSize)
+- proto: OSStatus HIToolbarSetDisplaySize(HIToolbarRef inToolbar, HIToolbarDisplaySize inSize)
+- proto: OSStatus HIToolbarCopyIdentifier(HIToolbarRef inToolbar, CFStringRef *outIdentifier)
+- proto: OSStatus HIToolbarSetItemsWithIdentifiers(HIToolbarRef inToolbar, CFArrayRef inArray)
+- proto: OSStatus HIToolbarCopyItems(HIToolbarRef inToolbar, CFArrayRef *outItems)
+- proto: OSStatus HIToolbarCreateItemWithIdentifier(HIToolbarRef inToolbar, CFStringRef inIdentifier, CFTypeRef inConfigData, HIToolbarItemRef *outItem)
+- proto: OSStatus HIToolbarInsertItemAtIndex(HIToolbarRef inToolbar, HIToolbarItemRef inItem, CFIndex inIndex)
+- proto: OSStatus HIToolbarAppendItem(HIToolbarRef inToolbar, HIToolbarItemRef inItem)
+- proto: OSStatus HIToolbarRemoveItemAtIndex(HIToolbarRef inToolbar, CFIndex inIndex)
+- proto: OSStatus HIToolbarSetDelegate(HIToolbarRef inToolbar, HIObjectRef inDelegate)
+- proto: HIObjectRef HIToolbarGetDelegate(HIToolbarRef inToolbar)
+- proto: OSStatus HIToolbarItemCreate(CFStringRef inIdentifier, OptionBits inOptions, HIToolbarItemRef *outItem)
+- proto: OSStatus HIToolbarItemCopyIdentifier(HIToolbarItemRef inItem, CFStringRef *outIdentifier)
+- proto: OSStatus HIToolbarItemGetAttributes(HIToolbarItemRef inItem, OptionBits *outAttributes)
+- proto: OSStatus HIToolbarItemChangeAttributes(HIToolbarItemRef inItem, OptionBits inAttrsToSet, OptionBits inAttrsToClear)
+- proto: OSStatus HIToolbarItemSetLabel(HIToolbarItemRef inItem, CFStringRef inLabel)
+- proto: OSStatus HIToolbarItemCopyLabel(HIToolbarItemRef inItem, CFStringRef *outLabel)
+- proto: OSStatus HIToolbarItemSetHelpText(HIToolbarItemRef inItem, CFStringRef inShortText, CFStringRef inLongText)
+- proto: OSStatus HIToolbarItemCopyHelpText(HIToolbarItemRef inItem, CFStringRef *outShortText, CFStringRef *outLongText)
+- proto: OSStatus HIToolbarItemSetCommandID(HIToolbarItemRef inItem, MenuCommand inCommandID)
+- proto: OSStatus HIToolbarItemGetCommandID(HIToolbarItemRef inItem, MenuCommand *outCommandID)
+- proto: OSStatus HIToolbarItemSetIconRef(HIToolbarItemRef inItem, IconRef inIcon)
+- proto: OSStatus HIToolbarItemSetImage(HIToolbarItemRef inItem, CGImageRef inImage)
+- proto: OSStatus HIToolbarItemCopyImage(HIToolbarItemRef inItem, CGImageRef *outImage)
+- proto: OSStatus HIToolbarItemSetMenu(HIToolbarItemRef inItem, MenuRef inMenu)
+- proto: OSStatus HIToolbarItemCopyMenu(HIToolbarItemRef inItem, MenuRef *outMenu)
+- proto: HIToolbarRef HIToolbarItemGetToolbar(HIToolbarItemRef inItem)
+- proto: Boolean HIToolbarItemIsEnabled(HIToolbarItemRef inItem)
+- proto: OSStatus HIToolbarItemSetEnabled(HIToolbarItemRef inItem, Boolean inEnabled)
+- proto: OSStatus HIToolbarItemConfigDataChanged(HIToolbarItemRef inItem)

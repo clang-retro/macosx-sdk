@@ -1,0 +1,325 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: HIThemeOrientation, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeOrientationNormal, value: 0}
+    - {name: kHIThemeOrientationInverted, value: 1}
+- struct:
+    name: HIThemeAnimationTimeInfo
+    members:
+    - {name: start, type: CFAbsoluteTime}
+    - {name: current, type: CFAbsoluteTime}
+- struct:
+    name: HIThemeAnimationFrameInfo
+    members:
+    - {name: index, type: UInt32}
+- struct:
+    name: HIThemeButtonDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: kind, type: ThemeButtonKind}
+    - {name: value, type: ThemeButtonValue}
+    - {name: adornment, type: ThemeButtonAdornment}
+    - name: animation
+      union:
+      - {name: time, type: HIThemeAnimationTimeInfo}
+      - {name: frame, type: HIThemeAnimationFrameInfo}
+- typedef: {name: HIThemeFrameKind, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeFrameTextFieldSquare, value: 0}
+    - {name: kHIThemeFrameListBox, value: 1}
+- struct:
+    name: HIThemeFrameDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: kind, type: HIThemeFrameKind}
+    - {name: state, type: ThemeDrawState}
+    - {name: isFocused, type: Boolean}
+- typedef: {name: HIThemeGroupBoxKind, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeGroupBoxKindPrimary, value: 0}
+    - {name: kHIThemeGroupBoxKindSecondary, value: 1}
+- struct:
+    name: HIThemeGroupBoxDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: kind, type: HIThemeGroupBoxKind}
+- struct:
+    name: HIThemeGrabberDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+- typedef: {name: HIThemeHeaderKind, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeHeaderKindWindow, value: 0}
+    - {name: kHIThemeHeaderKindList, value: 1}
+- struct:
+    name: HIThemeHeaderDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: kind, type: HIThemeHeaderKind}
+- struct:
+    name: HIThemePlacardDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+- struct:
+    name: HIThemePopupArrowDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: orientation, type: ThemeArrowOrientation}
+    - {name: size, type: ThemePopupArrowSize}
+- struct:
+    name: HIThemeScrollBarDelimitersDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: arrowType, type: ThemeScrollBarArrowStyle}
+    - {name: pressState, type: ThemeTrackPressState}
+- struct:
+    name: HIThemeSeparatorDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+- typedef: {name: HIThemeTabSize, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeTabSizeNormal, value: 0}
+    - {name: kHIThemeTabSizeSmall, value: 1}
+    - {name: kHIThemeTabSizeMini, value: 3}
+- typedef: {name: HIThemeTabAdornment, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeTabAdornmentNone, value: 0}
+    - {name: kHIThemeTabAdornmentFocus, value: 4}
+- struct:
+    name: HIThemeTabDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: style, type: ThemeTabStyle}
+    - {name: direction, type: ThemeTabDirection}
+    - {name: size, type: HIThemeTabSize}
+    - {name: adornment, type: HIThemeTabAdornment}
+- struct:
+    name: HIThemeTabPaneDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: direction, type: ThemeTabDirection}
+    - {name: size, type: HIThemeTabSize}
+- struct:
+    name: HIThemeMenuDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: menuType, type: ThemeMenuType}
+- struct:
+    name: HIThemeMenuItemDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: itemType, type: ThemeMenuItemType}
+    - {name: state, type: ThemeMenuState}
+- struct:
+    name: HIThemeMenuBarDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeMenuBarState}
+    - {name: attributes, type: UInt32}
+- struct:
+    name: HIThemeMenuTitleDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeMenuState}
+    - {name: attributes, type: UInt32}
+- struct:
+    name: HIThemeTickMarkDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+- struct:
+    name: HIThemeTrackDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: kind, type: ThemeTrackKind}
+    - {name: bounds, type: HIRect}
+    - {name: min, type: SInt32}
+    - {name: max, type: SInt32}
+    - {name: value, type: SInt32}
+    - {name: reserved, type: UInt32}
+    - {name: attributes, type: ThemeTrackAttributes}
+    - {name: enableState, type: ThemeTrackEnableState}
+    - {name: filler1, type: UInt8}
+    - name: trackInfo
+      union:
+      - {name: scrollbar, type: ScrollBarTrackInfo}
+      - {name: slider, type: SliderTrackInfo}
+      - {name: progress, type: ProgressTrackInfo}
+- struct:
+    name: HIScrollBarTrackInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: enableState, type: ThemeTrackEnableState}
+    - {name: pressState, type: ThemeTrackPressState}
+    - {name: viewsize, type: float}
+- struct:
+    name: HIThemeWindowDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: windowType, type: ThemeWindowType}
+    - {name: attributes, type: ThemeWindowAttributes}
+    - {name: titleHeight, type: float}
+    - {name: titleWidth, type: float}
+- struct:
+    name: HIThemeWindowWidgetDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: widgetState, type: ThemeDrawState}
+    - {name: widgetType, type: ThemeTitleBarWidget}
+    - {name: windowState, type: ThemeDrawState}
+    - {name: windowType, type: ThemeWindowType}
+    - {name: attributes, type: ThemeWindowAttributes}
+    - {name: titleHeight, type: float}
+    - {name: titleWidth, type: float}
+- typedef: {name: HIThemeTextHorizontalFlush, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeTextHorizontalFlushLeft, value: 0}
+    - {name: kHIThemeTextHorizontalFlushCenter, value: 1}
+    - {name: kHIThemeTextHorizontalFlushRight, value: 2}
+- typedef: {name: HIThemeTextVerticalFlush, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeTextVerticalFlushTop, value: 0}
+    - {name: kHIThemeTextVerticalFlushCenter, value: 1}
+    - {name: kHIThemeTextVerticalFlushBottom, value: 2}
+- typedef: {name: HIThemeTextBoxOptions, type: OptionBits}
+- enum:
+    values:
+    - {name: kHIThemeTextBoxOptionNone, value: 0}
+    - {name: kHIThemeTextBoxOptionStronglyVertical, value: 2}
+- typedef: {name: HIThemeTextTruncation, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeTextTruncationNone, value: 0}
+    - {name: kHIThemeTextTruncationMiddle, value: 1}
+    - {name: kHIThemeTextTruncationEnd, value: 2}
+- enum:
+    values:
+    - {name: kHIThemeTextInfoVersionZero, value: 0}
+- struct:
+    name: HIThemeTextInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: fontID, type: ThemeFontID}
+    - {name: horizontalFlushness, type: HIThemeTextHorizontalFlush}
+    - {name: verticalFlushness, type: HIThemeTextVerticalFlush}
+    - {name: options, type: HIThemeTextBoxOptions}
+    - {name: truncationPosition, type: HIThemeTextTruncation}
+    - {name: truncationMaxLines, type: UInt32}
+    - {name: truncationHappened, type: Boolean}
+- struct:
+    name: HIThemeBackgroundDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: kind, type: ThemeBackgroundKind}
+- typedef: {name: HIThemeGrowBoxKind, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeGrowBoxKindNormal, value: 0}
+    - {name: kHIThemeGrowBoxKindNone, value: 1}
+- typedef: {name: HIThemeGrowBoxSize, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeGrowBoxSizeNormal, value: 0}
+    - {name: kHIThemeGrowBoxSizeSmall, value: 1}
+- struct:
+    name: HIThemeGrowBoxDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: kind, type: HIThemeGrowBoxKind}
+    - {name: direction, type: ThemeGrowDirection}
+    - {name: size, type: HIThemeGrowBoxSize}
+- struct:
+    name: HIThemeChasingArrowsDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: index, type: UInt32}
+- typedef: {name: HIThemeSplitterAdornment, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeSplitterAdornmentNone, value: 0}
+    - {name: kHIThemeSplitterAdornmentMetal, value: 1}
+- struct:
+    name: HIThemeSplitterDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: adornment, type: HIThemeSplitterAdornment}
+- proto: OSStatus HIThemeDrawButton(const HIRect *inBounds, const HIThemeButtonDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation, HIRect *outLabelRect)
+- proto: OSStatus HIThemeGetButtonShape(const HIRect *inBounds, const HIThemeButtonDrawInfo *inDrawInfo, HIShapeRef *outShape)
+- proto: OSStatus HIThemeGetButtonContentBounds(const HIRect *inBounds, const HIThemeButtonDrawInfo *inDrawInfo, HIRect *outBounds)
+- proto: OSStatus HIThemeGetButtonBackgroundBounds(const HIRect *inBounds, const HIThemeButtonDrawInfo *inDrawInfo, HIRect *outBounds)
+- proto: OSStatus HIThemeDrawChasingArrows(const HIRect *inBounds, const HIThemeChasingArrowsDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawPopupArrow(const HIRect *inBounds, const HIThemePopupArrowDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawMenuBarBackground(const HIRect *inBounds, const HIThemeMenuBarDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawMenuTitle(const HIRect *inMenuBarRect, const HIRect *inTitleRect, const HIThemeMenuTitleDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation, HIRect *outLabelRect)
+- proto: OSStatus HIThemeDrawMenuBackground(const HIRect *inMenuRect, const HIThemeMenuDrawInfo *inMenuDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawMenuItem(const HIRect *inMenuRect, const HIRect *inItemRect, const HIThemeMenuItemDrawInfo *inItemDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation, HIRect *outContentRect)
+- proto: OSStatus HIThemeDrawMenuSeparator(const HIRect *inMenuRect, const HIRect *inItemRect, const HIThemeMenuItemDrawInfo *inItemDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeGetMenuBackgroundShape(const HIRect *inMenuRect, const HIThemeMenuDrawInfo *inMenuDrawInfo, HIShapeRef *outShape)
+- proto: OSStatus HIThemeDrawTabPane(const HIRect *inBounds, const HIThemeTabPaneDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawTab(const HIRect *inBounds, const HIThemeTabDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation, HIRect *outLabelRect)
+- proto: OSStatus HIThemeGetTabPaneDrawShape(const HIRect *inRect, ThemeTabDirection inDirection, HIThemeTabSize inTabSize, HIShapeRef *outShape)
+- proto: OSStatus HIThemeGetTabPaneContentShape(const HIRect *inRect, ThemeTabDirection inDirection, HIThemeTabSize inTabSize, HIShapeRef *outShape)
+- proto: OSStatus HIThemeGetTabDrawShape(const HIRect *inRect, const HIThemeTabDrawInfo *inDrawInfo, HIShapeRef *outShape)
+- proto: OSStatus HIThemeGetTabShape(const HIRect *inRect, const HIThemeTabDrawInfo *inDrawInfo, HIShapeRef *outShape)
+- proto: OSStatus HIThemeGetTextDimensions(CFTypeRef inString, float inWidth, HIThemeTextInfo *inTextInfo, float *outWidth, float *outHeight, float *outBaseline)
+- proto: OSStatus HIThemeDrawTextBox(CFTypeRef inString, const HIRect *inBounds, HIThemeTextInfo *inTextInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawTrack(const HIThemeTrackDrawInfo *inDrawInfo, const HIRect *inGhostRect, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawTrackTickMarks(const HIThemeTrackDrawInfo *inDrawInfo, ItemCount inNumTicks, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawTickMark(const HIRect *inBounds, const HIThemeTickMarkDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeGetTrackThumbShape(const HIThemeTrackDrawInfo *inDrawInfo, HIShapeRef *outThumbShape)
+- proto: Boolean HIThemeHitTestTrack(const HIThemeTrackDrawInfo *inDrawInfo, const HIPoint *inMousePoint, ControlPartCode *outPartHit)
+- proto: OSStatus HIThemeGetTrackBounds(const HIThemeTrackDrawInfo *inDrawInfo, HIRect *outBounds)
+- proto: OSStatus HIThemeGetTrackPartBounds(const HIThemeTrackDrawInfo *inDrawInfo, ControlPartCode inPartCode, HIRect *outPartBounds)
+- proto: OSStatus HIThemeGetTrackParts(const HIThemeTrackDrawInfo *inDrawInfo, UInt32 *outNumberOfParts, UInt32 inMaxParts, ControlPartCode *ioPartsBuffer)
+- proto: OSStatus HIThemeGetTrackDragRect(const HIThemeTrackDrawInfo *inDrawInfo, HIRect *outDragRect)
+- proto: OSStatus HIThemeGetTrackThumbPositionFromOffset(const HIThemeTrackDrawInfo *inDrawInfo, const HIPoint *inThumbOffset, float *outRelativePosition)
+- proto: OSStatus HIThemeGetTrackThumbPositionFromBounds(const HIThemeTrackDrawInfo *inDrawInfo, const HIRect *inThumbBounds, float *outRelativePosition)
+- proto: OSStatus HIThemeGetTrackLiveValue(const HIThemeTrackDrawInfo *inDrawInfo, float inRelativePosition, SInt32 *outValue)
+- proto: OSStatus HIThemeGetScrollBarTrackRect(const HIRect *inBounds, const HIScrollBarTrackInfo *inTrackInfo, Boolean inIsHoriz, HIRect *outTrackBounds)
+- proto: Boolean HIThemeHitTestScrollBarArrows(const HIRect *inScrollBarBounds, const HIScrollBarTrackInfo *inTrackInfo, Boolean inIsHoriz, const HIPoint *inPtHit, HIRect *outTrackBounds, ControlPartCode *outPartCode)
+- proto: OSStatus HIThemeDrawScrollBarDelimiters(const HIRect *inBounds, const HIThemeScrollBarDelimitersDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawWindowFrame(const HIRect *inContRect, const HIThemeWindowDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation, HIRect *outTitleRect)
+- proto: OSStatus HIThemeDrawTitleBarWidget(const HIRect *inContRect, const HIThemeWindowWidgetDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeGetWindowShape(const HIRect *inContRect, const HIThemeWindowDrawInfo *inDrawInfo, WindowRegionCode inWinRegion, HIShapeRef *outShape)
+- proto: Boolean HIThemeGetWindowRegionHit(const HIRect *inContRect, const HIThemeWindowDrawInfo *inDrawInfo, const HIPoint *inPoint, WindowRegionCode *outRegionHit)
+- proto: OSStatus HIThemeDrawFrame(const HIRect *inBounds, const HIThemeFrameDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawGroupBox(const HIRect *inBounds, const HIThemeGroupBoxDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawGenericWell(const HIRect *inBounds, const HIThemeButtonDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawPaneSplitter(const HIRect *inBounds, const HIThemeSplitterDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawGrabber(const HIRect *inBounds, const HIThemeGrabberDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawPlacard(const HIRect *inBounds, const HIThemePlacardDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawHeader(const HIRect *inBounds, const HIThemeHeaderDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawFocusRect(const HIRect *inRect, Boolean inHasFocus, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawSeparator(const HIRect *inBounds, const HIThemeSeparatorDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeApplyBackground(const HIRect *inBounds, const HIThemeBackgroundDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawBackground(const HIRect *inBounds, const HIThemeBackgroundDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeDrawGrowBox(const HIPoint *inOrigin, const HIThemeGrowBoxDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeGetGrowBoxBounds(const HIPoint *inOrigin, const HIThemeGrowBoxDrawInfo *inDrawInfo, HIRect *outBounds)
+- proto: OSStatus HIThemeSetFill(ThemeBrush inBrush, void *inInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeSetStroke(ThemeBrush inBrush, void *inInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeSetTextFill(ThemeTextColor inColor, void *inInfo, CGContextRef inContext, HIThemeOrientation inOrientation)

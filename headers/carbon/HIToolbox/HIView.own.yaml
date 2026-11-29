@@ -1,0 +1,286 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: HIViewRef, type: ControlRef}
+- typedef: {name: HIViewID, type: ControlID}
+- typedef: {name: HIViewPartCode, type: ControlPartCode}
+- typedef: {name: HIViewKind, type: ControlKind}
+- typedef: {name: HIViewImageContentInfo, type: ControlImageContentInfo}
+- typedef: {name: HIViewImageContentType, type: ControlContentType}
+- typedef: {name: HIViewFeatures, type: UInt64}
+- typedef: {name: HIViewZOrderOp, type: UInt32}
+- typedef: {name: HIViewTrackingAreaRef, type: struct OpaqueHIViewTrackingAreaRef *}
+- typedef: {name: HIViewTrackingAreaID, type: UInt64}
+- define: {name: kHIViewClassID, value: "CFSTR(\"com.apple.hiview\")"}
+- enum:
+    values:
+    - {name: kHIViewKindSignatureApple, value: "'appl'"}
+- enum:
+    values:
+    - {name: kHIViewZOrderAbove, value: 1}
+    - {name: kHIViewZOrderBelow, value: 2}
+- enum:
+    values:
+    - {name: kHIViewAttributeSendCommandToUserFocus, value: 1 << 0}
+    - {name: kHIViewAttributeIsFieldEditor, value: 1 << 1}
+    - {name: kHIViewSendCommandToUserFocus, value: 1 << 0}
+- variable: const HIViewID kHIViewWindowContentID
+- variable: const HIViewID kHIViewWindowGrowBoxID
+- variable: const HIViewID kHIViewMenuContentID
+- typedef: {name: HIBindingKind, type: UInt16}
+- enum:
+    values:
+    - {name: kHILayoutBindNone, value: 0}
+    - {name: kHILayoutBindMin, value: 1}
+    - {name: kHILayoutBindMax, value: 2}
+    - {name: kHILayoutBindTop, value: 1}
+    - {name: kHILayoutBindLeft, value: 1}
+    - {name: kHILayoutBindBottom, value: 2}
+    - {name: kHILayoutBindRight, value: 2}
+- struct:
+    name: HISideBinding
+    members:
+    - {name: toView, type: HIViewRef}
+    - {name: kind, type: HIBindingKind}
+    - {name: offset, type: float}
+- struct:
+    name: HIBinding
+    members:
+    - {name: top, type: HISideBinding}
+    - {name: left, type: HISideBinding}
+    - {name: bottom, type: HISideBinding}
+    - {name: right, type: HISideBinding}
+- typedef: {name: HIScaleKind, type: UInt16}
+- enum:
+    values:
+    - {name: kHILayoutScaleAbsolute, value: 0}
+- struct:
+    name: HIAxisScale
+    members:
+    - {name: toView, type: HIViewRef}
+    - {name: kind, type: HIScaleKind}
+    - {name: ratio, type: float}
+- struct:
+    name: HIScaling
+    members:
+    - {name: x, type: HIAxisScale}
+    - {name: y, type: HIAxisScale}
+- typedef: {name: HIPositionKind, type: UInt16}
+- enum:
+    values:
+    - {name: kHILayoutPositionNone, value: 0}
+    - {name: kHILayoutPositionCenter, value: 1}
+    - {name: kHILayoutPositionMin, value: 2}
+    - {name: kHILayoutPositionMax, value: 3}
+    - {name: kHILayoutPositionLeft, value: 2}
+    - {name: kHILayoutPositionRight, value: 3}
+    - {name: kHILayoutPositionTop, value: 2}
+    - {name: kHILayoutPositionBottom, value: 3}
+- struct:
+    name: HIAxisPosition
+    members:
+    - {name: toView, type: HIViewRef}
+    - {name: kind, type: HIPositionKind}
+    - {name: offset, type: float}
+- struct:
+    name: HIPositioning
+    members:
+    - {name: x, type: HIAxisPosition}
+    - {name: y, type: HIAxisPosition}
+- struct:
+    name: HILayoutInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: binding, type: HIBinding}
+    - {name: scale, type: HIScaling}
+    - {name: position, type: HIPositioning}
+- enum:
+    values:
+    - {name: kHILayoutInfoVersionZero, value: 0}
+- proto: HIViewRef HIViewGetRoot(WindowRef inWindow)
+- proto: OSStatus HIViewAddSubview(HIViewRef inParent, HIViewRef inNewChild)
+- proto: OSStatus HIViewRemoveFromSuperview(HIViewRef inView)
+- proto: HIViewRef HIViewGetSuperview(HIViewRef inView)
+- proto: HIViewRef HIViewGetFirstSubview(HIViewRef inView)
+- proto: HIViewRef HIViewGetLastSubview(HIViewRef inView)
+- proto: HIViewRef HIViewGetNextView(HIViewRef inView)
+- proto: HIViewRef HIViewGetPreviousView(HIViewRef inView)
+- proto: CFIndex HIViewCountSubviews(HIViewRef inView)
+- proto: OSStatus HIViewGetIndexedSubview(HIViewRef inView, CFIndex inSubviewIndex, HIViewRef *outSubview)
+- proto: OSStatus HIViewSetZOrder(HIViewRef inView, HIViewZOrderOp inOp, HIViewRef inOther)
+- proto: OSStatus HIViewSetVisible(HIViewRef inView, Boolean inVisible)
+- proto: Boolean HIViewIsVisible(HIViewRef inView)
+- proto: Boolean HIViewIsLatentlyVisible(HIViewRef inView)
+- proto: OSStatus HIViewSetHilite(HIViewRef inView, HIViewPartCode inHilitePart)
+- proto: Boolean HIViewIsActive(HIViewRef inView, Boolean *outIsLatentActive)
+- proto: OSStatus HIViewSetActivated(HIViewRef inView, Boolean inSetActivated)
+- proto: Boolean HIViewIsEnabled(HIViewRef inView, Boolean *outIsLatentEnabled)
+- proto: OSStatus HIViewSetEnabled(HIViewRef inView, Boolean inSetEnabled)
+- proto: Boolean HIViewIsCompositingEnabled(HIViewRef inView)
+- proto: OSStatus HIViewSetText(HIViewRef inView, CFStringRef inText)
+- proto: CFStringRef HIViewCopyText(HIViewRef inView)
+- proto: SInt32 HIViewGetValue(HIViewRef inView)
+- proto: OSStatus HIViewSetValue(HIViewRef inView, SInt32 inValue)
+- proto: SInt32 HIViewGetMinimum(HIViewRef inView)
+- proto: OSStatus HIViewSetMinimum(HIViewRef inView, SInt32 inMinimum)
+- proto: SInt32 HIViewGetMaximum(HIViewRef inView)
+- proto: OSStatus HIViewSetMaximum(HIViewRef inView, SInt32 inMaximum)
+- proto: SInt32 HIViewGetViewSize(HIViewRef inView)
+- proto: OSStatus HIViewSetViewSize(HIViewRef inView, SInt32 inViewSize)
+- proto: Boolean HIViewIsValid(HIViewRef inView)
+- proto: OSStatus HIViewSetID(HIViewRef inView, HIViewID inID)
+- proto: OSStatus HIViewGetID(HIViewRef inView, HIViewID *outID)
+- proto: OSStatus HIViewSetCommandID(HIViewRef inView, UInt32 inCommandID)
+- proto: OSStatus HIViewGetCommandID(HIViewRef inView, UInt32 *outCommandID)
+- proto: OSStatus HIViewGetKind(HIViewRef inView, HIViewKind *outViewKind)
+- proto: OSStatus HIViewGetBounds(HIViewRef inView, HIRect *outRect)
+- proto: OSStatus HIViewGetFrame(HIViewRef inView, HIRect *outRect)
+- proto: OSStatus HIViewSetFrame(HIViewRef inView, const HIRect *inRect)
+- proto: OSStatus HIViewMoveBy(HIViewRef inView, float inDX, float inDY)
+- proto: OSStatus HIViewPlaceInSuperviewAt(HIViewRef inView, float inX, float inY)
+- proto: OSStatus HIViewSetBoundsOrigin(HIViewRef inView, float inX, float inY)
+- proto: OSStatus HIViewReshapeStructure(HIViewRef inView)
+- proto: OSStatus HIViewRegionChanged(HIViewRef inView, HIViewPartCode inRegionCode)
+- proto: OSStatus HIViewCopyShape(HIViewRef inView, HIViewPartCode inPart, HIShapeRef *outShape)
+- proto: OSStatus HIViewGetOptimalBounds(HIViewRef inView, HIRect *outBounds, float *outBaseLineOffset)
+- proto: OSStatus HIViewGetSizeConstraints(HIViewRef inView, HISize *outMinSize, HISize *outMaxSize)
+- proto: OSStatus HIViewGetViewForMouseEvent(HIViewRef inView, EventRef inEvent, HIViewRef *outView)
+- proto: OSStatus HIViewClick(HIViewRef inView, EventRef inEvent)
+- proto: OSStatus HIViewSimulateClick(HIViewRef inView, HIViewPartCode inPartToClick, UInt32 inModifiers, ControlPartCode *outPartClicked)
+- proto: OSStatus HIViewGetPartHit(HIViewRef inView, const HIPoint *inPoint, HIViewPartCode *outPart)
+- proto: OSStatus HIViewGetSubviewHit(HIViewRef inView, const HIPoint *inPoint, Boolean inDeep, HIViewRef *outView)
+- proto: OSStatus HIViewNewTrackingArea(HIViewRef inView, HIShapeRef inShape, HIViewTrackingAreaID inID, HIViewTrackingAreaRef *outRef)
+- proto: OSStatus HIViewChangeTrackingArea(HIViewTrackingAreaRef inArea, HIShapeRef inShape)
+- proto: OSStatus HIViewGetTrackingAreaID(HIViewTrackingAreaRef inArea, HIViewTrackingAreaID *outID)
+- proto: OSStatus HIViewDisposeTrackingArea(HIViewTrackingAreaRef inArea)
+- proto: Boolean HIViewGetNeedsDisplay(HIViewRef inView)
+- proto: OSStatus HIViewSetNeedsDisplay(HIViewRef inView, Boolean inNeedsDisplay)
+- proto: OSStatus HIViewSetNeedsDisplayInRect(HIViewRef inView, const HIRect *inRect, Boolean inNeedsDisplay)
+- proto: OSStatus HIViewSetNeedsDisplayInShape(HIViewRef inView, HIShapeRef inArea, Boolean inNeedsDisplay)
+- proto: OSStatus HIViewSetNeedsDisplayInRegion(HIViewRef inView, RgnHandle inRgn, Boolean inNeedsDisplay)
+- proto: OSStatus HIViewFlashDirtyArea(WindowRef inWindow)
+- proto: OSStatus HIViewRender(HIViewRef inView)
+- proto: OSStatus HIViewSetDrawingEnabled(HIViewRef inView, Boolean inEnabled)
+- proto: Boolean HIViewIsDrawingEnabled(HIViewRef inView)
+- proto: OSStatus HIViewScrollRect(HIViewRef inView, const HIRect *inRect, float inDX, float inDY)
+- proto: OSStatus HIViewConvertPoint(HIPoint *ioPoint, HIViewRef inSourceView, HIViewRef inDestView)
+- proto: OSStatus HIViewConvertRect(HIRect *ioRect, HIViewRef inSourceView, HIViewRef inDestView)
+- proto: OSStatus HIViewConvertRegion(RgnHandle ioRgn, HIViewRef inSourceView, HIViewRef inDestView)
+- proto: OSStatus HIViewCreateOffscreenImage(HIViewRef inView, OptionBits inOptions, HIRect *outFrame, CGImageRef *outImage)
+- proto: OSStatus HIViewDrawCGImage(CGContextRef inContext, const HIRect *inBounds, CGImageRef inImage)
+- proto: OSStatus HIViewAdvanceFocus(HIViewRef inRootForFocus, EventModifiers inModifiers)
+- proto: OSStatus HIViewGetFocusPart(HIViewRef inView, HIViewPartCode *outFocusPart)
+- proto: Boolean HIViewSubtreeContainsFocus(HIViewRef inSubtreeStart)
+- proto: OSStatus HIViewSetNextFocus(HIViewRef inView, HIViewRef inNextFocus)
+- proto: OSStatus HIViewSetFirstSubViewFocus(HIViewRef inParent, HIViewRef inSubView)
+- proto: OSStatus HIViewGetLayoutInfo(HIViewRef inView, HILayoutInfo *outLayoutInfo)
+- proto: OSStatus HIViewSetLayoutInfo(HIViewRef inView, const HILayoutInfo *inLayoutInfo)
+- proto: OSStatus HIViewSuspendLayout(HIViewRef inView)
+- proto: OSStatus HIViewResumeLayout(HIViewRef inView)
+- proto: Boolean HIViewIsLayoutActive(HIViewRef inView)
+- proto: Boolean HIViewIsLayoutLatentlyActive(HIViewRef inView)
+- proto: OSStatus HIViewApplyLayout(HIViewRef inView)
+- proto: OSStatus HIViewFindByID(HIViewRef inStartView, HIViewID inID, HIViewRef *outControl)
+- proto: OSStatus HIViewGetAttributes(HIViewRef inView, OptionBits *outAttrs)
+- proto: OSStatus HIViewChangeAttributes(HIViewRef inView, OptionBits inAttrsToSet, OptionBits inAttrsToClear)
+- proto: OSStatus HIViewGetFeatures(HIViewRef inView, HIViewFeatures *outFeatures)
+- proto: OSStatus HIViewChangeFeatures(HIViewRef inView, HIViewFeatures inFeaturesToSet, HIViewFeatures inFeaturesToClear)
+- proto: EventTargetRef HIViewGetEventTarget(HIViewRef inView)
+- proto: WindowRef HIViewGetWindow(HIViewRef inView)
+- proto: OSStatus HIGrowBoxViewSetTransparent(HIViewRef inGrowBoxView, Boolean inTransparent)
+- proto: Boolean HIGrowBoxViewIsTransparent(HIViewRef inGrowBoxView)
+- enum:
+    values:
+    - {name: kHIScrollViewOptionsVertScroll, value: 1 << 0}
+    - {name: kHIScrollViewOptionsHorizScroll, value: 1 << 1}
+    - {name: kHIScrollViewOptionsAllowGrow, value: 1 << 2}
+    - {name: kHIScrollViewValidOptions, value: 7}
+- typedef: {name: HIScrollViewAction, type: UInt16}
+- enum:
+    values:
+    - {name: kHIScrollViewScrollToTop, value: 1 << 0}
+    - {name: kHIScrollViewScrollToBottom, value: 1 << 1}
+    - {name: kHIScrollViewScrollToLeft, value: 1 << 2}
+    - {name: kHIScrollViewScrollToRight, value: 1 << 3}
+    - {name: kHIScrollViewPageUp, value: 1 << 4}
+    - {name: kHIScrollViewPageDown, value: 1 << 5}
+    - {name: kHIScrollViewPageLeft, value: 1 << 6}
+    - {name: kHIScrollViewPageRight, value: 1 << 7}
+- proto: OSStatus HIScrollViewCreate(OptionBits inOptions, HIViewRef *outView)
+- proto: OSStatus HIScrollViewSetScrollBarAutoHide(HIViewRef inView, Boolean inAutoHide)
+- proto: Boolean HIScrollViewGetScrollBarAutoHide(HIViewRef inView)
+- proto: OSStatus HIScrollViewNavigate(HIViewRef inView, HIScrollViewAction inAction)
+- proto: Boolean HIScrollViewCanNavigate(HIViewRef inView, HIScrollViewAction inAction)
+- proto: OSStatus HIScrollViewSetAllowGrow(HIViewRef inView, Boolean inAllowGrow)
+- proto: Boolean HIScrollViewGetAllowGrow(HIViewRef inView)
+- proto: OSStatus HIImageViewCreate(CGImageRef inImage, HIViewRef *outControl)
+- proto: OSStatus HIImageViewSetOpaque(HIViewRef inView, Boolean inOpaque)
+- proto: Boolean HIImageViewIsOpaque(HIViewRef inView)
+- proto: OSStatus HIImageViewSetAlpha(HIViewRef inView, float inAlpha)
+- proto: float HIImageViewGetAlpha(HIViewRef inView)
+- proto: OSStatus HIImageViewSetScaleToFit(HIViewRef inView, Boolean inScaleToFit)
+- proto: Boolean HIImageViewGetScaleToFit(HIViewRef inView)
+- proto: OSStatus HIImageViewSetImage(HIViewRef inView, CGImageRef inImage)
+- proto: CGImageRef HIImageViewCopyImage(HIViewRef inView)
+- enum:
+    values:
+    - {name: kHIComboBoxNoAttributes, value: 0}
+    - {name: kHIComboBoxAutoCompletionAttribute, value: 1 << 0}
+    - {name: kHIComboBoxAutoDisclosureAttribute, value: 1 << 1}
+    - {name: kHIComboBoxAutoSortAttribute, value: 1 << 2}
+    - {name: kHIComboBoxAutoSizeListAttribute, value: 1 << 3}
+- proto: OSStatus HIComboBoxCreate(const HIRect *boundsRect, CFStringRef text, const ControlFontStyleRec *style, CFArrayRef list, OptionBits inAttributes, HIViewRef *outComboBox)
+- proto: ItemCount HIComboBoxGetItemCount(HIViewRef inComboBox)
+- proto: OSStatus HIComboBoxInsertTextItemAtIndex(HIViewRef inComboBox, CFIndex inIndex, CFStringRef inText)
+- proto: OSStatus HIComboBoxAppendTextItem(HIViewRef inComboBox, CFStringRef inText, CFIndex *outIndex)
+- proto: OSStatus HIComboBoxCopyTextItemAtIndex(HIViewRef inComboBox, CFIndex inIndex, CFStringRef *outString)
+- proto: OSStatus HIComboBoxRemoveItemAtIndex(HIViewRef inComboBox, CFIndex inIndex)
+- proto: OSStatus HIComboBoxChangeAttributes(HIViewRef inComboBox, OptionBits inAttributesToSet, OptionBits inAttributesToClear)
+- proto: OSStatus HIComboBoxGetAttributes(HIViewRef inComboBox, OptionBits *outAttributes)
+- proto: Boolean HIComboBoxIsListVisible(HIViewRef inComboBox)
+- proto: OSStatus HIComboBoxSetListVisible(HIViewRef inComboBox, Boolean inVisible)
+- enum:
+    values:
+    - {name: kHISearchFieldNoAttributes, value: 0}
+    - {name: kHISearchFieldAttributesCancel, value: 1 << 0}
+    - {name: kHISearchFieldAttributesSearchIcon, value: 1 << 1}
+- proto: OSStatus HISearchFieldCreate(const HIRect *inBounds, OptionBits inAttributes, MenuRef inSearchMenu, CFStringRef inDescriptiveText, HIViewRef *outRef)
+- proto: OSStatus HISearchFieldSetSearchMenu(HIViewRef inSearchField, MenuRef inSearchMenu)
+- proto: OSStatus HISearchFieldGetSearchMenu(HIViewRef inSearchField, MenuRef *outSearchMenu)
+- proto: OSStatus HISearchFieldChangeAttributes(HIViewRef inSearchField, OptionBits inAttributesToSet, OptionBits inAttributesToClear)
+- proto: OSStatus HISearchFieldGetAttributes(HIViewRef inSearchField, OptionBits *outAttributes)
+- proto: OSStatus HISearchFieldSetDescriptiveText(HIViewRef inSearchField, CFStringRef inDescription)
+- proto: OSStatus HISearchFieldCopyDescriptiveText(HIViewRef inSearchField, CFStringRef *outDescription)
+- typedef: {name: HISegmentBehavior, type: UInt32}
+- enum:
+    values:
+    - {name: kHISegmentBehaviorMomentary, value: 1}
+    - {name: kHISegmentBehaviorRadio, value: 2}
+    - {name: kHISegmentBehaviorToggles, value: 3}
+    - {name: kHISegmentBehaviorSticky, value: 4}
+- enum:
+    values:
+    - {name: kHISegmentNoAttributes, value: 0}
+    - {name: kHISegmentSendCmdToUserFocus, value: 1 << 0}
+- proto: OSStatus HISegmentedViewCreate(const HIRect *inBounds, HIViewRef *outRef)
+- proto: OSStatus HISegmentedViewSetSegmentCount(HIViewRef inSegmentedView, UInt32 inSegmentCount)
+- proto: UInt32 HISegmentedViewGetSegmentCount(HIViewRef inSegmentedView)
+- proto: OSStatus HISegmentedViewSetSegmentBehavior(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, HISegmentBehavior inBehavior)
+- proto: HISegmentBehavior HISegmentedViewGetSegmentBehavior(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased)
+- proto: OSStatus HISegmentedViewChangeSegmentAttributes(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, OptionBits inAttributesToSet, OptionBits inAttributesToClear)
+- proto: OptionBits HISegmentedViewGetSegmentAttributes(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased)
+- proto: OSStatus HISegmentedViewSetSegmentValue(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, SInt32 inValue)
+- proto: SInt32 HISegmentedViewGetSegmentValue(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased)
+- proto: OSStatus HISegmentedViewSetSegmentEnabled(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, Boolean inEnabled)
+- proto: Boolean HISegmentedViewIsSegmentEnabled(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased)
+- proto: OSStatus HISegmentedViewSetSegmentCommand(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, UInt32 inCommand)
+- proto: UInt32 HISegmentedViewGetSegmentCommand(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased)
+- proto: OSStatus HISegmentedViewSetSegmentLabel(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, CFStringRef inLabel)
+- proto: OSStatus HISegmentedViewCopySegmentLabel(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, CFStringRef *outLabel)
+- proto: OSStatus HISegmentedViewSetSegmentContentWidth(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, Boolean inAutoCalculateWidth, float inWidth)
+- proto: float HISegmentedViewGetSegmentContentWidth(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, Boolean *outAutoCalculated)
+- proto: OSStatus HISegmentedViewSetSegmentImage(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, const HIViewImageContentInfo *inImage)
+- proto: HIViewImageContentType HISegmentedViewGetSegmentImageContentType(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased)
+- proto: OSStatus HISegmentedViewCopySegmentImage(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, HIViewImageContentInfo *ioImage)
+- proto: OSStatus HIMenuGetContentView(MenuRef inMenu, ThemeMenuType inMenuType, HIViewRef *outView)
+- proto: MenuRef HIMenuViewGetMenu(HIViewRef inView)

@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: HIObjectClassRef, type: struct OpaqueHIObjectClassRef *}
+- typedef: {name: HIObjectRef, type: struct OpaqueHIObjectRef *}
+- define: {name: kHIObjectClassID, value: "CFSTR(\"com.apple.hiobject\")"}
+- enum:
+    values:
+    - {name: kEventClassHIObject, value: "'hiob'"}
+    - {name: kEventHIObjectConstruct, value: 1}
+    - {name: kEventHIObjectInitialize, value: 2}
+    - {name: kEventHIObjectDestruct, value: 3}
+    - {name: kEventHIObjectIsEqual, value: 4}
+    - {name: kEventHIObjectPrintDebugInfo, value: 5}
+    - {name: kEventHIObjectEncode, value: 6}
+    - {name: kEventParamHIObjectInstance, value: "'hioi'"}
+- proto: OSStatus HIObjectRegisterSubclass(CFStringRef inClassID, CFStringRef inBaseClassID, OptionBits inOptions, EventHandlerUPP inConstructProc, UInt32 inNumEvents, const EventTypeSpec *inEventList, void *inConstructData, HIObjectClassRef *outClassRef)
+- proto: OSStatus HIObjectUnregisterClass(HIObjectClassRef inClassRef)
+- proto: OSStatus HIObjectCreate(CFStringRef inClassID, EventRef inConstructData, HIObjectRef *outObject)
+- proto: EventTargetRef HIObjectGetEventTarget(HIObjectRef inObject)
+- proto: void HIObjectPrintDebugInfo(HIObjectRef inObject)
+- proto: CFStringRef HIObjectCopyClassID(HIObjectRef inObject)
+- proto: Boolean HIObjectIsOfClass(HIObjectRef inObject, CFStringRef inObjectClassID)
+- proto: void *HIObjectDynamicCast(HIObjectRef inObject, CFStringRef inClassID)
+- proto: OSStatus HIObjectCreateFromBundle(CFBundleRef inBundle, HIObjectRef *outObject)
+- proto: Boolean HIObjectIsAccessibilityIgnored(HIObjectRef inObject)
+- proto: OSStatus HIObjectSetAccessibilityIgnored(HIObjectRef inObject, Boolean inIgnored)
+- proto: OSStatus HIObjectSetAuxiliaryAccessibilityAttribute(HIObjectRef inHIObject, UInt64 inIdentifier, CFStringRef inAttributeName, CFTypeRef inAttributeData)
+- proto: Boolean HIObjectIsArchivingIgnored(HIObjectRef inObject)
+- proto: OSStatus HIObjectSetArchivingIgnored(HIObjectRef inObject, Boolean inIgnored)
+- proto: OSStatus HIObjectCopyCustomArchiveData(HIObjectRef inObject, CFDictionaryRef *outCustomData)
+- proto: OSStatus HIObjectSetCustomArchiveData(HIObjectRef inObject, CFDictionaryRef inCustomData)
+- variable: const CFStringRef kHIObjectCustomDataParameterNamesKey
+- variable: const CFStringRef kHIObjectCustomDataParameterTypesKey
+- variable: const CFStringRef kHIObjectCustomDataParameterValuesKey
+- variable: const CFStringRef kHIObjectCustomDataSuperClassIDKey
+- variable: const CFStringRef kHIObjectCustomDataCDEFProcIDKey
+- variable: const CFStringRef kHIObjectCustomDataClassIDKey

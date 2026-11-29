@@ -21,7 +21,13 @@
 #include <HIToolbox/Dialogs.h>
 #include <HIToolbox/Drag.h>
 #include <HIToolbox/Events.h>
+#include <HIToolbox/HIArchive.h>
 #include <HIToolbox/HIGeometry.h>
+#include <HIToolbox/HIObject.h>
+#include <HIToolbox/HIShape.h>
+#include <HIToolbox/HITheme.h>
+#include <HIToolbox/HIToolbar.h>
+#include <HIToolbox/HIView.h>
 #include <HIToolbox/IBCarbonRuntime.h>
 #include <HIToolbox/Lists.h>
 #include <HIToolbox/MacApplication.h>

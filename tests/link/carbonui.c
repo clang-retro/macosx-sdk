@@ -4,7 +4,8 @@
  * Control Manager, the Dialog Manager, the Scrap Manager and Appearance),
  * so that the program links against the stubs of the Carbon framework.
  * It uses only functions of Mac OS X 10.0, so that it links for each
- * release.
+ * release. The HIView, HIShape and HIToolbar calls of 10.2 are only for
+ * a deployment target of 10.2 or later.
  */
 #include <Carbon/Carbon.h>
 
@@ -69,5 +70,20 @@ int main(void)
 		return 10;
 	if (GetThemeMetric(kThemeMetricScrollBarWidth, &metric) != noErr)
 		return 11;
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
+	{
+		HIRect hr = {{0, 0}, {10, 10}};
+		HIShapeRef shape = HIShapeCreateWithRect(&hr);
+		HIToolbarRef toolbar;
+
+		if (shape == NULL || HIShapeIsEmpty(shape))
+			return 12;
+		CFRelease(shape);
+		if (HIToolbarCreate(CFSTR("org.clang-retro.carbonui"), kHIToolbarNoAttributes,
+		                    &toolbar) != noErr)
+			return 13;
+		CFRelease(toolbar);
+	}
+#endif
 	return events;
 }
