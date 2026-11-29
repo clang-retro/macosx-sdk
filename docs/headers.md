@@ -288,6 +288,11 @@ The panels are `NSPanel` (with the alert panel functions), `NSAlert`,
 has modal sessions, sheets, the services functions and
 `NSAppKitVersionNumber`. `NSNibLoading.h` loads nib files.
 
+For drawing there are `NSBezierPath`, `NSShadow`, `NSGradient` (10.5),
+`NSColorList`, `NSColorSpace` and the AppKit methods of
+`NSAffineTransform`. The other services are `NSWorkspace`, `NSSound`,
+`NSStatusBar`, `NSStatusItem`, `NSHelpManager` and `NSFileWrapper`.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the
@@ -345,7 +350,12 @@ value.
 | `NSAlert` | 108 | `NSColorPanel` | 228 |
 | `NSFontPanel` | 260 | `NSPrinter` | 28 |
 | `NSPrintInfo` | 16 | `NSPrintOperation` | 20 |
-| `NSDrawer` | 56 |  |  |
+| `NSDrawer` | 56 | `NSBezierPath` | 60 |
+| `NSShadow` | 28 | `NSColorList` | 36 |
+| `NSColorSpace` | 28 | `NSSound` | 28 |
+| `NSStatusBar` | 20 | `NSStatusItem` | 28 |
+| `NSHelpManager` | 16 | `NSWorkspace` | 20 |
+| `NSFileWrapper` | 40 | `NSGradient` | 28 |
 
 `NSPrintPanel` and `NSPageLayout` are panels in 10.4 (180 and 164
 bytes). From 10.5 they are subclasses of `NSObject` (52 and 36 bytes).

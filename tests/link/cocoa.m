@@ -95,6 +95,19 @@ SIZE(NSPageLayout, 36);
 SIZE(NSPrintPanel, 180);
 SIZE(NSPageLayout, 164);
 #endif
+SIZE(NSBezierPath, 60);
+SIZE(NSShadow, 28);
+SIZE(NSColorList, 36);
+SIZE(NSColorSpace, 28);
+SIZE(NSSound, 28);
+SIZE(NSStatusBar, 20);
+SIZE(NSStatusItem, 28);
+SIZE(NSHelpManager, 16);
+SIZE(NSWorkspace, 20);
+SIZE(NSFileWrapper, 40);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+SIZE(NSGradient, 28);
+#endif
 
 /* A view with an instance variable of its own, after those of NSView. */
 @interface TestView : NSView <NSTextInput> {
@@ -276,6 +289,30 @@ int main(void) {
       (void)[NSPrintPanel printPanel];
       if (NSAppKitVersionNumber < NSAppKitVersionNumber10_0) fails++;
       [dr release]; [al release];
+    }
+    {
+      /* Paths, shadows, colors, sounds, the status bar and the
+         workspace. */
+      NSBezierPath *bp = [NSBezierPath bezierPathWithOvalInRect:NSMakeRect(0, 0, 8, 8)];
+      NSAffineTransform *at = [NSAffineTransform transform];
+      NSShadow *sh = [[NSShadow alloc] init];
+      NSFileWrapper *fw = [[NSFileWrapper alloc] initRegularFileWithContents:[NSData data]];
+      [bp appendBezierPathWithRect:NSMakeRect(0, 0, 4, 4)];
+      [bp setLineCapStyle:NSRoundLineCapStyle];
+      [at scaleBy:2];
+      [bp transformUsingAffineTransform:at];
+      if ([bp isEmpty] || [bp bounds].size.width != 16 || ![fw isRegularFile]) fails++;
+      [sh setShadowBlurRadius:2];
+      (void)[[NSWorkspace sharedWorkspace] iconForFileType:@"txt"];
+      (void)[NSColorList availableColorLists];
+      (void)[NSColorSpace deviceRGBColorSpace];
+      (void)[NSSound soundNamed:@"Ping"];
+      (void)[[NSStatusBar systemStatusBar] thickness];
+      (void)[NSHelpManager isContextHelpModeActive];
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+      [[[[NSGradient alloc] initWithStartingColor:[NSColor whiteColor] endingColor:[NSColor blackColor]] autorelease] drawInRect:NSMakeRect(0, 0, 8, 8) angle:90];
+#endif
+      [fw release]; [sh release];
     }
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }
