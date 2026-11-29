@@ -458,6 +458,23 @@ int main(void) {
 #endif
       [qv release]; [mv release];
     }
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
+    {
+      /* Accessibility. */
+      id role = [view accessibilityAttributeValue:NSAccessibilityRoleAttribute];
+      if (NSAccessibilityUnignoredAncestor(view) == nil && role == nil) fails++;
+      (void)NSAccessibilityUnignoredChildren([NSArray array]);
+      NSAccessibilityPostNotification(view, NSAccessibilityValueChangedNotification);
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
+      (void)NSAccessibilityRoleDescription(NSAccessibilityButtonRole, nil);
+      (void)NSAccessibilityActionDescription(NSAccessibilityPressAction);
+#endif
+    }
+#endif
+    /* The scripting methods. */
+    (void)[NSApp orderedDocuments];
+    (void)[win isZoomable];
+    (void)[win orderedIndex];
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }
   [win close];
