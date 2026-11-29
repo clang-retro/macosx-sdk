@@ -1,0 +1,393 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: DataBrowserViewStyle, type: OSType}
+- enum:
+    values:
+    - {name: kDataBrowserNoView, value: "0x3F3F3F3F"}
+    - {name: kDataBrowserListView, value: "'lstv'"}
+    - {name: kDataBrowserColumnView, value: "'clmv'"}
+- typedef: {name: DataBrowserSelectionFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserDragSelect, value: "1 << 0"}
+    - {name: kDataBrowserSelectOnlyOne, value: "1 << 1"}
+    - {name: kDataBrowserResetSelection, value: "1 << 2"}
+    - {name: kDataBrowserCmdTogglesSelection, value: "1 << 3"}
+    - {name: kDataBrowserNoDisjointSelection, value: "1 << 4"}
+    - {name: kDataBrowserAlwaysExtendSelection, value: "1 << 5"}
+    - {name: kDataBrowserNeverEmptySelectionSet, value: "1 << 6"}
+- typedef: {name: DataBrowserSortOrder, type: UInt16}
+- enum:
+    values:
+    - {name: kDataBrowserOrderUndefined, value: "0"}
+    - {name: kDataBrowserOrderIncreasing, value: "1"}
+    - {name: kDataBrowserOrderDecreasing, value: "2"}
+- typedef: {name: DataBrowserItemID, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserNoItem, value: "0"}
+- typedef: {name: DataBrowserEditCommand, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserEditMsgUndo, value: "kHICommandUndo"}
+    - {name: kDataBrowserEditMsgRedo, value: "kHICommandRedo"}
+    - {name: kDataBrowserEditMsgCut, value: "kHICommandCut"}
+    - {name: kDataBrowserEditMsgCopy, value: "kHICommandCopy"}
+    - {name: kDataBrowserEditMsgPaste, value: "kHICommandPaste"}
+    - {name: kDataBrowserEditMsgClear, value: "kHICommandClear"}
+    - {name: kDataBrowserEditMsgSelectAll, value: "kHICommandSelectAll"}
+- typedef: {name: DataBrowserItemState, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserItemNoState, value: "0"}
+    - {name: kDataBrowserItemIsSelected, value: "1 << 0"}
+    - {name: kDataBrowserContainerIsOpen, value: "1 << 1"}
+    - {name: kDataBrowserItemIsDragTarget, value: "1 << 2"}
+- define: {name: kDataBrowserItemAnyState, value: "((DataBrowserItemState)0xFFFFFFFF)"}
+- typedef: {name: DataBrowserRevealOptions, type: UInt8}
+- enum:
+    values:
+    - {name: kDataBrowserRevealOnly, value: "0"}
+    - {name: kDataBrowserRevealAndCenterInView, value: "1 << 0"}
+    - {name: kDataBrowserRevealWithoutSelecting, value: "1 << 1"}
+- typedef: {name: DataBrowserSetOption, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserItemsAdd, value: "0"}
+    - {name: kDataBrowserItemsAssign, value: "1"}
+    - {name: kDataBrowserItemsToggle, value: "2"}
+    - {name: kDataBrowserItemsRemove, value: "3"}
+- typedef: {name: DataBrowserSelectionAnchorDirection, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserSelectionAnchorUp, value: "0"}
+    - {name: kDataBrowserSelectionAnchorDown, value: "1"}
+    - {name: kDataBrowserSelectionAnchorLeft, value: "2"}
+    - {name: kDataBrowserSelectionAnchorRight, value: "3"}
+- typedef: {name: DataBrowserItemNotification, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserItemAdded, value: "1"}
+    - {name: kDataBrowserItemRemoved, value: "2"}
+    - {name: kDataBrowserEditStarted, value: "3"}
+    - {name: kDataBrowserEditStopped, value: "4"}
+    - {name: kDataBrowserItemSelected, value: "5"}
+    - {name: kDataBrowserItemDeselected, value: "6"}
+    - {name: kDataBrowserItemDoubleClicked, value: "7"}
+    - {name: kDataBrowserContainerOpened, value: "8"}
+    - {name: kDataBrowserContainerClosing, value: "9"}
+    - {name: kDataBrowserContainerClosed, value: "10"}
+    - {name: kDataBrowserContainerSorting, value: "11"}
+    - {name: kDataBrowserContainerSorted, value: "12"}
+    - {name: kDataBrowserUserStateChanged, value: "13"}
+    - {name: kDataBrowserSelectionSetChanged, value: "14"}
+    - {name: kDataBrowserTargetChanged, value: "15"}
+    - {name: kDataBrowserUserToggledContainer, value: "16"}
+- typedef: {name: DataBrowserPropertyID, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserItemNoProperty, value: "0"}
+    - {name: kDataBrowserItemIsActiveProperty, value: "1"}
+    - {name: kDataBrowserItemIsSelectableProperty, value: "2"}
+    - {name: kDataBrowserItemIsEditableProperty, value: "3"}
+    - {name: kDataBrowserItemIsContainerProperty, value: "4"}
+    - {name: kDataBrowserContainerIsOpenableProperty, value: "5"}
+    - {name: kDataBrowserContainerIsClosableProperty, value: "6"}
+    - {name: kDataBrowserContainerIsSortableProperty, value: "7"}
+    - {name: kDataBrowserItemSelfIdentityProperty, value: "8"}
+    - {name: kDataBrowserContainerAliasIDProperty, value: "9"}
+    - {name: kDataBrowserColumnViewPreviewProperty, value: "10"}
+    - {name: kDataBrowserItemParentContainerProperty, value: "11"}
+- typedef: {name: DataBrowserPropertyType, type: OSType}
+- enum:
+    values:
+    - {name: kDataBrowserCustomType, value: "0x3F3F3F3F"}
+    - {name: kDataBrowserIconType, value: "'icnr'"}
+    - {name: kDataBrowserTextType, value: "'text'"}
+    - {name: kDataBrowserDateTimeType, value: "'date'"}
+    - {name: kDataBrowserSliderType, value: "'sldr'"}
+    - {name: kDataBrowserCheckboxType, value: "'chbx'"}
+    - {name: kDataBrowserProgressBarType, value: "'prog'"}
+    - {name: kDataBrowserRelevanceRankType, value: "'rank'"}
+    - {name: kDataBrowserPopupMenuType, value: "'menu'"}
+    - {name: kDataBrowserIconAndTextType, value: "'ticn'"}
+- typedef: {name: DataBrowserPropertyPart, type: OSType}
+- enum:
+    values:
+    - {name: kDataBrowserPropertyEnclosingPart, value: "0"}
+    - {name: kDataBrowserPropertyContentPart, value: "'----'"}
+    - {name: kDataBrowserPropertyDisclosurePart, value: "'disc'"}
+    - {name: kDataBrowserPropertyTextPart, value: "kDataBrowserTextType"}
+    - {name: kDataBrowserPropertyIconPart, value: "kDataBrowserIconType"}
+    - {name: kDataBrowserPropertySliderPart, value: "kDataBrowserSliderType"}
+    - {name: kDataBrowserPropertyCheckboxPart, value: "kDataBrowserCheckboxType"}
+    - {name: kDataBrowserPropertyProgressBarPart, value: "kDataBrowserProgressBarType"}
+    - {name: kDataBrowserPropertyRelevanceRankPart, value: "kDataBrowserRelevanceRankType"}
+- typedef: {name: DataBrowserPropertyFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserUniversalPropertyFlagsMask, value: "0xFF"}
+    - {name: kDataBrowserPropertyIsMutable, value: "1 << 0"}
+    - {name: kDataBrowserDefaultPropertyFlags, value: "0"}
+    - {name: kDataBrowserUniversalPropertyFlags, value: "0xFF"}
+    - {name: kDataBrowserPropertyIsEditable, value: "1 << 0"}
+    - {name: kDataBrowserPropertyFlagsOffset, value: "8"}
+    - {name: kDataBrowserPropertyFlagsMask, value: "0xFF << 8"}
+    - {name: kDataBrowserCheckboxTriState, value: "1 << 8"}
+    - {name: kDataBrowserDateTimeRelative, value: "1 << 8"}
+    - {name: kDataBrowserDateTimeDateOnly, value: "1 << 9"}
+    - {name: kDataBrowserDateTimeTimeOnly, value: "1 << 10"}
+    - {name: kDataBrowserDateTimeSecondsToo, value: "1 << 11"}
+    - {name: kDataBrowserSliderPlainThumb, value: "0"}
+    - {name: kDataBrowserSliderUpwardThumb, value: "1 << 8"}
+    - {name: kDataBrowserSliderDownwardThumb, value: "2 << 8"}
+    - {name: kDataBrowserDoNotTruncateText, value: "3 << 8"}
+    - {name: kDataBrowserTruncateTextAtEnd, value: "2 << 8"}
+    - {name: kDataBrowserTruncateTextMiddle, value: "0"}
+    - {name: kDataBrowserTruncateTextAtStart, value: "1 << 8"}
+    - {name: kDataBrowserPopupMenuButtonless, value: "1 << 8"}
+    - {name: kDataBrowserRelativeDateTime, value: "1 << 8"}
+    - {name: kDataBrowserViewSpecificFlagsOffset, value: "16"}
+    - {name: kDataBrowserViewSpecificFlagsMask, value: "0xFF << 16"}
+    - {name: kDataBrowserViewSpecificPropertyFlags, value: "0xFF << 16"}
+    - {name: kDataBrowserTableViewSelectionColumn, value: "1 << 16"}
+    - {name: kDataBrowserListViewSelectionColumn, value: "1 << 16"}
+    - {name: kDataBrowserListViewMovableColumn, value: "1 << 17"}
+    - {name: kDataBrowserListViewSortableColumn, value: "1 << 18"}
+    - {name: kDataBrowserListViewTypeSelectColumn, value: "1 << 16"}
+    - {name: kDataBrowserListViewNoGapForIconInHeaderButton, value: "1 << 19"}
+    - {name: kDataBrowserListViewDefaultColumnFlags, value: "(1 << 17) | (1 << 18)"}
+- typedef: {name: DataBrowserMetric, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserMetricCellContentInset, value: "1"}
+    - {name: kDataBrowserMetricIconAndTextGap, value: "2"}
+    - {name: kDataBrowserMetricDisclosureColumnEdgeInset, value: "3"}
+    - {name: kDataBrowserMetricDisclosureTriangleAndContentGap, value: "4"}
+    - {name: kDataBrowserMetricDisclosureColumnPerDepthGap, value: "5"}
+    - {name: kDataBrowserMetricLast, value: "5"}
+- enum:
+    values:
+    - {name: kDataBrowserAttributeNone, value: "0"}
+    - {name: kDataBrowserAttributeColumnViewResizeWindow, value: "1 << 0"}
+    - {name: kDataBrowserAttributeListViewAlternatingRowColors, value: "1 << 1"}
+    - {name: kDataBrowserAttributeListViewDrawColumnDividers, value: "1 << 2"}
+- typedef: {name: DataBrowserTableViewHiliteStyle, type: UInt32}
+- enum:
+    values:
+    - {name: kDataBrowserTableViewMinimalHilite, value: "0"}
+    - {name: kDataBrowserTableViewFillHilite, value: "1"}
+- typedef: {name: DataBrowserTableViewRowIndex, type: UInt32}
+- typedef: {name: DataBrowserTableViewColumnIndex, type: UInt32}
+- typedef: {name: DataBrowserTableViewColumnID, type: DataBrowserPropertyID}
+- typedef: {name: DataBrowserItemDataRef, type: void *}
+- typedef: {name: DataBrowserDragFlags, type: UInt32}
+- typedef: {name: DataBrowserTrackingResult, type: SInt16}
+- enum:
+    values:
+    - {name: kDataBrowserContentHit, value: "1"}
+    - {name: kDataBrowserNothingHit, value: "0"}
+    - {name: kDataBrowserStopTracking, value: "-1"}
+- struct:
+    name: DataBrowserPropertyDesc
+    members:
+    - {name: propertyID, type: DataBrowserPropertyID}
+    - {name: propertyType, type: DataBrowserPropertyType}
+    - {name: propertyFlags, type: DataBrowserPropertyFlags}
+- typedef: {name: DataBrowserTableViewColumnDesc, type: DataBrowserPropertyDesc}
+- enum:
+    values:
+    - {name: kDataBrowserListViewLatestHeaderDesc, value: "0"}
+- struct:
+    name: DataBrowserListViewHeaderDesc
+    members:
+    - {name: version, type: UInt32}
+    - {name: minimumWidth, type: UInt16}
+    - {name: maximumWidth, type: UInt16}
+    - {name: titleOffset, type: SInt16}
+    - {name: titleString, type: CFStringRef}
+    - {name: initialOrder, type: DataBrowserSortOrder}
+    - {name: btnFontStyle, type: ControlFontStyleRec}
+    - {name: btnContentInfo, type: ControlButtonContentInfo}
+- struct:
+    name: DataBrowserListViewColumnDesc
+    members:
+    - {name: propertyDesc, type: DataBrowserTableViewColumnDesc}
+    - {name: headerBtnDesc, type: DataBrowserListViewHeaderDesc}
+- callback: OSStatus DataBrowserItemDataProcPtr(ControlRef browser, DataBrowserItemID item, DataBrowserPropertyID property, DataBrowserItemDataRef itemData, Boolean setValue)
+- callback: Boolean DataBrowserItemCompareProcPtr(ControlRef browser, DataBrowserItemID itemOne, DataBrowserItemID itemTwo, DataBrowserPropertyID sortProperty)
+- callback: void DataBrowserItemNotificationWithItemProcPtr(ControlRef browser, DataBrowserItemID item, DataBrowserItemNotification message, DataBrowserItemDataRef itemData)
+- callback: void DataBrowserItemNotificationProcPtr(ControlRef browser, DataBrowserItemID item, DataBrowserItemNotification message)
+- callback: Boolean DataBrowserAddDragItemProcPtr(ControlRef browser, DragReference theDrag, DataBrowserItemID item, ItemReference *itemRef)
+- callback: Boolean DataBrowserAcceptDragProcPtr(ControlRef browser, DragReference theDrag, DataBrowserItemID item)
+- callback: Boolean DataBrowserReceiveDragProcPtr(ControlRef browser, DragReference theDrag, DataBrowserItemID item)
+- callback: void DataBrowserPostProcessDragProcPtr(ControlRef browser, DragReference theDrag, OSStatus trackDragResult)
+- callback: void DataBrowserGetContextualMenuProcPtr(ControlRef browser, MenuRef *menu, UInt32 *helpType, CFStringRef *helpItemString, AEDesc *selection)
+- callback: void DataBrowserSelectContextualMenuProcPtr(ControlRef browser, MenuRef menu, UInt32 selectionType, SInt16 menuID, MenuItemIndex menuItem)
+- callback: void DataBrowserItemHelpContentProcPtr(ControlRef browser, DataBrowserItemID item, DataBrowserPropertyID property, HMContentRequest inRequest, HMContentProvidedType *outContentProvided, HMHelpContentPtr ioHelpContent)
+- callback: void DataBrowserDrawItemProcPtr(ControlRef browser, DataBrowserItemID item, DataBrowserPropertyID property, DataBrowserItemState itemState, const Rect *theRect, SInt16 gdDepth, Boolean colorDevice)
+- callback: Boolean DataBrowserEditItemProcPtr(ControlRef browser, DataBrowserItemID item, DataBrowserPropertyID property, CFStringRef theString, Rect *maxEditTextRect, Boolean *shrinkToFit)
+- callback: Boolean DataBrowserHitTestProcPtr(ControlRef browser, DataBrowserItemID itemID, DataBrowserPropertyID property, const Rect *theRect, const Rect *mouseRect)
+- callback: DataBrowserTrackingResult DataBrowserTrackingProcPtr(ControlRef browser, DataBrowserItemID itemID, DataBrowserPropertyID property, const Rect *theRect, Point startPt, EventModifiers modifiers)
+- callback: void DataBrowserItemDragRgnProcPtr(ControlRef browser, DataBrowserItemID itemID, DataBrowserPropertyID property, const Rect *theRect, RgnHandle dragRgn)
+- callback: DataBrowserDragFlags DataBrowserItemAcceptDragProcPtr(ControlRef browser, DataBrowserItemID itemID, DataBrowserPropertyID property, const Rect *theRect, DragReference theDrag)
+- callback: Boolean DataBrowserItemReceiveDragProcPtr(ControlRef browser, DataBrowserItemID itemID, DataBrowserPropertyID property, DataBrowserDragFlags dragFlags, DragReference theDrag)
+- callback: void DataBrowserItemProcPtr(DataBrowserItemID item, DataBrowserItemState state, void *clientData)
+- enum:
+    values:
+    - {name: kDataBrowserLatestCallbacks, value: "0"}
+    - {name: kDataBrowserLatestCustomCallbacks, value: "0"}
+- struct:
+    name: DataBrowserCallbacks
+    members:
+    - {name: version, type: UInt32}
+    - name: u
+      union:
+      - name: v1
+        struct:
+        - {name: itemDataCallback, type: DataBrowserItemDataUPP}
+        - {name: itemCompareCallback, type: DataBrowserItemCompareUPP}
+        - {name: itemNotificationCallback, type: DataBrowserItemNotificationUPP}
+        - {name: addDragItemCallback, type: DataBrowserAddDragItemUPP}
+        - {name: acceptDragCallback, type: DataBrowserAcceptDragUPP}
+        - {name: receiveDragCallback, type: DataBrowserReceiveDragUPP}
+        - {name: postProcessDragCallback, type: DataBrowserPostProcessDragUPP}
+        - {name: itemHelpContentCallback, type: DataBrowserItemHelpContentUPP}
+        - {name: getContextualMenuCallback, type: DataBrowserGetContextualMenuUPP}
+        - {name: selectContextualMenuCallback, type: DataBrowserSelectContextualMenuUPP}
+- struct:
+    name: DataBrowserCustomCallbacks
+    members:
+    - {name: version, type: UInt32}
+    - name: u
+      union:
+      - name: v1
+        struct:
+        - {name: drawItemCallback, type: DataBrowserDrawItemUPP}
+        - {name: editTextCallback, type: DataBrowserEditItemUPP}
+        - {name: hitTestCallback, type: DataBrowserHitTestUPP}
+        - {name: trackingCallback, type: DataBrowserTrackingUPP}
+        - {name: dragRegionCallback, type: DataBrowserItemDragRgnUPP}
+        - {name: acceptDragCallback, type: DataBrowserItemAcceptDragUPP}
+        - {name: receiveDragCallback, type: DataBrowserItemReceiveDragUPP}
+- proto: OSStatus CreateDataBrowserControl(WindowRef window, const Rect *boundsRect, DataBrowserViewStyle style, ControlRef *outControl)
+- proto: OSStatus GetDataBrowserViewStyle(ControlRef browser, DataBrowserViewStyle *style)
+- proto: OSStatus SetDataBrowserViewStyle(ControlRef browser, DataBrowserViewStyle style)
+- proto: OSStatus DataBrowserChangeAttributes(ControlRef inDataBrowser, OptionBits inAttributesToSet, OptionBits inAttributesToClear)
+- proto: OSStatus DataBrowserGetAttributes(ControlRef inDataBrowser, OptionBits *outAttributes)
+- proto: OSStatus DataBrowserSetMetric(ControlRef inDataBrowser, DataBrowserMetric inMetric, Boolean inUseDefaultValue, float inValue)
+- proto: OSStatus DataBrowserGetMetric(ControlRef inDataBrowser, DataBrowserMetric inMetric, Boolean *outUsingDefaultValue, float *outValue)
+- proto: OSStatus AddDataBrowserItems(ControlRef browser, DataBrowserItemID container, UInt32 numItems, const DataBrowserItemID *items, DataBrowserPropertyID preSortProperty)
+- proto: OSStatus RemoveDataBrowserItems(ControlRef browser, DataBrowserItemID container, UInt32 numItems, const DataBrowserItemID *items, DataBrowserPropertyID preSortProperty)
+- proto: OSStatus UpdateDataBrowserItems(ControlRef browser, DataBrowserItemID container, UInt32 numItems, const DataBrowserItemID *items, DataBrowserPropertyID preSortProperty, DataBrowserPropertyID propertyID)
+- proto: Boolean EnableDataBrowserEditCommand(ControlRef browser, DataBrowserEditCommand command)
+- proto: OSStatus ExecuteDataBrowserEditCommand(ControlRef browser, DataBrowserEditCommand command)
+- proto: OSStatus GetDataBrowserSelectionAnchor(ControlRef browser, DataBrowserItemID *first, DataBrowserItemID *last)
+- proto: OSStatus MoveDataBrowserSelectionAnchor(ControlRef browser, DataBrowserSelectionAnchorDirection direction, Boolean extendSelection)
+- proto: OSStatus OpenDataBrowserContainer(ControlRef browser, DataBrowserItemID container)
+- proto: OSStatus CloseDataBrowserContainer(ControlRef browser, DataBrowserItemID container)
+- proto: OSStatus SortDataBrowserContainer(ControlRef browser, DataBrowserItemID container, Boolean sortChildren)
+- proto: OSStatus GetDataBrowserItems(ControlRef browser, DataBrowserItemID container, Boolean recurse, DataBrowserItemState state, Handle items)
+- proto: OSStatus GetDataBrowserItemCount(ControlRef browser, DataBrowserItemID container, Boolean recurse, DataBrowserItemState state, UInt32 *numItems)
+- proto: OSStatus ForEachDataBrowserItem(ControlRef browser, DataBrowserItemID container, Boolean recurse, DataBrowserItemState state, DataBrowserItemUPP callback, void *clientData)
+- proto: Boolean IsDataBrowserItemSelected(ControlRef browser, DataBrowserItemID item)
+- proto: OSStatus GetDataBrowserItemState(ControlRef browser, DataBrowserItemID item, DataBrowserItemState *state)
+- proto: OSStatus RevealDataBrowserItem(ControlRef browser, DataBrowserItemID item, DataBrowserPropertyID propertyID, DataBrowserRevealOptions options)
+- proto: OSStatus SetDataBrowserSelectedItems(ControlRef browser, UInt32 numItems, const DataBrowserItemID *items, DataBrowserSetOption operation)
+- proto: OSStatus SetDataBrowserUserState(ControlRef browser, CFDataRef stateInfo)
+- proto: OSStatus GetDataBrowserUserState(ControlRef browser, CFDataRef *stateInfo)
+- proto: OSStatus SetDataBrowserActiveItems(ControlRef browser, Boolean active)
+- proto: OSStatus GetDataBrowserActiveItems(ControlRef browser, Boolean *active)
+- proto: OSStatus SetDataBrowserScrollBarInset(ControlRef browser, Rect *insetRect)
+- proto: OSStatus GetDataBrowserScrollBarInset(ControlRef browser, Rect *insetRect)
+- proto: OSStatus SetDataBrowserTarget(ControlRef browser, DataBrowserItemID target)
+- proto: OSStatus GetDataBrowserTarget(ControlRef browser, DataBrowserItemID *target)
+- proto: OSStatus SetDataBrowserSortOrder(ControlRef browser, DataBrowserSortOrder order)
+- proto: OSStatus GetDataBrowserSortOrder(ControlRef browser, DataBrowserSortOrder *order)
+- proto: OSStatus SetDataBrowserScrollPosition(ControlRef browser, UInt32 top, UInt32 left)
+- proto: OSStatus GetDataBrowserScrollPosition(ControlRef browser, UInt32 *top, UInt32 *left)
+- proto: OSStatus SetDataBrowserHasScrollBars(ControlRef browser, Boolean horiz, Boolean vert)
+- proto: OSStatus GetDataBrowserHasScrollBars(ControlRef browser, Boolean *horiz, Boolean *vert)
+- proto: OSStatus SetDataBrowserSortProperty(ControlRef browser, DataBrowserPropertyID property)
+- proto: OSStatus GetDataBrowserSortProperty(ControlRef browser, DataBrowserPropertyID *property)
+- proto: OSStatus SetDataBrowserSelectionFlags(ControlRef browser, DataBrowserSelectionFlags selectionFlags)
+- proto: OSStatus GetDataBrowserSelectionFlags(ControlRef browser, DataBrowserSelectionFlags *selectionFlags)
+- proto: OSStatus SetDataBrowserPropertyFlags(ControlRef browser, DataBrowserPropertyID property, DataBrowserPropertyFlags flags)
+- proto: OSStatus GetDataBrowserPropertyFlags(ControlRef browser, DataBrowserPropertyID property, DataBrowserPropertyFlags *flags)
+- proto: OSStatus SetDataBrowserEditItem(ControlRef browser, DataBrowserItemID item, DataBrowserPropertyID property)
+- proto: OSStatus GetDataBrowserEditItem(ControlRef browser, DataBrowserItemID *item, DataBrowserPropertyID *property)
+- proto: OSStatus SetDataBrowserTableViewHiliteStyle(ControlRef browser, DataBrowserTableViewHiliteStyle hiliteStyle)
+- proto: OSStatus GetDataBrowserTableViewHiliteStyle(ControlRef browser, DataBrowserTableViewHiliteStyle *hiliteStyle)
+- proto: OSStatus SetDataBrowserTableViewRowHeight(ControlRef browser, UInt16 height)
+- proto: OSStatus GetDataBrowserTableViewRowHeight(ControlRef browser, UInt16 *height)
+- proto: OSStatus SetDataBrowserTableViewColumnWidth(ControlRef browser, UInt16 width)
+- proto: OSStatus GetDataBrowserTableViewColumnWidth(ControlRef browser, UInt16 *width)
+- proto: OSStatus SetDataBrowserTableViewItemRowHeight(ControlRef browser, DataBrowserItemID item, UInt16 height)
+- proto: OSStatus GetDataBrowserTableViewItemRowHeight(ControlRef browser, DataBrowserItemID item, UInt16 *height)
+- proto: OSStatus SetDataBrowserTableViewNamedColumnWidth(ControlRef browser, DataBrowserTableViewColumnID column, UInt16 width)
+- proto: OSStatus GetDataBrowserTableViewNamedColumnWidth(ControlRef browser, DataBrowserTableViewColumnID column, UInt16 *width)
+- proto: OSStatus SetDataBrowserTableViewGeometry(ControlRef browser, Boolean variableWidthColumns, Boolean variableHeightRows)
+- proto: OSStatus GetDataBrowserTableViewGeometry(ControlRef browser, Boolean *variableWidthColumns, Boolean *variableHeightRows)
+- proto: OSStatus SetDataBrowserTableViewItemRow(ControlRef browser, DataBrowserItemID item, DataBrowserTableViewRowIndex row)
+- proto: OSStatus GetDataBrowserTableViewItemRow(ControlRef browser, DataBrowserItemID item, DataBrowserTableViewRowIndex *row)
+- proto: OSStatus SetDataBrowserTableViewColumnPosition(ControlRef browser, DataBrowserTableViewColumnID column, DataBrowserTableViewColumnIndex position)
+- proto: OSStatus GetDataBrowserTableViewColumnPosition(ControlRef browser, DataBrowserTableViewColumnID column, DataBrowserTableViewColumnIndex *position)
+- proto: OSStatus SetDataBrowserListViewHeaderBtnHeight(ControlRef browser, UInt16 height)
+- proto: OSStatus GetDataBrowserListViewHeaderBtnHeight(ControlRef browser, UInt16 *height)
+- proto: OSStatus SetDataBrowserListViewUsePlainBackground(ControlRef browser, Boolean usePlainBackground)
+- proto: OSStatus GetDataBrowserListViewUsePlainBackground(ControlRef browser, Boolean *usePlainBackground)
+- proto: OSStatus SetDataBrowserListViewDisclosureColumn(ControlRef browser, DataBrowserTableViewColumnID column, Boolean expandableRows)
+- proto: OSStatus GetDataBrowserListViewDisclosureColumn(ControlRef browser, DataBrowserTableViewColumnID *column, Boolean *expandableRows)
+- proto: OSStatus SetDataBrowserListViewHeaderDesc(ControlRef browser, DataBrowserTableViewColumnID column, DataBrowserListViewHeaderDesc *desc)
+- proto: OSStatus GetDataBrowserListViewHeaderDesc(ControlRef browser, DataBrowserTableViewColumnID column, DataBrowserListViewHeaderDesc *desc)
+- proto: OSStatus SetDataBrowserColumnViewDisplayType(ControlRef browser, DataBrowserPropertyType propertyType)
+- proto: OSStatus GetDataBrowserColumnViewDisplayType(ControlRef browser, DataBrowserPropertyType *propertyType)
+- proto: OSStatus SetDataBrowserCallbacks(ControlRef browser, const DataBrowserCallbacks *callbacks)
+- proto: OSStatus GetDataBrowserCallbacks(ControlRef browser, DataBrowserCallbacks *callbacks)
+- proto: OSStatus SetDataBrowserCustomCallbacks(ControlRef browser, const DataBrowserCustomCallbacks *callbacks)
+- proto: OSStatus GetDataBrowserCustomCallbacks(ControlRef browser, DataBrowserCustomCallbacks *callbacks)
+- proto: OSStatus SetDataBrowserEditText(ControlRef browser, CFStringRef text)
+- proto: OSStatus CopyDataBrowserEditText(ControlRef browser, CFStringRef *text)
+- proto: OSStatus GetDataBrowserEditText(ControlRef browser, CFMutableStringRef text)
+- proto: OSStatus GetDataBrowserItemPartBounds(ControlRef browser, DataBrowserItemID item, DataBrowserPropertyID property, DataBrowserPropertyPart part, Rect *bounds)
+- proto: OSStatus InitDataBrowserCallbacks(DataBrowserCallbacks *callbacks)
+- proto: OSStatus InitDataBrowserCustomCallbacks(DataBrowserCustomCallbacks *callbacks)
+- proto: OSStatus RemoveDataBrowserTableViewColumn(ControlRef browser, DataBrowserTableViewColumnID column)
+- proto: OSStatus GetDataBrowserTableViewColumnCount(ControlRef browser, UInt32 *numColumns)
+- proto: OSStatus GetDataBrowserTableViewItemID(ControlRef browser, DataBrowserTableViewRowIndex row, DataBrowserItemID *item)
+- proto: OSStatus GetDataBrowserTableViewColumnProperty(ControlRef browser, DataBrowserTableViewColumnIndex column, DataBrowserTableViewColumnID *property)
+- proto: OSStatus AutoSizeDataBrowserListViewColumns(ControlRef browser)
+- proto: OSStatus AddDataBrowserListViewColumn(ControlRef browser, DataBrowserListViewColumnDesc *columnDesc, DataBrowserTableViewColumnIndex position)
+- proto: OSStatus GetDataBrowserColumnViewPath(ControlRef browser, Handle path)
+- proto: OSStatus GetDataBrowserColumnViewPathLength(ControlRef browser, UInt32 *pathLength)
+- proto: OSStatus SetDataBrowserColumnViewPath(ControlRef browser, UInt32 length, const DataBrowserItemID *path)
+- proto: OSStatus SetDataBrowserItemDataIcon(DataBrowserItemDataRef itemData, IconRef theData)
+- proto: OSStatus GetDataBrowserItemDataIcon(DataBrowserItemDataRef itemData, IconRef *theData)
+- proto: OSStatus SetDataBrowserItemDataText(DataBrowserItemDataRef itemData, CFStringRef theData)
+- proto: OSStatus GetDataBrowserItemDataText(DataBrowserItemDataRef itemData, CFStringRef *theData)
+- proto: OSStatus SetDataBrowserItemDataValue(DataBrowserItemDataRef itemData, SInt32 theData)
+- proto: OSStatus GetDataBrowserItemDataValue(DataBrowserItemDataRef itemData, SInt32 *theData)
+- proto: OSStatus SetDataBrowserItemDataMinimum(DataBrowserItemDataRef itemData, SInt32 theData)
+- proto: OSStatus GetDataBrowserItemDataMinimum(DataBrowserItemDataRef itemData, SInt32 *theData)
+- proto: OSStatus SetDataBrowserItemDataMaximum(DataBrowserItemDataRef itemData, SInt32 theData)
+- proto: OSStatus GetDataBrowserItemDataMaximum(DataBrowserItemDataRef itemData, SInt32 *theData)
+- proto: OSStatus SetDataBrowserItemDataBooleanValue(DataBrowserItemDataRef itemData, Boolean theData)
+- proto: OSStatus GetDataBrowserItemDataBooleanValue(DataBrowserItemDataRef itemData, Boolean *theData)
+- proto: OSStatus SetDataBrowserItemDataMenuRef(DataBrowserItemDataRef itemData, MenuRef theData)
+- proto: OSStatus GetDataBrowserItemDataMenuRef(DataBrowserItemDataRef itemData, MenuRef *theData)
+- proto: OSStatus SetDataBrowserItemDataRGBColor(DataBrowserItemDataRef itemData, const RGBColor *theData)
+- proto: OSStatus GetDataBrowserItemDataRGBColor(DataBrowserItemDataRef itemData, RGBColor *theData)
+- proto: OSStatus SetDataBrowserItemDataDrawState(DataBrowserItemDataRef itemData, ThemeDrawState theData)
+- proto: OSStatus GetDataBrowserItemDataDrawState(DataBrowserItemDataRef itemData, ThemeDrawState *theData)
+- proto: OSStatus SetDataBrowserItemDataButtonValue(DataBrowserItemDataRef itemData, ThemeButtonValue theData)
+- proto: OSStatus GetDataBrowserItemDataButtonValue(DataBrowserItemDataRef itemData, ThemeButtonValue *theData)
+- proto: OSStatus SetDataBrowserItemDataIconTransform(DataBrowserItemDataRef itemData, IconTransformType theData)
+- proto: OSStatus GetDataBrowserItemDataIconTransform(DataBrowserItemDataRef itemData, IconTransformType *theData)
+- proto: OSStatus SetDataBrowserItemDataDateTime(DataBrowserItemDataRef itemData, long theData)
+- proto: OSStatus GetDataBrowserItemDataDateTime(DataBrowserItemDataRef itemData, long *theData)
+- proto: OSStatus SetDataBrowserItemDataLongDateTime(DataBrowserItemDataRef itemData, const LongDateTime *theData)
+- proto: OSStatus GetDataBrowserItemDataLongDateTime(DataBrowserItemDataRef itemData, LongDateTime *theData)
+- proto: OSStatus SetDataBrowserItemDataItemID(DataBrowserItemDataRef itemData, DataBrowserItemID theData)
+- proto: OSStatus GetDataBrowserItemDataItemID(DataBrowserItemDataRef itemData, DataBrowserItemID *theData)
+- proto: OSStatus GetDataBrowserItemDataProperty(DataBrowserItemDataRef itemData, DataBrowserPropertyID *theData)

@@ -18,6 +18,7 @@
 #include <HIToolbox/ContextualMenu.h>
 #include <HIToolbox/ControlDefinitions.h>
 #include <HIToolbox/Controls.h>
+#include <HIToolbox/DataBrowser.h>
 #include <HIToolbox/Dialogs.h>
 #include <HIToolbox/Drag.h>
 #include <HIToolbox/Events.h>
@@ -32,6 +33,7 @@
 #include <HIToolbox/Lists.h>
 #include <HIToolbox/MacApplication.h>
 #include <HIToolbox/MacHelp.h>
+#include <HIToolbox/MacTextEditor.h>
 #include <HIToolbox/MacWindows.h>
 #include <HIToolbox/Menus.h>
 #include <HIToolbox/Notification.h>
