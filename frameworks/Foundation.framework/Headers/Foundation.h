@@ -28,3 +28,11 @@
 #import <Foundation/NSData.h>
 #import <Foundation/NSDate.h>
 #import <Foundation/NSException.h>
+#import <Foundation/NSGeometry.h>
+#import <Foundation/NSMethodSignature.h>
+#import <Foundation/NSInvocation.h>
+#import <Foundation/NSProcessInfo.h>
+#import <Foundation/NSNotification.h>
+#import <Foundation/NSAttributedString.h>
+#import <Foundation/NSRunLoop.h>
+#import <Foundation/NSPathUtilities.h>

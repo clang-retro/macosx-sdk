@@ -39,6 +39,11 @@ for release in "$@"; do
   for arch in $arches; do
     build "$arch" "$release" hello "$here/link/hello.c"
     build "$arch" "$release" objc "$here/link/objc.m" -framework Foundation -lobjc
+    case $release in
+    10.4|10.5)
+      build "$arch" "$release" cocoa "$here/link/cocoa.m" -framework Cocoa -framework ApplicationServices \
+        -framework OpenGL -framework GLUT -lobjc ;;
+    esac
   done
 done
 [ "$fails" = 0 ] || { echo "$fails failed"; exit 1; }

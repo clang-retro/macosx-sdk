@@ -1,0 +1,136 @@
+/*
+ * NSView.h: the rectangles of a window that draw and take events.
+ * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Application Kit documentation.
+ */
+#import <AppKit/NSResponder.h>
+#import <AppKit/NSGraphics.h>
+#import <Foundation/NSGeometry.h>
+
+@class NSWindow, NSImage, NSPasteboard, NSEvent, NSArray, NSCursor;
+
+/* The flags of -setAutoresizingMask:. */
+enum {
+	NSViewNotSizable = 0,
+	NSViewMinXMargin = 1,
+	NSViewWidthSizable = 2,
+	NSViewMaxXMargin = 4,
+	NSViewMinYMargin = 8,
+	NSViewHeightSizable = 16,
+	NSViewMaxYMargin = 32
+};
+
+/* The kinds of borders of the views that have one. */
+typedef enum _NSBorderType {
+	NSNoBorder = 0,
+	NSLineBorder = 1,
+	NSBezelBorder = 2,
+	NSGrooveBorder = 3
+} NSBorderType;
+
+typedef int NSTrackingRectTag;
+typedef int NSToolTipTag;
+
+/* A view. */
+@interface NSView : NSResponder {
+@private
+	void *_retro_NSView_reserved[18];
+}
+- (id)initWithFrame:(NSRect)frameRect;
+- (NSWindow *)window;
+- (NSView *)superview;
+- (NSArray *)subviews;
+- (BOOL)isDescendantOf:(NSView *)aView;
+- (NSView *)ancestorSharedWithView:(NSView *)aView;
+- (NSView *)opaqueAncestor;
+- (BOOL)isHidden AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+- (void)setHidden:(BOOL)flag AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+- (void)addSubview:(NSView *)aView;
+- (void)addSubview:(NSView *)aView positioned:(NSWindowOrderingMode)place relativeTo:(NSView *)otherView;
+- (void)viewWillMoveToWindow:(NSWindow *)newWindow;
+- (void)viewDidMoveToWindow;
+- (void)viewWillMoveToSuperview:(NSView *)newSuperview;
+- (void)viewDidMoveToSuperview;
+- (void)didAddSubview:(NSView *)subview;
+- (void)willRemoveSubview:(NSView *)subview;
+- (void)removeFromSuperview;
+- (void)replaceSubview:(NSView *)oldView with:(NSView *)newView;
+- (void)removeFromSuperviewWithoutNeedingDisplay;
+- (void)setPostsFrameChangedNotifications:(BOOL)flag;
+- (BOOL)postsFrameChangedNotifications;
+- (void)resizeSubviewsWithOldSize:(NSSize)oldSize;
+- (void)resizeWithOldSuperviewSize:(NSSize)oldSize;
+- (void)setAutoresizesSubviews:(BOOL)flag;
+- (BOOL)autoresizesSubviews;
+- (void)setAutoresizingMask:(unsigned int)mask;
+- (unsigned int)autoresizingMask;
+- (void)setFrameOrigin:(NSPoint)newOrigin;
+- (void)setFrameSize:(NSSize)newSize;
+- (void)setFrame:(NSRect)frameRect;
+- (NSRect)frame;
+- (void)setBoundsOrigin:(NSPoint)newOrigin;
+- (void)setBoundsSize:(NSSize)newSize;
+- (void)setBounds:(NSRect)aRect;
+- (NSRect)bounds;
+- (BOOL)isFlipped;
+- (BOOL)isRotatedFromBase;
+- (BOOL)isRotatedOrScaledFromBase;
+- (BOOL)isOpaque;
+- (NSPoint)convertPoint:(NSPoint)aPoint fromView:(NSView *)aView;
+- (NSPoint)convertPoint:(NSPoint)aPoint toView:(NSView *)aView;
+- (NSSize)convertSize:(NSSize)aSize fromView:(NSView *)aView;
+- (NSSize)convertSize:(NSSize)aSize toView:(NSView *)aView;
+- (NSRect)convertRect:(NSRect)aRect fromView:(NSView *)aView;
+- (NSRect)convertRect:(NSRect)aRect toView:(NSView *)aView;
+- (NSRect)centerScanRect:(NSRect)aRect;
+- (BOOL)canDraw;
+- (void)setNeedsDisplay:(BOOL)flag;
+- (void)setNeedsDisplayInRect:(NSRect)invalidRect;
+- (BOOL)needsDisplay;
+- (void)lockFocus;
+- (void)unlockFocus;
+- (BOOL)lockFocusIfCanDraw;
++ (NSView *)focusView;
+- (NSRect)visibleRect;
+- (void)display;
+- (void)displayIfNeeded;
+- (void)displayRect:(NSRect)rect;
+- (void)displayIfNeededInRect:(NSRect)rect;
+- (void)drawRect:(NSRect)rect;
+- (void)viewWillDraw AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (int)gState;
+- (void)allocateGState;
+- (void)releaseGState;
+- (void)setUpGState;
+- (void)renewGState;
+- (void)scrollPoint:(NSPoint)aPoint;
+- (BOOL)scrollRectToVisible:(NSRect)aRect;
+- (BOOL)autoscroll:(NSEvent *)theEvent;
+- (void)scrollRect:(NSRect)aRect by:(NSSize)delta;
+- (NSView *)hitTest:(NSPoint)aPoint;
+- (BOOL)mouse:(NSPoint)aPoint inRect:(NSRect)aRect;
+- (id)viewWithTag:(int)aTag;
+- (int)tag;
+- (BOOL)performKeyEquivalent:(NSEvent *)theEvent;
+- (BOOL)acceptsFirstMouse:(NSEvent *)theEvent;
+- (BOOL)shouldDelayWindowOrderingForEvent:(NSEvent *)theEvent;
+- (BOOL)needsPanelToBecomeKey;
+- (BOOL)mouseDownCanMoveWindow;
+- (void)addCursorRect:(NSRect)aRect cursor:(NSCursor *)anObj;
+- (void)removeCursorRect:(NSRect)aRect cursor:(NSCursor *)anObj;
+- (void)discardCursorRects;
+- (void)resetCursorRects;
+- (NSTrackingRectTag)addTrackingRect:(NSRect)aRect owner:(id)anObject userData:(void *)data assumeInside:(BOOL)flag;
+- (void)removeTrackingRect:(NSTrackingRectTag)tag;
+- (void)setToolTip:(NSString *)string;
+- (NSString *)toolTip;
+@end
+
+/* Drags that start in a view. */
+@interface NSView (NSDrag)
+- (void)dragImage:(NSImage *)anImage at:(NSPoint)viewLocation offset:(NSSize)initialOffset event:(NSEvent *)event
+       pasteboard:(NSPasteboard *)pboard source:(id)sourceObj slideBack:(BOOL)slideFlag;
+- (void)registerForDraggedTypes:(NSArray *)newTypes;
+- (void)unregisterDraggedTypes;
+- (BOOL)dragFile:(NSString *)filename fromRect:(NSRect)rect slideBack:(BOOL)aFlag event:(NSEvent *)event;
+@end

@@ -7207,6 +7207,10 @@ sub-library libvMisc
 sub-library libBLAS
 sub-library libLAPACK
 sub-library libvDSP
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvMisc.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libBLAS.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libLAPACK.dylib
+reexport /System/Library/Frameworks/Accelerate.framework/Versions/A/Frameworks/vecLib.framework/Versions/A/libvDSP.dylib
 end
 library /System/Library/Frameworks/AddressBook.framework/Versions/A/AddressBook
 note derived: PowerPC interface of this release, Intel names of the next release
@@ -33206,6 +33210,8 @@ compatibility-version 1.0.0
 twolevel yes
 sub-library libGLU
 sub-library libGL
+reexport /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLU.dylib
+reexport /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGL.dylib
 T _CGLBackDispatch
 T _CGLChoosePixelFormat
 T _CGLClearDrawable

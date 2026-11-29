@@ -25,12 +25,15 @@ for release in "$@"; do
   mkdir -p "$root/usr"
   cp -R "$here/include" "$root/usr/include"
   # The headers of each framework go to Versions/Current/Headers, with a
-  # Headers link at the top of the framework, as on Mac OS X.
-  for fw in "$here"/frameworks/*.framework; do
-    name=$(basename "$fw")
-    dest=$root/System/Library/Frameworks/$name
+  # Headers link at the top of the framework, as on Mac OS X. The
+  # frameworks in an umbrella framework (frameworks/A.framework/
+  # Frameworks/B.framework) go in its Frameworks folder.
+  (cd "$here/frameworks" && find . -type d -name Headers | sort) | while read -r h; do
+    fw=${h#./}
+    fw=${fw%/Headers}
+    dest=$root/System/Library/Frameworks/$fw
     [ -d "$dest/Versions/Current/" ] || continue
-    cp -R "$fw/Headers" "$dest/Versions/Current/Headers"
+    cp -R "$here/frameworks/$fw/Headers" "$dest/Versions/Current/Headers"
     ln -sf Versions/Current/Headers "$dest/Headers"
   done
   # The licenses go with the sysroot.

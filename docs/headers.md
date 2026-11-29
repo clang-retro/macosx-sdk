@@ -88,3 +88,103 @@ with a `jmp_buf`. Foundation reads the exception from the word after the
 Foundation of 10.0 to 10.4 uses `unsigned int` for counts and indexes.
 `NSInteger` and `NSUInteger` (from 10.5) are `int` and `unsigned int` on
 all releases.
+
+The Foundation headers also have `NSGeometry`, `NSMethodSignature`,
+`NSInvocation`, `NSProcessInfo`, `NSNotification`, `NSRunLoop`,
+`NSAttributedString` and the path functions of `NSPathUtilities.h`.
+
+## AppKit and Cocoa
+
+The AppKit headers in `frameworks/AppKit.framework/Headers/` were
+written for this SDK from the published AppKit programming interface.
+No text was taken from Apple's headers. They hold the classes that a
+program needs to open windows, draw and get events: `NSApplication`,
+`NSResponder`, `NSView`, `NSWindow`, `NSScreen`, `NSEvent`, `NSCursor`,
+`NSImage`, `NSImageRep`, `NSBitmapImageRep`, `NSColor`,
+`NSGraphicsContext`, `NSPasteboard`, `NSMenu`, `NSMenuItem` and
+`NSInputManager` with the `NSTextInput` protocol. `Cocoa.h` includes
+Foundation and AppKit.
+
+The 32-bit Objective-C runtime keeps the instance variables of a class
+at fixed offsets. A subclass puts its instance variables after the
+instance variables of its superclass. Thus each header must give the
+class the same size as on Mac OS X 10.4. The headers declare the first
+instance variable that programs use (for example `_nextResponder` of
+`NSResponder`). They hold the other bytes in an array with the name
+`_retro_<class>_reserved`. Do not use these arrays.
+
+These are the instance sizes, in bytes, from the classes of Mac OS X
+10.4. `tests/link/cocoa.m` makes sure that the headers agree.
+
+| Class | Size | Class | Size |
+| --- | --- | --- | --- |
+| `NSObject` | 4 | `NSResponder` | 8 |
+| `NSView` | 80 | `NSWindow` | 132 |
+| `NSApplication` | 76 | `NSEvent` | 60 |
+| `NSScreen` | 32 | `NSCursor` | 20 |
+| `NSImage` | 28 | `NSImageRep` | 28 |
+| `NSBitmapImageRep` | 52 | `NSPasteboard` | 48 |
+| `NSMenu` | 28 | `NSMenuItem` | 64 |
+| `NSInputManager` | 64 | `NSColor` | 4 |
+| `NSGraphicsContext` | 4 | | |
+
+`NSTextInputClient.h` is for 10.5 and later. Use it only when
+`MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more.
+
+## ApplicationServices
+
+The ApplicationServices umbrella framework has two frameworks in its
+`Frameworks` folder, CoreGraphics and HIServices. Include
+`<ApplicationServices/ApplicationServices.h>`. Clang finds a framework
+in an umbrella framework only from a header of the umbrella framework.
+
+- CoreGraphics: `CGFloat` (a `float`), the geometry types, the affine
+  transforms, color spaces, data providers, images, the drawing
+  context, bitmap contexts and the window levels. The blend modes of
+  10.5 are only declared when `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or
+  more.
+- HIServices: `Processes.h`, with `ProcessSerialNumber`,
+  `GetCurrentProcess`, `SetFrontProcess` and `TransformProcessType`.
+
+These headers were written for this SDK. `headers/own/CarbonCore/
+MacTypes.h` gives the basic types of Carbon (`UInt32`, `OSStatus`,
+`Boolean`, `Str255`, `Point`, `Rect` and the others) to these headers
+and to CoreFoundation.
+
+## OpenGL and GLUT
+
+`tools/gen-gl.py` makes `gl.h`, `glext.h` and `gliDispatch.h` of the
+OpenGL framework. It reads the Khronos OpenGL API registry (`gl.xml`)
+and the names that libGL of 10.4 exports. Run it again when you change
+the script:
+
+    python3 tools/gen-gl.py path/to/OpenGL-Registry/xml/gl.xml
+
+`gl.h` has OpenGL 1.0 to 1.5. libGL of 10.4 does not export all of
+OpenGL 2.0. `glext.h` has the extensions whose functions libGL exports.
+On Mac OS X 10.4, `GLint`, `GLuint`, `GLsizei`, `GLenum` and
+`GLbitfield` are `long` types, as in the headers of Apple.
+
+The other OpenGL headers were written for this SDK: `glu.h` (from
+`include/GL/glu.h` of clang-retro/mac-sdk), `OpenGL.h` and the CGL
+headers. `CGLContext.h` declares the start of the CGL context: the
+renderer and its dispatch table. A program can call a renderer function
+directly, for example `ctx->disp.finish(ctx->rend)`.
+
+The order of the entries in `gliDispatch.h` is the alphabetical order
+of the OpenGL 1.0 and 1.1 functions. We did not examine this order on a
+real Mac. Do not use entries other than `finish` and `flush` until a
+test on Mac OS X 10.4 shows the order is correct.
+
+`frameworks/GLUT.framework/Headers/glut.h` was written for this SDK from
+the GLUT 3 specification. It declares the GLUT functions that
+GLUT.framework of 10.4 exports. It does not declare the GLE and sphere
+map functions of that framework.
+
+## AvailabilityMacros
+
+`MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or
+`MAC_OS_X_VERSION_MIN_REQUIRED` when that is larger. The patch
+`headers/patches/AvailabilityMacros.h.patch` makes this change. Thus a
+program for 10.4 does not see the declarations of 10.5. Set
+`-DMAC_OS_X_VERSION_MAX_ALLOWED=1050` to see them.
