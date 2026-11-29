@@ -13,7 +13,7 @@
 /* A node: an object, a parent and child nodes. */
 @interface NSTreeNode : NSObject {
 @private
-	void *_retro_NSTreeNode_reserved[6];
+	void *_retro_NSTreeNode_reserved[7];
 }
 + (id)treeNodeWithRepresentedObject:(id)modelObject;
 - (id)initWithRepresentedObject:(id)modelObject;

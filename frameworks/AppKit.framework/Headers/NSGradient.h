@@ -23,7 +23,7 @@ typedef unsigned int NSGradientDrawingOptions;
    a linear or radial gradient. */
 @interface NSGradient : NSObject <NSCopying, NSCoding> {
 @private
-	void *_retro_NSGradient_reserved[6];
+	void *_retro_NSGradient_reserved[7];
 }
 - (id)initWithStartingColor:(NSColor *)startingColor endingColor:(NSColor *)endingColor;
 - (id)initWithColors:(NSArray *)colorArray;

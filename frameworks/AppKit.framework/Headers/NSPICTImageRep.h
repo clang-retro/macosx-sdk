@@ -10,7 +10,7 @@
 /* An image from PICT data. */
 @interface NSPICTImageRep : NSImageRep {
 @private
-	void *_retro_NSPICTImageRep_reserved[10];
+	void *_retro_NSPICTImageRep_reserved[5];
 }
 + (id)imageRepWithData:(NSData *)pictData;
 - (id)initWithData:(NSData *)pictData;

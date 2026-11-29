@@ -36,7 +36,7 @@ APPKIT_EXTERN NSString *NSAnimationProgressMark;
 /* An animation of a given duration. */
 @interface NSAnimation : NSObject <NSCopying, NSCoding> {
 @private
-	void *_retro_NSAnimation_reserved[16];
+	void *_retro_NSAnimation_reserved[18];
 }
 - (id)initWithDuration:(NSTimeInterval)duration animationCurve:(NSAnimationCurve)animationCurve;
 - (void)startAnimation;
@@ -87,7 +87,7 @@ APPKIT_EXTERN NSString *NSViewAnimationFadeOutEffect;
    windows. */
 @interface NSViewAnimation : NSAnimation {
 @private
-	void *_retro_NSViewAnimation_reserved[6];
+	void *_retro_NSViewAnimation_reserved[11];
 }
 - (id)initWithViewAnimations:(NSArray *)viewAnimations;
 - (NSArray *)viewAnimations;

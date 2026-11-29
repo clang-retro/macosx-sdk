@@ -13,7 +13,7 @@
    dictionary. */
 @interface NSDictionaryController : NSArrayController {
 @private
-	void *_retro_NSDictionaryController_reserved[8];
+	void *_retro_NSDictionaryController_reserved[13];
 }
 - (id)newObject;
 - (void)setInitialKey:(NSString *)key;

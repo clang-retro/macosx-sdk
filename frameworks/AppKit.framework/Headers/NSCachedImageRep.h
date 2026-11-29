@@ -12,7 +12,7 @@
 /* An image that is drawn in an off-screen window. */
 @interface NSCachedImageRep : NSImageRep {
 @private
-	void *_retro_NSCachedImageRep_reserved[7];
+	void *_retro_NSCachedImageRep_reserved[4];
 }
 - (id)initWithWindow:(NSWindow *)win rect:(NSRect)rect;
 - (id)initWithSize:(NSSize)size depth:(NSWindowDepth)depth separate:(BOOL)flag alpha:(BOOL)alpha;

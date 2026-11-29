@@ -10,7 +10,7 @@
 /* An image from PDF data, one page at a time. */
 @interface NSPDFImageRep : NSImageRep {
 @private
-	void *_retro_NSPDFImageRep_reserved[3];
+	void *_retro_NSPDFImageRep_reserved[4];
 }
 + (id)imageRepWithData:(NSData *)pdfData;
 - (id)initWithData:(NSData *)pdfData;

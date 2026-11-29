@@ -334,12 +334,10 @@ These are the instance sizes, in bytes, from the classes of Mac OS X
 | `NSInputManager` | 64 | `NSColor` | 4 |
 | `NSGraphicsContext` | 4 | | |
 
-The sizes of the other classes were checked against the classes of a
-Mac OS X 10.4 system, with the program of `tools/gen-classsizes.py`
-(see below). These sizes are not checked yet: the OpenGL classes, the
-image representations, the animations, and the classes of 10.5 only
-(`NSGradient`, `NSToolbarItemGroup`, `NSTreeNode` and
-`NSDictionaryController`).
+The sizes of the other classes were checked against the classes of
+Mac OS X 10.4 and 10.5 systems, with the program of
+`tools/gen-classsizes.py` (see below). The classes of 10.5 only were
+checked on 10.5. Each class has the same size on 10.4 and 10.5.
 
 | Class | Size | Class | Size |
 | --- | --- | --- | --- |
@@ -374,20 +372,20 @@ image representations, the animations, and the classes of 10.5 only
 | `NSColorSpace` | 36 | `NSSound` | 40 |
 | `NSStatusBar` | 20 | `NSStatusItem` | 44 |
 | `NSHelpManager` | 32 | `NSWorkspace` | 20 |
-| `NSFileWrapper` | 28 | `NSGradient` | 28 |
+| `NSFileWrapper` | 28 | `NSGradient` | 32 |
 | `NSWindowController` | 40 | `NSDocument` | 52 |
 | `NSDocumentController` | 24 | `NSToolbar` | 64 |
-| `NSToolbarItem` | 72 | `NSToolbarItemGroup` | 80 |
+| `NSToolbarItem` | 72 | `NSToolbarItemGroup` | 84 |
 | `NSController` | 60 | `NSObjectController` | 92 |
 | `NSArrayController` | 132 | `NSTreeController` | 140 |
 | `NSUserDefaultsController` | 84 | `NSNib` | 32 |
-| `NSTreeNode` | 28 | `NSDictionaryController` | 164 |
-| `NSOpenGLPixelFormat` | 20 | `NSOpenGLPixelBuffer` | 28 |
-| `NSOpenGLContext` | 20 | `NSOpenGLView` | 96 |
-| `NSCachedImageRep` | 56 | `NSCustomImageRep` | 40 |
-| `NSEPSImageRep` | 52 | `NSPDFImageRep` | 40 |
-| `NSPICTImageRep` | 68 | `NSCIImageRep` | 32 |
-| `NSAnimation` | 68 | `NSViewAnimation` | 92 |
+| `NSTreeNode` | 32 | `NSDictionaryController` | 184 |
+| `NSOpenGLPixelFormat` | 24 | `NSOpenGLPixelBuffer` | 16 |
+| `NSOpenGLContext` | 12 | `NSOpenGLView` | 100 |
+| `NSCachedImageRep` | 44 | `NSCustomImageRep` | 40 |
+| `NSEPSImageRep` | 44 | `NSPDFImageRep` | 44 |
+| `NSPICTImageRep` | 48 | `NSCIImageRep` | 32 |
+| `NSAnimation` | 76 | `NSViewAnimation` | 120 |
 
 To compare these sizes with a real system, make the check program and
 run it on that release:
