@@ -46,6 +46,14 @@ int main(void)
 		if (info != 0 || r[0] != 3)
 			return 7;
 	}
+	{
+		/* vectorOps on float matrices. */
+		float m4[4][4] = {{1, 0, 0, 0}, {0, 1, 0, 0}, {0, 0, 1, 0}, {0, 0, 0, 1}};
+		float v4[4] = {1, 2, 3, 4}, w4[4];
+		sMultMatVec_4x4(m4, v4, w4);
+		if (w4[3] != 4)
+			return 8;
+	}
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
 	{
@@ -56,6 +64,17 @@ int main(void)
 		vDSP_meanv(x, 1, &y[0], 2);
 		if (y[1] != 3)
 			return 4;
+	}
+#endif
+#if defined(__VEC__) || defined(__SSE2__)
+	{
+		/* vMathLib, vBasicOps and vBigNum. */
+		vFloat f = vsqrtf(vfabf(vsinf(*(const vFloat *)a)));
+		vUInt32 q = vU64Add(*(const vUInt32 *)a, *(const vUInt32 *)b);
+		vU256 x, y, z;
+		x.v[0] = y.v[0] = x.v[1] = y.v[1] = q;
+		vU256Add(&x, &y, &z);
+		(void)f;
 	}
 #endif
 	return c[3] == 4 ? 0 : 5;

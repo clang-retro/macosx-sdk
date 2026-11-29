@@ -70,7 +70,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AGL, ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
 | QuickTime, QTKit | mac-sdk definitions, written | To do |
 | QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | To do |
-| Accelerate, vecLib, vImage | Written (BLAS from the CBLAS standard); LAPACK made from CLAPACK | Part: BLAS, LAPACK, vDSP and vForce |
+| Accelerate, vecLib, vImage | Written (BLAS from the CBLAS standard); LAPACK made from CLAPACK | Part: vecLib is complete; vImage is not written |
 | WebKit | WebKit open source (BSD) | To do |
 | The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | To do |
 | Kernel.framework | Darwin (xnu, IOKit families) | To do |
@@ -80,7 +80,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 <!-- parity table start -->
 | Framework or library | Headers | Exported | Declared | Parity |
 | --- | --- | ---: | ---: | ---: |
-| Accelerate.framework | yes | 7075 | 2140 | 30% |
+| Accelerate.framework | yes | 7075 | 2164 | 30% |
 | AddressBook.framework | no | 363 | 0 | 0% |
 | AGL.framework | no | 71 | 0 | 0% |
 | AppKit.framework | yes | 2477 | 934 | 37% |
@@ -177,5 +177,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 21843 | 39% |
+| **All** | | 55919 | 21867 | 39% |
 <!-- parity table end -->
