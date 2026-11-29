@@ -1,0 +1,6 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- proto: OSStatus RetainCollection(Collection c)
+- proto: OSStatus ReleaseCollection(Collection c)
+- proto: ItemCount GetCollectionRetainCount(Collection c)

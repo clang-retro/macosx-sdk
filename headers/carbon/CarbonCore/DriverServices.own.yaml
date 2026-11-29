@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- proto: Nanoseconds AbsoluteToNanoseconds(AbsoluteTime absoluteTime)
+- proto: Nanoseconds AbsoluteDeltaToNanoseconds(AbsoluteTime leftAbsoluteTime, AbsoluteTime rightAbsoluteTime)
+- proto: AbsoluteTime AddAbsoluteToAbsolute(AbsoluteTime absoluteTime1, AbsoluteTime absoluteTime2)
+- proto: AbsoluteTime AddNanosecondsToAbsolute(Nanoseconds nanoseconds, AbsoluteTime absoluteTime)
+- proto: AbsoluteTime SubAbsoluteFromAbsolute(AbsoluteTime leftAbsoluteTime, AbsoluteTime rightAbsoluteTime)
+- proto: AbsoluteTime SubNanosecondsFromAbsolute(Nanoseconds nanoseconds, AbsoluteTime absoluteTime)
+- proto: AbsoluteTime SubDurationFromAbsolute(Duration duration, AbsoluteTime absoluteTime)
+- proto: AbsoluteTime NanosecondsToAbsolute(Nanoseconds nanoseconds)
+- proto: Nanoseconds DurationToNanoseconds(Duration theDuration)
+- proto: Duration NanosecondsToDuration(Nanoseconds theNanoseconds)
+- proto: void MakeExecutable(void *address, ByteCount count)

@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/CStringGlue.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- function:
+    name: numtostring
+    args:
+    - name: l
+      type: LONGINT
+    - name: s
+      type: char*
+    callconv: C
+- function:
+    name: relstring
+    return: INTEGER
+    args:
+    - name: s1
+      type: const char*
+    - name: s2
+      type: const char*
+    - name: casesig
+      type: Boolean
+    - name: diacsig
+      type: Boolean
+    callconv: C
+- function:
+    name: upperstring
+    args:
+    - name: s
+      type: char*
+    - name: diac
+      type: Boolean
+    callconv: C
+- function:
+    name: p2cstr
+    return: char*
+    args:
+    - name: aStr
+      type: StringPtr
+    callconv: C
+- function:
+    name: c2pstr
+    return: StringPtr
+    args:
+    - name: aStr
+      type: char*
+    callconv: C
+- function:
+    name: C2PStr
+    args:
+    - name: cString
+      type: Ptr
+    callconv: C
+- function:
+    name: P2CStr
+    args:
+    - name: pString
+      type: StringPtr
+    callconv: C

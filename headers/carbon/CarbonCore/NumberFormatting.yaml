@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/BinaryDecimal.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- function:
+    name: NumToString
+    args:
+    - name: l
+      type: LONGINT
+    - name: s
+      type: StringPtr
+- function:
+    name: StringToNum
+    args:
+    - name: s
+      type: ConstStringPtr
+    - name: lp
+      type: LONGINT*

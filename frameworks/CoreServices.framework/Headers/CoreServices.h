@@ -3,8 +3,9 @@
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  *
  * Core Services holds these frameworks: CarbonCore (the basic types and
- * services of the Mac OS interfaces) and CFNetwork (network streams,
- * hosts and services). Include this header, not the headers of the
+ * services of the Mac OS interfaces), OSServices (power, Open Transport
+ * and other system services) and CFNetwork (network streams, hosts and
+ * services). Include this header, not the headers of the
  * frameworks in it: clang finds a framework in an umbrella framework
  * only from a header of the umbrella.
  */
@@ -13,11 +14,12 @@
 
 #include <CoreFoundation/CoreFoundation.h>
 
-#include <CarbonCore/ConditionalMacros.h>
-#include <CarbonCore/MacTypes.h>
-#include <CarbonCore/MacErrors.h>
-#include <CarbonCore/Endian.h>
+#include <CarbonCore/CarbonCore.h>
+#include <OSServices/OSServices.h>
 
+/* Mac OS X 10.0 has no CFNetwork framework. */
+#if !defined(__has_include) || __has_include(<CFNetwork/CFNetwork.h>)
 #include <CFNetwork/CFNetwork.h>
+#endif
 
 #endif /* __CORESERVICES__ */

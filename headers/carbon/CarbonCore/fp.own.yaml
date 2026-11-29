@@ -1,0 +1,47 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- define: {name: SIGDIGLEN, value: "36"}
+- define: {name: DECSTROUTLEN, value: "80"}
+- enum:
+    values:
+    - {name: FLOATDECIMAL, value: 0}
+    - {name: FIXEDDECIMAL, value: 1}
+- struct:
+    name: decimal
+    members:
+    - {name: sgn, type: char}
+    - {name: unused, type: char}
+    - {name: exp, type: short}
+    - name: sig
+      struct:
+      - {name: length, type: unsigned char}
+      - {name: text, type: "unsigned char[SIGDIGLEN]"}
+      - {name: unused, type: unsigned char}
+- struct:
+    name: decform
+    members:
+    - {name: style, type: char}
+    - {name: unused, type: char}
+    - {name: digits, type: short}
+- typedef: {name: relop, type: short}
+- enum:
+    values:
+    - {name: GREATERTHAN, value: 0}
+    - {name: LESSTHAN, value: 1}
+    - {name: EQUALTO, value: 2}
+    - {name: UNORDERED, value: 3}
+- variable: const double pi
+- proto: double compound(double rate, double periods)
+- proto: double annuity(double rate, double periods)
+- proto: double randomx(double *x)
+- proto: relop relation(double x, double y)
+- proto: void num2dec(const decform *f, double x, decimal *d)
+- proto: double dec2num(const decimal *d)
+- proto: void dec2str(const decform *f, const decimal *d, char *s)
+- proto: void str2dec(const char *s, short *ix, decimal *d, short *vp)
+- proto: float dec2f(const decimal *d)
+- proto: short dec2s(const decimal *d)
+- proto: long dec2l(const decimal *d)
+- proto: double x80tod(const extended80 *x80)
+- proto: void dtox80(const double *x, extended80 *x80)

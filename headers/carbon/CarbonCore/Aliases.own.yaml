@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CFString.h
+- callback: Boolean FSAliasFilterProcPtr(const FSRef *ref, Boolean *quitFlag, Ptr myDataPtr)
+- typedef: {name: FSAliasInfoBitmap, type: UInt32}
+- enum:
+    values:
+    - {name: kFSAliasInfoNone, value: 0x00000000}
+    - {name: kFSAliasInfoVolumeCreateDate, value: 0x00000001}
+    - {name: kFSAliasInfoTargetCreateDate, value: 0x00000002}
+    - {name: kFSAliasInfoFinderInfo, value: 0x00000004}
+    - {name: kFSAliasInfoIsDirectory, value: 0x00000008}
+    - {name: kFSAliasInfoIDs, value: 0x00000010}
+    - {name: kFSAliasInfoFSInfo, value: 0x00000020}
+    - {name: kFSAliasInfoVolumeFlags, value: 0x00000040}
+- struct:
+    name: FSAliasInfo
+    members:
+    - {name: volumeCreateDate, type: UTCDateTime}
+    - {name: targetCreateDate, type: UTCDateTime}
+    - {name: fileType, type: OSType}
+    - {name: fileCreator, type: OSType}
+    - {name: parentDirID, type: UInt32}
+    - {name: nodeID, type: UInt32}
+    - {name: filesystemID, type: UInt16}
+    - {name: signature, type: UInt16}
+    - {name: volumeIsBootVolume, type: Boolean}
+    - {name: volumeIsAutomounted, type: Boolean}
+    - {name: volumeIsEjectable, type: Boolean}
+    - {name: volumeHasPersistentFileIDs, type: Boolean}
+    - {name: isDirectory, type: Boolean}
+- typedef: {name: FSAliasInfoPtr, type: FSAliasInfo*}
+- proto: OSErr FSMatchAlias(const FSRef *fromFile, unsigned long rulesMask, AliasHandle alias, short *aliasCount, FSRef *aliasList, Boolean *needsUpdate, FSAliasFilterProcPtr aliasFilter, void *yourDataPtr)
+- proto: OSErr FSMatchAliasNoUI(const FSRef *fromFile, unsigned long rulesMask, AliasHandle alias, short *aliasCount, FSRef *aliasList, Boolean *needsUpdate, FSAliasFilterProcPtr aliasFilter, void *yourDataPtr)
+- proto: OSErr MatchAliasNoUI(const FSSpec *fromFile, unsigned long rulesMask, AliasHandle alias, short *aliasCount, FSSpecArrayPtr aliasList, Boolean *needsUpdate, AliasFilterUPP aliasFilter, void *yourDataPtr)
+- proto: OSErr ResolveAliasFileWithMountFlagsNoUI(FSSpec *theSpec, Boolean resolveAliasChains, Boolean *targetIsFolder, Boolean *wasAliased, unsigned long mountFlags)
+- proto: OSType GetAliasUserType(AliasHandle alias)
+- proto: void SetAliasUserType(AliasHandle alias, OSType userType)
+- proto: Size GetAliasSize(AliasHandle alias)
+- proto: OSType GetAliasUserTypeFromPtr(const AliasRecord *alias)
+- proto: void SetAliasUserTypeWithPtr(AliasPtr alias, OSType userType)
+- proto: Size GetAliasSizeFromPtr(const AliasRecord *alias)
+- proto: OSErr FSNewAliasUnicode(const FSRef *fromFile, const FSRef *targetParentRef, UniCharCount targetNameLength, const UniChar *targetName, AliasHandle *inAlias, Boolean *isDirectory)
+- proto: OSErr FSNewAliasMinimalUnicode(const FSRef *targetParentRef, UniCharCount targetNameLength, const UniChar *targetName, AliasHandle *inAlias, Boolean *isDirectory)
+- proto: OSStatus FSCopyAliasInfo(AliasHandle inAlias, HFSUniStr255 *targetName, HFSUniStr255 *volumeName, CFStringRef *pathString, FSAliasInfoBitmap *whichInfo, FSAliasInfo *info)
+- proto: OSErr FSDetermineIfRefIsEnclosedByFolder(FSVolumeRefNum domainOrVRefNum, OSType folderType, const FSRef *inRef, Boolean *outResult)
+- proto: OSErr DetermineIfPathIsEnclosedByFolder(FSVolumeRefNum domainOrVRefNum, OSType folderType, const UInt8 *utf8Path, Boolean pathIsRealPath, Boolean *outResult)

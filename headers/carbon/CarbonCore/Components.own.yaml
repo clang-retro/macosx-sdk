@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- proto: ComponentFunctionUPP NewComponentFunctionUPP(ProcPtr userRoutine, ProcInfoType procInfo)
+- proto: void DisposeComponentFunctionUPP(ComponentFunctionUPP userUPP)
+- proto: OSErr RegisterComponentFile(const FSSpec *spec, short global)
+- proto: OSErr RegisterComponentFileEntries(const FSSpec *spec, short global, const ComponentDescription *toRegister, UInt32 registerCount)
+- proto: OSErr RegisterComponentFileRef(const FSRef *ref, short global)
+- proto: OSErr RegisterComponentFileRefEntries(const FSRef *ref, short global, const ComponentDescription *toRegister, UInt32 registerCount)
+- proto: ComponentResult CallComponentDispatch(ComponentParameters *cp)
+- typedef: {name: CSComponentsThreadMode, type: UInt32}
+- enum:
+    values:
+    - {name: kCSAcceptAllComponentsMode, value: 0}
+    - {name: kCSAcceptThreadSafeComponentsOnlyMode, value: 1}
+- proto: void CSSetComponentsThreadMode(CSComponentsThreadMode mode)
+- proto: CSComponentsThreadMode CSGetComponentsThreadMode(void)

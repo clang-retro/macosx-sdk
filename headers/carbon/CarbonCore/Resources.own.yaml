@@ -1,0 +1,17 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- callback: void ResErrProcPtr(OSErr thErr)
+- typedef: {name: RsrcChainLocation, type: SInt16}
+- enum:
+    values:
+    - {name: kRsrcChainBelowSystemMap, value: 0}
+    - {name: kRsrcChainBelowApplicationMap, value: 1}
+    - {name: kRsrcChainAboveApplicationMap, value: 2}
+    - {name: kRsrcChainAboveAllMaps, value: 4}
+- proto: OSErr InsertResourceFile(SInt16 refNum, RsrcChainLocation where)
+- proto: OSErr DetachResourceFile(SInt16 refNum)
+- proto: OSErr FSpOpenOrphanResFile(const FSSpec *spec, SignedByte permission, SInt16 *refNum)
+- proto: OSErr GetTopResourceFile(SInt16 *refNum)
+- proto: OSErr GetNextResourceFile(SInt16 curRefNum, SInt16 *nextRefNum)
+- proto: OSErr FSCreateResourceFork(const FSRef *ref, UniCharCount forkNameLength, const UniChar *forkName, UInt32 flags)

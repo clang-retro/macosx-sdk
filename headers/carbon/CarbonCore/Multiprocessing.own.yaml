@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: MPTaskStateKind, type: UInt32}
+- enum:
+    values:
+    - {name: kMPTaskStateRegisters, value: 0}
+    - {name: kMPTaskStateFPU, value: 1}
+    - {name: kMPTaskStateVectors, value: 2}
+    - {name: kMPTaskStateMachine, value: 3}
+    - {name: kMPTaskState32BitMemoryException, value: 4}
+    - {name: kMPTaskStateTaskInfo, value: 5}
+- proto: OSStatus MPExtractTaskState(MPTaskID task, MPTaskStateKind kind, void *info)
+- proto: OSStatus MPSetTaskState(MPTaskID task, MPTaskStateKind kind, void *info)
+- proto: OSStatus MPGetNextCpuID(MPCoherenceID owningCoherenceID, MPCpuID *cpuID)
+- proto: OSStatus MPGetNextTaskID(MPProcessID owningProcessID, MPTaskID *taskID)

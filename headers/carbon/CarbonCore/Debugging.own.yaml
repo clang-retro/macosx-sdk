@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- callback: void DebugAssertOutputHandlerProcPtr(OSType componentSignature, UInt32 options, const char *assertionString, const char *exceptionLabelString, const char *errorString, const char *fileName, long lineNumber, void *value, ConstStr255Param outputMsg)
+- callback: void DebugComponentCallbackProcPtr(SInt32 optionSelectorNum, UInt32 command, Boolean *optionSetting)
+- enum:
+    values:
+    - {name: kComponentDebugOption, value: 0}
+    - {name: kGetDebugOption, value: 1}
+    - {name: kSetDebugOption, value: 2}
+- proto: void DebugAssert(OSType componentSignature, UInt32 options, const char *assertionString, const char *exceptionLabelString, const char *errorString, const char *fileName, long lineNumber, void *value)
+- proto: void InstallDebugAssertOutputHandler(DebugAssertOutputHandlerUPP handler)
+- proto: const char *GetMacOSStatusErrorString(OSStatus err)
+- proto: const char *GetMacOSStatusCommentString(OSStatus err)
+- proto: OSStatus NewDebugComponent(OSType componentSignature, ConstStr255Param componentName, DebugComponentCallbackUPP componentCallback)
+- proto: OSStatus NewDebugOption(OSType componentSignature, SInt32 optionSelectorNum, ConstStr255Param optionName)
+- proto: OSStatus DisposeDebugComponent(OSType componentSignature)
+- proto: OSStatus GetDebugComponentInfo(UInt32 index, OSType *componentSignature, Str255 componentName)
+- proto: OSStatus GetDebugOptionInfo(UInt32 index, OSType componentSignature, SInt32 *optionSelectorNum, Str255 optionName, Boolean *optionSetting)
+- proto: OSStatus SetDebugOptionValue(OSType componentSignature, SInt32 optionSelectorNum, Boolean newOptionSetting)
+- proto: UInt32 TaskLevel(void)

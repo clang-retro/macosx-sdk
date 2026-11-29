@@ -1,0 +1,416 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/MemoryMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- funptr:
+    name: GrowZoneUPP
+    return: LONGINT
+    args:
+    - type: Size
+- struct:
+    name: block_header_t
+- struct:
+    name: Zone
+    members:
+    - name: bkLim
+      type: Ptr
+    - name: purgePtr
+      type: Ptr
+    - name: hFstFree
+      type: Ptr
+    - name: zcbFree
+      type: LONGINT
+    - name: gzProc
+      type: GrowZoneUPP
+    - name: moreMast
+      type: INTEGER
+    - name: flags
+      type: INTEGER
+    - name: cntRel
+      type: INTEGER
+    - name: maxRel
+      type: INTEGER
+    - name: cntNRel
+      type: INTEGER
+    - name: maxNRel
+      type: INTEGER
+    - name: cntEmpty
+      type: INTEGER
+    - name: cntHandles
+      type: INTEGER
+    - name: minCBFree
+      type: LONGINT
+    - name: purgeProc
+      type: ProcPtr
+    - name: sparePtr
+      type: Ptr
+    - name: allocPtr
+      type: block_header_t*
+    - name: heapData
+      type: INTEGER
+    size: 54
+- typedef:
+    name: THz
+    type: Zone*
+- function:
+    name: NewEmptyHandle
+    return: Handle
+- function:
+    name: NewHandle
+    return: Handle
+    args:
+    - &id001
+      name: size
+      type: Size
+- function:
+    name: NewHandleClear
+    return: Handle
+    args:
+    - *id001
+- function:
+    name: RecoverHandle
+    return: Handle
+    args:
+    - name: p
+      type: Ptr
+- function:
+    name: NewPtr
+    return: Ptr
+    args:
+    - &id002
+      name: size
+      type: Size
+- function:
+    name: NewPtrClear
+    return: Ptr
+    args:
+    - *id002
+- function:
+    name: FreeMem
+    return: int32_t
+- function:
+    name: MaxMem
+    return: Size
+    args:
+    - name: growp
+      type: Size*
+- function:
+    name: CompactMem
+    return: Size
+    args:
+    - name: sizeneeded
+      type: Size
+- function:
+    name: ReserveMem
+    args:
+    - name: needed
+      type: Size
+- function:
+    name: PurgeMem
+    args:
+    - name: needed
+      type: Size
+- function:
+    name: MaxBlock
+    return: Size
+- function:
+    name: PurgeSpace
+    args:
+    - name: totalp
+      type: Size*
+    - name: contigp
+      type: Size*
+- function:
+    name: MemError
+    return: OSErr
+- function:
+    name: HGetState
+    return: SignedByte
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: HSetState
+    args:
+    - name: h
+      type: Handle
+    - name: flags
+      type: SignedByte
+- function:
+    name: HLock
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: HUnlock
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: HPurge
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: HNoPurge
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: HSetRBit
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: HClrRBit
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: MoreMasters
+- function:
+    name: DisposeHandle
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: GetHandleSize
+    return: Size
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: SetHandleSize
+    args:
+    - name: h
+      type: Handle
+    - name: newsize
+      type: Size
+- function:
+    name: ReallocateHandle
+    args:
+    - name: h
+      type: Handle
+    - name: size
+      type: Size
+- function:
+    name: DisposePtr
+    args:
+    - name: p
+      type: Ptr
+- function:
+    name: GetPtrSize
+    return: Size
+    args:
+    - name: p
+      type: Ptr
+- function:
+    name: SetPtrSize
+    args:
+    - name: p
+      type: Ptr
+    - name: newsize
+      type: Size
+- function:
+    name: BlockMove
+    args:
+    - &id003
+      name: src
+      type: const void*
+    - &id004
+      name: dst
+      type: void*
+    - &id005
+      name: cnt
+      type: Size
+- function:
+    name: BlockMoveData
+    args:
+    - *id003
+    - *id004
+    - *id005
+- function:
+    name: MoveHHi
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: SetGrowZone
+    args:
+    - name: newgz
+      type: GrowZoneUPP
+- function:
+    name: EmptyHandle
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: HLockHi
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: StackSpace
+    return: Size
+- function:
+    name: TopMem
+    return: Ptr
+- function:
+    name: GZSaveHnd
+    return: Handle
+- function:
+    name: TempFreeMem
+    return: int32_t
+- function:
+    name: TempMaxMem
+    return: Size
+    args:
+    - name: grow
+      type: Size*
+- function:
+    name: TempTopMem
+    return: Ptr
+- function:
+    name: TempNewHandle
+    return: Handle
+    args:
+    - name: logical_size
+      type: Size
+    - name: result_code
+      type: OSErr*
+- function:
+    name: TempHLock
+    args:
+    - name: h
+      type: Handle
+    - name: result_code
+      type: OSErr*
+- function:
+    name: TempHUnlock
+    args:
+    - name: h
+      type: Handle
+    - name: result_code
+      type: OSErr*
+- function:
+    name: TempDisposeHandle
+    args:
+    - name: h
+      type: Handle
+    - name: result_code
+      type: OSErr*
+- function:
+    name: HoldMemory
+    return: OSErr
+    args:
+    - name: address
+      type: void*
+    - name: count
+      type: uint32_t
+- function:
+    name: UnholdMemory
+    return: OSErr
+    args:
+    - name: address
+      type: void*
+    - name: count
+      type: uint32_t
+- typedef:
+    name: PageState
+    type: INTEGER
+- enum:
+    values:
+    - name: kPageInMemory
+      value: 0
+    - name: kPageOnDisk
+      value: 1
+    - name: kNotPaged
+      value: 2
+- function:
+    name: BlockZero
+    args:
+    - name: destPtr
+      type: void*
+    - name: byteCount
+      type: Size
+- function:
+    name: BlockZeroUncached
+    args:
+    - name: destPtr
+      type: void*
+    - name: byteCount
+      type: Size
+- function:
+    name: BlockMoveUncached
+    args:
+    - name: srcPtr
+      type: const void*
+    - name: destPtr
+      type: void*
+    - name: byteCount
+      type: Size
+- function:
+    name: BlockMoveDataUncached
+    args:
+    - name: srcPtr
+      type: const void*
+    - name: destPtr
+      type: void*
+    - name: byteCount
+      type: Size
+- struct:
+    name: MemoryBlock
+    size: 8
+    members:
+    - name: address
+      type: void*
+    - name: count
+      type: uint32_t
+- typedef:
+    name: MemoryBlockPtr
+    type: MemoryBlock*
+- enum:
+    values:
+    - name: defaultPhysicalEntryCount
+      value: 8
+- struct:
+    name: LogicalToPhysicalTable
+    size: 72
+    members:
+    - name: logical
+      type: MemoryBlock
+    - name: physical
+      type: MemoryBlock[8]
+- function:
+    name: MakeMemoryResident
+    return: OSErr
+    args:
+    - name: address
+      type: void*
+    - name: count
+      type: uint32_t
+- function:
+    name: ReleaseMemoryData
+    return: OSErr
+    args:
+    - name: address
+      type: void*
+    - name: count
+      type: uint32_t
+- function:
+    name: MakeMemoryNonResident
+    return: OSErr
+    args:
+    - name: address
+      type: void*
+    - name: count
+      type: uint32_t
+- function:
+    name: FlushMemory
+    return: OSErr
+    args:
+    - name: address
+      type: void*
+    - name: count
+      type: uint32_t

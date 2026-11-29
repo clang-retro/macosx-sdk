@@ -1,0 +1,3129 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/FileMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: fOnDesk
+      value: 1
+    - name: fHasBundle
+      value: 8192
+    - name: fInvisible
+      value: 16384
+    - name: fTrash
+      value: -3
+    - name: fDesktop
+      value: -2
+    - name: fDisk
+      value: 0
+- enum:
+    values:
+    - name: fsCurPerm
+      value: 0
+    - name: fsRdPerm
+      value: 1
+    - name: fsWrPerm
+      value: 2
+    - name: fsRdWrPerm
+      value: 3
+    - name: fsRdWrShPerm
+      value: 4
+    - name: fsRdDenyPerm
+      value: 16
+    - name: fsWrDenyPerm
+      value: 32
+- enum:
+    values:
+    - name: fsAtMark
+      value: 0
+    - name: fsFromStart
+      value: 1
+    - name: fsFromLEOF
+      value: 2
+    - name: fsFromMark
+      value: 3
+    - name: rdVerify
+      value: 64
+- enum:
+    values:
+    - name: ioDirMask
+      value: 16
+- enum:
+    values:
+    - name: wrgVolTypeErr
+      value: -123
+- struct:
+    members:
+    - name: fdType
+      type: OSType
+    - name: fdCreator
+      type: OSType
+    - name: fdFlags
+      type: uint16_t
+    - name: fdLocation
+      type: Point
+    - name: fdFldr
+      type: uint16_t
+    name: FInfo
+    size: 16
+- struct:
+    members:
+    - name: fdIconID
+      type: uint16_t
+    - name: fdUnused
+      type: uint16_t[4]
+    - name: fdComment
+      type: uint16_t
+    - name: fdPutAway
+      type: LONGINT
+    name: FXInfo
+    size: 16
+- struct:
+    members:
+    - name: frRect
+      type: Rect
+    - name: frFlags
+      type: uint16_t
+    - name: frLocation
+      type: Point
+    - name: frView
+      type: uint16_t
+    name: DInfo
+    size: 16
+- struct:
+    members:
+    - name: frScroll
+      type: Point
+    - name: frOpenChain
+      type: LONGINT
+    - name: frUnused
+      type: uint16_t
+    - name: frComment
+      type: uint16_t
+    - name: frPutAway
+      type: LONGINT
+    name: DXInfo
+    size: 16
+- enum:
+    values:
+    - name: ioParamType
+    - name: fileParamType
+    - name: volumeParamType
+    - name: cntrlParamType
+    name: ParamBlkType
+- typedef:
+    name: IOMiscType
+    type: Ptr
+- struct:
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: ioRefNum
+      type: INTEGER
+    - name: ioVersNum
+      type: SignedByte
+    - name: ioPermssn
+      type: SignedByte
+    - name: ioMisc
+      type: IOMiscType
+    - name: ioBuffer
+      type: Ptr
+    - name: ioReqCount
+      type: LONGINT
+    - name: ioActCount
+      type: LONGINT
+    - name: ioPosMode
+      type: INTEGER
+    - name: ioPosOffset
+      type: LONGINT
+    name: IOParam
+    size: 50
+- struct:
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: ioFRefNum
+      type: INTEGER
+    - name: ioFVersNum
+      type: SignedByte
+    - name: filler1
+      type: SignedByte
+    - name: ioFDirIndex
+      type: INTEGER
+    - name: ioFlAttrib
+      type: SignedByte
+    - name: ioFlVersNum
+      type: SignedByte
+    - name: ioFlFndrInfo
+      type: FInfo
+    - name: ioFlNum
+      type: LONGINT
+    - name: ioFlStBlk
+      type: INTEGER
+    - name: ioFlLgLen
+      type: LONGINT
+    - name: ioFlPyLen
+      type: LONGINT
+    - name: ioFlRStBlk
+      type: INTEGER
+    - name: ioFlRLgLen
+      type: LONGINT
+    - name: ioFlRPyLen
+      type: LONGINT
+    - name: ioFlCrDat
+      type: ULONGINT
+    - name: ioFlMdDat
+      type: ULONGINT
+    name: FileParam
+    size: 80
+- struct:
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: filler2
+      type: LONGINT
+    - name: ioVolIndex
+      type: INTEGER
+    - name: ioVCrDate
+      type: ULONGINT
+    - name: ioVLsBkUp
+      type: ULONGINT
+    - name: ioVAtrb
+      type: uint16_t
+    - name: ioVNmFls
+      type: uint16_t
+    - name: ioVDirSt
+      type: uint16_t
+    - name: ioVBlLn
+      type: uint16_t
+    - name: ioVNmAlBlks
+      type: uint16_t
+    - name: ioVAlBlkSiz
+      type: LONGINT
+    - name: ioVClpSiz
+      type: LONGINT
+    - name: ioAlBlSt
+      type: uint16_t
+    - name: ioVNxtFNum
+      type: LONGINT
+    - name: ioVFrBlk
+      type: uint16_t
+    name: VolumeParam
+    size: 64
+- struct:
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: ioCRefNum
+      type: INTEGER
+    - name: csCode
+      type: INTEGER
+    - name: csParam
+      type: INTEGER[11]
+    name: CntrlParam
+    size: 50
+- union:
+    members:
+    - name: ioParam
+      type: IOParam
+    - name: fileParam
+      type: FileParam
+    - name: volumeParam
+      type: VolumeParam
+    - name: cntrlParam
+      type: CntrlParam
+    name: ParamBlockRec
+    size: 80
+- typedef:
+    name: ParmBlkPtr
+    type: ParamBlockRec*
+- struct:
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: ioRefNum
+      type: INTEGER
+    - name: ioVersNum
+      type: SignedByte
+    - name: ioPermssn
+      type: SignedByte
+    - name: ioMisc
+      type: IOMiscType
+    - name: ioBuffer
+      type: Ptr
+    - name: ioReqCount
+      type: LONGINT
+    - name: ioActCount
+      type: LONGINT
+    - name: ioPosMode
+      type: INTEGER
+    - name: ioPosOffset
+      type: LONGINT
+    name: HIoParam
+    size: 50
+- struct:
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: ioFRefNum
+      type: INTEGER
+    - name: ioFVersNum
+      type: SignedByte
+    - name: filler1
+      type: SignedByte
+    - name: ioFDirIndex
+      type: INTEGER
+    - name: ioFlAttrib
+      type: SignedByte
+    - name: ioFlVersNum
+      type: SignedByte
+    - name: ioFlFndrInfo
+      type: FInfo
+    - name: ioDirID
+      type: LONGINT
+    - name: ioFlStBlk
+      type: INTEGER
+    - name: ioFlLgLen
+      type: LONGINT
+    - name: ioFlPyLen
+      type: LONGINT
+    - name: ioFlRStBlk
+      type: INTEGER
+    - name: ioFlRLgLen
+      type: LONGINT
+    - name: ioFlRPyLen
+      type: LONGINT
+    - name: ioFlCrDat
+      type: ULONGINT
+    - name: ioFlMdDat
+      type: ULONGINT
+    name: HFileParam
+    size: 80
+- struct:
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: pfiller2
+      type: LONGINT
+    - name: ioVolIndex
+      type: INTEGER
+    - name: ioVCrDate
+      type: ULONGINT
+    - name: ioVLsMod
+      type: ULONGINT
+    - name: ioVAtrb
+      type: INTEGER
+    - name: ioVNmFls
+      type: uint16_t
+    - name: ioVBitMap
+      type: uint16_t
+    - name: ioVAllocPtr
+      type: uint16_t
+    - name: ioVNmAlBlks
+      type: uint16_t
+    - name: ioVAlBlkSiz
+      type: LONGINT
+    - name: ioVClpSiz
+      type: LONGINT
+    - name: ioAlBlSt
+      type: uint16_t
+    - name: ioVNxtCNID
+      type: LONGINT
+    - name: ioVFrBlk
+      type: uint16_t
+    - name: ioVSigWord
+      type: uint16_t
+    - name: ioVDrvInfo
+      type: INTEGER
+    - name: ioVDRefNum
+      type: INTEGER
+    - name: ioVFSID
+      type: INTEGER
+    - name: ioVBkUp
+      type: LONGINT
+    - name: ioVSeqNum
+      type: uint16_t
+    - name: ioVWrCnt
+      type: LONGINT
+    - name: ioVFilCnt
+      type: LONGINT
+    - name: ioVDirCnt
+      type: LONGINT
+    - name: ioVFndrInfo
+      type: LONGINT[8]
+    name: HVolumeParam
+    size: 122
+- union:
+    members:
+    - name: ioParam
+      type: HIoParam
+    - name: fileParam
+      type: HFileParam
+    - name: volumeParam
+      type: HVolumeParam
+    name: HParamBlockRec
+    size: 122
+- typedef:
+    name: HParmBlkPtr
+    type: HParamBlockRec*
+- enum:
+    values:
+    - name: hfileInfo
+    - name: dirInfo
+    name: CInfoType
+- struct:
+    members:
+    - common: COMMONCINFODEFS
+    - name: ioFlFndrInfo
+      type: FInfo
+    - name: ioDirID
+      type: LONGINT
+    - name: ioFlStBlk
+      type: INTEGER
+    - name: ioFlLgLen
+      type: LONGINT
+    - name: ioFlPyLen
+      type: LONGINT
+    - name: ioFlRStBlk
+      type: INTEGER
+    - name: ioFlRLgLen
+      type: LONGINT
+    - name: ioFlRPyLen
+      type: LONGINT
+    - name: ioFlCrDat
+      type: ULONGINT
+    - name: ioFlMdDat
+      type: ULONGINT
+    - name: ioFlBkDat
+      type: ULONGINT
+    - name: ioFlXFndrInfo
+      type: FXInfo
+    - name: ioFlParID
+      type: LONGINT
+    - name: ioFlClpSiz
+      type: LONGINT
+    name: HFileInfo
+    size: 108
+- struct:
+    members:
+    - common: COMMONCINFODEFS
+    - name: ioDrUsrWds
+      type: DInfo
+    - name: ioDrDirID
+      type: LONGINT
+    - name: ioDrNmFls
+      type: uint16_t
+    - name: filler3
+      type: uint16_t[9]
+    - name: ioDrCrDat
+      type: ULONGINT
+    - name: ioDrMdDat
+      type: ULONGINT
+    - name: ioDrBkDat
+      type: ULONGINT
+    - name: ioDrFndrInfo
+      type: DXInfo
+    - name: ioDrParID
+      type: LONGINT
+    name: DirInfo
+    size: 104
+- union:
+    members:
+    - name: hFileInfo
+      type: HFileInfo
+    - name: dirInfo
+      type: DirInfo
+    name: CInfoPBRec
+    size: 108
+- typedef:
+    name: CInfoPBPtr
+    type: CInfoPBRec*
+- struct:
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: filler1
+      type: LONGINT
+    - name: ioNewName
+      type: StringPtr
+    - name: filler2
+      type: LONGINT
+    - name: ioNewDirID
+      type: LONGINT
+    - name: filler3
+      type: LONGINT[2]
+    - name: ioDirID
+      type: LONGINT
+    name: CMovePBRec
+    size: 52
+- typedef:
+    name: CMovePBPtr
+    type: CMovePBRec*
+- struct:
+    name: WDPBRec
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: filler1
+      type: uint16_t
+    - name: ioWDIndex
+      type: INTEGER
+    - name: ioWDProcID
+      type: LONGINT
+    - name: ioWDVRefNum
+      type: INTEGER
+    - name: filler2
+      type: INTEGER[7]
+    - name: ioWDDirID
+      type: LONGINT
+    size: 52
+- typedef:
+    name: WDPBPtr
+    type: WDPBRec*
+- struct:
+    name: FCBPBRec
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: ioRefNum
+      type: INTEGER
+    - name: filler
+      type: uint16_t
+    - name: ioFCBIndx
+      type: INTEGER
+    - name: ioFCBobnoxiousfiller
+      type: INTEGER
+    - name: ioFCBFlNm
+      type: LONGINT
+    - name: ioFCBFlags
+      type: uint16_t
+    - name: ioFCBStBlk
+      type: INTEGER
+    - name: ioFCBEOF
+      type: LONGINT
+    - name: ioFCBPLen
+      type: LONGINT
+    - name: ioFCBCrPs
+      type: LONGINT
+    - name: ioFCBVRefNum
+      type: INTEGER
+    - name: ioFCBClpSiz
+      type: LONGINT
+    - name: ioFCBParID
+      type: LONGINT
+    size: 62
+- typedef:
+    name: FCBPBPtr
+    type: FCBPBRec*
+- struct:
+    name: VCB
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: vcbFlags
+      type: uint16_t
+    - name: vcbSigWord
+      type: uint16_t
+    - name: vcbCrDate
+      type: ULONGINT
+    - name: vcbLsMod
+      type: ULONGINT
+    - name: vcbAtrb
+      type: uint16_t
+    - name: vcbNmFls
+      type: uint16_t
+    - name: vcbVBMSt
+      type: uint16_t
+    - name: vcbAllocPtr
+      type: uint16_t
+    - name: vcbNmAlBlks
+      type: uint16_t
+    - name: vcbAlBlkSiz
+      type: LONGINT
+    - name: vcbClpSiz
+      type: LONGINT
+    - name: vcbAlBlSt
+      type: uint16_t
+    - name: vcbNxtCNID
+      type: LONGINT
+    - name: vcbFreeBks
+      type: uint16_t
+    - name: vcbVN
+      type: Byte[28]
+    - name: vcbDrvNum
+      type: INTEGER
+    - name: vcbDRefNum
+      type: INTEGER
+    - name: vcbFSID
+      type: INTEGER
+    - name: vcbVRefNum
+      type: INTEGER
+    - name: vcbMAdr
+      type: Ptr
+    - name: vcbBufAdr
+      type: Ptr
+    - name: vcbMLen
+      type: uint16_t
+    - name: vcbDirIndex
+      type: INTEGER
+    - name: vcbDirBlk
+      type: uint16_t
+    - name: vcbVolBkUp
+      type: LONGINT
+    - name: vcbVSeqNum
+      type: uint16_t
+    - name: vcbWrCnt
+      type: LONGINT
+    - name: vcbXTClpSiz
+      type: LONGINT
+    - name: vcbCTClpSiz
+      type: LONGINT
+    - name: vcbNmRtDirs
+      type: uint16_t
+    - name: vcbFilCnt
+      type: LONGINT
+    - name: vcbDirCnt
+      type: LONGINT
+    - name: vcbFndrInfo
+      type: LONGINT[8]
+    - name: vcbVCSize
+      type: uint16_t
+    - name: vcbVBMCSiz
+      type: uint16_t
+    - name: vcbCtlCSiz
+      type: uint16_t
+    - name: vcbXTAlBlks
+      type: uint16_t
+    - name: vcbCTAlBlks
+      type: uint16_t
+    - name: vcbXTRef
+      type: INTEGER
+    - name: vcbCTRef
+      type: INTEGER
+    - name: vcbCtlBuf
+      type: Ptr
+    - name: vcbDirIDM
+      type: LONGINT
+    - name: vcbOffsM
+      type: uint16_t
+    size: 178
+- typedef:
+    name: VCBPtr
+    type: VCB*
+- struct:
+    name: DrvQEl
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: dQDrive
+      type: INTEGER
+    - name: dQRefNum
+      type: INTEGER
+    - name: dQFSID
+      type: INTEGER
+    - name: dQDrvSz
+      type: uint16_t
+    - name: dQDrvSz2
+      type: uint16_t
+    size: 16
+- struct:
+    name: FSSpec
+    members:
+    - name: vRefNum
+      type: INTEGER
+    - name: parID
+      type: LONGINT
+    - name: name
+      type: Str63
+- struct:
+    name: FSSpec
+    size: 70
+- typedef:
+    name: FSSpecPtr
+    type: FSSpec*
+- typedef:
+    name: FSSpecArrayPtr
+    type: FSSpecPtr
+- function:
+    name: FSRead
+    return: OSErr
+    args:
+    - name: rn
+      type: INTEGER
+    - name: count
+      type: LONGINT*
+    - name: buffp
+      type: void*
+- function:
+    name: FSWrite
+    return: OSErr
+    args:
+    - name: rn
+      type: INTEGER
+    - name: count
+      type: LONGINT*
+    - name: buffp
+      type: const void*
+- function:
+    name: GetFPos
+    return: OSErr
+    args:
+    - name: rn
+      type: INTEGER
+    - name: filep
+      type: LONGINT*
+- function:
+    name: SetFPos
+    return: OSErr
+    args:
+    - name: rn
+      type: INTEGER
+    - name: posmode
+      type: INTEGER
+    - name: possoff
+      type: LONGINT
+- function:
+    name: GetEOF
+    return: OSErr
+    args:
+    - name: rn
+      type: INTEGER
+    - name: eof
+      type: LONGINT*
+- function:
+    name: SetEOF
+    return: OSErr
+    args:
+    - name: rn
+      type: INTEGER
+    - name: eof
+      type: LONGINT
+- function:
+    name: Allocate
+    return: OSErr
+    args:
+    - name: rn
+      type: INTEGER
+    - name: count
+      type: LONGINT*
+- function:
+    name: AllocContig
+    return: OSErr
+    args:
+    - name: rn
+      type: INTEGER
+    - name: count
+      type: LONGINT*
+- function:
+    name: FSClose
+    return: OSErr
+    args:
+    - name: rn
+      type: INTEGER
+- function:
+    name: HGetFInfo
+    return: OSErr
+    args:
+    - name: vref
+      type: INTEGER
+    - name: dirid
+      type: LONGINT
+    - name: name
+      type: ConstStringPtr
+    - name: fndrinfo
+      type: FInfo*
+- function:
+    name: GetVRefNum
+    return: OSErr
+    args:
+    - name: prn
+      type: INTEGER
+    - name: vrn
+      type: INTEGER*
+- function:
+    name: FlushVol
+    return: OSErr
+    args:
+    - name: voln
+      type: ConstStringPtr
+    - name: vrn
+      type: INTEGER
+- function:
+    name: UnmountVol
+    return: OSErr
+    args:
+    - name: voln
+      type: ConstStringPtr
+    - name: vrn
+      type: INTEGER
+- function:
+    name: Eject
+    return: OSErr
+    args:
+    - name: voln
+      type: ConstStringPtr
+    - name: vrn
+      type: INTEGER
+- function:
+    name: PBAllocContigSync
+    return: OSErr
+    args:
+    - &id001
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBAllocContigAsync
+    return: OSErr
+    args:
+    - *id001
+- function:
+    name: PBHOpenSync
+    return: OSErr
+    args:
+    - &id002
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHOpenAsync
+    return: OSErr
+    args:
+    - *id002
+- function:
+    name: PBCloseSync
+    return: OSErr
+    args:
+    - &id003
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBCloseAsync
+    return: OSErr
+    args:
+    - *id003
+- function:
+    name: PBReadSync
+    return: OSErr
+    args:
+    - &id004
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBReadAsync
+    return: OSErr
+    args:
+    - *id004
+- function:
+    name: PBWriteSync
+    return: OSErr
+    args:
+    - &id005
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBWriteAsync
+    return: OSErr
+    args:
+    - *id005
+- function:
+    name: PBGetVInfoSync
+    return: OSErr
+    args:
+    - name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBHGetVInfoSync
+    return: OSErr
+    args:
+    - &id006
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHGetVInfoAsync
+    return: OSErr
+    args:
+    - *id006
+- function:
+    name: PBHCreateSync
+    return: OSErr
+    args:
+    - &id007
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHCreateAsync
+    return: OSErr
+    args:
+    - *id007
+- function:
+    name: PBHDeleteSync
+    return: OSErr
+    args:
+    - &id008
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHDeleteAsync
+    return: OSErr
+    args:
+    - *id008
+- function:
+    name: PBHOpenRFSync
+    return: OSErr
+    args:
+    - &id009
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHOpenRFAsync
+    return: OSErr
+    args:
+    - *id009
+- function:
+    name: PBHRenameSync
+    return: OSErr
+    args:
+    - &id010
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHRenameAsync
+    return: OSErr
+    args:
+    - *id010
+- function:
+    name: PBHGetFInfoSync
+    return: OSErr
+    args:
+    - &id011
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHGetFInfoAsync
+    return: OSErr
+    args:
+    - *id011
+- function:
+    name: PBHSetFInfoSync
+    return: OSErr
+    args:
+    - &id012
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHSetFInfoAsync
+    return: OSErr
+    args:
+    - *id012
+- function:
+    name: PBUnmountVol
+    return: OSErr
+    args:
+    - name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBAllocateSync
+    return: OSErr
+    args:
+    - &id013
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBAllocateAsync
+    return: OSErr
+    args:
+    - *id013
+- function:
+    name: PBGetEOFSync
+    return: OSErr
+    args:
+    - &id014
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBGetEOFAsync
+    return: OSErr
+    args:
+    - *id014
+- function:
+    name: PBSetEOFSync
+    return: OSErr
+    args:
+    - &id015
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBSetEOFAsync
+    return: OSErr
+    args:
+    - *id015
+- function:
+    name: PBFlushVolSync
+    return: OSErr
+    args:
+    - &id016
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBFlushVolAsync
+    return: OSErr
+    args:
+    - *id016
+- function:
+    name: PBHGetVolSync
+    return: OSErr
+    args:
+    - &id017
+      name: pb
+      type: WDPBPtr
+- function:
+    name: PBHGetVolAsync
+    return: OSErr
+    args:
+    - *id017
+- function:
+    name: PBHSetVolSync
+    return: OSErr
+    args:
+    - &id018
+      name: pb
+      type: WDPBPtr
+- function:
+    name: PBHSetVolAsync
+    return: OSErr
+    args:
+    - *id018
+- function:
+    name: PBGetFPosSync
+    return: OSErr
+    args:
+    - &id019
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBGetFPosAsync
+    return: OSErr
+    args:
+    - *id019
+- function:
+    name: PBHSetFLockSync
+    return: OSErr
+    args:
+    - &id020
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHSetFLockAsync
+    return: OSErr
+    args:
+    - *id020
+- function:
+    name: PBHRstFLockSync
+    return: OSErr
+    args:
+    - &id021
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHRstFLockAsync
+    return: OSErr
+    args:
+    - *id021
+- function:
+    name: PBSetFPosSync
+    return: OSErr
+    args:
+    - &id022
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBSetFPosAsync
+    return: OSErr
+    args:
+    - *id022
+- function:
+    name: PBFlushFileSync
+    return: OSErr
+    args:
+    - &id023
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBFlushFileAsync
+    return: OSErr
+    args:
+    - *id023
+- function:
+    name: PBCatMoveSync
+    return: OSErr
+    args:
+    - &id024
+      name: pb
+      type: CMovePBPtr
+- function:
+    name: PBCatMoveAsync
+    return: OSErr
+    args:
+    - *id024
+- function:
+    name: PBDirCreateSync
+    return: OSErr
+    args:
+    - &id025
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBDirCreateAsync
+    return: OSErr
+    args:
+    - *id025
+- function:
+    name: PBGetFCBInfoSync
+    return: OSErr
+    args:
+    - &id026
+      name: pb
+      type: FCBPBPtr
+- function:
+    name: PBGetFCBInfoAsync
+    return: OSErr
+    args:
+    - *id026
+- function:
+    name: PBGetCatInfoSync
+    return: OSErr
+    args:
+    - &id027
+      name: pb
+      type: CInfoPBPtr
+- function:
+    name: PBGetCatInfoAsync
+    return: OSErr
+    args:
+    - *id027
+- function:
+    name: PBSetCatInfoSync
+    return: OSErr
+    args:
+    - &id028
+      name: pb
+      type: CInfoPBPtr
+- function:
+    name: PBSetCatInfoAsync
+    return: OSErr
+    args:
+    - *id028
+- function:
+    name: PBSetVInfoSync
+    return: OSErr
+    args:
+    - &id029
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBSetVInfoAsync
+    return: OSErr
+    args:
+    - *id029
+- function:
+    name: PBLockRangeSync
+    return: OSErr
+    args:
+    - &id030
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBLockRangeAsync
+    return: OSErr
+    args:
+    - *id030
+- function:
+    name: PBUnlockRangeSync
+    return: OSErr
+    args:
+    - &id031
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBUnlockRangeAsync
+    return: OSErr
+    args:
+    - *id031
+- function:
+    name: PBCreateFileIDRefSync
+    return: OSErr
+    args:
+    - &id032
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBCreateFileIDRefAsync
+    return: OSErr
+    args:
+    - *id032
+- function:
+    name: PBDeleteFileIDRefSync
+    return: OSErr
+    args:
+    - &id033
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBDeleteFileIDRefAsync
+    return: OSErr
+    args:
+    - *id033
+- function:
+    name: PBResolveFileIDRefSync
+    return: OSErr
+    args:
+    - &id034
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBResolveFileIDRefAsync
+    return: OSErr
+    args:
+    - *id034
+- function:
+    name: PBExchangeFilesSync
+    return: OSErr
+    args:
+    - &id035
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBExchangeFilesAsync
+    return: OSErr
+    args:
+    - *id035
+- function:
+    name: PBCatSearchSync
+    return: OSErr
+    args:
+    - &id036
+      name: pb
+      type: ParmBlkPtr
+- function:
+    name: PBCatSearchAsync
+    return: OSErr
+    args:
+    - *id036
+- function:
+    name: PBHOpenDFSync
+    return: OSErr
+    args:
+    - &id037
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHOpenDFAsync
+    return: OSErr
+    args:
+    - *id037
+- struct:
+    members:
+    - name: vMVersion
+      type: INTEGER
+    - name: vMAttrib
+      type: LONGINT
+    - name: vMLocalHand
+      type: Handle
+    - name: vMServerAdr
+      type: LONGINT
+    - name: vMVolumeGrade
+      type: LONGINT
+    - name: vMForeignPrivID
+      type: INTEGER
+    name: GetVolParmsInfoBuffer
+    size: 20
+- enum:
+    values:
+    - name: bHasExtFSVol
+      value: 16
+    - name: bHasDesktopMgr
+      value: 12
+- function:
+    name: PBHGetVolParmsSync
+    return: OSErr
+    args:
+    - &id038
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHGetVolParmsAsync
+    return: OSErr
+    args:
+    - *id038
+- function:
+    name: PBHGetLogInInfoSync
+    return: OSErr
+    args:
+    - &id039
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHGetLogInInfoAsync
+    return: OSErr
+    args:
+    - *id039
+- function:
+    name: PBHGetDirAccessSync
+    return: OSErr
+    args:
+    - &id040
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHGetDirAccessAsync
+    return: OSErr
+    args:
+    - *id040
+- function:
+    name: PBHSetDirAccessSync
+    return: OSErr
+    args:
+    - &id041
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHSetDirAccessAsync
+    return: OSErr
+    args:
+    - *id041
+- function:
+    name: PBHMapIDSync
+    return: OSErr
+    args:
+    - &id042
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHMapIDAsync
+    return: OSErr
+    args:
+    - *id042
+- function:
+    name: PBHMapNameSync
+    return: OSErr
+    args:
+    - &id043
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHMapNameAsync
+    return: OSErr
+    args:
+    - *id043
+- function:
+    name: PBHCopyFileSync
+    return: OSErr
+    args:
+    - &id044
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHCopyFileAsync
+    return: OSErr
+    args:
+    - *id044
+- function:
+    name: PBHMoveRenameSync
+    return: OSErr
+    args:
+    - &id045
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHMoveRenameAsync
+    return: OSErr
+    args:
+    - *id045
+- function:
+    name: PBHOpenDenySync
+    return: OSErr
+    args:
+    - &id046
+      name: pb
+      type: HParmBlkPtr
+- function:
+    name: PBHOpenDenyAsync
+    return: OSErr
+    args:
+    - *id046
+- function:
+    name: FSMakeFSSpec
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: int16_t
+    - name: dir_id
+      type: int32_t
+    - name: file_name
+      type: ConstStringPtr
+    - name: spec
+      type: FSSpecPtr
+- function:
+    name: FSpExchangeFiles
+    return: OSErr
+    args:
+    - name: src
+      type: FSSpecPtr
+    - name: dst
+      type: FSSpecPtr
+- function:
+    name: FSpOpenDF
+    return: OSErr
+    args:
+    - name: spec
+      type: FSSpecPtr
+    - name: perms
+      type: SignedByte
+    - name: refNum_out
+      type: int16_t*
+- function:
+    name: FSpOpenRF
+    return: OSErr
+    args:
+    - name: spec
+      type: FSSpecPtr
+    - name: perms
+      type: SignedByte
+    - name: refNum_out
+      type: int16_t*
+- function:
+    name: FSpCreate
+    return: OSErr
+    args:
+    - name: spec
+      type: FSSpecPtr
+    - name: creator
+      type: OSType
+    - name: file_type
+      type: OSType
+    - name: script
+      type: ScriptCode
+- function:
+    name: FSpDirCreate
+    return: OSErr
+    args:
+    - name: spec
+      type: FSSpecPtr
+    - name: script
+      type: ScriptCode
+    - name: created_dir_id
+      type: int32_t*
+- function:
+    name: FSpDelete
+    return: OSErr
+    args:
+    - name: spec
+      type: FSSpecPtr
+- function:
+    name: FSpGetFInfo
+    return: OSErr
+    args:
+    - name: spec
+      type: FSSpecPtr
+    - name: fndr_info
+      type: FInfo*
+- function:
+    name: FSpSetFInfo
+    return: OSErr
+    args:
+    - name: spec
+      type: FSSpecPtr
+    - name: fndr_info
+      type: FInfo*
+- function:
+    name: FSpSetFLock
+    return: OSErr
+    args:
+    - name: spec
+      type: FSSpecPtr
+- function:
+    name: FSpRstFLock
+    return: OSErr
+    args:
+    - name: spec
+      type: FSSpecPtr
+- function:
+    name: FSpRename
+    return: OSErr
+    args:
+    - name: spec
+      type: FSSpecPtr
+    - name: new_name
+      type: ConstStringPtr
+- function:
+    name: FSpCatMove
+    return: OSErr
+    args:
+    - name: src
+      type: FSSpecPtr
+    - name: dst
+      type: FSSpecPtr
+- function:
+    name: FSpCreateResFile
+    args:
+    - name: spec
+      type: FSSpecPtr
+    - name: creator
+      type: OSType
+    - name: file_type
+      type: OSType
+    - name: script
+      type: ScriptCode
+- function:
+    name: FSpOpenResFile
+    return: INTEGER
+    args:
+    - name: spec
+      type: FSSpecPtr
+    - name: perms
+      type: SignedByte
+- function:
+    name: HOpenResFile
+    return: INTEGER
+    args:
+    - name: vref
+      type: INTEGER
+    - name: dirid
+      type: LONGINT
+    - name: file_name
+      type: ConstStringPtr
+    - name: perm
+      type: SignedByte
+- function:
+    name: HCreateResFile
+    args:
+    - name: vrefnum
+      type: INTEGER
+    - name: parid
+      type: LONGINT
+    - name: name
+      type: ConstStringPtr
+- function:
+    name: HCreate
+    return: OSErr
+    args:
+    - name: vref
+      type: INTEGER
+    - name: dirid
+      type: LONGINT
+    - name: name
+      type: ConstStringPtr
+    - name: creator
+      type: OSType
+    - name: type
+      type: OSType
+- function:
+    name: HOpenRF
+    return: OSErr
+    args:
+    - name: vref
+      type: INTEGER
+    - name: dirid
+      type: LONGINT
+    - name: name
+      type: ConstStringPtr
+    - name: perm
+      type: SignedByte
+    - name: refp
+      type: INTEGER*
+- function:
+    name: HOpen
+    return: OSErr
+    args:
+    - name: vref
+      type: INTEGER
+    - name: dirid
+      type: LONGINT
+    - name: name
+      type: ConstStringPtr
+    - name: perm
+      type: SignedByte
+    - name: refp
+      type: INTEGER*
+- function:
+    name: HOpenDF
+    return: OSErr
+    args:
+    - name: vref
+      type: INTEGER
+    - name: dirid
+      type: LONGINT
+    - name: name
+      type: ConstStringPtr
+    - name: perm
+      type: SignedByte
+    - name: refp
+      type: INTEGER*
+- function:
+    name: HRename
+    return: OSErr
+    args:
+    - name: vref
+      type: INTEGER
+    - name: dirid
+      type: LONGINT
+    - name: src
+      type: ConstStringPtr
+    - name: dst
+      type: ConstStringPtr
+- function:
+    name: HDelete
+    return: OSErr
+    args:
+    - name: vref
+      type: INTEGER
+    - name: dirid
+      type: LONGINT
+    - name: name
+      type: ConstStringPtr
+- common:
+    name: COMMONFSQUEUEDEFS
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: ioTrap
+      type: INTEGER
+    - name: ioCmdAddr
+      type: Ptr
+    - name: ioCompletion
+      type: ProcPtr
+    - name: ioResult
+      type: OSErr
+    - name: ioNamePtr
+      type: StringPtr
+    - name: ioVRefNum
+      type: INTEGER
+- common:
+    name: COMMONCINFODEFS
+    members:
+    - common: COMMONFSQUEUEDEFS
+    - name: ioFRefNum
+      type: INTEGER
+    - name: ioFVersNum
+      type: SignedByte
+    - name: filler1
+      type: SignedByte
+    - name: ioFDirIndex
+      type: INTEGER
+    - name: ioFlAttrib
+      type: SignedByte
+    - name: ioACUser
+      type: SignedByte
+- function:
+    name: PBMakeFSSpecSync
+    return: OSErr
+    args:
+    - &id047
+      name: paramBlock
+      type: HParmBlkPtr
+- function:
+    name: PBMakeFSSpecAsync
+    return: OSErr
+    args:
+    - *id047
+- function:
+    name: PBShareSync
+    return: OSErr
+    args:
+    - &id048
+      name: paramBlock
+      type: HParmBlkPtr
+- function:
+    name: PBShareAsync
+    return: OSErr
+    args:
+    - *id048
+- function:
+    name: PBUnshareSync
+    return: OSErr
+    args:
+    - &id049
+      name: paramBlock
+      type: HParmBlkPtr
+- function:
+    name: PBUnshareAsync
+    return: OSErr
+    args:
+    - *id049
+- function:
+    name: PBGetUGEntrySync
+    return: OSErr
+    args:
+    - &id050
+      name: paramBlock
+      type: HParmBlkPtr
+- function:
+    name: PBGetUGEntryAsync
+    return: OSErr
+    args:
+    - *id050
+- function:
+    name: PBGetForeignPrivsSync
+    return: OSErr
+    args:
+    - &id051
+      name: paramBlock
+      type: HParmBlkPtr
+- function:
+    name: PBGetForeignPrivsAsync
+    return: OSErr
+    args:
+    - *id051
+- function:
+    name: PBSetForeignPrivsSync
+    return: OSErr
+    args:
+    - &id052
+      name: paramBlock
+      type: HParmBlkPtr
+- function:
+    name: PBSetForeignPrivsAsync
+    return: OSErr
+    args:
+    - *id052
+- function:
+    name: PBHOpenRFDenySync
+    return: OSErr
+    args:
+    - &id053
+      name: paramBlock
+      type: HParmBlkPtr
+- function:
+    name: PBHOpenRFDenyAsync
+    return: OSErr
+    args:
+    - *id053
+- function:
+    name: PBGetVolMountInfoSize
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: ParmBlkPtr
+- function:
+    name: PBGetVolMountInfo
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: ParmBlkPtr
+- function:
+    name: PBVolumeMount
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: ParmBlkPtr
+- function:
+    name: HGetVol
+    return: OSErr
+    args:
+    - name: volName
+      type: StringPtr
+    - name: vRefNum
+      type: INTEGER*
+    - name: dirID
+      type: int32_t*
+- function:
+    name: HSetVol
+    return: OSErr
+    args:
+    - name: volName
+      type: ConstStr63Param
+    - name: vRefNum
+      type: INTEGER
+    - name: dirID
+      type: int32_t
+- function:
+    name: DirCreate
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: parentDirID
+      type: int32_t
+    - name: directoryName
+      type: ConstStr255Param
+    - name: createdDirID
+      type: int32_t*
+- function:
+    name: HSetFInfo
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: dirID
+      type: int32_t
+    - name: fileName
+      type: ConstStr255Param
+    - name: fndrInfo
+      type: const FInfo*
+- function:
+    name: HSetFLock
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: dirID
+      type: int32_t
+    - name: fileName
+      type: ConstStr255Param
+- function:
+    name: HRstFLock
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: dirID
+      type: int32_t
+    - name: fileName
+      type: ConstStr255Param
+- function:
+    name: CatMove
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: dirID
+      type: int32_t
+    - name: oldName
+      type: ConstStr255Param
+    - name: newDirID
+      type: int32_t
+    - name: newName
+      type: ConstStr255Param
+- callback: void IOCompletionProcPtr(ParmBlkPtr paramBlock)
+- struct:
+    name: CatPositionRec
+    size: 16
+    members:
+    - name: initialize
+      type: int32_t
+    - name: priv
+      type: INTEGER[6]
+- typedef:
+    name: FSVolumeRefNum
+    type: INTEGER
+- struct:
+    name: HFSUniStr255
+    size: 512
+    members:
+    - name: length
+      type: uint16_t
+    - name: unicode
+      type: UniChar[255]
+- typedef:
+    name: ConstHFSUniStr255Param
+    type: const HFSUniStr255*
+- struct:
+    name: FSRef
+    size: 80
+    members:
+    - name: hidden
+      type: uint8_t[80]
+- typedef:
+    name: FSRefPtr
+    type: FSRef*
+- struct:
+    name: UTCDateTime
+    size: 8
+    members:
+    - name: highSeconds
+      type: uint16_t
+    - name: lowSeconds
+      type: uint32_t
+    - name: fraction
+      type: uint16_t
+- typedef:
+    name: UTCDateTimePtr
+    type: UTCDateTime*
+- typedef:
+    name: UTCDateTimeHandle
+    type: UTCDateTimePtr*
+- typedef:
+    name: LocalDateTime
+    type: UTCDateTime
+- typedef:
+    name: FSCatalogInfoBitmap
+    type: uint32_t
+- enum:
+    values:
+    - name: kFSCatInfoNone
+      value: 0
+    - name: kFSCatInfoTextEncoding
+      value: 1
+    - name: kFSCatInfoNodeFlags
+      value: 2
+    - name: kFSCatInfoVolume
+      value: 4
+    - name: kFSCatInfoParentDirID
+      value: 8
+    - name: kFSCatInfoNodeID
+      value: 16
+    - name: kFSCatInfoCreateDate
+      value: 32
+    - name: kFSCatInfoContentMod
+      value: 64
+    - name: kFSCatInfoAttrMod
+      value: 128
+    - name: kFSCatInfoAccessDate
+      value: 256
+    - name: kFSCatInfoBackupDate
+      value: 512
+    - name: kFSCatInfoPermissions
+      value: 1024
+    - name: kFSCatInfoFinderInfo
+      value: 2048
+    - name: kFSCatInfoFinderXInfo
+      value: 4096
+    - name: kFSCatInfoValence
+      value: 8192
+    - name: kFSCatInfoDataSizes
+      value: 16384
+    - name: kFSCatInfoRsrcSizes
+      value: 32768
+    - name: kFSCatInfoSharingFlags
+      value: 65536
+    - name: kFSCatInfoUserPrivs
+      value: 131072
+    - name: kFSCatInfoAllDates
+      value: 992
+    - name: kFSCatInfoGettableInfo
+      value: 262143
+    - name: kFSCatInfoSettableInfo
+      value: 8163
+    - name: kFSCatInfoReserved
+      value: 4294705152
+- enum:
+    values:
+    - name: kFSNodeLockedBit
+      value: 0
+    - name: kFSNodeLockedMask
+      value: 1
+    - name: kFSNodeResOpenBit
+      value: 2
+    - name: kFSNodeResOpenMask
+      value: 4
+    - name: kFSNodeDataOpenBit
+      value: 3
+    - name: kFSNodeDataOpenMask
+      value: 8
+    - name: kFSNodeIsDirectoryBit
+      value: 4
+    - name: kFSNodeIsDirectoryMask
+      value: 16
+    - name: kFSNodeCopyProtectBit
+      value: 6
+    - name: kFSNodeCopyProtectMask
+      value: 64
+    - name: kFSNodeForkOpenBit
+      value: 7
+    - name: kFSNodeForkOpenMask
+      value: 128
+- enum:
+    values:
+    - name: kFSNodeInSharedBit
+      value: 2
+    - name: kFSNodeInSharedMask
+      value: 4
+    - name: kFSNodeIsMountedBit
+      value: 3
+    - name: kFSNodeIsMountedMask
+      value: 8
+    - name: kFSNodeIsSharePointBit
+      value: 5
+    - name: kFSNodeIsSharePointMask
+      value: 32
+- enum:
+    values:
+    - name: kFSInvalidVolumeRefNum
+      value: 0
+    - name: kFSIterateFlat
+      value: 0
+    - name: kFSIterateSubtree
+      value: 1
+    - name: kFSIterateDelete
+      value: 2
+    - name: kFSIterateReserved
+      value: 4294967292
+- struct:
+    name: FSCatalogInfo
+    size: 144
+    members:
+    - name: nodeFlags
+      type: uint16_t
+    - name: volume
+      type: FSVolumeRefNum
+    - name: parentDirID
+      type: uint32_t
+    - name: nodeID
+      type: uint32_t
+    - name: sharingFlags
+      type: uint8_t
+    - name: userPrivileges
+      type: uint8_t
+    - name: reserved1
+      type: uint8_t
+    - name: reserved2
+      type: uint8_t
+    - name: createDate
+      type: UTCDateTime
+    - name: contentModDate
+      type: UTCDateTime
+    - name: attributeModDate
+      type: UTCDateTime
+    - name: accessDate
+      type: UTCDateTime
+    - name: backupDate
+      type: UTCDateTime
+    - name: permissions
+      type: uint32_t[4]
+    - name: finderInfo
+      type: uint8_t[16]
+    - name: extFinderInfo
+      type: uint8_t[16]
+    - name: dataLogicalSize
+      type: UInt64
+    - name: dataPhysicalSize
+      type: UInt64
+    - name: rsrcLogicalSize
+      type: UInt64
+    - name: rsrcPhysicalSize
+      type: UInt64
+    - name: valence
+      type: uint32_t
+    - name: textEncodingHint
+      type: TextEncoding
+- typedef:
+    name: FSCatalogInfoPtr
+    type: FSCatalogInfo*
+- struct:
+    name: FSRefParam
+    size: 72
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: ioTrap
+      type: INTEGER
+    - name: ioCmdAddr
+      type: Ptr
+    - name: ioCompletion
+      type: IOCompletionUPP
+    - name: ioResult
+      type: OSErr
+    - name: ioNamePtr
+      type: ConstStringPtr
+    - name: ioVRefNum
+      type: INTEGER
+    - name: reserved1
+      type: INTEGER
+    - name: reserved2
+      type: uint8_t
+    - name: reserved3
+      type: uint8_t
+    - name: ref
+      type: const FSRef*
+    - name: whichInfo
+      type: FSCatalogInfoBitmap
+    - name: catInfo
+      type: FSCatalogInfo*
+    - name: nameLength
+      type: UniCharCount
+    - name: name
+      type: const UniChar*
+    - name: ioDirID
+      type: int32_t
+    - name: spec
+      type: FSSpec*
+    - name: parentRef
+      type: FSRef*
+    - name: newRef
+      type: FSRef*
+    - name: textEncodingHint
+      type: TextEncoding
+    - name: outName
+      type: HFSUniStr255*
+- typedef:
+    name: FSRefParamPtr
+    type: FSRefParam*
+- typedef:
+    name: FSIterator
+    type: struct OpaqueFSIterator*
+- typedef:
+    name: FSIteratorFlags
+    type: uint32_t
+- struct:
+    name: FSSearchParams
+    size: 24
+    members:
+    - name: searchTime
+      type: Duration
+    - name: searchBits
+      type: OptionBits
+    - name: searchNameLength
+      type: UniCharCount
+    - name: searchName
+      type: const UniChar*
+    - name: searchInfo1
+      type: FSCatalogInfo*
+    - name: searchInfo2
+      type: FSCatalogInfo*
+- typedef:
+    name: FSSearchParamsPtr
+    type: FSSearchParams*
+- struct:
+    name: FSCatalogBulkParam
+    size: 64
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: ioTrap
+      type: INTEGER
+    - name: ioCmdAddr
+      type: Ptr
+    - name: ioCompletion
+      type: IOCompletionUPP
+    - name: ioResult
+      type: OSErr
+    - name: containerChanged
+      type: Boolean
+    - name: reserved
+      type: uint8_t
+    - name: iteratorFlags
+      type: FSIteratorFlags
+    - name: iterator
+      type: FSIterator
+    - name: container
+      type: const FSRef*
+    - name: maximumItems
+      type: ItemCount
+    - name: actualItems
+      type: ItemCount
+    - name: whichInfo
+      type: FSCatalogInfoBitmap
+    - name: catalogInfo
+      type: FSCatalogInfo*
+    - name: refs
+      type: FSRef*
+    - name: specs
+      type: FSSpec*
+    - name: names
+      type: HFSUniStr255*
+    - name: searchParams
+      type: const FSSearchParams*
+- typedef:
+    name: FSCatalogBulkParamPtr
+    type: FSCatalogBulkParam*
+- typedef:
+    name: FSAllocationFlags
+    type: uint16_t
+- enum:
+    values:
+    - name: kFSAllocDefaultFlags
+      value: 0
+    - name: kFSAllocAllOrNothingMask
+      value: 1
+    - name: kFSAllocContiguousMask
+      value: 2
+    - name: kFSAllocNoRoundUpMask
+      value: 4
+    - name: kFSAllocReservedMask
+      value: 65528
+- struct:
+    name: FSForkIOParam
+    size: 92
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: ioTrap
+      type: INTEGER
+    - name: ioCmdAddr
+      type: Ptr
+    - name: ioCompletion
+      type: IOCompletionUPP
+    - name: ioResult
+      type: OSErr
+    - name: reserved1
+      type: void*
+    - name: reserved2
+      type: INTEGER
+    - name: forkRefNum
+      type: INTEGER
+    - name: reserved3
+      type: uint8_t
+    - name: permissions
+      type: int8_t
+    - name: ref
+      type: const FSRef*
+    - name: buffer
+      type: Ptr
+    - name: requestCount
+      type: uint32_t
+    - name: actualCount
+      type: uint32_t
+    - name: positionMode
+      type: uint16_t
+    - name: positionOffset
+      type: SInt64
+    - name: allocationFlags
+      type: FSAllocationFlags
+    - name: allocationAmount
+      type: UInt64
+    - name: forkNameLength
+      type: UniCharCount
+    - name: forkName
+      type: const UniChar*
+    - name: forkIterator
+      type: CatPositionRec
+    - name: outForkName
+      type: HFSUniStr255*
+- typedef:
+    name: FSForkIOParamPtr
+    type: FSForkIOParam*
+- struct:
+    name: FSForkInfo
+    size: 48
+    members:
+    - name: flags
+      type: int8_t
+    - name: permissions
+      type: int8_t
+    - name: volume
+      type: FSVolumeRefNum
+    - name: reserved2
+      type: uint32_t
+    - name: nodeID
+      type: uint32_t
+    - name: forkID
+      type: uint32_t
+    - name: currentPosition
+      type: UInt64
+    - name: logicalEOF
+      type: UInt64
+    - name: physicalEOF
+      type: UInt64
+    - name: process
+      type: UInt64
+- typedef:
+    name: FSForkInfoPtr
+    type: FSForkInfo*
+- struct:
+    name: FSForkCBInfoParam
+    size: 38
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: ioTrap
+      type: INTEGER
+    - name: ioCmdAddr
+      type: Ptr
+    - name: ioCompletion
+      type: IOCompletionUPP
+    - name: ioResult
+      type: OSErr
+    - name: desiredRefNum
+      type: INTEGER
+    - name: volumeRefNum
+      type: INTEGER
+    - name: iterator
+      type: INTEGER
+    - name: actualRefNum
+      type: INTEGER
+    - name: ref
+      type: FSRef*
+    - name: forkInfo
+      type: FSForkInfo*
+    - name: forkName
+      type: HFSUniStr255*
+- typedef:
+    name: FSForkCBInfoParamPtr
+    type: FSForkCBInfoParam*
+- typedef:
+    name: FSVolumeInfoBitmap
+    type: uint32_t
+- enum:
+    values:
+    - name: kFSVolInfoNone
+      value: 0
+    - name: kFSVolInfoCreateDate
+      value: 1
+    - name: kFSVolInfoModDate
+      value: 2
+    - name: kFSVolInfoBackupDate
+      value: 4
+    - name: kFSVolInfoCheckedDate
+      value: 8
+    - name: kFSVolInfoFileCount
+      value: 16
+    - name: kFSVolInfoDirCount
+      value: 32
+    - name: kFSVolInfoSizes
+      value: 64
+    - name: kFSVolInfoBlocks
+      value: 128
+    - name: kFSVolInfoNextAlloc
+      value: 256
+    - name: kFSVolInfoRsrcClump
+      value: 512
+    - name: kFSVolInfoDataClump
+      value: 1024
+    - name: kFSVolInfoNextID
+      value: 2048
+    - name: kFSVolInfoFinderInfo
+      value: 4096
+    - name: kFSVolInfoFlags
+      value: 8192
+    - name: kFSVolInfoFSInfo
+      value: 16384
+    - name: kFSVolInfoDriveInfo
+      value: 32768
+    - name: kFSVolInfoGettableInfo
+      value: 65535
+    - name: kFSVolInfoSettableInfo
+      value: 12292
+- enum:
+    values:
+    - name: kFSVolFlagDefaultVolumeBit
+      value: 5
+    - name: kFSVolFlagDefaultVolumeMask
+      value: 32
+    - name: kFSVolFlagFilesOpenBit
+      value: 6
+    - name: kFSVolFlagFilesOpenMask
+      value: 64
+    - name: kFSVolFlagHardwareLockedBit
+      value: 7
+    - name: kFSVolFlagHardwareLockedMask
+      value: 128
+    - name: kFSVolFlagSoftwareLockedBit
+      value: 15
+    - name: kFSVolFlagSoftwareLockedMask
+      value: 32768
+- struct:
+    name: FSVolumeInfo
+    size: 126
+    members:
+    - name: createDate
+      type: UTCDateTime
+    - name: modifyDate
+      type: UTCDateTime
+    - name: backupDate
+      type: UTCDateTime
+    - name: checkedDate
+      type: UTCDateTime
+    - name: fileCount
+      type: uint32_t
+    - name: folderCount
+      type: uint32_t
+    - name: totalBytes
+      type: UInt64
+    - name: freeBytes
+      type: UInt64
+    - name: blockSize
+      type: uint32_t
+    - name: totalBlocks
+      type: uint32_t
+    - name: freeBlocks
+      type: uint32_t
+    - name: nextAllocation
+      type: uint32_t
+    - name: rsrcClumpSize
+      type: uint32_t
+    - name: dataClumpSize
+      type: uint32_t
+    - name: nextCatalogID
+      type: uint32_t
+    - name: finderInfo
+      type: uint8_t[32]
+    - name: flags
+      type: uint16_t
+    - name: filesystemID
+      type: uint16_t
+    - name: signature
+      type: uint16_t
+    - name: driveNumber
+      type: uint16_t
+    - name: driverRefNum
+      type: INTEGER
+- typedef:
+    name: FSVolumeInfoPtr
+    type: FSVolumeInfo*
+- struct:
+    name: FSVolumeInfoParam
+    size: 44
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: ioTrap
+      type: INTEGER
+    - name: ioCmdAddr
+      type: Ptr
+    - name: ioCompletion
+      type: IOCompletionUPP
+    - name: ioResult
+      type: OSErr
+    - name: ioNamePtr
+      type: StringPtr
+    - name: ioVRefNum
+      type: FSVolumeRefNum
+    - name: volumeIndex
+      type: uint32_t
+    - name: whichInfo
+      type: FSVolumeInfoBitmap
+    - name: volumeInfo
+      type: FSVolumeInfo*
+    - name: volumeName
+      type: HFSUniStr255*
+    - name: ref
+      type: FSRef*
+- typedef:
+    name: FSVolumeInfoParamPtr
+    type: FSVolumeInfoParam*
+- function:
+    name: FSpMakeFSRef
+    return: OSErr
+    args:
+    - name: source
+      type: const FSSpec*
+    - name: newRef
+      type: FSRef*
+- function:
+    name: FSMakeFSRefUnicode
+    return: OSErr
+    args:
+    - name: parentRef
+      type: const FSRef*
+    - name: nameLength
+      type: UniCharCount
+    - name: name
+      type: const UniChar*
+    - name: textEncodingHint
+      type: TextEncoding
+    - name: newRef
+      type: FSRef*
+- function:
+    name: FSCompareFSRefs
+    return: OSErr
+    args:
+    - name: ref1
+      type: const FSRef*
+    - name: ref2
+      type: const FSRef*
+- function:
+    name: FSCreateFileUnicode
+    return: OSErr
+    args:
+    - name: parentRef
+      type: const FSRef*
+    - name: nameLength
+      type: UniCharCount
+    - name: name
+      type: const UniChar*
+    - name: whichInfo
+      type: FSCatalogInfoBitmap
+    - name: catalogInfo
+      type: const FSCatalogInfo*
+    - name: newRef
+      type: FSRef*
+    - name: newSpec
+      type: FSSpec*
+- function:
+    name: FSCreateDirectoryUnicode
+    return: OSErr
+    args:
+    - name: parentRef
+      type: const FSRef*
+    - name: nameLength
+      type: UniCharCount
+    - name: name
+      type: const UniChar*
+    - name: whichInfo
+      type: FSCatalogInfoBitmap
+    - name: catalogInfo
+      type: const FSCatalogInfo*
+    - name: newRef
+      type: FSRef*
+    - name: newSpec
+      type: FSSpec*
+    - name: newDirID
+      type: UInt32*
+- function:
+    name: FSDeleteObject
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+- function:
+    name: FSMoveObject
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: destDirectory
+      type: const FSRef*
+    - name: newRef
+      type: FSRef*
+- function:
+    name: FSExchangeObjects
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: destRef
+      type: const FSRef*
+- function:
+    name: FSRenameUnicode
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: nameLength
+      type: UniCharCount
+    - name: name
+      type: const UniChar*
+    - name: textEncodingHint
+      type: TextEncoding
+    - name: newRef
+      type: FSRef*
+- function:
+    name: FSGetCatalogInfo
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: whichInfo
+      type: FSCatalogInfoBitmap
+    - name: catalogInfo
+      type: FSCatalogInfo*
+    - name: outName
+      type: HFSUniStr255*
+    - name: fsSpec
+      type: FSSpec*
+    - name: parentRef
+      type: FSRef*
+- function:
+    name: FSSetCatalogInfo
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: whichInfo
+      type: FSCatalogInfoBitmap
+    - name: catalogInfo
+      type: const FSCatalogInfo*
+- function:
+    name: FSOpenIterator
+    return: OSErr
+    args:
+    - name: container
+      type: const FSRef*
+    - name: iteratorFlags
+      type: FSIteratorFlags
+    - name: iterator
+      type: FSIterator*
+- function:
+    name: FSCloseIterator
+    return: OSErr
+    args:
+    - name: iterator
+      type: FSIterator
+- function:
+    name: FSGetCatalogInfoBulk
+    return: OSErr
+    args:
+    - name: iterator
+      type: FSIterator
+    - name: maximumObjects
+      type: ItemCount
+    - name: actualObjects
+      type: ItemCount*
+    - name: containerChanged
+      type: Boolean*
+    - name: whichInfo
+      type: FSCatalogInfoBitmap
+    - name: catalogInfos
+      type: FSCatalogInfo*
+    - name: refs
+      type: FSRef*
+    - name: specs
+      type: FSSpec*
+    - name: names
+      type: HFSUniStr255*
+- function:
+    name: FSCatalogSearch
+    return: OSErr
+    args:
+    - name: iterator
+      type: FSIterator
+    - name: searchCriteria
+      type: const FSSearchParams*
+    - name: maximumObjects
+      type: ItemCount
+    - name: actualObjects
+      type: ItemCount*
+    - name: containerChanged
+      type: Boolean*
+    - name: whichInfo
+      type: FSCatalogInfoBitmap
+    - name: catalogInfos
+      type: FSCatalogInfo*
+    - name: refs
+      type: FSRef*
+    - name: specs
+      type: FSSpec*
+    - name: names
+      type: HFSUniStr255*
+- function:
+    name: FSCreateFork
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: forkNameLength
+      type: UniCharCount
+    - name: forkName
+      type: const UniChar*
+- function:
+    name: FSDeleteFork
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: forkNameLength
+      type: UniCharCount
+    - name: forkName
+      type: const UniChar*
+- function:
+    name: FSIterateForks
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: forkIterator
+      type: CatPositionRec*
+    - name: forkName
+      type: HFSUniStr255*
+    - name: forkSize
+      type: SInt64*
+    - name: forkPhysicalSize
+      type: UInt64*
+- function:
+    name: FSOpenFork
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: forkNameLength
+      type: UniCharCount
+    - name: forkName
+      type: const UniChar*
+    - name: permissions
+      type: SInt8
+    - name: forkRefNum
+      type: SInt16*
+- function:
+    name: FSReadFork
+    return: OSErr
+    args:
+    - name: forkRefNum
+      type: SInt16
+    - name: positionMode
+      type: UInt16
+    - name: positionOffset
+      type: SInt64
+    - name: requestCount
+      type: ByteCount
+    - name: buffer
+      type: void*
+    - name: actualCount
+      type: ByteCount*
+- function:
+    name: FSWriteFork
+    return: OSErr
+    args:
+    - name: forkRefNum
+      type: SInt16
+    - name: positionMode
+      type: UInt16
+    - name: positionOffset
+      type: SInt64
+    - name: requestCount
+      type: ByteCount
+    - name: buffer
+      type: const void*
+    - name: actualCount
+      type: ByteCount*
+- function:
+    name: FSGetForkPosition
+    return: OSErr
+    args:
+    - name: forkRefNum
+      type: SInt16
+    - name: position
+      type: SInt64*
+- function:
+    name: FSSetForkPosition
+    return: OSErr
+    args:
+    - name: forkRefNum
+      type: SInt16
+    - name: positionMode
+      type: UInt16
+    - name: positionOffset
+      type: SInt64
+- function:
+    name: FSGetForkSize
+    return: OSErr
+    args:
+    - name: forkRefNum
+      type: SInt16
+    - name: forkSize
+      type: SInt64*
+- function:
+    name: FSSetForkSize
+    return: OSErr
+    args:
+    - name: forkRefNum
+      type: SInt16
+    - name: positionMode
+      type: UInt16
+    - name: positionOffset
+      type: SInt64
+- function:
+    name: FSAllocateFork
+    return: OSErr
+    args:
+    - name: forkRefNum
+      type: SInt16
+    - name: flags
+      type: FSAllocationFlags
+    - name: positionMode
+      type: UInt16
+    - name: positionOffset
+      type: SInt64
+    - name: requestCount
+      type: UInt64
+    - name: actualCount
+      type: UInt64*
+- function:
+    name: FSFlushFork
+    return: OSErr
+    args:
+    - name: forkRefNum
+      type: SInt16
+- function:
+    name: FSCloseFork
+    return: OSErr
+    args:
+    - name: forkRefNum
+      type: SInt16
+- function:
+    name: FSGetForkCBInfo
+    return: OSErr
+    args:
+    - name: desiredRefNum
+      type: SInt16
+    - name: volume
+      type: FSVolumeRefNum
+    - name: iterator
+      type: SInt16*
+    - name: actualRefNum
+      type: SInt16*
+    - name: forkInfo
+      type: FSForkInfo*
+    - name: ref
+      type: FSRef*
+    - name: outForkName
+      type: HFSUniStr255*
+- function:
+    name: FSGetVolumeInfo
+    return: OSErr
+    args:
+    - name: volume
+      type: FSVolumeRefNum
+    - name: volumeIndex
+      type: ItemCount
+    - name: actualVolume
+      type: FSVolumeRefNum*
+    - name: whichInfo
+      type: FSVolumeInfoBitmap
+    - name: info
+      type: FSVolumeInfo*
+    - name: volumeName
+      type: HFSUniStr255*
+    - name: rootDirectory
+      type: FSRef*
+- function:
+    name: FSSetVolumeInfo
+    return: OSErr
+    args:
+    - name: volume
+      type: FSVolumeRefNum
+    - name: whichInfo
+      type: FSVolumeInfoBitmap
+    - name: info
+      type: const FSVolumeInfo*
+- function:
+    name: FSGetDataForkName
+    return: OSErr
+    args:
+    - name: dataForkName
+      type: HFSUniStr255*
+- function:
+    name: FSGetResourceForkName
+    return: OSErr
+    args:
+    - name: resourceForkName
+      type: HFSUniStr255*
+- function:
+    name: PBMakeFSRefSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBMakeFSRefAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBMakeFSRefUnicodeSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBMakeFSRefUnicodeAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBCompareFSRefsSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBCompareFSRefsAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBCreateFileUnicodeSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBCreateFileUnicodeAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBCreateDirectoryUnicodeSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBCreateDirectoryUnicodeAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBDeleteObjectSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBDeleteObjectAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBMoveObjectSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBMoveObjectAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBExchangeObjectsSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBExchangeObjectsAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBRenameUnicodeSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBRenameUnicodeAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBGetCatalogInfoSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBGetCatalogInfoAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBSetCatalogInfoSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBSetCatalogInfoAsync
+    args:
+    - name: paramBlock
+      type: FSRefParam*
+- function:
+    name: PBOpenIteratorSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSCatalogBulkParam*
+- function:
+    name: PBOpenIteratorAsync
+    args:
+    - name: paramBlock
+      type: FSCatalogBulkParam*
+- function:
+    name: PBCloseIteratorSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSCatalogBulkParam*
+- function:
+    name: PBCloseIteratorAsync
+    args:
+    - name: paramBlock
+      type: FSCatalogBulkParam*
+- function:
+    name: PBGetCatalogInfoBulkSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSCatalogBulkParam*
+- function:
+    name: PBGetCatalogInfoBulkAsync
+    args:
+    - name: paramBlock
+      type: FSCatalogBulkParam*
+- function:
+    name: PBCatalogSearchSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSCatalogBulkParam*
+- function:
+    name: PBCatalogSearchAsync
+    args:
+    - name: paramBlock
+      type: FSCatalogBulkParam*
+- function:
+    name: PBCreateForkSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBCreateForkAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBDeleteForkSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBDeleteForkAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBIterateForksSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBIterateForksAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBOpenForkSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBOpenForkAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBReadForkSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBReadForkAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBWriteForkSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBWriteForkAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBGetForkPositionSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBGetForkPositionAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBSetForkPositionSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBSetForkPositionAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBGetForkSizeSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBGetForkSizeAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBSetForkSizeSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBSetForkSizeAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBAllocateForkSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBAllocateForkAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBFlushForkSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBFlushForkAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBCloseForkSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBCloseForkAsync
+    args:
+    - name: paramBlock
+      type: FSForkIOParam*
+- function:
+    name: PBGetForkCBInfoSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSForkCBInfoParam*
+- function:
+    name: PBGetForkCBInfoAsync
+    args:
+    - name: paramBlock
+      type: FSForkCBInfoParam*
+- function:
+    name: PBGetVolumeInfoSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSVolumeInfoParam*
+- function:
+    name: PBGetVolumeInfoAsync
+    args:
+    - name: paramBlock
+      type: FSVolumeInfoParam*
+- function:
+    name: PBSetVolumeInfoSync
+    return: OSErr
+    args:
+    - name: paramBlock
+      type: FSVolumeInfoParam*
+- function:
+    name: PBSetVolumeInfoAsync
+    args:
+    - name: paramBlock
+      type: FSVolumeInfoParam*
+- typedef:
+    name: DrvQElPtr
+    type: DrvQEl*

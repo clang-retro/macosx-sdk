@@ -1,0 +1,239 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/Finder.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- struct:
+    name: DTPBRec
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: ioTrap
+      type: INTEGER
+    - name: ioCmdAddr
+      type: Ptr
+    - name: ioCompletion
+      type: ProcPtr
+    - name: ioResult
+      type: OSErr
+    - name: ioNamePtr
+      type: StringPtr
+    - name: ioVRefNum
+      type: INTEGER
+    - name: ioDTRefNum
+      type: INTEGER
+    - name: ioIndex
+      type: INTEGER
+    - name: ioTagInfo
+      type: LONGINT
+    - name: ioDTBuffer
+      type: Ptr
+    - name: ioDTReqCount
+      type: LONGINT
+    - name: ioDTActCount
+      type: LONGINT
+    - name: filler1
+      type: SignedByte
+    - name: ioIconType
+      type: SignedByte
+    - name: filler2
+      type: INTEGER
+    - name: ioDirID
+      type: LONGINT
+    - name: ioFileCreator
+      type: OSType
+    - name: ioFileType
+      type: OSType
+    - name: ioFiller3
+      type: LONGINT
+    - name: ioDTLgLen
+      type: LONGINT
+    - name: ioDTPyLen
+      type: LONGINT
+    - name: ioFiller4
+      type: INTEGER[14]
+    - name: ioAPPLParID
+      type: LONGINT
+    size: 104
+- typedef:
+    name: DTPBRecPtr
+    type: DTPBRec*
+- typedef:
+    name: DTPBPtr
+    type: DTPBRec*
+- function:
+    name: PBDTGetPath
+    return: OSErr
+    args:
+    - name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTCloseDown
+    return: OSErr
+    args:
+    - name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTAddIconSync
+    return: OSErr
+    args:
+    - &id001
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTAddIconAsync
+    return: OSErr
+    args:
+    - *id001
+- function:
+    name: PBDTGetIconSync
+    return: OSErr
+    args:
+    - &id002
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTGetIconAsync
+    return: OSErr
+    args:
+    - *id002
+- function:
+    name: PBDTGetIconInfoSync
+    return: OSErr
+    args:
+    - &id003
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTGetIconInfoAsync
+    return: OSErr
+    args:
+    - *id003
+- function:
+    name: PBDTAddAPPLSync
+    return: OSErr
+    args:
+    - &id004
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTAddAPPLAsync
+    return: OSErr
+    args:
+    - *id004
+- function:
+    name: PBDTRemoveAPPLSync
+    return: OSErr
+    args:
+    - &id005
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTRemoveAPPLAsync
+    return: OSErr
+    args:
+    - *id005
+- function:
+    name: PBDTGetAPPLSync
+    return: OSErr
+    args:
+    - &id006
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTGetAPPLAsync
+    return: OSErr
+    args:
+    - *id006
+- function:
+    name: PBDTSetCommentSync
+    return: OSErr
+    args:
+    - &id007
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTSetCommentAsync
+    return: OSErr
+    args:
+    - *id007
+- function:
+    name: PBDTRemoveCommentSync
+    return: OSErr
+    args:
+    - &id008
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTRemoveCommentAsync
+    return: OSErr
+    args:
+    - *id008
+- function:
+    name: PBDTGetCommentSync
+    return: OSErr
+    args:
+    - &id009
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTGetCommentAsync
+    return: OSErr
+    args:
+    - *id009
+- function:
+    name: PBDTFlushSync
+    return: OSErr
+    args:
+    - &id010
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTFlushAsync
+    return: OSErr
+    args:
+    - *id010
+- function:
+    name: PBDTResetSync
+    return: OSErr
+    args:
+    - &id011
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTResetAsync
+    return: OSErr
+    args:
+    - *id011
+- function:
+    name: PBDTGetInfoSync
+    return: OSErr
+    args:
+    - &id012
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTGetInfoAsync
+    return: OSErr
+    args:
+    - *id012
+- function:
+    name: PBDTOpenInform
+    return: OSErr
+    args:
+    - name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTDeleteSync
+    return: OSErr
+    args:
+    - &id013
+      name: dtp
+      type: DTPBPtr
+- function:
+    name: PBDTDeleteAsync
+    return: OSErr
+    args:
+    - *id013

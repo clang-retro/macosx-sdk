@@ -1,0 +1,994 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/ScriptMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- typedef:
+    name: String2DateStatus
+    type: INTEGER
+- enum:
+    values:
+    - name: smRoman
+      value: 0
+- enum:
+    values:
+    - name: smCharPunct
+      value: 0
+    - name: smCharAscii
+      value: 1
+    - name: smCharEuro
+      value: 7
+- enum:
+    values:
+    - name: smPunctNormal
+      value: 0
+    - name: smPunctNumber
+      value: 256
+    - name: smPunctSymbol
+      value: 512
+    - name: smPunctBlank
+      value: 768
+- enum:
+    values:
+    - name: smCharLeft
+      value: 0
+    - name: smCharRight
+      value: 8192
+- enum:
+    values:
+    - name: smCharLower
+      value: 0
+    - name: smCharUpper
+      value: 16384
+- enum:
+    values:
+    - name: smChar1byte
+      value: 0
+    - name: smChar2byte
+      value: 32768
+- enum:
+    values:
+    - name: smTransAscii
+      value: 0
+    - name: smTransNative
+      value: 1
+    - name: smTransLower
+      value: 16384
+    - name: smTransUpper
+      value: 32768
+    - name: smMaskAscii
+      value: 1
+    - name: smMaskNative
+      value: 2
+    - name: smMaskAll
+      value: -1
+- enum:
+    values:
+    - name: smScriptVersion
+      value: 0
+    - name: smScriptMunged
+      value: 2
+    - name: smScriptEnabled
+      value: 4
+    - name: smScriptRight
+      value: 6
+    - name: smScriptJust
+      value: 8
+    - name: smScriptRedraw
+      value: 10
+    - name: smScriptSysFond
+      value: 12
+    - name: smScriptAppFond
+      value: 14
+    - name: smScriptNumber
+      value: 16
+    - name: smScriptDate
+      value: 18
+    - name: smScriptSort
+      value: 20
+    - name: smScriptRsvd1
+      value: 22
+    - name: smScriptRsvd2
+      value: 24
+    - name: smScriptRsvd3
+      value: 26
+    - name: smScriptRsvd4
+      value: 28
+    - name: smScriptRsvd5
+      value: 30
+    - name: smScriptKeys
+      value: 32
+    - name: smScriptIcon
+      value: 34
+    - name: smScriptPrint
+      value: 36
+    - name: smScriptTrap
+      value: 38
+    - name: smScriptCreator
+      value: 40
+    - name: smScriptFile
+      value: 42
+    - name: smScriptName
+      value: 44
+- enum:
+    values:
+    - name: smVersion
+      value: 0
+    - name: smMunged
+      value: 2
+    - name: smEnabled
+      value: 4
+    - name: smBiDirect
+      value: 6
+    - name: smFontForce
+      value: 8
+    - name: smIntlForce
+      value: 10
+    - name: smForced
+      value: 12
+    - name: smDefault
+      value: 14
+    - name: smPrint
+      value: 16
+    - name: smSysScript
+      value: 18
+    - name: smAppScript
+      value: 20
+    - name: smKeyScript
+      value: 22
+    - name: smSysRef
+      value: 24
+    - name: smKeyCache
+      value: 26
+    - name: smKeySwap
+      value: 28
+- enum:
+    values:
+    - name: smKCHRCache
+      value: 38
+- enum:
+    values:
+    - name: smVerbNotFound
+      value: -1
+- enum:
+    values:
+    - name: smBreakWord
+      value: 0
+    - name: smBreakChar
+      value: 1
+    - name: smBreakOverflow
+      value: 2
+- enum:
+    values:
+    - name: NotTruncated
+      value: 0
+    - name: Truncated
+      value: 1
+    - name: TruncErr
+      value: -1
+- typedef:
+    name: StyledLineBreakCode
+    type: uint8_t
+- struct:
+    name: DateCacheRec
+    members:
+    - name: hidden
+      type: int16_t[256]
+    size: 512
+- typedef:
+    name: DateCachePtr
+    type: DateCacheRec*
+- struct:
+    name: LongDateRec
+    members:
+    - name: era
+      type: int16_t
+    - name: year
+      type: int16_t
+    - name: month
+      type: int16_t
+    - name: day
+      type: int16_t
+    - name: hour
+      type: int16_t
+    - name: minute
+      type: int16_t
+    - name: second
+      type: int16_t
+    - name: dayOfWeek
+      type: int16_t
+    - name: dayOfYear
+      type: int16_t
+    - name: weekOfYear
+      type: int16_t
+    - name: pm
+      type: int16_t
+    - name: res1
+      type: int16_t
+    - name: res2
+      type: int16_t
+    - name: res3
+      type: int16_t
+    size: 28
+- typedef:
+    name: LongDatePtr
+    type: LongDateRec*
+- typedef:
+    name: TruncCode
+    type: INTEGER
+- typedef:
+    name: JustStyleCode
+    type: int16_t
+- typedef:
+    name: CharByteTable
+    type: int8_t[256]
+- typedef:
+    name: ScriptRunStatus
+    type: int16_t
+- typedef:
+    name: FormatStatus
+    type: INTEGER
+- struct:
+    name: NumFormatStringRec
+    members:
+    - name: fLength
+      type: Byte
+    - name: fVersion
+      type: Byte
+    - name: data
+      type: SignedByte[254]
+    size: 256
+- typedef:
+    name: WideChar
+    type: uint16_t
+    size: 2
+- struct:
+    members:
+    - name: size
+      type: INTEGER
+    - name: data
+      type: WideChar[10]
+    name: WideCharArr
+    size: 22
+- struct:
+    name: NumberParts
+    members:
+    - name: version
+      type: INTEGER
+    - name: data
+      type: WideChar[31]
+    - name: pePlus
+      type: WideCharArr
+    - name: peMinus
+      type: WideCharArr
+    - name: peMinusPlus
+      type: WideCharArr
+    - name: altNumTable
+      type: WideCharArr
+    - name: reserved
+      type: char[20]
+    size: 172
+- typedef:
+    name: Extended80
+    type: extended80
+    size: 10
+- typedef:
+    name: ToggleResults
+    type: int16_t
+    size: 2
+- typedef:
+    name: LongDateField
+    type: uint8_t
+    size: 1
+- typedef:
+    name: DateDelta
+    type: char
+    size: 1
+- struct:
+    name: TogglePB
+    members:
+    - name: togFlags
+      type: int32_t
+    - name: amChars
+      type: ResType
+    - name: pmChars
+      type: ResType
+    - name: reserved
+      type: int32_t[4]
+    size: 28
+- enum:
+    values:
+    - name: smSystemScript
+      value: -1
+- function:
+    name: LongDateToSeconds
+    args:
+    - name: ldatep
+      type: LongDateRec*
+    - name: secs_outp
+      type: ULONGINT*
+- function:
+    name: LongSecondsToDate
+    args:
+    - name: secs_inp
+      type: ULONGINT*
+    - name: ldatep
+      type: LongDateRec*
+- function:
+    name: GetScriptManagerVariable
+    return: LONGINT
+    args:
+    - name: verb
+      type: INTEGER
+- function:
+    name: SetScriptManagerVariable
+    return: OSErr
+    args:
+    - name: verb
+      type: INTEGER
+    - name: param
+      type: LONGINT
+- function:
+    name: GetScriptVariable
+    return: LONGINT
+    args:
+    - name: script
+      type: INTEGER
+    - name: verb
+      type: INTEGER
+- function:
+    name: SetScriptVariable
+    return: OSErr
+    args:
+    - name: script
+      type: INTEGER
+    - name: verb
+      type: INTEGER
+    - name: param
+      type: LONGINT
+- function:
+    name: FontToScript
+    return: INTEGER
+    args:
+    - name: fontnum
+      type: INTEGER
+- function:
+    name: FontScript
+    return: INTEGER
+- function:
+    name: IntlScript
+    return: INTEGER
+- function:
+    name: StringToTime
+    return: String2DateStatus
+    args:
+    - name: textp
+      type: Ptr
+    - name: len
+      type: LONGINT
+    - name: cachep
+      type: Ptr
+    - name: lenusedp
+      type: LONGINT*
+    - name: datetimep
+      type: Ptr*
+- function:
+    name: GetSysDirection
+    return: INTEGER
+- function:
+    name: SetSysDirection
+    args:
+    - name: just
+      type: INTEGER
+- function:
+    name: InitDateCache
+    return: OSErr
+    args:
+    - name: theCache
+      type: DateCachePtr
+- function:
+    name: StringToDate
+    return: String2DateStatus
+    args:
+    - name: text
+      type: Ptr
+    - name: length
+      type: int32_t
+    - name: cache
+      type: DateCachePtr
+    - name: length_used_ret
+      type: int32_t*
+    - name: date_time
+      type: LongDatePtr
+- function:
+    name: FillParseTable
+    return: Boolean
+    args:
+    - name: table
+      type: CharByteTable
+    - name: script
+      type: ScriptCode
+- function:
+    name: ReplaceText
+    return: INTEGER
+    args:
+    - name: base_text
+      type: Handle
+    - name: subst_text
+      type: Handle
+    - name: key
+      type: Str15
+- function:
+    name: StringToExtended
+    return: FormatStatus
+    args:
+    - name: string
+      type: Str255
+    - name: formatp
+      type: NumFormatStringRec*
+    - name: partsp
+      type: NumberParts*
+    - name: xp
+      type: Extended80*
+- function:
+    name: ExtendedToString
+    return: FormatStatus
+    args:
+    - name: xp
+      type: Extended80*
+    - name: formatp
+      type: NumFormatStringRec*
+    - name: partsp
+      type: NumberParts*
+    - name: string
+      type: Str255
+- function:
+    name: StringToFormatRec
+    return: FormatStatus
+    args:
+    - name: in_string
+      type: ConstStringPtr
+    - name: partsp
+      type: NumberParts*
+    - name: out_string
+      type: NumFormatStringRec*
+- function:
+    name: ToggleDate
+    return: ToggleResults
+    args:
+    - name: lsecsp
+      type: LongDateTime*
+    - name: field
+      type: LongDateField
+    - name: delta
+      type: DateDelta
+    - name: ch
+      type: INTEGER
+    - name: paramsp
+      type: TogglePB*
+- function:
+    name: FindScriptRun
+    return: ScriptRunStatus
+    args:
+    - name: textPtr
+      type: Ptr
+    - name: textLen
+      type: LONGINT
+    - name: lenUsedp
+      type: LONGINT*
+- function:
+    name: LowercaseText
+    args:
+    - name: textp
+      type: Ptr
+    - name: len
+      type: INTEGER
+    - name: script
+      type: ScriptCode
+- function:
+    name: UppercaseText
+    args:
+    - name: textp
+      type: Ptr
+    - name: len
+      type: INTEGER
+    - name: script
+      type: ScriptCode
+- function:
+    name: StripDiacritics
+    args:
+    - name: textp
+      type: Ptr
+    - name: len
+      type: INTEGER
+    - name: script
+      type: ScriptCode
+- function:
+    name: UppercaseStripDiacritics
+    args:
+    - name: textp
+      type: Ptr
+    - name: len
+      type: INTEGER
+    - name: script
+      type: ScriptCode
+- function:
+    name: CharacterByteType
+    return: INTEGER
+    args:
+    - name: textBuf
+      type: Ptr
+    - name: textOffset
+      type: INTEGER
+    - name: script
+      type: ScriptCode
+- function:
+    name: CharacterType
+    return: INTEGER
+    args:
+    - name: textbufp
+      type: Ptr
+    - name: offset
+      type: INTEGER
+    - name: script
+      type: ScriptCode
+- function:
+    name: TransliterateText
+    return: INTEGER
+    args:
+    - name: srch
+      type: Handle
+    - name: dsth
+      type: Handle
+    - name: target
+      type: INTEGER
+    - name: srcmask
+      type: LONGINT
+    - name: script
+      type: ScriptCode
+- struct:
+    name: BreakTable
+    size: 260
+    members:
+    - name: charTypes
+      type: char[256]
+    - name: tripleLength
+      type: int16_t
+    - name: triples
+      type: int16_t[1]
+- typedef:
+    name: BreakTablePtr
+    type: BreakTable*
+- struct:
+    name: OffsetPair
+    size: 4
+    members:
+    - name: offFirst
+      type: int16_t
+    - name: offSecond
+      type: int16_t
+- typedef:
+    name: OffsetTable
+    type: OffsetPair[3]
+- struct:
+    name: FVector
+    size: 4
+    members:
+    - name: start
+      type: int16_t
+    - name: length
+      type: int16_t
+- typedef:
+    name: TripleInt
+    type: FVector[3]
+- typedef:
+    name: FormatOrder
+    type: int16_t[1]
+- typedef:
+    name: FormatOrderPtr
+    type: FormatOrder*
+- funptr:
+    name: StyleRunDirectionProcPtr
+    return: Boolean
+    args:
+    - name: styleRunIndex
+      type: int16_t
+    - name: dirParam
+      type: void*
+- typedef:
+    name: ScriptTokenType
+    type: int16_t
+- typedef:
+    name: DelimType
+    type: ScriptTokenType[2]
+- typedef:
+    name: CommentType
+    type: ScriptTokenType[4]
+- struct:
+    name: TokenRec
+    size: 14
+    members:
+    - name: theToken
+      type: ScriptTokenType
+    - name: position
+      type: Ptr
+    - name: length
+      type: int32_t
+    - name: stringPosition
+      type: StringPtr
+- typedef:
+    name: TokenRecPtr
+    type: TokenRec*
+- struct:
+    name: TokenBlock
+    size: 100
+    members:
+    - name: source
+      type: Ptr
+    - name: sourceLength
+      type: int32_t
+    - name: tokenList
+      type: Ptr
+    - name: tokenLength
+      type: int32_t
+    - name: tokenCount
+      type: int32_t
+    - name: stringList
+      type: Ptr
+    - name: stringLength
+      type: int32_t
+    - name: stringCount
+      type: int32_t
+    - name: doString
+      type: Boolean
+    - name: doAppend
+      type: Boolean
+    - name: doAlphanumeric
+      type: Boolean
+    - name: doNest
+      type: Boolean
+    - name: leftDelims
+      type: ScriptTokenType[2]
+    - name: rightDelims
+      type: ScriptTokenType[2]
+    - name: leftComment
+      type: ScriptTokenType[4]
+    - name: rightComment
+      type: ScriptTokenType[4]
+    - name: escapeCode
+      type: ScriptTokenType
+    - name: decimalCode
+      type: ScriptTokenType
+    - name: itlResource
+      type: Handle
+    - name: reserved
+      type: int32_t[8]
+- typedef:
+    name: TokenBlockPtr
+    type: TokenBlock*
+- typedef:
+    name: TokenResults
+    type: int8_t
+- enum:
+    values:
+    - name: tokenOK
+      value: 0
+    - name: tokenOverflow
+      value: 1
+    - name: stringOverflow
+      value: 2
+    - name: badDelim
+      value: 3
+    - name: badEnding
+      value: 4
+    - name: crash
+      value: 5
+- enum:
+    values:
+    - name: tokenUnknown
+      value: 0
+    - name: tokenWhite
+      value: 1
+    - name: tokenLeftLit
+      value: 2
+    - name: tokenRightLit
+      value: 3
+    - name: tokenAlpha
+      value: 4
+    - name: tokenNumeric
+      value: 5
+    - name: tokenNewLine
+      value: 6
+    - name: tokenLeftComment
+      value: 7
+    - name: tokenRightComment
+      value: 8
+    - name: tokenLiteral
+      value: 9
+    - name: tokenEscape
+      value: 10
+    - name: tokenAltNum
+      value: 11
+    - name: tokenRealNum
+      value: 12
+    - name: tokenAltReal
+      value: 13
+    - name: tokenReserve1
+      value: 14
+    - name: tokenReserve2
+      value: 15
+    - name: tokenLeftParen
+      value: 16
+    - name: tokenRightParen
+      value: 17
+    - name: tokenLeftBracket
+      value: 18
+    - name: tokenRightBracket
+      value: 19
+    - name: tokenLeftCurly
+      value: 20
+    - name: tokenRightCurly
+      value: 21
+    - name: tokenLeftEnclose
+      value: 22
+    - name: tokenRightEnclose
+      value: 23
+    - name: tokenPlus
+      value: 24
+    - name: tokenMinus
+      value: 25
+    - name: tokenAsterisk
+      value: 26
+    - name: tokenDivide
+      value: 27
+    - name: tokenPlusMinus
+      value: 28
+    - name: tokenSlash
+      value: 29
+    - name: tokenBackSlash
+      value: 30
+    - name: tokenLess
+      value: 31
+    - name: tokenGreat
+      value: 32
+    - name: tokenEqual
+      value: 33
+    - name: tokenLessEqual2
+      value: 34
+    - name: tokenLessEqual1
+      value: 35
+    - name: tokenGreatEqual2
+      value: 36
+    - name: tokenGreatEqual1
+      value: 37
+    - name: token2Equal
+      value: 38
+    - name: tokenColonEqual
+      value: 39
+    - name: tokenNotEqual
+      value: 40
+    - name: tokenLessGreat
+      value: 41
+    - name: tokenExclamEqual
+      value: 42
+    - name: tokenExclam
+      value: 43
+    - name: tokenTilde
+      value: 44
+    - name: tokenComma
+      value: 45
+    - name: tokenPeriod
+      value: 46
+    - name: tokenLeft2Quote
+      value: 47
+    - name: tokenRight2Quote
+      value: 48
+    - name: tokenLeft1Quote
+      value: 49
+    - name: tokenRight1Quote
+      value: 50
+    - name: token2Quote
+      value: 51
+    - name: token1Quote
+      value: 52
+    - name: tokenSemicolon
+      value: 53
+    - name: tokenPercent
+      value: 54
+    - name: tokenCaret
+      value: 55
+    - name: tokenUnderline
+      value: 56
+    - name: tokenAmpersand
+      value: 57
+    - name: tokenAtSign
+      value: 58
+    - name: tokenBar
+      value: 59
+    - name: tokenQuestion
+      value: 60
+    - name: tokenPi
+      value: 61
+    - name: tokenRoot
+      value: 62
+    - name: tokenSigma
+      value: 63
+    - name: tokenIntegral
+      value: 64
+    - name: tokenMicro
+      value: 65
+    - name: tokenLeftSingGuillemet
+      value: 66
+    - name: tokenRightSingGuillemet
+      value: 67
+    - name: tokenLeftDoubleGuillemet
+      value: 68
+    - name: tokenRightDoubleGuillemet
+      value: 69
+    - name: tokenEmpty
+      value: -1
+    - name: delimPad
+      value: -2
+- function:
+    name: FindWordBreaks
+    args:
+    - name: textPtr
+      type: Ptr
+    - name: textLength
+      type: INTEGER
+    - name: offset
+      type: INTEGER
+    - name: leadingEdge
+      type: Boolean
+    - name: breaks
+      type: BreakTablePtr
+    - name: offsets
+      type: OffsetTable
+    - name: script
+      type: ScriptCode
+- function:
+    name: IntlTokenize
+    return: TokenResults
+    args:
+    - name: tokenParam
+      type: TokenBlockPtr
+- function:
+    name: ScriptOrder
+    return: INTEGER
+    args:
+    - name: script1
+      type: ScriptCode
+    - name: script2
+      type: ScriptCode
+- function:
+    name: LanguageOrder
+    return: INTEGER
+    args:
+    - name: language1
+      type: LangCode
+    - name: language2
+      type: LangCode
+- function:
+    name: StringOrder
+    return: INTEGER
+    args:
+    - name: aStr
+      type: ConstStr255Param
+    - name: bStr
+      type: ConstStr255Param
+    - name: aScript
+      type: ScriptCode
+    - name: bScript
+      type: ScriptCode
+    - name: aLang
+      type: LangCode
+    - name: bLang
+      type: LangCode
+- function:
+    name: TextOrder
+    return: INTEGER
+    args:
+    - name: aPtr
+      type: const void*
+    - name: bPtr
+      type: const void*
+    - name: aLen
+      type: INTEGER
+    - name: bLen
+      type: INTEGER
+    - name: aScript
+      type: ScriptCode
+    - name: bScript
+      type: ScriptCode
+    - name: aLang
+      type: LangCode
+    - name: bLang
+      type: LangCode
+- function:
+    name: CompareText
+    return: INTEGER
+    args:
+    - name: aPtr
+      type: const void*
+    - name: bPtr
+      type: const void*
+    - name: aLen
+      type: INTEGER
+    - name: bLen
+      type: INTEGER
+    - name: itl2Handle
+      type: Handle
+- function:
+    name: IdenticalText
+    return: INTEGER
+    args:
+    - name: aPtr
+      type: const void*
+    - name: bPtr
+      type: const void*
+    - name: aLen
+      type: INTEGER
+    - name: bLen
+      type: INTEGER
+    - name: itl2Handle
+      type: Handle
+- function:
+    name: CompareString
+    return: INTEGER
+    args:
+    - name: aStr
+      type: ConstStr255Param
+    - name: bStr
+      type: ConstStr255Param
+    - name: itl2Handle
+      type: Handle
+- function:
+    name: IdenticalString
+    return: INTEGER
+    args:
+    - name: aStr
+      type: ConstStr255Param
+    - name: bStr
+      type: ConstStr255Param
+    - name: itl2Handle
+      type: Handle
+- function:
+    name: FormatRecToString
+    return: FormatStatus
+    args:
+    - name: myCanonical
+      type: const NumFormatStringRec*
+    - name: partsTable
+      type: const NumberParts*
+    - name: outString
+      type: Str255
+    - name: positions
+      type: TripleInt
+- function:
+    name: ValidDate
+    return: INTEGER
+    args:
+    - name: date
+      type: LongDateRec*
+    - name: flags
+      type: int32_t
+    - name: newSecs
+      type: LongDateTime*
+- enum:
+    values:
+    - name: smTruncEnd
+      value: 0
+    - name: smTruncMiddle
+      value: 16384
+    - name: truncEnd
+      value: 0
+    - name: truncMiddle
+      value: 16384
+- enum:
+    values:
+    - name: smNotTruncated
+      value: 0
+    - name: smTruncated
+      value: 1
+    - name: smTruncErr
+      value: -1

@@ -1,0 +1,182 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CFString.h
+- include: CoreFoundation/CFDate.h
+# Keyboard layouts (the 'uchr' resource).
+- typedef: {name: UCKeyCharSeq, type: UInt16}
+- struct:
+    name: UCKeyStateRecord
+    members:
+    - {name: stateZeroCharData, type: UCKeyCharSeq}
+    - {name: stateZeroNextState, type: UInt16}
+    - {name: stateEntryCount, type: UInt16}
+    - {name: stateEntryFormat, type: UInt16}
+    - {name: stateEntryData, type: "UInt32[1]"}
+- struct:
+    name: UCKeyStateEntryTerminal
+    members:
+    - {name: curState, type: UInt16}
+    - {name: charData, type: UCKeyCharSeq}
+- struct:
+    name: UCKeyStateEntryRange
+    members:
+    - {name: curStateStart, type: UInt16}
+    - {name: curStateRange, type: UInt8}
+    - {name: deltaMultiplier, type: UInt8}
+    - {name: charData, type: UCKeyCharSeq}
+    - {name: nextState, type: UInt16}
+- struct:
+    name: UCKeyboardTypeHeader
+    members:
+    - {name: keyboardTypeFirst, type: UInt32}
+    - {name: keyboardTypeLast, type: UInt32}
+    - {name: keyModifiersToTableNumOffset, type: ByteOffset}
+    - {name: keyToCharTableIndexOffset, type: ByteOffset}
+    - {name: keyStateRecordsIndexOffset, type: ByteOffset}
+    - {name: keyStateTerminatorsOffset, type: ByteOffset}
+    - {name: keySequenceDataIndexOffset, type: ByteOffset}
+- struct:
+    name: UCKeyboardLayout
+    members:
+    - {name: keyLayoutHeaderFormat, type: UInt16}
+    - {name: keyLayoutDataVersion, type: UInt16}
+    - {name: keyLayoutFeatureInfoOffset, type: ByteOffset}
+    - {name: keyboardTypeCount, type: ItemCount}
+    - {name: keyboardTypeList, type: "UCKeyboardTypeHeader[1]"}
+- struct:
+    name: UCKeyLayoutFeatureInfo
+    members:
+    - {name: keyLayoutFeatureInfoFormat, type: UInt16}
+    - {name: reserved, type: UInt16}
+    - {name: maxOutputStringLength, type: UniCharCount}
+- struct:
+    name: UCKeyModifiersToTableNum
+    members:
+    - {name: keyModifiersToTableNumFormat, type: UInt16}
+    - {name: defaultTableNum, type: UInt16}
+    - {name: modifiersCount, type: ItemCount}
+    - {name: tableNum, type: "UInt8[1]"}
+- struct:
+    name: UCKeyToCharTableIndex
+    members:
+    - {name: keyToCharTableIndexFormat, type: UInt16}
+    - {name: keyToCharTableSize, type: UInt16}
+    - {name: keyToCharTableCount, type: ItemCount}
+    - {name: keyToCharTableOffsets, type: "ByteOffset[1]"}
+- struct:
+    name: UCKeyStateRecordsIndex
+    members:
+    - {name: keyStateRecordsIndexFormat, type: UInt16}
+    - {name: keyStateRecordCount, type: UInt16}
+    - {name: keyStateRecordOffsets, type: "ByteOffset[1]"}
+- struct:
+    name: UCKeyStateTerminators
+    members:
+    - {name: keyStateTerminatorsFormat, type: UInt16}
+    - {name: keyStateTerminatorCount, type: UInt16}
+    - {name: keyStateTerminators, type: "UCKeyCharSeq[1]"}
+- struct:
+    name: UCKeySequenceDataIndex
+    members:
+    - {name: keySequenceDataIndexFormat, type: UInt16}
+    - {name: charSequenceCount, type: UInt16}
+    - {name: charSequenceOffsets, type: "UInt16[1]"}
+- enum:
+    values:
+    - {name: kUCKeyOutputStateIndexMask, value: 0x4000}
+    - {name: kUCKeyOutputSequenceIndexMask, value: 0x8000}
+    - {name: kUCKeyOutputTestForIndexMask, value: 0xC000}
+    - {name: kUCKeyOutputGetIndexMask, value: 0x3FFF}
+- enum:
+    values:
+    - {name: kUCKeyStateEntryTerminalFormat, value: 0x0001}
+    - {name: kUCKeyStateEntryRangeFormat, value: 0x0002}
+- enum:
+    values:
+    - {name: kUCKeyLayoutHeaderFormat, value: 0x1002}
+    - {name: kUCKeyLayoutFeatureInfoFormat, value: 0x2001}
+    - {name: kUCKeyModifiersToTableNumFormat, value: 0x3001}
+    - {name: kUCKeyToCharTableIndexFormat, value: 0x4001}
+    - {name: kUCKeyStateRecordsIndexFormat, value: 0x5001}
+    - {name: kUCKeyStateTerminatorsFormat, value: 0x6001}
+    - {name: kUCKeySequenceDataIndexFormat, value: 0x7001}
+- enum:
+    values:
+    - {name: kUCKeyActionDown, value: 0}
+    - {name: kUCKeyActionUp, value: 1}
+    - {name: kUCKeyActionAutoKey, value: 2}
+    - {name: kUCKeyActionDisplay, value: 3}
+- enum:
+    values:
+    - {name: kUCKeyTranslateNoDeadKeysBit, value: 0}
+    - {name: kUCKeyTranslateNoDeadKeysMask, value: 1 << kUCKeyTranslateNoDeadKeysBit}
+- proto: OSStatus UCKeyTranslate(const UCKeyboardLayout *keyLayoutPtr, UInt16 virtualKeyCode, UInt16 keyAction, UInt32 modifierKeyState, UInt32 keyboardType, OptionBits keyTranslateOptions, UInt32 *deadKeyState, UniCharCount maxStringLength, UniCharCount *actualStringLength, UniChar unicodeString[])
+# Collation.
+- typedef: {name: CollatorRef, type: struct OpaqueCollatorRef*}
+- typedef: {name: UCCollateOptions, type: UInt32}
+- typedef: {name: UCCollationValue, type: UInt32}
+- enum:
+    values:
+    - {name: kUCCollateComposeInsensitiveMask, value: 1 << 1}
+    - {name: kUCCollateWidthInsensitiveMask, value: 1 << 2}
+    - {name: kUCCollateCaseInsensitiveMask, value: 1 << 3}
+    - {name: kUCCollateDiacritInsensitiveMask, value: 1 << 4}
+    - {name: kUCCollatePunctuationSignificantMask, value: 1 << 15}
+    - {name: kUCCollateDigitsOverrideMask, value: 1 << 16}
+    - {name: kUCCollateDigitsAsNumberMask, value: 1 << 17}
+- enum:
+    values:
+    - {name: kUCCollateStandardOptions, value: kUCCollateComposeInsensitiveMask | kUCCollateWidthInsensitiveMask}
+- enum:
+    values:
+    - {name: kUCCollateTypeHFSExtended, value: 1}
+- enum:
+    values:
+    - {name: kUCCollateTypeSourceMask, value: 0x000000FF}
+    - {name: kUCCollateTypeShiftBits, value: 24}
+- enum:
+    values:
+    - {name: kUCCollateTypeMask, value: kUCCollateTypeSourceMask << kUCCollateTypeShiftBits}
+- proto: OSStatus UCCreateCollator(LocaleRef locale, LocaleOperationVariant opVariant, UCCollateOptions options, CollatorRef *collatorRef)
+- proto: OSStatus UCGetCollationKey(CollatorRef collatorRef, const UniChar *textPtr, UniCharCount textLength, ItemCount maxKeySize, ItemCount *actualKeySize, UCCollationValue collationKey[])
+- proto: OSStatus UCCompareCollationKeys(const UCCollationValue *key1Ptr, ItemCount key1Length, const UCCollationValue *key2Ptr, ItemCount key2Length, Boolean *equivalent, SInt32 *order)
+- proto: OSStatus UCCompareText(CollatorRef collatorRef, const UniChar *text1Ptr, UniCharCount text1Length, const UniChar *text2Ptr, UniCharCount text2Length, Boolean *equivalent, SInt32 *order)
+- proto: OSStatus UCDisposeCollator(CollatorRef *collatorRef)
+- proto: OSStatus UCCompareTextDefault(UCCollateOptions options, const UniChar *text1Ptr, UniCharCount text1Length, const UniChar *text2Ptr, UniCharCount text2Length, Boolean *equivalent, SInt32 *order)
+- proto: OSStatus UCCompareTextNoLocale(UCCollateOptions options, const UniChar *text1Ptr, UniCharCount text1Length, const UniChar *text2Ptr, UniCharCount text2Length, Boolean *equivalent, SInt32 *order)
+# Text breaks.
+- typedef: {name: TextBreakLocatorRef, type: struct OpaqueTextBreakLocatorRef*}
+- typedef: {name: UCTextBreakType, type: UInt32}
+- enum:
+    values:
+    - {name: kUCTextBreakCharMask, value: 1 << 0}
+    - {name: kUCTextBreakClusterMask, value: 1 << 2}
+    - {name: kUCTextBreakWordMask, value: 1 << 4}
+    - {name: kUCTextBreakLineMask, value: 1 << 6}
+- typedef: {name: UCTextBreakOptions, type: UInt32}
+- enum:
+    values:
+    - {name: kUCTextBreakLeadingEdgeMask, value: 1 << 0}
+    - {name: kUCTextBreakGoBackwardsMask, value: 1 << 1}
+    - {name: kUCTextBreakIterateMask, value: 1 << 2}
+- proto: OSStatus UCCreateTextBreakLocator(LocaleRef locale, LocaleOperationVariant opVariant, UCTextBreakType breakTypes, TextBreakLocatorRef *breakRef)
+- proto: OSStatus UCFindTextBreak(TextBreakLocatorRef breakRef, UCTextBreakType breakType, UCTextBreakOptions options, const UniChar *textPtr, UniCharCount textLength, UniCharArrayOffset startOffset, UniCharArrayOffset *breakOffset)
+- proto: OSStatus UCDisposeTextBreakLocator(TextBreakLocatorRef *breakRef)
+# Type selection (Mac OS X 10.4 and later).
+- typedef: {name: UCTypeSelectRef, type: struct OpaqueUCTypeSelectRef*}
+- typedef: {name: UCTypeSelectOptions, type: SInt32}
+- typedef: {name: UCTSWalkDirection, type: UInt16}
+- enum:
+    values:
+    - {name: kUCTSDirectionNext, value: 0}
+    - {name: kUCTSDirectionPrevious, value: 1}
+- callback: Boolean IndexToUCStringProcPtr(UInt32 index, void *listDataPtr, void *refcon, CFStringRef *outString, UCTypeSelectOptions *tsOptions)
+- proto: OSStatus UCTypeSelectCreateSelector(LocaleRef locale, LocaleOperationVariant opVariant, UCCollateOptions options, UCTypeSelectRef *newSelector)
+- proto: OSStatus UCTypeSelectFlushSelectorData(UCTypeSelectRef ref)
+- proto: OSStatus UCTypeSelectReleaseSelector(UCTypeSelectRef *ref)
+- proto: Boolean UCTypeSelectWouldResetBuffer(UCTypeSelectRef inRef, CFStringRef inText, double inEventTime)
+- proto: OSStatus UCTypeSelectAddKeyToSelector(UCTypeSelectRef inRef, CFStringRef inText, double inEventTime, Boolean *updateFlag)
+- proto: OSStatus UCTypeSelectCompare(UCTypeSelectRef ref, CFStringRef inText, SInt32 *result)
+- proto: OSStatus UCTypeSelectFindItem(UCTypeSelectRef ref, UInt32 listSize, void *listDataPtr, void *refcon, IndexToUCStringUPP userUPP, UInt32 *closestItem)
+- proto: OSStatus UCTypeSelectWalkList(UCTypeSelectRef ref, CFStringRef currSelect, UCTSWalkDirection direction, UInt32 listSize, void *listDataPtr, void *refcon, IndexToUCStringUPP userUPP, UInt32 *closestItem)

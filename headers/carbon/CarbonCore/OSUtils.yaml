@@ -1,0 +1,444 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/OSUtil.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: macXLMachine
+      value: 0
+    - name: macMachine
+      value: 1
+    - name: UNIXMachine
+      value: 1127
+- struct:
+    name: SysParmType
+    members:
+    - name: valid
+      type: Byte
+    - name: aTalkA
+      type: Byte
+    - name: aTalkB
+      type: Byte
+    - name: config
+      type: Byte
+    - name: portA
+      type: INTEGER
+    - name: portB
+      type: INTEGER
+    - name: alarm
+      type: LONGINT
+    - name: font
+      type: INTEGER
+    - name: kbdPrint
+      type: INTEGER
+    - name: volClik
+      type: INTEGER
+    - name: misc
+      type: INTEGER
+    size: 20
+- typedef:
+    name: SysPPtr
+    type: SysParmType*
+- enum:
+    values:
+    - name: dummyType
+    - name: vType
+    - name: ioQType
+    - name: drvQType
+    - name: evType
+    - name: fsQType
+    name: QTypes
+- struct:
+    name: QElem
+    members:
+    - name: qLink
+      type: struct QElem*
+    - name: qType
+      type: short
+    - name: qData
+      type: short[1]
+- typedef:
+    name: QElemPtr
+    type: QElem*
+- struct:
+    name: QHdr
+    members:
+    - name: qFlags
+      type: volatile short
+    - name: qHead
+      type: volatile QElemPtr
+    - name: qTail
+      type: volatile QElemPtr
+    size: 10
+- typedef:
+    name: QHdrPtr
+    type: QHdr*
+- struct:
+    name: DateTimeRec
+    members:
+    - name: year
+      type: INTEGER
+    - name: month
+      type: INTEGER
+    - name: day
+      type: INTEGER
+    - name: hour
+      type: INTEGER
+    - name: minute
+      type: INTEGER
+    - name: second
+      type: INTEGER
+    - name: dayOfWeek
+      type: INTEGER
+    size: 14
+- struct:
+    name: SysEnvRec
+    members:
+    - name: environsVersion
+      type: INTEGER
+    - name: machineType
+      type: INTEGER
+    - name: systemVersion
+      type: INTEGER
+    - name: processor
+      type: INTEGER
+    - name: hasFPU
+      type: Boolean
+    - name: hasColorQD
+      type: Boolean
+    - name: keyBoardType
+      type: INTEGER
+    - name: atDrvrVersNum
+      type: INTEGER
+    - name: sysVRefNum
+      type: INTEGER
+    size: 16
+- typedef:
+    name: SysEnvRecPtr
+    type: SysEnvRec*
+- enum:
+    values:
+    - name: curSysEnvVers
+      value: 2
+- enum:
+    values:
+    - name: envMachUnknown
+      value: 0
+    - name: env512KE
+      value: 1
+    - name: envMacPlus
+      value: 2
+    - name: envSE
+      value: 3
+    - name: envMacII
+      value: 4
+    - name: envMac
+      value: -1
+    - name: envXL
+      value: -2
+- enum:
+    values:
+    - name: envCPUUnknown
+      value: 0
+    - name: env68000
+      value: 1
+    - name: env68020
+      value: 3
+    - name: env68030
+      value: 4
+    - name: env68040
+      value: 5
+- enum:
+    values:
+    - name: envUnknownKbd
+      value: 0
+    - name: envMacKbd
+      value: 1
+    - name: envMacAndPad
+      value: 2
+    - name: envMacPlusKbd
+      value: 3
+    - name: envAExtendKbd
+      value: 4
+    - name: envStandADBKbd
+      value: 5
+- typedef:
+    name: TrapType
+    type: SignedByte
+- enum:
+    values:
+    - name: kOSTrapType
+    - name: kToolboxTrapType
+- function:
+    name: HandToHand
+    return: OSErr
+    args:
+    - name: h
+      type: Handle*
+- function:
+    name: PtrToHand
+    return: OSErr
+    args:
+    - name: p
+      type: const void*
+    - name: h
+      type: Handle*
+    - name: s
+      type: LONGINT
+- function:
+    name: PtrToXHand
+    return: OSErr
+    args:
+    - name: p
+      type: const void*
+    - name: h
+      type: Handle
+    - name: s
+      type: LONGINT
+- function:
+    name: HandAndHand
+    return: OSErr
+    args:
+    - name: h1
+      type: Handle
+    - name: h2
+      type: Handle
+- function:
+    name: PtrAndHand
+    return: OSErr
+    args:
+    - name: p
+      type: const void*
+    - name: h
+      type: Handle
+    - name: s1
+      type: LONGINT
+- function:
+    name: RelString
+    return: INTEGER
+    args:
+    - name: s1
+      type: ConstStringPtr
+    - name: s2
+      type: ConstStringPtr
+    - name: casesig
+      type: Boolean
+    - name: diacsig
+      type: Boolean
+- function:
+    name: EqualString
+    return: Boolean
+    args:
+    - name: s1
+      type: ConstStringPtr
+    - name: s2
+      type: ConstStringPtr
+    - name: casesig
+      type: Boolean
+    - name: diacsig
+      type: Boolean
+- function:
+    name: UpperString
+    args:
+    - name: s
+      type: StringPtr
+    - name: diac
+      type: Boolean
+- function:
+    name: GetDateTime
+    args:
+    - name: mactimepointer
+      type: ULONGINT*
+- function:
+    name: ReadDateTime
+    return: OSErr
+    args:
+    - name: secs
+      type: ULONGINT*
+- function:
+    name: SetDateTime
+    return: OSErr
+    args:
+    - name: mactime
+      type: ULONGINT
+- function:
+    name: DateToSeconds
+    args:
+    - name: d
+      type: DateTimeRec*
+    - name: s
+      type: ULONGINT*
+- function:
+    name: SecondsToDate
+    args:
+    - name: mactime
+      type: ULONGINT
+    - name: d
+      type: DateTimeRec*
+- function:
+    name: GetTime
+    args:
+    - name: d
+      type: DateTimeRec*
+- function:
+    name: SetTime
+    args:
+    - name: d
+      type: DateTimeRec*
+- function:
+    name: InitUtil
+    return: OSErr
+- function:
+    name: GetSysPPtr
+    return: SysPPtr
+- function:
+    name: WriteParam
+    return: OSErr
+- function:
+    name: Enqueue
+    args:
+    - name: e
+      type: QElemPtr
+    - name: h
+      type: QHdrPtr
+- function:
+    name: Dequeue
+    return: OSErr
+    args:
+    - name: e
+      type: QElemPtr
+    - name: h
+      type: QHdrPtr
+- enum:
+    values:
+    - name: _Unimplemented
+      value: 43167
+- function:
+    name: Delay
+    args:
+    - name: n
+      type: LONGINT
+    - name: ftp
+      type: LONGINT*
+- function:
+    name: DebugStr
+    args:
+    - name: p
+      type: ConstStringPtr
+- function:
+    name: Debugger
+- function:
+    name: MakeDataExecutable
+    args:
+    - name: ptr
+      type: void*
+    - name: sz
+      type: uint32_t
+- function:
+    name: SetCurrentA5
+    return: LONGINT
+- function:
+    name: SetA5
+    return: LONGINT
+    args:
+    - name: a5
+      type: LONGINT
+- function:
+    name: c2pstrcpy
+    args:
+    - name: dst
+      type: Str255
+    - name: src
+      type: const char*
+- function:
+    name: p2cstrcpy
+    args:
+    - name: dst
+      type: char *
+    - name: src
+      type: ConstStr255Param
+- function:
+    name: CopyCStringToPascal
+    args:
+    - name: src
+      type: const char*
+    - name: dst
+      type: Str255
+- function:
+    name: CopyPascalStringToC
+    args:
+    - name: src
+      type: ConstStr255Param
+    - name: dst
+      type: char *
+- union:
+    name: MachineLocationDelta
+    size: 4
+    members:
+    - name: dlsDelta
+      type: int8_t
+    - name: gmtDelta
+      type: int32_t
+- struct:
+    name: MachineLocation
+    size: 12
+    members:
+    - name: latitude
+      type: Fixed
+    - name: longitude
+      type: Fixed
+    - name: u
+      type: MachineLocationDelta
+- callback: void DeferredTaskProcPtr(long dtParam)
+- struct:
+    name: DeferredTask
+    size: 20
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: dtFlags
+      type: INTEGER
+    - name: dtAddr
+      type: DeferredTaskUPP
+    - name: dtParam
+      type: int32_t
+    - name: dtReserved
+      type: int32_t
+- typedef:
+    name: DeferredTaskPtr
+    type: DeferredTask*
+- callback: void UserFnProcPtr(void *parameter)
+- typedef:
+    name: StatusRegisterContents
+    type: INTEGER
+- function:
+    name: ReadLocation
+    args:
+    - name: loc
+      type: MachineLocation*
+- function:
+    name: WriteLocation
+    args:
+    - name: loc
+      type: const MachineLocation*
+- function:
+    name: DTInstall
+    return: OSErr
+    args:
+    - name: dtTaskPtr
+      type: DeferredTaskPtr
+- function:
+    name: SysBreak
+- function:
+    name: SysBreakStr
+    args:
+    - name: debuggerMsg
+      type: ConstStr255Param
+- function:
+    name: SysBreakFunc
+    args:
+    - name: debuggerMsg
+      type: ConstStr255Param

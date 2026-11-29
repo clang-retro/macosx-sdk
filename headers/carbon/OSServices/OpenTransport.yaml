@@ -1,0 +1,1294 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/OpenTransport.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- typedef:
+    name: OTTimeout
+    type: UInt32
+- typedef:
+    name: OTSequence
+    type: SInt32
+- typedef:
+    name: OTNameID
+    type: SInt32
+- typedef:
+    name: OTReason
+    type: SInt32
+- typedef:
+    name: OTQLen
+    type: UInt32
+- typedef:
+    name: OTClientName
+    type: UInt8*
+- typedef:
+    name: OTCommand
+    type: SInt32
+- typedef:
+    name: OTOpenFlags
+    type: UInt32
+- typedef:
+    name: OTUnitDataFlags
+    type: UInt16
+- typedef:
+    name: OTFlags
+    type: UInt32
+- typedef:
+    name: OTBand
+    type: UInt8
+- typedef:
+    name: OTResult
+    type: SInt32
+- typedef:
+    name: OTEventCode
+    type: UInt32
+- typedef:
+    name: OTByteCount
+    type: UInt32
+- typedef:
+    name: OTItemCount
+    type: UInt32
+- typedef:
+    name: OTInt32
+    type: SInt32
+- typedef:
+    name: OTUInt32
+    type: UInt32
+- typedef:
+    name: OTUInt8Param
+    type: UInt8
+- typedef:
+    name: OTUInt16Param
+    type: UInt16
+- typedef:
+    name: OTDataSize
+    type: SInt32
+- typedef:
+    name: OTServiceType
+    type: UInt32
+- typedef:
+    name: OTStructType
+    type: UInt32
+- typedef:
+    name: OTFieldsType
+    type: UInt32
+- typedef:
+    name: OTXTILevel
+    type: UInt32
+- typedef:
+    name: OTXTIName
+    type: UInt32
+- typedef:
+    name: OTXTIStates
+    type: UInt32
+- typedef:
+    name: OTAddressType
+    type: UInt16
+- typedef:
+    name: OTPortRef
+    type: UInt32
+- typedef:
+    name: OTTimeStamp
+    type: UnsignedWide
+- typedef:
+    name: OTInitializationFlags
+    type: UInt32
+- typedef:
+    name: OTDeferredTaskRef
+    type: long
+- typedef:
+    name: OTSystemTaskRef
+    type: long
+- typedef:
+    name: ProviderRef
+    type: struct OpaqueProviderRef*
+- typedef:
+    name: EndpointRef
+    type: ProviderRef
+- typedef:
+    name: MapperRef
+    type: ProviderRef
+- typedef:
+    name: OTConfigurationRef
+    type: struct OpaqueOTConfigurationRef*
+- typedef:
+    name: OTClientContextPtr
+    type: struct OpaqueOTClientContextPtr*
+- enum:
+    values:
+    - name: kOTInvalidRef
+      value: 0
+    - name: kOTInvalidProviderRef
+      value: 0
+    - name: kOTInvalidEndpointRef
+      value: 0
+    - name: kOTInvalidMapperRef
+      value: 0
+- funptr:
+    name: OTNotifyUPP
+    args:
+    - name: contextPtr
+      type: void*
+    - name: code
+      type: OTEventCode
+    - name: result
+      type: OTResult
+    - name: cookie
+      type: void*
+- funptr:
+    name: OTProcessUPP
+    args:
+    - name: arg
+      type: void*
+    callconv: C
+- enum:
+    values:
+    - name: T_LISTEN
+      value: 1
+    - name: T_CONNECT
+      value: 2
+    - name: T_DATA
+      value: 4
+    - name: T_EXDATA
+      value: 8
+    - name: T_DISCONNECT
+      value: 16
+    - name: T_ERROR
+      value: 32
+    - name: T_UDERR
+      value: 64
+    - name: T_ORDREL
+      value: 128
+    - name: T_GODATA
+      value: 256
+    - name: T_GOEXDATA
+      value: 512
+    - name: T_REQUEST
+      value: 1024
+    - name: T_REPLY
+      value: 2048
+    - name: T_PASSCON
+      value: 4096
+    - name: T_RESET
+      value: 8192
+    - name: kPRIVATEEVENT
+      value: 268435456
+    - name: kCOMPLETEEVENT
+      value: 536870912
+    - name: T_BINDCOMPLETE
+      value: 536870913
+    - name: T_UNBINDCOMPLETE
+      value: 536870914
+    - name: T_ACCEPTCOMPLETE
+      value: 536870915
+    - name: T_REPLYCOMPLETE
+      value: 536870916
+    - name: T_DISCONNECTCOMPLETE
+      value: 536870917
+    - name: T_OPTMGMTCOMPLETE
+      value: 536870918
+    - name: T_OPENCOMPLETE
+      value: 536870919
+    - name: T_GETPROTADDRCOMPLETE
+      value: 536870920
+    - name: T_RESOLVEADDRCOMPLETE
+      value: 536870921
+    - name: T_GETINFOCOMPLETE
+      value: 536870922
+    - name: T_SYNCCOMPLETE
+      value: 536870923
+    - name: T_MEMORYRELEASED
+      value: 536870924
+    - name: T_REGNAMECOMPLETE
+      value: 536870925
+    - name: T_DELNAMECOMPLETE
+      value: 536870926
+    - name: T_LKUPNAMECOMPLETE
+      value: 536870927
+    - name: T_LKUPNAMERESULT
+      value: 536870928
+    - name: kOTSyncIdleEvent
+      value: 536870929
+    - name: kSTREAMEVENT
+      value: 553648128
+    - name: kOTProviderWillClose
+      value: 603979777
+    - name: kOTProviderIsClosed
+      value: 603979778
+- enum:
+    values:
+    - name: T_UNINIT
+      value: 0
+    - name: T_UNBND
+      value: 1
+    - name: T_IDLE
+      value: 2
+    - name: T_OUTCON
+      value: 3
+    - name: T_INCON
+      value: 4
+    - name: T_DATAXFER
+      value: 5
+    - name: T_OUTREL
+      value: 6
+    - name: T_INREL
+      value: 7
+- enum:
+    values:
+    - name: T_MORE
+      value: 1
+    - name: T_EXPEDITED
+      value: 2
+    - name: T_ACKNOWLEDGED
+      value: 4
+    - name: T_PARTIALDATA
+      value: 8
+    - name: T_NORECEIPT
+      value: 16
+    - name: T_TIMEDOUT
+      value: 32
+- enum:
+    values:
+    - name: T_NEGOTIATE
+      value: 4
+    - name: T_CHECK
+      value: 8
+    - name: T_DEFAULT
+      value: 16
+    - name: T_CURRENT
+      value: 128
+    - name: T_SUCCESS
+      value: 32
+    - name: T_FAILURE
+      value: 64
+    - name: T_PARTSUCCESS
+      value: 256
+    - name: T_READONLY
+      value: 512
+    - name: T_NOTSUPPORT
+      value: 1024
+- enum:
+    values:
+    - name: T_COTS
+      value: 1
+    - name: T_COTS_ORD
+      value: 2
+    - name: T_CLTS
+      value: 3
+    - name: T_TRANS
+      value: 5
+    - name: T_TRANS_ORD
+      value: 6
+    - name: T_TRANS_CLTS
+      value: 7
+- enum:
+    values:
+    - name: T_SENDZERO
+      value: 1
+    - name: T_XPG4_1
+      value: 2
+- enum:
+    values:
+    - name: T_INFINITE
+      value: -1
+    - name: T_INVALID
+      value: -2
+- enum:
+    values:
+    - name: T_BIND
+      value: 1
+    - name: T_OPTMGMT
+      value: 2
+    - name: T_CALL
+      value: 3
+    - name: T_DIS
+      value: 4
+    - name: T_UNITDATA
+      value: 5
+    - name: T_UDERROR
+      value: 6
+    - name: T_INFO
+      value: 7
+    - name: T_REPLYDATA
+      value: 8
+    - name: T_REQUESTDATA
+      value: 9
+    - name: T_UNITREQUEST
+      value: 10
+    - name: T_UNITREPLY
+      value: 11
+- enum:
+    values:
+    - name: T_ADDR
+      value: 1
+    - name: T_OPT
+      value: 2
+    - name: T_UDATA
+      value: 4
+    - name: T_ALL
+      value: 65535
+- enum:
+    values:
+    - name: XTI_GENERIC
+      value: 65535
+    - name: XTI_DEBUG
+      value: 1
+    - name: XTI_LINGER
+      value: 128
+    - name: XTI_RCVBUF
+      value: 4098
+    - name: XTI_RCVLOWAT
+      value: 4100
+    - name: XTI_SNDBUF
+      value: 4097
+    - name: XTI_SNDLOWAT
+      value: 4099
+    - name: XTI_PROTOTYPE
+      value: 4101
+    - name: OPT_CHECKSUM
+      value: 1536
+    - name: OPT_RETRYCNT
+      value: 1537
+    - name: OPT_INTERVAL
+      value: 1538
+    - name: OPT_ENABLEEOM
+      value: 1539
+    - name: OPT_SELFSEND
+      value: 1540
+    - name: OPT_SERVERSTATUS
+      value: 1541
+    - name: OPT_ALERTENABLE
+      value: 1542
+    - name: OPT_KEEPALIVE
+      value: 8
+    - name: T_YES
+      value: 1
+    - name: T_NO
+      value: 0
+    - name: T_UNUSED
+      value: -1
+    - name: kOTOptionHeaderSize
+      value: 16
+    - name: kOTBooleanOptionDataSize
+      value: 4
+    - name: kOTBooleanOptionSize
+      value: 20
+    - name: kOTOneByteOptionSize
+      value: 17
+    - name: kOTTwoByteOptionSize
+      value: 18
+    - name: kOTFourByteOptionSize
+      value: 20
+- enum:
+    values:
+    - name: kInitOTForApplicationMask
+      value: 1
+    - name: kInitOTForExtensionMask
+      value: 2
+- enum:
+    values:
+    - name: gestaltOpenTptPresentMask
+      value: 1
+    - name: gestaltOpenTptLoadedMask
+      value: 2
+    - name: gestaltOpenTptAppleTalkPresentMask
+      value: 4
+    - name: gestaltOpenTptAppleTalkLoadedMask
+      value: 8
+    - name: gestaltOpenTptTCPPresentMask
+      value: 16
+    - name: gestaltOpenTptTCPLoadedMask
+      value: 32
+    - name: gestaltOpenTptIPXSPXPresentMask
+      value: 64
+    - name: gestaltOpenTptIPXSPXLoadedMask
+      value: 128
+    - name: gestaltOpenTptVersions
+      value: '''otvr'''
+- define:
+    name: kNetbufDataIsOTData
+    value: (~(UInt32)1)
+- define:
+    name: kOTNetbufDataIsOTData
+    value: kNetbufDataIsOTData
+- struct:
+    name: TNetbuf
+    members:
+    - name: maxlen
+      type: OTByteCount
+    - name: len
+      type: OTByteCount
+    - name: buf
+      type: UInt8*
+    size: 12
+    align: power
+- struct:
+    name: OTData
+    members:
+    - name: fNext
+      type: void*
+    - name: fData
+      type: void*
+    - name: fLen
+      type: OTByteCount
+    size: 12
+    align: power
+- struct:
+    name: OTAddress
+    members:
+    - name: fAddressType
+      type: OTAddressType
+    - name: fAddress[1]
+      type: UInt8
+    size: 4
+    align: power
+- struct:
+    name: TBind
+    members:
+    - name: addr
+      type: TNetbuf
+    - name: qlen
+      type: OTQLen
+    size: 16
+    align: power
+- struct:
+    name: TDiscon
+    members:
+    - name: udata
+      type: TNetbuf
+    - name: reason
+      type: OTReason
+    - name: sequence
+      type: OTSequence
+    size: 20
+    align: power
+- struct:
+    name: TCall
+    members:
+    - name: addr
+      type: TNetbuf
+    - name: opt
+      type: TNetbuf
+    - name: udata
+      type: TNetbuf
+    - name: sequence
+      type: OTSequence
+    size: 40
+    align: power
+- struct:
+    name: TUnitData
+    members:
+    - name: addr
+      type: TNetbuf
+    - name: opt
+      type: TNetbuf
+    - name: udata
+      type: TNetbuf
+    size: 36
+    align: power
+- struct:
+    name: TUDErr
+    members:
+    - name: addr
+      type: TNetbuf
+    - name: opt
+      type: TNetbuf
+    - name: error
+      type: SInt32
+    size: 28
+    align: power
+- struct:
+    name: TOptMgmt
+    members:
+    - name: opt
+      type: TNetbuf
+    - name: flags
+      type: OTFlags
+    size: 16
+    align: power
+- struct:
+    name: TOptionHeader
+    members:
+    - name: len
+      type: OTByteCount
+    - name: level
+      type: OTXTILevel
+    - name: name
+      type: OTXTIName
+    - name: status
+      type: UInt32
+    size: 16
+    align: power
+- struct:
+    name: TOption
+    members:
+    - name: len
+      type: OTByteCount
+    - name: level
+      type: OTXTILevel
+    - name: name
+      type: OTXTIName
+    - name: status
+      type: UInt32
+    - name: value[1]
+      type: UInt32
+    size: 20
+    align: power
+- struct:
+    name: TEndpointInfo
+    members:
+    - name: addr
+      type: OTDataSize
+    - name: options
+      type: OTDataSize
+    - name: tsdu
+      type: OTDataSize
+    - name: etsdu
+      type: OTDataSize
+    - name: connect
+      type: OTDataSize
+    - name: discon
+      type: OTDataSize
+    - name: servtype
+      type: OTServiceType
+    - name: flags
+      type: UInt32
+    size: 32
+    align: power
+- struct:
+    name: OTLink
+    members:
+    - name: fNext
+      type: struct OTLink*
+    size: 4
+    align: power
+- struct:
+    name: OTLIFO
+    members:
+    - name: fHead
+      type: OTLink*
+    size: 4
+    align: power
+- struct:
+    name: OTList
+    members:
+    - name: fHead
+      type: OTLink*
+    size: 4
+    align: power
+- function:
+    name: OTCloseProvider
+    return: OSStatus
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTSetSynchronous
+    return: OSStatus
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTSetAsynchronous
+    return: OSStatus
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTIsSynchronous
+    return: Boolean
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTSetBlocking
+    return: OSStatus
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTSetNonBlocking
+    return: OSStatus
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTIsBlocking
+    return: Boolean
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTInstallNotifier
+    return: OSStatus
+    args:
+    - name: ref
+      type: ProviderRef
+    - name: proc
+      type: OTNotifyUPP
+    - name: contextPtr
+      type: void*
+    callconv: C
+- function:
+    name: OTRemoveNotifier
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTUseSyncIdleEvents
+    return: OSStatus
+    args:
+    - name: ref
+      type: ProviderRef
+    - name: useEvents
+      type: Boolean
+    callconv: C
+- function:
+    name: OTEnterNotifier
+    return: Boolean
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTLeaveNotifier
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTAckSends
+    return: OSStatus
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTDontAckSends
+    return: OSStatus
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTIsAckingSends
+    return: Boolean
+    args:
+    - name: ref
+      type: ProviderRef
+    callconv: C
+- function:
+    name: OTCancelSynchronousCalls
+    return: OSStatus
+    args:
+    - name: ref
+      type: ProviderRef
+    - name: err
+      type: OSStatus
+    callconv: C
+- function:
+    name: OTIoctl
+    return: SInt32
+    args:
+    - name: ref
+      type: ProviderRef
+    - name: cmd
+      type: UInt32
+    - name: data
+      type: void*
+    callconv: C
+- function:
+    name: OTGetEndpointInfo
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: info
+      type: TEndpointInfo*
+    callconv: C
+- function:
+    name: OTGetEndpointState
+    return: OTResult
+    args:
+    - name: ref
+      type: EndpointRef
+    callconv: C
+- function:
+    name: OTLook
+    return: OTResult
+    args:
+    - name: ref
+      type: EndpointRef
+    callconv: C
+- function:
+    name: OTCountDataBytes
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: countPtr
+      type: OTByteCount*
+    callconv: C
+- function:
+    name: OTGetProtAddress
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: boundAddr
+      type: TBind*
+    - name: peerAddr
+      type: TBind*
+    callconv: C
+- function:
+    name: OTResolveAddress
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: reqAddr
+      type: TBind*
+    - name: retAddr
+      type: TBind*
+    - name: timeOut
+      type: OTTimeout
+    callconv: C
+- function:
+    name: OTFree
+    return: OTResult
+    args:
+    - name: ptr
+      type: void*
+    - name: structType
+      type: OTStructType
+    callconv: C
+- function:
+    name: OTOptionManagement
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: req
+      type: TOptMgmt*
+    - name: ret
+      type: TOptMgmt*
+    callconv: C
+- function:
+    name: OTNextOption
+    return: OSStatus
+    args:
+    - name: buffer
+      type: UInt8*
+    - name: buflen
+      type: UInt32
+    - name: prevOptPtr
+      type: TOption**
+    callconv: C
+- function:
+    name: OTFindOption
+    return: TOption*
+    args:
+    - name: buffer
+      type: UInt8*
+    - name: buflen
+      type: UInt32
+    - name: level
+      type: OTXTILevel
+    - name: name
+      type: OTXTIName
+    callconv: C
+- function:
+    name: OTBind
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: reqAddr
+      type: TBind*
+    - name: retAddr
+      type: TBind*
+    callconv: C
+- function:
+    name: OTUnbind
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    callconv: C
+- function:
+    name: OTConnect
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: sndCall
+      type: TCall*
+    - name: rcvCall
+      type: TCall*
+    callconv: C
+- function:
+    name: OTRcvConnect
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: call
+      type: TCall*
+    callconv: C
+- function:
+    name: OTListen
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: call
+      type: TCall*
+    callconv: C
+- function:
+    name: OTAccept
+    return: OSStatus
+    args:
+    - name: listener
+      type: EndpointRef
+    - name: worker
+      type: EndpointRef
+    - name: call
+      type: TCall*
+    callconv: C
+- function:
+    name: OTSndDisconnect
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: call
+      type: TCall*
+    callconv: C
+- function:
+    name: OTSndOrderlyDisconnect
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    callconv: C
+- function:
+    name: OTRcvDisconnect
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: discon
+      type: TDiscon*
+    callconv: C
+- function:
+    name: OTRcvOrderlyDisconnect
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    callconv: C
+- function:
+    name: OTRcv
+    return: OTResult
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: buf
+      type: void*
+    - name: nbytes
+      type: OTByteCount
+    - name: flags
+      type: OTFlags*
+    callconv: C
+- function:
+    name: OTSnd
+    return: OTResult
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: buf
+      type: void*
+    - name: nbytes
+      type: OTByteCount
+    - name: flags
+      type: OTFlags
+    callconv: C
+- function:
+    name: OTSndUData
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: udata
+      type: TUnitData*
+    callconv: C
+- function:
+    name: OTRcvUData
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: udata
+      type: TUnitData*
+    - name: flags
+      type: OTFlags*
+    callconv: C
+- function:
+    name: OTRcvUDErr
+    return: OSStatus
+    args:
+    - name: ref
+      type: EndpointRef
+    - name: uderr
+      type: TUDErr*
+    callconv: C
+- function:
+    name: OTIdle
+    callconv: C
+- function:
+    name: OTDelay
+    return: OSStatus
+    args:
+    - name: seconds
+      type: UInt32
+    callconv: C
+- function:
+    name: OTCreateConfiguration
+    return: OTConfigurationRef
+    args:
+    - name: path
+      type: const char*
+    callconv: C
+- function:
+    name: OTCloneConfiguration
+    return: OTConfigurationRef
+    args:
+    - name: cfig
+      type: OTConfigurationRef
+    callconv: C
+- function:
+    name: OTDestroyConfiguration
+    args:
+    - name: cfig
+      type: OTConfigurationRef
+    callconv: C
+- function:
+    name: OTFreeMem
+    args:
+    - name: mem
+      type: void*
+    callconv: C
+- function:
+    name: OTMemcpy
+    args:
+    - name: dest
+      type: void*
+    - name: src
+      type: const void*
+    - name: nBytes
+      type: OTByteCount
+    callconv: C
+- function:
+    name: OTMemcmp
+    return: Boolean
+    args:
+    - name: mem1
+      type: const void*
+    - name: mem2
+      type: const void*
+    - name: nBytes
+      type: OTByteCount
+    callconv: C
+- function:
+    name: OTMemmove
+    args:
+    - name: dest
+      type: void*
+    - name: src
+      type: const void*
+    - name: nBytes
+      type: OTByteCount
+    callconv: C
+- function:
+    name: OTMemzero
+    args:
+    - name: dest
+      type: void*
+    - name: nBytes
+      type: OTByteCount
+    callconv: C
+- function:
+    name: OTMemset
+    args:
+    - name: dest
+      type: void*
+    - name: toSet
+      type: OTUInt8Param
+    - name: nBytes
+      type: OTByteCount
+    callconv: C
+- function:
+    name: OTStrLength
+    return: OTByteCount
+    args:
+    - name: str
+      type: const char*
+    callconv: C
+- function:
+    name: OTStrCopy
+    args:
+    - name: dest
+      type: char*
+    - name: src
+      type: const char*
+    callconv: C
+- function:
+    name: OTStrCat
+    args:
+    - name: dest
+      type: char*
+    - name: src
+      type: const char*
+    callconv: C
+- function:
+    name: OTStrEqual
+    return: Boolean
+    args:
+    - name: src1
+      type: const char*
+    - name: src2
+      type: const char*
+    callconv: C
+- function:
+    name: OTGetTimeStamp
+    args:
+    - name: currentTime
+      type: OTTimeStamp*
+    callconv: C
+- function:
+    name: OTSubtractTimeStamps
+    return: OTTimeStamp*
+    args:
+    - name: result
+      type: OTTimeStamp*
+    - name: startTime
+      type: OTTimeStamp*
+    - name: endEnd
+      type: OTTimeStamp*
+    callconv: C
+- function:
+    name: OTTimeStampInMilliseconds
+    return: UInt32
+    args:
+    - name: delta
+      type: OTTimeStamp*
+    callconv: C
+- function:
+    name: OTTimeStampInMicroseconds
+    return: UInt32
+    args:
+    - name: delta
+      type: OTTimeStamp*
+    callconv: C
+- function:
+    name: OTElapsedMilliseconds
+    return: UInt32
+    args:
+    - name: startTime
+      type: OTTimeStamp*
+    callconv: C
+- function:
+    name: OTElapsedMicroseconds
+    return: UInt32
+    args:
+    - name: startTime
+      type: OTTimeStamp*
+    callconv: C
+- function:
+    name: OTGetClockTimeInSecs
+    return: UInt32
+    callconv: C
+- function:
+    name: OTLIFOEnqueue
+    args:
+    - name: list
+      type: OTLIFO*
+    - name: link
+      type: OTLink*
+    callconv: C
+- function:
+    name: OTLIFODequeue
+    return: OTLink*
+    args:
+    - name: list
+      type: OTLIFO*
+    callconv: C
+- function:
+    name: OTLIFOStealList
+    return: OTLink*
+    args:
+    - name: list
+      type: OTLIFO*
+    callconv: C
+- function:
+    name: OTReverseList
+    return: OTLink*
+    args:
+    - name: list
+      type: OTLink*
+    callconv: C
+- function:
+    name: OTAddFirst
+    args:
+    - name: list
+      type: OTList*
+    - name: link
+      type: OTLink*
+    callconv: C
+- function:
+    name: OTAddLast
+    args:
+    - name: list
+      type: OTList*
+    - name: link
+      type: OTLink*
+    callconv: C
+- function:
+    name: OTRemoveFirst
+    return: OTLink*
+    args:
+    - name: list
+      type: OTList*
+    callconv: C
+- function:
+    name: OTRemoveLast
+    return: OTLink*
+    args:
+    - name: list
+      type: OTList*
+    callconv: C
+- function:
+    name: OTGetFirst
+    return: OTLink*
+    args:
+    - name: list
+      type: OTList*
+    callconv: C
+- function:
+    name: OTGetLast
+    return: OTLink*
+    args:
+    - name: list
+      type: OTList*
+    callconv: C
+- function:
+    name: OTIsInList
+    return: Boolean
+    args:
+    - name: list
+      type: OTList*
+    - name: link
+      type: OTLink*
+    callconv: C
+- function:
+    name: OTRemoveLink
+    return: Boolean
+    args:
+    - name: list
+      type: OTList*
+    - name: link
+      type: OTLink*
+    callconv: C
+- function:
+    name: OTGetIndexedLink
+    return: OTLink*
+    args:
+    - name: list
+      type: OTList*
+    - name: index
+      type: OTItemCount
+    callconv: C
+- function:
+    name: OTScheduleDeferredTask
+    return: Boolean
+    args:
+    - name: dtCookie
+      type: long
+    callconv: C
+- function:
+    name: OTDestroyDeferredTask
+    return: OSStatus
+    args:
+    - name: dtCookie
+      type: long
+    callconv: C
+- function:
+    name: OTCanMakeSyncCall
+    return: Boolean
+    callconv: C
+- function:
+    name: OTAtomicSetBit
+    return: Boolean
+    args:
+    - name: bytePtr
+      type: UInt8*
+    - name: bitNumber
+      type: OTByteCount
+    callconv: C
+- function:
+    name: OTAtomicClearBit
+    return: Boolean
+    args:
+    - name: bytePtr
+      type: UInt8*
+    - name: bitNumber
+      type: OTByteCount
+    callconv: C
+- function:
+    name: OTAtomicTestBit
+    return: Boolean
+    args:
+    - name: bytePtr
+      type: UInt8*
+    - name: bitNumber
+      type: OTByteCount
+    callconv: C
+- function:
+    name: OTCompareAndSwapPtr
+    return: Boolean
+    args:
+    - name: oldValue
+      type: void*
+    - name: newValue
+      type: void*
+    - name: dest
+      type: void**
+    callconv: C
+- function:
+    name: OTCompareAndSwap32
+    return: Boolean
+    args:
+    - name: oldValue
+      type: UInt32
+    - name: newValue
+      type: UInt32
+    - name: dest
+      type: UInt32*
+    callconv: C
+- function:
+    name: OTAtomicAdd32
+    return: SInt32
+    args:
+    - name: toAdd
+      type: SInt32
+    - name: dest
+      type: SInt32*
+    callconv: C

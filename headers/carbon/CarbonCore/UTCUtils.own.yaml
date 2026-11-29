@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: kUTCDefaultOptions, value: 0}
+- proto: OSStatus ConvertLocalTimeToUTC(UInt32 localSeconds, UInt32 *utcSeconds)
+- proto: OSStatus ConvertUTCToLocalTime(UInt32 utcSeconds, UInt32 *localSeconds)
+- proto: OSStatus ConvertUTCToLocalDateTime(const UTCDateTime *utcDateTime, LocalDateTime *localDateTime)
+- proto: OSStatus ConvertLocalToUTCDateTime(const LocalDateTime *localDateTime, UTCDateTime *utcDateTime)
+- proto: OSStatus GetUTCDateTime(UTCDateTime *utcDateTime, OptionBits options)
+- proto: OSStatus SetUTCDateTime(const UTCDateTime *utcDateTime, OptionBits options)
+- proto: OSStatus GetLocalDateTime(LocalDateTime *localDateTime, OptionBits options)
+- proto: OSStatus SetLocalDateTime(const LocalDateTime *localDateTime, OptionBits options)

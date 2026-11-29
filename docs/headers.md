@@ -43,6 +43,7 @@ for MIG.
 | `headers/mig.list` | The Mach interface headers to make with MIG, and the `.defs` file of each. |
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
 | `headers/patches/` | Patches that the script applies to `include/` at the end. Each patch adds a notice with the change and its date. |
+| `headers/carbon/` | The definitions of the Carbon headers (see [The Carbon headers](carbon.md)). |
 
 The changes are these:
 
@@ -104,8 +105,12 @@ includes the `MacTypes.h` of the framework, because `CFBase.h`
 includes `<CarbonCore/MacTypes.h>`.
 
 `CoreServices.h` was written for this SDK. It includes the headers of
-CarbonCore and CFNetwork. Include it, not the headers of a framework in
-CoreServices.
+CarbonCore, OSServices and CFNetwork. Include it, not the headers of a
+framework in CoreServices. Mac OS X 10.0 has no CFNetwork, thus
+`CoreServices.h` includes CFNetwork only if it is there.
+
+The other headers of CarbonCore and OSServices are made from
+definition files. See [The Carbon headers](carbon.md).
 
 ## The headers of the /usr/lib libraries
 

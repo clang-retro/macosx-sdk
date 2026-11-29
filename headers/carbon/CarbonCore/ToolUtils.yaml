@@ -1,0 +1,333 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/ToolboxUtil.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: sysPatListID
+      value: 0
+- enum:
+    values:
+    - name: iBeamCursor
+      value: 1
+    - name: crossCursor
+      value: 2
+    - name: plusCursor
+      value: 3
+    - name: watchCursor
+      value: 4
+- struct:
+    name: Int64Bit
+    members:
+    - name: hiLong
+      type: LONGINT
+    - name: loLong
+      type: LONGINT
+    size: 8
+- function:
+    name: FracSqrt
+    return: Fract
+    args:
+    - name: x
+      type: Fract
+- function:
+    name: FracSin
+    return: Fract
+    args:
+    - name: x
+      type: Fixed
+- function:
+    name: FixATan2
+    return: Fixed
+    args:
+    - name: x
+      type: LONGINT
+    - name: y
+      type: LONGINT
+- function:
+    name: FracCos
+    return: Fract
+    args:
+    - name: x
+      type: Fixed
+- function:
+    name: FixRatio
+    return: Fixed
+    args:
+    - name: n
+      type: INTEGER
+    - name: d
+      type: INTEGER
+- function:
+    name: FixMul
+    return: Fixed
+    args:
+    - name: a
+      type: Fixed
+    - name: b
+      type: Fixed
+- function:
+    name: FixRound
+    return: INTEGER
+    args:
+    - name: x
+      type: Fixed
+- function:
+    name: NewString
+    return: StringHandle
+    args:
+    - name: s
+      type: ConstStringPtr
+- function:
+    name: SetString
+    args:
+    - name: h
+      type: StringHandle
+    - name: s
+      type: ConstStringPtr
+- function:
+    name: GetString
+    return: StringHandle
+    args:
+    - name: i
+      type: INTEGER
+- function:
+    name: GetIndString
+    args:
+    - name: s
+      type: StringPtr
+    - name: sid
+      type: INTEGER
+    - name: index
+      type: INTEGER
+- function:
+    name: Munger
+    return: LONGINT
+    args:
+    - name: h
+      type: Handle
+    - name: 'off'
+      type: LONGINT
+    - name: p1
+      type: Ptr
+    - name: len1
+      type: LONGINT
+    - name: p2
+      type: Ptr
+    - name: len2
+      type: LONGINT
+- function:
+    name: BitTst
+    return: Boolean
+    args:
+    - name: bp
+      type: Ptr
+    - name: bn
+      type: LONGINT
+- function:
+    name: BitSet
+    args:
+    - name: bp
+      type: Ptr
+    - name: bn
+      type: LONGINT
+- function:
+    name: BitClr
+    args:
+    - name: bp
+      type: Ptr
+    - name: bn
+      type: LONGINT
+- function:
+    name: BitAnd
+    return: LONGINT
+    args:
+    - name: a
+      type: LONGINT
+    - name: b
+      type: LONGINT
+- function:
+    name: BitOr
+    return: LONGINT
+    args:
+    - name: a
+      type: LONGINT
+    - name: b
+      type: LONGINT
+- function:
+    name: BitXor
+    return: LONGINT
+    args:
+    - name: a
+      type: LONGINT
+    - name: b
+      type: LONGINT
+- function:
+    name: BitNot
+    return: LONGINT
+    args:
+    - name: a
+      type: LONGINT
+- function:
+    name: BitShift
+    return: LONGINT
+    args:
+    - name: a
+      type: LONGINT
+    - name: n
+      type: INTEGER
+- function:
+    name: FracMul
+    return: Fract
+    args:
+    - name: x
+      type: Fract
+    - name: y
+      type: Fract
+- function:
+    name: FixDiv
+    return: Fixed
+    args:
+    - name: x
+      type: Fixed
+    - name: y
+      type: Fixed
+- function:
+    name: FracDiv
+    return: Fract
+    args:
+    - name: x
+      type: Fract
+    - name: y
+      type: Fract
+- function:
+    name: Long2Fix
+    return: Fixed
+    args:
+    - name: x
+      type: LONGINT
+- function:
+    name: Fix2Long
+    return: LONGINT
+    args:
+    - name: x
+      type: Fixed
+- function:
+    name: Fix2Frac
+    return: Fract
+    args:
+    - name: x
+      type: Fixed
+- function:
+    name: Frac2Fix
+    return: Fixed
+    args:
+    - name: x
+      type: Fract
+- function:
+    name: Fix2X
+    return: double
+    args:
+    - name: x
+      type: Fixed
+- function:
+    name: X2Fix
+    return: Fixed
+    args:
+    - name: x
+      type: double
+- function:
+    name: Frac2X
+    return: double
+    args:
+    - name: x
+      type: Fract
+- function:
+    name: X2Frac
+    return: Fract
+    args:
+    - name: x
+      type: double
+- function:
+    name: WideAdd
+    return: wide*
+    args:
+    - name: target
+      type: wide*
+    - name: source
+      type: const wide*
+- function:
+    name: WideSubtract
+    return: wide*
+    args:
+    - name: target
+      type: wide*
+    - name: source
+      type: const wide*
+- function:
+    name: WideCompare
+    return: INTEGER
+    args:
+    - name: target
+      type: const wide*
+    - name: source
+      type: const wide*
+- function:
+    name: WideNegate
+    return: wide*
+    args:
+    - name: target
+      type: wide*
+- function:
+    name: WideShift
+    return: wide*
+    args:
+    - name: target
+      type: wide*
+    - name: shift
+      type: int32_t
+- function:
+    name: WideSquareRoot
+    return: uint32_t
+    args:
+    - name: source
+      type: const wide*
+- function:
+    name: WideMultiply
+    return: wide*
+    args:
+    - name: multiplicand
+      type: int32_t
+    - name: multiplier
+      type: int32_t
+    - name: target
+      type: wide*
+- function:
+    name: WideDivide
+    return: int32_t
+    args:
+    - name: dividend
+      type: const wide*
+    - name: divisor
+      type: int32_t
+    - name: remainder
+      type: int32_t*
+- function:
+    name: WideWideDivide
+    return: wide*
+    args:
+    - name: dividend
+      type: wide*
+    - name: divisor
+      type: int32_t
+    - name: remainder
+      type: int32_t*
+- function:
+    name: WideBitShift
+    return: wide*
+    args:
+    - name: src
+      type: wide*
+    - name: shift
+      type: int32_t
