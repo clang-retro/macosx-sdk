@@ -58,7 +58,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | SecurityFoundation, SecurityInterface | Written | To do |
 | CFNetwork | Darwin (CFNetwork-129) | Done |
 | DirectoryService | Darwin | Done |
-| Kerberos, LDAP, PCSC | Darwin | To do |
+| LDAP, PCSC | Darwin | Done |
+| Kerberos | Darwin | To do |
 | OpenAL | Written (OpenAL 1.1 specification) | Done |
 | Tcl, Tk | Tcl and Tk 8.4.7 (BSD-style license) | Done |
 | Python | Python 2.3.5 and 2.5 (PSF license) | To do |
@@ -128,12 +129,12 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | IOKit.framework | yes | 601 | 205 | 34% |
 | JavaEmbedding.framework | no | 26 | 0 | 0% |
 | Kerberos.framework | no | 588 | 0 | 0% |
-| LDAP.framework | no | 217 | 0 | 0% |
+| LDAP.framework | yes | 217 | 217 | 100% |
 | Message.framework | no | 406 | 0 | 0% |
 | OpenAL.framework | yes | 77 | 75 | 97% |
 | OpenGL.framework | yes | 1471 | 863 | 58% |
 | OSAKit.framework | no | 111 | 0 | 0% |
-| PCSC.framework | no | 149 | 0 | 0% |
+| PCSC.framework | yes | 149 | 60 | 40% |
 | PreferencePanes.framework | no | 86 | 0 | 0% |
 | Python.framework | no | 909 | 0 | 0% |
 | QTKit.framework | no | 355 | 0 | 0% |
@@ -183,5 +184,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 23529 | 42% |
+| **All** | | 55919 | 23806 | 42% |
 <!-- parity table end -->

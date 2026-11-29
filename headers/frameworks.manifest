@@ -127,6 +127,11 @@ IOKit.framework/Headers/usb/IOUSBLib.h	IOUSBFamily-228.4.0/IOUSBFamily/Headers/I
 IOKit.framework/Headers/usb/IOUSBUserClient.h	IOUSBFamily-228.4.0/IOUSBUserClient/Headers/IOUSBUserClient.h	copy
 IOKit.framework/Headers/usb/USB.h	IOUSBFamily-228.4.0/IOUSBFamily/Headers/USB.h	copy
 IOKit.framework/Headers/usb/USBSpec.h	IOUSBFamily-228.4.0/IOUSBFamily/Headers/USBSpec.h	copy
+PCSC.framework/Headers/mscdefines.h	SmartCardServices-31/src/PCSC/mscdefines.h	copy
+PCSC.framework/Headers/musclecard.h	SmartCardServices-31/src/PCSC/musclecard.h	copy
+PCSC.framework/Headers/pcsclite.h	SmartCardServices-31/src/PCSC/pcsclite.h	copy
+PCSC.framework/Headers/winscard.h	SmartCardServices-31/src/PCSC/winscard.h	copy
+PCSC.framework/Headers/wintypes.h	SmartCardServices-31/src/PCSC/wintypes.h	copy
 Security.framework/Headers/Authorization.h	libsecurity_authorization-11/lib/Authorization.h	copy
 Security.framework/Headers/AuthorizationDB.h	libsecurity_authorization-11/lib/AuthorizationDB.h	copy
 Security.framework/Headers/AuthorizationPlugin.h	libsecurity_authorization-11/lib/AuthorizationPlugin.h	copy

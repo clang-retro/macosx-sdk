@@ -298,6 +298,59 @@ def sqlite(src, sysroot, work, out):
     return 1
 
 
+def config_header(source, dest, values):
+    """Write SOURCE to DEST with each "#undef NAME" changed as config.status does.
+
+    A NAME in VALUES becomes "#define NAME VALUE". Another NAME becomes
+    "/* #undef NAME */".
+    """
+    with open(source) as f:
+        text = f.read()
+
+    def one(m):
+        """Return the line for the #undef line M."""
+        name = m.group(2)
+        if name in values:
+            return "%s#define %s %s" % (m.group(1), name, values[name])
+        return "%s/* #undef %s */" % (m.group(1), name)
+
+    text = re.sub(r"^([ \t]*)#[ \t]*undef[ \t]+(\w+)[ \t]*$", one, text, flags=re.M)
+    with open(dest, "w") as f:
+        f.write(text)
+
+
+def openldap(src, sysroot, work, out):
+    """OpenLDAP 2.2.19: ldap.h, lber.h and the headers that they include.
+
+    The config headers take the values that configure gives on Mac OS X:
+    POSIX threads, no LDAPv2 referrals and no Kerberos IV bind (the
+    defaults). The LDAP framework gets copies of ldap.h and lber.h, as the
+    Makefile of the project does.
+    """
+    tree = os.path.join(src, "OpenLDAP-69.1.2", "OpenLDAP")
+    inc = os.path.join(tree, "include")
+    version = {}
+    with open(os.path.join(tree, "build", "version.var")) as f:
+        for line in f:
+            m = re.match(r"ol_(major|minor|patch|api_inc)=(\d+)", line)
+            if m:
+                version[m.group(1)] = m.group(2)
+    config_header(os.path.join(inc, "lber_types.h.in"), os.path.join(work, "lber_types.h"),
+                  {"LBER_INT_T": "int", "LBER_LEN_T": "long", "LBER_SOCKET_T": "int",
+                   "LBER_TAG_T": "long"})
+    config_header(os.path.join(inc, "ldap_features.h.in"), os.path.join(work, "ldap_features.h"),
+                  {"LDAP_VENDOR_VERSION": version["api_inc"],
+                   "LDAP_VENDOR_VERSION_MAJOR": version["major"],
+                   "LDAP_VENDOR_VERSION_MINOR": version["minor"],
+                   "LDAP_VENDOR_VERSION_PATCH": version["patch"],
+                   "LDAP_API_FEATURE_X_OPENLDAP_THREAD_SAFE": "1"})
+    n = install(work, out, [(h, h) for h in ("lber_types.h", "ldap_features.h")])
+    n += install(inc, out, [(h, h) for h in ("lber.h", "ldap.h", "ldap_cdefs.h",
+                                            "ldap_schema.h", "ldap_utf8.h", "slapi-plugin.h")])
+    fw = os.path.join(out, os.pardir, "frameworks", "LDAP.framework", "Headers")
+    return n + install(inc, fw, [(h, h) for h in ("ldap.h", "lber.h")])
+
+
 RECIPES = {
     "bsm": bsm,
     "bzip2": bzip2,
@@ -313,6 +366,7 @@ RECIPES = {
     "libxml2": libxml2,
     "libxslt": libxslt,
     "ncurses": ncurses,
+    "openldap": openldap,
     "openssl": openssl,
     "zlib": zlib,
 }
@@ -320,7 +374,8 @@ RECIPES = {
 # The order of the recipes: a library comes after the libraries whose
 # headers its configure script looks for.
 ORDER = ["zlib", "bzip2", "libiconv", "libxml2", "libxslt", "openssl", "curl",
-         "ncurses", "libedit", "libpcap", "pam", "tidy", "iodbc", "cups", "bsm", "sqlite"]
+         "ncurses", "libedit", "libpcap", "pam", "tidy", "iodbc", "cups", "bsm", "sqlite",
+         "openldap"]
 
 
 def main():
