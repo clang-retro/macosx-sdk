@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The Language Analysis Manager
+# divides text into morphemes.
+- typedef: {name: LAEnvironmentRef, type: struct OpaqueLAEnvironmentRef *}
+- typedef: {name: LAContextRef, type: struct OpaqueLAContextRef *}
+- typedef: {name: LAPropertyKey, type: AEKeyword}
+- typedef: {name: LAPropertyType, type: DescType}
+- struct:
+    name: LAMorphemeRec
+    size: 20
+    members:
+    - {name: sourceTextLength, type: ByteCount}
+    - {name: sourceTextPtr, type: LogicalAddress}
+    - {name: morphemeTextLength, type: ByteCount}
+    - {name: morphemeTextPtr, type: LogicalAddress}
+    - {name: partOfSpeech, type: UInt32}
+- struct:
+    name: LAMorphemesArray
+    size: 32
+    members:
+    - {name: morphemesCount, type: ItemCount}
+    - {name: processedTextLength, type: ByteCount}
+    - {name: morphemesTextLength, type: ByteCount}
+    - {name: morphemes, type: "LAMorphemeRec[1]"}
+- typedef: {name: LAMorphemesArrayPtr, type: LAMorphemesArray *}
+- typedef: {name: LAMorphemeBundle, type: AERecord}
+- typedef: {name: LAMorphemePath, type: AERecord}
+- typedef: {name: LAMorpheme, type: AERecord}
+- typedef: {name: LAHomograph, type: AERecord}
+- enum:
+    values:
+    - {name: kLAMorphemesArrayVersion, value: 0}
+- enum:
+    values:
+    - {name: kLAEndOfSourceTextMask, value: 0x00000001}
+- enum:
+    values:
+    - {name: keyAELAMorphemeBundle, value: "'lmfb'"}
+    - {name: keyAELAMorphemePath, value: "'lmfp'"}
+    - {name: keyAELAMorpheme, value: "'lmfn'"}
+    - {name: keyAELAHomograph, value: "'lmfh'"}
+- enum:
+    values:
+    - {name: typeLAMorphemeBundle, value: "'reco'"}
+    - {name: typeLAMorphemePath, value: "'reco'"}
+    - {name: typeLAMorpheme, value: "'list'"}
+    - {name: typeLAHomograph, value: "'list'"}
+- enum:
+    values:
+    - {name: keyAEMorphemePartOfSpeechCode, value: "'lamc'"}
+    - {name: keyAEMorphemeTextRange, value: "'lamt'"}
+- enum:
+    values:
+    - {name: kLADefaultEdge, value: 0}
+    - {name: kLAFreeEdge, value: 1}
+    - {name: kLAIncompleteEdge, value: 2}
+- enum:
+    values:
+    - {name: kLAAllMorphemes, value: 0}
+- proto: UInt32 LALibraryVersion(void)
+- proto: OSStatus LATextToMorphemes(LAContextRef context, TextEncoding preferedEncoding, ByteCount textLength, ConstLogicalAddress sourceText, ByteCount bufferSize, OptionBits convertFlags, UInt32 structureVersion, ByteCount *acceptedLength, LAMorphemesArrayPtr resultBuffer)
+- proto: OSStatus LAOpenAnalysisContext(LAEnvironmentRef environ, LAContextRef *context)
+- proto: OSStatus LACloseAnalysisContext(LAContextRef context)
+- proto: OSStatus LAGetEnvironmentList(UInt32 maxCount, UInt32 *actualCount, LAEnvironmentRef environmentList[])
+- proto: OSStatus LAGetEnvironmentName(LAEnvironmentRef environment, Str63 environmentName)
+- proto: OSStatus LAGetEnvironmentRef(ConstStr63Param targetEnvironmentName, LAEnvironmentRef *environment)
+- proto: OSStatus LACreateCustomEnvironment(LAEnvironmentRef baseEnvironment, ConstStr63Param newEnvironmentName, Boolean persistent, LAEnvironmentRef *newEnvironment)
+- proto: OSStatus LADeleteCustomEnvironment(LAEnvironmentRef environment)
+- proto: OSStatus LAOpenDictionary(LAEnvironmentRef environ, const FSSpec *dictionary)
+- proto: OSStatus LACloseDictionary(LAEnvironmentRef environ, const FSSpec *dictionary)
+- proto: OSStatus LAListAvailableDictionaries(LAEnvironmentRef environ, ItemCount maxCount, ItemCount *actualCount, FSSpec dictionaryList[], Boolean opened[])
+- proto: OSStatus LAAddNewWord(LAEnvironmentRef environ, const FSSpec *dictionary, const AEDesc *dataList)
+- proto: OSStatus LAMorphemeAnalysis(LAContextRef context, ConstUniCharArrayPtr text, UniCharCount textLength, LAMorphemePath *leadingPath, LAMorphemePath *trailingPath, ItemCount pathCount, LAMorphemeBundle *result)
+- proto: OSStatus LAContinuousMorphemeAnalysis(LAContextRef context, ConstUniCharArrayPtr text, UniCharCount textLength, Boolean incrementalText, LAMorphemePath *leadingPath, LAMorphemePath *trailingPath, Boolean *modified)
+- proto: OSStatus LAGetMorphemes(LAContextRef context, LAMorphemePath *result)
+- proto: OSStatus LAShiftMorphemes(LAContextRef context, ItemCount morphemeCount, LAMorphemePath *path, UniCharCount *shiftedLength)
+- proto: OSStatus LAResetAnalysis(LAContextRef context)

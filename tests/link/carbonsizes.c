@@ -365,6 +365,10 @@ CHECK(TypeSelectRecord, 70);
 #ifdef __INK__
 CHECK(InkPoint, 44);
 #endif
+#ifdef __LANGUAGEANALYSIS__
+CHECK(LAMorphemeRec, 20);
+CHECK(LAMorphemesArray, 32);
+#endif
 #ifdef __LSINFO__
 CHECK(LSItemInfoRecord, 24);
 #endif

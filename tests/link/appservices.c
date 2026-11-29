@@ -1,7 +1,8 @@
 /*
  * appservices.c: include the Carbon headers of ApplicationServices (QD,
  * AE, LaunchServices, HIServices, ATS, ColorSync, PrintCore,
- * SpeechSynthesis and CoreGraphics) and call some of their functions, so that the
+ * SpeechSynthesis, LangAnalysis,
+ * FindByContent and CoreGraphics) and call some of their functions, so that the
  * program links against the stubs. It uses only functions of Mac OS X
  * 10.0, so that it links for each release, except in the blocks that
  * test MAC_OS_X_VERSION_MIN_REQUIRED.
@@ -154,6 +155,16 @@ int main(void)
 				CFRelease(focused);
 			CFRelease(sys);
 		}
+	}
+#endif
+	(void)LALibraryVersion();
+	(void)DCMLibraryVersion();
+/* The i386 releases have no FindByContent library. */
+#if defined(__FINDBYCONTENT__) && defined(__ppc__)
+	{
+		FBCSearchSession fbc;
+		if (FBCCreateSearchSession(&fbc) == noErr)
+			FBCDestroySearchSession(fbc);
 	}
 #endif
 #ifdef __PROCESSES__

@@ -1,0 +1,62 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). Find By Content indexes and searches
+# the text of files. Only the PowerPC releases to 10.4 have it. Use
+# Search Kit in its place.
+- typedef: {name: FBCSearchSession, type: struct OpaqueFBCSearchSession *}
+- typedef: {name: FBCSummaryRef, type: struct OpaqueFBCSummaryRef *}
+- typedef: {name: FBCWordItem, type: char *}
+- typedef: {name: FBCWordList, type: FBCWordItem *}
+- enum:
+    values:
+    - {name: kFBCphIndexing, value: 0}
+    - {name: kFBCphFlushing, value: 1}
+    - {name: kFBCphMerging, value: 2}
+    - {name: kFBCphMakingIndexAccessor, value: 3}
+    - {name: kFBCphCompacting, value: 4}
+    - {name: kFBCphIndexWaiting, value: 5}
+    - {name: kFBCphSearching, value: 6}
+    - {name: kFBCphMakingAccessAccessor, value: 7}
+    - {name: kFBCphAccessWaiting, value: 8}
+    - {name: kFBCphSummarizing, value: 9}
+    - {name: kFBCphIdle, value: 10}
+    - {name: kFBCphCanceling, value: 11}
+- callback: Boolean FBCCallbackProcPtr(UInt16 phase, float percentDone, void *data)
+- callback: Boolean FBCHitTestProcPtr(const FSRef *theFile, void *data)
+- proto: void FBCSetCallback(FBCCallbackUPP fn, void *data)
+- proto: void FBCSetHeapReservation(UInt32 bytes)
+- proto: Boolean FBCVolumeIsIndexed(SInt16 theVRefNum)
+- proto: Boolean FBCVolumeIsRemote(SInt16 theVRefNum)
+- proto: OSErr FBCVolumeIndexTimeStamp(SInt16 theVRefNum, UInt32 *timeStamp)
+- proto: OSErr FBCVolumeIndexPhysicalSize(SInt16 theVRefNum, UInt32 *size)
+- proto: OSErr FBCCreateSearchSession(FBCSearchSession *searchSession)
+- proto: OSErr FBCAddAllVolumesToSession(FBCSearchSession theSession, Boolean includeRemote)
+- proto: OSErr FBCSetSessionVolumes(FBCSearchSession theSession, const SInt16 vRefNums[], UInt16 numVolumes)
+- proto: OSErr FBCAddVolumeToSession(FBCSearchSession theSession, SInt16 vRefNum)
+- proto: OSErr FBCRemoveVolumeFromSession(FBCSearchSession theSession, SInt16 vRefNum)
+- proto: OSErr FBCGetSessionVolumeCount(FBCSearchSession theSession, UInt16 *count)
+- proto: OSErr FBCGetSessionVolumes(FBCSearchSession theSession, SInt16 vRefNums[], UInt16 *numVolumes)
+- proto: OSErr FBCCloneSearchSession(FBCSearchSession original, FBCSearchSession *clone)
+- proto: OSErr FBCDestroySearchSession(FBCSearchSession theSession)
+- proto: OSErr FBCSetSessionCallback(FBCSearchSession searchSession, FBCCallbackUPP fn, void *data)
+- proto: OSErr FBCSetSessionHitTest(FBCSearchSession theSession, FBCHitTestUPP fn, void *data)
+- proto: OSErr FBCDoQuerySearch(FBCSearchSession theSession, char *queryText, const FSSpec targetDirs[], UInt32 numTargets, UInt32 maxHits, UInt32 maxHitWords)
+- proto: OSErr FBCDoCFStringSearch(FBCSearchSession theSession, CFStringRef queryString, const FSSpec targetDirs[], UInt32 numTargets, UInt32 maxHits, UInt32 maxHitWords)
+- proto: OSErr FBCDoExampleSearch(FBCSearchSession theSession, const UInt32 *exampleHitNums, UInt32 numExamples, const FSSpec targetDirs[], UInt32 numTargets, UInt32 maxHits, UInt32 maxHitWords)
+- proto: OSErr FBCBlindExampleSearch(const FSSpec examples[], UInt32 numExamples, const FSSpec targetDirs[], UInt32 numTargets, UInt32 maxHits, UInt32 maxHitWords, Boolean allIndexes, Boolean includeRemote, FBCSearchSession *theSession)
+- proto: OSErr FBCGetHitCount(FBCSearchSession theSession, UInt32 *count)
+- proto: OSErr FBCGetHitDocument(FBCSearchSession theSession, UInt32 hitNumber, FSSpec *theDocument)
+- proto: OSErr FBCGetHitDocumentRef(FBCSearchSession theSession, UInt32 hitNumber, FSRef *theDocument)
+- proto: OSErr FBCGetHitScore(FBCSearchSession theSession, UInt32 hitNumber, float *score)
+- proto: OSErr FBCGetMatchedWords(FBCSearchSession theSession, UInt32 hitNumber, UInt32 *wordCount, FBCWordList *list)
+- proto: OSErr FBCGetTopicWords(FBCSearchSession theSession, UInt32 hitNumber, UInt32 *wordCount, FBCWordList *list)
+- proto: OSErr FBCDestroyWordList(FBCWordList theList, UInt32 wordCount)
+- proto: OSErr FBCReleaseSessionHits(FBCSearchSession theSession)
+- proto: OSErr FBCSummarize(const void *inBuf, UInt32 inLength, void *outBuf, UInt32 *outLength, UInt32 *numSentences)
+- proto: OSStatus FBCGetSummaryOfCFString(CFStringRef inString, UInt32 inNumSentences, FBCSummaryRef *outSummary)
+- proto: OSStatus FBCGetSummarySentenceCount(FBCSummaryRef inSummary, UInt32 *outNumSentences)
+- proto: OSStatus FBCDisposeSummary(FBCSummaryRef inSummary)
+- proto: OSErr FBCIndexItems(FSSpecArrayPtr theItems, UInt32 itemCount)
+- proto: OSErr FBCIndexItemsInLanguages(FSSpecArrayPtr theItems, UInt32 itemCount, UInt32 languageHighBits, UInt32 languageLowBits)
+- proto: OSErr FBCFindIndexFileFolderForFolder(const FSRef *inFolder, FSRef *outFolder)
+- proto: OSErr FBCDeleteIndexFileForFolder(const FSRef *folder)

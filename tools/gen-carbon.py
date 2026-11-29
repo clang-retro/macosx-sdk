@@ -44,6 +44,8 @@ UMBRELLA = {
     "ATS": "ApplicationServices",
     "QD": "ApplicationServices",
     "SpeechSynthesis": "ApplicationServices",
+    "LangAnalysis": "ApplicationServices",
+    "FindByContent": "ApplicationServices",
     "HIToolbox": "Carbon",
     "NavigationServices": "Carbon",
     "CommonPanels": "Carbon",
