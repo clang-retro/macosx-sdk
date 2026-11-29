@@ -1,0 +1,608 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/Displays.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- funptr:
+    name: DMNotificationUPP
+    args:
+    - name: theEvent
+      type: AppleEvent*
+- function:
+    name: DMRegisterNotifyProc
+    return: OSErr
+    args:
+    - name: proc
+      type: DMNotificationUPP
+    - name: psn
+      type: ProcessSerialNumber*
+- typedef:
+    name: DisplayIDType
+    type: uint32_t
+- typedef:
+    name: DMProcessInfoPtr
+    type: ProcessSerialNumber*
+- enum:
+    values:
+    - name: kDMNotifyInstalled
+      value: 1
+    - name: kDMNotifyEvent
+      value: 2
+    - name: kDMNotifyRemoved
+      value: 3
+    - name: kDMNotifyPrep
+      value: 4
+    - name: kDMNotifyExtendEvent
+      value: 5
+    - name: kDMNotifyDependents
+      value: 6
+    - name: kDMNotifySuspendConfigure
+      value: 7
+    - name: kDMNotifyResumeConfigure
+      value: 8
+    - name: kDMNotifyDisplayWillSleep
+      value: 9
+    - name: kDMNotifyDisplayDidWake
+      value: 10
+- enum:
+    values:
+    - name: kNoSwitchConfirmBit
+      value: 0
+    - name: kDepthNotAvailableBit
+      value: 1
+    - name: kShowModeBit
+      value: 3
+    - name: kModeNotResizeBit
+      value: 4
+    - name: kNeverShowModeBit
+      value: 5
+    - name: kDisplayModeListNotPreferredBit
+      value: 0
+    - name: kDMDontFailToMain
+      value: 0
+    - name: kDMFailToMain
+      value: 1
+- function:
+    name: DMGetFirstScreenDevice
+    return: GDHandle
+    args:
+    - name: activeOnly
+      type: Boolean
+- function:
+    name: DMGetNextScreenDevice
+    return: GDHandle
+    args:
+    - name: theDevice
+      type: GDHandle
+    - name: activeOnly
+      type: Boolean
+- function:
+    name: DMDrawDesktopRect
+    args:
+    - name: globalRect
+      type: Rect*
+- function:
+    name: DMDrawDesktopRegion
+    args:
+    - name: globalRgn
+      type: RgnHandle
+- function:
+    name: DMBeginConfigureDisplays
+    return: OSErr
+    args:
+    - name: displayState
+      type: Handle*
+- function:
+    name: DMEndConfigureDisplays
+    return: OSErr
+    args:
+    - name: displayState
+      type: Handle
+- function:
+    name: DMAddDisplay
+    return: OSErr
+    args:
+    - name: newDevice
+      type: GDHandle
+    - name: driver
+      type: INTEGER
+    - name: mode
+      type: uint32_t
+    - name: reserved
+      type: uint32_t
+    - name: displayID
+      type: uint32_t
+    - name: displayComponent
+      type: Component
+    - name: displayState
+      type: Handle
+- function:
+    name: DMMoveDisplay
+    return: OSErr
+    args:
+    - name: moveDevice
+      type: GDHandle
+    - name: x
+      type: INTEGER
+    - name: y
+      type: INTEGER
+    - name: displayState
+      type: Handle
+- function:
+    name: DMDisableDisplay
+    return: OSErr
+    args:
+    - name: disableDevice
+      type: GDHandle
+    - name: displayState
+      type: Handle
+- function:
+    name: DMEnableDisplay
+    return: OSErr
+    args:
+    - name: enableDevice
+      type: GDHandle
+    - name: displayState
+      type: Handle
+- function:
+    name: DMRemoveDisplay
+    return: OSErr
+    args:
+    - name: removeDevice
+      type: GDHandle
+    - name: displayState
+      type: Handle
+- function:
+    name: DMSetMainDisplay
+    return: OSErr
+    args:
+    - name: newMainDevice
+      type: GDHandle
+    - name: displayState
+      type: Handle
+- function:
+    name: DMSetDisplayMode
+    return: OSErr
+    args:
+    - name: theDevice
+      type: GDHandle
+    - name: mode
+      type: uint32_t
+    - name: depthMode
+      type: uint32_t*
+    - name: reserved
+      type: uint32_t
+    - name: displayState
+      type: Handle
+- function:
+    name: DMCheckDisplayMode
+    return: OSErr
+    args:
+    - name: theDevice
+      type: GDHandle
+    - name: mode
+      type: uint32_t
+    - name: depthMode
+      type: uint32_t
+    - name: switchFlags
+      type: uint32_t*
+    - name: reserved
+      type: uint32_t
+    - name: modeOk
+      type: Boolean*
+- function:
+    name: DMGetDeskRegion
+    return: OSErr
+    args:
+    - name: desktopRegion
+      type: RgnHandle*
+- function:
+    name: DMRemoveNotifyProc
+    return: OSErr
+    args:
+    - name: notificationProc
+      type: DMNotificationUPP
+    - name: whichPSN
+      type: DMProcessInfoPtr
+- function:
+    name: DMQDIsMirroringCapable
+    return: OSErr
+    args:
+    - name: qdIsMirroringCapable
+      type: Boolean*
+- function:
+    name: DMCanMirrorNow
+    return: OSErr
+    args:
+    - name: canMirrorNow
+      type: Boolean*
+- function:
+    name: DMIsMirroringOn
+    return: OSErr
+    args:
+    - name: isMirroringOn
+      type: Boolean*
+- function:
+    name: DMMirrorDevices
+    return: OSErr
+    args:
+    - name: gD1
+      type: GDHandle
+    - name: gD2
+      type: GDHandle
+    - name: displayState
+      type: Handle
+- function:
+    name: DMUnmirrorDevice
+    return: OSErr
+    args:
+    - name: gDevice
+      type: GDHandle
+    - name: displayState
+      type: Handle
+- function:
+    name: DMGetNextMirroredDevice
+    return: OSErr
+    args:
+    - name: gDevice
+      type: GDHandle
+    - name: mirroredDevice
+      type: GDHandle*
+- function:
+    name: DMBlockMirroring
+    return: OSErr
+- function:
+    name: DMUnblockMirroring
+    return: OSErr
+- function:
+    name: DMGetDisplayIDByGDevice
+    return: OSErr
+    args:
+    - name: displayDevice
+      type: GDHandle
+    - name: displayID
+      type: DisplayIDType*
+    - name: failToMain
+      type: Boolean
+- function:
+    name: DMGetGDeviceByDisplayID
+    return: OSErr
+    args:
+    - name: displayID
+      type: DisplayIDType
+    - name: displayDevice
+      type: GDHandle*
+    - name: failToMain
+      type: Boolean
+- function:
+    name: DMSetDisplayComponent
+    return: OSErr
+    args:
+    - name: theDevice
+      type: GDHandle
+    - name: displayComponent
+      type: Component
+- function:
+    name: DMGetDisplayComponent
+    return: OSErr
+    args:
+    - name: theDevice
+      type: GDHandle
+    - name: displayComponent
+      type: Component*
+- function:
+    name: DMNewDisplay
+    return: OSErr
+    args:
+    - name: newDevice
+      type: GDHandle*
+    - name: driverRefNum
+      type: INTEGER
+    - name: mode
+      type: uint32_t
+    - name: reserved
+      type: uint32_t
+    - name: displayID
+      type: DisplayIDType
+    - name: displayComponent
+      type: Component
+    - name: displayState
+      type: Handle
+- function:
+    name: DMDisposeDisplay
+    return: OSErr
+    args:
+    - name: disposeDevice
+      type: GDHandle
+    - name: displayState
+      type: Handle
+- function:
+    name: DMResolveDisplayComponents
+    return: OSErr
+- typedef:
+    name: AVIDType
+    type: UInt32
+- typedef:
+    name: DMListType
+    type: void*
+- typedef:
+    name: DMListIndexType
+    type: UInt32
+- typedef:
+    name: DMFidelityType
+    type: UInt32
+- funptr:
+    name: DMExtendedNotificationProcPtr
+    args:
+    - name: userData
+      type: void*
+    - name: theMessage
+      type: short
+    - name: notifyData
+      type: void*
+- enum:
+    values:
+    - name: kDMNotifyRequestConnectionProbe
+      value: 0
+    - name: kDMBlankWhileProbing
+      value: 1
+    - name: kDMAllowDisplayMenuOnly
+      value: 2
+    - name: kNoFidelity
+      value: 0
+    - name: kMinimumFidelity
+      value: 1
+    - name: kDefaultFidelity
+      value: 500
+    - name: kDefaultManufacturerFidelity
+      value: 1000
+    - name: kAnyPanelType
+      value: 0
+    - name: kAnyEngineType
+      value: 0
+    - name: kAnyDeviceType
+      value: 0
+    - name: kAnyPortType
+      value: 0
+    - name: kDMNotifyRequestDisplayProbe
+      value: 9
+    - name: kExtendedNotificationProc
+      value: 65536
+- function:
+    name: DMRegisterExtendedNotifyProc
+    return: OSErr
+    args:
+    - name: notifyProc
+      type: DMExtendedNotificationUPP
+    - name: notifyUserData
+      type: void*
+    - name: nofificationFlags
+      type: uint16_t
+    - name: whichPSN
+      type: ProcessSerialNumber*
+- function:
+    name: DMRemoveExtendedNotifyProc
+    return: OSErr
+    args:
+    - name: notifyProc
+      type: DMExtendedNotificationUPP
+    - name: notifyUserData
+      type: void*
+    - name: whichPSN
+      type: ProcessSerialNumber*
+    - name: removeFlags
+      type: uint16_t
+- function:
+    name: DMNewAVPanelList
+    return: OSErr
+    args:
+    - name: displayID
+      type: DisplayIDType
+    - name: panelType
+      type: ResType
+    - name: minimumFidelity
+      type: DMFidelityType
+    - name: panelListFlags
+      type: uint32_t
+    - name: reserved
+      type: uint32_t
+    - name: thePanelCount
+      type: ItemCount*
+    - name: thePanelList
+      type: DMListType*
+- function:
+    name: DMNewAVEngineList
+    return: OSErr
+    args:
+    - name: displayID
+      type: DisplayIDType
+    - name: engineType
+      type: ResType
+    - name: minimumFidelity
+      type: DMFidelityType
+    - name: engineListFlags
+      type: uint32_t
+    - name: reserved
+      type: uint32_t
+    - name: engineCount
+      type: ItemCount*
+    - name: engineList
+      type: DMListType*
+- function:
+    name: DMNewAVDeviceList
+    return: OSErr
+    args:
+    - name: deviceType
+      type: ResType
+    - name: deviceListFlags
+      type: uint32_t
+    - name: reserved
+      type: uint32_t
+    - name: deviceCount
+      type: ItemCount*
+    - name: deviceList
+      type: DMListType*
+- function:
+    name: DMNewAVPortListByPortType
+    return: OSErr
+    args:
+    - name: subType
+      type: ResType
+    - name: portListFlags
+      type: uint32_t
+    - name: reserved
+      type: uint32_t
+    - name: devicePortCount
+      type: ItemCount*
+    - name: theDevicePortList
+      type: DMListType*
+- function:
+    name: DMNewAVPortListByDeviceAVID
+    return: OSErr
+    args:
+    - name: theID
+      type: AVIDType
+    - name: minimumFidelity
+      type: DMFidelityType
+    - name: portListFlags
+      type: uint32_t
+    - name: reserved
+      type: uint32_t
+    - name: devicePortCount
+      type: ItemCount*
+    - name: theDevicePortList
+      type: DMListType*
+- function:
+    name: DMNewDisplayModeList
+    return: OSErr
+    args:
+    - name: displayID
+      type: DisplayIDType
+    - name: modeListFlags
+      type: uint32_t
+    - name: reserved
+      type: uint32_t
+    - name: thePanelCount
+      type: ItemCount*
+    - name: thePanelList
+      type: DMListType*
+- function:
+    name: DMDisposeList
+    return: OSErr
+    args:
+    - name: panelList
+      type: DMListType
+- function:
+    name: DMGetNameByAVID
+    return: OSErr
+    args:
+    - name: theID
+      type: AVIDType
+    - name: nameFlags
+      type: uint32_t
+    - name: name
+      type: Str255
+- function:
+    name: DMNewAVIDByPortComponent
+    return: OSErr
+    args:
+    - name: thePortComponent
+      type: Component
+    - name: portKind
+      type: ResType
+    - name: reserved
+      type: uint32_t
+    - name: newID
+      type: AVIDType*
+- function:
+    name: DMNewAVIDByDeviceComponent
+    return: OSErr
+    args:
+    - name: theDeviceComponent
+      type: Component
+    - name: portKind
+      type: ResType
+    - name: reserved
+      type: uint32_t
+    - name: newID
+      type: DisplayIDType*
+- function:
+    name: DMGetPortComponentByAVID
+    return: OSErr
+    args:
+    - name: thePortID
+      type: DisplayIDType
+    - name: thePortComponent
+      type: Component*
+    - name: theDesciption
+      type: ComponentDescription*
+    - name: thePortKind
+      type: ResType*
+- function:
+    name: DMGetDeviceComponentByAVID
+    return: OSErr
+    args:
+    - name: theDeviceID
+      type: AVIDType
+    - name: theDeviceComponent
+      type: Component*
+    - name: theDesciption
+      type: ComponentDescription*
+    - name: theDeviceKind
+      type: ResType*
+- function:
+    name: DMSendDependentNotification
+    return: OSErr
+    args:
+    - name: notifyType
+      type: ResType
+    - name: notifyClass
+      type: ResType
+    - name: displayID
+      type: AVIDType
+    - name: notifyComponent
+      type: ComponentInstance
+- function:
+    name: DMDisposeAVComponent
+    return: OSErr
+    args:
+    - name: theAVComponent
+      type: Component
+- function:
+    name: DMSaveScreenPrefs
+    return: OSErr
+    args:
+    - name: reserved1
+      type: uint32_t
+    - name: saveFlags
+      type: uint32_t
+    - name: reserved2
+      type: uint32_t
+- function:
+    name: DMGetDeviceAVIDByPortAVID
+    return: OSErr
+    args:
+    - name: portAVID
+      type: AVIDType
+    - name: deviceAVID
+      type: AVIDType*
+- function:
+    name: DMGetEnableByAVID
+    return: OSErr
+    args:
+    - name: theAVID
+      type: AVIDType
+    - name: isAVIDEnabledNow
+      type: Boolean*
+    - name: canChangeEnableNow
+      type: Boolean*
+- function:
+    name: DMSetEnableByAVID
+    return: OSErr
+    args:
+    - name: theAVID
+      type: AVIDType
+    - name: doEnable
+      type: Boolean
+    - name: displayState
+      type: Handle

@@ -5,14 +5,23 @@
  * headers have the size that the definitions give, which is the size
  * of the classic Mac OS structs (mac68k alignment).
  */
-#include <CoreServices/CoreServices.h>
+#include <ApplicationServices/ApplicationServices.h>
 
 #define CHECK(type, size) \
     typedef char check_##type[sizeof(type) == (size) ? 1 : -1]
 
+#ifdef __APPLEEVENTS__
+CHECK(AEDesc, 8);
+CHECK(AEKeyDesc, 12);
+CHECK(AEArrayData, 12);
+CHECK(AE_info_t, 596);
+#endif
+#ifdef __ALIASES__
 CHECK(AliasRecord, 6);
 CHECK(FolderDesc, 96);
 CHECK(FolderRouting, 20);
+#endif
+#ifdef __CODEFRAGMENTS__
 CHECK(cfrg_resource_t, 32);
 CHECK(cfir_t, 44);
 CHECK(MemFragment, 12);
@@ -20,15 +29,21 @@ CHECK(DiskFragment, 12);
 CHECK(SegmentedFragment, 12);
 CHECK(FragmentLocator, 16);
 CHECK(InitBlock, 36);
+#endif
+#ifdef __COMPONENTS__
 CHECK(ComponentRecord, 4);
 CHECK(ComponentInstanceRecord, 4);
 CHECK(ComponentDescription, 20);
 CHECK(ResourceSpec, 6);
 CHECK(ComponentResource, 44);
 CHECK(ComponentParameters, 8);
+#endif
+#ifdef __DEVICES__
 CHECK(ramdriver, 20);
 CHECK(DCtlEntry, 40);
 CHECK(DRVRHeader, 274);
+#endif
+#ifdef __DRIVERSERVICES__
 CHECK(Nanoseconds, 8);
 CHECK(InterruptSetMember, 8);
 CHECK(AddressRange, 8);
@@ -39,6 +54,8 @@ CHECK(DriverOSRuntime, 68);
 CHECK(DriverServiceInfo, 12);
 CHECK(DriverOSService, 16);
 CHECK(DriverDescription, 128);
+#endif
+#ifdef __FILES__
 CHECK(FInfo, 16);
 CHECK(FXInfo, 16);
 CHECK(DInfo, 16);
@@ -74,13 +91,23 @@ CHECK(FSForkInfo, 48);
 CHECK(FSForkCBInfoParam, 38);
 CHECK(FSVolumeInfo, 126);
 CHECK(FSVolumeInfoParam, 44);
+#endif
+#ifdef __FINDER__
 CHECK(DTPBRec, 104);
+#endif
+#ifdef __INTLRESOURCES__
 CHECK(Intl0Rec, 32);
 CHECK(Intl1Rec, 332);
+#endif
+#ifdef __MACMEMORY__
 CHECK(Zone, 54);
 CHECK(MemoryBlock, 8);
 CHECK(LogicalToPhysicalTable, 72);
+#endif
+#ifdef __MIXEDMODE__
 CHECK(RoutineRecord, 20);
+#endif
+#ifdef __OSUTILS__
 CHECK(SysParmType, 20);
 CHECK(QHdr, 10);
 CHECK(DateTimeRec, 14);
@@ -88,12 +115,16 @@ CHECK(SysEnvRec, 16);
 CHECK(MachineLocationDelta, 4);
 CHECK(MachineLocation, 12);
 CHECK(DeferredTask, 20);
+#endif
+#ifdef __PEFBINARYFORMAT__
 CHECK(PEFContainerHeader, 40);
 CHECK(PEFSectionHeader, 28);
 CHECK(PEFLoaderInfoHeader, 56);
 CHECK(PEFImportedLibrary, 24);
 CHECK(PEFLoaderRelocationHeader, 12);
 CHECK(PEFExportedSymbol, 10);
+#endif
+#ifdef __SCRIPT__
 CHECK(DateCacheRec, 512);
 CHECK(LongDateRec, 28);
 CHECK(NumFormatStringRec, 256);
@@ -105,15 +136,50 @@ CHECK(OffsetPair, 4);
 CHECK(FVector, 4);
 CHECK(TokenRec, 14);
 CHECK(TokenBlock, 100);
+#endif
+#ifdef __TEXTCOMMON__
 CHECK(TextEncodingRun, 8);
 CHECK(ScriptCodeRun, 6);
+#endif
+#ifdef __TEXTENCODINGCONVERTER__
 CHECK(TECConversionInfo, 12);
+#endif
+#ifdef __THREADS__
 CHECK(SchedulerInfoRec, 16);
+#endif
+#ifdef __TIMER__
 CHECK(TMTask, 22);
+#endif
+#ifdef __TOOLUTILS__
 CHECK(Int64Bit, 8);
+#endif
+#ifdef __UNICODECONVERTER__
 CHECK(UnicodeMapping, 12);
+#endif
+#ifdef __ICONS__
+CHECK(CIcon, 84);
+CHECK(IconFamilyElement, 10);
+CHECK(IconFamilyResource, 18);
+#endif
+#ifdef __PROCESSES__
+CHECK(LaunchParamBlockRec, 44);
+CHECK(ProcessInfoRec, 60);
+CHECK(ProcessInfoExtendedRec, 68);
+CHECK(SizeResourceRec, 10);
+#endif
+#ifdef __LSINFO__
+CHECK(LSItemInfoRecord, 24);
+#endif
+#ifdef __LSOPEN__
+CHECK(LSLaunchFSRefSpec, 24);
+CHECK(LSLaunchURLSpec, 20);
+CHECK(LSApplicationParameters, 28);
+#endif
+#ifdef __KEYCHAINCORE__
 CHECK(KCAttribute, 12);
 CHECK(KCAttributeList, 8);
+#endif
+#ifdef __OPENTRANSPORT__
 CHECK(TNetbuf, 12);
 CHECK(OTData, 12);
 CHECK(OTAddress, 4);
@@ -129,6 +195,8 @@ CHECK(TEndpointInfo, 32);
 CHECK(OTLink, 4);
 CHECK(OTLIFO, 4);
 CHECK(OTList, 4);
+#endif
+#ifdef __OPENTRANSPORTPROVIDERS__
 CHECK(InetAddress, 16);
 CHECK(DNSAddress, 258);
 CHECK(InetHostInfo, 296);
@@ -136,6 +204,8 @@ CHECK(InetSysInfo, 64);
 CHECK(InetMailExchange, 258);
 CHECK(DNSQueryInfo, 272);
 CHECK(InetInterfaceInfo, 552);
+#endif
+#ifdef __POWER__
 CHECK(SleepQRec, 12);
 CHECK(BatteryInfo, 4);
 CHECK(BatteryTimeRec, 16);
@@ -144,11 +214,52 @@ CHECK(StartupTime, 6);
 CHECK(ActivityInfo, 6);
 CHECK(HDQueueElement, 16);
 CHECK(PMgrQueueElement, 20);
+#endif
+#ifdef __SCSI__
 CHECK(SCSIInstr, 10);
 CHECK(DeviceIdent, 4);
 CHECK(CDB, 16);
 CHECK(SGRecord, 8);
 CHECK(SCSIHdr, 36);
 CHECK(SCSIExecIOPB, 176);
+#endif
+#ifdef __FONTS__
+CHECK(FMetricRec, 20);
+CHECK(FamRec, 52);
+CHECK(WidthTable, 1072);
+CHECK(FMInput, 16);
+CHECK(FMOutput, 26);
+CHECK(FontRec, 26);
+#endif
+#ifdef __QUICKDRAW__
+CHECK(ITab, 8);
+CHECK(SProcRec, 8);
+CHECK(CProcRec, 8);
+CHECK(GDevice, 62);
+CHECK(ColorInfo, 16);
+CHECK(Palette, 32);
+CHECK(ReqListRec, 4);
+CHECK(OpenCPicParams, 24);
+CHECK(FontSpec, 26);
+CHECK(PictInfo, 104);
+CHECK(BitMap, 14);
+CHECK(Cursor, 68);
+CHECK(Polygon, 14);
+CHECK(FontInfo, 8);
+CHECK(QDProcs, 52);
+CHECK(Picture, 10);
+CHECK(PenState, 18);
+CHECK(RGBColor, 6);
+CHECK(HSVColor, 6);
+CHECK(HSLColor, 6);
+CHECK(CMYColor, 6);
+CHECK(ColorSpec, 8);
+CHECK(ColorTable, 16);
+CHECK(CQDProcs, 80);
+CHECK(PixMap, 50);
+CHECK(PixPat, 28);
+CHECK(CCrsr, 96);
+CHECK(MatchRec, 10);
+#endif
 
 int main(void) { return 0; }

@@ -32,7 +32,16 @@ for release in "$@"; do
     fw=${h#./}
     fw=${fw%/Headers}
     dest=$root/System/Library/Frameworks/$fw
-    [ -d "$dest/Versions/Current/" ] || continue
+    # Some frameworks moved to another umbrella framework (AE and
+    # LaunchServices moved from ApplicationServices to CoreServices in
+    # 10.5). Their headers go where the release has the framework.
+    if [ ! -d "$dest/Versions/Current/" ]; then
+      case $fw in
+      */Frameworks/*) dest=$(ls -d "$root"/System/Library/Frameworks/*.framework/Frameworks/"${fw##*/}" 2>/dev/null | head -1) ;;
+      *) dest= ;;
+      esac
+      [ -n "$dest" ] && [ -d "$dest/Versions/Current/" ] || continue
+    fi
     cp -R "$here/frameworks/$fw/Headers" "$dest/Versions/Current/Headers"
     ln -sf Versions/Current/Headers "$dest/Headers"
   done

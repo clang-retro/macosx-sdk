@@ -50,7 +50,6 @@ typedef struct FCBPBRec FCBPBRec;
 typedef struct VCB VCB;
 typedef struct DrvQEl DrvQEl;
 typedef struct FSSpec FSSpec;
-typedef struct FSSpec FSSpec;
 typedef struct GetVolParmsInfoBuffer GetVolParmsInfoBuffer;
 typedef struct CatPositionRec CatPositionRec;
 typedef struct HFSUniStr255 HFSUniStr255;

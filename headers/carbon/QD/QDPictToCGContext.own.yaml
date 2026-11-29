@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreGraphics/CoreGraphics.h
+- typedef: {name: QDPictRef, type: struct QDPict*}
+- proto: QDPictRef QDPictCreateWithProvider(CGDataProviderRef provider)
+- proto: QDPictRef QDPictCreateWithURL(CFURLRef url)
+- proto: QDPictRef QDPictRetain(QDPictRef pictRef)
+- proto: void QDPictRelease(QDPictRef pictRef)
+- proto: CGRect QDPictGetBounds(QDPictRef pictRef)
+- proto: void QDPictGetResolution(QDPictRef pictRef, float *xRes, float *yRes)
+- proto: OSStatus QDPictDrawToCGContext(CGContextRef ctx, CGRect rect, QDPictRef pictRef)

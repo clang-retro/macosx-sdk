@@ -27,7 +27,6 @@ extern "C" {
 typedef struct DCtlEntry DCtlEntry;
 typedef struct umacdriver umacdriver;
 typedef struct ramdriver ramdriver;
-typedef struct DCtlEntry DCtlEntry;
 typedef struct DRVRHeader DRVRHeader;
 
 typedef DCtlEntry *DCtlPtr;

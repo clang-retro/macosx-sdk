@@ -1,0 +1,61 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: LSLaunchFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kLSLaunchDefaults, value: 0x00000001}
+    - {name: kLSLaunchAndPrint, value: 0x00000002}
+    - {name: kLSLaunchReserved2, value: 0x00000004}
+    - {name: kLSLaunchReserved3, value: 0x00000008}
+    - {name: kLSLaunchReserved4, value: 0x00000010}
+    - {name: kLSLaunchReserved5, value: 0x00000020}
+    - {name: kLSLaunchAndDisplayErrors, value: 0x00000040}
+    - {name: kLSLaunchInhibitBGOnly, value: 0x00000080}
+    - {name: kLSLaunchDontAddToRecents, value: 0x00000100}
+    - {name: kLSLaunchDontSwitch, value: 0x00000200}
+    - {name: kLSLaunchNoParams, value: 0x00000800}
+    - {name: kLSLaunchAsync, value: 0x00010000}
+    - {name: kLSLaunchStartClassic, value: 0x00020000}
+    - {name: kLSLaunchInClassic, value: 0x00040000}
+    - {name: kLSLaunchNewInstance, value: 0x00080000}
+    - {name: kLSLaunchAndHide, value: 0x00100000}
+    - {name: kLSLaunchAndHideOthers, value: 0x00200000}
+    - {name: kLSLaunchHasUntrustedContents, value: 0x00400000}
+- struct:
+    name: LSLaunchFSRefSpec
+    size: 24
+    members:
+    - {name: appRef, type: const FSRef *}
+    - {name: numDocs, type: UInt32}
+    - {name: itemRefs, type: const FSRef *}
+    - {name: passThruParams, type: const AEDesc *}
+    - {name: launchFlags, type: LSLaunchFlags}
+    - {name: asyncRefCon, type: void *}
+- struct:
+    name: LSLaunchURLSpec
+    size: 20
+    members:
+    - {name: appURL, type: CFURLRef}
+    - {name: itemURLs, type: CFArrayRef}
+    - {name: passThruParams, type: const AEDesc *}
+    - {name: launchFlags, type: LSLaunchFlags}
+    - {name: asyncRefCon, type: void *}
+- struct:
+    name: LSApplicationParameters
+    size: 28
+    members:
+    - {name: version, type: CFIndex}
+    - {name: flags, type: LSLaunchFlags}
+    - {name: application, type: const FSRef *}
+    - {name: asyncLaunchRefCon, type: void *}
+    - {name: environment, type: CFDictionaryRef}
+    - {name: argv, type: CFArrayRef}
+    - {name: initialEvent, type: AppleEvent *}
+- proto: OSStatus LSOpenFSRef(const FSRef *inRef, FSRef *outLaunchedRef)
+- proto: OSStatus LSOpenCFURLRef(CFURLRef inURL, CFURLRef *outLaunchedURL)
+- proto: OSStatus LSOpenFromRefSpec(const LSLaunchFSRefSpec *inLaunchSpec, FSRef *outLaunchedRef)
+- proto: OSStatus LSOpenFromURLSpec(const LSLaunchURLSpec *inLaunchSpec, CFURLRef *outLaunchedURL)
+- proto: OSStatus LSOpenApplication(const LSApplicationParameters *appParams, ProcessSerialNumber *outPSN)
+- proto: OSStatus LSOpenItemsWithRole(const FSRef *inItems, CFIndex inItemCount, LSRolesMask inRole, const AEKeyDesc *inAEParam, const LSApplicationParameters *inAppParams, ProcessSerialNumber *outPSNs, CFIndex inMaxPSNCount)
+- proto: OSStatus LSOpenURLsWithRole(CFArrayRef inURLs, LSRolesMask inRole, const AEKeyDesc *inAEParam, const LSApplicationParameters *inAppParams, ProcessSerialNumber *outPSNs, CFIndex inMaxPSNCount)

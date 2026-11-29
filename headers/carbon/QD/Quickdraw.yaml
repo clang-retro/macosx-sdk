@@ -1,0 +1,1732 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/QuickDraw.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- typedef:
+    name: SmallFract
+    type: unsigned short
+- enum:
+    values:
+    - name: grafSize
+      value: 206
+- enum:
+    values:
+    - name: srcCopy
+      value: 0
+    - name: srcOr
+      value: 1
+    - name: srcXor
+      value: 2
+    - name: srcBic
+      value: 3
+    - name: notSrcCopy
+      value: 4
+    - name: notSrcOr
+      value: 5
+    - name: notSrcXor
+      value: 6
+    - name: notSrcBic
+      value: 7
+- enum:
+    values:
+    - name: patCopy
+      value: 8
+    - name: patOr
+      value: 9
+    - name: patXor
+      value: 10
+    - name: patBic
+      value: 11
+    - name: notPatCopy
+      value: 12
+    - name: notPatOr
+      value: 13
+    - name: notPatXor
+      value: 14
+    - name: notPatBic
+      value: 15
+- enum:
+    values:
+    - name: grayishTextOr
+      value: 49
+- enum:
+    values:
+    - name: hilite
+      value: 50
+- enum:
+    values:
+    - name: blackColor
+      value: 33
+    - name: whiteColor
+      value: 30
+    - name: redColor
+      value: 205
+    - name: greenColor
+      value: 341
+    - name: blueColor
+      value: 409
+    - name: cyanColor
+      value: 273
+    - name: magentaColor
+      value: 137
+    - name: yellowColor
+      value: 69
+- enum:
+    values:
+    - name: picLParen
+      value: 0
+    - name: picRParen
+      value: 1
+- typedef:
+    name: RgnHandle
+    type: struct OpaqueRgnHandle*
+- struct:
+    name: BitMap
+    members:
+    - name: baseAddr
+      type: Ptr
+    - name: rowBytes
+      type: INTEGER
+    - name: bounds
+      type: Rect
+    size: 14
+- typedef:
+    name: BitMapPtr
+    type: BitMap*
+- typedef:
+    name: BitMapHandle
+    type: BitMap**
+- struct:
+    name: Pattern
+    members:
+    - name: pat
+      type: Byte[8]
+- typedef:
+    name: Bits16
+    type: INTEGER[16]
+- struct:
+    name: Cursor
+    members:
+    - name: data
+      type: Bits16
+    - name: mask
+      type: Bits16
+    - name: hotSpot
+      type: Point
+    size: 68
+- typedef:
+    name: CursPtr
+    type: Cursor*
+- typedef:
+    name: CursHandle
+    type: CursPtr*
+- typedef:
+    name: GrafVerb
+    type: SignedByte
+- enum:
+    values:
+    - name: frame
+      value: 0
+    - name: paint
+      value: 1
+    - name: erase
+      value: 2
+    - name: invert
+      value: 3
+    - name: fill
+      value: 4
+- struct:
+    name: Polygon
+    members:
+    - name: polySize
+      type: INTEGER
+    - name: polyBBox
+      type: Rect
+    - name: polyPoints
+      type: Point[1]
+    size: 14
+- typedef:
+    name: PolyPtr
+    type: Polygon*
+- typedef:
+    name: PolyHandle
+    type: PolyPtr*
+- struct:
+    name: FontInfo
+    members:
+    - name: ascent
+      type: INTEGER
+    - name: descent
+      type: INTEGER
+    - name: widMax
+      type: INTEGER
+    - name: leading
+      type: INTEGER
+    size: 8
+- funptr:
+    name: QDTextUPP
+    args:
+    - name: bc
+      type: INTEGER
+    - name: textb
+      type: Ptr
+    - name: num
+      type: Point
+    - name: den
+      type: Point
+- funptr:
+    name: QDLineUPP
+    args:
+    - name: drawto
+      type: Point
+- funptr:
+    name: QDRectUPP
+    args:
+    - name: verb
+      type: GrafVerb
+    - name: rp
+      type: const Rect*
+- funptr:
+    name: QDRRectUPP
+    args:
+    - name: verb
+      type: GrafVerb
+    - name: rp
+      type: const Rect*
+    - name: ow
+      type: INTEGER
+    - name: oh
+      type: INTEGER
+- funptr:
+    name: QDOvalUPP
+    args:
+    - name: verb
+      type: GrafVerb
+    - name: rp
+      type: const Rect*
+- funptr:
+    name: QDArcUPP
+    args:
+    - name: verb
+      type: GrafVerb
+    - name: rp
+      type: const Rect*
+    - name: ang
+      type: INTEGER
+    - name: arc
+      type: INTEGER
+- funptr:
+    name: QDPolyUPP
+    args:
+    - name: verb
+      type: GrafVerb
+    - name: poly
+      type: PolyHandle
+- funptr:
+    name: QDRgnUPP
+    args:
+    - name: verb
+      type: GrafVerb
+    - name: rgn
+      type: RgnHandle
+- funptr:
+    name: QDBitsUPP
+    args:
+    - name: srcb
+      type: const BitMap*
+    - name: srcr
+      type: const Rect*
+    - name: dstr
+      type: const Rect*
+    - name: mod
+      type: INTEGER
+    - name: mask
+      type: RgnHandle
+- funptr:
+    name: QDCommentUPP
+    args:
+    - name: kind
+      type: INTEGER
+    - name: size
+      type: INTEGER
+    - name: data
+      type: Handle
+- funptr:
+    name: QDTexMeasUPP
+    return: INTEGER
+    args:
+    - name: bc
+      type: INTEGER
+    - name: texta
+      type: Ptr
+    - name: numer
+      type: Point*
+    - name: denom
+      type: Point*
+    - name: info
+      type: FontInfo*
+- funptr:
+    name: QDGetPicUPP
+    args:
+    - name: data
+      type: void*
+    - name: bc
+      type: INTEGER
+- funptr:
+    name: QDPutPicUPP
+    args:
+    - name: data
+      type: const void*
+    - name: bc
+      type: INTEGER
+- struct:
+    name: QDProcs
+    members:
+    - name: textProc
+      type: QDTextUPP
+    - name: lineProc
+      type: QDLineUPP
+    - name: rectProc
+      type: QDRectUPP
+    - name: rRectProc
+      type: QDRRectUPP
+    - name: ovalProc
+      type: QDOvalUPP
+    - name: arcProc
+      type: QDArcUPP
+    - name: polyProc
+      type: QDPolyUPP
+    - name: rgnProc
+      type: QDRgnUPP
+    - name: bitsProc
+      type: QDBitsUPP
+    - name: commentProc
+      type: QDCommentUPP
+    - name: txMeasProc
+      type: QDTexMeasUPP
+    - name: getPicProc
+      type: QDGetPicUPP
+    - name: putPicProc
+      type: QDPutPicUPP
+    size: 52
+- typedef:
+    name: QDProcsPtr
+    type: QDProcs*
+- typedef:
+    name: GrafPtr
+    type: struct OpaqueGrafPtr*
+- struct:
+    name: Picture
+    members:
+    - name: picSize
+      type: INTEGER
+    - name: picFrame
+      type: Rect
+    size: 10
+- typedef:
+    name: PicPtr
+    type: Picture*
+- typedef:
+    name: PicHandle
+    type: PicPtr*
+- struct:
+    name: PenState
+    members:
+    - name: pnLoc
+      type: Point
+    - name: pnSize
+      type: Point
+    - name: pnMode
+      type: INTEGER
+    - name: pnPat
+      type: Pattern
+    size: 18
+- enum:
+    values:
+    - name: blend
+      value: 32
+    - name: addPin
+    - name: addOver
+    - name: subPin
+    - name: transparent
+    - name: adMax
+    - name: subOver
+    - name: adMin
+    - name: mask
+      value: 64
+- enum:
+    values:
+    - name: pHiliteBit
+      value: 0
+    - name: hiliteBit
+      value: 7
+- enum:
+    values:
+    - name: defQDColors
+      value: 127
+- struct:
+    name: RGBColor
+    members:
+    - name: red
+      type: uint16_t
+    - name: green
+      type: uint16_t
+    - name: blue
+      type: uint16_t
+    size: 6
+- struct:
+    name: HSVColor
+    members:
+    - name: hue
+      type: SmallFract
+    - name: saturation
+      type: SmallFract
+    - name: value
+      type: SmallFract
+    size: 6
+- struct:
+    name: HSLColor
+    members:
+    - name: hue
+      type: SmallFract
+    - name: saturation
+      type: SmallFract
+    - name: lightness
+      type: SmallFract
+    size: 6
+- struct:
+    name: CMYColor
+    members:
+    - name: cyan
+      type: SmallFract
+    - name: magenta
+      type: SmallFract
+    - name: yellow
+      type: SmallFract
+    size: 6
+- struct:
+    name: ColorSpec
+    members:
+    - name: value
+      type: INTEGER
+    - name: rgb
+      type: RGBColor
+    size: 8
+- typedef:
+    name: cSpecArray
+    type: ColorSpec[1]
+- struct:
+    name: ColorTable
+    members:
+    - name: ctSeed
+      type: LONGINT
+    - name: ctFlags
+      type: uint16_t
+    - name: ctSize
+      type: INTEGER
+    - name: ctTable
+      type: cSpecArray
+    size: 16
+- typedef:
+    name: CTabPtr
+    type: ColorTable*
+- typedef:
+    name: CTabHandle
+    type: CTabPtr*
+- struct:
+    name: CQDProcs
+    members:
+    - name: textProc
+      type: QDTextUPP
+    - name: lineProc
+      type: QDLineUPP
+    - name: rectProc
+      type: QDRectUPP
+    - name: rRectProc
+      type: QDRRectUPP
+    - name: ovalProc
+      type: QDOvalUPP
+    - name: arcProc
+      type: QDArcUPP
+    - name: polyProc
+      type: QDPolyUPP
+    - name: rgnProc
+      type: QDRgnUPP
+    - name: bitsProc
+      type: QDBitsUPP
+    - name: commentProc
+      type: QDCommentUPP
+    - name: txMeasProc
+      type: QDTexMeasUPP
+    - name: getPicProc
+      type: QDGetPicUPP
+    - name: putPicProc
+      type: QDPutPicUPP
+    - name: opcodeProc
+      type: Ptr
+    - name: newProc1Proc
+      type: Ptr
+    - name: newProc2Proc
+      type: Ptr
+    - name: newProc3Proc
+      type: Ptr
+    - name: newProc4Proc
+      type: Ptr
+    - name: newProc5Proc
+      type: Ptr
+    - name: newProc6Proc
+      type: Ptr
+    size: 80
+- typedef:
+    name: CQDProcsPtr
+    type: CQDProcs*
+- struct:
+    name: PixMapExtension
+- typedef:
+    name: PixMapExtPtr
+    type: PixMapExtension*
+- typedef:
+    name: PixMapExtHandle
+    type: PixMapExtPtr*
+- struct:
+    name: PixMap
+    members:
+    - name: baseAddr
+      type: Ptr
+    - name: rowBytes
+      type: INTEGER
+    - name: bounds
+      type: Rect
+    - name: pmVersion
+      type: INTEGER
+    - name: packType
+      type: INTEGER
+    - name: packSize
+      type: LONGINT
+    - name: hRes
+      type: Fixed
+    - name: vRes
+      type: Fixed
+    - name: pixelType
+      type: INTEGER
+    - name: pixelSize
+      type: INTEGER
+    - name: cmpCount
+      type: INTEGER
+    - name: cmpSize
+      type: INTEGER
+    - name: pixelFormat
+      type: OSType
+    - name: pmTable
+      type: CTabHandle
+    - name: pmExt
+      type: PixMapExtHandle
+    size: 50
+- typedef:
+    name: PixMapPtr
+    type: PixMap*
+- typedef:
+    name: PixMapHandle
+    type: PixMapPtr*
+- enum:
+    values:
+    - name: ROWMASK
+      value: 8191
+- struct:
+    name: PixPat
+    members:
+    - name: patType
+      type: INTEGER
+    - name: patMap
+      type: PixMapHandle
+    - name: patData
+      type: Handle
+    - name: patXData
+      type: Handle
+    - name: patXValid
+      type: INTEGER
+    - name: patXMap
+      type: Handle
+    - name: pat1Data
+      type: Pattern
+    size: 28
+- typedef:
+    name: PixPatPtr
+    type: PixPat*
+- typedef:
+    name: PixPatHandle
+    type: PixPatPtr*
+- typedef:
+    name: CGrafPtr
+    type: GrafPtr
+- struct:
+    name: CCrsr
+    members:
+    - name: crsrType
+      type: INTEGER
+    - name: crsrMap
+      type: PixMapHandle
+    - name: crsrData
+      type: Handle
+    - name: crsrXData
+      type: Handle
+    - name: crsrXValid
+      type: INTEGER
+    - name: crsrXHandle
+      type: Handle
+    - name: crsr1Data
+      type: Bits16
+    - name: crsrMask
+      type: Bits16
+    - name: crsrHotSpot
+      type: Point
+    - name: crsrXTable
+      type: LONGINT
+    - name: crsrID
+      type: LONGINT
+    size: 96
+- typedef:
+    name: CCrsrPtr
+    type: CCrsr*
+- typedef:
+    name: CCrsrHandle
+    type: CCrsrPtr*
+- struct:
+    name: MatchRec
+    members:
+    - name: red
+      type: uint16_t
+    - name: green
+      type: uint16_t
+    - name: blue
+      type: uint16_t
+    - name: matchData
+      type: int32_t
+    size: 10
+- function:
+    name: CopyBits
+    args:
+    - name: src_bitmap
+      type: const BitMap*
+    - name: dst_bitmap
+      type: const BitMap*
+    - name: src_rect
+      type: const Rect*
+    - name: dst_rect
+      type: const Rect*
+    - name: mode
+      type: INTEGER
+    - name: mask
+      type: RgnHandle
+- function:
+    name: ScrollRect
+    args:
+    - name: rp
+      type: Rect*
+    - name: dh
+      type: INTEGER
+    - name: dv
+      type: INTEGER
+    - name: updatergn
+      type: RgnHandle
+- function:
+    name: ForeColor
+    args:
+    - name: c
+      type: LONGINT
+- function:
+    name: BackColor
+    args:
+    - name: c
+      type: LONGINT
+- function:
+    name: ColorBit
+    args:
+    - name: b
+      type: INTEGER
+- function:
+    name: SetCursor
+    args:
+    - name: cp
+      type: Cursor*
+- function:
+    name: InitCursor
+- function:
+    name: HideCursor
+- function:
+    name: ShowCursor
+- function:
+    name: ObscureCursor
+- function:
+    name: ShieldCursor
+    args:
+    - name: rp
+      type: Rect*
+    - name: p
+      type: Point
+- function:
+    name: SetPort
+    args:
+    - name: p
+      type: GrafPtr
+- function:
+    name: GetPort
+    args:
+    - name: pp
+      type: GrafPtr*
+- function:
+    name: GrafDevice
+    args:
+    - name: d
+      type: INTEGER
+- function:
+    name: SetPortBits
+    args:
+    - name: bm
+      type: BitMap*
+- function:
+    name: PortSize
+    args:
+    - name: w
+      type: INTEGER
+    - name: h
+      type: INTEGER
+- function:
+    name: MovePortTo
+    args:
+    - name: lg
+      type: INTEGER
+    - name: tg
+      type: INTEGER
+- function:
+    name: SetOrigin
+    args:
+    - name: h
+      type: INTEGER
+    - name: v
+      type: INTEGER
+- function:
+    name: SetClip
+    args:
+    - name: r
+      type: RgnHandle
+- function:
+    name: GetClip
+    args:
+    - name: r
+      type: RgnHandle
+- function:
+    name: ClipRect
+    args:
+    - name: r
+      type: Rect*
+- function:
+    name: BackPat
+    args:
+    - name: pp
+      type: const Pattern*
+- function:
+    name: SeedFill
+    args:
+    - name: srcp
+      type: Ptr
+    - name: dstp
+      type: Ptr
+    - name: srcr
+      type: INTEGER
+    - name: dstr
+      type: INTEGER
+    - name: height
+      type: INTEGER
+    - name: width
+      type: INTEGER
+    - name: seedh
+      type: INTEGER
+    - name: seedv
+      type: INTEGER
+- function:
+    name: CalcMask
+    args:
+    - name: srcp
+      type: Ptr
+    - name: dstp
+      type: Ptr
+    - name: srcr
+      type: INTEGER
+    - name: dstr
+      type: INTEGER
+    - name: height
+      type: INTEGER
+    - name: width
+      type: INTEGER
+- function:
+    name: CopyMask
+    args:
+    - name: srcbp
+      type: const BitMap*
+    - name: mskbp
+      type: const BitMap*
+    - name: dstbp
+      type: const BitMap*
+    - name: srcrp
+      type: const Rect*
+    - name: mskrp
+      type: const Rect*
+    - name: dstrp
+      type: const Rect*
+- function:
+    name: GetMaskTable
+    return: INTEGER*
+- function:
+    name: CharExtra
+    args:
+    - name: Extra
+      type: Fixed
+- function:
+    name: MakeRGBPat
+    args:
+    - name: ph
+      type: PixPatHandle
+    - name: colorp
+      type: RGBColor*
+- function:
+    name: Random
+    return: INTEGER
+- function:
+    name: GetPixel
+    return: Boolean
+    args:
+    - name: h
+      type: INTEGER
+    - name: v
+      type: INTEGER
+- function:
+    name: StuffHex
+    args:
+    - name: p
+      type: Ptr
+    - name: s
+      type: ConstStringPtr
+- function:
+    name: ScalePt
+    args:
+    - name: pt
+      type: Point*
+    - name: srcr
+      type: const Rect*
+    - name: dstr
+      type: const Rect*
+- function:
+    name: MapPt
+    args:
+    - name: pt
+      type: Point*
+    - name: srcr
+      type: const Rect*
+    - name: dstr
+      type: const Rect*
+- function:
+    name: MapRect
+    args:
+    - name: r
+      type: Rect*
+    - name: srcr
+      type: const Rect*
+    - name: dstr
+      type: const Rect*
+- function:
+    name: MapRgn
+    args:
+    - name: rh
+      type: RgnHandle
+    - name: srcr
+      type: const Rect*
+    - name: dstr
+      type: const Rect*
+- function:
+    name: MapPoly
+    args:
+    - name: poly
+      type: PolyHandle
+    - name: srcr
+      type: const Rect*
+    - name: dstr
+      type: const Rect*
+- function:
+    name: HidePen
+- function:
+    name: ShowPen
+- function:
+    name: GetPen
+    args:
+    - name: ptp
+      type: Point*
+- function:
+    name: GetPenState
+    args:
+    - name: ps
+      type: PenState*
+- function:
+    name: SetPenState
+    args:
+    - name: ps
+      type: PenState*
+- function:
+    name: PenSize
+    args:
+    - name: w
+      type: INTEGER
+    - name: h
+      type: INTEGER
+- function:
+    name: PenMode
+    args:
+    - name: m
+      type: INTEGER
+- function:
+    name: PenPat
+    args:
+    - name: pp
+      type: const Pattern*
+- function:
+    name: PenNormal
+- function:
+    name: MoveTo
+    args:
+    - name: h
+      type: INTEGER
+    - name: v
+      type: INTEGER
+- function:
+    name: Move
+    args:
+    - name: dh
+      type: INTEGER
+    - name: dv
+      type: INTEGER
+- function:
+    name: LineTo
+    args:
+    - name: h
+      type: INTEGER
+    - name: v
+      type: INTEGER
+- function:
+    name: Line
+    args:
+    - name: dh
+      type: INTEGER
+    - name: dv
+      type: INTEGER
+- function:
+    name: DrawPicture
+    args:
+    - name: pic
+      type: PicHandle
+    - name: destrp
+      type: const Rect*
+- function:
+    name: OpenPicture
+    return: PicHandle
+    args:
+    - name: pf
+      type: const Rect*
+- function:
+    name: ClosePicture
+- function:
+    name: PicComment
+    args:
+    - name: kind
+      type: INTEGER
+    - name: size
+      type: INTEGER
+    - name: hand
+      type: Handle
+- function:
+    name: KillPicture
+    args:
+    - name: pic
+      type: PicHandle
+- function:
+    name: AddPt
+    args:
+    - name: src
+      type: Point
+    - name: dst
+      type: Point*
+- function:
+    name: SubPt
+    args:
+    - name: src
+      type: Point
+    - name: dst
+      type: Point*
+- function:
+    name: SetPt
+    args:
+    - name: pt
+      type: Point*
+    - name: h
+      type: INTEGER
+    - name: v
+      type: INTEGER
+- function:
+    name: EqualPt
+    return: Boolean
+    args:
+    - name: p1
+      type: Point
+    - name: p2
+      type: Point
+- function:
+    name: LocalToGlobal
+    args:
+    - name: pt
+      type: Point*
+- function:
+    name: GlobalToLocal
+    args:
+    - name: pt
+      type: Point*
+- function:
+    name: OpenPoly
+    return: PolyHandle
+- function:
+    name: ClosePoly
+- function:
+    name: KillPoly
+    args:
+    - name: poly
+      type: PolyHandle
+- function:
+    name: OffsetPoly
+    args:
+    - name: poly
+      type: PolyHandle
+    - name: dh
+      type: INTEGER
+    - name: dv
+      type: INTEGER
+- function:
+    name: SetRect
+    args:
+    - name: r
+      type: Rect*
+    - name: left
+      type: INTEGER
+    - name: top
+      type: INTEGER
+    - name: right
+      type: INTEGER
+    - name: bottom
+      type: INTEGER
+- function:
+    name: OffsetRect
+    args:
+    - name: r
+      type: Rect*
+    - name: dh
+      type: INTEGER
+    - name: dv
+      type: INTEGER
+- function:
+    name: InsetRect
+    args:
+    - name: r
+      type: Rect*
+    - name: dh
+      type: INTEGER
+    - name: dv
+      type: INTEGER
+- function:
+    name: EmptyRect
+    return: Boolean
+    args:
+    - name: r
+      type: const Rect*
+- function:
+    name: SectRect
+    return: Boolean
+    args:
+    - name: s1
+      type: const Rect*
+    - name: s2
+      type: const Rect*
+    - name: dest
+      type: Rect*
+- function:
+    name: UnionRect
+    args:
+    - name: s1
+      type: const Rect*
+    - name: s2
+      type: const Rect*
+    - name: dest
+      type: Rect*
+- function:
+    name: PtInRect
+    return: Boolean
+    args:
+    - name: p
+      type: Point
+    - name: r
+      type: const Rect*
+- function:
+    name: Pt2Rect
+    args:
+    - name: p1
+      type: Point
+    - name: p2
+      type: Point
+    - name: dest
+      type: Rect*
+- function:
+    name: PtToAngle
+    args:
+    - name: rp
+      type: const Rect*
+    - name: p
+      type: Point
+    - name: angle
+      type: INTEGER*
+- function:
+    name: EqualRect
+    return: Boolean
+    args:
+    - name: r1
+      type: const Rect*
+    - name: r2
+      type: const Rect*
+- function:
+    name: NewRgn
+    return: RgnHandle
+- function:
+    name: OpenRgn
+- function:
+    name: CopyRgn
+    args:
+    - name: s
+      type: RgnHandle
+    - name: d
+      type: RgnHandle
+- function:
+    name: CloseRgn
+    args:
+    - name: rh
+      type: RgnHandle
+- function:
+    name: DisposeRgn
+    args:
+    - name: rh
+      type: RgnHandle
+- function:
+    name: SetEmptyRgn
+    args:
+    - name: rh
+      type: RgnHandle
+- function:
+    name: SetRectRgn
+    args:
+    - name: rh
+      type: RgnHandle
+    - name: left
+      type: INTEGER
+    - name: top
+      type: INTEGER
+    - name: right
+      type: INTEGER
+    - name: bottom
+      type: INTEGER
+- function:
+    name: RectRgn
+    args:
+    - name: rh
+      type: RgnHandle
+    - name: rect
+      type: const Rect*
+- function:
+    name: OffsetRgn
+    args:
+    - name: rh
+      type: RgnHandle
+    - name: dh
+      type: INTEGER
+    - name: dv
+      type: INTEGER
+- function:
+    name: PtInRgn
+    return: Boolean
+    args:
+    - name: p
+      type: Point
+    - name: rh
+      type: RgnHandle
+- function:
+    name: InsetRgn
+    args:
+    - name: rh
+      type: RgnHandle
+    - name: dh
+      type: INTEGER
+    - name: dv
+      type: INTEGER
+- function:
+    name: SectRgn
+    args:
+    - name: s1
+      type: RgnHandle
+    - name: s2
+      type: RgnHandle
+    - name: dest
+      type: RgnHandle
+- function:
+    name: UnionRgn
+    args:
+    - name: s1
+      type: RgnHandle
+    - name: s2
+      type: RgnHandle
+    - name: dest
+      type: RgnHandle
+- function:
+    name: DiffRgn
+    args:
+    - name: s1
+      type: RgnHandle
+    - name: s2
+      type: RgnHandle
+    - name: dest
+      type: RgnHandle
+- function:
+    name: XorRgn
+    args:
+    - name: s1
+      type: RgnHandle
+    - name: s2
+      type: RgnHandle
+    - name: dest
+      type: RgnHandle
+- function:
+    name: RectInRgn
+    return: Boolean
+    args:
+    - name: rp
+      type: const Rect*
+    - name: rh
+      type: RgnHandle
+- function:
+    name: EqualRgn
+    return: Boolean
+    args:
+    - name: r1
+      type: RgnHandle
+    - name: r2
+      type: RgnHandle
+- function:
+    name: EmptyRgn
+    return: Boolean
+    args:
+    - name: rh
+      type: RgnHandle
+- function:
+    name: FrameRect
+    args:
+    - name: r
+      type: const Rect*
+- function:
+    name: PaintRect
+    args:
+    - name: r
+      type: const Rect*
+- function:
+    name: EraseRect
+    args:
+    - name: r
+      type: const Rect*
+- function:
+    name: InvertRect
+    args:
+    - name: r
+      type: const Rect*
+- function:
+    name: FillRect
+    args:
+    - name: r
+      type: const Rect*
+    - name: pat
+      type: const Pattern*
+- function:
+    name: FrameOval
+    args:
+    - name: r
+      type: const Rect*
+- function:
+    name: PaintOval
+    args:
+    - name: r
+      type: const Rect*
+- function:
+    name: EraseOval
+    args:
+    - name: r
+      type: const Rect*
+- function:
+    name: InvertOval
+    args:
+    - name: r
+      type: const Rect*
+- function:
+    name: FillOval
+    args:
+    - name: r
+      type: const Rect*
+    - name: pat
+      type: const Pattern*
+- function:
+    name: FrameRoundRect
+    args:
+    - name: r
+      type: const Rect*
+    - name: ow
+      type: INTEGER
+    - name: oh
+      type: INTEGER
+- function:
+    name: PaintRoundRect
+    args:
+    - name: r
+      type: const Rect*
+    - name: ow
+      type: INTEGER
+    - name: oh
+      type: INTEGER
+- function:
+    name: EraseRoundRect
+    args:
+    - name: r
+      type: const Rect*
+    - name: ow
+      type: INTEGER
+    - name: oh
+      type: INTEGER
+- function:
+    name: InvertRoundRect
+    args:
+    - name: r
+      type: const Rect*
+    - name: ow
+      type: INTEGER
+    - name: oh
+      type: INTEGER
+- function:
+    name: FillRoundRect
+    args:
+    - name: r
+      type: const Rect*
+    - name: ow
+      type: INTEGER
+    - name: oh
+      type: INTEGER
+    - name: pat
+      type: const Pattern*
+- function:
+    name: FrameArc
+    args:
+    - name: r
+      type: const Rect*
+    - name: start
+      type: INTEGER
+    - name: angle
+      type: INTEGER
+- function:
+    name: PaintArc
+    args:
+    - name: r
+      type: const Rect*
+    - name: start
+      type: INTEGER
+    - name: angle
+      type: INTEGER
+- function:
+    name: EraseArc
+    args:
+    - name: r
+      type: const Rect*
+    - name: start
+      type: INTEGER
+    - name: angle
+      type: INTEGER
+- function:
+    name: InvertArc
+    args:
+    - name: r
+      type: const Rect*
+    - name: start
+      type: INTEGER
+    - name: angle
+      type: INTEGER
+- function:
+    name: FillArc
+    args:
+    - name: r
+      type: const Rect*
+    - name: start
+      type: INTEGER
+    - name: angle
+      type: INTEGER
+    - name: pat
+      type: const Pattern*
+- function:
+    name: FrameRgn
+    args:
+    - name: rh
+      type: RgnHandle
+- function:
+    name: PaintRgn
+    args:
+    - name: rh
+      type: RgnHandle
+- function:
+    name: EraseRgn
+    args:
+    - name: rh
+      type: RgnHandle
+- function:
+    name: InvertRgn
+    args:
+    - name: rh
+      type: RgnHandle
+- function:
+    name: FillRgn
+    args:
+    - name: rh
+      type: RgnHandle
+    - name: pat
+      type: const Pattern*
+- function:
+    name: FramePoly
+    args:
+    - name: poly
+      type: PolyHandle
+- function:
+    name: PaintPoly
+    args:
+    - name: poly
+      type: PolyHandle
+- function:
+    name: ErasePoly
+    args:
+    - name: poly
+      type: PolyHandle
+- function:
+    name: InvertPoly
+    args:
+    - name: poly
+      type: PolyHandle
+- function:
+    name: FillPoly
+    args:
+    - name: poly
+      type: PolyHandle
+    - name: pat
+      type: const Pattern*
+- function:
+    name: SetStdProcs
+    args:
+    - name: procs
+      type: QDProcs*
+- function:
+    name: StdArc
+    args:
+    - name: verb
+      type: GrafVerb
+    - name: r
+      type: const Rect*
+    - name: starta
+      type: INTEGER
+    - name: arca
+      type: INTEGER
+- function:
+    name: StdBits
+    args:
+    - name: srcbmp
+      type: const BitMap*
+    - name: srcrp
+      type: const Rect*
+    - name: dstrp
+      type: const Rect*
+    - name: mode
+      type: INTEGER
+    - name: mask
+      type: RgnHandle
+- function:
+    name: StdLine
+    args:
+    - name: p
+      type: Point
+- function:
+    name: StdOval
+    args:
+    - name: v
+      type: GrafVerb
+    - name: rp
+      type: const Rect*
+- function:
+    name: StdComment
+    args:
+    - name: kind
+      type: INTEGER
+    - name: size
+      type: INTEGER
+    - name: hand
+      type: Handle
+- function:
+    name: StdGetPic
+    args:
+    - name: dp
+      type: void*
+    - name: bc
+      type: INTEGER
+- function:
+    name: StdPutPic
+    args:
+    - name: sp
+      type: const void*
+    - name: bc
+      type: INTEGER
+- function:
+    name: StdPoly
+    args:
+    - name: verb
+      type: GrafVerb
+    - name: ph
+      type: PolyHandle
+- function:
+    name: StdRRect
+    args:
+    - name: verb
+      type: GrafVerb
+    - name: r
+      type: const Rect*
+    - name: width
+      type: INTEGER
+    - name: height
+      type: INTEGER
+- function:
+    name: StdRect
+    args:
+    - name: v
+      type: GrafVerb
+    - name: rp
+      type: const Rect*
+- function:
+    name: StdRgn
+    args:
+    - name: verb
+      type: GrafVerb
+    - name: rgn
+      type: RgnHandle
+- function:
+    name: StdText
+    args:
+    - name: n
+      type: INTEGER
+    - name: textbufp
+      type: Ptr
+    - name: num
+      type: Point
+    - name: den
+      type: Point
+- function:
+    name: StdTxMeas
+    return: INTEGER
+    args:
+    - name: n
+      type: INTEGER
+    - name: p
+      type: Ptr
+    - name: nump
+      type: Point*
+    - name: denp
+      type: Point*
+    - name: finfop
+      type: FontInfo*
+- function:
+    name: MeasureText
+    args:
+    - name: n
+      type: INTEGER
+    - name: text
+      type: Ptr
+    - name: chars
+      type: Ptr
+- function:
+    name: TextFont
+    args:
+    - name: f
+      type: INTEGER
+- function:
+    name: TextFace
+    args:
+    - name: thef
+      type: INTEGER
+- function:
+    name: TextMode
+    args:
+    - name: m
+      type: INTEGER
+- function:
+    name: TextSize
+    args:
+    - name: s
+      type: INTEGER
+- function:
+    name: SpaceExtra
+    args:
+    - name: e
+      type: Fixed
+- function:
+    name: DrawChar
+    args:
+    - name: thec
+      type: CharParameter
+- function:
+    name: DrawString
+    args:
+    - name: s
+      type: ConstStringPtr
+- function:
+    name: DrawText
+    args:
+    - name: tb
+      type: Ptr
+    - name: fb
+      type: INTEGER
+    - name: bc
+      type: INTEGER
+- function:
+    name: CharWidth
+    return: INTEGER
+    args:
+    - name: thec
+      type: CharParameter
+- function:
+    name: StringWidth
+    return: INTEGER
+    args:
+    - name: s
+      type: ConstStringPtr
+- function:
+    name: TextWidth
+    return: INTEGER
+    args:
+    - name: tb
+      type: Ptr
+    - name: fb
+      type: INTEGER
+    - name: bc
+      type: INTEGER
+- function:
+    name: GetFontInfo
+    args:
+    - name: ip
+      type: FontInfo*
+- function:
+    name: GetCPixel
+    args:
+    - name: h
+      type: INTEGER
+    - name: v
+      type: INTEGER
+    - name: colorp
+      type: RGBColor*
+- function:
+    name: SetCPixel
+    args:
+    - name: h
+      type: INTEGER
+    - name: v
+      type: INTEGER
+    - name: colorp
+      type: RGBColor*
+- function:
+    name: SeedCFill
+    args:
+    - name: srcbp
+      type: BitMap*
+    - name: dstbp
+      type: BitMap*
+    - name: srcrp
+      type: const Rect*
+    - name: dstrp
+      type: const Rect*
+    - name: seedh
+      type: INTEGER
+    - name: seedv
+      type: INTEGER
+    - name: matchprocp
+      type: ProcPtr
+    - name: matchdata
+      type: LONGINT
+- function:
+    name: CalcCMask
+    args:
+    - name: srcbp
+      type: BitMap*
+    - name: dstbp
+      type: BitMap*
+    - name: srcrp
+      type: const Rect*
+    - name: dstrp
+      type: const Rect*
+    - name: seedrgbp
+      type: RGBColor*
+    - name: matchprocp
+      type: ProcPtr
+    - name: matchdata
+      type: LONGINT
+- function:
+    name: CopyDeepMask
+    args:
+    - name: srcBits
+      type: const BitMap*
+    - name: maskBits
+      type: const BitMap*
+    - name: dstBits
+      type: const BitMap*
+    - name: srcRect
+      type: const Rect*
+    - name: maskRect
+      type: const Rect*
+    - name: dstRect
+      type: const Rect*
+    - name: mode
+      type: INTEGER
+    - name: maskRgn
+      type: RgnHandle
+- function:
+    name: QDFlushPortBuffer
+    args:
+    - name: p
+      type: CGrafPtr
+    - name: rgn
+      type: RgnHandle
+- function:
+    name: GetRegionBounds
+    args:
+    - name: rgn
+      type: RgnHandle
+    - name: r
+      type: Rect *
+- function:
+    name: GetPortBitMapForCopyBits
+    return: const BitMap *
+    args:
+    - name: p
+      type: CGrafPtr
+- function:
+    name: GetQDGlobalsScreenBits
+    args:
+    - name: bm
+      type: BitMap *

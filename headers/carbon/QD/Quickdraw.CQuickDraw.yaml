@@ -1,0 +1,1208 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/CQuickDraw.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: minSeed
+      value: 1024
+- struct:
+    name: ITab
+    members:
+    - name: iTabSeed
+      type: LONGINT
+    - name: iTabRes
+      type: INTEGER
+    - name: iTTable
+      type: uint8_t[1]
+    size: 8
+- typedef:
+    name: ITabPtr
+    type: ITab*
+- typedef:
+    name: ITabHandle
+    type: ITabPtr*
+- struct:
+    name: GDevice
+- typedef:
+    name: GDPtr
+    type: GDevice*
+- typedef:
+    name: GDevicePtr
+    type: GDPtr
+- typedef:
+    name: GDHandle
+    type: GDevicePtr*
+- struct:
+    name: SProcRec
+- typedef:
+    name: SProcPtr
+    type: SProcRec*
+- typedef:
+    name: SProcHndl
+    type: SProcPtr*
+- struct:
+    name: SProcRec
+    members:
+    - name: nxtSrch
+      type: SProcHndl
+    - name: srchProc
+      type: ProcPtr
+    size: 8
+- struct:
+    name: CProcRec
+- typedef:
+    name: CProcPtr
+    type: CProcRec*
+- typedef:
+    name: CProcHndl
+    type: CProcPtr*
+- struct:
+    name: CProcRec
+    members:
+    - name: nxtComp
+      type: CProcHndl
+    - name: compProc
+      type: ProcPtr
+    size: 8
+- funptr:
+    name: DeviceLoopDrawingUPP
+    args:
+    - name: depth
+      type: INTEGER
+    - name: deviceFlags
+      type: INTEGER
+    - name: targetDevice
+      type: GDHandle
+    - name: userData
+      type: LONGINT
+- struct:
+    name: GDevice
+    members:
+    - name: gdRefNum
+      type: INTEGER
+    - name: gdID
+      type: INTEGER
+    - name: gdType
+      type: INTEGER
+    - name: gdITable
+      type: ITabHandle
+    - name: gdResPref
+      type: INTEGER
+    - name: gdSearchProc
+      type: SProcHndl
+    - name: gdCompProc
+      type: CProcHndl
+    - name: gdFlags
+      type: INTEGER
+    - name: gdPMap
+      type: PixMapHandle
+    - name: gdRefCon
+      type: LONGINT
+    - name: gdNextGD
+      type: GDHandle
+    - name: gdRect
+      type: Rect
+    - name: gdMode
+      type: LONGINT
+    - name: gdCCBytes
+      type: INTEGER
+    - name: gdCCDepth
+      type: INTEGER
+    - name: gdCCXData
+      type: Handle
+    - name: gdCCXMask
+      type: Handle
+    - name: gdReserved
+      type: LONGINT
+    size: 62
+- typedef:
+    name: DeviceLoopFlags
+    type: uint32_t
+- enum:
+    values:
+    - name: singleDevices
+      value: 1 << 0
+    - name: dontMatchSeeds
+      value: 1 << 1
+    - name: allDevices
+      value: 1 << 2
+- struct:
+    name: ColorInfo
+    members:
+    - name: ciRGB
+      type: RGBColor
+    - name: ciUsage
+      type: INTEGER
+    - name: ciTolerance
+      type: INTEGER
+    - name: ciFlags
+      type: INTEGER
+    - name: ciPrivate
+      type: LONGINT
+    size: 16
+- struct:
+    name: Palette
+    members:
+    - name: pmEntries
+      type: INTEGER
+    - name: pmWindow
+      type: GrafPtr
+    - name: pmPrivate
+      type: INTEGER
+    - name: pmDevices
+      type: LONGINT
+    - name: pmSeeds
+      type: Handle
+    - name: pmInfo
+      type: ColorInfo[1]
+    size: 32
+- typedef:
+    name: PalettePtr
+    type: Palette*
+- enum:
+    values:
+    - name: CI_USAGE_TYPE_BITS
+      value: 15
+- enum:
+    values:
+    - name: pmCourteous
+      value: 0
+    - name: pmDithered
+      value: 1
+    - name: pmTolerant
+      value: 2
+    - name: pmAnimated
+      value: 4
+    - name: pmExplicit
+      value: 8
+    - name: pmInhibitG2
+      value: 256
+    - name: pmInhibitC2
+      value: 512
+    - name: pmInhibitG4
+      value: 1024
+    - name: pmInhibitC4
+      value: 2048
+    - name: pmInhibitG8
+      value: 4096
+    - name: pmInhibitC8
+      value: 8192
+    name: pmColorUsage
+- enum:
+    values:
+    - name: pmNoUpdates
+      value: 32768
+    - name: pmBkUpdates
+      value: 40960
+    - name: pmFgUpdates
+      value: 49152
+    - name: pmAllUpdates
+      value: 57344
+    name: pmUpdates
+- typedef:
+    name: PaletteHandle
+    type: PalettePtr*
+- typedef:
+    name: GWorldFlags
+    type: LONGINT
+- typedef:
+    name: GWorldPtr
+    type: CGrafPtr
+- struct:
+    name: ReqListRec
+    members:
+    - name: reqLSize
+      type: INTEGER
+    - name: reqLData
+      type: INTEGER[1]
+    size: 4
+- struct:
+    name: OpenCPicParams
+    members:
+    - name: srcRect
+      type: Rect
+    - name: hRes
+      type: Fixed
+    - name: vRes
+      type: Fixed
+    - name: version
+      type: int16_t
+    - name: reserved1
+      type: int16_t
+    - name: reserved2
+      type: int32_t
+    size: 24
+- struct:
+    name: CommonSpec
+    members:
+    - name: count
+      type: int16_t
+    - name: ID
+      type: int16_t
+- typedef:
+    name: CommentSpec
+    type: CommonSpec
+    size: 4
+- typedef:
+    name: CommentSpecPtr
+    type: CommentSpec*
+- typedef:
+    name: CommentSpecHandle
+    type: CommentSpecPtr*
+- struct:
+    name: FontSpec
+    members:
+    - name: pictFontID
+      type: int16_t
+    - name: sysFontID
+      type: int16_t
+    - name: size
+      type: int32_t[4]
+    - name: style
+      type: int16_t
+    - name: nameOffset
+      type: int32_t
+    size: 26
+- typedef:
+    name: FontSpecPtr
+    type: FontSpec*
+- typedef:
+    name: FontSpecHandle
+    type: FontSpecPtr*
+- struct:
+    name: PictInfo
+    members:
+    - name: version
+      type: int16_t
+    - name: uniqueColors
+      type: int32_t
+    - name: thePalette
+      type: PaletteHandle
+    - name: theColorTable
+      type: CTabHandle
+    - name: hRes
+      type: Fixed
+    - name: vRes
+      type: Fixed
+    - name: depth
+      type: INTEGER
+    - name: sourceRect
+      type: Rect
+    - name: textCount
+      type: int32_t
+    - name: lineCount
+      type: int32_t
+    - name: rectCount
+      type: int32_t
+    - name: rRectCount
+      type: int32_t
+    - name: ovalCount
+      type: int32_t
+    - name: arcCount
+      type: int32_t
+    - name: polyCount
+      type: int32_t
+    - name: regionCount
+      type: int32_t
+    - name: bitMapCount
+      type: int32_t
+    - name: pixMapCount
+      type: int32_t
+    - name: commentCount
+      type: int32_t
+    - name: uniqueComments
+      type: int32_t
+    - name: commentHandle
+      type: CommentSpecHandle
+    - name: uniqueFonts
+      type: int32_t
+    - name: fontHandle
+      type: FontSpecHandle
+    - name: fontNamesHandle
+      type: Handle
+    - name: reserved1
+      type: int32_t
+    - name: reserved2
+      type: int32_t
+    size: 104
+- typedef:
+    name: PictInfoPtr
+    type: PictInfo*
+- typedef:
+    name: PictInfoHandle
+    type: PictInfoPtr*
+- typedef:
+    name: PictInfoID
+    type: int32_t
+- enum:
+    values:
+    - name: RGBDirect
+      value: 16
+    - name: Indirect
+      value: 0
+- enum:
+    values:
+    - name: vdriver_rgb_pixel_type
+      value: 185
+- enum:
+    values:
+    - name: pixPurge
+      value: 1 << 0
+    - name: noNewDevice
+      value: 1 << 1
+    - name: useTempMem
+      value: 1 << 2
+    - name: keepLocal
+      value: 1 << 3
+    - name: pixelsPurgeable
+      value: 1 << 6
+    - name: pixelsLocked
+      value: 1 << 7
+    - name: mapPix
+      value: 1 << 16
+    - name: newDepth
+      value: 1 << 17
+    - name: alignPix
+      value: 1 << 18
+    - name: newRowBytes
+      value: 1 << 19
+    - name: reallocPix
+      value: 1 << 20
+    - name: clipPix
+      value: 1 << 28
+    - name: stretchPix
+      value: 1 << 29
+    - name: ditherPix
+      value: 1 << 30
+    - name: gwFlagErr
+      value: 1 << 31
+- typedef:
+    name: QDErr
+    type: int16_t
+- enum:
+    values:
+    - name: regionTooBigErr
+      value: -147
+    - name: pixmapTooDeepErr
+      value: -148
+- enum:
+    values:
+    - name: colReqErr
+      value: -158
+- function:
+    name: SetStdCProcs
+    args:
+    - name: cProcs
+      type: CQDProcs*
+- function:
+    name: OpenCPort
+    args:
+    - name: null
+      type: CGrafPtr
+- function:
+    name: RGBForeColor
+    args:
+    - name: null
+      type: RGBColor*
+- function:
+    name: RGBBackColor
+    args:
+    - name: null
+      type: RGBColor*
+- function:
+    name: GetForeColor
+    args:
+    - name: null
+      type: RGBColor*
+- function:
+    name: GetBackColor
+    args:
+    - name: null
+      type: RGBColor*
+- function:
+    name: PenPixPat
+    args:
+    - name: null
+      type: PixPatHandle
+- function:
+    name: BackPixPat
+    args:
+    - name: null
+      type: PixPatHandle
+- function:
+    name: OpColor
+    args:
+    - name: null
+      type: RGBColor*
+- function:
+    name: HiliteColor
+    args:
+    - name: null
+      type: RGBColor*
+- function:
+    name: NewPixMap
+    return: PixMapHandle
+- function:
+    name: DisposePixMap
+    args:
+    - name: null
+      type: PixMapHandle
+- function:
+    name: CopyPixMap
+    args:
+    - name: null
+      type: PixMapHandle
+    - name: null
+      type: PixMapHandle
+- function:
+    name: NewPixPat
+    return: PixPatHandle
+- function:
+    name: DisposePixPat
+    args:
+    - name: null
+      type: PixPatHandle
+- function:
+    name: CopyPixPat
+    args:
+    - name: null
+      type: PixPatHandle
+    - name: null
+      type: PixPatHandle
+- function:
+    name: SetPortPix
+    args:
+    - name: null
+      type: PixMapHandle
+- function:
+    name: NewGDevice
+    return: GDHandle
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: LONGINT
+- function:
+    name: InitGDevice
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: LONGINT
+    - name: null
+      type: GDHandle
+- function:
+    name: SetDeviceAttribute
+    args:
+    - name: null
+      type: GDHandle
+    - name: null
+      type: INTEGER
+    - name: null
+      type: Boolean
+- function:
+    name: SetGDevice
+    args:
+    - name: null
+      type: GDHandle
+- function:
+    name: DisposeGDevice
+    args:
+    - name: null
+      type: GDHandle
+- function:
+    name: GetGDevice
+    return: GDHandle
+- function:
+    name: GetDeviceList
+    return: GDHandle
+- function:
+    name: GetMainDevice
+    return: GDHandle
+- function:
+    name: GetMaxDevice
+    return: GDHandle
+    args:
+    - name: null
+      type: const Rect*
+- function:
+    name: GetNextDevice
+    return: GDHandle
+    args:
+    - name: null
+      type: GDHandle
+- function:
+    name: DeviceLoop
+    args:
+    - name: null
+      type: RgnHandle
+    - name: null
+      type: DeviceLoopDrawingUPP
+    - name: null
+      type: LONGINT
+    - name: null
+      type: DeviceLoopFlags
+- function:
+    name: TestDeviceAttribute
+    return: Boolean
+    args:
+    - name: null
+      type: GDHandle
+    - name: null
+      type: INTEGER
+- function:
+    name: ScreenRes
+    args:
+    - name: null
+      type: INTEGER*
+    - name: null
+      type: INTEGER*
+- function:
+    name: HasDepth
+    return: INTEGER
+    args:
+    - name: null
+      type: GDHandle
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+- function:
+    name: SetDepth
+    return: OSErr
+    args:
+    - name: null
+      type: GDHandle
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+- function:
+    name: MakeITable
+    args:
+    - name: null
+      type: CTabHandle
+    - name: null
+      type: ITabHandle
+    - name: null
+      type: INTEGER
+- function:
+    name: Color2Index
+    return: LONGINT
+    args:
+    - name: null
+      type: RGBColor*
+- function:
+    name: Index2Color
+    args:
+    - name: null
+      type: LONGINT
+    - name: null
+      type: RGBColor*
+- function:
+    name: GetCTSeed
+    return: LONGINT
+- function:
+    name: GetSubTable
+    args:
+    - name: null
+      type: CTabHandle
+    - name: null
+      type: INTEGER
+    - name: null
+      type: CTabHandle
+- function:
+    name: FillCRoundRect
+    args:
+    - name: null
+      type: const Rect*
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+    - name: null
+      type: PixPatHandle
+- function:
+    name: FillCRect
+    args:
+    - name: null
+      type: const Rect*
+    - name: null
+      type: PixPatHandle
+- function:
+    name: FillCOval
+    args:
+    - name: null
+      type: const Rect*
+    - name: null
+      type: PixPatHandle
+- function:
+    name: FillCArc
+    args:
+    - name: null
+      type: const Rect*
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+    - name: null
+      type: PixPatHandle
+- function:
+    name: FillCPoly
+    args:
+    - name: null
+      type: PolyHandle
+    - name: null
+      type: PixPatHandle
+- function:
+    name: FillCRgn
+    args:
+    - name: null
+      type: RgnHandle
+    - name: null
+      type: PixPatHandle
+- function:
+    name: InvertColor
+    args:
+    - name: null
+      type: RGBColor*
+- function:
+    name: RealColor
+    return: Boolean
+    args:
+    - name: null
+      type: RGBColor*
+- function:
+    name: ProtectEntry
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: Boolean
+- function:
+    name: ReserveEntry
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: Boolean
+- function:
+    name: SetEntries
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+    - name: cSpecArray
+      type: ColorSpec*
+- function:
+    name: AddSearch
+    args:
+    - name: null
+      type: ProcPtr
+- function:
+    name: AddComp
+    args:
+    - name: null
+      type: ProcPtr
+- function:
+    name: DelSearch
+    args:
+    - name: null
+      type: ProcPtr
+- function:
+    name: DelComp
+    args:
+    - name: null
+      type: ProcPtr
+- function:
+    name: SetClientID
+    args:
+    - name: null
+      type: INTEGER
+- function:
+    name: GetGray
+    return: Boolean
+    args:
+    - name: null
+      type: GDHandle
+    - name: null
+      type: RGBColor*
+    - name: null
+      type: RGBColor*
+- function:
+    name: GetPixPat
+    return: PixPatHandle
+    args:
+    - name: null
+      type: INTEGER
+- function:
+    name: QDError
+    return: INTEGER
+- function:
+    name: GetCTable
+    return: CTabHandle
+    args:
+    - name: null
+      type: INTEGER
+- function:
+    name: DisposeCTable
+    args:
+    - name: null
+      type: CTabHandle
+- function:
+    name: InitPalettes
+- function:
+    name: NewPalette
+    return: PaletteHandle
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: CTabHandle
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+- function:
+    name: GetNewPalette
+    return: PaletteHandle
+    args:
+    - name: null
+      type: INTEGER
+- function:
+    name: PmForeColor
+    args:
+    - name: null
+      type: INTEGER
+- function:
+    name: PmBackColor
+    args:
+    - name: null
+      type: INTEGER
+- function:
+    name: GetEntryColor
+    args:
+    - name: null
+      type: PaletteHandle
+    - name: null
+      type: INTEGER
+    - name: null
+      type: RGBColor*
+- function:
+    name: SetEntryColor
+    args:
+    - name: null
+      type: PaletteHandle
+    - name: null
+      type: INTEGER
+    - name: null
+      type: RGBColor*
+- function:
+    name: GetEntryUsage
+    args:
+    - name: null
+      type: PaletteHandle
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER*
+    - name: null
+      type: INTEGER*
+- function:
+    name: SetEntryUsage
+    args:
+    - name: null
+      type: PaletteHandle
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+- function:
+    name: CTab2Palette
+    args:
+    - name: null
+      type: CTabHandle
+    - name: null
+      type: PaletteHandle
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+- function:
+    name: Palette2CTab
+    args:
+    - name: null
+      type: PaletteHandle
+    - name: null
+      type: CTabHandle
+- function:
+    name: GetCCursor
+    return: CCrsrHandle
+    args:
+    - name: null
+      type: INTEGER
+- function:
+    name: SetCCursor
+    args:
+    - name: null
+      type: CCrsrHandle
+- function:
+    name: DisposeCCursor
+    args:
+    - name: null
+      type: CCrsrHandle
+- function:
+    name: AllocCursor
+- function:
+    name: RestoreDeviceClut
+    args:
+    - name: null
+      type: GDHandle
+- function:
+    name: ResizePalette
+    args:
+    - name: null
+      type: PaletteHandle
+    - name: null
+      type: INTEGER
+- function:
+    name: PMgrVersion
+    return: INTEGER
+- function:
+    name: SaveFore
+    args:
+    - name: null
+      type: ColorSpec*
+- function:
+    name: RestoreFore
+    args:
+    - name: null
+      type: ColorSpec*
+- function:
+    name: SaveBack
+    args:
+    - name: null
+      type: ColorSpec*
+- function:
+    name: RestoreBack
+    args:
+    - name: null
+      type: ColorSpec*
+- function:
+    name: SetPaletteUpdates
+    args:
+    - name: null
+      type: PaletteHandle
+    - name: null
+      type: INTEGER
+- function:
+    name: GetPaletteUpdates
+    return: INTEGER
+    args:
+    - name: null
+      type: PaletteHandle
+- function:
+    name: CopyPalette
+    args:
+    - name: src_palette
+      type: PaletteHandle
+    - name: dst_palette
+      type: PaletteHandle
+    - name: src_start
+      type: int16_t
+    - name: dst_start
+      type: int16_t
+    - name: n_entries
+      type: int16_t
+- function:
+    name: NewGWorld
+    return: QDErr
+    args:
+    - name: null
+      type: GWorldPtr*
+    - name: null
+      type: INTEGER
+    - name: null
+      type: const Rect*
+    - name: null
+      type: CTabHandle
+    - name: null
+      type: GDHandle
+    - name: null
+      type: GWorldFlags
+- function:
+    name: LockPixels
+    return: Boolean
+    args:
+    - name: null
+      type: PixMapHandle
+- function:
+    name: UnlockPixels
+    args:
+    - name: null
+      type: PixMapHandle
+- function:
+    name: UpdateGWorld
+    return: GWorldFlags
+    args:
+    - name: null
+      type: GWorldPtr*
+    - name: null
+      type: INTEGER
+    - name: null
+      type: const Rect*
+    - name: null
+      type: CTabHandle
+    - name: null
+      type: GDHandle
+    - name: null
+      type: GWorldFlags
+- function:
+    name: DisposeGWorld
+    args:
+    - name: null
+      type: GWorldPtr
+- function:
+    name: GetGWorld
+    args:
+    - name: null
+      type: CGrafPtr*
+    - name: null
+      type: GDHandle*
+- function:
+    name: SetGWorld
+    args:
+    - name: null
+      type: CGrafPtr
+    - name: null
+      type: GDHandle
+- function:
+    name: AllowPurgePixels
+    args:
+    - name: null
+      type: PixMapHandle
+- function:
+    name: NoPurgePixels
+    args:
+    - name: null
+      type: PixMapHandle
+- function:
+    name: GetPixelsState
+    return: GWorldFlags
+    args:
+    - name: null
+      type: PixMapHandle
+- function:
+    name: SetPixelsState
+    args:
+    - name: null
+      type: PixMapHandle
+    - name: null
+      type: GWorldFlags
+- function:
+    name: GetPixBaseAddr
+    return: Ptr
+    args:
+    - name: null
+      type: PixMapHandle
+- function:
+    name: NewScreenBuffer
+    return: QDErr
+    args:
+    - name: null
+      type: const Rect*
+    - name: null
+      type: Boolean
+    - name: null
+      type: GDHandle*
+    - name: null
+      type: PixMapHandle*
+- function:
+    name: DisposeScreenBuffer
+    args:
+    - name: null
+      type: PixMapHandle
+- function:
+    name: GetGWorldDevice
+    return: GDHandle
+    args:
+    - name: null
+      type: GWorldPtr
+- function:
+    name: PixMap32Bit
+    return: Boolean
+    args:
+    - name: null
+      type: PixMapHandle
+- function:
+    name: GetGWorldPixMap
+    return: PixMapHandle
+    args:
+    - name: null
+      type: GWorldPtr
+- function:
+    name: NewTempScreenBuffer
+    return: QDErr
+    args:
+    - name: null
+      type: const Rect*
+    - name: null
+      type: Boolean
+    - name: null
+      type: GDHandle*
+    - name: null
+      type: PixMapHandle*
+- function:
+    name: GDeviceChanged
+    args:
+    - name: null
+      type: GDHandle
+- function:
+    name: PortChanged
+    args:
+    - name: null
+      type: GrafPtr
+- function:
+    name: PixPatChanged
+    args:
+    - name: null
+      type: PixPatHandle
+- function:
+    name: CTabChanged
+    args:
+    - name: null
+      type: CTabHandle
+- function:
+    name: QDDone
+    return: Boolean
+    args:
+    - name: null
+      type: GrafPtr
+- function:
+    name: OffscreenVersion
+    return: LONGINT
+- function:
+    name: BitMapToRegion
+    return: OSErr
+    args:
+    - name: null
+      type: RgnHandle
+    - name: null
+      type: const BitMap*
+- function:
+    name: Entry2Index
+    return: LONGINT
+    args:
+    - name: null
+      type: INTEGER
+- function:
+    name: SaveEntries
+    args:
+    - name: null
+      type: CTabHandle
+    - name: null
+      type: CTabHandle
+    - name: null
+      type: ReqListRec*
+- function:
+    name: RestoreEntries
+    args:
+    - name: null
+      type: CTabHandle
+    - name: null
+      type: CTabHandle
+    - name: null
+      type: ReqListRec*
+- function:
+    name: DisposePictInfo
+    return: OSErr
+    args:
+    - name: null
+      type: PictInfoID
+- function:
+    name: RecordPictInfo
+    return: OSErr
+    args:
+    - name: null
+      type: PictInfoID
+    - name: null
+      type: PicHandle
+- function:
+    name: RecordPixMapInfo
+    return: OSErr
+    args:
+    - name: null
+      type: PictInfoID
+    - name: null
+      type: PixMapHandle
+- function:
+    name: RetrievePictInfo
+    return: OSErr
+    args:
+    - name: null
+      type: PictInfoID
+    - name: null
+      type: PictInfo*
+    - name: null
+      type: int16_t
+- function:
+    name: NewPictInfo
+    return: OSErr
+    args:
+    - name: null
+      type: PictInfoID*
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+- function:
+    name: GetPictInfo
+    return: OSErr
+    args:
+    - name: null
+      type: PicHandle
+    - name: null
+      type: PictInfo*
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+- function:
+    name: GetPixMapInfo
+    return: OSErr
+    args:
+    - name: null
+      type: PixMapHandle
+    - name: null
+      type: PictInfo*
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+    - name: null
+      type: int16_t
+- function:
+    name: OpenCPicture
+    return: PicHandle
+    args:
+    - name: newheaderp
+      type: OpenCPicParams*

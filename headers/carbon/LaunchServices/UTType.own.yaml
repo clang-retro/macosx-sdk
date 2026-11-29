@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CoreFoundation.h
+- proto: CFStringRef UTTypeCreatePreferredIdentifierForTag(CFStringRef inTagClass, CFStringRef inTag, CFStringRef inConformingToUTI)
+- proto: CFArrayRef UTTypeCreateAllIdentifiersForTag(CFStringRef inTagClass, CFStringRef inTag, CFStringRef inConformingToUTI)
+- proto: CFStringRef UTTypeCopyPreferredTagWithClass(CFStringRef inUTI, CFStringRef inTagClass)
+- proto: Boolean UTTypeEqual(CFStringRef inUTI1, CFStringRef inUTI2)
+- proto: Boolean UTTypeConformsTo(CFStringRef inUTI, CFStringRef inConformsToUTI)
+- proto: CFStringRef UTTypeCopyDescription(CFStringRef inUTI)
+- proto: CFDictionaryRef UTTypeCopyDeclaration(CFStringRef inUTI)
+- proto: CFURLRef UTTypeCopyDeclaringBundleURL(CFStringRef inUTI)
+- proto: CFStringRef UTCreateStringForOSType(OSType inOSType)
+- proto: OSType UTGetOSTypeFromString(CFStringRef inString)
+- variable: const CFStringRef kUTExportedTypeDeclarationsKey
+- variable: const CFStringRef kUTImportedTypeDeclarationsKey
+- variable: const CFStringRef kUTTypeIdentifierKey
+- variable: const CFStringRef kUTTypeTagSpecificationKey
+- variable: const CFStringRef kUTTypeConformsToKey
+- variable: const CFStringRef kUTTypeDescriptionKey
+- variable: const CFStringRef kUTTypeIconFileKey
+- variable: const CFStringRef kUTTypeReferenceURLKey
+- variable: const CFStringRef kUTTypeVersionKey
+- variable: const CFStringRef kUTTagClassFilenameExtension
+- variable: const CFStringRef kUTTagClassMIMEType
+- variable: const CFStringRef kUTTagClassNSPboardType
+- variable: const CFStringRef kUTTagClassOSType

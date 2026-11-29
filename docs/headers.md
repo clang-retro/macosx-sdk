@@ -107,7 +107,8 @@ includes `<CarbonCore/MacTypes.h>`.
 `CoreServices.h` was written for this SDK. It includes the headers of
 CarbonCore, OSServices and CFNetwork. Include it, not the headers of a
 framework in CoreServices. Mac OS X 10.0 has no CFNetwork, thus
-`CoreServices.h` includes CFNetwork only if it is there.
+`CoreServices.h` includes CFNetwork only if it is there. It also
+includes AE and LaunchServices when they are in Core Services (10.5).
 
 The other headers of CarbonCore and OSServices are made from
 definition files. See [The Carbon headers](carbon.md).
@@ -213,23 +214,32 @@ These are the instance sizes, in bytes, from the classes of Mac OS X
 
 ## ApplicationServices
 
-The ApplicationServices umbrella framework has two frameworks in its
-`Frameworks` folder, CoreGraphics and HIServices. Include
-`<ApplicationServices/ApplicationServices.h>`. Clang finds a framework
-in an umbrella framework only from a header of the umbrella framework.
+The ApplicationServices umbrella framework holds CoreGraphics, QD, AE,
+LaunchServices, HIServices and SpeechSynthesis in its `Frameworks`
+folder. Include `<ApplicationServices/ApplicationServices.h>`. Clang
+finds a framework in an umbrella framework only from a header of the
+umbrella framework.
 
 - CoreGraphics: `CGFloat` (a `float`), the geometry types, the affine
   transforms, color spaces, data providers, images, the drawing
   context, bitmap contexts and the window levels. The blend modes of
   10.5 are only declared when `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or
-  more.
-- HIServices: `Processes.h`, with `ProcessSerialNumber`,
-  `GetCurrentProcess`, `SetFrontProcess` and `TransformProcessType`.
+  more. These headers were written for this SDK.
+- QD, AE, LaunchServices, HIServices and SpeechSynthesis: Carbon
+  headers made from definition files (see
+  [The Carbon headers](carbon.md)). QuickDraw has the opaque port and
+  region types of Carbon (`GrafPtr`, `RgnHandle`) and the port
+  accessors. HIServices has the Process Manager and Icon Services.
 
-These headers were written for this SDK. `MacTypes.h` of CarbonCore
-gives the basic types of Carbon (`UInt32`, `OSStatus`, `Boolean`,
-`Str255`, `Point`, `Rect` and the others) to these headers and to
-CoreFoundation.
+Mac OS X 10.5 moved AE and LaunchServices to Core Services. Then
+`CoreServices.h` includes them, and `ApplicationServices.h` includes
+them only if they are in ApplicationServices. Mac OS X 10.0 and 10.1
+have no HIServices framework: their Process Manager is in HIToolbox of
+Carbon, which this SDK does not have yet.
+
+`MacTypes.h` of CarbonCore gives the basic types of Carbon (`UInt32`,
+`OSStatus`, `Boolean`, `Str255`, `Point`, `Rect` and the others) to these
+headers and to CoreFoundation.
 
 ## OpenGL and GLUT
 

@@ -1,0 +1,1034 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/AppleEvents.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- typedef:
+    name: AEEventClass
+    type: int32_t
+- typedef:
+    name: AEEventID
+    type: int32_t
+- typedef:
+    name: AEKeyword
+    type: int32_t
+- typedef:
+    name: DescType
+    type: ResType
+- struct:
+    name: AEDesc
+    members:
+    - name: descriptorType
+      type: DescType
+    - name: dataHandle
+      type: Handle
+    size: 8
+- typedef:
+    name: descriptor_t
+    type: AEDesc
+- struct:
+    name: AEKeyDesc
+    members:
+    - name: descKey
+      type: AEKeyword
+    - name: descContent
+      type: AEDesc
+    size: 12
+- typedef:
+    name: key_desc_t
+    type: AEKeyDesc
+- typedef:
+    name: AEAddressDesc
+    type: AEDesc
+- typedef:
+    name: AEDescList
+    type: AEDesc
+- typedef:
+    name: AERecord
+    type: AEDescList
+- typedef:
+    name: AppleEvent
+    type: AERecord
+- typedef:
+    name: AESendMode
+    type: int32_t
+- enum:
+    values:
+    - name: _kAEReplyMask
+      value: 3
+- enum:
+    values:
+    - name: kAENoReply
+      value: 1
+    - name: kAEQueueReply
+      value: 2
+    - name: kAEWaitReply
+      value: 3
+- enum:
+    values:
+    - name: _kAEInteractMask
+      value: 48
+- enum:
+    values:
+    - name: kAENeverInteract
+      value: 16
+    - name: kAECanInteract
+      value: 32
+    - name: kAEAlwaysInteract
+      value: 48
+- enum:
+    values:
+    - name: kAECanSwitchLayer
+      value: 64
+    - name: kAEDontReconnect
+      value: 128
+- typedef:
+    name: AESendPriority
+    type: int16_t
+- typedef:
+    name: AEEventSource
+    type: uint8_t
+- typedef:
+    name: AEInteractionAllowed
+    type: uint8_t
+- typedef:
+    name: AEArrayType
+    type: int8_t
+- enum:
+    values:
+    - name: kAEInteractWithSelf
+      value: 0
+    - name: kAEInteractWithLocal
+      value: 1
+    - name: kAEInteractWithAll
+      value: 2
+- enum:
+    values:
+    - name: kAEUnknownSource
+      value: 0
+    - name: kAEDirectCall
+      value: 1
+    - name: kAESameProcess
+      value: 2
+    - name: kAELocalProcess
+      value: 3
+    - name: kAERemoteProcess
+      value: 4
+- enum:
+    values:
+    - name: kAEDataArray
+    - name: kAEPackedArray
+    - name: kAEHandleArray
+    - name: kAEDescArray
+    - name: kAEKeyDescArray
+- enum:
+    values:
+    - name: kAEIDoMinimum
+      value: 0
+    - name: kAEIDoWhose
+      value: 1
+    - name: kAEIDoMarking
+      value: 4
+    - name: kAEPassSubDescs
+      value: 8
+    - name: kAEResolveNestedLists
+      value: 16
+    - name: kAEHandleSimpleRanges
+      value: 32
+    - name: kAEUseRelativeIterators
+      value: 64
+- enum:
+    values:
+    - name: kAutoGenerateReturnID
+      value: -1
+    - name: kAnyTransactionID
+      value: 0
+- enum:
+    values:
+    - name: kAENormalPriority
+      value: 0
+    - name: kAEHighPriority
+      value: 1
+- enum:
+    values:
+    - name: kAEDefaultTimeout
+      value: -1
+    - name: kNoTimeOut
+      value: -2
+- union:
+    name: AEArrayData
+    members:
+    - name: AEDataArray
+      type: int16_t[1]
+    - name: AEPackedArray
+      type: int8_t[1]
+    - name: AEHandleArray
+      type: Handle[1]
+    - name: AEDescArray
+      type: AEDesc[1]
+    - name: AEKeyDescArray
+      type: AEKeyDesc[1]
+    size: 12
+- typedef:
+    name: AEArrayDataPointer
+    type: AEArrayData*
+- typedef:
+    name: IdleUPP
+    type: ProcPtr
+- typedef:
+    name: EventFilterUPP
+    type: ProcPtr
+- funptr:
+    name: AEEventHandlerUPP
+    return: OSErr
+    args:
+    - name: evt
+      type: const AppleEvent*
+    - name: reply
+      type: AppleEvent*
+    - name: refcon
+      type: int32_t
+- funptr:
+    name: AECoercePtrUPP
+    return: OSErr
+    args:
+    - name: data_type
+      type: DescType
+    - name: data
+      type: Ptr
+    - name: data_size
+      type: Size
+    - name: to_type
+      type: DescType
+    - name: refcon
+      type: int32_t
+    - name: desc_out
+      type: AEDesc*
+- funptr:
+    name: AECoerceDescUPP
+    return: OSErr
+    args:
+    - name: desc
+      type: AEDesc*
+    - name: to_type
+      type: DescType
+    - name: refcon
+      type: int32_t
+    - name: desc_out
+      type: AEDesc*
+- struct:
+    name: AE_hdlr
+    members:
+    - name: fn
+      type: void*
+    - name: refcon
+      type: int32_t
+- typedef:
+    name: AE_hdlr_t
+    type: AE_hdlr
+    size: 8
+- struct:
+    name: AE_hdlr_selector
+    members:
+    - name: sel0
+      type: int32_t
+    - name: sel1
+      type: int32_t
+- typedef:
+    name: AE_hdlr_selector_t
+    type: AE_hdlr_selector
+    size: 8
+- struct:
+    name: AE_hdlr_table_elt
+    members:
+    - name: pad_1
+      type: int32_t
+    - name: selector
+      type: AE_hdlr_selector_t
+    - name: hdlr
+      type: AE_hdlr_t
+    - name: pad_2
+      type: int32_t
+- typedef:
+    name: AE_hdlr_table_elt_t
+    type: AE_hdlr_table_elt
+    size: 24
+- struct:
+    name: AE_hdlr_table
+    members:
+    - name: pad_1
+      type: int32_t
+    - name: n_allocated_bytes
+      type: int32_t
+    - name: n_elts
+      type: int32_t
+    - name: pad_2
+      type: int32_t[10]
+    - name: elts
+      type: AE_hdlr_table_elt_t[0]
+- typedef:
+    name: AE_hdlr_table_t
+    type: AE_hdlr_table
+    size: 52
+- typedef:
+    name: AE_hdlr_table_ptr
+    type: AE_hdlr_table_t*
+- typedef:
+    name: AE_hdlr_table_h
+    type: AE_hdlr_table_ptr*
+- struct:
+    name: AE_zone_tables
+    members:
+    - name: event_hdlr_table
+      type: AE_hdlr_table_h
+    - name: coercion_hdlr_table
+      type: AE_hdlr_table_h
+    - name: special_hdlr_table
+      type: AE_hdlr_table_h
+    - name: pad_1
+      type: char[28]
+    - name: unknown_appl_value
+      type: char[4]
+    - name: pad_2
+      type: char[8]
+    - name: unknown_sys_handle
+      type: Handle
+- typedef:
+    name: AE_zone_tables_t
+    type: AE_zone_tables
+    size: 56
+- typedef:
+    name: AE_zone_tables_ptr
+    type: AE_zone_tables_t*
+- typedef:
+    name: AE_zone_tables_h
+    type: AE_zone_tables_ptr*
+- struct:
+    members:
+    - name: pad_1
+      type: char[340]
+    - name: appl_zone_tables
+      type: AE_zone_tables_h
+    - name: pad_2
+      type: char[36]
+    - name: system_zone_tables
+      type: AE_zone_tables_h
+    - name: pad_3
+      type: char[212]
+    name: AE_info_t
+    size: 596
+- typedef:
+    name: AE_info_ptr
+    type: AE_info_t*
+- enum:
+    values:
+    - name: invalidConnection
+      value: -609
+- enum:
+    values:
+    - name: errAEDuplicateKey
+      value: -1722
+    - name: errAEKeyNotFound
+      value: -1723
+    - name: errAEIndexOutOfRange
+      value: -1724
+- enum:
+    values:
+    - name: typeFSS
+      value: '''fss '''
+    - name: typeAEList
+      value: '''list'''
+    - name: typeAERecord
+      value: '''reco'''
+    - name: typeAppleEvent
+      value: '''aevt'''
+    - name: typeProcessSerialNumber
+      value: '''psn '''
+    - name: typeNull
+      value: '''null'''
+    - name: typeApplSignature
+      value: '''sign'''
+    - name: typeType
+      value: '''type'''
+    - name: typeEnumerated
+      value: '''enum'''
+    - name: typeTrue
+      value: '''true'''
+    - name: typeFalse
+      value: '''fals'''
+    - name: typeSectionH
+      value: '''sect'''
+    - name: typeWildCard
+      value: '''****'''
+    - name: typeAlias
+      value: '''alis'''
+    - name: typeBoolean
+      value: '''bool'''
+    - name: typeChar
+      value: '''TEXT'''
+    - name: typeSInt16
+      value: '''shor'''
+    - name: typeSInt32
+      value: '''long'''
+    - name: typeUInt32
+      value: '''magn'''
+    - name: typeSInt64
+      value: '''comp'''
+    - name: typeIEEE32BitFloatingPoint
+      value: '''sing'''
+    - name: typeIEEE64BitFloatingPoint
+      value: '''doub'''
+    - name: type128BitFloatingPoint
+      value: '''ldbl'''
+    - name: typeDecimalStruct
+      value: '''decm'''
+- enum:
+    values:
+    - name: keyAddressAttr
+      value: '''addr'''
+    - name: keyEventClassAttr
+      value: '''evcl'''
+    - name: keyEventIDAttr
+      value: '''evid'''
+    - name: keyEventSourceAttr
+      value: '''esrc'''
+    - name: keyInteractLevelAttr
+      value: '''inte'''
+    - name: keyMissedKeywordAttr
+      value: '''miss'''
+    - name: keyOptionalKeywordAttr
+      value: '''optk'''
+    - name: keyOriginalAddressAttr
+      value: '''from'''
+    - name: keyReturnIDAttr
+      value: '''rtid'''
+    - name: keyTimeoutAttr
+      value: '''timo'''
+    - name: keyTransactionIDAttr
+      value: '''tran'''
+    - name: keyProcessSerialNumber
+      value: '''psn '''
+    - name: keyDirectObject
+      value: '''----'''
+    - name: keyErrorNumber
+      value: '''errn'''
+    - name: keyErrorString
+      value: '''errs'''
+    - name: keyAEVersion
+      value: '''vers'''
+    - name: keyAERecorderCount
+      value: '''recr'''
+- enum:
+    values:
+    - name: kCoreEventClass
+      value: '''aevt'''
+    - name: kAEOpenApplication
+      value: '''oapp'''
+    - name: kAEOpenDocuments
+      value: '''odoc'''
+    - name: kAEPrintDocuments
+      value: '''pdoc'''
+    - name: kAEAnswer
+      value: '''ansr'''
+    - name: kAEQuitApplication
+      value: '''quit'''
+    - name: kAECoreSuite
+      value: '''core'''
+    - name: kAEFinderEvents
+      value: '''FNDR'''
+    - name: kSectionEventMsgClass
+      value: '''sect'''
+    - name: keySelectProc
+      value: '''selh'''
+    - name: keyPreDispatch
+      value: '''phac'''
+    - name: keyAECompareProc
+      value: '''cmpr'''
+    - name: keyAECountProc
+      value: '''cont'''
+    - name: keyDisposeTokenProc
+      value: '''xtok'''
+    - name: keyAEMarkTokenProc
+      value: '''mkid'''
+    - name: keyAEMarkProc
+      value: '''mark'''
+    - name: keyAEAdjustMarksProc
+      value: '''adjm'''
+    - name: keyAEGetErrDescProc
+      value: '''indc'''
+    - name: keyAEBlock
+      value: '''blck'''
+    - name: keyAEUnblock
+      value: '''unbk'''
+    - name: keyAENavigate
+      value: '''navt'''
+    - name: formAbsolutePosition
+      value: '''indx'''
+    - name: formRelativePosition
+      value: '''rele'''
+    - name: formTest
+      value: '''test'''
+    - name: formRange
+      value: '''rang'''
+    - name: formPropertyID
+      value: '''prop'''
+    - name: formName
+      value: '''name'''
+    - name: formUniqueID
+      value: '''ID  '''
+- function:
+    name: AEGetCoercionHandler
+    return: OSErr
+    args:
+    - name: from_type
+      type: DescType
+    - name: to_type
+      type: DescType
+    - name: hdlr_out
+      type: AECoerceDescUPP*
+    - name: refcon_out
+      type: int32_t*
+    - name: from_type_is_desc_p_out
+      type: Boolean*
+    - name: system_handler_p
+      type: Boolean
+- function:
+    name: AECreateDesc
+    return: OSErr
+    args:
+    - name: type
+      type: DescType
+    - name: data
+      type: const void*
+    - name: data_size
+      type: Size
+    - name: desc_out
+      type: AEDesc*
+- function:
+    name: AEDisposeDesc
+    return: OSErr
+    args:
+    - name: desc
+      type: AEDesc*
+- function:
+    name: AECoerceDesc
+    return: OSErr
+    args:
+    - name: desc
+      type: AEDesc*
+    - name: result_type
+      type: DescType
+    - name: desc_out
+      type: AEDesc*
+- function:
+    name: AEGetParamPtr
+    return: OSErr
+    args:
+    - name: record
+      type: AERecord*
+    - name: keyword
+      type: AEKeyword
+    - name: desired_type
+      type: DescType
+    - name: type_out
+      type: DescType*
+    - name: data
+      type: Ptr
+    - name: max_size
+      type: Size
+    - name: size_out
+      type: Size*
+- function:
+    name: AEGetParamDesc
+    return: OSErr
+    args:
+    - name: record
+      type: AERecord*
+    - name: keyword
+      type: AEKeyword
+    - name: desired_type
+      type: DescType
+    - name: desc_out
+      type: AEDesc*
+- function:
+    name: AEPutParamPtr
+    return: OSErr
+    args:
+    - name: record
+      type: AERecord*
+    - name: keyword
+      type: AEKeyword
+    - name: type
+      type: DescType
+    - name: data
+      type: const void*
+    - name: data_size
+      type: Size
+- function:
+    name: AEPutParamDesc
+    return: OSErr
+    args:
+    - name: record
+      type: AERecord*
+    - name: keyword
+      type: AEKeyword
+    - name: desc
+      type: AEDesc*
+- function:
+    name: AESizeOfParam
+    return: OSErr
+    args:
+    - name: record
+      type: AERecord*
+    - name: keyword
+      type: AEKeyword
+    - name: type_out
+      type: DescType*
+    - name: size_out
+      type: Size*
+- function:
+    name: AEDuplicateDesc
+    return: OSErr
+    args:
+    - name: src
+      type: AEDesc*
+    - name: dst
+      type: AEDesc*
+- function:
+    name: AECountItems
+    return: OSErr
+    args:
+    - name: list
+      type: AEDescList*
+    - name: count_out
+      type: int32_t*
+- function:
+    name: AEDeleteItem
+    return: OSErr
+    args:
+    - name: list
+      type: AEDescList*
+    - name: index
+      type: int32_t
+- function:
+    name: AEDeleteParam
+    return: OSErr
+    args:
+    - name: record
+      type: AERecord*
+    - name: keyword
+      type: AEKeyword
+- function:
+    name: AEInstallSpecialHandler
+    return: OSErr
+    args:
+    - name: function_class
+      type: AEKeyword
+    - name: hdlr
+      type: AEEventHandlerUPP
+    - name: system_handler_p
+      type: Boolean
+- function:
+    name: AERemoveSpecialHandler
+    return: OSErr
+    args:
+    - name: function_class
+      type: AEKeyword
+    - name: hdlr
+      type: AEEventHandlerUPP
+    - name: system_handler_p
+      type: Boolean
+- function:
+    name: AEGetSpecialHandler
+    return: OSErr
+    args:
+    - name: function_class
+      type: AEKeyword
+    - name: hdlr_out
+      type: AEEventHandlerUPP*
+    - name: system_handler_p
+      type: Boolean
+- function:
+    name: AECoercePtr
+    return: OSErr
+    args:
+    - name: data_type
+      type: DescType
+    - name: data
+      type: Ptr
+    - name: data_size
+      type: Size
+    - name: result_type
+      type: DescType
+    - name: desc_out
+      type: AEDesc*
+- function:
+    name: AEGetEventHandler
+    return: OSErr
+    args:
+    - name: event_class
+      type: AEEventClass
+    - name: event_id
+      type: AEEventID
+    - name: hdlr
+      type: AEEventHandlerUPP*
+    - name: refcon
+      type: int32_t*
+    - name: system_handler_p
+      type: Boolean
+- function:
+    name: AERemoveEventHandler
+    return: OSErr
+    args:
+    - name: event_class
+      type: AEEventClass
+    - name: event_id
+      type: AEEventID
+    - name: hdlr
+      type: AEEventHandlerUPP
+    - name: system_handler_p
+      type: Boolean
+- function:
+    name: AEPutDesc
+    return: OSErr
+    args:
+    - name: list
+      type: AEDescList*
+    - name: index
+      type: int32_t
+    - name: desc
+      type: AEDesc*
+- function:
+    name: AEPutAttributePtr
+    return: OSErr
+    args:
+    - name: evt
+      type: AppleEvent*
+    - name: keyword
+      type: AEKeyword
+    - name: type
+      type: DescType
+    - name: data
+      type: const void*
+    - name: size
+      type: Size
+- function:
+    name: AEPutAttributeDesc
+    return: OSErr
+    args:
+    - name: evt
+      type: AppleEvent*
+    - name: keyword
+      type: AEKeyword
+    - name: desc
+      type: AEDesc*
+- function:
+    name: AEGetNthPtr
+    return: OSErr
+    args:
+    - name: list
+      type: AEDescList*
+    - name: index
+      type: int32_t
+    - name: desired_type
+      type: DescType
+    - name: keyword_out
+      type: AEKeyword*
+    - name: type_out
+      type: DescType*
+    - name: data
+      type: void*
+    - name: max_size
+      type: int32_t
+    - name: size_out
+      type: int32_t*
+- function:
+    name: AEGetAttributePtr
+    return: OSErr
+    args:
+    - name: evt
+      type: AppleEvent*
+    - name: keyword
+      type: AEKeyword
+    - name: desired_type
+      type: DescType
+    - name: type_out
+      type: DescType*
+    - name: data
+      type: void*
+    - name: max_size
+      type: Size
+    - name: size_out
+      type: Size*
+- function:
+    name: AEGetArray
+    return: OSErr
+    args:
+    - name: list
+      type: AEDescList*
+    - name: array_type
+      type: AEArrayType
+    - name: array_ptr
+      type: AEArrayDataPointer
+    - name: max_size
+      type: Size
+    - name: return_item_type
+      type: DescType*
+    - name: return_item_size
+      type: Size*
+    - name: return_item_count
+      type: int32_t*
+- function:
+    name: AECreateAppleEvent
+    return: OSErr
+    args:
+    - name: event_class
+      type: AEEventClass
+    - name: event_id
+      type: AEEventID
+    - name: target
+      type: AEAddressDesc*
+    - name: return_id
+      type: int16_t
+    - name: transaction_id
+      type: int32_t
+    - name: evt
+      type: AppleEvent*
+- function:
+    name: AEInstallCoercionHandler
+    return: OSErr
+    args:
+    - name: from_type
+      type: DescType
+    - name: to_type
+      type: DescType
+    - name: hdlr
+      type: AECoerceDescUPP
+    - name: refcon
+      type: int32_t
+    - name: from_type_is_desc_p
+      type: Boolean
+    - name: system_handler_p
+      type: Boolean
+- function:
+    name: AEInstallEventHandler
+    return: OSErr
+    args:
+    - name: event_class
+      type: AEEventClass
+    - name: event_id
+      type: AEEventID
+    - name: hdlr
+      type: AEEventHandlerUPP
+    - name: refcon
+      type: int32_t
+    - name: system_handler_p
+      type: Boolean
+- function:
+    name: AERemoveCoercionHandler
+    return: OSErr
+    args:
+    - name: from_type
+      type: DescType
+    - name: to_type
+      type: DescType
+    - name: hdlr
+      type: AECoerceDescUPP
+    - name: system_handler_p
+      type: Boolean
+- function:
+    name: AEPutArray
+    return: OSErr
+    args:
+    - name: list
+      type: AEDescList*
+    - name: type
+      type: AEArrayType
+    - name: array_data
+      type: AEArrayDataPointer
+    - name: item_type
+      type: DescType
+    - name: item_size
+      type: Size
+    - name: item_count
+      type: int32_t
+- function:
+    name: AECreateList
+    return: OSErr
+    args:
+    - name: list_elt_prefix
+      type: Ptr
+    - name: list_elt_prefix_size
+      type: Size
+    - name: is_record_p
+      type: Boolean
+    - name: list_out
+      type: AEDescList*
+- function:
+    name: AEGetAttributeDesc
+    return: OSErr
+    args:
+    - name: evt
+      type: AppleEvent*
+    - name: keyword
+      type: AEKeyword
+    - name: desired_type
+      type: DescType
+    - name: desc_out
+      type: AEDesc*
+- function:
+    name: AESizeOfAttribute
+    return: OSErr
+    args:
+    - name: evt
+      type: AppleEvent*
+    - name: keyword
+      type: AEKeyword
+    - name: type_out
+      type: DescType*
+    - name: size_out
+      type: Size*
+- function:
+    name: AEGetNthDesc
+    return: OSErr
+    args:
+    - name: list
+      type: AEDescList*
+    - name: index
+      type: int32_t
+    - name: desired_type
+      type: DescType
+    - name: keyword_out
+      type: AEKeyword*
+    - name: desc_out
+      type: AEDesc*
+- function:
+    name: AESizeOfNthItem
+    return: OSErr
+    args:
+    - name: list
+      type: AEDescList*
+    - name: index
+      type: int32_t
+    - name: type_out
+      type: DescType*
+    - name: size_out
+      type: Size*
+- function:
+    name: AEPutPtr
+    return: OSErr
+    args:
+    - name: list
+      type: AEDescList*
+    - name: index
+      type: int32_t
+    - name: type
+      type: DescType
+    - name: data
+      type: const void*
+    - name: data_size
+      type: Size
+- function:
+    name: AEManagerInfo
+    return: OSErr
+    args:
+    - name: keyword
+      type: AEKeyword
+    - name: resultp
+      type: LONGINT*
+- function:
+    name: AEDisposeToken
+    return: OSErr
+    args:
+    - name: theToken
+      type: AEDesc*
+- function:
+    name: AEResolve
+    return: OSErr
+    args:
+    - name: objectSpecifier
+      type: AEDesc*
+    - name: callbackFlags
+      type: INTEGER
+    - name: theToken
+      type: AEDesc*
+- function:
+    name: AERemoveObjectAccessor
+    return: OSErr
+    args:
+    - name: desiredClass
+      type: DescType
+    - name: containerType
+      type: DescType
+    - name: theAccessor
+      type: ProcPtr
+    - name: isSysHandler
+      type: Boolean
+- function:
+    name: AEInstallObjectAccessor
+    return: OSErr
+    args:
+    - name: desiredClass
+      type: DescType
+    - name: containerType
+      type: DescType
+    - name: theAccessor
+      type: ProcPtr
+    - name: refcon
+      type: LONGINT
+    - name: isSysHandler
+      type: Boolean
+- function:
+    name: AEGetObjectAccessor
+    return: OSErr
+    args:
+    - name: desiredClass
+      type: DescType
+    - name: containerType
+      type: DescType
+    - name: theAccessor
+      type: ProcPtr*
+    - name: accessorRefcon
+      type: LONGINT*
+    - name: isSysHandler
+      type: Boolean
+- function:
+    name: AECallObjectAccessor
+    return: OSErr
+    args:
+    - name: desiredClass
+      type: DescType
+    - name: containerToken
+      type: AEDesc*
+    - name: containerClass
+      type: DescType
+    - name: keyForm
+      type: DescType
+    - name: keyData
+      type: AEDesc*
+    - name: theToken
+      type: AEDesc*
+- function:
+    name: AESetObjectCallbacks
+    return: OSErr
+    args:
+    - name: myCompareProc
+      type: ProcPtr
+    - name: myCountProc
+      type: ProcPtr
+    - name: myDisposeTokenProc
+      type: ProcPtr
+    - name: myGetMarkTokenProc
+      type: ProcPtr
+    - name: myMarkProc
+      type: ProcPtr
+    - name: myAdjustMarksProc
+      type: ProcPtr
+    - name: myGetErrDescProc
+      type: ProcPtr
+- typedef:
+    name: AEIdleUPP
+    type: IdleUPP
+- typedef:
+    name: AEFilterUPP
+    type: EventFilterUPP
