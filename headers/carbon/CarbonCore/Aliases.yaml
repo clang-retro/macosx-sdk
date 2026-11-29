@@ -1,0 +1,666 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/AliasMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- callback: Boolean AliasFilterProcPtr(CInfoPBPtr cpbPtr, Boolean *quitFlag, Ptr myDataPtr)
+- struct:
+    name: AliasRecord
+    members:
+    - name: userType
+      type: OSType
+    - name: aliasSize
+      type: unsigned short
+    size: 6
+- typedef:
+    name: AliasPtr
+    type: AliasRecord*
+- typedef:
+    name: AliasHandle
+    type: AliasPtr*
+- typedef:
+    name: AliasTypeInfo
+    type: int16_t
+- enum:
+    values:
+    - name: kSystemFolderType
+      value: '''macs'''
+    - name: kDesktopFolderType
+      value: '''desk'''
+    - name: kTrashFolderType
+      value: '''trsh'''
+    - name: kWhereToEmptyTrashFolderType
+      value: '''empt'''
+    - name: kPrintMonitorDocsFolderType
+      value: '''prnt'''
+    - name: kStartupFolderType
+      value: '''strt'''
+    - name: kAppleMenuFolderType
+      value: '''amnu'''
+    - name: kControlPanelFolderType
+      value: '''ctrl'''
+    - name: kExtensionFolderType
+      value: '''extn'''
+    - name: kPreferencesFolderType
+      value: '''pref'''
+    - name: kTemporaryFolderType
+      value: '''temp'''
+    - name: kFontFolderType
+      value: '''font'''
+- function:
+    name: FindFolder
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: int16_t
+    - name: folderType
+      type: OSType
+    - name: createFolder
+      type: Boolean
+    - name: foundVRefNum
+      type: int16_t*
+    - name: foundDirID
+      type: int32_t*
+- function:
+    name: NewAlias
+    return: OSErr
+    args:
+    - name: fromFile
+      type: FSSpecPtr
+    - name: target
+      type: FSSpecPtr
+    - name: alias
+      type: AliasHandle*
+- function:
+    name: NewAliasMinimal
+    return: OSErr
+    args:
+    - name: target
+      type: FSSpecPtr
+    - name: alias
+      type: AliasHandle*
+- function:
+    name: NewAliasMinimalFromFullPath
+    return: OSErr
+    args:
+    - name: fullpathLength
+      type: int16_t
+    - name: fullpath
+      type: Ptr
+    - name: zoneName
+      type: Str32
+    - name: serverName
+      type: Str31
+    - name: alias
+      type: AliasHandle*
+- function:
+    name: UpdateAlias
+    return: OSErr
+    args:
+    - name: fromFile
+      type: FSSpecPtr
+    - name: target
+      type: FSSpecPtr
+    - name: alias
+      type: AliasHandle
+    - name: wasChanged
+      type: Boolean*
+- function:
+    name: ResolveAlias
+    return: OSErr
+    args:
+    - name: fromFile
+      type: FSSpecPtr
+    - name: alias
+      type: AliasHandle
+    - name: target
+      type: FSSpecPtr
+    - name: wasAliased
+      type: Boolean*
+- function:
+    name: ResolveAliasFile
+    return: OSErr
+    args:
+    - name: theSpec
+      type: FSSpecPtr
+    - name: resolveAliasChains
+      type: Boolean
+    - name: targetIsFolder
+      type: Boolean*
+    - name: wasAliased
+      type: Boolean*
+- function:
+    name: MatchAlias
+    return: OSErr
+    args:
+    - name: fromFile
+      type: FSSpecPtr
+    - name: rulesMask
+      type: int32_t
+    - name: alias
+      type: AliasHandle
+    - name: aliasCount
+      type: int16_t*
+    - name: aliasList
+      type: FSSpecArrayPtr
+    - name: needsUpdate
+      type: Boolean*
+    - name: aliasFilter
+      type: AliasFilterUPP
+    - name: yourDataPtr
+      type: Ptr
+- function:
+    name: GetAliasInfo
+    return: OSErr
+    args:
+    - name: alias
+      type: AliasHandle
+    - name: index
+      type: AliasTypeInfo
+    - name: theString
+      type: Str63
+- function:
+    name: FollowFinderAlias
+    return: OSErr
+    args:
+    - name: fromFile
+      type: const FSSpec*
+    - name: alias
+      type: AliasHandle
+    - name: logon
+      type: Boolean
+    - name: target
+      type: FSSpec*
+    - name: wasChanged
+      type: Boolean*
+- function:
+    name: IsAliasFile
+    return: OSErr
+    args:
+    - name: fileFSSpec
+      type: const FSSpec*
+    - name: aliasFileFlag
+      type: Boolean*
+    - name: folderFlag
+      type: Boolean*
+- function:
+    name: ResolveAliasFileWithMountFlags
+    return: OSErr
+    args:
+    - name: theSpec
+      type: FSSpec*
+    - name: resolveAliasChains
+      type: Boolean
+    - name: targetIsFolder
+      type: Boolean*
+    - name: wasAliased
+      type: Boolean*
+    - name: mountFlags
+      type: uint32_t
+- function:
+    name: FSNewAlias
+    return: OSErr
+    args:
+    - name: fromFile
+      type: const FSRef*
+    - name: target
+      type: const FSRef*
+    - name: inAlias
+      type: AliasHandle*
+- function:
+    name: FSNewAliasMinimal
+    return: OSErr
+    args:
+    - name: target
+      type: const FSRef*
+    - name: inAlias
+      type: AliasHandle*
+- function:
+    name: FSIsAliasFile
+    return: OSErr
+    args:
+    - name: fileRef
+      type: const FSRef*
+    - name: aliasFileFlag
+      type: Boolean*
+    - name: folderFlag
+      type: Boolean*
+- function:
+    name: FSResolveAliasWithMountFlags
+    return: OSErr
+    args:
+    - name: fromFile
+      type: const FSRef*
+    - name: inAlias
+      type: AliasHandle
+    - name: target
+      type: FSRef*
+    - name: wasChanged
+      type: Boolean*
+    - name: mountFlags
+      type: uint32_t
+- function:
+    name: FSResolveAlias
+    return: OSErr
+    args:
+    - name: fromFile
+      type: const FSRef*
+    - name: alias
+      type: AliasHandle
+    - name: target
+      type: FSRef*
+    - name: wasChanged
+      type: Boolean*
+- function:
+    name: FSResolveAliasFileWithMountFlags
+    return: OSErr
+    args:
+    - name: theRef
+      type: FSRef*
+    - name: resolveAliasChains
+      type: Boolean
+    - name: targetIsFolder
+      type: Boolean*
+    - name: wasAliased
+      type: Boolean*
+    - name: mountFlags
+      type: uint32_t
+- function:
+    name: FSResolveAliasFile
+    return: OSErr
+    args:
+    - name: theRef
+      type: FSRef*
+    - name: resolveAliasChains
+      type: Boolean
+    - name: targetIsFolder
+      type: Boolean*
+    - name: wasAliased
+      type: Boolean*
+- function:
+    name: FSFollowFinderAlias
+    return: OSErr
+    args:
+    - name: fromFile
+      type: FSRef*
+    - name: alias
+      type: AliasHandle
+    - name: logon
+      type: Boolean
+    - name: target
+      type: FSRef*
+    - name: wasChanged
+      type: Boolean*
+- function:
+    name: FSUpdateAlias
+    return: OSErr
+    args:
+    - name: fromFile
+      type: const FSRef*
+    - name: target
+      type: const FSRef*
+    - name: alias
+      type: AliasHandle
+    - name: wasChanged
+      type: Boolean*
+- function:
+    name: FSFindFolder
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: folderType
+      type: OSType
+    - name: createFolder
+      type: Boolean
+    - name: foundRef
+      type: FSRef*
+- typedef:
+    name: FolderType
+    type: OSType
+- typedef:
+    name: FolderClass
+    type: OSType
+- typedef:
+    name: FolderLocation
+    type: OSType
+- typedef:
+    name: FolderDescFlags
+    type: UInt32
+- typedef:
+    name: RoutingFlags
+    type: UInt32
+- enum:
+    values:
+    - name: kCreateFolderAtBoot
+      value: 2
+    - name: kCreateFolderAtBootBit
+      value: 1
+    - name: kFolderCreatedInvisible
+      value: 4
+    - name: kFolderCreatedInvisibleBit
+      value: 2
+    - name: kFolderCreatedNameLocked
+      value: 8
+    - name: kFolderCreatedNameLockedBit
+      value: 3
+    - name: kFolderCreatedAdminPrivs
+      value: 16
+    - name: kFolderCreatedAdminPrivsBit
+      value: 4
+    - name: kFolderInUserFolder
+      value: 32
+    - name: kFolderInUserFolderBit
+      value: 5
+    - name: kFolderTrackedByAlias
+      value: 64
+    - name: kFolderTrackedByAliasBit
+      value: 6
+    - name: kFolderInRemoteUserFolderIfAvailable
+      value: 128
+    - name: kFolderInRemoteUserFolderIfAvailableBit
+      value: 7
+    - name: kFolderNeverMatchedInIdentifyFolder
+      value: 256
+    - name: kFolderNeverMatchedInIdentifyFolderBit
+      value: 8
+    - name: kFolderMustStayOnSameVolume
+      value: 512
+    - name: kFolderMustStayOnSameVolumeBit
+      value: 9
+    - name: kFolderManagerFolderInMacOS9FolderIfMacOSXIsInstalledMask
+      value: 1024
+    - name: kFolderManagerFolderInMacOS9FolderIfMacOSXIsInstalledBit
+      value: 10
+    - name: kFolderInLocalOrRemoteUserFolder
+      value: 160
+    - name: kRelativeFolder
+      value: '''relf'''
+    - name: kSpecialFolder
+      value: '''spcf'''
+    - name: kBlessedFolder
+      value: '''blsf'''
+    - name: kRootFolder
+      value: '''rotf'''
+    - name: kCurrentUserFolderLocation
+      value: '''cusf'''
+    - name: kFindFolderExtendedFlagsDoNotFollowAliasesBit
+      value: 0
+    - name: kFindFolderExtendedFlagsDoNotUseUserFolderBit
+      value: 1
+    - name: kFindFolderExtendedFlagsUseOtherUserRecord
+      value: 16777216
+    - name: kFolderManagerNotificationMessageUserLogIn
+      value: '''log+'''
+    - name: kFolderManagerNotificationMessagePreUserLogIn
+      value: '''logj'''
+    - name: kFolderManagerNotificationMessageUserLogOut
+      value: '''log-'''
+    - name: kFolderManagerNotificationMessagePostUserLogOut
+      value: '''logp'''
+    - name: kFolderManagerNotificationDiscardCachedData
+      value: '''dche'''
+    - name: kFolderManagerNotificationMessageLoginStartup
+      value: '''stup'''
+    - name: kDoNotRemoveWhenCurrentApplicationQuitsBit
+      value: 0
+    - name: kDoNotRemoveWheCurrentApplicationQuitsBit
+      value: 0
+    - name: kStopIfAnyNotificationProcReturnsErrorBit
+      value: 31
+- struct:
+    name: FolderDesc
+    size: 96
+    members:
+    - name: descSize
+      type: Size
+    - name: foldType
+      type: FolderType
+    - name: flags
+      type: FolderDescFlags
+    - name: foldClass
+      type: FolderClass
+    - name: foldLocation
+      type: FolderType
+    - name: badgeSignature
+      type: OSType
+    - name: badgeType
+      type: OSType
+    - name: reserved
+      type: UInt32
+    - name: name
+      type: Str63
+- struct:
+    name: FolderRouting
+    size: 20
+    members:
+    - name: descSize
+      type: Size
+    - name: fileType
+      type: OSType
+    - name: routeFromFolder
+      type: FolderType
+    - name: routeToFolder
+      type: FolderType
+    - name: flags
+      type: RoutingFlags
+- funptr:
+    name: FolderManagerNotificationProcPtr
+    return: OSStatus
+    args:
+    - name: message
+      type: OSType
+    - name: arg
+      type: void*
+    - name: userRefCon
+      type: void*
+- function:
+    name: FindFolderExtended
+    return: OSErr
+    args:
+    - name: vol
+      type: INTEGER
+    - name: foldType
+      type: OSType
+    - name: createFolder
+      type: Boolean
+    - name: flags
+      type: UInt32
+    - name: data
+      type: void*
+    - name: vRefNum
+      type: INTEGER*
+    - name: dirID
+      type: int32_t*
+- function:
+    name: FSFindFolderExtended
+    return: OSErr
+    args:
+    - name: vol
+      type: INTEGER
+    - name: foldType
+      type: OSType
+    - name: createFolder
+      type: Boolean
+    - name: flags
+      type: UInt32
+    - name: data
+      type: void*
+    - name: foundRef
+      type: FSRef*
+- function:
+    name: ReleaseFolder
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: folderType
+      type: OSType
+- function:
+    name: GetFolderName
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: foldType
+      type: OSType
+    - name: foundVRefNum
+      type: INTEGER*
+    - name: name
+      type: StringPtr
+- function:
+    name: AddFolderDescriptor
+    return: OSErr
+    args:
+    - name: foldType
+      type: FolderType
+    - name: flags
+      type: FolderDescFlags
+    - name: foldClass
+      type: FolderClass
+    - name: foldLocation
+      type: FolderLocation
+    - name: badgeSignature
+      type: OSType
+    - name: badgeType
+      type: OSType
+    - name: name
+      type: ConstStr63Param
+    - name: replaceFlag
+      type: Boolean
+- function:
+    name: GetFolderDescriptor
+    return: OSErr
+    args:
+    - name: foldType
+      type: FolderType
+    - name: descSize
+      type: Size
+    - name: foldDesc
+      type: FolderDesc*
+- function:
+    name: GetFolderTypes
+    return: OSErr
+    args:
+    - name: requestedTypeCount
+      type: UInt32
+    - name: totalTypeCount
+      type: UInt32*
+    - name: theTypes
+      type: FolderType*
+- function:
+    name: RemoveFolderDescriptor
+    return: OSErr
+    args:
+    - name: foldType
+      type: FolderType
+- function:
+    name: InvalidateFolderDescriptorCache
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: dirID
+      type: int32_t
+- function:
+    name: IdentifyFolder
+    return: OSErr
+    args:
+    - name: vRefNum
+      type: INTEGER
+    - name: dirID
+      type: int32_t
+    - name: foldType
+      type: FolderType*
+- function:
+    name: AddFolderRouting
+    return: OSErr
+    args:
+    - name: fileType
+      type: OSType
+    - name: routeFromFolder
+      type: FolderType
+    - name: routeToFolder
+      type: FolderType
+    - name: flags
+      type: RoutingFlags
+    - name: replaceFlag
+      type: Boolean
+- function:
+    name: RemoveFolderRouting
+    return: OSErr
+    args:
+    - name: fileType
+      type: OSType
+    - name: routeFromFolder
+      type: FolderType
+- function:
+    name: FindFolderRouting
+    return: OSErr
+    args:
+    - name: fileType
+      type: OSType
+    - name: routeFromFolder
+      type: FolderType
+    - name: routeToFolder
+      type: FolderType*
+    - name: flags
+      type: RoutingFlags*
+- function:
+    name: GetFolderRoutings
+    return: OSErr
+    args:
+    - name: requestedRoutingCount
+      type: UInt32
+    - name: totalRoutingCount
+      type: UInt32*
+    - name: routingSize
+      type: Size
+    - name: theRoutings
+      type: FolderRouting*
+- function:
+    name: FolderManagerRegisterNotificationProc
+    return: OSErr
+    args:
+    - name: notificationProc
+      type: FolderManagerNotificationUPP
+    - name: refCon
+      type: void*
+    - name: options
+      type: UInt32
+- function:
+    name: FolderManagerUnregisterNotificationProc
+    return: OSErr
+    args:
+    - name: notificationProc
+      type: FolderManagerNotificationUPP
+    - name: refCon
+      type: void*
+- function:
+    name: ResolveAliasWithMountFlags
+    return: OSErr
+    args:
+    - name: fromFile
+      type: const FSSpec*
+    - name: alias
+      type: AliasHandle
+    - name: target
+      type: FSSpec*
+    - name: wasChanged
+      type: Boolean*
+    - name: mountFlags
+      type: uint32_t
+- enum:
+    values:
+    - name: kOnSystemDisk
+      value: -32768
+    - name: kOnAppropriateDisk
+      value: -32767
+    - name: kCreateFolder
+      value: 1
+    - name: kDontCreateFolder
+      value: 0
+- enum:
+    values:
+    - name: kResolveAliasFileNoUI
+      value: 1

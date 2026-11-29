@@ -1,0 +1,164 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/DeviceMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- struct:
+    name: DCtlEntry
+- typedef:
+    name: DCtlPtr
+    type: DCtlEntry*
+- typedef:
+    name: DCtlHandle
+    type: DCtlPtr*
+- typedef:
+    name: DCtlHandlePtr
+    type: DCtlHandle*
+- funptr:
+    name: DriverUPP
+    return: OSErr
+    args:
+    - type: ParmBlkPtr
+    - type: DCtlPtr
+- struct:
+    members:
+    - name: udrvrOpen
+      type: DriverUPP
+    - name: udrvrPrime
+      type: DriverUPP
+    - name: udrvrCtl
+      type: DriverUPP
+    - name: udrvrStatus
+      type: DriverUPP
+    - name: udrvrClose
+      type: DriverUPP
+    - name: udrvrName
+      type: Str255
+    name: umacdriver
+- typedef:
+    name: umacdriverptr
+    type: umacdriver*
+- struct:
+    name: ramdriver
+    members:
+    - name: drvrFlags
+      type: INTEGER
+    - name: drvrDelay
+      type: INTEGER
+    - name: drvrEMask
+      type: INTEGER
+    - name: drvrMenu
+      type: INTEGER
+    - name: drvrOpen
+      type: INTEGER
+    - name: drvrPrime
+      type: INTEGER
+    - name: drvrCtl
+      type: INTEGER
+    - name: drvrStatus
+      type: INTEGER
+    - name: drvrClose
+      type: INTEGER
+    - name: drvrName
+      type: char
+    size: 20
+- typedef:
+    name: ramdriverptr
+    type: ramdriver*
+- typedef:
+    name: ramdriverhand
+    type: ramdriverptr*
+- enum:
+    values:
+    - name: Open
+    - name: Prime
+    - name: Ctl
+    - name: Stat
+    - name: Close
+    name: DriverRoutineType
+- struct:
+    name: DCtlEntry
+    members:
+    - name: dCtlDriver
+      type: umacdriverptr
+    - name: dCtlFlags
+      type: INTEGER
+    - name: dCtlQHdr
+      type: QHdr
+    - name: dCtlPosition
+      type: LONGINT
+    - name: dCtlStorage
+      type: Handle
+    - name: dCtlRefNum
+      type: INTEGER
+    - name: dCtlCurTicks
+      type: LONGINT
+    - name: dCtlWindow
+      type: Ptr
+    - name: dCtlDelay
+      type: INTEGER
+    - name: dCtlEMask
+      type: INTEGER
+    - name: dCtlMenu
+      type: INTEGER
+    size: 40
+- enum:
+    values:
+    - name: asyncTrpBit
+      value: 1 << 10
+    - name: noQueueBit
+      value: 1 << 9
+- enum:
+    values:
+    - name: NEEDTIMEBIT
+      value: 1 << 13
+- enum:
+    values:
+    - name: aRdCmd
+      value: 2
+    - name: aWrCmd
+      value: 3
+- enum:
+    values:
+    - name: killCode
+      value: 1
+- enum:
+    values:
+    - name: NDEVICES
+      value: 48
+- function:
+    name: GetDCtlEntry
+    return: DCtlHandle
+    args:
+    - name: rn
+      type: INTEGER
+- struct:
+    name: DRVRHeader
+    size: 274
+    members:
+    - name: drvrFlags
+      type: INTEGER
+    - name: drvrDelay
+      type: INTEGER
+    - name: drvrEMask
+      type: INTEGER
+    - name: drvrMenu
+      type: INTEGER
+    - name: drvrOpen
+      type: INTEGER
+    - name: drvrPrime
+      type: INTEGER
+    - name: drvrCtl
+      type: INTEGER
+    - name: drvrStatus
+      type: INTEGER
+    - name: drvrClose
+      type: INTEGER
+    - name: drvrName
+      type: Str255
+- typedef:
+    name: DRVRHeaderPtr
+    type: DRVRHeader*
+- typedef:
+    name: DRVRHeaderHandle
+    type: DRVRHeaderPtr*

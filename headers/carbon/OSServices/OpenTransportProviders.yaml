@@ -1,0 +1,290 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/OpenTransportProviders.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- typedef:
+    name: InetPort
+    type: UInt16
+- typedef:
+    name: InetHost
+    type: UInt32
+- typedef:
+    name: InetSvcRef
+    type: ProviderRef
+- typedef:
+    name: InetDomainName
+    type: char[256]
+- enum:
+    values:
+    - name: kOTAnyInetAddress
+      value: 0
+    - name: kMaxHostAddrs
+      value: 10
+    - name: kMaxSysStringLen
+      value: 32
+    - name: kMaxHostNameLen
+      value: 255
+    - name: kDefaultInetInterface
+      value: -1
+    - name: kInetInterfaceInfoVersion
+      value: 3
+- define:
+    name: kTCPName
+    value: '"tcp"'
+- define:
+    name: kUDPName
+    value: '"udp"'
+- define:
+    name: kRawIPName
+    value: '"rawip"'
+- define:
+    name: kDNRName
+    value: '"dnr"'
+- define:
+    name: kDefaultInternetServicesPath
+    value: ((OTConfigurationRef)(long)-3)
+- enum:
+    values:
+    - name: T_DNRSTRINGTOADDRCOMPLETE
+      value: 268435457
+    - name: T_DNRADDRTONAMECOMPLETE
+      value: 268435458
+    - name: T_DNRSYSINFOCOMPLETE
+      value: 268435459
+    - name: T_DNRMAILEXCHANGECOMPLETE
+      value: 268435460
+    - name: T_DNRQUERYCOMPLETE
+      value: 268435461
+- enum:
+    values:
+    - name: INET_IP
+      value: 0
+    - name: INET_TCP
+      value: 6
+    - name: INET_UDP
+      value: 17
+- struct:
+    name: InetAddress
+    members:
+    - name: fAddressType
+      type: OTAddressType
+    - name: fPort
+      type: InetPort
+    - name: fHost
+      type: InetHost
+    - name: fUnused[8]
+      type: UInt8
+    size: 16
+    align: power
+- struct:
+    name: DNSAddress
+    members:
+    - name: fAddressType
+      type: OTAddressType
+    - name: fName
+      type: InetDomainName
+    size: 258
+    align: power
+- struct:
+    name: InetHostInfo
+    members:
+    - name: name
+      type: InetDomainName
+    - name: addrs[10]
+      type: InetHost
+    size: 296
+    align: power
+- struct:
+    name: InetSysInfo
+    members:
+    - name: cpuType[32]
+      type: char
+    - name: osType[32]
+      type: char
+    size: 64
+    align: power
+- struct:
+    name: InetMailExchange
+    members:
+    - name: preference
+      type: UInt16
+    - name: exchange
+      type: InetDomainName
+    size: 258
+    align: power
+- struct:
+    name: DNSQueryInfo
+    members:
+    - name: qType
+      type: UInt16
+    - name: qClass
+      type: UInt16
+    - name: ttl
+      type: UInt32
+    - name: name
+      type: InetDomainName
+    - name: responseType
+      type: UInt16
+    - name: resourceLen
+      type: UInt16
+    - name: resourceData[4]
+      type: char
+    size: 272
+    align: power
+- struct:
+    name: InetInterfaceInfo
+    members:
+    - name: fAddress
+      type: InetHost
+    - name: fNetmask
+      type: InetHost
+    - name: fBroadcastAddr
+      type: InetHost
+    - name: fDefaultGatewayAddr
+      type: InetHost
+    - name: fDNSAddr
+      type: InetHost
+    - name: fVersion
+      type: UInt16
+    - name: fHWAddrLen
+      type: UInt16
+    - name: fHWAddr
+      type: UInt8*
+    - name: fIfMTU
+      type: UInt32
+    - name: fReservedPtrs[2]
+      type: UInt8*
+    - name: fDomainName
+      type: InetDomainName
+    - name: fIPSecondaryCount
+      type: UInt32
+    - name: fReserved[252]
+      type: UInt8
+    size: 552
+    align: power
+- function:
+    name: OTInetStringToHost
+    return: OSStatus
+    args:
+    - name: str
+      type: const char*
+    - name: host
+      type: InetHost*
+    callconv: C
+- function:
+    name: OTInetHostToString
+    args:
+    - name: host
+      type: InetHost
+    - name: str
+      type: char*
+    callconv: C
+- function:
+    name: OTInetGetInterfaceInfo
+    return: OSStatus
+    args:
+    - name: info
+      type: InetInterfaceInfo*
+    - name: val
+      type: SInt32
+    callconv: C
+- function:
+    name: OTInetGetSecondaryAddresses
+    return: OSStatus
+    args:
+    - name: addr
+      type: InetHost*
+    - name: count
+      type: UInt32*
+    - name: val
+      type: SInt32
+    callconv: C
+- function:
+    name: OTInetStringToAddress
+    return: OSStatus
+    args:
+    - name: ref
+      type: InetSvcRef
+    - name: name
+      type: char*
+    - name: hinfo
+      type: InetHostInfo*
+    callconv: C
+- function:
+    name: OTInetAddressToName
+    return: OSStatus
+    args:
+    - name: ref
+      type: InetSvcRef
+    - name: addr
+      type: InetHost
+    - name: name
+      type: char*
+    callconv: C
+- function:
+    name: OTInetSysInfo
+    return: OSStatus
+    args:
+    - name: ref
+      type: InetSvcRef
+    - name: name
+      type: char*
+    - name: sysinfo
+      type: InetSysInfo*
+    callconv: C
+- function:
+    name: OTInetMailExchange
+    return: OSStatus
+    args:
+    - name: ref
+      type: InetSvcRef
+    - name: name
+      type: char*
+    - name: num
+      type: UInt16*
+    - name: mx
+      type: InetMailExchange*
+    callconv: C
+- function:
+    name: OTInetQuery
+    return: OSStatus
+    args:
+    - name: ref
+      type: InetSvcRef
+    - name: name
+      type: char*
+    - name: qClass
+      type: UInt16
+    - name: qType
+      type: UInt16
+    - name: buf
+      type: char*
+    - name: buflen
+      type: OTByteCount
+    - name: argv
+      type: void**
+    - name: argvlen
+      type: OTByteCount
+    - name: requestFlags
+      type: OTFlags
+    callconv: C
+- function:
+    name: OTInitInetAddress
+    args:
+    - name: addr
+      type: InetAddress*
+    - name: port
+      type: InetPort
+    - name: host
+      type: InetHost
+    callconv: C
+- function:
+    name: OTInitDNSAddress
+    return: OTByteCount
+    args:
+    - name: addr
+      type: DNSAddress*
+    - name: str
+      type: char*
+    callconv: C

@@ -62,8 +62,9 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Tcl, Tk, Python, OpenAL | Free projects | To do |
 | `/usr/include` libraries (zlib, bzip2, iconv, libxml2, libxslt, OpenSSL, curl, ncurses, libedit, PAM, pcap, SQLite, tidy, iODBC, CUPS, BSM) | Darwin and free projects | Done |
 | SASL, libresolv | Darwin and free projects | To do |
-| CoreServices (CarbonCore, OSServices, AE, LaunchServices, Metadata, SearchKit, WebServicesCore) | mac-sdk definitions, written | To do |
-| ApplicationServices (ATS, ColorSync, QD, PrintCore, SpeechSynthesis, LangAnalysis, FindByContent) | mac-sdk definitions, written | To do |
+| CoreServices: CarbonCore, OSServices | mac-sdk definitions, written (`tools/gen-carbon.py`) | Part: CarbonCore done, OSServices part |
+| CoreServices: Metadata, SearchKit, WebServicesCore | Written | To do |
+| ApplicationServices (AE, LaunchServices, ATS, ColorSync, QD, PrintCore, SpeechSynthesis, LangAnalysis, FindByContent) | mac-sdk definitions, written | To do |
 | Carbon (HIToolbox, CommonPanels, Help, ImageCapture, Ink, NavigationServices, OpenScripting, Print, SecurityHI, SpeechRecognition, CarbonSound, HTMLRendering) | mac-sdk definitions, written | To do |
 | CoreAudio, AudioToolbox, AudioUnit, CoreMIDI, CoreMIDIServer | Written | To do |
 | AGL, ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
@@ -100,7 +101,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreFoundation.framework | yes | 1046 | 700 | 66% |
 | CoreMIDI.framework | no | 127 | 0 | 0% |
 | CoreMIDIServer.framework | no | 128 | 0 | 0% |
-| CoreServices.framework | yes | 3064 | 161 | 5% |
+| CoreServices.framework | yes | 3064 | 1643 | 53% |
 | DirectoryService.framework | yes | 95 | 95 | 100% |
 | DiscRecording.framework | no | 867 | 0 | 0% |
 | DiscRecordingUI.framework | no | 28 | 0 | 0% |
@@ -176,5 +177,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 11812 | 21% |
+| **All** | | 55919 | 13294 | 23% |
 <!-- parity table end -->

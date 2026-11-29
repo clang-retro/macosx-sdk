@@ -1,0 +1,623 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/Components.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- struct:
+    name: ComponentRecord
+    members:
+    - name: data
+      type: LONGINT[1]
+    size: 4
+- typedef:
+    name: Component
+    type: ComponentRecord*
+- struct:
+    name: ComponentInstanceRecord
+    members:
+    - name: data
+      type: LONGINT[1]
+    size: 4
+- typedef:
+    name: ComponentInstance
+    type: ComponentInstanceRecord*
+- typedef:
+    name: ComponentResult
+    type: int32_t
+- enum:
+    values:
+    - name: kAppleManufacturer
+      value: '''appl'''
+    - name: kComponentResourceType
+      value: '''thng'''
+    - name: kComponentAliasResourceType
+      value: '''thga'''
+- enum:
+    values:
+    - name: kAnyComponentType
+      value: 0
+    - name: kAnyComponentSubType
+      value: 0
+    - name: kAnyComponentManufacturer
+      value: 0
+    - name: kAnyComponentFlagsMask
+      value: 0
+- enum:
+    values:
+    - name: cmpIsMissing
+      value: 536870912
+    - name: cmpWantsRegisterMessage
+      value: 2147483648
+- enum:
+    values:
+    - name: kComponentOpenSelect
+      value: -1
+    - name: kComponentCloseSelect
+      value: -2
+    - name: kComponentCanDoSelect
+      value: -3
+    - name: kComponentVersionSelect
+      value: -4
+    - name: kComponentRegisterSelect
+      value: -5
+    - name: kComponentTargetSelect
+      value: -6
+    - name: kComponentUnregisterSelect
+      value: -7
+    - name: kComponentGetMPWorkFunctionSelect
+      value: -8
+    - name: kComponentExecuteWiredActionSelect
+      value: -9
+    - name: kComponentGetPublicResourceSelect
+      value: -10
+- enum:
+    values:
+    - name: componentDoAutoVersion
+      value: 1
+    - name: componentWantsUnregister
+      value: 2
+    - name: componentAutoVersionIncludeFlags
+      value: 4
+    - name: componentHasMultiplePlatforms
+      value: 8
+    - name: componentLoadResident
+      value: 16
+- enum:
+    values:
+    - name: defaultComponentIdentical
+      value: 0
+    - name: defaultComponentAnyFlags
+      value: 1
+    - name: defaultComponentAnyManufacturer
+      value: 2
+    - name: defaultComponentAnySubType
+      value: 4
+    - name: defaultComponentAnyFlagsAnyManufacturer
+      value: 3
+    - name: defaultComponentAnyFlagsAnyManufacturerAnySubType
+      value: 7
+- enum:
+    values:
+    - name: registerComponentGlobal
+      value: 1
+    - name: registerComponentNoDuplicates
+      value: 2
+    - name: registerComponentAfterExisting
+      value: 4
+    - name: registerComponentAliasesOnly
+      value: 8
+- struct:
+    name: ComponentDescription
+    members:
+    - name: componentType
+      type: OSType
+    - name: componentSubType
+      type: OSType
+    - name: componentManufacturer
+      type: OSType
+    - name: componentFlags
+      type: uint32_t
+    - name: componentFlagsMask
+      type: uint32_t
+    size: 20
+- struct:
+    name: ResourceSpec
+    members:
+    - name: resType
+      type: OSType
+    - name: resID
+      type: INTEGER
+    size: 6
+- struct:
+    name: ComponentResource
+    members:
+    - name: cd
+      type: ComponentDescription
+    - name: component
+      type: ResourceSpec
+    - name: componentName
+      type: ResourceSpec
+    - name: componentInfo
+      type: ResourceSpec
+    - name: componentIcon
+      type: ResourceSpec
+    size: 44
+- typedef:
+    name: ComponentResourcePtr
+    type: ComponentResource*
+- typedef:
+    name: ComponentResourceHandle
+    type: ComponentResourcePtr*
+- struct:
+    name: ComponentParameters
+    members:
+    - name: flags
+      type: UInt8
+    - name: paramSize
+      type: UInt8
+    - name: what
+      type: INTEGER
+    - name: params
+      type: int32_t[1]
+    size: 8
+- funptr:
+    name: ComponentRoutineProcPtr
+    return: ComponentResult
+    args:
+    - name: cp
+      type: ComponentParameters*
+    - name: componentStorage
+      type: Handle
+- funptr:
+    name: GetMissingComponentResourceProcPtr
+    return: OSErr
+    args:
+    - name: c
+      type: Component
+    - name: resType
+      type: OSType
+    - name: resID
+      type: INTEGER
+    - name: refCon
+      type: void*
+    - name: resource
+      type: Handle*
+- funptr:
+    name: ComponentMPWorkFunctionProcPtr
+    return: ComponentResult
+    args:
+    - name: globalRefCon
+      type: void*
+    - name: header
+      type: void*
+- typedef:
+    name: ComponentFunctionUPP
+    type: UniversalProcPtr
+- function:
+    name: RegisterComponentResource
+    return: Component
+    args:
+    - name: cr
+      type: ComponentResourceHandle
+    - name: global
+      type: INTEGER
+- function:
+    name: UnregisterComponent
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+- function:
+    name: FindNextComponent
+    return: Component
+    args:
+    - name: aComponent
+      type: Component
+    - name: looking
+      type: ComponentDescription*
+- function:
+    name: CountComponents
+    return: int32_t
+    args:
+    - name: looking
+      type: ComponentDescription*
+- function:
+    name: GetComponentInfo
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+    - name: cd
+      type: ComponentDescription*
+    - name: componentName
+      type: Handle
+    - name: componentInfo
+      type: Handle
+    - name: componentIcon
+      type: Handle
+- function:
+    name: GetComponentListModSeed
+    return: int32_t
+- function:
+    name: GetComponentTypeModSeed
+    return: int32_t
+    args:
+    - name: componentType
+      type: OSType
+- function:
+    name: OpenAComponent
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+    - name: ci
+      type: ComponentInstance*
+- function:
+    name: OpenComponent
+    return: ComponentInstance
+    args:
+    - name: aComponent
+      type: Component
+- function:
+    name: CloseComponent
+    return: OSErr
+    args:
+    - name: aComponentInstance
+      type: ComponentInstance
+- function:
+    name: GetComponentInstanceError
+    return: OSErr
+    args:
+    - name: aComponentInstance
+      type: ComponentInstance
+- function:
+    name: ResolveComponentAlias
+    return: Component
+    args:
+    - name: aComponent
+      type: Component
+- function:
+    name: GetComponentPublicResource
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+    - name: resourceType
+      type: OSType
+    - name: resourceID
+      type: INTEGER
+    - name: theResource
+      type: Handle*
+- function:
+    name: GetComponentPublicResourceList
+    return: OSErr
+    args:
+    - name: resourceType
+      type: OSType
+    - name: resourceID
+      type: INTEGER
+    - name: flags
+      type: int32_t
+    - name: cd
+      type: ComponentDescription*
+    - name: missingProc
+      type: GetMissingComponentResourceUPP
+    - name: refCon
+      type: void*
+    - name: atomContainerPtr
+      type: void*
+- function:
+    name: GetComponentPublicIndString
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+    - name: theString
+      type: Str255
+    - name: strListID
+      type: INTEGER
+    - name: index
+      type: INTEGER
+- function:
+    name: SetComponentInstanceError
+    args:
+    - name: aComponentInstance
+      type: ComponentInstance
+    - name: theError
+      type: OSErr
+- function:
+    name: GetComponentRefcon
+    return: int32_t
+    args:
+    - name: aComponent
+      type: Component
+- function:
+    name: SetComponentRefcon
+    args:
+    - name: aComponent
+      type: Component
+    - name: theRefcon
+      type: int32_t
+- function:
+    name: OpenComponentResFile
+    return: INTEGER
+    args:
+    - name: aComponent
+      type: Component
+- function:
+    name: OpenAComponentResFile
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+    - name: resRef
+      type: INTEGER*
+- function:
+    name: CloseComponentResFile
+    return: OSErr
+    args:
+    - name: refnum
+      type: INTEGER
+- function:
+    name: GetComponentResource
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+    - name: resType
+      type: OSType
+    - name: resID
+      type: INTEGER
+    - name: theResource
+      type: Handle*
+- function:
+    name: GetComponentIndString
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+    - name: theString
+      type: Str255
+    - name: strListID
+      type: INTEGER
+    - name: index
+      type: INTEGER
+- function:
+    name: GetComponentInstanceStorage
+    return: Handle
+    args:
+    - name: aComponentInstance
+      type: ComponentInstance
+- function:
+    name: SetComponentInstanceStorage
+    args:
+    - name: aComponentInstance
+      type: ComponentInstance
+    - name: theStorage
+      type: Handle
+- function:
+    name: GetComponentInstanceA5
+    return: int32_t
+    args:
+    - name: aComponentInstance
+      type: ComponentInstance
+- function:
+    name: CountComponentInstances
+    return: int32_t
+    args:
+    - name: aComponent
+      type: Component
+- function:
+    name: CallComponentFunction
+    return: int32_t
+    args:
+    - name: params
+      type: ComponentParameters*
+    - name: func
+      type: ComponentFunctionUPP
+- function:
+    name: CallComponentFunctionWithStorage
+    return: int32_t
+    args:
+    - name: storage
+      type: Handle
+    - name: params
+      type: ComponentParameters*
+    - name: func
+      type: ComponentFunctionUPP
+- function:
+    name: CallComponentFunctionWithStorageProcInfo
+    return: int32_t
+    args:
+    - name: storage
+      type: Handle
+    - name: params
+      type: ComponentParameters*
+    - name: func
+      type: ProcPtr
+    - name: funcProcInfo
+      type: int32_t
+- function:
+    name: DelegateComponentCall
+    return: int32_t
+    args:
+    - name: originalParams
+      type: ComponentParameters*
+    - name: ci
+      type: ComponentInstance
+- function:
+    name: SetDefaultComponent
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+    - name: flags
+      type: INTEGER
+- function:
+    name: OpenDefaultComponent
+    return: ComponentInstance
+    args:
+    - name: componentType
+      type: OSType
+    - name: componentSubType
+      type: OSType
+- function:
+    name: OpenADefaultComponent
+    return: OSErr
+    args:
+    - name: componentType
+      type: OSType
+    - name: componentSubType
+      type: OSType
+    - name: ci
+      type: ComponentInstance*
+- function:
+    name: CaptureComponent
+    return: Component
+    args:
+    - name: capturedComponent
+      type: Component
+    - name: capturingComponent
+      type: Component
+- function:
+    name: UncaptureComponent
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+- function:
+    name: RegisterComponentResourceFile
+    return: int32_t
+    args:
+    - name: resRefNum
+      type: INTEGER
+    - name: global
+      type: INTEGER
+- function:
+    name: GetComponentIconSuite
+    return: OSErr
+    args:
+    - name: aComponent
+      type: Component
+    - name: iconSuite
+      type: Handle*
+- function:
+    name: ComponentFunctionImplemented
+    return: int32_t
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: ftnNumber
+      type: INTEGER
+- function:
+    name: GetComponentVersion
+    return: int32_t
+    args:
+    - name: ci
+      type: ComponentInstance
+- function:
+    name: ComponentSetTarget
+    return: int32_t
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: target
+      type: ComponentInstance
+- function:
+    name: CallComponentOpen
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: self
+      type: ComponentInstance
+- function:
+    name: CallComponentClose
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: self
+      type: ComponentInstance
+- function:
+    name: CallComponentCanDo
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: ftnNumber
+      type: INTEGER
+- function:
+    name: CallComponentVersion
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+- function:
+    name: CallComponentRegister
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+- function:
+    name: CallComponentTarget
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: target
+      type: ComponentInstance
+- function:
+    name: CallComponentUnregister
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+- function:
+    name: CallComponentGetMPWorkFunction
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: workFunction
+      type: ComponentMPWorkFunctionUPP*
+    - name: refCon
+      type: Ptr*
+- function:
+    name: CallComponentGetPublicResource
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: resourceType
+      type: OSType
+    - name: resourceID
+      type: INTEGER
+    - name: resource
+      type: Handle*
+- function:
+    name: RegisterComponent
+    return: Component
+    args:
+    - name: cd
+      type: ComponentDescription*
+    - name: componentEntryPoint
+      type: ComponentRoutineUPP
+    - name: global
+      type: INTEGER
+    - name: componentName
+      type: Handle
+    - name: componentInfo
+      type: Handle
+    - name: componentIcon
+      type: Handle
+- typedef:
+    name: ComponentRoutine
+    type: ComponentRoutineProcPtr
+- typedef:
+    name: ComponentFunction
+    type: ComponentFunctionUPP
+- enum:
+    values:
+    - name: gestaltComponentMgr
+      value: '''cpnt'''

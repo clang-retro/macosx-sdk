@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- proto: short PLstrcmp(ConstStr255Param str1, ConstStr255Param str2)
+- proto: short PLstrncmp(ConstStr255Param str1, ConstStr255Param str2, short num)
+- proto: StringPtr PLstrcpy(StringPtr str1, ConstStr255Param str2)
+- proto: StringPtr PLstrncpy(StringPtr str1, ConstStr255Param str2, short num)
+- proto: StringPtr PLstrcat(StringPtr str1, ConstStr255Param str2)
+- proto: StringPtr PLstrncat(StringPtr str1, ConstStr255Param str2, short num)
+- proto: Ptr PLstrchr(ConstStr255Param str1, short ch1)
+- proto: Ptr PLstrrchr(ConstStr255Param str1, short ch1)
+- proto: Ptr PLstrpbrk(ConstStr255Param str1, ConstStr255Param str2)
+- proto: short PLstrspn(ConstStr255Param str1, ConstStr255Param str2)
+- proto: Ptr PLstrstr(ConstStr255Param str1, ConstStr255Param str2)
+- proto: short PLstrlen(ConstStr255Param str)
+- proto: short PLpos(ConstStr255Param str1, ConstStr255Param str2)

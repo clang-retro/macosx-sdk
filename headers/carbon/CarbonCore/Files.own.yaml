@@ -1,0 +1,145 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CoreFoundation.h
+- include: sys/types.h
+- include: sys/acl.h
+- proto: OSStatus FSPathMakeRef(const UInt8 *path, FSRef *ref, Boolean *isDirectory)
+- enum:
+    values:
+    - {name: kFSPathMakeRefDefaultOptions, value: 0}
+    - {name: kFSPathMakeRefDoNotFollowLeafSymlink, value: 0x01}
+- proto: OSStatus FSPathMakeRefWithOptions(const UInt8 *path, OptionBits options, FSRef *ref, Boolean *isDirectory)
+- proto: OSStatus FSRefMakePath(const FSRef *ref, UInt8 *path, UInt32 maxPathSize)
+- proto: CFStringRef FSCreateStringFromHFSUniStr(CFAllocatorRef alloc, const HFSUniStr255 *uniStr)
+- proto: OSStatus FSGetHFSUniStrFromString(CFStringRef theString, HFSUniStr255 *uniStr)
+- proto: OSStatus FSLockRange(SInt16 forkRefNum, UInt16 positionMode, SInt64 positionOffset, UInt64 requestCount, UInt64 *rangeStart)
+- proto: OSStatus FSUnlockRange(SInt16 forkRefNum, UInt16 positionMode, SInt64 positionOffset, UInt64 requestCount, UInt64 *rangeStart)
+# Volume mounting, unmounting and ejection (Mac OS X 10.2 and later).
+- typedef: {name: FSVolumeOperation, type: struct OpaqueFSVolumeOperation*}
+- typedef: {name: FSMountStatus, type: UInt32}
+- typedef: {name: FSEjectStatus, type: UInt32}
+- typedef: {name: FSUnmountStatus, type: UInt32}
+- enum:
+    values:
+    - {name: kAsyncMountInProgress, value: 1}
+    - {name: kAsyncMountComplete, value: 2}
+    - {name: kAsyncUnmountInProgress, value: 1}
+    - {name: kAsyncUnmountComplete, value: 2}
+    - {name: kAsyncEjectInProgress, value: 1}
+    - {name: kAsyncEjectComplete, value: 2}
+- enum:
+    values:
+    - {name: kFSMountServerMarkDoNotDisplay, value: 1 << 0}
+    - {name: kFSMountServerMountOnMountDir, value: 1 << 2}
+    - {name: kFSEjectVolumeForceEject, value: 1 << 0}
+    - {name: kFSUnmountVolumeForceUnmount, value: 1 << 0}
+- callback: void FSVolumeMountProcPtr(FSVolumeOperation volumeOp, void *clientData, OSStatus err, FSVolumeRefNum mountedVolumeRefNum)
+- callback: void FSVolumeUnmountProcPtr(FSVolumeOperation volumeOp, void *clientData, OSStatus err, FSVolumeRefNum volumeRefNum, pid_t dissenter)
+- callback: void FSVolumeEjectProcPtr(FSVolumeOperation volumeOp, void *clientData, OSStatus err, FSVolumeRefNum volumeRefNum, pid_t dissenter)
+- proto: OSStatus FSCreateVolumeOperation(FSVolumeOperation *volumeOp)
+- proto: OSStatus FSDisposeVolumeOperation(FSVolumeOperation volumeOp)
+- proto: OSStatus FSMountLocalVolumeSync(CFStringRef diskID, CFURLRef mountDir, FSVolumeRefNum *mountedVolumeRefNum, OptionBits flags)
+- proto: OSStatus FSMountLocalVolumeAsync(CFStringRef diskID, CFURLRef mountDir, FSVolumeOperation volumeOp, void *clientData, OptionBits flags, FSVolumeMountUPP callback, CFRunLoopRef runloop, CFStringRef runloopMode)
+- proto: OSStatus FSMountServerVolumeSync(CFURLRef url, CFURLRef mountDir, CFStringRef user, CFStringRef password, FSVolumeRefNum *mountedVolumeRefNum, OptionBits flags)
+- proto: OSStatus FSMountServerVolumeAsync(CFURLRef url, CFURLRef mountDir, CFStringRef user, CFStringRef password, FSVolumeOperation volumeOp, void *clientData, OptionBits flags, FSVolumeMountUPP callback, CFRunLoopRef runloop, CFStringRef runloopMode)
+- proto: OSStatus FSGetAsyncMountStatus(FSVolumeOperation volumeOp, FSMountStatus *status, OSStatus *volumeOpStatus, FSVolumeRefNum *mountedVolumeRefNum, void **clientData)
+- proto: OSStatus FSUnmountVolumeSync(FSVolumeRefNum vRefNum, OptionBits flags, pid_t *dissenter)
+- proto: OSStatus FSUnmountVolumeAsync(FSVolumeRefNum vRefNum, OptionBits flags, FSVolumeOperation volumeOp, void *clientData, FSVolumeUnmountUPP callback, CFRunLoopRef runloop, CFStringRef runloopMode)
+- proto: OSStatus FSGetAsyncUnmountStatus(FSVolumeOperation volumeOp, FSUnmountStatus *status, OSStatus *volumeOpStatus, FSVolumeRefNum *volumeRefNum, pid_t *dissenter, void **clientData)
+- proto: OSStatus FSCancelVolumeOperation(FSVolumeOperation volumeOp)
+- proto: OSStatus FSEjectVolumeSync(FSVolumeRefNum vRefNum, OptionBits flags, pid_t *dissenter)
+- proto: OSStatus FSEjectVolumeAsync(FSVolumeRefNum vRefNum, OptionBits flags, FSVolumeOperation volumeOp, void *clientData, FSVolumeEjectUPP callback, CFRunLoopRef runloop, CFStringRef runloopMode)
+- proto: OSStatus FSGetAsyncEjectStatus(FSVolumeOperation volumeOp, FSEjectStatus *status, OSStatus *volumeOpStatus, FSVolumeRefNum *volumeRefNum, pid_t *dissenter, void **clientData)
+- proto: OSStatus FSCopyDiskIDForVolume(FSVolumeRefNum vRefNum, CFStringRef *diskID)
+- proto: OSStatus FSCopyURLForVolume(FSVolumeRefNum vRefNum, CFURLRef *url)
+- proto: OSStatus FSGetVolumeForDiskID(CFStringRef diskID, FSVolumeRefNum *vRefNum)
+# File operations (Mac OS X 10.4 and later).
+- typedef: {name: FSFileOperationRef, type: struct __FSFileOperation*}
+- typedef: {name: FSFileOperationStage, type: UInt32}
+- enum:
+    values:
+    - {name: kFSOperationStageUndefined, value: 0}
+    - {name: kFSOperationStagePreflighting, value: 1}
+    - {name: kFSOperationStageRunning, value: 2}
+    - {name: kFSOperationStageComplete, value: 3}
+- enum:
+    values:
+    - {name: kFSFileOperationDefaultOptions, value: 0}
+    - {name: kFSFileOperationOverwrite, value: 0x01}
+    - {name: kFSFileOperationSkipSourcePermissionErrors, value: 0x02}
+    - {name: kFSFileOperationDoNotMoveAcrossVolumes, value: 0x04}
+    - {name: kFSFileOperationSkipPreflight, value: 0x08}
+- struct:
+    name: FSFileOperationClientContext
+    align: power
+    members:
+    - {name: version, type: CFIndex}
+    - {name: info, type: void*}
+    - {name: retain, type: CFAllocatorRetainCallBack}
+    - {name: release, type: CFAllocatorReleaseCallBack}
+    - {name: copyDescription, type: CFAllocatorCopyDescriptionCallBack}
+- funptr:
+    name: FSFileOperationStatusProcPtr
+    callconv: C
+    return: void
+    args:
+    - {name: fileOp, type: FSFileOperationRef}
+    - {name: currentItem, type: const FSRef*}
+    - {name: stage, type: FSFileOperationStage}
+    - {name: error, type: OSStatus}
+    - {name: statusDictionary, type: CFDictionaryRef}
+    - {name: info, type: void*}
+- funptr:
+    name: FSPathFileOperationStatusProcPtr
+    callconv: C
+    return: void
+    args:
+    - {name: fileOp, type: FSFileOperationRef}
+    - {name: currentItem, type: const char*}
+    - {name: stage, type: FSFileOperationStage}
+    - {name: error, type: OSStatus}
+    - {name: statusDictionary, type: CFDictionaryRef}
+    - {name: info, type: void*}
+- variable: const CFStringRef kFSOperationTotalBytesKey
+- variable: const CFStringRef kFSOperationBytesCompleteKey
+- variable: const CFStringRef kFSOperationBytesRemainingKey
+- variable: const CFStringRef kFSOperationTotalObjectsKey
+- variable: const CFStringRef kFSOperationObjectsCompleteKey
+- variable: const CFStringRef kFSOperationObjectsRemainingKey
+- variable: const CFStringRef kFSOperationTotalUserVisibleObjectsKey
+- variable: const CFStringRef kFSOperationUserVisibleObjectsCompleteKey
+- variable: const CFStringRef kFSOperationUserVisibleObjectsRemainingKey
+- variable: const CFStringRef kFSOperationThroughputKey
+- proto: CFTypeID FSFileOperationGetTypeID(void)
+- proto: FSFileOperationRef FSFileOperationCreate(CFAllocatorRef alloc)
+- proto: OSStatus FSFileOperationScheduleWithRunLoop(FSFileOperationRef fileOp, CFRunLoopRef runLoop, CFStringRef runLoopMode)
+- proto: OSStatus FSFileOperationUnscheduleFromRunLoop(FSFileOperationRef fileOp, CFRunLoopRef runLoop, CFStringRef runLoopMode)
+- proto: OSStatus FSCopyObjectAsync(FSFileOperationRef fileOp, const FSRef *source, const FSRef *destDir, CFStringRef destName, OptionBits flags, FSFileOperationStatusProcPtr callback, CFTimeInterval statusChangeInterval, FSFileOperationClientContext *clientContext)
+- proto: OSStatus FSMoveObjectAsync(FSFileOperationRef fileOp, const FSRef *source, const FSRef *destDir, CFStringRef destName, OptionBits flags, FSFileOperationStatusProcPtr callback, CFTimeInterval statusChangeInterval, FSFileOperationClientContext *clientContext)
+- proto: OSStatus FSPathCopyObjectAsync(FSFileOperationRef fileOp, const char *sourcePath, const char *destDirPath, CFStringRef destName, OptionBits flags, FSPathFileOperationStatusProcPtr callback, CFTimeInterval statusChangeInterval, FSFileOperationClientContext *clientContext)
+- proto: OSStatus FSPathMoveObjectAsync(FSFileOperationRef fileOp, const char *sourcePath, const char *destDirPath, CFStringRef destName, OptionBits flags, FSPathFileOperationStatusProcPtr callback, CFTimeInterval statusChangeInterval, FSFileOperationClientContext *clientContext)
+- proto: OSStatus FSFileOperationCancel(FSFileOperationRef fileOp)
+- proto: OSStatus FSFileOperationCopyStatus(FSFileOperationRef fileOp, FSRef *currentItem, FSFileOperationStage *stage, OSStatus *error, CFDictionaryRef *statusDictionary, void **info)
+- proto: OSStatus FSPathFileOperationCopyStatus(FSFileOperationRef fileOp, char **currentItem, FSFileOperationStage *stage, OSStatus *error, CFDictionaryRef *statusDictionary, void **info)
+- proto: OSStatus FSCopyObjectSync(const FSRef *source, const FSRef *destDir, CFStringRef destName, FSRef *target, OptionBits options)
+- proto: OSStatus FSMoveObjectSync(const FSRef *source, const FSRef *destDir, CFStringRef destName, FSRef *target, OptionBits options)
+- proto: OSStatus FSPathCopyObjectSync(const char *sourcePath, const char *destDirPath, CFStringRef destName, char **targetPath, OptionBits options)
+- proto: OSStatus FSPathMoveObjectSync(const char *sourcePath, const char *destDirPath, CFStringRef destName, char **targetPath, OptionBits options)
+# File security (Mac OS X 10.4 and later).
+- typedef: {name: FSFileSecurityRef, type: struct __FSFileSecurity*}
+- proto: CFTypeID FSFileSecurityGetTypeID(void)
+- proto: FSFileSecurityRef FSFileSecurityCreate(CFAllocatorRef alloc)
+- proto: FSFileSecurityRef FSFileSecurityRefCreateCopy(CFAllocatorRef alloc, FSFileSecurityRef fileSec)
+- proto: OSStatus FSFileSecurityGetOwnerUUID(FSFileSecurityRef fileSec, CFUUIDBytes *owner)
+- proto: OSStatus FSFileSecuritySetOwnerUUID(FSFileSecurityRef fileSec, const CFUUIDBytes *owner)
+- proto: OSStatus FSFileSecurityGetGroupUUID(FSFileSecurityRef fileSec, CFUUIDBytes *group)
+- proto: OSStatus FSFileSecuritySetGroupUUID(FSFileSecurityRef fileSec, const CFUUIDBytes *group)
+- proto: OSStatus FSFileSecurityCopyAccessControlList(FSFileSecurityRef fileSec, acl_t *accessControlList)
+- proto: OSStatus FSFileSecuritySetAccessControlList(FSFileSecurityRef fileSec, acl_t accessControlList)
+- proto: OSStatus FSFileSecurityGetOwner(FSFileSecurityRef fileSec, UInt32 *owner)
+- proto: OSStatus FSFileSecuritySetOwner(FSFileSecurityRef fileSec, UInt32 owner)
+- proto: OSStatus FSFileSecurityGetGroup(FSFileSecurityRef fileSec, UInt32 *group)
+- proto: OSStatus FSFileSecuritySetGroup(FSFileSecurityRef fileSec, UInt32 group)
+- proto: OSStatus FSFileSecurityGetMode(FSFileSecurityRef fileSec, UInt16 *mode)
+- proto: OSStatus FSFileSecuritySetMode(FSFileSecurityRef fileSec, UInt16 mode)

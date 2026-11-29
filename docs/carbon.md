@@ -1,0 +1,99 @@
+# The Carbon headers
+
+The Carbon interface of Mac OS X comes from the Toolbox of the classic
+Mac OS. This SDK makes its Carbon headers from definition files, not
+from Apple's headers. This page tells how.
+
+## Where the definitions come from
+
+The definitions are in `headers/carbon/FRAMEWORK/HEADER*.yaml`. Each
+header can have two files:
+
+- `HEADER.yaml` comes from the Toolbox definitions of clang-retro/mac-sdk
+  (`defs/*.yaml`). Those definitions come from Multiversal Interfaces
+  (MIT license, `LICENSES/COPYING.multiversal`).
+  `tools/import-carbon-defs.py` made these files one time. Then we
+  changed them by hand for Mac OS X. The git log has the changes.
+- `HEADER.own.yaml` holds the definitions that we wrote from the
+  published documentation of the interface (Apache-2.0 WITH
+  LLVM-exception). We do not copy text from Apple's headers.
+
+The import does these steps:
+
+1. It removes the items for the classic Mac OS only: low-memory globals,
+   trap dispatchers, verbatim text and the items for Executor.
+2. It removes the 68k data of each function: the traps, the registers
+   and the trap bits (a trap bit is not an argument).
+3. It keeps a function only if a framework exports it in a release from
+   10.0 to 10.5 (`exports/`).
+4. It removes the names that the Darwin headers of CarbonCore
+   (`MacTypes.h`, `MacErrors.h` and the others) declare.
+
+The import does not write over a file that is there. Remove a file to
+import it again.
+
+## The format
+
+The format is the format of the mac-sdk definitions. Each item is one
+of these:
+
+| Item | Result |
+| --- | --- |
+| `typedef: {name, type}` | `typedef type name;` |
+| `enum: {name?, values: [{name, value?}]}` | An enum. |
+| `struct: {name, members, size?, align?}` | A struct. `size` is the size in bytes. `align: power` gives the PowerPC alignment, else the alignment is mac68k. |
+| `union: {name, members, size?}` | A union. |
+| `define: {name, value}` | A macro. |
+| `function: {name, return, args: [{name, type}]}` | A function. |
+| `funptr: {name, return, args}` | A callback type. |
+
+The files that we write can also use these short forms:
+
+| Item | Result |
+| --- | --- |
+| `proto: "OSErr F(const FSRef *ref)"` | A function. |
+| `callback: "void XProcPtr(Handle h)"` | A callback type. |
+| `variable: "const CFStringRef kName"` | An exported variable. |
+| `include: "CoreFoundation/CFString.h"` | An include that the header needs. |
+
+## How the headers are made
+
+`tools/gen-carbon.py` makes the headers into
+`frameworks/UMBRELLA.framework/Frameworks/FRAMEWORK.framework/Headers`.
+`tools/install-headers.py` runs it as its last step. For each header,
+the script does these steps:
+
+1. It writes the include guard that Apple's header uses (`__FILES__`
+   for `Files.h`). Programs test these guards.
+2. It includes the headers that hold the names that the header uses.
+3. It declares each struct first. Then it writes the items, each after
+   the items that it needs.
+4. It changes the classic C types to the Mac OS X types: `int32_t` and
+   `LONGINT` become `SInt32`, `uint32_t` becomes `UInt32`, and so on. A
+   `long *` does not convert to an `int *`, so the 32-bit types must be
+   the `long` types of `MacTypes.h`.
+5. For a callback `XProcPtr`, it writes the UPP type `XUPP`. On Mac OS X
+   a UPP is the function pointer. If the framework exports `NewXUPP`,
+   `DisposeXUPP` and `InvokeXUPP`, the script declares them.
+6. It gives each function the availability macro of the first release
+   whose exports have it (`AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER`).
+
+The script stops with an error if no release exports a function of the
+definitions. This finds wrong names.
+
+The script also writes:
+
+- the umbrella header of each framework (`CarbonCore.h`), which
+  includes all of the headers of the framework;
+- a short header for each other header name of the framework in
+  Apple's SDK. It includes the umbrella header;
+- `tests/link/carbonsizes.c`, which checks the size of each struct
+  whose definition gives one.
+
+## Coverage
+
+The headers declare the documented interface of CarbonCore and most of
+OSServices. The names that the frameworks export but that the headers
+do not declare are mostly private. To see them:
+
+    CLANG=path/to/clang python3 tools/parity.py --missing CoreServices

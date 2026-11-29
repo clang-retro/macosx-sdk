@@ -1,0 +1,497 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/Power.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- callback: long SleepQProcPtr(long message, SleepQRecPtr qRecPtr)
+- struct:
+    name: SleepQRec
+    size: 12
+    members:
+    - name: sleepQLink
+      type: SleepQRec*
+    - name: sleepQType
+      type: INTEGER
+    - name: sleepQProc
+      type: SleepQUPP
+    - name: sleepQFlags
+      type: INTEGER
+- typedef:
+    name: SleepQRecPtr
+    type: SleepQRec*
+- enum:
+    values:
+    - name: sleepQType
+      value: 16
+    - name: noCalls
+      value: 1
+    - name: noRequest
+      value: 2
+    - name: slpQType
+      value: 16
+    - name: sleepRequest
+      value: 1
+    - name: sleepDemand
+      value: 2
+    - name: sleepWakeUp
+      value: 3
+    - name: sleepRevoke
+      value: 4
+    - name: sleepUnlock
+      value: 4
+    - name: sleepDeny
+      value: 5
+    - name: sleepNow
+      value: 6
+    - name: dozeDemand
+      value: 7
+    - name: dozeWakeUp
+      value: 8
+    - name: dozeRequest
+      value: 9
+    - name: enterStandby
+      value: 10
+    - name: enterRun
+      value: 11
+    - name: suspendRequest
+      value: 12
+    - name: suspendDemand
+      value: 13
+    - name: suspendRevoke
+      value: 14
+    - name: suspendWakeUp
+      value: 15
+    - name: getPowerLevel
+      value: 16
+    - name: setPowerLevel
+      value: 17
+    - name: deviceInitiatedWake
+      value: 18
+    - name: wakeToDoze
+      value: 19
+    - name: dozeToFullWakeUp
+      value: 20
+    - name: getPowerInfo
+      value: 21
+    - name: getWakeOnNetInfo
+      value: 22
+    - name: suspendWakeToDoze
+      value: 23
+    - name: enterIdle
+      value: 24
+    - name: exitIdle
+      value: 25
+- function:
+    name: AOn
+- function:
+    name: AOnIgnoreModem
+- function:
+    name: BOn
+- function:
+    name: AOff
+- function:
+    name: BOff
+- function:
+    name: GetCPUSpeed
+    return: int32_t
+- function:
+    name: IdleUpdate
+    return: int32_t
+- function:
+    name: EnableIdle
+- function:
+    name: DisableIdle
+- function:
+    name: SleepQInstall
+    args:
+    - name: qRecPtr
+      type: SleepQRecPtr
+- function:
+    name: SleepQRemove
+    args:
+    - name: qRecPtr
+      type: SleepQRecPtr
+- function:
+    name: BatteryStatus
+    return: OSErr
+    args:
+    - name: status
+      type: Byte*
+    - name: power
+      type: Byte*
+- function:
+    name: ModemStatus
+    return: OSErr
+    args:
+    - name: status
+      type: Byte*
+- function:
+    name: GetWUTime
+    return: OSErr
+    args:
+    - name: wTime
+      type: int32_t*
+    - name: wFlag
+      type: Byte*
+- function:
+    name: SetWUTime
+    return: OSErr
+    args:
+    - name: wTime
+      type: int32_t
+- function:
+    name: DisableWUTime
+    return: OSErr
+- struct:
+    name: BatteryInfo
+    size: 4
+    members:
+    - name: flags
+      type: UInt8
+    - name: warningLevel
+      type: UInt8
+    - name: reserved
+      type: UInt8
+    - name: batteryLevel
+      type: UInt8
+- struct:
+    name: BatteryTimeRec
+    size: 16
+    members:
+    - name: expectedBatteryTime
+      type: UInt32
+    - name: minimumBatteryTime
+      type: UInt32
+    - name: maximumBatteryTime
+      type: UInt32
+    - name: timeUntilCharged
+      type: UInt32
+- struct:
+    name: WakeupTime
+    size: 6
+    members:
+    - name: wakeTime
+      type: UInt32
+    - name: wakeEnabled
+      type: Boolean
+    - name: filler
+      type: SInt8
+- struct:
+    name: StartupTime
+    size: 6
+    members:
+    - name: startTime
+      type: UInt32
+    - name: startEnabled
+      type: Boolean
+    - name: filler
+      type: SInt8
+- struct:
+    name: ActivityInfo
+    size: 6
+    members:
+    - name: ActivityType
+      type: SInt16
+    - name: ActivityTime
+      type: UInt32
+- typedef:
+    name: SoundMixerByte
+    type: SInt8
+- funptr:
+    name: HDSpindownProcPtr
+    args:
+    - name: theElement
+      type: HDQueueElement*
+- struct:
+    name: HDQueueElement
+    size: 16
+    members:
+    - name: hdQLink
+      type: HDQueueElement*
+    - name: hdQType
+      type: SInt16
+    - name: hdFlags
+      type: SInt16
+    - name: hdProc
+      type: HDSpindownUPP
+    - name: hdUser
+      type: SInt32
+- funptr:
+    name: PMgrStateChangeProcPtr
+    args:
+    - name: theElement
+      type: PMgrQueueElement*
+    - name: stateBits
+      type: SInt32
+- struct:
+    name: PMgrQueueElement
+    size: 20
+    members:
+    - name: pmQLink
+      type: PMgrQueueElement*
+    - name: pmQType
+      type: SInt16
+    - name: pmFlags
+      type: SInt16
+    - name: pmNotifyBits
+      type: SInt32
+    - name: pmProc
+      type: PMgrStateChangeUPP
+    - name: pmUser
+      type: SInt32
+- enum:
+    values:
+    - name: hasWakeupTimer
+      value: 0
+    - name: hasSharedModemPort
+      value: 1
+    - name: hasProcessorCycling
+      value: 2
+    - name: mustProcessorCycle
+      value: 3
+    - name: hasReducedSpeed
+      value: 4
+    - name: dynamicSpeedChange
+      value: 5
+    - name: hasSCSIDiskMode
+      value: 6
+    - name: canGetBatteryTime
+      value: 7
+    - name: canWakeupOnRing
+      value: 8
+    - name: hasDimmingSupport
+      value: 9
+    - name: hasStartupTimer
+      value: 10
+    - name: hasChargeNotification
+      value: 11
+    - name: hasDimSuspendSupport
+      value: 12
+    - name: hasWakeOnNetActivity
+      value: 13
+    - name: hasWakeOnLid
+      value: 14
+    - name: canPowerOffPCIGraphicsCard
+      value: 15
+    - name: hasDeepSleep
+      value: 16
+    - name: OverallAct
+      value: 0
+    - name: UsrActivity
+      value: 1
+    - name: NetActivity
+      value: 2
+    - name: HDActivity
+      value: 3
+    - name: kHDQueuePostBit
+      value: 0
+    - name: kHDQueuePostMask
+      value: 1
+    - name: batteryInstalled
+      value: 7
+    - name: batteryCharging
+      value: 6
+    - name: chargerConnected
+      value: 5
+- function:
+    name: PMSelectorCount
+    return: INTEGER
+- function:
+    name: PMFeatures
+    return: UInt32
+- function:
+    name: GetSleepTimeout
+    return: UInt8
+- function:
+    name: GetHardDiskTimeout
+    return: UInt8
+- function:
+    name: HardDiskPowered
+    return: Boolean
+- function:
+    name: SpinDownHardDisk
+- function:
+    name: IsSpindownDisabled
+    return: Boolean
+- function:
+    name: HardDiskQInstall
+    return: OSErr
+    args:
+    - name: theElement
+      type: HDQueueElement*
+- function:
+    name: HardDiskQRemove
+    return: OSErr
+    args:
+    - name: theElement
+      type: HDQueueElement*
+- function:
+    name: GetIntModemInfo
+    return: UInt32
+- function:
+    name: MaximumProcessorSpeed
+    return: INTEGER
+- function:
+    name: CurrentProcessorSpeed
+    return: INTEGER
+- function:
+    name: FullProcessorSpeed
+    return: Boolean
+- function:
+    name: GetSCSIDiskModeAddress
+    return: INTEGER
+- function:
+    name: GetWakeupTimer
+    args:
+    - name: theTime
+      type: WakeupTime*
+- function:
+    name: SetWakeupTimer
+    args:
+    - name: theTime
+      type: WakeupTime*
+- function:
+    name: IsProcessorCyclingEnabled
+    return: Boolean
+- function:
+    name: BatteryCount
+    return: INTEGER
+- function:
+    name: GetDimmingTimeout
+    return: UInt8
+- function:
+    name: IsDimmingControlDisabled
+    return: Boolean
+- function:
+    name: IsAutoSlpControlDisabled
+    return: Boolean
+- function:
+    name: PMgrStateQInstall
+    return: OSErr
+    args:
+    - name: theElement
+      type: PMgrQueueElement*
+- function:
+    name: PMgrStateQRemove
+    return: OSErr
+    args:
+    - name: theElement
+      type: PMgrQueueElement*
+- function:
+    name: DelaySystemIdle
+    return: OSErr
+- function:
+    name: GetStartupTimer
+    return: OSErr
+    args:
+    - name: theTime
+      type: StartupTime*
+- function:
+    name: SetStartupTimer
+    return: OSErr
+    args:
+    - name: theTime
+      type: StartupTime*
+- function:
+    name: GetLastActivity
+    return: OSErr
+    args:
+    - name: theActivity
+      type: ActivityInfo*
+- function:
+    name: GetSoundMixerState
+    return: OSErr
+    args:
+    - name: theSoundMixerByte
+      type: SoundMixerByte*
+- function:
+    name: SetSoundMixerState
+    return: OSErr
+    args:
+    - name: theSoundMixerByte
+      type: SoundMixerByte*
+- function:
+    name: GetDimSuspendState
+    return: Boolean
+- function:
+    name: SetSleepTimeout
+    args:
+    - name: timeout
+      type: UInt8
+- function:
+    name: SetHardDiskTimeout
+    args:
+    - name: timeout
+      type: UInt8
+- function:
+    name: SetSpindownDisable
+    args:
+    - name: setDisable
+      type: Boolean
+- function:
+    name: AutoSleepControl
+    args:
+    - name: enableSleep
+      type: Boolean
+- function:
+    name: SetIntModemState
+    args:
+    - name: theState
+      type: INTEGER
+- function:
+    name: SetProcessorSpeed
+    return: Boolean
+    args:
+    - name: fullSpeed
+      type: Boolean
+- function:
+    name: SetSCSIDiskModeAddress
+    args:
+    - name: scsiAddress
+      type: INTEGER
+- function:
+    name: EnableProcessorCycling
+    args:
+    - name: enable
+      type: Boolean
+- function:
+    name: SetDimmingTimeout
+    args:
+    - name: timeout
+      type: UInt8
+- function:
+    name: DimmingControl
+    args:
+    - name: enableSleep
+      type: Boolean
+- function:
+    name: UpdateSystemActivity
+    return: OSErr
+    args:
+    - name: activity
+      type: UInt8
+- function:
+    name: SetDimSuspendState
+    args:
+    - name: dimSuspendState
+      type: Boolean
+- function:
+    name: GetScaledBatteryInfo
+    args:
+    - name: whichBattery
+      type: INTEGER
+    - name: theInfo
+      type: BatteryInfo*
+- function:
+    name: GetBatteryVoltage
+    return: Fixed
+    args:
+    - name: whichBattery
+      type: INTEGER
+- function:
+    name: GetBatteryTimes
+    args:
+    - name: whichBattery
+      type: INTEGER
+    - name: theTimes
+      type: BatteryTimeRec*

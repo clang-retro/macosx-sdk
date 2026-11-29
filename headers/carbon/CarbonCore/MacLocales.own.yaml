@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: LocaleRef, type: struct OpaqueLocaleRef*}
+- typedef: {name: LocalePartMask, type: UInt32}
+- enum:
+    values:
+    - {name: kLocaleLanguageMask, value: 1 << 0}
+    - {name: kLocaleLanguageVariantMask, value: 1 << 1}
+    - {name: kLocaleScriptMask, value: 1 << 2}
+    - {name: kLocaleScriptVariantMask, value: 1 << 3}
+    - {name: kLocaleRegionMask, value: 1 << 4}
+    - {name: kLocaleRegionVariantMask, value: 1 << 5}
+    - {name: kLocaleAllPartsMask, value: 0x0000003F}
+- typedef: {name: LocaleOperationClass, type: FourCharCode}
+- typedef: {name: LocaleOperationVariant, type: FourCharCode}
+- struct:
+    name: LocaleAndVariant
+    members:
+    - {name: locale, type: LocaleRef}
+    - {name: opVariant, type: LocaleOperationVariant}
+- typedef: {name: LocaleNameMask, type: UInt32}
+- enum:
+    values:
+    - {name: kLocaleNameMask, value: 1 << 0}
+    - {name: kLocaleOperationVariantNameMask, value: 1 << 1}
+    - {name: kLocaleAndVariantNameMask, value: 0x00000003}
+- proto: OSStatus LocaleRefFromLangOrRegionCode(LangCode lang, RegionCode region, LocaleRef *locale)
+- proto: OSStatus LocaleRefFromLocaleString(const char localeString[], LocaleRef *locale)
+- proto: OSStatus LocaleRefGetPartString(LocaleRef locale, LocalePartMask partMask, ByteCount maxStringLen, char partString[])
+- proto: OSStatus LocaleStringToLangAndRegionCodes(const char localeString[], LangCode *lang, RegionCode *region)
+- proto: OSStatus LocaleOperationCountLocales(LocaleOperationClass opClass, ItemCount *localeCount)
+- proto: OSStatus LocaleOperationGetLocales(LocaleOperationClass opClass, ItemCount maxLocaleCount, ItemCount *actualLocaleCount, LocaleAndVariant localeVariantList[])
+- proto: OSStatus LocaleGetName(LocaleRef locale, LocaleOperationVariant opVariant, LocaleNameMask nameMask, LocaleRef displayLocale, UniCharCount maxNameLen, UniCharCount *actualNameLen, UniChar displayName[])
+- proto: OSStatus LocaleCountNames(LocaleRef locale, LocaleOperationVariant opVariant, LocaleNameMask nameMask, ItemCount *nameCount)
+- proto: OSStatus LocaleGetIndName(LocaleRef locale, LocaleOperationVariant opVariant, LocaleNameMask nameMask, ItemCount nameIndex, UniCharCount maxNameLen, UniCharCount *actualNameLen, UniChar displayName[], LocaleRef *displayLocale)
+- proto: OSStatus LocaleGetRegionLanguageName(RegionCode region, Str255 languageName)
+- proto: OSStatus LocaleOperationGetName(LocaleOperationClass opClass, LocaleRef displayLocale, UniCharCount maxNameLen, UniCharCount *actualNameLen, UniChar displayName[])
+- proto: OSStatus LocaleOperationCountNames(LocaleOperationClass opClass, ItemCount *nameCount)
+- proto: OSStatus LocaleOperationGetIndName(LocaleOperationClass opClass, ItemCount nameIndex, UniCharCount maxNameLen, UniCharCount *actualNameLen, UniChar displayName[], LocaleRef *displayLocale)

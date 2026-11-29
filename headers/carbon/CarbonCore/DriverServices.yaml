@@ -1,0 +1,388 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/DriverServices.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- struct:
+    name: OpaqueRef
+- typedef:
+    name: KernelID
+    type: OpaqueRef*
+- typedef:
+    name: AddressSpaceID
+    type: KernelID
+- enum:
+    values:
+    - name: kCurrentAddressSpaceID
+      value: 0
+- typedef:
+    name: ExecutionLevel
+    type: UInt32
+- enum:
+    values:
+    - name: kTaskLevel
+      value: 0
+    - name: kSecondaryInterruptLevel
+      value: 5
+    - name: kHardwareInterruptLevel
+      value: 6
+- enum:
+    values:
+    - name: durationMicrosecond
+      value: -1
+    - name: durationMillisecond
+      value: 1
+    - name: durationSecond
+      value: 1000
+    - name: durationMinute
+      value: 1000 * 60
+    - name: durationHour
+      value: 1000 * 60 * 60
+    - name: durationDay
+      value: 1000 * 60 * 60 * 24
+    - name: durationForever
+      value: 2147483647
+    - name: durationImmediate
+      value: 0
+- struct:
+    name: Nanoseconds
+    align: power
+    members:
+    - name: hi
+      type: UInt32
+    - name: lo
+      type: UInt32
+    size: 8
+- function:
+    name: UpTime
+    return: AbsoluteTime
+- function:
+    name: AbsoluteDeltaToDuration
+    return: Duration
+    args:
+    - name: leftAbsoluteTime
+      type: AbsoluteTime
+    - name: rightAbsoluteTime
+      type: AbsoluteTime
+- function:
+    name: DurationToAbsolute
+    return: AbsoluteTime
+    args:
+    - name: duration
+      type: Duration
+- function:
+    name: AddDurationToAbsolute
+    return: AbsoluteTime
+    args:
+    - name: duration
+      type: Duration
+    - name: absoluteTime
+      type: AbsoluteTime
+- typedef:
+    name: TimerID
+    type: KernelID
+- funptr:
+    name: SecondaryInterruptHandler2
+    return: OSStatus
+    args:
+    - name: p1
+      type: void*
+    - name: p2
+      type: void*
+    callconv: C
+- typedef:
+    name: InterruptSetID
+    type: KernelID
+- typedef:
+    name: InterruptMemberNumber
+    type: SInt32
+- struct:
+    name: InterruptSetMember
+    align: power
+    members:
+    - name: setID
+      type: InterruptSetID
+    - name: member
+      type: InterruptMemberNumber
+    size: 8
+- enum:
+    values:
+    - name: kReturnToParentWhenComplete
+      value: 1
+    - name: kReturnToParentWhenNotComplete
+      value: 2
+- enum:
+    values:
+    - name: kISTChipInterruptSource
+      value: 0
+    - name: kISTOutputDMAInterruptSource
+      value: 1
+    - name: kISTInputDMAInterruptSource
+      value: 2
+    - name: kISTPropertyMemberCount
+      value: 3
+- typedef:
+    name: ISTProperty
+    type: InterruptSetMember[kISTPropertyMemberCount]
+- define:
+    name: kISTPropertyName
+    value: '"driver-ist"'
+- typedef:
+    name: InterruptReturnValue
+    type: SInt32
+- enum:
+    values:
+    - name: kFirstMemberNumber
+      value: 1
+    - name: kIsrIsComplete
+      value: 0
+    - name: kIsrIsNotComplete
+      value: -1
+    - name: kMemberNumberParent
+      value: -2
+- typedef:
+    name: InterruptSourceState
+    type: Boolean
+- enum:
+    values:
+    - name: kSourceWasEnabled
+      value: 1
+    - name: kSourceWasDisabled
+      value: 0
+- funptr:
+    name: InterruptHandler
+    return: InterruptMemberNumber
+    args:
+    - name: ISTmember
+      type: InterruptSetMember
+    - name: refCon
+      type: void*
+    - name: theIntCount
+      type: UInt32
+    callconv: C
+- funptr:
+    name: InterruptEnabler
+    args:
+    - name: ISTmember
+      type: InterruptSetMember
+    - name: refCon
+      type: void*
+    callconv: C
+- funptr:
+    name: InterruptDisabler
+    return: InterruptSourceState
+    args:
+    - name: ISTmember
+      type: InterruptSetMember
+    - name: refCon
+      type: void*
+    callconv: C
+- struct:
+    name: AddressRange
+    align: power
+    members:
+    - name: base
+      type: void*
+    - name: length
+      type: ByteCount
+    size: 8
+- typedef:
+    name: AddressRangeTablePtr
+    type: AddressRange*
+- struct:
+    name: MultipleAddressRange
+    align: power
+    members:
+    - name: entryCount
+      type: ItemCount
+    - name: rangeTable
+      type: AddressRangeTablePtr
+    size: 8
+- typedef:
+    name: LogicalMappingTablePtr
+    type: LogicalAddress*
+- typedef:
+    name: PhysicalMappingTablePtr
+    type: PhysicalAddress*
+- typedef:
+    name: IOPreparationID
+    type: KernelID
+- typedef:
+    name: IOPreparationOptions
+    type: OptionBits
+- enum:
+    values:
+    - name: kIOMultipleRanges
+      value: 1
+    - name: kIOLogicalRanges
+      value: 2
+    - name: kIOMinimalLogicalMapping
+      value: 4
+    - name: kIOShareMappingTables
+      value: 8
+    - name: kIOIsInput
+      value: 16
+    - name: kIOIsOutput
+      value: 32
+    - name: kIOCoherentDataPath
+      value: 64
+    - name: kIOClientIsUserMode
+      value: 128
+- typedef:
+    name: IOPreparationState
+    type: OptionBits
+- enum:
+    values:
+    - name: kIOStateDone
+      value: 1
+- struct:
+    name: IOPreparationTable
+    align: power
+    members:
+    - name: options
+      type: IOPreparationOptions
+    - name: state
+      type: IOPreparationState
+    - name: preparationID
+      type: IOPreparationID
+    - name: addressSpace
+      type: AddressSpaceID
+    - name: granularity
+      type: ByteCount
+    - name: firstPrepared
+      type: ByteCount
+    - name: lengthPrepared
+      type: ByteCount
+    - name: mappingEntryCount
+      type: ItemCount
+    - name: logicalMapping
+      type: LogicalMappingTablePtr
+    - name: physicalMapping
+      type: PhysicalMappingTablePtr
+    - name: rangeInfo
+      union:
+      - name: range
+        type: AddressRange
+      - name: multipleRanges
+        type: MultipleAddressRange
+    size: 48
+- typedef:
+    name: IOCheckpointOptions
+    type: OptionBits
+- enum:
+    values:
+    - name: kNextIOIsInput
+      value: 1
+    - name: kNextIOIsOutput
+      value: 2
+    - name: kMoreIOTransfers
+      value: 4
+- typedef:
+    name: DriverDescVersion
+    type: UInt32
+- enum:
+    values:
+    - name: kTheDescriptionSignature
+      value: '''mtej'''
+    - name: kInitialDriverDescriptor
+      value: 0
+- struct:
+    name: DriverType
+    align: power
+    members:
+    - name: nameInfoStr
+      type: Str31
+    - name: version
+      type: NumVersion
+    size: 36
+- typedef:
+    name: DriverTypePtr
+    type: DriverType*
+- typedef:
+    name: RuntimeOptions
+    type: OptionBits
+- enum:
+    values:
+    - name: kDriverIsLoadedUponDiscovery
+      value: 1
+    - name: kDriverIsOpenedUponLoad
+      value: 2
+    - name: kDriverIsUnderExpertControl
+      value: 4
+    - name: kDriverIsConcurrent
+      value: 8
+    - name: kDriverQueuesIOPB
+      value: 16
+- struct:
+    name: DriverOSRuntime
+    align: power
+    members:
+    - name: driverRuntime
+      type: RuntimeOptions
+    - name: driverName
+      type: Str31
+    - name: driverDescReserved
+      type: UInt32[8]
+    size: 68
+- typedef:
+    name: DriverOSRuntimePtr
+    type: DriverOSRuntime*
+- struct:
+    name: DriverServiceInfo
+    align: power
+    members:
+    - name: serviceCategory
+      type: OSType
+    - name: serviceType
+      type: OSType
+    - name: serviceVersion
+      type: NumVersion
+    size: 12
+- typedef:
+    name: DriverServiceInfoPtr
+    type: DriverServiceInfo*
+- enum:
+    values:
+    - name: kServiceCategoryDisplay
+      value: '''disp'''
+    - name: kServiceCategoryOpentransport
+      value: '''otan'''
+    - name: kServiceCategoryBlockstorage
+      value: '''blok'''
+    - name: kServiceCategorySCSISim
+      value: '''scsi'''
+    - name: kServiceCategoryNdrvDriver
+      value: '''ndrv'''
+- typedef:
+    name: ServiceCount
+    type: UInt32
+- struct:
+    name: DriverOSService
+    align: power
+    members:
+    - name: nServices
+      type: ServiceCount
+    - name: service
+      type: DriverServiceInfo[1]
+    size: 16
+- typedef:
+    name: DriverOSServicePtr
+    type: DriverOSService*
+- struct:
+    name: DriverDescription
+    align: power
+    members:
+    - name: driverDescSignature
+      type: OSType
+    - name: driverDescVersion
+      type: DriverDescVersion
+    - name: driverType
+      type: DriverType
+    - name: driverOSRuntimeInfo
+      type: DriverOSRuntime
+    - name: driverServices
+      type: DriverOSService
+    size: 128
+- typedef:
+    name: DriverDescriptionPtr
+    type: DriverDescription*

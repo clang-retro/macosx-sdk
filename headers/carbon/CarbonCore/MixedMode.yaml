@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/MixedMode.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- typedef:
+    name: ISAType
+    type: uint8_t
+- typedef:
+    name: CallingConventionType
+    type: uint16_t
+- typedef:
+    name: ProcInfoType
+    type: uint32_t
+- typedef:
+    name: RegisterSelectorType
+    type: uint16_t
+- typedef:
+    name: RoutineFlagsType
+    type: uint16_t
+- enum:
+    values:
+    - name: kM68kISA
+      value: 0
+    - name: kPowerPCISA
+      value: 1
+- enum:
+    values:
+    - name: kPascalStackBased
+    - name: kCStackBased
+    - name: kRegisterBased
+    - name: kThinkCStackBased
+      value: 5
+    - name: kD0DispatchedPascalStackBased
+      value: 8
+    - name: kD0DispatchedCStackBased
+      value: 9
+    - name: kD1DispatchedPascalStackBased
+      value: 12
+    - name: kStackDispatchedPascalStackBased
+      value: 14
+    - name: kSpecialCase
+- struct:
+    name: PPCProcDescriptor
+    members:
+    - name: code
+      type: uint32_t
+    - name: rtoc
+      type: uint32_t
+- typedef:
+    name: RDFlagsType
+    type: uint8_t
+- struct:
+    name: RoutineRecord
+    members:
+    - name: procInfo
+      type: ProcInfoType
+    - name: reserved1
+      type: uint8_t
+    - name: ISA
+      type: ISAType
+    - name: routineFlags
+      type: RoutineFlagsType
+    - name: procDescriptor
+      type: ProcPtr
+    - name: reserved2
+      type: uint32_t
+    - name: selector
+      type: uint32_t
+    size: 20
+- enum:
+    values:
+    - name: MIXED_MODE_TRAP
+      value: 43774
+- enum:
+    values:
+    - name: kRoutineDescriptorVersion
+      value: 7
+- enum:
+    values:
+    - name: kSelectorsAreNotIndexable
+      value: 0
+- enum:
+    values:
+    - name: kNoByteCode
+    - name: kOneByteCode
+    - name: kTwoByteCode
+    - name: kFourByteCode
+- enum:
+    values:
+    - name: kCallingConventionWidth
+      value: 4
+- enum:
+    values:
+    - name: kStackParameterPhase
+      value: 6
+- enum:
+    values:
+    - name: kStackParameterWidth
+      value: 2
+- enum:
+    values:
+    - name: kResultSizeWidth
+      value: 2
+- enum:
+    values:
+    - name: kRegisterD0
+      value: 0
+    - name: kRegisterD1
+    - name: kRegisterD2
+    - name: kRegisterD3
+    - name: kRegisterA0
+    - name: kRegisterA1
+    - name: kRegisterA2
+    - name: kRegisterA3
+    - name: kRegisterD4
+    - name: kRegisterD5
+    - name: kRegisterD6
+    - name: kREgisterD7
+    - name: kRegisterA4
+    - name: kRegisterA5
+    - name: kRegisterA6
+    - name: kCCRegisterCBit
+      value: 16
+    - name: kCCRegisterVBit
+    - name: kCCRegisterZBit
+    - name: kCCRegisterNBit
+    - name: kCCRegisterXBit

@@ -20,6 +20,7 @@ Source License or BSD license in each file (see
 - [The stub libraries](stubs.md)
 - [The start files](crt.md)
 - [The headers](headers.md)
+- [The Carbon headers](carbon.md)
 - [Tests](tests.md)
 - [Parity with the 10.4u SDK](parity.md)
 

@@ -1,0 +1,385 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/ResourceMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: resSysHeap
+      value: 64
+    - name: resPurgeable
+      value: 32
+    - name: resLocked
+      value: 16
+    - name: resProtected
+      value: 8
+    - name: resPreload
+      value: 4
+    - name: resChanged
+      value: 2
+- enum:
+    values:
+    - name: resCompressed
+      value: 1
+- enum:
+    values:
+    - name: mapReadOnly
+      value: 128
+    - name: mapCompact
+      value: 64
+    - name: mapChanged
+      value: 32
+- function:
+    name: SetResLoad
+    args:
+    - name: load
+      type: Boolean
+- function:
+    name: CountResources
+    return: INTEGER
+    args:
+    - name: typ
+      type: ResType
+- function:
+    name: Count1Resources
+    return: INTEGER
+    args:
+    - name: typ
+      type: ResType
+- function:
+    name: GetIndResource
+    return: Handle
+    args:
+    - name: typ
+      type: ResType
+    - name: indx
+      type: INTEGER
+- function:
+    name: Get1IndResource
+    return: Handle
+    args:
+    - name: typ
+      type: ResType
+    - name: i
+      type: INTEGER
+- function:
+    name: GetResource
+    return: Handle
+    args:
+    - name: typ
+      type: ResType
+    - name: id
+      type: INTEGER
+- function:
+    name: Get1Resource
+    return: Handle
+    args:
+    - name: typ
+      type: ResType
+    - name: id
+      type: INTEGER
+- function:
+    name: GetNamedResource
+    return: Handle
+    args:
+    - name: typ
+      type: ResType
+    - name: nam
+      type: ConstStringPtr
+- function:
+    name: Get1NamedResource
+    return: Handle
+    args:
+    - name: typ
+      type: ResType
+    - name: s
+      type: ConstStringPtr
+- function:
+    name: LoadResource
+    args:
+    - name: res
+      type: Handle
+- function:
+    name: ReleaseResource
+    args:
+    - name: res
+      type: Handle
+- function:
+    name: DetachResource
+    args:
+    - name: res
+      type: Handle
+- function:
+    name: UniqueID
+    return: INTEGER
+    args:
+    - name: typ
+      type: ResType
+- function:
+    name: Unique1ID
+    return: INTEGER
+    args:
+    - name: typ
+      type: ResType
+- function:
+    name: GetResInfo
+    args:
+    - name: res
+      type: Handle
+    - name: id1
+      type: INTEGER*
+    - name: typ
+      type: ResType*
+    - name: name
+      type: StringPtr
+- function:
+    name: GetResAttrs
+    return: INTEGER
+    args:
+    - name: res
+      type: Handle
+- function:
+    name: GetResourceSizeOnDisk
+    return: LONGINT
+    args:
+    - name: res
+      type: Handle
+- function:
+    name: CountTypes
+    return: INTEGER
+- function:
+    name: Count1Types
+    return: INTEGER
+- function:
+    name: GetIndType
+    args:
+    - name: typ
+      type: ResType*
+    - name: indx
+      type: INTEGER
+- function:
+    name: Get1IndType
+    args:
+    - name: typ
+      type: ResType*
+    - name: indx
+      type: INTEGER
+- function:
+    name: GetMaxResourceSize
+    return: LONGINT
+    args:
+    - name: h
+      type: Handle
+- function:
+    name: ResError
+    return: INTEGER
+- function:
+    name: GetResFileAttrs
+    return: INTEGER
+    args:
+    - name: rn
+      type: INTEGER
+- function:
+    name: SetResFileAttrs
+    args:
+    - name: rn
+      type: INTEGER
+    - name: attrs
+      type: INTEGER
+- function:
+    name: SetResInfo
+    args:
+    - name: res
+      type: Handle
+    - name: id
+      type: INTEGER
+    - name: name
+      type: ConstStringPtr
+- function:
+    name: SetResAttrs
+    args:
+    - name: res
+      type: Handle
+    - name: attrs
+      type: INTEGER
+- function:
+    name: ChangedResource
+    args:
+    - name: res
+      type: Handle
+- function:
+    name: AddResource
+    args:
+    - name: data
+      type: Handle
+    - name: typ
+      type: ResType
+    - name: id
+      type: INTEGER
+    - name: name
+      type: ConstStringPtr
+- function:
+    name: RemoveResource
+    args:
+    - name: res
+      type: Handle
+- function:
+    name: UpdateResFile
+    args:
+    - name: rn
+      type: INTEGER
+- function:
+    name: WriteResource
+    args:
+    - name: res
+      type: Handle
+- function:
+    name: SetResPurge
+    args:
+    - name: install
+      type: Boolean
+- function:
+    name: OpenRFPerm
+    return: INTEGER
+    args:
+    - name: fn
+      type: ConstStringPtr
+    - name: vref
+      type: INTEGER
+    - name: perm
+      type: Byte
+- function:
+    name: CloseResFile
+    args:
+    - name: rn
+      type: INTEGER
+- function:
+    name: CurResFile
+    return: INTEGER
+- function:
+    name: HomeResFile
+    return: INTEGER
+    args:
+    - name: res
+      type: Handle
+- function:
+    name: UseResFile
+    args:
+    - name: rn
+      type: INTEGER
+- function:
+    name: ReadPartialResource
+    args:
+    - name: resource
+      type: Handle
+    - name: offset
+      type: int32_t
+    - name: buffer
+      type: Ptr
+    - name: count
+      type: int32_t
+- function:
+    name: WritePartialResource
+    args:
+    - name: resource
+      type: Handle
+    - name: offset
+      type: int32_t
+    - name: buffer
+      type: Ptr
+    - name: count
+      type: int32_t
+- function:
+    name: SetResourceSize
+    args:
+    - name: resource
+      type: Handle
+    - name: size
+      type: int32_t
+- function:
+    name: GetNextFOND
+    return: Handle
+    args:
+    - name: fondHandle
+      type: Handle
+- function:
+    name: FSOpenResFile
+    return: INTEGER
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: permission
+      type: SInt8
+- function:
+    name: FSCreateResFile
+    args:
+    - name: parentRef
+      type: const FSRef*
+    - name: nameLength
+      type: UniCharCount
+    - name: name
+      type: const UniChar*
+    - name: whichInfo
+      type: FSCatalogInfoBitmap
+    - name: catalogInfo
+      type: const FSCatalogInfo*
+    - name: newRef
+      type: FSRef*
+    - name: newSpec
+      type: FSSpec*
+- function:
+    name: FSCreateResourceFile
+    return: OSErr
+    args:
+    - name: parentRef
+      type: const FSRef*
+    - name: nameLength
+      type: UniCharCount
+    - name: name
+      type: const UniChar*
+    - name: whichInfo
+      type: FSCatalogInfoBitmap
+    - name: catalogInfo
+      type: const FSCatalogInfo*
+    - name: forkNameLength
+      type: UniCharCount
+    - name: forkName
+      type: const UniChar*
+    - name: newRef
+      type: FSRef*
+    - name: newSpec
+      type: FSSpec*
+- function:
+    name: FSOpenResourceFile
+    return: OSErr
+    args:
+    - name: ref
+      type: const FSRef*
+    - name: forkNameLength
+      type: UniCharCount
+    - name: forkName
+      type: const UniChar*
+    - name: permissions
+      type: SInt8
+    - name: refNum
+      type: SInt16*
+- function:
+    name: FSpResourceFileAlreadyOpen
+    return: Boolean
+    args:
+    - name: resourceFile
+      type: const FSSpec*
+    - name: inChain
+      type: Boolean*
+    - name: refNum
+      type: SInt16*
+- function:
+    name: FSResourceFileAlreadyOpen
+    return: Boolean
+    args:
+    - name: resourceFileRef
+      type: const FSRef*
+    - name: inChain
+      type: Boolean*
+    - name: refNum
+      type: SInt16*

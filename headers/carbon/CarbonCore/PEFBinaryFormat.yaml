@@ -1,0 +1,211 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/PEFBinaryFormat.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: kPEFTag1
+      value: '''Joy!'''
+    - name: kPEFTag2
+      value: '''peff'''
+    - name: kPEFVersion
+      value: 1
+- enum:
+    values:
+    - name: kPEFProcessShare
+      value: 1
+    - name: kPEFGlobalShare
+      value: 4
+    - name: kPEFProtectedShare
+      value: 5
+- enum:
+    values:
+    - name: kPEFCodeSection
+      value: 0
+    - name: kPEFUnpackedDataSection
+    - name: kPEFPatternDataSection
+    - name: kPEFConstantSection
+    - name: kPEFLoaderSection
+    - name: kPEFDebugSection
+    - name: kPEFExecutableDataSection
+    - name: kPEFExceptionSection
+    - name: kPEFTracebackSection
+- enum:
+    values:
+    - name: kPEFCodeSymbol
+    - name: kPEFDataSymbol
+    - name: kPEFTVectorSymbol
+    - name: kPEFTOCSymbol
+    - name: kPEFGlueSymbol
+- enum:
+    values:
+    - name: kPEFWeakImportLibMask
+      value: 64
+    - name: kPEFInitLibBeforeMask
+      value: 128
+- struct:
+    name: PEFContainerHeader
+    members:
+    - name: tag1
+      type: OSType
+    - name: tag2
+      type: OSType
+    - name: architecture
+      type: OSType
+    - name: formatVersion
+      type: uint32_t
+    - name: dateTimeStamp
+      type: uint32_t
+    - name: oldDefVersion
+      type: uint32_t
+    - name: oldImpVersion
+      type: uint32_t
+    - name: currentVersion
+      type: uint32_t
+    - name: sectionCount
+      type: uint16_t
+    - name: instSectionCount
+      type: uint16_t
+    - name: reservedA
+      type: uint32_t
+    size: 40
+- enum:
+    values:
+    - name: kPEFFirstSectionHeaderOffset
+      value: sizeof(PEFContainerHeader)
+- struct:
+    name: PEFSectionHeader
+    members:
+    - name: nameOffset
+      type: int32_t
+    - name: defaultAddress
+      type: uint32_t
+    - name: totalLength
+      type: uint32_t
+    - name: unpackedLength
+      type: uint32_t
+    - name: containerLength
+      type: uint32_t
+    - name: containerOffset
+      type: uint32_t
+    - name: sectionKind
+      type: uint8_t
+    - name: shareKind
+      type: uint8_t
+    - name: alignment
+      type: uint8_t
+    - name: reservedA
+      type: uint8_t
+    size: 28
+- struct:
+    name: PEFLoaderInfoHeader
+    members:
+    - name: mainSection
+      type: int32_t
+    - name: mainOffset
+      type: uint32_t
+    - name: initSection
+      type: int32_t
+    - name: initOffset
+      type: uint32_t
+    - name: termSection
+      type: int32_t
+    - name: termOffset
+      type: uint32_t
+    - name: importedLibraryCount
+      type: uint32_t
+    - name: totalImportedSymbolCount
+      type: uint32_t
+    - name: relocSectionCount
+      type: uint32_t
+    - name: relocInstrOffset
+      type: uint32_t
+    - name: loaderStringsOffset
+      type: uint32_t
+    - name: exportHashOffset
+      type: uint32_t
+    - name: exportHashTablePower
+      type: uint32_t
+    - name: exportedSymbolCount
+      type: uint32_t
+    size: 56
+- struct:
+    name: PEFImportedLibrary
+    members:
+    - name: nameOffset
+      type: uint32_t
+    - name: oldImpVersion
+      type: uint32_t
+    - name: currentVersion
+      type: uint32_t
+    - name: importedSymbolCount
+      type: uint32_t
+    - name: firstImportedSymbol
+      type: uint32_t
+    - name: options
+      type: uint8_t
+    - name: reservedA
+      type: uint8_t
+    - name: reservedB
+      type: uint16_t
+    size: 24
+- struct:
+    name: PEFLoaderRelocationHeader
+    members:
+    - name: sectionIndex
+      type: uint16_t
+    - name: reservedA
+      type: uint16_t
+    - name: relocCount
+      type: uint32_t
+    - name: firstRelocOffset
+      type: uint32_t
+    size: 12
+- enum:
+    values:
+    - name: kExponentLimit
+      value: 16
+    - name: kAverageChainLimit
+      value: 10
+- enum:
+    values:
+    - name: kPEFHashLengthShift
+      value: 16
+    - name: kPEFHashValueMask
+      value: 65535
+- enum:
+    values:
+    - name: FIRST_INDEX_SHIFT
+      value: 0
+    - name: FIRST_INDEX_MASK
+      value: 262143
+    - name: CHAIN_COUNT_SHIFT
+      value: 18
+    - name: CHAIN_COUNT_MASK
+      value: 16383
+- struct:
+    name: PEFExportedSymbol
+    members:
+    - name: classAndName
+      type: uint32_t
+    - name: symbolValue
+      type: uint32_t
+    - name: sectionIndex
+      type: int16_t
+    size: 10
+- struct:
+    name: PEFImportedSymbol
+    members:
+    - name: classAndName
+      type: uint32_t
+- typedef:
+    name: PEFExportedSymbolKey
+    type: uint32_t
+- typedef:
+    name: PEFExportedSymbolHashSlot
+    type: uint32_t
+- enum:
+    values:
+    - name: NAME_MASK
+      value: 16777215

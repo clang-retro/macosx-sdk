@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CFString.h
+- struct:
+    name: TECInfo
+    members:
+    - {name: format, type: UInt16}
+    - {name: tecVersion, type: UInt16}
+    - {name: tecTextConverterFeatures, type: UInt32}
+    - {name: tecUnicodeConverterFeatures, type: UInt32}
+    - {name: tecTextCommonFeatures, type: UInt32}
+    - {name: tecTextEncodingsFolderName, type: Str31}
+    - {name: tecExtensionFileName, type: Str31}
+    - {name: tecLowestTEFileVersion, type: UInt16}
+    - {name: tecHighestTEFileVersion, type: UInt16}
+- typedef: {name: TECInfoPtr, type: TECInfo*}
+- typedef: {name: TECInfoHandle, type: TECInfoPtr*}
+- enum:
+    values:
+    - {name: kTECInfoCurrentFormat, value: 2}
+- typedef: {name: TECInternetNameUsageMask, type: UInt32}
+- enum:
+    values:
+    - {name: kTECInternetNameDefaultUsageMask, value: 0}
+    - {name: kTECInternetNameStrictUsageMask, value: 1}
+    - {name: kTECInternetNameTolerantUsageMask, value: 2}
+- enum:
+    values:
+    - {name: kTEC_MIBEnumDontCare, value: -1}
+- proto: OSStatus TECGetInfo(TECInfoHandle *tecInfo)
+- proto: OSStatus TECSetBasicOptions(TECObjectRef encodingConverter, OptionBits controlFlags)
+- proto: OSStatus TECCopyTextEncodingInternetNameAndMIB(TextEncoding textEncoding, TECInternetNameUsageMask usage, CFStringRef *encodingNamePtr, SInt32 *mibPtr)
+- proto: OSStatus TECGetTextEncodingFromInternetNameOrMIB(TextEncoding *textEncodingPtr, TECInternetNameUsageMask usage, CFStringRef encodingName, SInt32 mib)

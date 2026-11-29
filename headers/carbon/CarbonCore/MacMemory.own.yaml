@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- callback: void PurgeProcPtr(Handle blockToPurge)
+- proto: Boolean IsHeapValid(void)
+- proto: Boolean IsHandleValid(Handle h)
+- proto: Boolean IsPointerValid(Ptr p)
+- proto: Boolean CheckAllHeaps(void)
+- proto: long PurgeSpaceTotal(void)
+- proto: long PurgeSpaceContiguous(void)
+- proto: void MoreMasterPointers(UInt32 inCount)

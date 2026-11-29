@@ -1,0 +1,403 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/Keychain.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- typedef:
+    name: KCRef
+    type: struct OpaqueKCRef*
+- typedef:
+    name: KCItemRef
+    type: struct OpaqueKCItemRef*
+- typedef:
+    name: KCSearchRef
+    type: struct OpaqueKCSearchRef*
+- typedef:
+    name: KCStatus
+    type: UInt32
+- typedef:
+    name: KCItemClass
+    type: FourCharCode
+- typedef:
+    name: KCAttrType
+    type: FourCharCode
+- typedef:
+    name: KCProtocolType
+    type: FourCharCode
+- typedef:
+    name: KCAuthType
+    type: FourCharCode
+- struct:
+    name: KCAttribute
+    size: 12
+    members:
+    - name: tag
+      type: KCAttrType
+    - name: length
+      type: UInt32
+    - name: data
+      type: void*
+- struct:
+    name: KCAttributeList
+    size: 8
+    members:
+    - name: count
+      type: UInt32
+    - name: attr
+      type: KCAttribute*
+- enum:
+    values:
+    - name: kUnlockStateKCStatus
+      value: 1
+    - name: kRdPermKCStatus
+      value: 2
+    - name: kWrPermKCStatus
+      value: 4
+- enum:
+    values:
+    - name: kCertificateKCItemClass
+      value: '''cert'''
+    - name: kAppleSharePasswordKCItemClass
+      value: '''ashp'''
+    - name: kInternetPasswordKCItemClass
+      value: '''inet'''
+    - name: kGenericPasswordKCItemClass
+      value: '''genp'''
+- enum:
+    values:
+    - name: kClassKCItemAttr
+      value: '''clas'''
+    - name: kCreationDateKCItemAttr
+      value: '''cdat'''
+    - name: kModDateKCItemAttr
+      value: '''mdat'''
+    - name: kDescriptionKCItemAttr
+      value: '''desc'''
+    - name: kCommentKCItemAttr
+      value: '''icmt'''
+    - name: kCreatorKCItemAttr
+      value: '''crtr'''
+    - name: kTypeKCItemAttr
+      value: '''type'''
+    - name: kScriptCodeKCItemAttr
+      value: '''scrp'''
+    - name: kLabelKCItemAttr
+      value: '''labl'''
+    - name: kInvisibleKCItemAttr
+      value: '''invi'''
+    - name: kNegativeKCItemAttr
+      value: '''nega'''
+    - name: kCustomIconKCItemAttr
+      value: '''cusi'''
+    - name: kAccountKCItemAttr
+      value: '''acct'''
+    - name: kServiceKCItemAttr
+      value: '''svce'''
+    - name: kGenericKCItemAttr
+      value: '''gena'''
+    - name: kSecurityDomainKCItemAttr
+      value: '''sdmn'''
+    - name: kServerKCItemAttr
+      value: '''srvr'''
+    - name: kAuthTypeKCItemAttr
+      value: '''atyp'''
+    - name: kPortKCItemAttr
+      value: '''port'''
+    - name: kPathKCItemAttr
+      value: '''path'''
+    - name: kVolumeKCItemAttr
+      value: '''vlme'''
+    - name: kAddressKCItemAttr
+      value: '''addr'''
+    - name: kSignatureKCItemAttr
+      value: '''ssig'''
+    - name: kProtocolKCItemAttr
+      value: '''ptcl'''
+- enum:
+    values:
+    - name: kKCProtocolTypeFTP
+      value: '''ftp '''
+    - name: kKCProtocolTypeFTPAccount
+      value: '''ftpa'''
+    - name: kKCProtocolTypeHTTP
+      value: '''http'''
+    - name: kKCProtocolTypeIRC
+      value: '''irc '''
+    - name: kKCProtocolTypeNNTP
+      value: '''nntp'''
+    - name: kKCProtocolTypePOP3
+      value: '''pop3'''
+    - name: kKCProtocolTypeSMTP
+      value: '''smtp'''
+    - name: kKCProtocolTypeSOCKS
+      value: '''sox '''
+    - name: kKCProtocolTypeIMAP
+      value: '''imap'''
+    - name: kKCProtocolTypeLDAP
+      value: '''ldap'''
+    - name: kKCProtocolTypeAppleTalk
+      value: '''atlk'''
+    - name: kKCProtocolTypeAFP
+      value: '''afp '''
+    - name: kKCProtocolTypeTelnet
+      value: '''teln'''
+- enum:
+    values:
+    - name: kKCAuthTypeNTLM
+      value: '''ntlm'''
+    - name: kKCAuthTypeMSN
+      value: '''msna'''
+    - name: kKCAuthTypeDPA
+      value: '''dpaa'''
+    - name: kKCAuthTypeRPA
+      value: '''rpaa'''
+    - name: kKCAuthTypeHTTPDigest
+      value: '''httd'''
+    - name: kKCAuthTypeDefault
+      value: '''dflt'''
+- function:
+    name: KCGetKeychainManagerVersion
+    return: OSStatus
+    args:
+    - name: returnVers
+      type: UInt32*
+- function:
+    name: KCSetInteractionAllowed
+    return: OSStatus
+    args:
+    - name: state
+      type: Boolean
+- function:
+    name: KCIsInteractionAllowed
+    return: Boolean
+- function:
+    name: KCMakeKCRefFromFSSpec
+    return: OSStatus
+    args:
+    - name: keychainFSSpec
+      type: FSSpec*
+    - name: keychain
+      type: KCRef*
+- function:
+    name: KCMakeKCRefFromAlias
+    return: OSStatus
+    args:
+    - name: keychainAlias
+      type: AliasHandle
+    - name: keychain
+      type: KCRef*
+- function:
+    name: KCMakeAliasFromKCRef
+    return: OSStatus
+    args:
+    - name: keychain
+      type: KCRef
+    - name: keychainAlias
+      type: AliasHandle*
+- function:
+    name: KCReleaseKeychain
+    return: OSStatus
+    args:
+    - name: keychain
+      type: KCRef*
+- function:
+    name: KCGetDefaultKeychain
+    return: OSStatus
+    args:
+    - name: keychain
+      type: KCRef*
+- function:
+    name: KCSetDefaultKeychain
+    return: OSStatus
+    args:
+    - name: keychain
+      type: KCRef
+- function:
+    name: KCGetStatus
+    return: OSStatus
+    args:
+    - name: keychain
+      type: KCRef
+    - name: keychainStatus
+      type: UInt32*
+- function:
+    name: KCGetKeychain
+    return: OSStatus
+    args:
+    - name: item
+      type: KCItemRef
+    - name: keychain
+      type: KCRef*
+- function:
+    name: KCGetKeychainName
+    return: OSStatus
+    args:
+    - name: keychain
+      type: KCRef
+    - name: keychainName
+      type: StringPtr
+- function:
+    name: KCCountKeychains
+    return: UInt16
+- function:
+    name: KCGetIndKeychain
+    return: OSStatus
+    args:
+    - name: index
+      type: UInt16
+    - name: keychain
+      type: KCRef*
+- function:
+    name: KCLock
+    return: OSStatus
+    args:
+    - name: keychain
+      type: KCRef
+- function:
+    name: KCFindGenericPassword
+    return: OSStatus
+    args:
+    - name: serviceName
+      type: StringPtr
+    - name: accountName
+      type: StringPtr
+    - name: maxLength
+      type: UInt32
+    - name: passwordData
+      type: void*
+    - name: actualLength
+      type: UInt32*
+    - name: item
+      type: KCItemRef*
+- function:
+    name: KCFindInternetPassword
+    return: OSStatus
+    args:
+    - name: serverName
+      type: StringPtr
+    - name: securityDomain
+      type: StringPtr
+    - name: accountName
+      type: StringPtr
+    - name: port
+      type: UInt16
+    - name: protocol
+      type: OSType
+    - name: authType
+      type: OSType
+    - name: maxLength
+      type: UInt32
+    - name: passwordData
+      type: void*
+    - name: actualLength
+      type: UInt32*
+    - name: item
+      type: KCItemRef*
+- function:
+    name: KCNewItem
+    return: OSStatus
+    args:
+    - name: itemClass
+      type: KCItemClass
+    - name: itemCreator
+      type: OSType
+    - name: length
+      type: UInt32
+    - name: data
+      type: const void*
+    - name: item
+      type: KCItemRef*
+- function:
+    name: KCSetAttribute
+    return: OSStatus
+    args:
+    - name: item
+      type: KCItemRef
+    - name: attr
+      type: KCAttribute*
+- function:
+    name: KCGetAttribute
+    return: OSStatus
+    args:
+    - name: item
+      type: KCItemRef
+    - name: attr
+      type: KCAttribute*
+    - name: actualLength
+      type: UInt32*
+- function:
+    name: KCSetData
+    return: OSStatus
+    args:
+    - name: item
+      type: KCItemRef
+    - name: length
+      type: UInt32
+    - name: data
+      type: const void*
+- function:
+    name: KCGetData
+    return: OSStatus
+    args:
+    - name: item
+      type: KCItemRef
+    - name: maxLength
+      type: UInt32
+    - name: data
+      type: void*
+    - name: actualLength
+      type: UInt32*
+- function:
+    name: KCDeleteItem
+    return: OSStatus
+    args:
+    - name: item
+      type: KCItemRef
+- function:
+    name: KCUpdateItem
+    return: OSStatus
+    args:
+    - name: item
+      type: KCItemRef
+- function:
+    name: KCReleaseItem
+    return: OSStatus
+    args:
+    - name: item
+      type: KCItemRef*
+- function:
+    name: KCCopyItem
+    return: OSStatus
+    args:
+    - name: item
+      type: KCItemRef
+    - name: destKeychain
+      type: KCRef
+    - name: copy
+      type: KCItemRef*
+- function:
+    name: KCFindFirstItem
+    return: OSStatus
+    args:
+    - name: keychain
+      type: KCRef
+    - name: attrList
+      type: const KCAttributeList*
+    - name: search
+      type: KCSearchRef*
+    - name: item
+      type: KCItemRef*
+- function:
+    name: KCFindNextItem
+    return: OSStatus
+    args:
+    - name: search
+      type: KCSearchRef
+    - name: item
+      type: KCItemRef*
+- function:
+    name: KCReleaseSearch
+    return: OSStatus
+    args:
+    - name: search
+      type: KCSearchRef*

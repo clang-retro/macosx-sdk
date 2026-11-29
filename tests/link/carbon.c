@@ -1,0 +1,45 @@
+/*
+ * carbon.c: include the Carbon headers of Core Services (CarbonCore and
+ * OSServices) and call some of their functions, so that the program
+ * links against the stubs. It uses only functions of Mac OS X 10.0, so
+ * that it links for each release.
+ */
+#include <CoreServices/CoreServices.h>
+
+/* Do nothing; the program only needs a completion routine to make a UPP. */
+static void completion(ParmBlkPtr pb)
+{
+	(void)pb;
+}
+
+/* Return 0 when every call gives the expected result. */
+int main(void)
+{
+	SInt32 response = 0;
+	Handle h;
+	FSRef ref;
+	UInt8 path[1024];
+	Boolean isDir = false, equal = false;
+	SInt32 order = 0;
+	UniChar a[] = { 'a', 'b' }, b[] = { 'A', 'B' };
+	Nanoseconds ns;
+	IOCompletionUPP upp;
+
+	if (Gestalt(gestaltSystemVersion, &response) != noErr)
+		return 1;
+	h = NewHandle(16);
+	if (h == NULL || GetHandleSize(h) != 16)
+		return 2;
+	DisposeHandle(h);
+	if (FSPathMakeRef((const UInt8 *)"/", &ref, &isDir) != noErr || !isDir)
+		return 3;
+	if (FSRefMakePath(&ref, path, sizeof path) != noErr)
+		return 4;
+	UCCompareTextDefault(kUCCollateStandardOptions | kUCCollateCaseInsensitiveMask,
+	                     a, 2, b, 2, &equal, &order);
+	ns = AbsoluteToNanoseconds(UpTime());
+	(void)ns;
+	upp = NewIOCompletionUPP(completion);
+	DisposeIOCompletionUPP(upp);
+	return S64Compare(S64Add(S64Set(1), S64Set(2)), S64Set(3)) == 0 && equal ? 0 : 5;
+}

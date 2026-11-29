@@ -39,6 +39,8 @@ for release in "$@"; do
   for arch in $arches; do
     build "$arch" "$release" hello "$here/link/hello.c"
     build "$arch" "$release" objc "$here/link/objc.m" -framework Foundation -lobjc
+    build "$arch" "$release" carbon "$here/link/carbon.c" -framework CoreServices
+    build "$arch" "$release" carbonsizes "$here/link/carbonsizes.c" -framework CoreServices
     case $release in
     10.4|10.5)
       build "$arch" "$release" cocoa "$here/link/cocoa.m" -framework Cocoa -framework ApplicationServices \

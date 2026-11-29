@@ -1,0 +1,78 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/TimeMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- struct:
+    name: TMTask
+    members:
+    - name: qLink
+      type: QElemPtr
+    - name: qType
+      type: INTEGER
+    - name: tmAddr
+      type: TimerUPP
+    - name: tmCount
+      type: LONGINT
+    - name: tmWakeUp
+      type: LONGINT
+    - name: tmReserved
+      type: LONGINT
+    size: 22
+- typedef:
+    name: TMTaskPtr
+    type: TMTask*
+- callback: void TimerProcPtr(TMTaskPtr tmTaskPtr)
+- function:
+    name: InsTime
+    args:
+    - name: taskp
+      type: QElemPtr
+- function:
+    name: InsXTime
+    args:
+    - name: taskp
+      type: QElemPtr
+- function:
+    name: RmvTime
+    args:
+    - name: taskp
+      type: QElemPtr
+- function:
+    name: PrimeTime
+    args:
+    - name: taskp
+      type: QElemPtr
+    - name: count
+      type: LONGINT
+- function:
+    name: Microseconds
+    args:
+    - name: microTickCount
+      type: UnsignedWide*
+- function:
+    name: InstallTimeTask
+    return: OSErr
+    args:
+    - name: tmTaskPtr
+      type: QElemPtr
+- function:
+    name: InstallXTimeTask
+    return: OSErr
+    args:
+    - name: tmTaskPtr
+      type: QElemPtr
+- function:
+    name: PrimeTimeTask
+    return: OSErr
+    args:
+    - name: tmTaskPtr
+      type: QElemPtr
+    - name: count
+      type: int32_t
+- function:
+    name: RemoveTimeTask
+    return: OSErr
+    args:
+    - name: tmTaskPtr
+      type: QElemPtr

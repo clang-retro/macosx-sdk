@@ -20,6 +20,8 @@ The script does these steps:
   5. It copies the headers of this project (headers/own) into OUT.
   6. It applies the patches of headers/patches to OUT. Each patch adds
      a notice that tells the change and its date.
+  7. It makes the Carbon headers of headers/carbon with
+     tools/gen-carbon.py.
 
 A changed Darwin header starts with a notice that tells the change and
 its date, as the Apple Public Source License tells.
@@ -223,6 +225,8 @@ def main():
     p = apply_patches(out)
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
           " %d framework headers, %d own headers; applied %d patches" % (n, m, c, f, o, p))
+    subprocess.run([sys.executable, os.path.join(here, "gen-carbon.py"),
+                    os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")], check=True)
 
 
 if __name__ == "__main__":
