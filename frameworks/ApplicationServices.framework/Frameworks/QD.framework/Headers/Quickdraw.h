@@ -841,6 +841,87 @@ typedef struct OpaqueDialogPtr *DialogPtr;
 
 typedef DialogPtr DialogRef;
 
+typedef void (*QDOpcodeProcPtr)(const Rect *fromRect, const Rect *toRect, UInt16 opcode, SInt16 version);
+typedef QDOpcodeProcPtr QDOpcodeUPP;
+extern QDOpcodeUPP NewQDOpcodeUPP(QDOpcodeProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeQDOpcodeUPP(QDOpcodeUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeQDOpcodeUPP(const Rect *fromRect, const Rect *toRect, UInt16 opcode, SInt16 version, QDOpcodeUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSStatus (*QDStdGlyphsProcPtr)(void *dataStream, ByteCount size);
+typedef QDStdGlyphsProcPtr QDStdGlyphsUPP;
+extern QDStdGlyphsUPP NewQDStdGlyphsUPP(QDStdGlyphsProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeQDStdGlyphsUPP(QDStdGlyphsUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSStatus InvokeQDStdGlyphsUPP(void *dataStream, ByteCount size, QDStdGlyphsUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef SInt32 PrinterStatusOpcode;
+
+enum {
+    kPrinterFontStatus = 0,
+    kPrinterScalingStatus = 1,
+};
+
+typedef OSStatus (*QDPrinterStatusProcPtr)(PrinterStatusOpcode opcode, CGrafPtr currentPort, void *printerStatus);
+typedef QDPrinterStatusProcPtr QDPrinterStatusUPP;
+
+typedef void (*DragGrayRgnProcPtr)(void);
+typedef DragGrayRgnProcPtr DragGrayRgnUPP;
+extern DragGrayRgnUPP NewDragGrayRgnUPP(DragGrayRgnProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeDragGrayRgnUPP(DragGrayRgnUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeDragGrayRgnUPP(DragGrayRgnUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef Boolean (*ColorSearchProcPtr)(RGBColor *rgb, long *position);
+typedef ColorSearchProcPtr ColorSearchUPP;
+extern ColorSearchUPP NewColorSearchUPP(ColorSearchProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeColorSearchUPP(ColorSearchUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern Boolean InvokeColorSearchUPP(RGBColor *rgb, long *position, ColorSearchUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef Boolean (*ColorComplementProcPtr)(RGBColor *rgb);
+typedef ColorComplementProcPtr ColorComplementUPP;
+extern ColorComplementUPP NewColorComplementUPP(ColorComplementProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeColorComplementUPP(ColorComplementUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern Boolean InvokeColorComplementUPP(RGBColor *rgb, ColorComplementUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void QDSetPatternOrigin(Point origin) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void QDGetPatternOrigin(Point *origin) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus QDGetCursorData(CCrsrHandle crsr, PixMapHandle *cursorImage, Point *hotSpot) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern void QDDisplayWaitCursor(Boolean forceWaitCursor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus QDRegisterNamedPixMapCursor(PixMapHandle crsr, PixMapHandle mask, Point hotSpot, const char *name) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus QDUnregisterNamedPixMapCursur(const char *name) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus QDSetNamedPixMapCursor(const char *name) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern Boolean QDIsNamedPixMapCursorRegistered(const char *name) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus QDSetCursorScale(float scale) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus QDGetCursorScale(float *outScale) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern const char * QDGetCursorNameForSystemCursor(UInt32 cursorIndex) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern CGDirectDisplayID QDGetCGDirectDisplayID(GDHandle inGDevice) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern CGrafPtr CreateNewPortForCGDisplayID(UInt32 inCGDisplayID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+enum {
+    kQDUseDefaultTextRendering = 0,
+    kQDUseTrueTypeScalerGlyphs = (1 << 0),
+    kQDUseCGTextRendering = (1 << 1),
+    kQDUseCGTextMetrics = (1 << 2),
+    kQDSupportedFlags = kQDUseTrueTypeScalerGlyphs | kQDUseCGTextRendering | kQDUseCGTextMetrics,
+};
+#define kQDDontChangeFlags 0xFFFFFFFFU
+
+extern UInt32 SwapQDTextFlags(UInt32 newFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern UInt32 QDSwapTextFlags(UInt32 newFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern UInt32 QDSwapPortTextFlags(CGrafPtr port, UInt32 newFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
 typedef unsigned short SmallFract;
 
 enum {
@@ -998,8 +1079,11 @@ extern QDCommentUPP NewQDCommentUPP(QDCommentProcPtr userRoutine) AVAILABLE_MAC_
 extern void DisposeQDCommentUPP(QDCommentUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void InvokeQDCommentUPP(SInt16 kind, SInt16 size, Handle data, QDCommentUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-typedef SInt16 (*QDTexMeasProcPtr)(SInt16 bc, Ptr texta, Point *numer, Point *denom, FontInfo *info);
-typedef QDTexMeasProcPtr QDTexMeasUPP;
+typedef SInt16 (*QDTxMeasProcPtr)(SInt16 byteCount, const void *textAddr, Point *numer, Point *denom, FontInfo *info);
+typedef QDTxMeasProcPtr QDTxMeasUPP;
+extern QDTxMeasUPP NewQDTxMeasUPP(QDTxMeasProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeQDTxMeasUPP(QDTxMeasUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern SInt16 InvokeQDTxMeasUPP(SInt16 byteCount, const void *textAddr, Point *numer, Point *denom, FontInfo *info, QDTxMeasUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 typedef void (*QDGetPicProcPtr)(void *data, SInt16 bc);
 typedef QDGetPicProcPtr QDGetPicUPP;
@@ -1024,7 +1108,7 @@ struct QDProcs {
     QDRgnUPP rgnProc;
     QDBitsUPP bitsProc;
     QDCommentUPP commentProc;
-    QDTexMeasUPP txMeasProc;
+    QDTxMeasUPP txMeasProc;
     QDGetPicUPP getPicProc;
     QDPutPicUPP putPicProc;
 };
@@ -1107,16 +1191,16 @@ struct CQDProcs {
     QDRgnUPP rgnProc;
     QDBitsUPP bitsProc;
     QDCommentUPP commentProc;
-    QDTexMeasUPP txMeasProc;
+    QDTxMeasUPP txMeasProc;
     QDGetPicUPP getPicProc;
     QDPutPicUPP putPicProc;
-    Ptr opcodeProc;
-    Ptr newProc1Proc;
-    Ptr newProc2Proc;
-    Ptr newProc3Proc;
-    Ptr newProc4Proc;
-    Ptr newProc5Proc;
-    Ptr newProc6Proc;
+    QDOpcodeUPP opcodeProc;
+    UniversalProcPtr newProc1;
+    QDStdGlyphsUPP glyphsProc;
+    QDPrinterStatusUPP printerStatusProc;
+    UniversalProcPtr newProc4;
+    UniversalProcPtr newProc5;
+    UniversalProcPtr newProc6;
 };
 
 typedef PixMapExtension *PixMapExtPtr;

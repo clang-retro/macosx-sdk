@@ -81,7 +81,7 @@ FORWARD = {
     ],
     "HIServices": ["InternetConfig"],
     "QD": [
-        "FontSync", "PictUtils", "QDAvailability", "QDOffscreen", "QDPictToCGContext",
+        "PictUtils", "QDAvailability", "QDOffscreen", "QDPictToCGContext",
         "QuickdrawAPI", "QuickdrawText", "QuickdrawTypes",
     ],
     "ColorSync": ["CMCalibrator", "CMFloatBitmap", "CMMComponent", "CMPRComponent"],
