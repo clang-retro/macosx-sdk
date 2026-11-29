@@ -49,6 +49,9 @@ UMBRELLA = {
     "CommonPanels": "Carbon",
     "CarbonSound": "Carbon",
     "OpenScripting": "Carbon",
+    "Print": "Carbon",
+    "HTMLRendering": "Carbon",
+    "SpeechRecognition": "Carbon",
     "SecurityHI": "Carbon",
     "Help": "Carbon",
 }

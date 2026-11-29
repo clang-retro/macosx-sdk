@@ -282,6 +282,11 @@ Services and ApplicationServices first, as Apple's header does.
 - OpenScripting: the Open Scripting Architecture and AppleScript
   (`OSA.h`, `OSAComp.h`, `OSAGeneric.h`, `AppleScript.h`,
   `ASDebugging.h`).
+- Print: the print dialogs and the page and document functions
+  (`PMApplication.h`).
+- HTMLRendering: the HTML Rendering Library (`HTMLRendering.h`).
+- SpeechRecognition: the Speech Recognition Manager
+  (`SpeechRecognition.h`).
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
 the headers of HIToolbox can use them without a circular include. The

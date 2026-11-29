@@ -5,9 +5,10 @@
  * Carbon holds these frameworks of this SDK: HIToolbox (windows, menus,
  * controls, dialogs, events and the other parts of the human interface
  * toolbox), CarbonSound (the Sound Manager), OpenScripting (the Open
- * Scripting Architecture and AppleScript), NavigationServices (the
- * open and save dialogs), CommonPanels (the color picker, the font panel
- * and the NSL dialog), SecurityHI (the keychain and certificate dialogs
+ * Scripting Architecture and AppleScript), Print (the print dialogs),
+ * NavigationServices (the open and save dialogs), CommonPanels (the
+ * color picker, the font panel and the NSL dialog), HTMLRendering,
+ * SpeechRecognition, SecurityHI (the keychain and certificate dialogs
  * and URL Access) and Help (Apple Help). It
  * includes Core Services and ApplicationServices first, as Apple's
  * header does. Include this header, not the headers of a framework in
@@ -23,8 +24,11 @@
 #include <HIToolbox/HIToolbox.h>
 #include <CarbonSound/CarbonSound.h>
 #include <OpenScripting/OpenScripting.h>
+#include <Print/Print.h>
 #include <NavigationServices/NavigationServices.h>
 #include <CommonPanels/CommonPanels.h>
+#include <HTMLRendering/HTMLRendering.h>
+#include <SpeechRecognition/SpeechRecognition.h>
 #include <SecurityHI/SecurityHI.h>
 #include <Help/Help.h>
 

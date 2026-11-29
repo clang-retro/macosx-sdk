@@ -104,6 +104,11 @@ int main(void)
 		SysBeep(1);
 		if (OSADispose(NULL, kOSANullScript) == noErr)
 			events++;
+		if (SRIdle() == noErr)
+			events++;
+		if (PMSessionEndPage(NULL) == noErr)
+			events++;
+		HRScreenConfigurationChanged();
 		RGB2HSV(&rgb, &hsv);
 		if (AHGotoMainTOC(kAHApplicationHelpTOC) == noErr)
 			events++;

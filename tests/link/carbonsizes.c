@@ -457,5 +457,9 @@ CHECK(MatchRec, 10);
 #ifdef __URLACCESS__
 CHECK(URLCallbackInfo, 20);
 #endif
+#ifdef __SPEECHRECOGNITION__
+CHECK(SRCallBackStruct, 20);
+CHECK(SRCallBackParam, 8);
+#endif
 
 int main(void) { return 0; }
