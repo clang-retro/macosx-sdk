@@ -10,7 +10,9 @@
  * their cells, the text system, the table, outline and browser views,
  * the standard panels, printing, paths and shadows, the workspace,
  * sounds, the status bar, documents, toolbars, the Cocoa bindings,
- * OpenGL views, the image representations and animations.
+ * OpenGL views, the image representations, animations, token fields,
+ * and the view controllers, tracking areas, collection views, path
+ * controls and rule and predicate editors of 10.5.
  */
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
@@ -154,3 +156,16 @@
 #import <AppKit/NSPICTImageRep.h>
 #import <AppKit/NSCIImageRep.h>
 #import <AppKit/NSAnimation.h>
+#import <AppKit/NSTokenFieldCell.h>
+#import <AppKit/NSTokenField.h>
+#import <AppKit/NSViewController.h>
+#import <AppKit/NSDockTile.h>
+#import <AppKit/NSTrackingArea.h>
+#import <AppKit/NSAnimationContext.h>
+#import <AppKit/NSCollectionView.h>
+#import <AppKit/NSPathComponentCell.h>
+#import <AppKit/NSPathCell.h>
+#import <AppKit/NSPathControl.h>
+#import <AppKit/NSRuleEditor.h>
+#import <AppKit/NSPredicateEditor.h>
+#import <AppKit/NSPredicateEditorRowTemplate.h>

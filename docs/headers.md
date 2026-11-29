@@ -311,6 +311,14 @@ representations are `NSCachedImageRep`, `NSCustomImageRep`,
 `NSGraphics.h` also has the window depth functions, the bezel and
 tiled-rectangle functions and the screen update functions.
 
+`NSTokenField` and `NSTokenFieldCell` (10.4) show tokens in a text
+field. These classes are in Mac OS X 10.5 only: `NSViewController`,
+`NSDockTile`, `NSTrackingArea` (with the tracking area methods of
+`NSView`), `NSAnimationContext`, `NSCollectionView` and
+`NSCollectionViewItem`, `NSPathControl`, `NSPathCell` and
+`NSPathComponentCell`, `NSRuleEditor`, `NSPredicateEditor` and
+`NSPredicateEditorRowTemplate`.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the
@@ -386,6 +394,13 @@ checked on 10.5. Each class has the same size on 10.4 and 10.5.
 | `NSEPSImageRep` | 44 | `NSPDFImageRep` | 44 |
 | `NSPICTImageRep` | 48 | `NSCIImageRep` | 32 |
 | `NSAnimation` | 76 | `NSViewAnimation` | 120 |
+| `NSTokenFieldCell` | 128 | `NSTokenField` | 120 |
+| `NSViewController` | 52 | `NSDockTile` | 60 |
+| `NSTrackingArea` | 40 | `NSAnimationContext` | 32 |
+| `NSCollectionViewItem` | 68 | `NSCollectionView` | 272 |
+| `NSPathComponentCell` | 76 | `NSPathCell` | 104 |
+| `NSPathControl` | 112 | `NSRuleEditor` | 204 |
+| `NSPredicateEditor` | 240 | `NSPredicateEditorRowTemplate` | 36 |
 
 To compare these sizes with a real system, make the check program and
 run it on that release:
