@@ -15,6 +15,7 @@ Usage:
       A symbol that OTHER marks with "$ld$add$os10.4$" was in that
       library on 10.4 (it moved to another library in 10.5), so OUT
       also gets it when BASE has it.
+      OUT also gets the Intel-only symbols of INTEL_ONLY_10_4.
       Use this to make the Intel export file of 10.4 from the PowerPC
       file of 10.4 (BASE) and the Intel file of 10.5 (OTHER).
 """
@@ -39,6 +40,14 @@ def fill(prev_path, cur_path, next_path):
     exports.write(cur_path, cur, ["Names and versions of the exported interface only. See docs/exports.md."])
     print("%s: added %d libraries" % (cur_path, added))
 
+
+# The symbols that only the Intel library has, and that the Intel release
+# of 10.4 already exports. The PowerPC file does not have them, so the
+# intersection would drop them. The Darwin source of the release shows
+# them (objc4-274: runtime/Messengers.subproj/objc-msg-i386.s).
+INTEL_ONLY_10_4 = {
+    "/usr/lib/libobjc.A.dylib": ["_objc_msgSend_fpret", "_objc_msgSendv_fpret"],
+}
 
 # The prefix of the 10.5 symbols that tell the linker that a symbol was in
 # a library on 10.4.
@@ -106,6 +115,9 @@ def intersect(base_path, other_path, out_path):
             elif s.startswith(ADD_10_4) and s[len(ADD_10_4):] in b.symbols:
                 moved = s[len(ADD_10_4):]
                 lib.symbols[moved] = b.symbols[moved]
+        for s in INTEL_ONLY_10_4.get(name, []):
+            if s in o.symbols:
+                lib.symbols[s] = o.symbols[s]
         out[name] = lib
     exports.write(out_path, out, ["Derived file. See docs/exports.md."])
     print("%s: %d libraries" % (out_path, len(out)))

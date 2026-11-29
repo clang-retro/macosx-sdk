@@ -111,7 +111,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | DVDPlayback.framework | no | 200 | 0 | 0% |
 | ExceptionHandling.framework | no | 5 | 0 | 0% |
 | ForceFeedback.framework | no | 20 | 0 | 0% |
-| Foundation.framework | yes | 984 | 114 | 11% |
+| Foundation.framework | yes | 984 | 286 | 29% |
 | FWAUserLib.framework | no | 83 | 0 | 0% |
 | GLUT.framework | yes | 189 | 126 | 66% |
 | ICADevices.framework | no | 176 | 0 | 0% |
@@ -177,5 +177,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 18370 | 32% |
+| **All** | | 55919 | 18542 | 33% |
 <!-- parity table end -->

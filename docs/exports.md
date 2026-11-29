@@ -56,7 +56,9 @@ the releases came from these sources:
   so a library gets the versions and the symbols of 10.4 for PowerPC,
   but only the symbols that 10.5 for Intel also has. This can leave out
   a symbol that only Intel 10.4 had. It does not add a symbol that 10.4
-  did not have. Some symbols moved to another library in 10.5 (for
+  did not have. `INTEL_ONLY_10_4` in the script lists the Intel-only
+  symbols that the Darwin source of 10.4 shows (for example
+  `objc_msgSend_fpret` in objc4-274). The script adds them. Some symbols moved to another library in 10.5 (for
   example from Foundation to CoreFoundation). The 10.5 library that had
   the symbol on 10.4 marks it with `$ld$add$os10.4$`, so the 10.4 library
   keeps it. Some libraries moved or got a new name in 10.5 (AE and
