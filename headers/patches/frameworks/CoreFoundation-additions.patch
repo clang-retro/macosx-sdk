@@ -1,0 +1,71 @@
+--- a/CoreFoundation.framework/Headers/CFRunLoop.h
++++ b/CoreFoundation.framework/Headers/CFRunLoop.h
+@@ -151,6 +151,11 @@
+ */
+ CF_EXPORT CFRunLoopRef CFRunLoopGetCurrent(void);
+ 
++/*
++ * clang-retro macosx-sdk added this function of Mac OS X 10.5 on 2026-11-29.
++ */
++CF_EXPORT CFRunLoopRef CFRunLoopGetMain(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
++
+ /*!
+ 	@function CFRunLoopCopyCurrentMode
+ 	Returns the name of the mode in which the run loop is running.
+--- a/CoreFoundation.framework/Headers/CFString.h
++++ b/CoreFoundation.framework/Headers/CFString.h
+@@ -206,6 +206,12 @@
+ CF_EXPORT
+ CFStringRef CFStringCreateWithCharactersNoCopy(CFAllocatorRef alloc, const UniChar *chars, CFIndex numChars, CFAllocatorRef contentsDeallocator);
+ 
++/*
++ * clang-retro macosx-sdk added this function of Mac OS X 10.4 on 2026-11-29.
++ */
++CF_EXPORT
++CFStringRef CFStringCreateWithBytesNoCopy(CFAllocatorRef alloc, const UInt8 *bytes, CFIndex numBytes, CFStringEncoding encoding, Boolean isExternalRepresentation, CFAllocatorRef contentsDeallocator) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
++
+ /* Create copies of part or all of the string.
+ */
+ CF_EXPORT
+--- a/CoreFoundation.framework/Headers/CFURL.h
++++ b/CoreFoundation.framework/Headers/CFURL.h
+@@ -408,6 +408,20 @@
+ CF_EXPORT
+ CFStringRef CFURLCreateStringByAddingPercentEscapes(CFAllocatorRef allocator, CFStringRef originalString, CFStringRef charactersToLeaveUnescaped, CFStringRef legalURLCharactersToBeEscaped, CFStringEncoding encoding);
+ 
++/*
++ * clang-retro macosx-sdk added these functions on 2026-11-29. They
++ * convert between a URL and a Carbon file reference.
++ */
++#if defined(__MACH__)
++struct FSRef;
++
++CF_EXPORT
++CFURLRef CFURLCreateFromFSRef(CFAllocatorRef allocator, const struct FSRef *fsRef);
++
++CF_EXPORT
++Boolean CFURLGetFSRef(CFURLRef relativeURL, struct FSRef *fsRef);
++#endif
++
+ 
+ #if defined(__cplusplus)
+ }
+--- a/CoreFoundation.framework/Headers/CoreFoundation.h
++++ b/CoreFoundation.framework/Headers/CoreFoundation.h
+@@ -92,6 +92,16 @@
+ #include <CoreFoundation/CFUUID.h>
+ 
+ #include <CoreFoundation/CFLocale.h>
++/*
++ * clang-retro macosx-sdk added the headers of the Mac OS X 10.3 and 10.4 interfaces on 2026-11-29.
++ */
++#include <CoreFoundation/CFAttributedString.h>
++#include <CoreFoundation/CFCalendar.h>
++#include <CoreFoundation/CFDateFormatter.h>
++#include <CoreFoundation/CFNumberFormatter.h>
++#if defined(__MACH__)
++#include <CoreFoundation/CFNotificationCenter.h>
++#endif
+ 
+ #include <CoreFoundation/CFStream.h>
+ 

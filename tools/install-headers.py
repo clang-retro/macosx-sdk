@@ -17,7 +17,10 @@ The script does these steps:
      into OUT/../frameworks. It first removes the Headers folders that
      the manifest names, so that a header that leaves the manifest
      also leaves the repository.
-  5. It copies the headers of this project (headers/own) into OUT.
+  5. It copies the headers of this project (headers/own) into OUT, and
+     the framework headers of this project (headers/own-frameworks)
+     into OUT/../frameworks. A framework header of this project
+     replaces a Darwin header of the same name.
   6. It applies the patches of headers/patches to OUT, and the patches of
      headers/patches/frameworks to OUT/../frameworks. Each patch adds
      a notice that tells the change and its date.
@@ -197,6 +200,20 @@ def install_own(out):
     return n
 
 
+def install_own_frameworks(out):
+    """Copy the framework headers of this project (headers/own-frameworks) next to OUT."""
+    own = os.path.join(ROOT, "headers", "own-frameworks")
+    fwroot = os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")
+    n = 0
+    for d, _, files in os.walk(own):
+        for name in files:
+            rel = os.path.relpath(os.path.join(d, name), own)
+            with open(os.path.join(d, name)) as f:
+                write(os.path.join(fwroot, rel), f.read())
+            n += 1
+    return n
+
+
 def apply_patches(out):
     """Apply the patches of headers/patches to the headers in OUT."""
     pdir = os.path.join(ROOT, "headers", "patches")
@@ -227,7 +244,7 @@ def main():
     m = run_mig(src, out)
     c = install_cf(src, out)
     f = install_frameworks(src, out)
-    o = install_own(out)
+    o = install_own(out) + install_own_frameworks(out)
     p = apply_patches(out)
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
           " %d framework headers, %d own headers; applied %d patches" % (n, m, c, f, o, p))

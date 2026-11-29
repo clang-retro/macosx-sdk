@@ -48,7 +48,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Framework or group | Source | State |
 | --- | --- | --- |
 | C library, kernel, Mach, Objective-C | Darwin | Done |
-| CoreFoundation | Darwin (CF-368.28) | Done |
+| CoreFoundation | Darwin (CF-368.28), written | Done |
 | Foundation, AppKit, Cocoa | Written | Part: the classes that mfc uses |
 | CoreGraphics, HIServices | Written | Part |
 | OpenGL, GLUT | Khronos registry, written | Done for the exported calls |
@@ -98,7 +98,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreAudio.framework | no | 54 | 0 | 0% |
 | CoreAudioKit.framework | no | 1 | 0 | 0% |
 | CoreData.framework | no | 46 | 0 | 0% |
-| CoreFoundation.framework | yes | 1046 | 700 | 66% |
+| CoreFoundation.framework | yes | 1046 | 865 | 82% |
 | CoreMIDI.framework | no | 127 | 0 | 0% |
 | CoreMIDIServer.framework | no | 128 | 0 | 0% |
 | CoreServices.framework | yes | 3064 | 1643 | 53% |
@@ -177,5 +177,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 17920 | 32% |
+| **All** | | 55919 | 18085 | 32% |
 <!-- parity table end -->

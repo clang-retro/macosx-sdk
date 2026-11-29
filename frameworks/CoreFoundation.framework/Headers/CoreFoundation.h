@@ -92,6 +92,16 @@
 #include <CoreFoundation/CFUUID.h>
 
 #include <CoreFoundation/CFLocale.h>
+/*
+ * clang-retro macosx-sdk added the headers of the Mac OS X 10.3 and 10.4 interfaces on 2026-11-29.
+ */
+#include <CoreFoundation/CFAttributedString.h>
+#include <CoreFoundation/CFCalendar.h>
+#include <CoreFoundation/CFDateFormatter.h>
+#include <CoreFoundation/CFNumberFormatter.h>
+#if defined(__MACH__)
+#include <CoreFoundation/CFNotificationCenter.h>
+#endif
 
 #include <CoreFoundation/CFStream.h>
 
