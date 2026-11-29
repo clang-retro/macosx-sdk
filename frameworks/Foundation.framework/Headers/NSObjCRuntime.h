@@ -50,6 +50,48 @@ enum { NSNotFound = 0x7fffffff };
 
 @class NSString, Protocol;
 
+/* The version number of Foundation. */
+FOUNDATION_EXPORT double NSFoundationVersionNumber;
+
+#define NSFoundationVersionNumber10_0 397.40
+#define NSFoundationVersionNumber10_1 425.00
+#define NSFoundationVersionNumber10_1_1 425.00
+#define NSFoundationVersionNumber10_1_2 425.00
+#define NSFoundationVersionNumber10_1_3 425.00
+#define NSFoundationVersionNumber10_1_4 425.00
+#define NSFoundationVersionNumber10_2 462.00
+#define NSFoundationVersionNumber10_2_1 462.00
+#define NSFoundationVersionNumber10_2_2 462.00
+#define NSFoundationVersionNumber10_2_3 462.00
+#define NSFoundationVersionNumber10_2_4 462.00
+#define NSFoundationVersionNumber10_2_5 462.00
+#define NSFoundationVersionNumber10_2_6 462.00
+#define NSFoundationVersionNumber10_2_7 462.70
+#define NSFoundationVersionNumber10_2_8 462.70
+#define NSFoundationVersionNumber10_3 500.00
+#define NSFoundationVersionNumber10_3_1 500.00
+#define NSFoundationVersionNumber10_3_2 500.30
+#define NSFoundationVersionNumber10_3_3 500.54
+#define NSFoundationVersionNumber10_3_4 500.56
+#define NSFoundationVersionNumber10_3_5 500.56
+#define NSFoundationVersionNumber10_3_6 500.56
+#define NSFoundationVersionNumber10_3_7 500.56
+#define NSFoundationVersionNumber10_3_8 500.56
+#define NSFoundationVersionNumber10_3_9 500.58
+#define NSFoundationVersionNumber10_4 567.00
+#define NSFoundationVersionNumber10_4_1 567.00
+#define NSFoundationVersionNumber10_4_2 567.12
+#define NSFoundationVersionNumber10_4_3 567.21
+#define NSFoundationVersionNumber10_4_4_Intel 567.23
+#define NSFoundationVersionNumber10_4_4_PowerPC 567.21
+#define NSFoundationVersionNumber10_4_5 567.25
+#define NSFoundationVersionNumber10_4_6 567.26
+#define NSFoundationVersionNumber10_4_7 567.27
+#define NSFoundationVersionNumber10_4_8 567.28
+#define NSFoundationVersionNumber10_4_9 567.29
+#define NSFoundationVersionNumber10_4_10 567.29
+#define NSFoundationVersionNumber10_4_11 567.36
+
 FOUNDATION_EXPORT NSString *NSStringFromSelector(SEL aSelector);
 FOUNDATION_EXPORT SEL NSSelectorFromString(NSString *aSelectorName);
 FOUNDATION_EXPORT NSString *NSStringFromClass(Class aClass);

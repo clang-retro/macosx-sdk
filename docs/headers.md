@@ -196,6 +196,16 @@ They also have these groups:
 - Archives and preferences: `NSCoder`, `NSArchiver`, `NSUnarchiver`,
   `NSKeyedArchiver`, `NSKeyedUnarchiver`, `NSPropertyListSerialization`,
   `NSUserDefaults` and `NSURL`.
+- Files and processes: `NSFileManager`, `NSFileHandle`, `NSPipe`,
+  `NSBundle`, `NSTask`, the search path functions of
+  `NSPathUtilities.h` and `NSDebug.h`.
+- Threads and run loops: `NSThread`, `NSLock`, `NSConditionLock`,
+  `NSRecursiveLock`, `NSCondition`, `NSTimer`, `NSNotificationQueue`,
+  `NSDistributedNotificationCenter`, `NSDistributedLock`, `NSUndoManager`
+  and the delayed perform methods of `NSRunLoop.h`.
+- Streams and ports: `NSStream`, `NSInputStream`, `NSOutputStream`,
+  `NSHost`, `NSPort`, `NSMachPort`, `NSMessagePort`, `NSSocketPort`,
+  `NSPortMessage`, the port name servers and `NSProxy`.
 
 A class that programs can subclass has instance variables of the size
 that it has on 10.4, or more. Some classes do not have the same size on
