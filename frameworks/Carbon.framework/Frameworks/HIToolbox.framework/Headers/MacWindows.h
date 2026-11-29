@@ -26,6 +26,7 @@
 #include <HIToolbox/Drag.h>
 #include <HIToolbox/Events.h>
 #include <HIToolbox/HIGeometry.h>
+#include <HIToolbox/HIToolbar.h>
 #include <HIToolbox/Menus.h>
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
 #include <QD/QD.h>
@@ -513,6 +514,22 @@ extern OSStatus UpdateCollapsedWindowDockTile(WindowRef inWindow) AVAILABLE_MAC_
 extern OSStatus GetWindowTransform(WindowRef inWindow, CGAffineTransform *outTransform) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSStatus SetWindowTransform(WindowRef inWindow, const CGAffineTransform *inTransform) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CGrafPtr GetWindowStructurePort(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern WindowRef GetWindowList(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus DisableScreenUpdates(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus EnableScreenUpdates(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus GetWindowToolbar(WindowRef inWindow, HIToolbarRef *outToolbar) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus SetWindowToolbar(WindowRef inWindow, HIToolbarRef inToolbar) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus ShowHideWindowToolbar(WindowRef inWindow, Boolean inShow, Boolean inAnimate) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern Boolean IsWindowToolbarVisible(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 enum {
     documentProc = 0,

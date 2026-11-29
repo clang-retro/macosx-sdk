@@ -558,6 +558,12 @@ extern OSStatus DisableSecureEventInput(void) AVAILABLE_MAC_OS_X_VERSION_10_3_AN
 
 extern Boolean IsSecureEventInputEnabled(void) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+typedef struct OpaqueToolboxObjectClassRef *ToolboxObjectClassRef;
+
+extern OSStatus RegisterToolboxObjectClass(CFStringRef inClassID, ToolboxObjectClassRef inBaseClass, UInt32 inNumEvents, const EventTypeSpec *inEventList, EventHandlerUPP inEventHandler, void *inEventHandlerData, ToolboxObjectClassRef *outClassRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus UnregisterToolboxObjectClass(ToolboxObjectClassRef inClassRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

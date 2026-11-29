@@ -457,3 +457,6 @@
 - proto: OSStatus EnableSecureEventInput(void)
 - proto: OSStatus DisableSecureEventInput(void)
 - proto: Boolean IsSecureEventInputEnabled(void)
+- typedef: {name: ToolboxObjectClassRef, type: struct OpaqueToolboxObjectClassRef *}
+- proto: OSStatus RegisterToolboxObjectClass(CFStringRef inClassID, ToolboxObjectClassRef inBaseClass, UInt32 inNumEvents, const EventTypeSpec *inEventList, EventHandlerUPP inEventHandler, void *inEventHandlerData, ToolboxObjectClassRef *outClassRef)
+- proto: OSStatus UnregisterToolboxObjectClass(ToolboxObjectClassRef inClassRef)

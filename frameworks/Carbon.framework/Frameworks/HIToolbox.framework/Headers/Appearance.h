@@ -77,6 +77,8 @@ extern OSStatus GetThemeTextDimensions(CFStringRef inString, ThemeFontID inFontI
 
 extern OSStatus GetThemeTextShadowOutset(ThemeFontID inFontID, ThemeDrawState inState, Rect *outOutset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern OSStatus DrawThemeText(CFStringRef inString, ThemeFontID inFontID, ThemeDrawState inState, Boolean inWrapToWidth, const Rect *inBoundingBox, SInt16 inJust, void *inContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 enum {
     gestaltAppearanceAttr = 'appr',
     gestaltAppearanceExists = 0,

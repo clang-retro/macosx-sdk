@@ -19,7 +19,13 @@
 #include <ApplicationServices/ApplicationServices.h>
 #endif
 #include <HIToolbox/AEInteraction.h>
+#include <HIToolbox/CarbonEventsCore.h>
 #include <HIToolbox/Menus.h>
+#if !defined(__has_include) || __has_include(<QD/QD.h>)
+#include <QD/QD.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -32,7 +38,58 @@ typedef struct ScriptLanguageSupport ScriptLanguageSupport;
 typedef struct TextServiceInfo TextServiceInfo;
 typedef struct TextServiceList TextServiceList;
 
+typedef OSType TSMDocumentPropertyTag;
+
+enum {
+    kTSMDocumentPropertySupportGlyphInfo = 'dpgi',
+    kTSMDocumentPropertyUnicodeInputWindow = 'dpub',
+    kTSMDocumentRefconPropertyTag = 'refc',
+    kTSMDocumentInputModePropertyTag = 'imim',
+    kTSMDocumentWindowLevelPropertyTag = 'twlp',
+    kTSMDocumentTextServicePropertyTag = 'tssp',
+    kTSMDocumentUnicodePropertyTag = 'uprp',
+    kTSMDocumentTSMTEPropertyTag = 'tmte',
+    kTSMDocumentSupportDocumentAccessPropertyTag = 'dapy',
+    kTSMDocumentUseFloatingWindowPropertyTag = 'uswm',
+};
+
+typedef OSType TextServiceClass;
+
+enum {
+    kKeyboardInputMethodClass = 'inpm',
+    kInkInputMethodClass = 'ink ',
+    kCharacterPaletteInputMethodClass = 'cplt',
+};
+
 typedef struct OpaqueTSMDocumentID *TSMDocumentID;
+
+extern TSMDocumentID TSMGetActiveDocument(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus TSMSetDocumentProperty(TSMDocumentID docID, TSMDocumentPropertyTag propertyTag, UInt32 propertySize, void *propertyData) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus TSMGetDocumentProperty(TSMDocumentID docID, TSMDocumentPropertyTag propertyTag, UInt32 bufferSize, UInt32 *actualSize, void *propertyBuffer) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus TSMRemoveDocumentProperty(TSMDocumentID docID, TSMDocumentPropertyTag propertyTag) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus TSMSetInlineInputRegion(TSMDocumentID inTSMDocument, WindowRef inWindow, RgnHandle inRegion) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus TSMProcessRawKeyEvent(EventRef inEvent) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetTextServiceProperty(ComponentInstance ts, OSType propertySelector, SInt32 *result) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetTextServiceProperty(ComponentInstance ts, OSType propertySelector, SInt32 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetDefaultInputMethodOfClass(Component *aComp, ScriptLanguageRecord *slRecPtr, TextServiceClass tsClass) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr SetDefaultInputMethodOfClass(Component aComp, ScriptLanguageRecord *slRecPtr, TextServiceClass tsClass) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus SelectTextService(Component aComp) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus DeselectTextService(Component aComp) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus EnableTextService(Component aComp, Boolean enableService) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern void KeyScript(short code) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 typedef OSType InterfaceTypeList[1];
 

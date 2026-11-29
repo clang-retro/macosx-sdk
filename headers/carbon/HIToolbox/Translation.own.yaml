@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: FileType, type: OSType}
+- typedef: {name: ScrapType, type: ResType}
+- typedef: {name: DocOpenMethod, type: short}
+- enum:
+    values:
+    - {name: domCannotOpen, value: 0}
+    - {name: domNative, value: 1}
+    - {name: domTranslateFirst, value: 2}
+    - {name: domWildcard, value: 3}
+- typedef: {name: TypesBlock, type: "FileType[64]"}
+- typedef: {name: TypesBlockPtr, type: FileType *}
+- typedef: {name: TranslationAttributes, type: short}
+- enum:
+    values:
+    - {name: taDstDocNeedsResourceFork, value: 1}
+    - {name: taDstIsAppTranslation, value: 2}
+- struct:
+    name: FileTypeSpec
+    members:
+    - {name: format, type: FileType}
+    - {name: hint, type: long}
+    - {name: flags, type: TranslationAttributes}
+    - {name: catInfoType, type: OSType}
+    - {name: catInfoCreator, type: OSType}
+    size: 18
+- struct:
+    name: FileTranslationSpec
+    members:
+    - {name: componentSignature, type: OSType}
+    - {name: translationSystemInfo, type: const void *}
+    - {name: src, type: FileTypeSpec}
+    - {name: dst, type: FileTypeSpec}
+    size: 44
+- typedef: {name: FileTranslationSpecArrayPtr, type: FileTranslationSpec *}
+- typedef: {name: FileTranslationSpecArrayHandle, type: FileTranslationSpecArrayPtr *}
+- proto: OSErr GetFileTypesThatAppCanNativelyOpen(short appVRefNumHint, OSType appSignature, FileType *nativeTypes)
+- proto: OSErr ExtendFileTypeList(const FileType *originalTypeList, short numberOriginalTypes, FileType *extendedTypeList, short *numberExtendedTypes)
+- proto: OSErr CanDocBeOpened(const FSSpec *targetDocument, short appVRefNumHint, OSType appSignature, const FileType *nativeTypes, Boolean onlyNative, DocOpenMethod *howToOpen, FileTranslationSpec *howToTranslate)
+- proto: short GetFileTranslationPaths(const FSSpec *srcDocument, FileType dstDocType, unsigned short maxResultCount, FileTranslationSpecArrayPtr resultBuffer)
+- proto: OSErr GetPathFromTranslationDialog(const FSSpec *theDocument, const FSSpec *theApplication, TypesBlockPtr typeList, DocOpenMethod *howToOpen, FileTranslationSpec *howToTranslate)
+- proto: OSErr TranslateFile(const FSSpec *sourceDocument, const FSSpec *destinationDocument, const FileTranslationSpec *howToTranslate)
+- proto: OSErr GetDocumentKindString(short docVRefNum, OSType docType, OSType docCreator, Str63 kindString)
+- proto: OSErr GetTranslationExtensionName(const FileTranslationSpec *translationMethod, Str31 extensionName)
+- callback: OSErr GetScrapDataProcPtr(ScrapType requestedFormat, Handle dataH, void *srcDataGetterRefCon)
+- proto: OSErr TranslateScrap(GetScrapDataUPP sourceDataGetter, void *sourceDataGetterRefCon, ScrapType destinationFormat, Handle destinationData, short progressDialogID)

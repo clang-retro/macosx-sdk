@@ -19,3 +19,10 @@
 - proto: OSStatus SetDragAllowableActions(DragRef theDrag, DragActions inActions, Boolean isLocal)
 - proto: OSStatus GetDragDropAction(DragRef theDrag, DragActions *outAction)
 - proto: OSStatus SetDragDropAction(DragRef theDrag, DragActions inAction)
+- typedef: {name: StandardDropLocation, type: OSType}
+- enum:
+    values:
+    - {name: kDragStandardDropLocationTrash, value: "'trsh'"}
+    - {name: kDragStandardDropLocationUnknown, value: "'unkn'"}
+- proto: OSStatus SetStandardDropLocation(DragRef theDrag, StandardDropLocation location)
+- proto: OSStatus GetStandardDropLocation(DragRef theDrag, StandardDropLocation *outDropLocation)

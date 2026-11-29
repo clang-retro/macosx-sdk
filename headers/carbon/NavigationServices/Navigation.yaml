@@ -33,6 +33,7 @@
     - name: kNavCBAccept
     - name: kNavCBCancel
     - name: kNavCBAdjustPreview
+    - name: kNavCBUserAction
     - name: kNavCBOpenSelection
       value: 0x80000000
 - typedef:
@@ -56,15 +57,33 @@
 - typedef:
     name: NavTranslationOptions
     type: uint32_t
-- struct:
-    name: __navcontext
+- typedef:
+    name: NavUserAction
+    type: UInt32
+- enum:
+    values:
+    - name: kNavUserActionNone
+      value: 0
+    - name: kNavUserActionCancel
+    - name: kNavUserActionOpen
+    - name: kNavUserActionSaveAs
+    - name: kNavUserActionChoose
+    - name: kNavUserActionNewFolder
+    - name: kNavUserActionSaveChanges
+    - name: kNavUserActionDontSaveChanges
+    - name: kNavUserActionDiscardChanges
+    - name: kNavUserActionReviewDocuments
+    - name: kNavUserActionDiscardDocuments
+- typedef:
+    name: NavDialogRef
+    type: struct __NavDialog *
 - typedef:
     name: NavContext
-    type: __navcontext*
+    type: NavDialogRef
 - enum:
     values:
     - name: kNavReplyRecordVersion
-      value: 0
+      value: 2
 - struct:
     name: NavReplyRecord
     members:
@@ -83,7 +102,51 @@
     - name: keyScript
       type: ScriptCode
     - name: fileTranslation
-      type: Handle
+      type: FileTranslationSpecArrayHandle
+    - name: reserved1
+      type: UInt32
+    - name: saveFileName
+      type: CFStringRef
+    - name: saveFileExtensionHidden
+      type: Boolean
+    - name: reserved2
+      type: UInt8
+    - name: reserved
+      type: char[225]
+    size: 256
+- enum:
+    values:
+    - name: kNavMenuItemSpecVersion
+      value: 0
+- struct:
+    name: NavMenuItemSpec
+    members:
+    - name: version
+      type: uint16_t
+    - name: menuCreator
+      type: OSType
+    - name: menuType
+      type: OSType
+    - name: menuItemName
+      type: Str255
+    - name: reserved
+      type: char[245]
+    size: 512
+- typedef:
+    name: NavMenuItemSpecArray
+    type: NavMenuItemSpec[1]
+- typedef:
+    name: NavMenuItemSpecArrayPtr
+    type: NavMenuItemSpec *
+- typedef:
+    name: NavMenuItemSpecArrayHandle
+    type: NavMenuItemSpecArrayPtr *
+- typedef:
+    name: NavMenuItemSpecPtr
+    type: NavMenuItemSpec *
+- typedef:
+    name: NavMenuItemSpecHandle
+    type: NavMenuItemSpec **
 - enum:
     values:
     - name: kNavDialogOptionsVersion
@@ -112,22 +175,10 @@
     - name: preferenceKey
       type: uint32_t
     - name: popupExtension
-      type: Handle
-- enum:
-    values:
-    - name: kNavMenuItemSpecVersion
-      value: 0
-- struct:
-    name: NavMenuItemSpec
-    members:
-    - name: version
-      type: uint16_t
-    - name: menuCreator
-      type: OSType
-    - name: menuType
-      type: OSType
-    - name: menuItemName
-      type: Str255
+      type: NavMenuItemSpecArrayHandle
+    - name: reserved
+      type: char[494]
+    size: 2048
 - struct:
     name: NavFileOrFolderInfo
     members:
@@ -216,6 +267,11 @@
       type: Rect
     - name: eventData
       type: NavEventData
+    - name: userAction
+      type: NavUserAction
+    - name: reserved
+      type: char[218]
+    size: 254
 - typedef:
     name: NavCBRecPtr
     type: NavCBRec*

@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: TSCode, type: SInt16}
+- enum:
+    values:
+    - {name: tsPreviousSelectMode, value: -1}
+    - {name: tsNormalSelectMode, value: 0}
+    - {name: tsNextSelectMode, value: 1}
+- struct:
+    name: TypeSelectRecord
+    members:
+    - {name: tsrLastKeyTime, type: unsigned long}
+    - {name: tsrScript, type: ScriptCode}
+    - {name: tsrKeyStrokes, type: Str63}
+    size: 70
+- callback: Boolean IndexToStringProcPtr(short item, ScriptCode *itemsScript, StringPtr *itemsStringPtr, void *yourDataPtr)
+- proto: Boolean TypeSelectNewKey(const EventRecord *theEvent, TypeSelectRecord *tsr)
+- proto: short TypeSelectFindItem(const TypeSelectRecord *tsr, short listSize, TSCode selectMode, IndexToStringUPP getStringProc, void *yourDataPtr)
+- proto: short TypeSelectCompare(const TypeSelectRecord *tsr, ScriptCode testStringScript, StringPtr testStringPtr)
+- proto: void TypeSelectClear(TypeSelectRecord *tsr)

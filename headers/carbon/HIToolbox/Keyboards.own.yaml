@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: PhysicalKeyboardLayoutType, type: OSType}
+- enum:
+    values:
+    - {name: kKeyboardJIS, value: "'JIS '"}
+    - {name: kKeyboardANSI, value: "'ANSI'"}
+    - {name: kKeyboardISO, value: "'ISO '"}
+    - {name: kKeyboardUnknown, value: 0x3F3F3F3F}
+- proto: PhysicalKeyboardLayoutType KBGetLayoutType(SInt16 iKeyboardType)
+- typedef: {name: KeyboardLayoutRef, type: struct OpaqueKeyboardLayoutRef *}
+- typedef: {name: KeyboardLayoutPropertyTag, type: UInt32}
+- enum:
+    values:
+    - {name: kKLKCHRData, value: 0}
+    - {name: kKLuchrData, value: 1}
+    - {name: kKLIdentifier, value: 2}
+    - {name: kKLIcon, value: 3}
+    - {name: kKLLocalizedName, value: 4}
+    - {name: kKLName, value: 5}
+    - {name: kKLGroupIdentifier, value: 6}
+    - {name: kKLKind, value: 7}
+    - {name: kKLLanguageCode, value: 9}
+- typedef: {name: KeyboardLayoutKind, type: SInt32}
+- enum:
+    values:
+    - {name: kKLKCHRuchrKind, value: 0}
+    - {name: kKLKCHRKind, value: 1}
+    - {name: kKLuchrKind, value: 2}
+- typedef: {name: KeyboardLayoutIdentifier, type: SInt32}
+- enum:
+    values:
+    - {name: kKLUSKeyboard, value: 0}
+- proto: OSStatus KLGetKeyboardLayoutCount(CFIndex *oCount)
+- proto: OSStatus KLGetKeyboardLayoutAtIndex(CFIndex iIndex, KeyboardLayoutRef *oKeyboardLayout)
+- proto: OSStatus KLGetKeyboardLayoutWithIdentifier(SInt32 iIdentifier, KeyboardLayoutRef *oKeyboardLayout)
+- proto: OSStatus KLGetKeyboardLayoutWithName(CFStringRef iName, KeyboardLayoutRef *oKeyboardLayout)
+- proto: OSStatus KLGetKeyboardLayoutProperty(KeyboardLayoutRef iKeyboardLayout, KeyboardLayoutPropertyTag iPropertyTag, const void **oValue)
+- proto: OSStatus KLGetCurrentKeyboardLayout(KeyboardLayoutRef *oKeyboardLayout)
+- proto: OSStatus KLSetCurrentKeyboardLayout(KeyboardLayoutRef iKeyboardLayout)
