@@ -113,6 +113,18 @@ int main(void) {
     (void)[NSClassDescription classDescriptionForClass:[Counter class]];
     (void)[NSSpellServer class];
   }
+  {
+    NSScriptObjectSpecifier *spec = [[NSIndexSpecifier alloc] initWithContainerClassDescription:nil containerSpecifier:nil key:@"items" index:2];
+    NSScriptWhoseTest *wt = [[NSLogicalTest alloc] initAndTestWithTests:[NSArray array]];
+    if ([(NSIndexSpecifier *)spec index] != 2 || ![[spec key] isEqual:@"items"]) fails++;
+    if (![@"a" isEqualTo:@"a"]) fails++;
+    (void)[NSScriptSuiteRegistry class];
+    (void)[NSScriptCoercionHandler sharedCoercionHandler];
+    (void)[NSScriptExecutionContext sharedScriptExecutionContext];
+    (void)[NSSetCommand class];
+    [wt release];
+    [spec release];
+  }
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
   {
     NSAppleScript *as = [[NSAppleScript alloc] initWithSource:@"return 1"];
