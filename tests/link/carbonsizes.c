@@ -438,6 +438,9 @@ CHECK(ATSUBackgroundData, 16);
 CHECK(ATSUUnhighlightData, 20);
 CHECK(ATSUStyleRunInfo, 8);
 #endif
+#ifdef __FONTSYNC__
+CHECK(FNSSysInfo, 26);
+#endif
 #ifdef __FONTS__
 CHECK(FMetricRec, 20);
 CHECK(FamRec, 52);

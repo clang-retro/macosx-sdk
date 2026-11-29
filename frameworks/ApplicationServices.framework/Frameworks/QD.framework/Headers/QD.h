@@ -20,6 +20,7 @@
 #include <QD/ATSUnicodeObjects.h>
 #include <QD/ATSUnicodeTypes.h>
 #include <QD/Displays.h>
+#include <QD/FontSync.h>
 #include <QD/Fonts.h>
 #include <QD/QDPictToCGContext.h>
 #include <QD/Quickdraw.h>

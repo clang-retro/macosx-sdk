@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: FNSFontReference, type: struct OpaqueFNSFontReference *}
+- typedef: {name: FNSFontProfile, type: struct OpaqueFNSFontProfile *}
+- typedef: {name: FNSMatchOptions, type: UInt32}
+- enum:
+    values:
+    - {name: kFNSMatchNames, value: 0x00000001}
+    - {name: kFNSMatchTechnology, value: 0x00000002}
+    - {name: kFNSMatchGlyphs, value: 0x00000004}
+    - {name: kFNSMatchEncodings, value: 0x00000008}
+    - {name: kFNSMatchQDMetrics, value: 0x00000010}
+    - {name: kFNSMatchATSUMetrics, value: 0x00000020}
+    - {name: kFNSMatchKerning, value: 0x00000040}
+    - {name: kFNSMatchWSLayout, value: 0x00000080}
+    - {name: kFNSMatchAATLayout, value: 0x00000100}
+    - {name: kFNSMatchPrintEncoding, value: 0x00000200}
+    - {name: kFNSMissingDataNoMatch, value: 0x80000000}
+    - {name: kFNSMatchAll, value: 0xFFFFFFFF}
+    - {name: kFNSMatchDefaults, value: 0}
+- proto: FNSMatchOptions FNSMatchDefaultsGet(void)
+- typedef: {name: FNSObjectVersion, type: UInt32}
+- enum:
+    values:
+    - {name: kFNSVersionDontCare, value: 0}
+    - {name: kFNSCurSysInfoVersion, value: 1}
+- typedef: {name: FNSFeatureFlags, type: UInt32}
+- struct:
+    name: FNSSysInfo
+    size: 26
+    members:
+    - {name: iSysInfoVersion, type: FNSObjectVersion}
+    - {name: oFeatures, type: FNSFeatureFlags}
+    - {name: oCurRefVersion, type: FNSObjectVersion}
+    - {name: oMinRefVersion, type: FNSObjectVersion}
+    - {name: oCurProfileVersion, type: FNSObjectVersion}
+    - {name: oMinProfileVersion, type: FNSObjectVersion}
+    - {name: oFontSyncVersion, type: UInt16}
+- proto: void FNSSysInfoGet(FNSSysInfo *ioInfo)
+- enum:
+    values:
+    - {name: kFNSCreatorDefault, value: 0}
+    - {name: kFNSProfileFileType, value: "'fnsp'"}
+- proto: OSStatus FNSReferenceGetVersion(FNSFontReference iReference, FNSObjectVersion *oVersion)
+- proto: OSStatus FNSReferenceDispose(FNSFontReference iReference)
+- proto: OSStatus FNSReferenceMatch(FNSFontReference iReference1, FNSFontReference iReference2, FNSMatchOptions iOptions, FNSMatchOptions *oFailedMatchOptions)
+- proto: OSStatus FNSReferenceFlattenedSize(FNSFontReference iReference, ByteCount *oFlattenedSize)
+- proto: OSStatus FNSReferenceFlatten(FNSFontReference iReference, void *oFlatReference, ByteCount *oFlattenedSize)
+- proto: OSStatus FNSReferenceUnflatten(const void *iFlatReference, ByteCount iFlattenedSize, FNSFontReference *oReference)
+- proto: OSStatus FNSProfileCreate(const FSSpec *iFile, FourCharCode iCreator, ItemCount iEstNumRefs, FNSObjectVersion iDesiredVersion, FNSFontProfile *oProfile)
+- proto: OSStatus FNSProfileOpen(const FSSpec *iFile, Boolean iOpenForWrite, FNSFontProfile *oProfile)
+- proto: OSStatus FNSProfileCreateWithFSRef(const FSRef *iParentDirectory, UniCharCount iNameLength, const UniChar *iName, FourCharCode iCreator, ItemCount iEstNumRefs, FNSObjectVersion iDesiredVersion, FNSFontProfile *oProfile)
+- proto: OSStatus FNSProfileOpenWithFSRef(const FSRef *iFile, Boolean iOpenForWrite, FNSFontProfile *oProfile)
+- proto: OSStatus FNSProfileGetVersion(FNSFontProfile iProfile, FNSObjectVersion *oVersion)
+- proto: OSStatus FNSProfileCompact(FNSFontProfile iProfile)
+- proto: OSStatus FNSProfileClose(FNSFontProfile iProfile)
+- proto: OSStatus FNSProfileAddReference(FNSFontProfile iProfile, FNSFontReference iReference)
+- proto: OSStatus FNSProfileRemoveReference(FNSFontProfile iProfile, FNSFontReference iReference)
+- proto: OSStatus FNSProfileRemoveIndReference(FNSFontProfile iProfile, UInt32 iIndex)
+- proto: OSStatus FNSProfileClear(FNSFontProfile iProfile)
+- proto: OSStatus FNSProfileCountReferences(FNSFontProfile iProfile, ItemCount *oCount)
+- proto: OSStatus FNSProfileGetIndReference(FNSFontProfile iProfile, UInt32 iWhichReference, FNSFontReference *oReference)
+- proto: OSStatus FNSProfileMatchReference(FNSFontProfile iProfile, FNSFontReference iReference, FNSMatchOptions iMatchOptions, ItemCount iOutputSize, UInt32 *oIndices, ItemCount *oNumMatches)
+- proto: OSStatus FNSReferenceCreate(FMFont iFont, FNSObjectVersion iDesiredVersion, FNSFontReference *oReference)
+- proto: OSStatus FNSReferenceMatchFonts(FNSFontReference iReference, FNSMatchOptions iMatchOptions, ItemCount iOutputSize, FMFont *oFonts, ItemCount *oNumMatches)
+- proto: OSStatus FNSReferenceCreateFromFamily(FMFontFamily iFamily, FMFontStyle iStyle, FNSObjectVersion iDesiredVersion, FNSFontReference *oReference, FMFontStyle *oActualStyle)
+- proto: OSStatus FNSReferenceMatchFamilies(FNSFontReference iReference, FNSMatchOptions iMatchOptions, ItemCount iOutputSize, FMFontFamilyInstance *oFonts, ItemCount *oNumMatches)
+- proto: OSStatus FNSReferenceGetFamilyInfo(FNSFontReference iReference, Str255 oFamilyName, ScriptCode *oFamilyNameScript, FMFontStyle *oActualStyle)
+- proto: OSStatus FNSReferenceCountNames(FNSFontReference iReference, ItemCount *oNameCount)
+- proto: OSStatus FNSReferenceGetIndName(FNSFontReference iReference, ItemCount iFontNameIndex, ByteCount iMaximumNameLength, Ptr oName, ByteCount *oActualNameLength, FontNameCode *oFontNameCode, FontPlatformCode *oFontNamePlatform, FontScriptCode *oFontNameScript, FontLanguageCode *oFontNameLanguage)
+- proto: OSStatus FNSReferenceFindName(FNSFontReference iReference, FontNameCode iFontNameCode, FontPlatformCode iFontNamePlatform, FontScriptCode iFontNameScript, FontLanguageCode iFontNameLanguage, ByteCount iMaximumNameLength, Ptr oName, ByteCount *oActualNameLength, ItemCount *oFontNameIndex)
+- proto: Boolean FNSEnabled(void)

@@ -150,3 +150,41 @@
 - typedef: {name: WindowRef, type: WindowPtr}
 - typedef: {name: DialogPtr, type: struct OpaqueDialogPtr *}
 - typedef: {name: DialogRef, type: DialogPtr}
+# The bottleneck procedures of CQDProcs that the import does not have.
+- callback: "void QDOpcodeProcPtr(const Rect *fromRect, const Rect *toRect, UInt16 opcode, SInt16 version)"
+- callback: "OSStatus QDStdGlyphsProcPtr(void *dataStream, ByteCount size)"
+- typedef: {name: PrinterStatusOpcode, type: SInt32}
+- enum:
+    values:
+    - {name: kPrinterFontStatus, value: 0}
+    - {name: kPrinterScalingStatus, value: 1}
+- callback: "OSStatus QDPrinterStatusProcPtr(PrinterStatusOpcode opcode, CGrafPtr currentPort, void *printerStatus)"
+- callback: "void DragGrayRgnProcPtr(void)"
+- callback: "Boolean ColorSearchProcPtr(RGBColor *rgb, long *position)"
+- callback: "Boolean ColorComplementProcPtr(RGBColor *rgb)"
+# The pattern origin, the cursors and the displays of Mac OS X.
+- proto: void QDSetPatternOrigin(Point origin)
+- proto: void QDGetPatternOrigin(Point *origin)
+- proto: OSStatus QDGetCursorData(CCrsrHandle crsr, PixMapHandle *cursorImage, Point *hotSpot)
+- proto: void QDDisplayWaitCursor(Boolean forceWaitCursor)
+- proto: OSStatus QDRegisterNamedPixMapCursor(PixMapHandle crsr, PixMapHandle mask, Point hotSpot, const char *name)
+- proto: OSStatus QDUnregisterNamedPixMapCursur(const char *name)
+- proto: OSStatus QDSetNamedPixMapCursor(const char *name)
+- proto: Boolean QDIsNamedPixMapCursorRegistered(const char *name)
+- proto: OSStatus QDSetCursorScale(float scale)
+- proto: OSStatus QDGetCursorScale(float *outScale)
+- proto: const char *QDGetCursorNameForSystemCursor(UInt32 cursorIndex)
+- proto: CGDirectDisplayID QDGetCGDirectDisplayID(GDHandle inGDevice)
+- proto: CGrafPtr CreateNewPortForCGDisplayID(UInt32 inCGDisplayID)
+# The text rendering flags of QuickDraw.
+- enum:
+    values:
+    - {name: kQDUseDefaultTextRendering, value: 0}
+    - {name: kQDUseTrueTypeScalerGlyphs, value: "(1 << 0)"}
+    - {name: kQDUseCGTextRendering, value: "(1 << 1)"}
+    - {name: kQDUseCGTextMetrics, value: "(1 << 2)"}
+    - {name: kQDSupportedFlags, value: "kQDUseTrueTypeScalerGlyphs | kQDUseCGTextRendering | kQDUseCGTextMetrics"}
+    - {name: kQDDontChangeFlags, value: 0xFFFFFFFF}
+- proto: UInt32 SwapQDTextFlags(UInt32 newFlags)
+- proto: UInt32 QDSwapTextFlags(UInt32 newFlags)
+- proto: UInt32 QDSwapPortTextFlags(CGrafPtr port, UInt32 newFlags)

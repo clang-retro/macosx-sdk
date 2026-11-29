@@ -112,7 +112,7 @@ The script also writes:
 
 The headers declare the documented interface of CarbonCore and most of
 OSServices. In ApplicationServices, they declare QuickDraw, the Font
-Manager, the ATS font interface, ColorSync, the Carbon Printing Manager
+Manager, FontSync, the ATS font interface, ColorSync, the Carbon Printing Manager
 (PrintCore), the Apple Event Manager, Launch Services, the Process
 Manager, Icon Services, the Pasteboard Manager, Translation Services,
 the Accessibility API (`AX*`), Universal Access,

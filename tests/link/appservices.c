@@ -97,6 +97,16 @@ int main(void)
 			ATSUDisposeStyle(style);
 		}
 	}
+	{
+		FNSSysInfo info;
+		DragGrayRgnUPP upp = NewDragGrayRgnUPP(NULL);
+		info.iSysInfoVersion = kFNSCurSysInfoVersion;
+		FNSSysInfoGet(&info);
+		DisposeDragGrayRgnUPP(upp);
+	}
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1030
+	(void)QDSwapTextFlags(kQDDontChangeFlags);
+#endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
 	{
 		CTFontRef font = CTFontCreateWithName(CFSTR("Helvetica"), 12, NULL);

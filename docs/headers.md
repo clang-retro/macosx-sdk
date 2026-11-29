@@ -247,7 +247,9 @@ umbrella framework.
   SpeechSynthesis: Carbon headers made from definition files (see
   [The Carbon headers](carbon.md)). QuickDraw has the opaque port and
   region types of Carbon (`GrafPtr`, `RgnHandle`), the port accessors
-  and the Carbon Font Manager (`FM*`), and ATSUI (`ATSUnicode.h`). ATS
+  the Carbon Font Manager (`FM*`), ATSUI (`ATSUnicode.h`), FontSync
+  (`FontSync.h`), the named and scaled cursors, the text rendering
+  flags and the bottleneck procedures of `CQDProcs`. ATS
   has the font types, `ATSFont.h`, the layout types and the SFNT
   types. ColorSync has the profile, color world, conversion and
   device functions. PrintCore has `PMCore.h` and `PMDefinitions.h`.

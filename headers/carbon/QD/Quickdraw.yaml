@@ -253,13 +253,13 @@
     - name: data
       type: Handle
 - funptr:
-    name: QDTexMeasUPP
+    name: QDTxMeasUPP
     return: INTEGER
     args:
-    - name: bc
+    - name: byteCount
       type: INTEGER
-    - name: texta
-      type: Ptr
+    - name: textAddr
+      type: const void*
     - name: numer
       type: Point*
     - name: denom
@@ -304,7 +304,7 @@
     - name: commentProc
       type: QDCommentUPP
     - name: txMeasProc
-      type: QDTexMeasUPP
+      type: QDTxMeasUPP
     - name: getPicProc
       type: QDGetPicUPP
     - name: putPicProc
@@ -458,25 +458,25 @@
     - name: commentProc
       type: QDCommentUPP
     - name: txMeasProc
-      type: QDTexMeasUPP
+      type: QDTxMeasUPP
     - name: getPicProc
       type: QDGetPicUPP
     - name: putPicProc
       type: QDPutPicUPP
     - name: opcodeProc
-      type: Ptr
-    - name: newProc1Proc
-      type: Ptr
-    - name: newProc2Proc
-      type: Ptr
-    - name: newProc3Proc
-      type: Ptr
-    - name: newProc4Proc
-      type: Ptr
-    - name: newProc5Proc
-      type: Ptr
-    - name: newProc6Proc
-      type: Ptr
+      type: QDOpcodeUPP
+    - name: newProc1
+      type: UniversalProcPtr
+    - name: glyphsProc
+      type: QDStdGlyphsUPP
+    - name: printerStatusProc
+      type: QDPrinterStatusUPP
+    - name: newProc4
+      type: UniversalProcPtr
+    - name: newProc5
+      type: UniversalProcPtr
+    - name: newProc6
+      type: UniversalProcPtr
     size: 80
 - typedef:
     name: CQDProcsPtr
