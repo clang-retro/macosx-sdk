@@ -721,6 +721,26 @@ Each function has the availability of the first release that exports
 it. The SDK does not have `AudioHardwarePlugIn.h` (the interface of HAL
 plug-ins), and the headers do not declare its functions.
 
+## AudioUnit
+
+`frameworks/AudioUnit.framework/Headers` holds the AudioUnit headers.
+They were written for this SDK from the published Audio Unit
+documentation.
+
+| Header | Contents |
+| --- | --- |
+| `AudioUnit.h` | The umbrella header. |
+| `AUComponent.h` | The Audio Unit component interface: types, render flags, parameters and the `AudioUnit` functions. |
+| `AudioOutputUnit.h` | The output unit start and stop functions. |
+| `MusicDevice.h` | The music device functions: MIDI events, SysEx and notes. |
+| `AudioUnitProperties.h` | The general property IDs and their data types. |
+| `AudioCodec.h` | The audio codec component interface. |
+
+Each function has the availability of the first release that exports
+it. The SDK does not have the Carbon view interface
+(`AudioUnitCarbonView.h`) or the version 1 interface. The headers do not
+declare the properties of the individual Apple units.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

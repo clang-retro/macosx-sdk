@@ -70,7 +70,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Carbon (HIToolbox, CommonPanels, Help, ImageCapture, Ink, NavigationServices, OpenScripting, Print, SecurityHI, SpeechRecognition, CarbonSound, HTMLRendering) | mac-sdk definitions, written | To do |
 | CoreMIDI | Written | Done (no driver interface) |
 | CoreAudio | Written | Done (no HAL plug-in interface) |
-| AudioToolbox, AudioUnit, CoreMIDIServer | Written | To do |
+| AudioUnit | Written | Done (no Carbon view or v1 interface) |
+| AudioToolbox, CoreMIDIServer | Written | To do |
 | AGL, ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
 | QuickTime, QTKit | mac-sdk definitions, written | To do |
 | QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | To do |
@@ -95,7 +96,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AppleTalk.framework | no | 104 | 0 | 0% |
 | ApplicationServices.framework | yes | 7247 | 2588 | 35% |
 | AudioToolbox.framework | no | 259 | 0 | 0% |
-| AudioUnit.framework | no | 35 | 0 | 0% |
+| AudioUnit.framework | yes | 35 | 30 | 85% |
 | Automator.framework | no | 83 | 0 | 0% |
 | Carbon.framework | yes | 3516 | 2438 | 69% |
 | Cocoa.framework | yes | 2 | 0 | 0% |
@@ -181,5 +182,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 23148 | 41% |
+| **All** | | 55919 | 23178 | 41% |
 <!-- parity table end -->
