@@ -68,8 +68,12 @@ int main(void)
 	}
 #endif
 	CGContextRelease(ctx);
-	if (CGDisplayPixelsWide(CGMainDisplayID()) == 0)
-		(void)CGDisplayBounds(CGMainDisplayID());
+	{
+		CGDirectDisplayID displays[4];
+		CGDisplayCount count = 0;
+		if (CGGetActiveDisplayList(4, displays, &count) == kCGErrorSuccess && count > 0)
+			(void)CGDisplayBounds(displays[0]);
+	}
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
 	{
 		CGEventSourceRef src = CGEventSourceCreate(kCGEventSourceStateHIDSystemState);
