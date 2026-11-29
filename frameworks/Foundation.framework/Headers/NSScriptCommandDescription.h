@@ -4,6 +4,7 @@
  * Written from the published Foundation documentation.
  */
 #import <Foundation/NSObject.h>
+#include <CoreFoundation/CFBase.h>
 
 @class NSAppleEventDescriptor, NSArray, NSDictionary, NSScriptCommand, NSString;
 

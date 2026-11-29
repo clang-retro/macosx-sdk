@@ -5,6 +5,7 @@
  * Written from the published Foundation documentation.
  */
 #import <Foundation/NSObject.h>
+#include <CoreFoundation/CFBase.h>
 #import <Foundation/NSEnumerator.h>
 #import <Foundation/NSDictionary.h>
 

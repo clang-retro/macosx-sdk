@@ -5,6 +5,7 @@
  * Written from the published Foundation documentation.
  */
 #import <Foundation/NSObject.h>
+#include <CoreFoundation/CFBase.h>
 
 @class NSArray, NSBundle, NSData, NSDictionary, NSScriptClassDescription,
 	NSScriptCommandDescription, NSString;
