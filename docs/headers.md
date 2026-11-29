@@ -685,6 +685,25 @@ The headers include each other by their short names (`<tcl.h>`,
 folders, as on Mac OS X. A program that uses Tk also defines
 `MAC_OSX_TK`.
 
+## CoreMIDI
+
+`frameworks/CoreMIDI.framework/Headers` holds the CoreMIDI headers. They
+were written for this SDK from the published CoreMIDI documentation.
+
+| Header | Contents |
+| --- | --- |
+| `CoreMIDI.h` | The umbrella header. |
+| `MIDIServices.h` | Clients, ports, devices, entities, endpoints, properties, and sending and receiving packets. |
+| `MIDISetup.h` | The MIDI setup: devices, external devices and serial ports. |
+| `MIDIThruConnection.h` | Play-through connections (10.2 and later). |
+
+Each name has the availability of the first release that exports it.
+`MIDIPacket` and `MIDIPacketList` have an alignment of 4. On Intel,
+`MIDIPacketNext` puts each packet on a 4-byte boundary. The SDK does not
+have `MIDIDriver.h` (the driver plug-in interface). It does not declare
+the `MIDIConfig` and `MIDIDeviceDB` functions, which are not part of the
+published interface.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

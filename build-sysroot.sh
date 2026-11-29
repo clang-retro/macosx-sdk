@@ -66,5 +66,6 @@ for release in "$@"; do
   lic=$root/usr/share/licenses/macosx-sdk
   mkdir -p "$lic"
   cp "$here/LICENSE" "$here/NOTICE.md" "$here"/LICENSES/*.txt "$lic/"
+  cp -R "$here/LICENSES/libraries" "$lic/"
   echo "built $root"
 done

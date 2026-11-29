@@ -68,7 +68,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreServices: Metadata, SearchKit, WebServicesCore | Written | To do |
 | ApplicationServices (AE, LaunchServices, ATS, ColorSync, QD, PrintCore, SpeechSynthesis, LangAnalysis, FindByContent) | mac-sdk definitions, written | To do |
 | Carbon (HIToolbox, CommonPanels, Help, ImageCapture, Ink, NavigationServices, OpenScripting, Print, SecurityHI, SpeechRecognition, CarbonSound, HTMLRendering) | mac-sdk definitions, written | To do |
-| CoreAudio, AudioToolbox, AudioUnit, CoreMIDI, CoreMIDIServer | Written | To do |
+| CoreMIDI | Written | Done (no driver interface) |
+| CoreAudio, AudioToolbox, AudioUnit, CoreMIDIServer | Written | To do |
 | AGL, ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
 | QuickTime, QTKit | mac-sdk definitions, written | To do |
 | QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | To do |
@@ -101,7 +102,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreAudioKit.framework | no | 1 | 0 | 0% |
 | CoreData.framework | no | 46 | 0 | 0% |
 | CoreFoundation.framework | yes | 1046 | 865 | 82% |
-| CoreMIDI.framework | no | 127 | 0 | 0% |
+| CoreMIDI.framework | yes | 127 | 113 | 88% |
 | CoreMIDIServer.framework | no | 128 | 0 | 0% |
 | CoreServices.framework | yes | 3064 | 1643 | 53% |
 | DirectoryService.framework | yes | 95 | 95 | 100% |
@@ -179,5 +180,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 22995 | 41% |
+| **All** | | 55919 | 23108 | 41% |
 <!-- parity table end -->
