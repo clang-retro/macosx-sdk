@@ -231,6 +231,11 @@ They also have these groups:
 - `NSOperation`, `NSInvocationOperation`, `NSOperationQueue` and
   `NSGarbageCollector` (10.5 and later).
 - `NSClassDescription` and `NSSpellServer`.
+- Scripting: `NSScriptClassDescription`, `NSScriptCommandDescription`,
+  `NSScriptCommand` and the commands of the standard suite,
+  `NSScriptSuiteRegistry`, `NSScriptCoercionHandler`,
+  `NSScriptExecutionContext`, the object specifiers, the whose tests,
+  and the scripting categories of `NSObject`.
 
 A class that programs can subclass has instance variables of the size
 that it has on 10.4, or more. Some classes do not have the same size on
