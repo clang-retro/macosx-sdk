@@ -61,6 +61,43 @@ int main(void) {
     if (NSSwapBigIntToHost(NSSwapHostIntToBig(5)) != 5) fails++;
     if ([[NSTimeZone timeZoneForSecondsFromGMT:0] secondsFromGMT] != 0) fails++;
   }
+  {
+    /* The file, bundle, thread, lock, timer, task and port classes. */
+    NSFileManager *fm = [NSFileManager defaultManager];
+    NSFileHandle *null = [NSFileHandle fileHandleWithNullDevice];
+    NSBundle *main = [NSBundle mainBundle];
+    NSLock *lock = [[NSLock alloc] init];
+    NSRecursiveLock *rlock = [[NSRecursiveLock alloc] init];
+    NSTimer *timer = [NSTimer timerWithTimeInterval:1 target:c selector:@selector(bump) userInfo:nil repeats:NO];
+    NSTask *task = [[NSTask alloc] init];
+    NSPort *port = [NSPort port];
+    NSUndoManager *undo = [[NSUndoManager alloc] init];
+    NSArray *dirs = NSSearchPathForDirectoriesInDomains(NSLibraryDirectory, NSUserDomainMask, YES);
+    NSNotificationQueue *queue = [NSNotificationQueue defaultQueue];
+    NSPipe *pipe = [NSPipe pipe];
+    if (![fm fileExistsAtPath:@"/"] || [null fileDescriptor] < 0) fails++;
+    if (main == nil || [NSThread currentThread] == nil) fails++;
+    [lock lock];
+    [lock unlock];
+    [rlock lock];
+    [rlock lock];
+    [rlock unlock];
+    [rlock unlock];
+    if (![timer isValid] || [dirs count] == 0 || queue == nil || pipe == nil) fails++;
+    [timer invalidate];
+    [task setLaunchPath:@"/usr/bin/true"];
+    if (![[task launchPath] isEqualToString:@"/usr/bin/true"] || port == nil) fails++;
+    [undo disableUndoRegistration];
+    if ([undo isUndoRegistrationEnabled] || [NSHost currentHost] == nil) fails++;
+    [undo release];
+    [task release];
+    [lock release];
+    [rlock release];
+    (void)[NSDistributedNotificationCenter defaultCenter];
+    (void)[NSPortNameServer systemDefaultPortNameServer];
+    (void)[[NSDictionary dictionary] fileSize];
+    if ([NSFileType length] == 0 || NSFoundationVersionNumber < 1) fails++;
+  }
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
   {
     NSData *keyed = [NSKeyedArchiver archivedDataWithRootObject:d];
@@ -79,6 +116,12 @@ int main(void) {
     if ([[list sortedArrayUsingDescriptors:[NSArray arrayWithObject:sd]] count] != 1) fails++;
     [sd release];
     (void)[NSValueTransformer valueTransformerForName:NSNegateBooleanTransformerName];
+    {
+      NSInputStream *in = [NSInputStream inputStreamWithData:[NSData data]];
+      [in open];
+      if ([in streamStatus] == NSStreamStatusNotOpen) fails++;
+      [in close];
+    }
   }
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
@@ -104,6 +147,7 @@ int main(void) {
     [pa addPointer:c];
     [mt setObject:@"v" forKey:@"k"];
     if ([pa count] != 1 || [mt count] != 1) fails++;
+    if (![NSThread isMainThread] || [NSRunLoopCommonModes length] == 0) fails++;
   }
 #endif
   printf("%s %s\n", [NSStringFromClass([c class]) UTF8String], fails ? "FAILED" : "passed");

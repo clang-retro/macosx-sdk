@@ -6,6 +6,7 @@
 #import <Foundation/NSString.h>
 
 @class NSArray;
+#import <Foundation/NSArray.h>
 
 /* Path operations on strings. */
 @interface NSString (NSStringPathExtensions)
@@ -32,3 +33,44 @@ FOUNDATION_EXPORT NSString *NSHomeDirectory(void);
 FOUNDATION_EXPORT NSString *NSHomeDirectoryForUser(NSString *userName);
 FOUNDATION_EXPORT NSString *NSTemporaryDirectory(void);
 FOUNDATION_EXPORT NSString *NSOpenStepRootDirectory(void);
+
+/* The standard directories of searchPathForDirectoriesInDomains. */
+typedef enum {
+	NSApplicationDirectory = 1,
+	NSDemoApplicationDirectory,
+	NSDeveloperApplicationDirectory,
+	NSAdminApplicationDirectory,
+	NSLibraryDirectory,
+	NSDeveloperDirectory,
+	NSUserDirectory,
+	NSDocumentationDirectory,
+	NSDocumentDirectory,
+	NSCoreServiceDirectory,
+	NSDesktopDirectory = 12,
+	NSCachesDirectory = 13,
+	NSApplicationSupportDirectory = 14,
+	NSDownloadsDirectory = 15,
+	NSAllApplicationsDirectory = 100,
+	NSAllLibrariesDirectory = 101
+} NSSearchPathDirectory;
+
+/* The domains of searchPathForDirectoriesInDomains. */
+typedef enum {
+	NSUserDomainMask = 1,
+	NSLocalDomainMask = 2,
+	NSNetworkDomainMask = 4,
+	NSSystemDomainMask = 8,
+	NSAllDomainsMask = 0x0ffff
+} NSSearchPathDomainMask;
+
+/* Return the paths of a standard directory in the domains of the mask. */
+FOUNDATION_EXPORT NSArray *NSSearchPathForDirectoriesInDomains(NSSearchPathDirectory directory, NSSearchPathDomainMask domainMask, BOOL expandTilde);
+
+@interface NSArray (NSArrayPathExtensions)
+- (NSArray *)pathsMatchingExtensions:(NSArray *)filterTypes;
+@end
+
+@interface NSString (NSStringPathExtensions2)
+- (NSUInteger)completePathIntoString:(NSString **)outputName caseSensitive:(BOOL)flag matchesIntoArray:(NSArray **)outputArray filterTypes:(NSArray *)filterTypes;
+- (NSArray *)stringsByAppendingPaths:(NSArray *)paths;
+@end
