@@ -60690,8 +60690,10 @@ T _objc_memmove_collectable
 T _objc_msgSend
 T _objc_msgSendSuper
 T _objc_msgSendSuper_stret
+T _objc_msgSend_fpret
 T _objc_msgSend_stret
 T _objc_msgSendv
+T _objc_msgSendv_fpret
 T _objc_msgSendv_stret
 T _objc_numberAllocated
 T _objc_setClassHandler

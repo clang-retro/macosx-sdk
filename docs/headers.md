@@ -181,6 +181,29 @@ The Foundation headers also have `NSGeometry`, `NSMethodSignature`,
 `NSInvocation`, `NSProcessInfo`, `NSNotification`, `NSRunLoop`,
 `NSAttributedString` and the path functions of `NSPathUtilities.h`.
 
+They also have these groups:
+
+- Values and text: `NSCharacterSet`, `NSScanner`, `NSIndexSet`,
+  `NSIndexPath`, `NSDecimal`, `NSDecimalNumber`, `NSAffineTransform`,
+  `NSByteOrder.h` and `NSError`.
+- Formatters, dates and locales: `NSFormatter`, `NSNumberFormatter`,
+  `NSDateFormatter`, `NSCalendarDate`, `NSCalendar`, `NSTimeZone` and
+  `NSLocale`.
+- Collections: `NSSortDescriptor`, `NSValueTransformer`, the hash and
+  map table functions, and the 10.5 classes `NSHashTable`, `NSMapTable`,
+  `NSPointerArray` and `NSPointerFunctions`. On 10.0 to 10.4,
+  `NSHashTable` and `NSMapTable` are opaque structs, as before 10.5.
+- Archives and preferences: `NSCoder`, `NSArchiver`, `NSUnarchiver`,
+  `NSKeyedArchiver`, `NSKeyedUnarchiver`, `NSPropertyListSerialization`,
+  `NSUserDefaults` and `NSURL`.
+
+A class that programs can subclass has instance variables of the size
+that it has on 10.4, or more. Some classes do not have the same size on
+all releases. A header gives the largest size, so that the instance
+variables of a subclass do not overlap the instance variables of the
+class. The class does not exist before the release that first exports
+it (for example `NSError` is 10.3 and later).
+
 ## AppKit and Cocoa
 
 The AppKit headers in `frameworks/AppKit.framework/Headers/` were
