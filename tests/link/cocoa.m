@@ -78,6 +78,23 @@ SIZE(NSTableView, 252);
 SIZE(NSOutlineView, 332);
 SIZE(NSBrowserCell, 28);
 SIZE(NSBrowser, 212);
+SIZE(NSPanel, 132);
+SIZE(NSSavePanel, 260);
+SIZE(NSOpenPanel, 276);
+SIZE(NSAlert, 108);
+SIZE(NSColorPanel, 228);
+SIZE(NSFontPanel, 260);
+SIZE(NSPrinter, 28);
+SIZE(NSPrintInfo, 16);
+SIZE(NSPrintOperation, 20);
+SIZE(NSDrawer, 56);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+SIZE(NSPrintPanel, 52);
+SIZE(NSPageLayout, 36);
+#else
+SIZE(NSPrintPanel, 180);
+SIZE(NSPageLayout, 164);
+#endif
 
 /* A view with an instance variable of its own, after those of NSView. */
 @interface TestView : NSView <NSTextInput> {
@@ -236,6 +253,29 @@ int main(void) {
       [br setMaxVisibleColumns:2];
       (void)[ov outlineTableColumn];
       [br release]; [ov release]; [col release]; [tab release];
+    }
+    {
+      /* The panels and the print objects. They are made but not shown. */
+      NSAlert *al = [[NSAlert alloc] init];
+      NSPrintInfo *pi = [NSPrintInfo sharedPrintInfo];
+      NSMutableData *pdf = [NSMutableData data];
+      NSPrintOperation *op = [NSPrintOperation PDFOperationWithView:view insideRect:[view bounds] toData:pdf printInfo:pi];
+      NSDrawer *dr = [[NSDrawer alloc] initWithContentSize:NSMakeSize(32, 32) preferredEdge:NSMinXEdge];
+      [al setMessageText:@"m"];
+      [al addButtonWithTitle:@"OK"];
+      [al setAlertStyle:NSInformationalAlertStyle];
+      if ([[al buttons] count] != 1 || [pi orientation] > NSLandscapeOrientation) fails++;
+      [op setShowsPrintPanel:NO];
+      [op runOperation];
+      (void)[NSSavePanel savePanel];
+      (void)[[NSOpenPanel openPanel] canChooseFiles];
+      (void)[[NSColorPanel sharedColorPanel] color];
+      (void)[NSFontPanel sharedFontPanelExists];
+      (void)[NSPrinter printerNames];
+      (void)[NSPageLayout pageLayout];
+      (void)[NSPrintPanel printPanel];
+      if (NSAppKitVersionNumber < NSAppKitVersionNumber10_0) fails++;
+      [dr release]; [al release];
     }
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }
