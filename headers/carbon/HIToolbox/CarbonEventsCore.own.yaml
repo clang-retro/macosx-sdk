@@ -1,0 +1,119 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CoreFoundation.h
+- typedef: {name: EventTime, type: double}
+- typedef: {name: EventTimeout, type: EventTime}
+- typedef: {name: EventTimerInterval, type: EventTime}
+- define: {name: kEventDurationSecond, value: ((EventTime)1.0)}
+- define: {name: kEventDurationMillisecond, value: ((EventTime)(kEventDurationSecond / 1000))}
+- define: {name: kEventDurationMicrosecond, value: ((EventTime)(kEventDurationSecond / 1000000))}
+- define: {name: kEventDurationNanosecond, value: ((EventTime)(kEventDurationSecond / 1000000000))}
+- define: {name: kEventDurationMinute, value: ((EventTime)(kEventDurationSecond * 60))}
+- define: {name: kEventDurationHour, value: ((EventTime)(kEventDurationMinute * 60))}
+- define: {name: kEventDurationDay, value: ((EventTime)(kEventDurationHour * 24))}
+- define: {name: kEventDurationNoWait, value: ((EventTime)0.0)}
+- define: {name: kEventDurationForever, value: ((EventTime)(-1.0))}
+- define: {name: "TicksToEventTime(t)", value: "((EventTime)((t) / 60.0))"}
+- define: {name: "EventTimeToTicks(t)", value: "((UInt32)(((t) * 60) + 0.5))"}
+- typedef: {name: EventParamName, type: OSType}
+- typedef: {name: EventParamType, type: OSType}
+- typedef: {name: EventLoopRef, type: struct OpaqueEventLoopRef *}
+- typedef: {name: EventQueueRef, type: struct OpaqueEventQueueRef *}
+- typedef: {name: EventRef, type: struct OpaqueEventRef *}
+- typedef: {name: EventLoopTimerRef, type: struct __EventLoopTimer *}
+- typedef: {name: EventHandlerRef, type: struct OpaqueEventHandlerRef *}
+- typedef: {name: EventHandlerCallRef, type: struct OpaqueEventHandlerCallRef *}
+- typedef: {name: EventTargetRef, type: struct OpaqueEventTargetRef *}
+- typedef: {name: EventHotKeyRef, type: struct OpaqueEventHotKeyRef *}
+- typedef: {name: EventAttributes, type: UInt32}
+- enum:
+    values:
+    - {name: kEventAttributeNone, value: 0}
+    - {name: kEventAttributeUserEvent, value: 1 << 0}
+    - {name: kEventAttributeMonitored, value: 1 << 3}
+- typedef: {name: EventPriority, type: SInt16}
+- enum:
+    values:
+    - {name: kEventPriorityLow, value: 0}
+    - {name: kEventPriorityStandard, value: 1}
+    - {name: kEventPriorityHigh, value: 2}
+- enum:
+    values:
+    - {name: kEventLeaveInQueue, value: "false"}
+    - {name: kEventRemoveFromQueue, value: "true"}
+- struct:
+    name: EventTypeSpec
+    size: 8
+    members:
+    - {name: eventClass, type: UInt32}
+    - {name: eventKind, type: UInt32}
+- struct:
+    name: EventHotKeyID
+    size: 8
+    members:
+    - {name: signature, type: OSType}
+    - {name: id, type: UInt32}
+- callback: OSStatus EventHandlerProcPtr(EventHandlerCallRef inHandlerCallRef, EventRef inEvent, void *inUserData)
+- callback: void EventLoopTimerProcPtr(EventLoopTimerRef inTimer, void *inUserData)
+- typedef: {name: EventLoopIdleTimerMessage, type: UInt16}
+- enum:
+    values:
+    - {name: kEventLoopIdleTimerStarted, value: 1}
+    - {name: kEventLoopIdleTimerIdling, value: 2}
+    - {name: kEventLoopIdleTimerStopped, value: 3}
+- callback: void EventLoopIdleTimerProcPtr(EventLoopTimerRef inTimer, EventLoopIdleTimerMessage inState, void *inUserData)
+- callback: Boolean EventComparatorProcPtr(EventRef inEvent, void *inCompareData)
+- proto: EventLoopRef GetCurrentEventLoop(void)
+- proto: EventLoopRef GetMainEventLoop(void)
+- proto: OSStatus RunCurrentEventLoop(EventTimeout inTimeout)
+- proto: OSStatus QuitEventLoop(EventLoopRef inEventLoop)
+- proto: CFTypeRef GetCFRunLoopFromEventLoop(EventLoopRef inEventLoop)
+- proto: OSStatus ReceiveNextEvent(ItemCount inNumTypes, const EventTypeSpec *inList, EventTimeout inTimeout, Boolean inPullEvent, EventRef *outEvent)
+- proto: OSStatus CreateEvent(CFAllocatorRef inAllocator, UInt32 inClassID, UInt32 inKind, EventTime inWhen, EventAttributes inAttributes, EventRef *outEvent)
+- proto: EventRef CopyEvent(EventRef inOther)
+- proto: EventRef CopyEventAs(CFAllocatorRef inAllocator, EventRef inOther, UInt32 inEventClass, UInt32 inEventKind)
+- proto: EventRef RetainEvent(EventRef inEvent)
+- proto: ItemCount GetEventRetainCount(EventRef inEvent)
+- proto: void ReleaseEvent(EventRef inEvent)
+- proto: OSStatus SetEventParameter(EventRef inEvent, EventParamName inName, EventParamType inType, UInt32 inSize, const void *inDataPtr)
+- proto: OSStatus GetEventParameter(EventRef inEvent, EventParamName inName, EventParamType inDesiredType, EventParamType *outActualType, UInt32 inBufferSize, UInt32 *outActualSize, void *outData)
+- proto: UInt32 GetEventClass(EventRef inEvent)
+- proto: UInt32 GetEventKind(EventRef inEvent)
+- proto: EventTime GetEventTime(EventRef inEvent)
+- proto: OSStatus SetEventTime(EventRef inEvent, EventTime inTime)
+- proto: EventQueueRef GetCurrentEventQueue(void)
+- proto: EventQueueRef GetMainEventQueue(void)
+- proto: OSStatus PostEventToQueue(EventQueueRef inQueue, EventRef inEvent, EventPriority inPriority)
+- proto: OSStatus FlushEventsMatchingListFromQueue(EventQueueRef inQueue, ItemCount inNumTypes, const EventTypeSpec *inList)
+- proto: OSStatus FlushSpecificEventsFromQueue(EventQueueRef inQueue, EventComparatorUPP inComparator, void *inCompareData)
+- proto: OSStatus FlushEventQueue(EventQueueRef inQueue)
+- proto: EventRef FindSpecificEventInQueue(EventQueueRef inQueue, EventComparatorUPP inComparator, void *inCompareData)
+- proto: ItemCount GetNumEventsInQueue(EventQueueRef inQueue)
+- proto: OSStatus RemoveEventFromQueue(EventQueueRef inQueue, EventRef inEvent)
+- proto: Boolean IsEventInQueue(EventQueueRef inQueue, EventRef inEvent)
+- proto: EventRef AcquireFirstMatchingEventInQueue(EventQueueRef inQueue, ItemCount inNumTypes, const EventTypeSpec *inList, OptionBits inOptions)
+- proto: EventRef GetCurrentEvent(void)
+- proto: UInt32 GetCurrentEventButtonState(void)
+- proto: UInt32 GetCurrentEventKeyModifiers(void)
+- proto: UInt32 GetCurrentButtonState(void)
+- proto: UInt32 GetCurrentKeyModifiers(void)
+- proto: EventTime GetCurrentEventTime(void)
+- proto: OSStatus InstallEventLoopTimer(EventLoopRef inEventLoop, EventTimerInterval inFireDelay, EventTimerInterval inInterval, EventLoopTimerUPP inTimerProc, void *inTimerData, EventLoopTimerRef *outTimer)
+- proto: OSStatus InstallEventLoopIdleTimer(EventLoopRef inEventLoop, EventTimerInterval inDelay, EventTimerInterval inInterval, EventLoopIdleTimerUPP inTimerProc, void *inTimerData, EventLoopTimerRef *outTimer)
+- proto: OSStatus RemoveEventLoopTimer(EventLoopTimerRef inTimer)
+- proto: OSStatus SetEventLoopTimerNextFireTime(EventLoopTimerRef inTimer, EventTimerInterval inNextFire)
+- proto: OSStatus InstallEventHandler(EventTargetRef inTarget, EventHandlerUPP inHandler, ItemCount inNumTypes, const EventTypeSpec *inList, void *inUserData, EventHandlerRef *outRef)
+- proto: OSStatus InstallStandardEventHandler(EventTargetRef inTarget)
+- proto: OSStatus RemoveEventHandler(EventHandlerRef inHandlerRef)
+- proto: OSStatus AddEventTypesToHandler(EventHandlerRef inHandlerRef, ItemCount inNumTypes, const EventTypeSpec *inList)
+- proto: OSStatus RemoveEventTypesFromHandler(EventHandlerRef inHandlerRef, ItemCount inNumTypes, const EventTypeSpec *inList)
+- proto: OSStatus CallNextEventHandler(EventHandlerCallRef inCallRef, EventRef inEvent)
+- proto: OSStatus SendEventToEventTarget(EventRef inEvent, EventTargetRef inTarget)
+- proto: OSStatus SendEventToEventTargetWithOptions(EventRef inEvent, EventTargetRef inTarget, OptionBits inOptions)
+- enum:
+    values:
+    - {name: kEventTargetDontPropagate, value: 1 << 0}
+    - {name: kEventTargetSendToAllHandlers, value: 1 << 1}
+- proto: OSStatus RegisterEventHotKey(UInt32 inHotKeyCode, UInt32 inHotKeyModifiers, EventHotKeyID inHotKeyID, EventTargetRef inTarget, OptionBits inOptions, EventHotKeyRef *outRef)
+- proto: OSStatus UnregisterEventHotKey(EventHotKeyRef inHotKey)

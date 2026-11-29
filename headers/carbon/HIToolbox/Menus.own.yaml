@@ -1,0 +1,222 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: MenuItemIndex, type: UInt16}
+- typedef: {name: MenuID, type: SInt16}
+- typedef: {name: MenuCommand, type: UInt32}
+- typedef: {name: MenuItemID, type: UInt32}
+- typedef: {name: MenuAttributes, type: UInt32}
+- typedef: {name: MenuItemAttributes, type: UInt32}
+- typedef: {name: MenuTrackingMode, type: UInt32}
+- typedef: {name: MenuEventOptions, type: UInt32}
+- typedef: {name: MenuDefType, type: UInt32}
+- typedef: {name: MenuItemDataFlags, type: UInt64}
+- typedef: {name: MenuBarHandle, type: Handle}
+- enum:
+    values:
+    - {name: kMenuAttrExcludesMarkColumn, value: 1 << 0}
+    - {name: kMenuAttrAutoDisable, value: 1 << 2}
+    - {name: kMenuAttrUsePencilGlyph, value: 1 << 3}
+    - {name: kMenuAttrHidden, value: 1 << 4}
+    - {name: kMenuAttrCondenseSeparators, value: 1 << 5}
+    - {name: kMenuAttrDoNotCacheImage, value: 1 << 6}
+    - {name: kMenuAttrDoNotUseUserCommandKeys, value: 1 << 7}
+- enum:
+    values:
+    - {name: kMenuItemAttrDisabled, value: 1 << 0}
+    - {name: kMenuItemAttrIconDisabled, value: 1 << 1}
+    - {name: kMenuItemAttrSubmenuParentChoosable, value: 1 << 2}
+    - {name: kMenuItemAttrDynamic, value: 1 << 3}
+    - {name: kMenuItemAttrNotPreviousAlternate, value: 1 << 4}
+    - {name: kMenuItemAttrHidden, value: 1 << 5}
+    - {name: kMenuItemAttrSeparator, value: 1 << 6}
+    - {name: kMenuItemAttrSectionHeader, value: 1 << 7}
+    - {name: kMenuItemAttrIgnoreMeta, value: 1 << 8}
+    - {name: kMenuItemAttrAutoRepeat, value: 1 << 9}
+    - {name: kMenuItemAttrUseVirtualKey, value: 1 << 10}
+    - {name: kMenuItemAttrCustomDraw, value: 1 << 11}
+    - {name: kMenuItemAttrIncludeInCmdKeyMatching, value: 1 << 12}
+    - {name: kMenuItemAttrAutoDisable, value: 1 << 13}
+    - {name: kMenuItemAttrUpdateSingleItem, value: 1 << 14}
+- enum:
+    values:
+    - {name: kMenuTrackingModeMouse, value: 1}
+    - {name: kMenuTrackingModeKeyboard, value: 2}
+- enum:
+    values:
+    - {name: kMenuEventIncludeDisabledItems, value: 0x0001}
+    - {name: kMenuEventQueryOnly, value: 0x0002}
+    - {name: kMenuEventDontCheckSubmenus, value: 0x0004}
+- enum:
+    values:
+    - {name: kMenuDefProcPtr, value: 0}
+    - {name: kMenuDefClassID, value: 1}
+- enum:
+    values:
+    - {name: kHierarchicalFontMenuOption, value: 0x00000001}
+- enum:
+    values:
+    - {name: kMenuDismissedBySelection, value: "'sltn'"}
+    - {name: kMenuDismissedByUserCancel, value: "'uscl'"}
+    - {name: kMenuDismissedByMouseDown, value: "'mdwn'"}
+    - {name: kMenuDismissedByMouseUp, value: "'mupp'"}
+    - {name: kMenuDismissedByKeyEvent, value: "'kevt'"}
+    - {name: kMenuDismissedByAppSwitch, value: "'swch'"}
+    - {name: kMenuDismissedByTimeout, value: "'time'"}
+    - {name: kMenuDismissedByCancelMenuTracking, value: "'canc'"}
+    - {name: kMenuDismissedByActivationChange, value: "'actv'"}
+    - {name: kMenuDismissedByFocusChange, value: "'focs'"}
+- enum:
+    values:
+    - {name: kMenuItemDataText, value: 1 << 0}
+    - {name: kMenuItemDataMark, value: 1 << 1}
+    - {name: kMenuItemDataCmdKey, value: 1 << 2}
+    - {name: kMenuItemDataCmdKeyGlyph, value: 1 << 3}
+    - {name: kMenuItemDataCmdKeyModifiers, value: 1 << 4}
+    - {name: kMenuItemDataStyle, value: 1 << 5}
+    - {name: kMenuItemDataEnabled, value: 1 << 6}
+    - {name: kMenuItemDataIconEnabled, value: 1 << 7}
+    - {name: kMenuItemDataIconID, value: 1 << 8}
+    - {name: kMenuItemDataIconHandle, value: 1 << 9}
+    - {name: kMenuItemDataCommandID, value: 1 << 10}
+    - {name: kMenuItemDataTextEncoding, value: 1 << 11}
+    - {name: kMenuItemDataSubmenuID, value: 1 << 12}
+    - {name: kMenuItemDataSubmenuHandle, value: 1 << 13}
+    - {name: kMenuItemDataFontID, value: 1 << 14}
+    - {name: kMenuItemDataRefcon, value: 1 << 15}
+    - {name: kMenuItemDataAttributes, value: 1 << 16}
+    - {name: kMenuItemDataCFString, value: 1 << 17}
+    - {name: kMenuItemDataProperties, value: 1 << 18}
+    - {name: kMenuItemDataIndent, value: 1 << 19}
+    - {name: kMenuItemDataCmdVirtualKey, value: 1 << 20}
+    - {name: kMenuItemDataAllDataVersionOne, value: 0x000FFFFF}
+    - {name: kMenuItemDataAllDataVersionTwo, value: 0x001FFFFF}
+- struct:
+    name: MenuTrackingData
+    members:
+    - {name: menu, type: MenuRef}
+    - {name: itemSelected, type: MenuItemIndex}
+    - {name: itemUnderMouse, type: MenuItemIndex}
+    - {name: itemRect, type: Rect}
+    - {name: virtualMenuTop, type: SInt32}
+    - {name: virtualMenuBottom, type: SInt32}
+- typedef: {name: MenuTrackingDataPtr, type: MenuTrackingData *}
+- struct:
+    name: MenuItemDataRec
+    members:
+    - {name: whichData, type: MenuItemDataFlags}
+    - {name: text, type: StringPtr}
+    - {name: mark, type: UniChar}
+    - {name: cmdKey, type: UniChar}
+    - {name: cmdKeyGlyph, type: UInt32}
+    - {name: cmdKeyModifiers, type: UInt32}
+    - {name: style, type: Style}
+    - {name: enabled, type: Boolean}
+    - {name: iconEnabled, type: Boolean}
+    - {name: filler1, type: UInt8}
+    - {name: iconID, type: SInt32}
+    - {name: iconType, type: UInt32}
+    - {name: iconHandle, type: Handle}
+    - {name: cmdID, type: MenuCommand}
+    - {name: encoding, type: TextEncoding}
+    - {name: submenuID, type: MenuID}
+    - {name: submenuHandle, type: MenuRef}
+    - {name: fontID, type: SInt32}
+    - {name: refcon, type: UInt32}
+    - {name: attr, type: OptionBits}
+    - {name: cfText, type: CFStringRef}
+    - {name: properties, type: Collection}
+    - {name: indent, type: UInt32}
+    - {name: cmdVirtualKey, type: UInt16}
+- typedef: {name: MenuItemDataPtr, type: MenuItemDataRec *}
+- struct:
+    name: MenuDefSpec
+    members:
+    - {name: defType, type: MenuDefType}
+    - name: u
+      union:
+      - {name: defProc, type: MenuDefUPP}
+      - name: view
+        struct:
+        - {name: classID, type: CFStringRef}
+        - {name: initEvent, type: EventRef}
+- typedef: {name: MenuDefSpecPtr, type: MenuDefSpec *}
+- proto: OSStatus CreateNewMenu(MenuID inMenuID, MenuAttributes inMenuAttributes, MenuRef *outMenuRef)
+- proto: OSStatus CreateCustomMenu(const MenuDefSpec *inDefSpec, MenuID inMenuID, MenuAttributes inMenuAttributes, MenuRef *outMenuRef)
+- proto: Boolean IsValidMenu(MenuRef inMenu)
+- proto: ItemCount GetMenuRetainCount(MenuRef inMenu)
+- proto: OSStatus RetainMenu(MenuRef inMenu)
+- proto: OSStatus ReleaseMenu(MenuRef inMenu)
+- proto: OSStatus DuplicateMenu(MenuRef inSourceMenu, MenuRef *outMenu)
+- proto: OSStatus CopyMenuTitleAsCFString(MenuRef inMenu, CFStringRef *outString)
+- proto: OSStatus SetMenuTitleWithCFString(MenuRef inMenu, CFStringRef inString)
+- proto: OSStatus SetMenuTitleIcon(MenuRef inMenu, UInt32 inType, void *inIcon)
+- proto: OSStatus GetMenuTitleIcon(MenuRef inMenu, UInt32 *outType, void **outIcon)
+- proto: OSStatus InvalidateMenuSize(MenuRef inMenu)
+- proto: Boolean IsMenuSizeInvalid(MenuRef inMenu)
+- proto: OSStatus EraseMenuBackground(MenuRef inMenu, const Rect *inEraseRect, CGContextRef inContext)
+- proto: OSStatus ScrollMenuImage(MenuRef inMenu, const Rect *inScrollRect, int inHScroll, int inVScroll, CGContextRef inContext)
+- proto: OSStatus AppendMenuItemTextWithCFString(MenuRef inMenu, CFStringRef inString, MenuItemAttributes inAttributes, MenuCommand inCommandID, MenuItemIndex *outNewItem)
+- proto: OSStatus InsertMenuItemTextWithCFString(MenuRef inMenu, CFStringRef inString, MenuItemIndex inAfterItem, MenuItemAttributes inAttributes, MenuCommand inCommandID)
+- proto: UInt16 CountMenuItems(MenuRef theMenu)
+- proto: OSStatus DeleteMenuItems(MenuRef inMenu, MenuItemIndex inFirstItem, ItemCount inNumItems)
+- proto: OSStatus CopyMenuItems(MenuRef inSourceMenu, MenuItemIndex inFirstItem, ItemCount inNumItems, MenuRef inDestMenu, MenuItemIndex inInsertAfter)
+- proto: OSStatus SetMenuItemTextWithCFString(MenuRef inMenu, MenuItemIndex inItem, CFStringRef inString)
+- proto: OSStatus CopyMenuItemTextAsCFString(MenuRef inMenu, MenuItemIndex inItem, CFStringRef *outString)
+- proto: OSErr SetMenuItemCommandKey(MenuRef inMenu, MenuItemIndex inItem, Boolean inSetVirtualKey, UInt16 inKey)
+- proto: OSErr GetMenuItemCommandKey(MenuRef inMenu, MenuItemIndex inItem, Boolean inGetVirtualKey, UInt16 *outKey)
+- proto: OSStatus SetMenuItemHierarchicalMenu(MenuRef inMenu, MenuItemIndex inItem, MenuRef inHierMenu)
+- proto: OSStatus GetMenuItemHierarchicalMenu(MenuRef inMenu, MenuItemIndex inItem, MenuRef *outHierMenu)
+- proto: OSStatus SetMenuItemIndent(MenuRef inMenu, MenuItemIndex inItem, UInt32 inIndent)
+- proto: OSStatus GetMenuItemIndent(MenuRef inMenu, MenuItemIndex inItem, UInt32 *outIndent)
+- proto: OSStatus GetMenuAttributes(MenuRef menu, MenuAttributes *outAttributes)
+- proto: OSStatus ChangeMenuAttributes(MenuRef menu, MenuAttributes setTheseAttributes, MenuAttributes clearTheseAttributes)
+- proto: OSStatus GetMenuItemAttributes(MenuRef menu, MenuItemIndex item, MenuItemAttributes *outAttributes)
+- proto: OSStatus ChangeMenuItemAttributes(MenuRef menu, MenuItemIndex item, MenuItemAttributes setTheseAttributes, MenuItemAttributes clearTheseAttributes)
+- proto: void DisableAllMenuItems(MenuRef theMenu)
+- proto: void EnableAllMenuItems(MenuRef theMenu)
+- proto: Boolean MenuHasEnabledItems(MenuRef theMenu)
+- proto: OSStatus GetMenuType(MenuRef theMenu, UInt16 *outType)
+- proto: ItemCount CountMenuItemsWithCommandID(MenuRef inMenu, MenuCommand inCommandID)
+- proto: OSStatus GetIndMenuItemWithCommandID(MenuRef inMenu, MenuCommand inCommandID, UInt32 inItemIndex, MenuRef *outMenu, MenuItemIndex *outIndex)
+- proto: void EnableMenuCommand(MenuRef inMenu, MenuCommand inCommandID)
+- proto: void DisableMenuCommand(MenuRef inMenu, MenuCommand inCommandID)
+- proto: Boolean IsMenuCommandEnabled(MenuRef inMenu, MenuCommand inCommandID)
+- proto: OSStatus SetMenuCommandMark(MenuRef inMenu, MenuCommand inCommandID, UniChar inMark)
+- proto: OSStatus GetMenuCommandMark(MenuRef inMenu, MenuCommand inCommandID, UniChar *outMark)
+- proto: OSStatus GetMenuCommandProperty(MenuRef inMenu, MenuCommand inCommandID, OSType inPropertyCreator, OSType inPropertyTag, ByteCount inBufferSize, ByteCount *outActualSize, void *inPropertyBuffer)
+- proto: OSStatus GetMenuCommandPropertySize(MenuRef inMenu, MenuCommand inCommandID, OSType inPropertyCreator, OSType inPropertyTag, ByteCount *outSize)
+- proto: OSStatus SetMenuCommandProperty(MenuRef inMenu, MenuCommand inCommandID, OSType inPropertyCreator, OSType inPropertyTag, ByteCount inPropertySize, const void *inPropertyData)
+- proto: OSStatus RemoveMenuCommandProperty(MenuRef inMenu, MenuCommand inCommandID, OSType inPropertyCreator, OSType inPropertyTag)
+- proto: OSStatus GetMenuItemPropertyAttributes(MenuRef menu, MenuItemIndex item, OSType propertyCreator, OSType propertyTag, UInt32 *attributes)
+- proto: OSStatus ChangeMenuItemPropertyAttributes(MenuRef menu, MenuItemIndex item, OSType propertyCreator, OSType propertyTag, UInt32 attributesToSet, UInt32 attributesToClear)
+- proto: OSStatus CopyMenuItemData(MenuRef inMenu, MenuItemID inItem, Boolean inIsCommandID, MenuItemDataPtr ioData)
+- proto: OSStatus SetMenuItemData(MenuRef inMenu, MenuItemID inItem, Boolean inIsCommandID, const MenuItemDataRec *inData)
+- proto: OSStatus InvalidateMenuItems(MenuRef inMenu, MenuItemIndex inFirstItem, ItemCount inNumItems)
+- proto: Boolean IsMenuItemInvalid(MenuRef inMenu, MenuItemIndex inItem)
+- proto: OSStatus UpdateInvalidMenuItems(MenuRef inMenu)
+- proto: OSStatus InvalidateMenuEnabling(MenuRef inMenu)
+- proto: Boolean IsMenuBarInvalid(MenuRef rootMenu)
+- proto: OSStatus GetMenuTrackingData(MenuRef theMenu, MenuTrackingData *outData)
+- proto: OSStatus CancelMenuTracking(MenuRef inRootMenu, Boolean inImmediate, UInt32 inDismissalReason)
+- proto: Boolean IsMenuKeyEvent(MenuRef inStartMenu, EventRef inEvent, MenuEventOptions inOptions, MenuRef *outMenu, MenuItemIndex *outMenuItem)
+- proto: Boolean IsShowContextualMenuEvent(EventRef inEvent)
+- proto: OSStatus SetRootMenu(MenuRef inMenu)
+- proto: MenuRef AcquireRootMenu(void)
+- proto: MenuID GetMenuID(MenuRef menu)
+- proto: void SetMenuID(MenuRef menu, MenuID menuID)
+- proto: SInt16 GetMenuWidth(MenuRef menu)
+- proto: void SetMenuWidth(MenuRef menu, SInt16 width)
+- proto: SInt16 GetMenuHeight(MenuRef menu)
+- proto: void SetMenuHeight(MenuRef menu, SInt16 height)
+- proto: StringPtr GetMenuTitle(MenuRef menu, Str255 title)
+- proto: OSStatus SetMenuTitle(MenuRef menu, ConstStr255Param title)
+- proto: OSStatus GetMenuDefinition(MenuRef menu, MenuDefSpecPtr outDefSpec)
+- proto: OSStatus SetMenuDefinition(MenuRef menu, const MenuDefSpec *defSpec)
+- proto: OSStatus RegisterMenuDefinition(SInt16 inResID, MenuDefSpecPtr inDefSpec)
+- proto: OSStatus DisposeMenuBar(MenuBarHandle inMbar)
+- proto: OSStatus DuplicateMenuBar(MenuBarHandle inMbar, MenuBarHandle *outMbar)
+- proto: void SetMenuFlashCount(short count)
+- proto: OSStatus CreateStandardFontMenu(MenuRef menu, MenuItemIndex afterItem, MenuID firstHierMenuID, OptionBits options, ItemCount *outHierMenuCount)
+- proto: OSStatus UpdateStandardFontMenu(MenuRef menu, ItemCount *outHierMenuCount)
+- proto: OSStatus GetFontFamilyFromMenuSelection(MenuRef menu, MenuItemIndex item, FMFontFamily *outFontFamily, FMFontStyle *outStyle)

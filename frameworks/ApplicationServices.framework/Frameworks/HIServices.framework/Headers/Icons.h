@@ -295,7 +295,6 @@ enum {
     kDocumentsFolderIcon = 'docs',
     kExtensionsFolderIcon = 'extn',
     kFontsFolderIcon = 'font',
-    kHelpFolderIcon = 3295177840,
     kPreferencesFolderIcon = 'prff',
     kShutdownItemsFolderIcon = 'shdf',
     kStartupItemsFolderIcon = 'strt',
@@ -323,6 +322,7 @@ enum {
     kInternetLocationMailIcon = 'ilma',
     kInternetLocationNewsIcon = 'ilnw',
 };
+#define kHelpFolderIcon 0xC4686C70U
 
 extern OSErr IconRefToIconFamily(IconRef theIconRef, IconSelectorValue whichIcons, IconFamilyHandle *iconFamily) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 

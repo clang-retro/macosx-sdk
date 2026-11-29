@@ -1,0 +1,73 @@
+/*
+ * carbonui.c: include the Carbon umbrella header and call functions of
+ * HIToolbox (Carbon Events, the Window Manager, the Menu Manager, the
+ * Control Manager, the Dialog Manager, the Scrap Manager and Appearance),
+ * so that the program links against the stubs of the Carbon framework.
+ * It uses only functions of Mac OS X 10.0, so that it links for each
+ * release.
+ */
+#include <Carbon/Carbon.h>
+
+/* Count the events that the handler receives. */
+static int events;
+
+/* Count an event and give it to the next handler. */
+static OSStatus count_event(EventHandlerCallRef call, EventRef event, void *data)
+{
+	(void)data;
+	events++;
+	return CallNextEventHandler(call, event);
+}
+
+/* Return 0 when every call gives the expected result. */
+int main(void)
+{
+	static const EventTypeSpec spec = {kEventClassCommand, kEventCommandProcess};
+	EventHandlerUPP upp;
+	EventHandlerRef handler;
+	EventRef event;
+	WindowRef window;
+	ControlRef button;
+	MenuRef menu;
+	ScrapRef scrap;
+	SInt32 metric;
+	Rect r = {100, 100, 300, 400};
+
+	if (GetCurrentEventLoop() == NULL || GetMainEventLoop() == NULL)
+		return 1;
+	upp = NewEventHandlerUPP(count_event);
+	if (InstallEventHandler(GetApplicationEventTarget(), upp, 1, &spec, NULL, &handler) != noErr)
+		return 2;
+	if (CreateEvent(NULL, kEventClassCommand, kEventCommandProcess, GetCurrentEventTime(),
+	                kEventAttributeNone, &event) != noErr)
+		return 3;
+	if (GetEventClass(event) != kEventClassCommand)
+		return 4;
+	ReleaseEvent(event);
+	RemoveEventHandler(handler);
+	DisposeEventHandlerUPP(upp);
+
+	if (CreateNewWindow(kDocumentWindowClass, kWindowStandardDocumentAttributes, &r,
+	                    &window) != noErr)
+		return 5;
+	SetWindowTitleWithCFString(window, CFSTR("carbonui"));
+	SetRect(&r, 20, 20, 100, 40);
+	if (CreatePushButtonControl(window, &r, CFSTR("OK"), &button) != noErr)
+		return 6;
+	if (IsWindowVisible(window))
+		return 7;
+	DisposeWindow(window);
+
+	if (CreateNewMenu(128, 0, &menu) != noErr)
+		return 8;
+	AppendMenuItemTextWithCFString(menu, CFSTR("Item"), 0, kHICommandOK, NULL);
+	if (CountMenuItems(menu) != 1)
+		return 9;
+	DisposeMenu(menu);
+
+	if (GetCurrentScrap(&scrap) != noErr)
+		return 10;
+	if (GetThemeMetric(kThemeMetricScrollBarWidth, &metric) != noErr)
+		return 11;
+	return events;
+}

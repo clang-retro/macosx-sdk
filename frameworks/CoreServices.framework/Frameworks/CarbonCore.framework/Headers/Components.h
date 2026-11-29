@@ -87,8 +87,8 @@ enum {
 
 enum {
     cmpIsMissing = 536870912,
-    cmpWantsRegisterMessage = 2147483648,
 };
+#define cmpWantsRegisterMessage 0x80000000U
 
 enum {
     kComponentOpenSelect = -1,

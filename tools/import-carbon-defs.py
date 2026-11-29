@@ -78,6 +78,23 @@ LAYOUT = {
     "SpeechManager": {"SpeechSynthesis": "SpeechSynthesis"},
     "ProcessMgr": {"HIServices": "Processes"},
     "Iconutil": {"HIServices": "Icons"},
+    "EventMgr": {"HIToolbox": "Events"},
+    "ToolboxEvent": {"HIToolbox": "Events.Toolbox"},
+    "OSEvent": {"HIToolbox": "Events.OS"},
+    "WindowMgr": {"HIToolbox": "MacWindows"},
+    "MenuMgr": {"HIToolbox": "Menus"},
+    "ControlMgr": {"HIToolbox": "Controls"},
+    "DialogMgr": {"HIToolbox": "Dialogs"},
+    "TextEdit": {"HIToolbox": "TextEdit"},
+    "ListMgr": {"HIToolbox": "Lists"},
+    "Appearance": {"HIToolbox": "Appearance"},
+    "ScrapMgr": {"HIToolbox": "Scrap"},
+    "DragMgr": {"HIToolbox": "Drag"},
+    "HelpMgr": {"HIToolbox": "MacHelp"},
+    "NotifyMgr": {"HIToolbox": "Notification"},
+    "ContextualMenus": {"HIToolbox": "ContextualMenu"},
+    "TextServices": {"HIToolbox": "TextServices"},
+    "Navigation": {"NavigationServices": "Navigation"},
 }
 
 # The keys of a function or a callback that Mac OS X uses.

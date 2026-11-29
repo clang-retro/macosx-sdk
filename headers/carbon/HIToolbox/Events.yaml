@@ -1,0 +1,166 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/EventMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: nullEvent
+      value: 0
+    - name: mouseDown
+      value: 1
+    - name: mouseUp
+      value: 2
+    - name: keyDown
+      value: 3
+    - name: keyUp
+      value: 4
+    - name: autoKey
+      value: 5
+    - name: updateEvt
+      value: 6
+    - name: diskEvt
+      value: 7
+    - name: activateEvt
+      value: 8
+    - name: networkEvt
+      value: 10
+    - name: driverEvt
+      value: 11
+    - name: app1Evt
+      value: 12
+    - name: app2Evt
+      value: 13
+    - name: app3Evt
+      value: 14
+    - name: app4Evt
+      value: 15
+    - name: kHighLevelEvent
+      value: 23
+- enum:
+    values:
+    - name: charCodeMask
+      value: 255
+    - name: keyCodeMask
+      value: 65280
+- enum:
+    values:
+    - name: mDownMask
+      value: 2
+    - name: mUpMask
+      value: 4
+    - name: keyDownMask
+      value: 8
+    - name: keyUpMask
+      value: 16
+    - name: autoKeyMask
+      value: 32
+    - name: updateMask
+      value: 64
+    - name: diskMask
+      value: 128
+    - name: activMask
+      value: 256
+- enum:
+    values:
+    - name: highLevelEventMask
+      value: 1024
+    - name: driverMask
+      value: 2048
+    - name: app1Mask
+      value: 4096
+    - name: app2Mask
+      value: 8192
+    - name: app3Mask
+      value: 16384
+    - name: app4Mask
+      value: -32768
+    - name: everyEvent
+      value: -1
+- enum:
+    values:
+    - name: activeFlag
+      value: 1
+    - name: changeFlag
+      value: 2
+    - name: btnState
+      value: 128
+    - name: cmdKey
+      value: 256
+    - name: shiftKey
+      value: 512
+    - name: alphaLock
+      value: 1024
+    - name: optionKey
+      value: 2048
+    - name: ControlKey
+      value: 4096
+- enum:
+    values:
+    - name: rightShiftKey
+      value: 8192
+    - name: rightOptionKey
+      value: 16384
+    - name: rightControlKey
+      value: 32768
+- struct:
+    name: EventRecord
+    members:
+    - name: what
+      type: INTEGER
+    - name: message
+      type: LONGINT
+    - name: when
+      type: LONGINT
+    - name: where
+      type: Point
+    - name: modifiers
+      type: INTEGER
+    size: 16
+- typedef:
+    name: EventMask
+    type: UInt16
+- enum:
+    values:
+    - name: kNullCharCode
+      value: 0
+    - name: kHomeCharCode
+      value: 1
+    - name: kEnterCharCode
+      value: 3
+    - name: kEndCharCode
+      value: 4
+    - name: kHelpCharCode
+      value: 5
+    - name: kBellCharCode
+      value: 7
+    - name: kBackspaceCharCode
+      value: 8
+    - name: kTabCharCode
+      value: 9
+    - name: kLineFeedCharCode
+      value: 10
+    - name: kPageUpCharCode
+      value: 11
+    - name: kPageDownCharCode
+      value: 12
+    - name: kReturnCharCode
+      value: 13
+    - name: kFunctionKeyCharCode
+      value: 16
+    - name: kEscapeCharCode
+      value: 27
+    - name: kClearCharCode
+      value: 27
+    - name: kLeftArrowCharCode
+      value: 28
+    - name: kRightArrowCharCode
+      value: 29
+    - name: kUpArrowCharCode
+      value: 30
+    - name: kDownArrowCharCode
+      value: 31
+    - name: kSpaceCharCode
+      value: 32
+    - name: kDeleteCharCode
+      value: 127

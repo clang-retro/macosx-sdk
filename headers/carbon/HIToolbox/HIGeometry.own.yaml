@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: ApplicationServices/ApplicationServices.h
+- typedef: {name: HIPoint, type: CGPoint}
+- typedef: {name: HISize, type: CGSize}
+- typedef: {name: HIRect, type: CGRect}
+- typedef: {name: HICoordinateSpace, type: UInt32}
+- enum:
+    values:
+    - {name: kHICoordSpace72DPIGlobal, value: 1}
+    - {name: kHICoordSpaceScreenPixel, value: 2}
+    - {name: kHICoordSpaceWindow, value: 3}
+    - {name: kHICoordSpaceView, value: 4}
+- proto: void HIPointConvert(HIPoint *ioPoint, HICoordinateSpace inSourceSpace, void *inSourceObject, HICoordinateSpace inDestinationSpace, void *inDestinationObject)
+- proto: void HIRectConvert(HIRect *ioRect, HICoordinateSpace inSourceSpace, void *inSourceObject, HICoordinateSpace inDestinationSpace, void *inDestinationObject)
+- proto: void HISizeConvert(HISize *ioSize, HICoordinateSpace inSourceSpace, void *inSourceObject, HICoordinateSpace inDestinationSpace, void *inDestinationObject)
+- proto: float HIGetScaleFactor(void)

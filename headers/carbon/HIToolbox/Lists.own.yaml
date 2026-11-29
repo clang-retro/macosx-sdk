@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: ListRef, type: ListHandle}
+- typedef: {name: ListBounds, type: Rect}
+- typedef: {name: ListDefType, type: UInt32}
+- enum:
+    values:
+    - {name: kListDefProcPtr, value: 0}
+    - {name: kListDefUserProcType, value: 0}
+    - {name: kListDefStandardTextType, value: 1}
+    - {name: kListDefStandardIconType, value: 2}
+- struct:
+    name: ListDefSpec
+    members:
+    - {name: defType, type: ListDefType}
+    - name: u
+      union:
+      - {name: userProc, type: ListDefUPP}
+- typedef: {name: ListDefSpecPtr, type: ListDefSpec *}
+- callback: short ListSearchProcPtr(Ptr aPtr, Ptr bPtr, short aLen, short bLen)
+- proto: OSStatus CreateCustomList(const Rect *rView, const ListBounds *dataBounds, Point cellSize, const ListDefSpec *theSpec, WindowRef theWindow, Boolean drawIt, Boolean hasGrow, Boolean scrollHoriz, Boolean scrollVert, ListHandle *outList)
+- proto: OSStatus RegisterListDefinition(SInt16 inResID, ListDefSpecPtr inDefSpec)
+- proto: Rect *GetListViewBounds(ListHandle list, Rect *view)
+- proto: CGrafPtr GetListPort(ListHandle list)
+- proto: Point *GetListCellIndent(ListHandle list, Point *indent)
+- proto: Point *GetListCellSize(ListHandle list, Point *size)
+- proto: ListBounds *GetListVisibleCells(ListHandle list, ListBounds *visible)
+- proto: ControlRef GetListVerticalScrollBar(ListHandle list)
+- proto: ControlRef GetListHorizontalScrollBar(ListHandle list)
+- proto: Boolean GetListActive(ListHandle list)
+- proto: SInt32 GetListClickTime(ListHandle list)
+- proto: Point *GetListClickLocation(ListHandle list, Point *click)
+- proto: Point *GetListMouseLocation(ListHandle list, Point *mouse)
+- proto: ListClickLoopUPP GetListClickLoop(ListHandle list)
+- proto: SInt32 GetListRefCon(ListHandle list)
+- proto: Handle GetListDefinition(ListHandle list)
+- proto: Handle GetListUserHandle(ListHandle list)
+- proto: ListBounds *GetListDataBounds(ListHandle list, ListBounds *bounds)
+- proto: DataHandle GetListDataHandle(ListHandle list)
+- proto: OptionBits GetListFlags(ListHandle list)
+- proto: OptionBits GetListSelectionFlags(ListHandle list)
+- proto: void SetListViewBounds(ListHandle list, const Rect *view)
+- proto: void SetListPort(ListHandle list, CGrafPtr port)
+- proto: void SetListCellIndent(ListHandle list, Point *indent)
+- proto: void SetListClickTime(ListHandle list, SInt32 time)
+- proto: void SetListClickLoop(ListHandle list, ListClickLoopUPP clickLoop)
+- proto: void SetListLastClick(ListHandle list, Cell *lastClick)
+- proto: void SetListRefCon(ListHandle list, SInt32 refCon)
+- proto: void SetListUserHandle(ListHandle list, Handle userHandle)
+- proto: void SetListFlags(ListHandle list, OptionBits listFlags)
+- proto: void SetListSelectionFlags(ListHandle list, OptionBits selectionFlags)

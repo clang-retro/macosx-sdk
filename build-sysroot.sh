@@ -45,6 +45,22 @@ for release in "$@"; do
     cp -R "$here/frameworks/$fw/Headers" "$dest/Versions/Current/Headers"
     ln -sf Versions/Current/Headers "$dest/Headers"
   done
+  # Mac OS X 10.0 and 10.1 have no HIServices framework: HIToolbox has
+  # the Process Manager, the Icon Services and the other HIServices
+  # interfaces. Then the HIServices headers go into HIToolbox, and their
+  # includes name HIToolbox. A header of HIToolbox cannot find a framework
+  # of ApplicationServices (such as QD), so it includes the umbrella
+  # header of ApplicationServices.
+  his=$here/frameworks/ApplicationServices.framework/Frameworks/HIServices.framework/Headers
+  hit=$root/System/Library/Frameworks/Carbon.framework/Frameworks/HIToolbox.framework
+  if [ ! -d "$root/System/Library/Frameworks/ApplicationServices.framework/Frameworks/HIServices.framework" ] &&
+     [ -d "$hit/Versions/Current/Headers" ]; then
+    for f in "$his"/*.h; do
+      sed -e 's|<HIServices/|<HIToolbox/|g' \
+        -e 's|^#include <QD/[^>]*>|#include <ApplicationServices/ApplicationServices.h>|' \
+        "$f" > "$hit/Versions/Current/Headers/${f##*/}"
+    done
+  fi
   # The licenses go with the sysroot.
   lic=$root/usr/share/licenses/macosx-sdk
   mkdir -p "$lic"

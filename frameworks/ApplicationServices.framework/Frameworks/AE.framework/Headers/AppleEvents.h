@@ -23,12 +23,6 @@ extern "C" {
 typedef struct AEDesc AEDesc;
 typedef struct AEKeyDesc AEKeyDesc;
 typedef union AEArrayData AEArrayData;
-typedef struct AE_hdlr AE_hdlr;
-typedef struct AE_hdlr_selector AE_hdlr_selector;
-typedef struct AE_hdlr_table_elt AE_hdlr_table_elt;
-typedef struct AE_hdlr_table AE_hdlr_table;
-typedef struct AE_zone_tables AE_zone_tables;
-typedef struct AE_info_t AE_info_t;
 
 typedef SInt32 AEEventClass;
 
@@ -152,10 +146,6 @@ union AEArrayData {
 
 typedef AEArrayData *AEArrayDataPointer;
 
-typedef ProcPtr IdleUPP;
-
-typedef ProcPtr EventFilterUPP;
-
 typedef OSErr (*AEEventHandlerProcPtr)(const AppleEvent *evt, AppleEvent *reply, SInt32 refcon);
 typedef AEEventHandlerProcPtr AEEventHandlerUPP;
 extern AEEventHandlerUPP NewAEEventHandlerUPP(AEEventHandlerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
@@ -173,69 +163,6 @@ typedef AECoerceDescProcPtr AECoerceDescUPP;
 extern AECoerceDescUPP NewAECoerceDescUPP(AECoerceDescProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void DisposeAECoerceDescUPP(AECoerceDescUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern OSErr InvokeAECoerceDescUPP(AEDesc *desc, DescType to_type, SInt32 refcon, AEDesc *desc_out, AECoerceDescUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-struct AE_hdlr {
-    void *fn;
-    SInt32 refcon;
-};
-
-typedef AE_hdlr AE_hdlr_t;
-
-struct AE_hdlr_selector {
-    SInt32 sel0;
-    SInt32 sel1;
-};
-
-typedef AE_hdlr_selector AE_hdlr_selector_t;
-
-struct AE_hdlr_table_elt {
-    SInt32 pad_1;
-    AE_hdlr_selector_t selector;
-    AE_hdlr_t hdlr;
-    SInt32 pad_2;
-};
-
-typedef AE_hdlr_table_elt AE_hdlr_table_elt_t;
-
-struct AE_hdlr_table {
-    SInt32 pad_1;
-    SInt32 n_allocated_bytes;
-    SInt32 n_elts;
-    SInt32 pad_2[10];
-    AE_hdlr_table_elt_t elts[0];
-};
-
-typedef AE_hdlr_table AE_hdlr_table_t;
-
-typedef AE_hdlr_table_t *AE_hdlr_table_ptr;
-
-typedef AE_hdlr_table_ptr *AE_hdlr_table_h;
-
-struct AE_zone_tables {
-    AE_hdlr_table_h event_hdlr_table;
-    AE_hdlr_table_h coercion_hdlr_table;
-    AE_hdlr_table_h special_hdlr_table;
-    char pad_1[28];
-    char unknown_appl_value[4];
-    char pad_2[8];
-    Handle unknown_sys_handle;
-};
-
-typedef AE_zone_tables AE_zone_tables_t;
-
-typedef AE_zone_tables_t *AE_zone_tables_ptr;
-
-typedef AE_zone_tables_ptr *AE_zone_tables_h;
-
-struct AE_info_t {
-    char pad_1[340];
-    AE_zone_tables_h appl_zone_tables;
-    char pad_2[36];
-    AE_zone_tables_h system_zone_tables;
-    char pad_3[212];
-};
-
-typedef AE_info_t *AE_info_ptr;
 
 enum {
     invalidConnection = -609,
@@ -412,10 +339,6 @@ extern OSErr AEGetObjectAccessor(DescType desiredClass, DescType containerType, 
 extern OSErr AECallObjectAccessor(DescType desiredClass, AEDesc *containerToken, DescType containerClass, DescType keyForm, AEDesc *keyData, AEDesc *theToken) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr AESetObjectCallbacks(ProcPtr myCompareProc, ProcPtr myCountProc, ProcPtr myDisposeTokenProc, ProcPtr myGetMarkTokenProc, ProcPtr myMarkProc, ProcPtr myAdjustMarksProc, ProcPtr myGetErrDescProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-typedef IdleUPP AEIdleUPP;
-
-typedef EventFilterUPP AEFilterUPP;
 
 #pragma options align=reset
 

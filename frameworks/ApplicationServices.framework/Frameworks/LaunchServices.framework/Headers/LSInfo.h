@@ -55,9 +55,7 @@ enum {
     kLSMinCatInfoBitmap = kFSCatInfoNodeFlags | kFSCatInfoParentDirID | kFSCatInfoFinderInfo | kFSCatInfoFinderXInfo,
 };
 
-enum {
-    kLSInvalidExtensionIndex = 4294967295,
-};
+#define kLSInvalidExtensionIndex 0xFFFFFFFFU
 
 typedef OptionBits LSRequestedInfo;
 
@@ -69,8 +67,8 @@ enum {
     kLSRequestAllFlags = 16,
     kLSRequestIconAndKind = 32,
     kLSRequestExtensionFlagsOnly = 64,
-    kLSRequestAllInfo = (LSRequestedInfo)0xFFFFFFFF,
 };
+#define kLSRequestAllInfo 0xFFFFFFFFU
 
 typedef OptionBits LSItemInfoFlags;
 
@@ -105,8 +103,8 @@ enum {
     kLSRolesViewer = 2,
     kLSRolesEditor = 4,
     kLSRolesShell = 8,
-    kLSRolesAll = (LSRolesMask)0xFFFFFFFF,
 };
+#define kLSRolesAll 0xFFFFFFFFU
 
 typedef UInt32 LSKindID;
 

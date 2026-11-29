@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  *
  * Made by tools/gen-carbon.py of clang-retro/macosx-sdk from
- * headers/carbon/PrintCore/*.yaml. Do not change this file: change the
+ * the definition files in headers/carbon/PrintCore. Do not change this file: change the
  * definitions and make the headers again.
  */
 

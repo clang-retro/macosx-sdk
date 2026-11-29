@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: DialogItemIndexZeroBased, type: SInt16}
+- struct:
+    name: AlertStdCFStringAlertParamRec
+    members:
+    - {name: version, type: UInt32}
+    - {name: movable, type: Boolean}
+    - {name: helpButton, type: Boolean}
+    - {name: defaultText, type: CFStringRef}
+    - {name: cancelText, type: CFStringRef}
+    - {name: otherText, type: CFStringRef}
+    - {name: defaultButton, type: SInt16}
+    - {name: cancelButton, type: SInt16}
+    - {name: position, type: UInt16}
+    - {name: flags, type: OptionBits}
+- typedef: {name: AlertStdCFStringAlertParamPtr, type: AlertStdCFStringAlertParamRec *}
+- enum:
+    values:
+    - {name: kStdCFStringAlertVersionOne, value: 1}
+    - {name: kStdCFStringAlertVersionTwo, value: 2}
+- enum:
+    values:
+    - {name: kStdAlertDoNotDisposeSheet, value: 1 << 0}
+    - {name: kStdAlertDoNotAnimateOnDefault, value: 1 << 1}
+    - {name: kStdAlertDoNotAnimateOnCancel, value: 1 << 2}
+    - {name: kStdAlertDoNotAnimateOnOther, value: 1 << 3}
+- proto: OSStatus GetStandardAlertDefaultParams(AlertStdCFStringAlertParamPtr param, UInt32 version)
+- proto: OSStatus CreateStandardAlert(AlertType alertType, CFStringRef error, CFStringRef explanation, const AlertStdCFStringAlertParamRec *param, DialogRef *outAlert)
+- proto: OSStatus RunStandardAlert(DialogRef inAlert, ModalFilterUPP filterProc, DialogItemIndex *outItemHit)
+- proto: OSStatus InsertDialogItem(DialogRef theDialog, DialogItemIndex afterItem, DialogItemType itemType, Handle itemHandle, const Rect *box)
+- proto: OSStatus RemoveDialogItems(DialogRef theDialog, DialogItemIndex itemNo, DialogItemIndex amountToRemove, Boolean disposeItemData)
+- proto: SInt16 GetDialogDefaultItem(DialogRef dialog)
+- proto: SInt16 GetDialogCancelItem(DialogRef dialog)
+- proto: SInt16 GetDialogKeyboardFocusItem(DialogRef dialog)
+- proto: TEHandle GetDialogTextEditHandle(DialogRef dialog)
+- proto: void SetPortDialogPort(DialogRef dialog)
+- proto: CGrafPtr GetDialogPort(DialogRef dialog)
+- proto: WindowRef GetDialogWindow(DialogRef dialog)
+- proto: DialogRef GetDialogFromWindow(WindowRef window)
+- proto: void GetParamText(StringPtr param0, StringPtr param1, StringPtr param2, StringPtr param3)

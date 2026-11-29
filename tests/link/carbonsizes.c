@@ -5,7 +5,7 @@
  * headers have the size that the definitions give, which is the size
  * of the classic Mac OS structs (mac68k alignment).
  */
-#include <ApplicationServices/ApplicationServices.h>
+#include <Carbon/Carbon.h>
 
 #define CHECK(type, size) \
     typedef char check_##type[sizeof(type) == (size) ? 1 : -1]
@@ -14,7 +14,6 @@
 CHECK(AEDesc, 8);
 CHECK(AEKeyDesc, 12);
 CHECK(AEArrayData, 12);
-CHECK(AE_info_t, 596);
 #endif
 #ifdef __ATSFONT__
 CHECK(ATSFontFilter, 12);
@@ -233,6 +232,82 @@ CHECK(LaunchParamBlockRec, 44);
 CHECK(ProcessInfoRec, 60);
 CHECK(ProcessInfoExtendedRec, 68);
 CHECK(SizeResourceRec, 10);
+#endif
+#ifdef __APPEARANCE__
+CHECK(ScrollBarTrackInfo, 6);
+CHECK(SliderTrackInfo, 2);
+CHECK(ProgressTrackInfo, 2);
+CHECK(ThemeTrackInfo, 6);
+CHECK(ThemeTrackDrawInfo, 36);
+CHECK(ThemeWindowMetrics, 12);
+CHECK(ThemeButtonDrawInfo, 8);
+#endif
+#ifdef __CARBONEVENTS__
+CHECK(HICommand, 14);
+CHECK(HICommandExtended, 14);
+CHECK(MouseTrackingRegionID, 8);
+#endif
+#ifdef __CARBONEVENTSCORE__
+CHECK(EventTypeSpec, 8);
+CHECK(EventHotKeyID, 8);
+#endif
+#ifdef __CONTROLS__
+CHECK(ControlKind, 8);
+CHECK(CtlCTab, 16);
+CHECK(ControlFontStyleRec, 24);
+CHECK(ControlButtonContentUnion, 4);
+CHECK(ControlButtonContentInfo, 6);
+CHECK(ControlEditTextSelectionRec, 4);
+CHECK(ControlID, 8);
+#endif
+#ifdef __DIALOGS__
+CHECK(DialogTemplate, 276);
+CHECK(AlertTemplate, 12);
+CHECK(AlertStdAlertParamRec, 24);
+#endif
+#ifdef __DRAG__
+CHECK(HFSFlavor, 80);
+CHECK(PromiseHFSFlavor, 14);
+#endif
+#ifdef __EVENTS__
+CHECK(EvQEl, 22);
+CHECK(EventRecord, 16);
+#endif
+#ifdef __LISTS__
+CHECK(ListRec, 88);
+#endif
+#ifdef __MACHELP__
+CHECK(HMStringResType, 4);
+CHECK(HMMessageRecord, 258);
+#endif
+#ifdef __MACWINDOWS__
+CHECK(WStateData, 16);
+#endif
+#ifdef __MENUS__
+CHECK(MCEntry, 30);
+#endif
+#ifdef __NOTIFICATION__
+CHECK(NMRec, 36);
+#endif
+#ifdef __SCRAP__
+CHECK(ScrapFlavorInfo, 8);
+#endif
+#ifdef __TEXTEDIT__
+CHECK(TERec, 98);
+CHECK(StyleRun, 4);
+CHECK(STElement, 18);
+CHECK(LHElement, 4);
+CHECK(TextStyle, 12);
+CHECK(ScrpSTElement, 20);
+CHECK(StScrpRec, 22);
+CHECK(NullSTRec, 8);
+CHECK(TEStyleRec, 24);
+#endif
+#ifdef __TEXTSERVICES__
+CHECK(ScriptLanguageRecord, 4);
+CHECK(ScriptLanguageSupport, 6);
+CHECK(TextServiceInfo, 260);
+CHECK(TextServiceList, 262);
 #endif
 #ifdef __LSINFO__
 CHECK(LSItemInfoRecord, 24);

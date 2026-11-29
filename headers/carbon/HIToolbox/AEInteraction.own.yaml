@@ -1,0 +1,29 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- callback: Boolean AEIdleProcPtr(EventRecord *theEvent, SInt32 *sleepTime, RgnHandle *mouseRgn)
+- callback: Boolean AEFilterProcPtr(EventRecord *theEvent, SInt32 returnID, SInt32 transactionID, const AEAddressDesc *sender)
+- typedef: {name: AEInteractAllowed, type: SInt8}
+- enum:
+    values:
+    - {name: kAEDoNotIgnoreHandler, value: 0x00000000}
+    - {name: kAEIgnoreAppPhacHandler, value: 0x00000001}
+    - {name: kAEIgnoreAppEventHandler, value: 0x00000002}
+    - {name: kAEIgnoreSysPhacHandler, value: 0x00000004}
+    - {name: kAEIgnoreSysEventHandler, value: 0x00000008}
+    - {name: kAEIngoreBuiltInEventHandler, value: 0x00000010}
+- define: {name: kAEDontDisposeOnResume, value: "((long)0x80000000)"}
+- enum:
+    values:
+    - {name: kAENoDispatch, value: 0}
+    - {name: kAEUseStandardDispatch, value: -1}
+- proto: OSErr AESend(const AppleEvent *theAppleEvent, AppleEvent *reply, AESendMode sendMode, AESendPriority sendPriority, SInt32 timeOutInTicks, AEIdleUPP idleProc, AEFilterUPP filterProc)
+- proto: OSErr AEProcessAppleEvent(const EventRecord *theEventRecord)
+- proto: OSErr AEResetTimer(const AppleEvent *reply)
+- proto: OSErr AEGetInteractionAllowed(AEInteractAllowed *level)
+- proto: OSErr AESetInteractionAllowed(AEInteractAllowed level)
+- proto: OSErr AEInteractWithUser(SInt32 timeOutInTicks, NMRecPtr nmReqPtr, AEIdleUPP idleProc)
+- proto: OSErr AESuspendTheCurrentEvent(const AppleEvent *theAppleEvent)
+- proto: OSErr AEResumeTheCurrentEvent(const AppleEvent *theAppleEvent, const AppleEvent *reply, AEEventHandlerUPP dispatcher, long handlerRefcon)
+- proto: OSErr AEGetTheCurrentEvent(AppleEvent *theAppleEvent)
+- proto: OSErr AESetTheCurrentEvent(const AppleEvent *theAppleEvent)

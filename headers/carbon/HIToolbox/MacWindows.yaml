@@ -1,0 +1,1185 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/WindowMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: documentProc
+      value: 0
+    - name: dBoxProc
+      value: 1
+    - name: plainDBox
+      value: 2
+    - name: altDBoxProc
+      value: 3
+    - name: noGrowDocProc
+      value: 4
+    - name: movableDBoxProc
+      value: 5
+    - name: rDocProc
+      value: 16
+- enum:
+    values:
+    - name: dialogKind
+      value: 2
+    - name: userKind
+      value: 8
+- enum:
+    values:
+    - name: inDesk
+      value: 0
+    - name: inMenuBar
+      value: 1
+    - name: inSysWindow
+      value: 2
+    - name: inContent
+      value: 3
+    - name: inDrag
+      value: 4
+    - name: inGrow
+      value: 5
+    - name: inGoAway
+      value: 6
+- enum:
+    values:
+    - name: noConstraint
+      value: 0
+    - name: hAxisOnly
+      value: 1
+    - name: vAxisOnly
+      value: 2
+- enum:
+    values:
+    - name: wDraw
+      value: 0
+    - name: wHit
+      value: 1
+    - name: wCalcRgns
+      value: 2
+    - name: wNew
+      value: 3
+    - name: wDispose
+      value: 4
+    - name: wGrow
+      value: 5
+    - name: wDrawGIcon
+      value: 6
+- enum:
+    values:
+    - name: kWindowMsgDraw
+      value: 0
+    - name: kWindowMsgHitTest
+      value: 1
+    - name: kWindowMsgCalculateShape
+      value: 2
+    - name: kWindowMsgInitialize
+      value: 3
+    - name: kWindowMsgCleanUp
+      value: 4
+    - name: kWindowMsgDrawGrowOutline
+      value: 5
+    - name: kWindowMsgDrawGrowBox
+      value: 6
+- enum:
+    values:
+    - name: wNoHit
+      value: 0
+    - name: wInContent
+      value: 1
+    - name: wInDrag
+      value: 2
+    - name: wInGrow
+      value: 3
+    - name: wInGoAway
+      value: 4
+- enum:
+    values:
+    - name: wContentColor
+      value: 0
+    - name: wFrameColor
+      value: 1
+    - name: wTextColor
+      value: 2
+    - name: wHiliteColor
+      value: 3
+    - name: wTitleBarColor
+      value: 4
+    - name: wHiliteColorLight
+      value: 5
+    - name: wHiliteColorDark
+      value: 6
+    - name: wTitleBarLight
+      value: 7
+    - name: wTitleBarDark
+      value: 8
+    - name: wDialogLight
+      value: 9
+    - name: wDialogDark
+      value: 10
+    - name: wTingeLight
+      value: 11
+    - name: wTingeDark
+      value: 12
+- enum:
+    values:
+    - name: deskPatID
+      value: 16
+- struct:
+    name: WStateData
+    members:
+    - name: userState
+      type: Rect
+    - name: stdState
+      type: Rect
+    size: 16
+- enum:
+    values:
+    - name: inZoomIn
+      value: 7
+    - name: inZoomOut
+      value: 8
+- enum:
+    values:
+    - name: wInZoomIn
+      value: 5
+    - name: wInZoomOut
+      value: 6
+- funptr:
+    name: WindowDefUPP
+    return: LONGINT
+    args:
+    - name: varcode
+      type: INTEGER
+    - name: wp
+      type: WindowPtr
+    - name: message
+      type: INTEGER
+    - name: param
+      type: LONGINT
+- function:
+    name: GetGrayRgn
+    return: RgnHandle
+- function:
+    name: SetWTitle
+    args:
+    - name: w
+      type: WindowPtr
+    - name: t
+      type: ConstStringPtr
+- function:
+    name: GetWTitle
+    args:
+    - name: w
+      type: WindowPtr
+    - name: t
+      type: StringPtr
+- function:
+    name: FrontWindow
+    return: WindowPtr
+- function:
+    name: HiliteWindow
+    args:
+    - name: w
+      type: WindowPtr
+    - name: flag
+      type: Boolean
+- function:
+    name: BringToFront
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: SelectWindow
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: ShowHide
+    args:
+    - name: w
+      type: WindowPtr
+    - name: flag
+      type: Boolean
+- function:
+    name: HideWindow
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: ShowWindow
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: SendBehind
+    args:
+    - name: w
+      type: WindowPtr
+    - name: behind
+      type: WindowPtr
+- function:
+    name: DrawGrowIcon
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: NewWindow
+    return: WindowPtr
+    args:
+    - name: wst
+      type: void*
+    - name: r
+      type: const Rect*
+    - name: title
+      type: ConstStringPtr
+    - name: vis
+      type: Boolean
+    - name: procid
+      type: INTEGER
+    - name: behind
+      type: WindowPtr
+    - name: gaflag
+      type: Boolean
+    - name: rc
+      type: LONGINT
+- function:
+    name: GetNewWindow
+    return: WindowPtr
+    args:
+    - name: wid
+      type: INTEGER
+    - name: wst
+      type: void*
+    - name: behind
+      type: WindowPtr
+- function:
+    name: NewCWindow
+    return: WindowPtr
+    args:
+    - name: storage
+      type: void*
+    - name: null
+      type: const Rect*
+    - name: null
+      type: ConstStringPtr
+    - name: null
+      type: Boolean
+    - name: null
+      type: INTEGER
+    - name: null
+      type: WindowPtr
+    - name: null
+      type: Boolean
+    - name: null
+      type: LONGINT
+- function:
+    name: GetNewCWindow
+    return: WindowPtr
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: void*
+    - name: null
+      type: WindowPtr
+- function:
+    name: DisposeWindow
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: SetWRefCon
+    args:
+    - name: w
+      type: WindowPtr
+    - name: data
+      type: LONGINT
+- function:
+    name: GetWRefCon
+    return: LONGINT
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: SetWindowPic
+    args:
+    - name: w
+      type: WindowPtr
+    - name: p
+      type: PicHandle
+- function:
+    name: GetWindowPic
+    return: PicHandle
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: PinRect
+    return: LONGINT
+    args:
+    - name: r
+      type: const Rect*
+    - name: p
+      type: Point
+- function:
+    name: DragTheRgn
+    return: LONGINT
+    args:
+    - name: rgn
+      type: RgnHandle
+    - name: startp
+      type: Point
+    - name: limit
+      type: const Rect*
+    - name: slop
+      type: const Rect*
+    - name: axis
+      type: INTEGER
+    - name: proc
+      type: ProcPtr
+- function:
+    name: DragGrayRgn
+    return: LONGINT
+    args:
+    - name: rgn
+      type: RgnHandle
+    - name: startp
+      type: Point
+    - name: limit
+      type: const Rect*
+    - name: slop
+      type: const Rect*
+    - name: axis
+      type: INTEGER
+    - name: proc
+      type: ProcPtr
+- function:
+    name: CheckUpdate
+    return: Boolean
+    args:
+    - name: ev
+      type: EventRecord*
+- function:
+    name: GetWVariant
+    return: INTEGER
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: FindWindow
+    return: INTEGER
+    args:
+    - name: p
+      type: Point
+    - name: wpp
+      type: WindowPtr*
+- function:
+    name: TrackBox
+    return: Boolean
+    args:
+    - name: wp
+      type: WindowPtr
+    - name: pt
+      type: Point
+    - name: part
+      type: INTEGER
+- function:
+    name: TrackGoAway
+    return: Boolean
+    args:
+    - name: w
+      type: WindowPtr
+    - name: p
+      type: Point
+- function:
+    name: ZoomWindow
+    args:
+    - name: wp
+      type: WindowPtr
+    - name: part
+      type: INTEGER
+    - name: front
+      type: Boolean
+- function:
+    name: MoveWindow
+    args:
+    - name: wp
+      type: WindowPtr
+    - name: h
+      type: INTEGER
+    - name: v
+      type: INTEGER
+    - name: front
+      type: Boolean
+- function:
+    name: DragWindow
+    args:
+    - name: wp
+      type: WindowPtr
+    - name: p
+      type: Point
+    - name: rp
+      type: const Rect*
+- function:
+    name: GrowWindow
+    return: LONGINT
+    args:
+    - name: w
+      type: WindowPtr
+    - name: startp
+      type: Point
+    - name: rp
+      type: const Rect*
+- function:
+    name: SizeWindow
+    args:
+    - name: w
+      type: WindowPtr
+    - name: width
+      type: INTEGER
+    - name: height
+      type: INTEGER
+    - name: flag
+      type: Boolean
+- function:
+    name: BeginUpdate
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: EndUpdate
+    args:
+    - name: w
+      type: WindowPtr
+- function:
+    name: GetWindowKind
+    return: INTEGER
+    args:
+    - name: win
+      type: WindowRef
+- function:
+    name: SetPortWindowPort
+    args:
+    - name: win
+      type: WindowRef
+- function:
+    name: GetWindowPortBounds
+    args:
+    - name: window
+      type: WindowRef
+    - name: bounds
+      type: Rect*
+- function:
+    name: GetWindowPort
+    return: CGrafPtr
+    args:
+    - name: w
+      type: WindowRef
+- function:
+    name: InvalWindowRect
+    args:
+    - name: w
+      type: WindowRef
+    - name: r
+      type: const Rect*
+- typedef:
+    name: WindowRegionCode
+    type: UInt16
+- enum:
+    values:
+    - name: kWindowTitleBarRgn
+      value: 0
+    - name: kWindowTitleTextRgn
+      value: 1
+    - name: kWindowCloseBoxRgn
+      value: 2
+    - name: kWindowZoomBoxRgn
+      value: 3
+    - name: kWindowDragRgn
+      value: 5
+    - name: kWindowGrowRgn
+      value: 6
+    - name: kWindowCollapseBoxRgn
+      value: 7
+    - name: kWindowTitleProxyIconRgn
+      value: 8
+    - name: kWindowStructureRgn
+      value: 32
+    - name: kWindowContentRgn
+      value: 33
+    - name: kWindowUpdateRgn
+      value: 34
+    - name: kWindowGlobalPortRgn
+      value: 40
+- enum:
+    values:
+    - name: gestaltWindowMgrAttr
+      value: '''wind'''
+    - name: gestaltWindowMgrPresent
+      value: 1
+    - name: gestaltWindowMgrPresentBit
+      value: 0
+- enum:
+    values:
+    - name: kWindowDocumentProc
+      value: 1024
+    - name: kWindowGrowDocumentProc
+      value: 1025
+    - name: kWindowVertZoomDocumentProc
+      value: 1026
+    - name: kWindowVertZoomGrowDocumentProc
+      value: 1027
+    - name: kWindowHorizZoomDocumentProc
+      value: 1028
+    - name: kWindowHorizZoomGrowDocumentProc
+      value: 1029
+    - name: kWindowFullZoomDocumentProc
+      value: 1030
+    - name: kWindowFullZoomGrowDocumentProc
+      value: 1031
+    - name: kWindowPlainDialogProc
+      value: 1040
+    - name: kWindowShadowDialogProc
+      value: 1041
+    - name: kWindowModalDialogProc
+      value: 1042
+    - name: kWindowMovableModalDialogProc
+      value: 1043
+    - name: kWindowAlertProc
+      value: 1044
+    - name: kWindowMovableAlertProc
+      value: 1045
+    - name: kWindowMovableModalGrowProc
+      value: 1046
+    - name: kWindowFloatProc
+      value: 1057
+    - name: kWindowFloatGrowProc
+      value: 1059
+    - name: kWindowFloatVertZoomProc
+      value: 1061
+    - name: kWindowFloatVertZoomGrowProc
+      value: 1063
+    - name: kWindowFloatHorizZoomProc
+      value: 1065
+    - name: kWindowFloatHorizZoomGrowProc
+      value: 1067
+    - name: kWindowFloatFullZoomProc
+      value: 1069
+    - name: kWindowFloatFullZoomGrowProc
+      value: 1071
+    - name: kWindowFloatSideProc
+      value: 1073
+    - name: kWindowFloatSideGrowProc
+      value: 1075
+    - name: kWindowFloatSideVertZoomProc
+      value: 1077
+    - name: kWindowFloatSideVertZoomGrowProc
+      value: 1079
+    - name: kWindowFloatSideHorizZoomProc
+      value: 1081
+    - name: kWindowFloatSideHorizZoomGrowProc
+      value: 1083
+    - name: kWindowFloatSideFullZoomProc
+      value: 1085
+    - name: kWindowFloatSideFullZoomGrowProc
+      value: 1087
+    - name: inCollapseBox
+      value: 11
+    - name: inProxyIcon
+      value: 12
+- enum:
+    values:
+    - name: kWindowCanGrow
+      value: 1
+    - name: kWindowCanZoom
+      value: 2
+    - name: kWindowCanCollapse
+      value: 4
+    - name: kWindowIsModal
+      value: 8
+    - name: kWindowCanGetWindowRegion
+      value: 16
+    - name: kWindowIsAlert
+      value: 32
+    - name: kWindowHasTitleBar
+      value: 64
+    - name: kWindowSupportsDragHilite
+      value: 128
+    - name: kWindowSupportsModifiedBit
+      value: 256
+    - name: kWindowCanDrawInCurrentPort
+      value: 512
+    - name: kWindowCanSetupProxyDragImage
+      value: 1024
+    - name: kWindowCanMeasureTitle
+      value: 2048
+    - name: kWindowWantsDisposeAtProcessDeath
+      value: 4096
+    - name: kWindowSupportsSetGrowImageRegion
+      value: 8192
+    - name: kWindowDefSupportsColorGrafPort
+      value: 1073741826
+- typedef:
+    name: WindowClass
+    type: UInt32
+- typedef:
+    name: WindowAttributes
+    type: UInt32
+- typedef:
+    name: WindowPositionMethod
+    type: UInt32
+- typedef:
+    name: WindowTransitionEffect
+    type: UInt32
+- typedef:
+    name: WindowTransitionAction
+    type: UInt32
+- typedef:
+    name: WindowPaintProcOptions
+    type: UInt32
+- typedef:
+    name: WindowDefPartCode
+    type: SInt16
+- typedef:
+    name: PropertyCreator
+    type: OSType
+- typedef:
+    name: PropertyTag
+    type: OSType
+- enum:
+    values:
+    - name: kAlertWindowClass
+      value: 1
+    - name: kMovableAlertWindowClass
+      value: 2
+    - name: kModalWindowClass
+      value: 3
+    - name: kMovableModalWindowClass
+      value: 4
+    - name: kFloatingWindowClass
+      value: 5
+    - name: kDocumentWindowClass
+      value: 6
+    - name: kDesktopWindowClass
+      value: 7
+    - name: kAllWindowClasses
+      value: 4294967295
+    - name: kWindowNoAttributes
+      value: 0
+    - name: kWindowCloseBoxAttribute
+      value: 1
+    - name: kWindowHorizontalZoomAttribute
+      value: 2
+    - name: kWindowVerticalZoomAttribute
+      value: 4
+    - name: kWindowFullZoomAttribute
+      value: 6
+    - name: kWindowCollapseBoxAttribute
+      value: 8
+    - name: kWindowResizableAttribute
+      value: 16
+    - name: kWindowSideTitlebarAttribute
+      value: 32
+    - name: kWindowNoUpdatesAttribute
+      value: 65536
+    - name: kWindowNoActivatesAttribute
+      value: 131072
+    - name: kWindowStandardDocumentAttributes
+      value: 31
+    - name: kWindowStandardFloatingAttributes
+      value: 9
+    - name: kWindowCenterOnMainScreen
+      value: 1
+    - name: kWindowCenterOnParentWindow
+      value: 2
+    - name: kWindowCenterOnParentWindowScreen
+      value: 3
+    - name: kWindowCascadeOnMainScreen
+      value: 4
+    - name: kWindowCascadeOnParentWindow
+      value: 5
+    - name: kWindowCascadeOnParentWindowScreen
+      value: 6
+    - name: kWindowAlertPositionOnMainScreen
+      value: 7
+    - name: kWindowAlertPositionOnParentWindow
+      value: 8
+    - name: kWindowAlertPositionOnParentWindowScreen
+      value: 9
+    - name: kWindowZoomTransitionEffect
+      value: 1
+    - name: kWindowShowTransitionAction
+      value: 1
+    - name: kWindowHideTransitionAction
+      value: 2
+    - name: kWindowPaintProcOptionsNone
+      value: 0
+    - name: kWindowDefaultPosition
+      value: 0
+    - name: kWindowCenterMainScreen
+      value: 10250
+    - name: kWindowAlertPositionMainScreen
+      value: 12298
+    - name: kWindowStaggerMainScreen
+      value: 14346
+    - name: kWindowCenterParentWindow
+      value: 43018
+    - name: kWindowAlertPositionParentWindow
+      value: 45066
+    - name: kWindowStaggerParentWindow
+      value: 47114
+    - name: kWindowCenterParentWindowScreen
+      value: 26634
+    - name: kWindowAlertPositionParentWindowScreen
+      value: 28682
+    - name: kWindowStaggerParentWindowScreen
+      value: 30730
+- enum:
+    values:
+    - name: errCorruptWindowResource
+      value: -5606
+- function:
+    name: IsWindowCollapsable
+    return: Boolean
+    args:
+    - name: inWindow
+      type: WindowRef
+- function:
+    name: IsWindowCollapsed
+    return: Boolean
+    args:
+    - name: inWindow
+      type: WindowRef
+- function:
+    name: CollapseWindow
+    return: OSStatus
+    args:
+    - name: inWindow
+      type: WindowRef
+    - name: inCollapseIt
+      type: Boolean
+- function:
+    name: CollapseAllWindows
+    return: OSStatus
+    args:
+    - name: inCollapseEm
+      type: Boolean
+- function:
+    name: GetWindowFeatures
+    return: OSStatus
+    args:
+    - name: inWindow
+      type: WindowRef
+    - name: outFeatures
+      type: UInt32*
+- function:
+    name: GetWindowRegion
+    return: OSStatus
+    args:
+    - name: inWindow
+      type: WindowRef
+    - name: inRegionCode
+      type: WindowRegionCode
+    - name: ioWinRgn
+      type: RgnHandle
+- function:
+    name: CreateNewWindow
+    return: OSStatus
+    args:
+    - name: windowClass
+      type: WindowClass
+    - name: attributes
+      type: WindowAttributes
+    - name: contentBounds
+      type: const Rect*
+    - name: outWindow
+      type: WindowRef*
+- function:
+    name: CreateWindowFromResource
+    return: OSStatus
+    args:
+    - name: resID
+      type: SInt16
+    - name: outWindow
+      type: WindowRef*
+- function:
+    name: StoreWindowIntoCollection
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: collection
+      type: Collection
+- function:
+    name: CreateWindowFromCollection
+    return: OSStatus
+    args:
+    - name: collection
+      type: Collection
+    - name: outWindow
+      type: WindowRef*
+- function:
+    name: GetWindowOwnerCount
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: outCount
+      type: UInt32*
+- function:
+    name: CloneWindow
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+- function:
+    name: GetWindowClass
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: outClass
+      type: WindowClass*
+- function:
+    name: GetWindowAttributes
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: outAttributes
+      type: WindowAttributes*
+- function:
+    name: SetWindowContentColor
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: color
+      type: const RGBColor*
+- function:
+    name: GetWindowContentColor
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: color
+      type: RGBColor*
+- function:
+    name: GetWindowContentPattern
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: outPixPat
+      type: PixPatHandle
+- function:
+    name: SetWindowContentPattern
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: pixPat
+      type: PixPatHandle
+- function:
+    name: InvalWindowRgn
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: region
+      type: RgnHandle
+- function:
+    name: ValidWindowRgn
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: region
+      type: RgnHandle
+- function:
+    name: ValidWindowRect
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: bounds
+      type: const Rect*
+- function:
+    name: SetWindowProxyFSSpec
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: inFile
+      type: const FSSpec*
+- function:
+    name: GetWindowProxyFSSpec
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: outFile
+      type: FSSpec*
+- function:
+    name: SetWindowProxyAlias
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: alias
+      type: AliasHandle
+- function:
+    name: GetWindowProxyAlias
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: alias
+      type: AliasHandle*
+- function:
+    name: SetWindowProxyCreatorAndType
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: fileCreator
+      type: OSType
+    - name: fileType
+      type: OSType
+    - name: vRefNum
+      type: SInt16
+- function:
+    name: GetWindowProxyIcon
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: outIcon
+      type: IconRef*
+- function:
+    name: SetWindowProxyIcon
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: icon
+      type: IconRef
+- function:
+    name: RemoveWindowProxy
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+- function:
+    name: TrackWindowProxyDrag
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: startPt
+      type: Point
+- function:
+    name: IsWindowModified
+    return: Boolean
+    args:
+    - name: window
+      type: WindowRef
+- function:
+    name: SetWindowModified
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: modified
+      type: Boolean
+- function:
+    name: IsWindowPathSelectClick
+    return: Boolean
+    args:
+    - name: window
+      type: WindowRef
+    - name: event
+      type: const EventRecord*
+- function:
+    name: WindowPathSelect
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: menu
+      type: MenuHandle
+    - name: outMenuResult
+      type: SInt32*
+- function:
+    name: HiliteWindowFrameForDrag
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: hilited
+      type: Boolean
+- function:
+    name: TransitionWindow
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: effect
+      type: WindowTransitionEffect
+    - name: action
+      type: WindowTransitionAction
+    - name: rect
+      type: const Rect*
+- function:
+    name: MoveWindowStructure
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: hGlobal
+      type: INTEGER
+    - name: vGlobal
+      type: INTEGER
+- function:
+    name: IsWindowInStandardState
+    return: Boolean
+    args:
+    - name: window
+      type: WindowRef
+    - name: idealSize
+      type: Point*
+    - name: idealStandardState
+      type: Rect*
+- function:
+    name: ZoomWindowIdeal
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: partCode
+      type: SInt16
+    - name: ioIdealSize
+      type: Point*
+- function:
+    name: GetWindowIdealUserState
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: userState
+      type: Rect*
+- function:
+    name: SetWindowIdealUserState
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: userState
+      type: Rect*
+- function:
+    name: ResizeWindow
+    return: Boolean
+    args:
+    - name: window
+      type: WindowRef
+    - name: startPoint
+      type: Point
+    - name: sizeConstraints
+      type: const Rect*
+    - name: newContentRect
+      type: Rect*
+- function:
+    name: GetWindowBounds
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: regionCode
+      type: WindowRegionCode
+    - name: globalBounds
+      type: Rect*
+- function:
+    name: SetWindowBounds
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: regionCode
+      type: WindowRegionCode
+    - name: globalBounds
+      type: const Rect*
+- function:
+    name: RepositionWindow
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: parentWindow
+      type: WindowRef
+    - name: method
+      type: WindowPositionMethod
+- function:
+    name: GetWindowProperty
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: propertyCreator
+      type: PropertyCreator
+    - name: propertyTag
+      type: PropertyTag
+    - name: bufferSize
+      type: UInt32
+    - name: actualSize
+      type: UInt32*
+    - name: propertyBuffer
+      type: void*
+- function:
+    name: GetWindowPropertySize
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: creator
+      type: PropertyCreator
+    - name: tag
+      type: PropertyTag
+    - name: size
+      type: UInt32*
+- function:
+    name: SetWindowProperty
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: propertyCreator
+      type: PropertyCreator
+    - name: propertyTag
+      type: PropertyTag
+    - name: propertySize
+      type: UInt32
+    - name: propertyBuffer
+      type: void*
+- function:
+    name: RemoveWindowProperty
+    return: OSStatus
+    args:
+    - name: window
+      type: WindowRef
+    - name: propertyCreator
+      type: PropertyCreator
+    - name: propertyTag
+      type: PropertyTag
+- function:
+    name: ShowFloatingWindows
+    return: OSStatus
+- function:
+    name: HideFloatingWindows
+    return: OSStatus
+- function:
+    name: AreFloatingWindowsVisible
+    return: Boolean
+- function:
+    name: FrontNonFloatingWindow
+    return: WindowRef

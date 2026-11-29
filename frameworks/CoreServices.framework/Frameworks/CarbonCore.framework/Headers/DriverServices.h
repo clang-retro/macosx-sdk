@@ -34,6 +34,13 @@ typedef struct DriverServiceInfo DriverServiceInfo;
 typedef struct DriverOSService DriverOSService;
 typedef struct DriverDescription DriverDescription;
 
+#pragma options align=power
+struct Nanoseconds {
+    UInt32 hi;
+    UInt32 lo;
+};
+#pragma options align=reset
+
 extern Nanoseconds AbsoluteToNanoseconds(AbsoluteTime absoluteTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern Nanoseconds AbsoluteDeltaToNanoseconds(AbsoluteTime leftAbsoluteTime, AbsoluteTime rightAbsoluteTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
@@ -82,13 +89,6 @@ enum {
     durationForever = 2147483647,
     durationImmediate = 0,
 };
-
-#pragma options align=power
-struct Nanoseconds {
-    UInt32 hi;
-    UInt32 lo;
-};
-#pragma options align=reset
 
 extern AbsoluteTime UpTime(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 

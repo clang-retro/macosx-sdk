@@ -1,0 +1,867 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/MenuMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: noMark
+      value: 0
+- enum:
+    values:
+    - name: mDrawMsg
+      value: 0
+    - name: mChooseMsg
+      value: 1
+    - name: mSizeMsg
+      value: 2
+    - name: mPopUpRect
+      value: 3
+- enum:
+    values:
+    - name: textMenuProc
+      value: 0
+- typedef:
+    name: MenuRef
+    type: struct OpaqueMenuRef *
+- struct:
+    name: MCEntry
+    members:
+    - name: mctID
+      type: INTEGER
+    - name: mctItem
+      type: INTEGER
+    - name: mctRGB1
+      type: RGBColor
+    - name: mctRGB2
+      type: RGBColor
+    - name: mctRGB3
+      type: RGBColor
+    - name: mctRGB4
+      type: RGBColor
+    - name: mctReserved
+      type: INTEGER
+    size: 30
+- typedef:
+    name: MCEntryPtr
+    type: MCEntry*
+- typedef:
+    name: MCTable
+    type: MCEntry[1]
+- typedef:
+    name: MCTablePtr
+    type: MCEntry*
+- typedef:
+    name: MCTableHandle
+    type: MCTablePtr*
+- function:
+    name: DrawMenuBar
+- function:
+    name: ClearMenuBar
+- function:
+    name: NewMenu
+    return: MenuHandle
+    args:
+    - name: mid
+      type: INTEGER
+    - name: str
+      type: ConstStringPtr
+- function:
+    name: CalcMenuSize
+    args:
+    - name: mh
+      type: MenuHandle
+- function:
+    name: GetMenu
+    return: MenuHandle
+    args:
+    - name: rid
+      type: INTEGER
+- function:
+    name: DisposeMenu
+    args:
+    - name: mh
+      type: MenuHandle
+- function:
+    name: AppendMenu
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: str
+      type: ConstStringPtr
+- function:
+    name: AppendResMenu
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: restype
+      type: ResType
+- function:
+    name: DeleteMenuItem
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+- function:
+    name: InsertResMenu
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: restype
+      type: ResType
+    - name: after
+      type: INTEGER
+- function:
+    name: InsertMenuItem
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: str
+      type: ConstStringPtr
+    - name: after
+      type: INTEGER
+- function:
+    name: InsertMenu
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: before
+      type: INTEGER
+- function:
+    name: DeleteMenu
+    args:
+    - name: mid
+      type: INTEGER
+- function:
+    name: GetNewMBar
+    return: Handle
+    args:
+    - name: mbarid
+      type: INTEGER
+- function:
+    name: GetMenuBar
+    return: Handle
+- function:
+    name: SetMenuBar
+    args:
+    - name: ml
+      type: Handle
+- function:
+    name: HiliteMenu
+    args:
+    - name: mid
+      type: INTEGER
+- function:
+    name: MenuSelect
+    return: LONGINT
+    args:
+    - name: p
+      type: Point
+- function:
+    name: FlashMenuBar
+    args:
+    - name: mid
+      type: INTEGER
+- function:
+    name: MenuKey
+    return: LONGINT
+    args:
+    - name: thec
+      type: CharParameter
+- function:
+    name: SetMenuItemText
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: str
+      type: ConstStringPtr
+- function:
+    name: GetMenuItemText
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: str
+      type: StringPtr
+- function:
+    name: SetItemMark
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: mark
+      type: CharParameter
+- function:
+    name: GetItemMark
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: markp
+      type: INTEGER*
+- function:
+    name: SetItemIcon
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: icon
+      type: Byte
+- function:
+    name: GetItemIcon
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: iconp
+      type: INTEGER*
+- function:
+    name: SetItemStyle
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: style
+      type: INTEGER
+- function:
+    name: GetItemStyle
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: stylep
+      type: INTEGER*
+- function:
+    name: GetMenuHandle
+    return: MenuHandle
+    args:
+    - name: mid
+      type: INTEGER
+- function:
+    name: MenuChoice
+    return: LONGINT
+- function:
+    name: GetItemCmd
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: cmdp
+      type: CharParameter*
+- function:
+    name: SetItemCmd
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: cmd
+      type: CharParameter
+- function:
+    name: PopUpMenuSelect
+    return: LONGINT
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: top
+      type: INTEGER
+    - name: left
+      type: INTEGER
+    - name: item
+      type: INTEGER
+- function:
+    name: DeleteMCEntries
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+- function:
+    name: GetMCInfo
+    return: MCTableHandle
+- function:
+    name: SetMCInfo
+    args:
+    - name: null
+      type: MCTableHandle
+- function:
+    name: DisposeMCInfo
+    args:
+    - name: null
+      type: MCTableHandle
+- function:
+    name: GetMCEntry
+    return: MCEntryPtr
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+- function:
+    name: SetMCEntries
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: MCTablePtr
+- function:
+    name: InvalMenuBar
+- typedef:
+    name: MenuHandle
+    type: MenuRef
+- funptr:
+    name: MenuDefUPP
+    args:
+    - name: message
+      type: INTEGER
+    - name: theMenu
+      type: MenuRef
+    - name: menuRect
+      type: Rect*
+    - name: hitPt
+      type: Point
+    - name: whichItem
+      type: INTEGER*
+- funptr:
+    name: MenuBarDefUPP
+    return: LONGINT
+    args:
+    - name: selector
+      type: INTEGER
+    - name: message
+      type: INTEGER
+    - name: parameter1
+      type: INTEGER
+    - name: parameter2
+      type: LONGINT
+- function:
+    name: CheckMenuItem
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+    - name: cflag
+      type: Boolean
+- function:
+    name: EnableMenuItem
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+- function:
+    name: DisableMenuItem
+    args:
+    - name: mh
+      type: MenuHandle
+    - name: item
+      type: INTEGER
+- function:
+    name: GetMBarHeight
+    return: INTEGER
+- function:
+    name: InsertFontResMenu
+    args:
+    - name: theMenu
+      type: MenuHandle
+    - name: afterItem
+      type: INTEGER
+    - name: scriptFilter
+      type: INTEGER
+- function:
+    name: InsertIntlResMenu
+    args:
+    - name: theMenu
+      type: MenuHandle
+    - name: theType
+      type: ResType
+    - name: afterItem
+      type: INTEGER
+    - name: scriptFilter
+      type: INTEGER
+- typedef:
+    name: MenuCommand
+    type: UInt32
+- enum:
+    values:
+    - name: gestaltMenuMgrAttr
+      value: '''menu'''
+    - name: gestaltMenuMgrPresent
+      value: 1
+    - name: gestaltMenuMgrPresentBit
+      value: 0
+    - name: kMenuNoModifiers
+      value: 0
+    - name: kMenuShiftModifier
+      value: 1
+    - name: kMenuOptionModifier
+      value: 2
+    - name: kMenuControlModifier
+      value: 4
+    - name: kMenuNoCommandModifier
+      value: 8
+    - name: kMenuNoIcon
+      value: 0
+    - name: kMenuIconType
+      value: 1
+    - name: kMenuShrinkIconType
+      value: 2
+    - name: kMenuSmallIconType
+      value: 3
+    - name: kMenuColorIconType
+      value: 4
+    - name: kMenuIconSuiteType
+      value: 5
+    - name: kMenuIconRefType
+      value: 6
+    - name: kMenuNullGlyph
+      value: 0
+    - name: kMenuTabRightGlyph
+      value: 2
+    - name: kMenuTabLeftGlyph
+      value: 3
+    - name: kMenuEnterGlyph
+      value: 4
+    - name: kMenuShiftGlyph
+      value: 5
+    - name: kMenuControlGlyph
+      value: 6
+    - name: kMenuOptionGlyph
+      value: 7
+    - name: kMenuSpaceGlyph
+      value: 9
+    - name: kMenuDeleteRightGlyph
+      value: 10
+    - name: kMenuReturnGlyph
+      value: 11
+    - name: kMenuReturnR2LGlyph
+      value: 12
+    - name: kMenuNonmarkingReturnGlyph
+      value: 13
+    - name: kMenuPencilGlyph
+      value: 15
+    - name: kMenuDownwardArrowDashedGlyph
+      value: 16
+    - name: kMenuCommandGlyph
+      value: 17
+    - name: kMenuCheckmarkGlyph
+      value: 18
+    - name: kMenuDiamondGlyph
+      value: 19
+    - name: kMenuAppleLogoFilledGlyph
+      value: 20
+    - name: kMenuParagraphKoreanGlyph
+      value: 21
+    - name: kMenuDeleteLeftGlyph
+      value: 23
+    - name: kMenuLeftArrowDashedGlyph
+      value: 24
+    - name: kMenuUpArrowDashedGlyph
+      value: 25
+    - name: kMenuRightArrowDashedGlyph
+      value: 26
+    - name: kMenuEscapeGlyph
+      value: 27
+    - name: kMenuClearGlyph
+      value: 28
+    - name: kMenuLeftDoubleQuotesJapaneseGlyph
+      value: 29
+    - name: kMenuRightDoubleQuotesJapaneseGlyph
+      value: 30
+    - name: kMenuTrademarkJapaneseGlyph
+      value: 31
+    - name: kMenuBlankGlyph
+      value: 97
+    - name: kMenuPageUpGlyph
+      value: 98
+    - name: kMenuCapsLockGlyph
+      value: 99
+    - name: kMenuLeftArrowGlyph
+      value: 100
+    - name: kMenuRightArrowGlyph
+      value: 101
+    - name: kMenuNorthwestArrowGlyph
+      value: 102
+    - name: kMenuHelpGlyph
+      value: 103
+    - name: kMenuUpArrowGlyph
+      value: 104
+    - name: kMenuSoutheastArrowGlyph
+      value: 105
+    - name: kMenuDownArrowGlyph
+      value: 106
+    - name: kMenuPageDownGlyph
+      value: 107
+    - name: kMenuAppleLogoOutlineGlyph
+      value: 108
+    - name: kMenuContextualMenuGlyph
+      value: 109
+    - name: kMenuPowerGlyph
+      value: 110
+    - name: kMenuF1Glyph
+      value: 111
+    - name: kMenuF2Glyph
+      value: 112
+    - name: kMenuF3Glyph
+      value: 113
+    - name: kMenuF4Glyph
+      value: 114
+    - name: kMenuF5Glyph
+      value: 115
+    - name: kMenuF6Glyph
+      value: 116
+    - name: kMenuF7Glyph
+      value: 117
+    - name: kMenuF8Glyph
+      value: 118
+    - name: kMenuF9Glyph
+      value: 119
+    - name: kMenuF10Glyph
+      value: 120
+    - name: kMenuF11Glyph
+      value: 121
+    - name: kMenuF12Glyph
+      value: 122
+    - name: kMenuF13Glyph
+      value: 135
+    - name: kMenuF14Glyph
+      value: 136
+    - name: kMenuF15Glyph
+      value: 137
+    - name: kMenuControlISOGlyph
+      value: 138
+- function:
+    name: MenuEvent
+    return: UInt32
+    args:
+    - name: inEvent
+      type: const EventRecord*
+- function:
+    name: SetMenuItemCommandID
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: inCommandID
+      type: UInt32
+- function:
+    name: GetMenuItemCommandID
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: outCommandID
+      type: UInt32*
+- function:
+    name: SetMenuItemModifiers
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: inModifiers
+      type: UInt8
+- function:
+    name: GetMenuItemModifiers
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: outModifiers
+      type: UInt8*
+- function:
+    name: SetMenuItemIconHandle
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: inIconType
+      type: UInt8
+    - name: inIconHandle
+      type: Handle
+- function:
+    name: GetMenuItemIconHandle
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: outIconType
+      type: UInt8*
+    - name: outIconHandle
+      type: Handle*
+- function:
+    name: SetMenuItemTextEncoding
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: inScriptID
+      type: TextEncoding
+- function:
+    name: GetMenuItemTextEncoding
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: outScriptID
+      type: TextEncoding*
+- function:
+    name: SetMenuItemHierarchicalID
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: inHierID
+      type: SInt16
+- function:
+    name: GetMenuItemHierarchicalID
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: outHierID
+      type: SInt16*
+- function:
+    name: SetMenuItemFontID
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: inFontID
+      type: SInt16
+- function:
+    name: GetMenuItemFontID
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: outFontID
+      type: SInt16*
+- function:
+    name: SetMenuItemRefCon
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: inRefCon
+      type: UInt32
+- function:
+    name: GetMenuItemRefCon
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: outRefCon
+      type: UInt32*
+- function:
+    name: SetMenuItemKeyGlyph
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: inGlyph
+      type: SInt16
+- function:
+    name: GetMenuItemKeyGlyph
+    return: OSErr
+    args:
+    - name: inMenu
+      type: MenuRef
+    - name: inItem
+      type: SInt16
+    - name: outGlyph
+      type: SInt16*
+- function:
+    name: EnableMenuItemIcon
+    args:
+    - name: theMenu
+      type: MenuRef
+    - name: item
+      type: UInt16
+- function:
+    name: DisableMenuItemIcon
+    args:
+    - name: theMenu
+      type: MenuRef
+    - name: item
+      type: UInt16
+- function:
+    name: IsMenuItemIconEnabled
+    return: Boolean
+    args:
+    - name: theMenu
+      type: MenuRef
+    - name: item
+      type: UInt16
+- function:
+    name: IsMenuItemEnabled
+    return: Boolean
+    args:
+    - name: menu
+      type: MenuRef
+    - name: item
+      type: UInt16
+- function:
+    name: IsMenuBarVisible
+    return: Boolean
+- function:
+    name: ShowMenuBar
+- function:
+    name: HideMenuBar
+- function:
+    name: GetMenuFont
+    return: OSStatus
+    args:
+    - name: menu
+      type: MenuRef
+    - name: outFontID
+      type: SInt16*
+    - name: outFontSize
+      type: UInt16*
+- function:
+    name: SetMenuFont
+    return: OSStatus
+    args:
+    - name: menu
+      type: MenuRef
+    - name: inFontID
+      type: SInt16
+    - name: inFontSize
+      type: UInt16
+- function:
+    name: GetMenuExcludesMarkColumn
+    return: Boolean
+    args:
+    - name: menu
+      type: MenuRef
+- function:
+    name: SetMenuExcludesMarkColumn
+    return: OSStatus
+    args:
+    - name: menu
+      type: MenuRef
+    - name: excludesMark
+      type: Boolean
+- function:
+    name: GetMenuItemProperty
+    return: OSStatus
+    args:
+    - name: menu
+      type: MenuRef
+    - name: item
+      type: SInt16
+    - name: propertyCreator
+      type: OSType
+    - name: propertyTag
+      type: OSType
+    - name: bufferSize
+      type: UInt32
+    - name: actualSize
+      type: UInt32*
+    - name: propertyBuffer
+      type: void*
+- function:
+    name: GetMenuItemPropertySize
+    return: OSStatus
+    args:
+    - name: menu
+      type: MenuRef
+    - name: item
+      type: SInt16
+    - name: propertyCreator
+      type: OSType
+    - name: propertyTag
+      type: OSType
+    - name: size
+      type: UInt32*
+- function:
+    name: SetMenuItemProperty
+    return: OSStatus
+    args:
+    - name: menu
+      type: MenuRef
+    - name: item
+      type: SInt16
+    - name: propertyCreator
+      type: OSType
+    - name: propertyTag
+      type: OSType
+    - name: propertySize
+      type: UInt32
+    - name: propertyData
+      type: void*
+- function:
+    name: RemoveMenuItemProperty
+    return: OSStatus
+    args:
+    - name: menu
+      type: MenuRef
+    - name: item
+      type: SInt16
+    - name: propertyCreator
+      type: OSType
+    - name: propertyTag
+      type: OSType
+- function:
+    name: InsertMenuItemText
+    return: OSStatus
+    args:
+    - name: menu
+      type: MenuRef
+    - name: inString
+      type: ConstStr255Param
+    - name: afterItem
+      type: UInt16
+- function:
+    name: AppendMenuItemText
+    return: OSStatus
+    args:
+    - name: menu
+      type: MenuRef
+    - name: inString
+      type: ConstStr255Param
+- enum:
+    values:
+    - name: hierMenu
+      value: -1

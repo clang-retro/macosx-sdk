@@ -44,6 +44,8 @@ UMBRELLA = {
     "ATS": "ApplicationServices",
     "QD": "ApplicationServices",
     "SpeechSynthesis": "ApplicationServices",
+    "HIToolbox": "Carbon",
+    "NavigationServices": "Carbon",
 }
 
 # The frameworks that moved from ApplicationServices to Core Services in
@@ -71,8 +73,7 @@ FORWARD = {
     "HIServices": [
         "Accessibility", "AXActionConstants", "AXAttributeConstants", "AXErrors",
         "AXNotificationConstants", "AXRoleConstants", "AXUIElement", "AXValue",
-        "AXValueConstants", "InternetConfig", "Pasteboard", "TranslationServices",
-        "UniversalAccess",
+        "AXValueConstants", "InternetConfig", "UniversalAccess",
     ],
     "QD": [
         "FontSync", "PictUtils", "QDAvailability", "QDOffscreen", "QDPictToCGContext",
@@ -109,7 +110,7 @@ LICENSE = """\
  * SPDX-License-Identifier: %s
  *
  * Made by tools/gen-carbon.py of clang-retro/macosx-sdk from
- * headers/carbon/%s/%s*.yaml. Do not change this file: change the
+ * %s. Do not change this file: change the
  * definitions and make the headers again.%s
  */
 """
@@ -119,10 +120,38 @@ MULTIVERSAL = ("\n * Parts of the definitions come from Multiversal Interfaces\n
 
 def license_text(framework, name, imported):
     """Return the license comment of a header made from definitions."""
+    # An umbrella header has no name. Its source is all the files of the
+    # framework. Do not write a slash and a star together: they start a
+    # comment in a comment.
+    if name:
+        source = "headers/carbon/%s/%s*.yaml" % (framework, name)
+    else:
+        source = "the definition files in headers/carbon/%s" % framework
     if imported:
-        return LICENSE % ("MIT AND Apache-2.0 WITH LLVM-exception", framework, name,
-                          MULTIVERSAL)
-    return LICENSE % ("Apache-2.0 WITH LLVM-exception", framework, name, "")
+        return LICENSE % ("MIT AND Apache-2.0 WITH LLVM-exception", source, MULTIVERSAL)
+    return LICENSE % ("Apache-2.0 WITH LLVM-exception", source, "")
+
+
+def big_value(value):
+    """Return VALUE as a number if it is a constant too large for an int.
+
+    Return None if VALUE fits in an int or is not a constant expression of
+    numbers only.
+    """
+    if value is None:
+        return None
+    text = re.sub(r"(?<=[0-9a-fA-F])[uUlL]+\b", "", str(value))
+    # A cast to a type name, as in (LSRolesMask)0xFFFFFFFF.
+    text = re.sub(r"^\s*\(\s*[A-Za-z_]\w*\s*\)", "", text)
+    if not re.fullmatch(r"[\s0-9a-fA-FxX()<>|&+*~-]+", text) or not re.search(r"\d", text):
+        return None
+    try:
+        n = eval(text, {"__builtins__": {}})
+    except (SyntaxError, TypeError, ValueError):
+        return None
+    if not isinstance(n, int) or -0x80000000 <= n <= 0x7FFFFFFF or not 0 <= n <= 0xFFFFFFFF:
+        return None
+    return n
 
 
 def guard(name):
@@ -340,13 +369,21 @@ class Generator:
         if kind in ("function", "variable") and v["name"] not in self.first:
             self.unexported.append(v["name"])
         if kind == "enum":
-            out.append("typedef enum {" if v.get("name") else "enum {")
+            # ISO C permits only int values in an enum. Write a larger
+            # value as a macro after the enum.
+            small = [val for val in v["values"] if big_value(val.get("value")) is None]
+            if small or v.get("name"):
+                out.append("typedef enum {" if v.get("name") else "enum {")
+                for val in small:
+                    line = "    " + val["name"]
+                    if val.get("value") is not None:
+                        line += " = " + str(val["value"])
+                    out.append(line + ",")
+                out.append("} %s;" % v["name"] if v.get("name") else "};")
             for val in v["values"]:
-                line = "    " + val["name"]
-                if val.get("value") is not None:
-                    line += " = " + str(val["value"])
-                out.append(line + ",")
-            out.append("} %s;" % v["name"] if v.get("name") else "};")
+                n = big_value(val.get("value"))
+                if n is not None:
+                    out.append("#define %s 0x%08XU" % (val["name"], n))
             for val in v["values"]:
                 for old in val.get("old_name") or []:
                     out += ["#if OLDROUTINENAMES", "#define %s %s" % (old, val["name"]), "#endif"]
@@ -426,8 +463,19 @@ class Generator:
                 # Services has it.
                 out += ["#if !defined(__has_include) || __has_include(<%s/%s.h>)"
                         % (d.framework, d.framework),
-                        "#include <%s/%s.h>" % (d.framework, d.framework), "#else",
-                        "#include <CoreServices/CoreServices.h>", "#endif"]
+                        "#include <%s/%s.h>" % (d.framework, d.framework)]
+                if UMBRELLA[h.framework] == "Carbon":
+                    # In 10.0 and 10.1, HIToolbox has the HIServices
+                    # headers (see build-sysroot.sh). In the other
+                    # releases, the umbrella header of ApplicationServices
+                    # has the framework.
+                    if d.framework == "HIServices":
+                        out += ["#elif __has_include(<HIToolbox/HIServices.h>)",
+                                "#include <HIToolbox/HIServices.h>"]
+                    out += ["#else", "#include <ApplicationServices/ApplicationServices.h>",
+                            "#endif"]
+                else:
+                    out += ["#else", "#include <CoreServices/CoreServices.h>", "#endif"]
         for kind, v in h.items:
             if kind == "include":
                 out.append("#include <%s>" % v["file"])
@@ -507,10 +555,14 @@ class Generator:
                     walk(m.get("union") or [])
             walk(v.get("members") or [])
             return out
-        out = words(v.get("return") or "")
+        # A function that returns a struct by value comes after the struct:
+        # C++ warns about a C function that returns an incomplete type.
+        ret = v.get("return") or ""
+        out = set()
         for a in v.get("args") or []:
             out |= words(a["type"])
-        return out - self.tags
+        out -= self.tags
+        return out | (words(ret) if "*" not in ret else words(ret) - self.tags)
 
     def umbrella(self, fw, names):
         """Return the text of the umbrella header of the framework FW."""
@@ -564,7 +616,7 @@ class Generator:
                " * Made by tools/gen-carbon.py. It checks that the structs of the Carbon",
                " * headers have the size that the definitions give, which is the size",
                " * of the classic Mac OS structs (mac68k alignment).", " */",
-               "#include <ApplicationServices/ApplicationServices.h>", "",
+               "#include <Carbon/Carbon.h>", "",
                "#define CHECK(type, size) \\",
                "    typedef char check_##type[sizeof(type) == (size) ? 1 : -1]", ""]
         for h in self.headers:

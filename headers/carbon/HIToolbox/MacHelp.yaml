@@ -1,0 +1,38 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/HelpMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- struct:
+    name: HMStringResType
+    members:
+    - name: hmmResID
+      type: INTEGER
+    - name: hmmIndex
+      type: INTEGER
+    size: 4
+- struct:
+    name: HMMessageRecord
+    members:
+    - name: hmmHelpType
+      type: INTEGER
+    - name: u
+      union:
+      - name: hmmString
+        type: Str255
+      - name: hmmPict
+        type: INTEGER
+      - name: hmmStringRes
+        type: HMStringResType
+      - name: hmmTEHandle
+        type: TEHandle
+      - name: hmmPictHandle
+        type: PicHandle
+      - name: hmmTERes
+        type: INTEGER
+      - name: hmmSTRRes
+        type: INTEGER
+    size: 258
+- typedef:
+    name: HMMessageRecPtr
+    type: HMMessageRecord*

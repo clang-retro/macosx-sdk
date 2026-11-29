@@ -142,3 +142,11 @@
 - proto: void LMSetLastFOND(Handle value)
 - proto: SInt16 LMGetFONDID(void)
 - proto: void LMSetFONDID(SInt16 value)
+# The window and dialog references. The Window Manager and the Dialog
+# Manager use them, but Quickdraw declares them, so that the managers of
+# HIToolbox can use them without a circular include.
+- typedef: {name: WindowPtr, type: struct OpaqueWindowPtr *}
+- typedef: {name: CWindowPtr, type: WindowPtr}
+- typedef: {name: WindowRef, type: WindowPtr}
+- typedef: {name: DialogPtr, type: struct OpaqueDialogPtr *}
+- typedef: {name: DialogRef, type: DialogPtr}
