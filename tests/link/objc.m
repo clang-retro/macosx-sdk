@@ -106,7 +106,19 @@ int main(void) {
     (void)[NSPortCoder class];
     (void)[NSDistantObject class];
   }
+  {
+    NSAppleEventDescriptor *ae = [NSAppleEventDescriptor descriptorWithInt32:5];
+    if ([ae int32Value] != 5 || [ae descriptorType] != typeSInt32) fails++;
+    (void)[NSAppleEventManager sharedAppleEventManager];
+    (void)[NSClassDescription classDescriptionForClass:[Counter class]];
+    (void)[NSSpellServer class];
+  }
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
+  {
+    NSAppleScript *as = [[NSAppleScript alloc] initWithSource:@"return 1"];
+    if ([[as source] length] != 8) fails++;
+    [as release];
+  }
   {
     NSData *keyed = [NSKeyedArchiver archivedDataWithRootObject:d];
     if (![[[NSKeyedUnarchiver unarchiveObjectWithData:keyed] objectForKey:@"k"] isEqual:@"v"]) fails++;
@@ -122,6 +134,11 @@ int main(void) {
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1030
   {
+    {
+      NSXMLParser *xp = [[NSXMLParser alloc] initWithData:[@"<a/>" dataUsingEncoding:NSUTF8StringEncoding]];
+      if (![xp parse] || [NSXMLParserErrorDomain length] == 0) fails++;
+      [xp release];
+    }
     {
       NSURL *u = [NSURL URLWithString:@"http://localhost/"];
       NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:u];
@@ -157,6 +174,18 @@ int main(void) {
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
   {
+    NSPredicate *pr = [NSPredicate predicateWithFormat:@"length > 1"];
+    NSXMLElement *el = [NSXMLElement elementWithName:@"a" stringValue:@"b"];
+    NSXMLDocument *doc = [[NSXMLDocument alloc] initWithRootElement:el];
+    NSMetadataQuery *mq = [[NSMetadataQuery alloc] init];
+    if (![pr evaluateWithObject:@"ab"]) fails++;
+    if ([[list filteredArrayUsingPredicate:[NSCompoundPredicate notPredicateWithSubpredicate:pr]] count] != 1) fails++;
+    if ([[NSExpression expressionForKeyPath:@"length"] expressionType] != NSKeyPathExpressionType) fails++;
+    if (![[[doc rootElement] stringValue] isEqual:@"b"] || [el kind] != NSXMLElementKind) fails++;
+    [doc release];
+    [mq release];
+  }
+  {
     NSCalendar *cal = [NSCalendar currentCalendar];
     NSDateComponents *comps = [cal components:NSYearCalendarUnit fromDate:[NSDate date]];
     NSNumberFormatter *nf = [[NSNumberFormatter alloc] init];
@@ -172,6 +201,16 @@ int main(void) {
   }
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+  {
+    NSOperationQueue *q = [[NSOperationQueue alloc] init];
+    NSInvocationOperation *op = [[NSInvocationOperation alloc] initWithTarget:list selector:@selector(count) object:nil];
+    [q addOperation:op];
+    [q waitUntilAllOperationsAreFinished];
+    if (![op isFinished]) fails++;
+    [op release];
+    [q release];
+    (void)[NSGarbageCollector defaultCollector];
+  }
   {
     NSPointerArray *pa = [NSPointerArray pointerArrayWithStrongObjects];
     NSMapTable *mt = [NSMapTable mapTableWithStrongToStrongObjects];

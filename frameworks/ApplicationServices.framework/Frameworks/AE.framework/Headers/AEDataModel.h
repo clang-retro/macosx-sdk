@@ -93,6 +93,10 @@ extern OSStatus AEFlattenDesc(const AEDesc *theAEDesc, Ptr buffer, Size bufferSi
 
 extern OSStatus AEUnflattenDesc(Ptr buffer, AEDesc *result) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+typedef SInt16 AEReturnID;
+
+typedef SInt32 AETransactionID;
+
 #pragma options align=reset
 
 #ifdef __cplusplus
