@@ -93,6 +93,17 @@ int main(void)
 	                            &itemCount) == noErr)
 		return 15;
 	{
+		UInt32 urlVersion;
+		RGBColor rgb = {0xFFFF, 0, 0};
+		HSVColor hsv;
+
+		if (URLGetURLAccessVersion(&urlVersion) != noErr)
+			return 18;
+		RGB2HSV(&rgb, &hsv);
+		if (AHGotoMainTOC(kAHApplicationHelpTOC) == noErr)
+			events++;
+	}
+	{
 		TypeSelectRecord tsr;
 
 		TypeSelectClear(&tsr);
@@ -106,6 +117,8 @@ int main(void)
 			return 16;
 		if (KLGetKeyboardLayoutCount(&layouts) != noErr)
 			return 17;
+		if (FPIsFontPanelVisible())
+			events++;
 	}
 #endif
 	return events;

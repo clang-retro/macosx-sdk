@@ -90,8 +90,13 @@ typedef FourCharCode SecAuthenticationType;
 	@constant kSecAuthenticationTypeDefault Specifies the default authentication type.
 */
 #ifdef __LITTLE_ENDIAN__
+/*
+ * clang-retro macosx-sdk changed this macro on 2026-11-29: it shifts an
+ * unsigned value, so that the result is an integer constant in C++.
+ */
 #define AUTH_TYPE_FIX_(x) \
-        ((x >> 24) | ((x >> 8) & 0xff00) | ((x << 8) & 0xff0000) | (x & 0xff) << 24)
+        (((unsigned int)(x) >> 24) | (((unsigned int)(x) >> 8) & 0xff00) | \
+         (((unsigned int)(x) << 8) & 0xff0000) | ((unsigned int)(x) & 0xff) << 24)
 #else
 #define AUTH_TYPE_FIX_(x) (x)
 #endif

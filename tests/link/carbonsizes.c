@@ -222,6 +222,12 @@ CHECK(CMBufferLocation, 8);
 CHECK(CMProfLoc, 256);
 CHECK(CMProfileLocation, 258);
 #endif
+#ifdef __FONTPANEL__
+CHECK(FontSelectionQDStyle, 18);
+#endif
+#ifdef __NSL__
+CHECK(NSLDialogOptions, 1030);
+#endif
 #ifdef __ICONS__
 CHECK(CIcon, 84);
 CHECK(IconFamilyElement, 10);
@@ -424,6 +430,9 @@ CHECK(PixMap, 50);
 CHECK(PixPat, 28);
 CHECK(CCrsr, 96);
 CHECK(MatchRec, 10);
+#endif
+#ifdef __URLACCESS__
+CHECK(URLCallbackInfo, 20);
 #endif
 
 int main(void) { return 0; }

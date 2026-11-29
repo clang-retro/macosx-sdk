@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: NSLDialogOptionFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kNSLDefaultNSLDlogOptions, value: 0}
+    - {name: kNSLNoURLTEField, value: 1}
+    - {name: kNSLAddServiceTypes, value: 2}
+    - {name: kNSLClientHandlesRecents, value: 4}
+- struct:
+    name: NSLDialogOptions
+    members:
+    - {name: version, type: UInt16}
+    - {name: dialogOptionFlags, type: NSLDialogOptionFlags}
+    - {name: windowTitle, type: Str255}
+    - {name: actionButtonLabel, type: Str255}
+    - {name: cancelButtonLabel, type: Str255}
+    - {name: message, type: Str255}
+    size: 1030
+- callback: void NSLEventProcPtr(EventRecord *newEvent, void *userContext)
+- callback: Boolean NSLURLFilterProcPtr(char *url, Str255 displayString)
+- proto: OSStatus NSLGetDefaultDialogOptions(NSLDialogOptions *dialogOptions)
+- proto: char *NSLFreeURL(char *url)
+- proto: OSStatus NSLStandardGetURL(NSLDialogOptions *dialogOptions, NSLEventUPP eventProc, void *eventProcContextPtr, NSLURLFilterUPP filterProc, char *serviceTypeList, char **userSelectedURL)
+- proto: OSStatus NSLSaveURLAliasToFolder(OSType folderSelectorType, const char *url, const char *userFriendlyName)

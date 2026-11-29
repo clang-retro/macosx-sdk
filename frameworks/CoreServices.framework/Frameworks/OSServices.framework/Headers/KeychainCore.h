@@ -25,6 +25,8 @@ extern "C" {
 typedef struct KCAttribute KCAttribute;
 typedef struct KCAttributeList KCAttributeList;
 
+typedef UInt8 AFPServerSignature[16];
+
 typedef struct OpaqueKCRef *KCRef;
 
 typedef struct OpaqueKCItemRef *KCItemRef;

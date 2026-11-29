@@ -18,7 +18,8 @@ The script does these steps:
      the manifest names, so that a header that leaves the manifest
      also leaves the repository.
   5. It copies the headers of this project (headers/own) into OUT.
-  6. It applies the patches of headers/patches to OUT. Each patch adds
+  6. It applies the patches of headers/patches to OUT, and the patches of
+     headers/patches/frameworks to OUT/../frameworks. Each patch adds
      a notice that tells the change and its date.
   7. It makes the Carbon headers of headers/carbon with
      tools/gen-carbon.py.
@@ -199,11 +200,16 @@ def install_own(out):
 def apply_patches(out):
     """Apply the patches of headers/patches to the headers in OUT."""
     pdir = os.path.join(ROOT, "headers", "patches")
-    names = sorted(n for n in os.listdir(pdir) if n.endswith(".patch"))
-    for name in names:
-        subprocess.run(["patch", "-s", "-p1", "--no-backup-if-mismatch", "-d", out,
-                        "-i", os.path.join(pdir, name)], check=True)
-    return len(names)
+    n = 0
+    # The patches of headers/patches/frameworks change the framework
+    # headers in OUT/../frameworks.
+    for sub, dest in (("", out), ("frameworks", os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks"))):
+        d = os.path.join(pdir, sub)
+        for name in sorted(x for x in os.listdir(d) if x.endswith(".patch")):
+            subprocess.run(["patch", "-s", "-p1", "--no-backup-if-mismatch", "-d", dest,
+                            "-i", os.path.join(d, name)], check=True)
+            n += 1
+    return n
 
 
 def _mk(path):

@@ -1,0 +1,15 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- enum:
+    values:
+    - {name: kMaximumSmallFract, value: 0x0000FFFF}
+- proto: SmallFract Fix2SmallFract(Fixed f)
+- proto: Fixed SmallFract2Fix(SmallFract s)
+- proto: void CMY2RGB(const CMYColor *cColor, RGBColor *rColor)
+- proto: void RGB2CMY(const RGBColor *rColor, CMYColor *cColor)
+- proto: void HSL2RGB(const HSLColor *hColor, RGBColor *rColor)
+- proto: void RGB2HSL(const RGBColor *rColor, HSLColor *hColor)
+- proto: void HSV2RGB(const HSVColor *hColor, RGBColor *rColor)
+- proto: void RGB2HSV(const RGBColor *rColor, HSVColor *hColor)
+- proto: Boolean GetColor(Point where, ConstStr255Param prompt, const RGBColor *inColor, RGBColor *outColor)

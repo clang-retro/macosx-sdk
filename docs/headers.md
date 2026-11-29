@@ -42,7 +42,7 @@ for MIG.
 | `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc` or `xnu`). |
 | `headers/mig.list` | The Mach interface headers to make with MIG, and the `.defs` file of each. |
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
-| `headers/patches/` | Patches that the script applies to `include/` at the end. Each patch adds a notice with the change and its date. |
+| `headers/patches/` | Patches that the script applies to `include/` at the end, and patches in `headers/patches/frameworks/` that it applies to `frameworks/`. Each patch adds a notice with the change and its date. |
 | `headers/carbon/` | The definitions of the Carbon headers (see [The Carbon headers](carbon.md)). |
 
 The changes are these:
@@ -97,6 +97,11 @@ copy phases of the Xcode project, `PUBLIC_HEADERS` of a ProjectBuilder
 project, or `INSTALL_MI_LIST` of xnu). For Security, they are
 `Security.h` of libsecurity_keychain, the headers that it includes,
 `AuthorizationPlugin.h`, `eisl.h` and `SecAsn1Coder.h`.
+
+A patch in `headers/patches/frameworks/` changes one framework header:
+`AUTH_TYPE_FIX_` of `Security/SecKeychain.h` shifts an unsigned value.
+The original macro shifts a signed value past 32 bits on i386, and
+then C++ does not accept the enum values.
 
 The CarbonHeaders files include each other as `<MacTypes.h>`. The
 change `carboncore` makes these includes name the framework
@@ -265,6 +270,14 @@ Services and ApplicationServices first, as Apple's header does.
   functions, type selection and the Translation Manager.
 - NavigationServices: the Navigation Services functions of the classic
   Mac OS, and the dialog functions of 10.1 and later.
+- CommonPanels: the color conversion functions of the Color Picker
+  (`ColorPicker.h`), the font panel and font collections (`FontPanel.h`)
+  and the NSL dialog (`NSL.h`).
+- SecurityHI: the keychain dialogs (`KeychainHI.h`), the certificate and
+  trust panels (`SecCertificateSupport.h`) and URL Access
+  (`URLAccess.h`). `SecCertificateSupport.h` includes
+  `<Security/Security.h>`.
+- Help: the Apple Help functions (`AppleHelp.h`).
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
 the headers of HIToolbox can use them without a circular include. The

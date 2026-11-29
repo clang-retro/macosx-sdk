@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/Keychain.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- function:
+    name: KCUnlock
+    return: OSStatus
+    args:
+    - name: keychain
+      type: KCRef
+    - name: password
+      type: StringPtr
+- function:
+    name: KCCreateKeychain
+    return: OSStatus
+    args:
+    - name: password
+      type: StringPtr
+    - name: keychain
+      type: KCRef*
+- function:
+    name: KCChangeSettings
+    return: OSStatus
+    args:
+    - name: keychain
+      type: KCRef
+- function:
+    name: KCAddGenericPassword
+    return: OSStatus
+    args:
+    - name: serviceName
+      type: StringPtr
+    - name: accountName
+      type: StringPtr
+    - name: passwordLength
+      type: UInt32
+    - name: passwordData
+      type: const void*
+    - name: item
+      type: KCItemRef*
+- function:
+    name: KCAddInternetPassword
+    return: OSStatus
+    args:
+    - name: serverName
+      type: StringPtr
+    - name: securityDomain
+      type: StringPtr
+    - name: accountName
+      type: StringPtr
+    - name: port
+      type: UInt16
+    - name: protocol
+      type: OSType
+    - name: authType
+      type: OSType
+    - name: passwordLength
+      type: UInt32
+    - name: passwordData
+      type: const void*
+    - name: item
+      type: KCItemRef*
+- function:
+    name: KCAddItem
+    return: OSStatus
+    args:
+    - name: item
+      type: KCItemRef

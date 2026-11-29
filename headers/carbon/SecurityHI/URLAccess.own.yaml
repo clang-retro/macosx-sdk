@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- define: {name: kURLURL, value: '"URLString"'}
+- define: {name: kURLResourceSize, value: '"URLResourceSize"'}
+- define: {name: kURLLastModifiedTime, value: '"URLLastModifiedTime"'}
+- define: {name: kURLMIMEType, value: '"URLMIMEType"'}
+- define: {name: kURLFileType, value: '"URLFileType"'}
+- define: {name: kURLFileCreator, value: '"URLFileCreator"'}
+- define: {name: kURLCharacterSet, value: '"URLCharacterSet"'}
+- define: {name: kURLResourceName, value: '"URLResourceName"'}
+- define: {name: kURLHost, value: '"URLHost"'}
+- define: {name: kURLAuthType, value: '"URLAuthType"'}
+- define: {name: kURLUserName, value: '"URLUserName"'}
+- define: {name: kURLPassword, value: '"URLPassword"'}
+- define: {name: kURLStatusString, value: '"URLStatusString"'}
+- define: {name: kURLIsSecure, value: '"URLIsSecure"'}
+- define: {name: kURLCertificate, value: '"URLCertificate"'}
+- define: {name: kURLTotalItems, value: '"URLTotalItems"'}
+- define: {name: kURLConnectTimeout, value: '"URLConnectTimeout"'}
+- define: {name: kURLHTTPRequestMethod, value: '"URLHTTPRequestMethod"'}
+- define: {name: kURLHTTPRequestHeader, value: '"URLHTTPRequestHeader"'}
+- define: {name: kURLHTTPRequestBody, value: '"URLHTTPRequestBody"'}
+- define: {name: kURLHTTPRespHeader, value: '"URLHTTPRespHeader"'}
+- define: {name: kURLHTTPUserAgent, value: '"URLHTTPUserAgent"'}
+- define: {name: kURLHTTPRedirectedURL, value: '"URLHTTPRedirectedURL"'}
+- define: {name: kURLSSLCipherSuite, value: '"URLSSLCipherSuite"'}
