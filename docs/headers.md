@@ -293,6 +293,16 @@ For drawing there are `NSBezierPath`, `NSShadow`, `NSGradient` (10.5),
 `NSAffineTransform`. The other services are `NSWorkspace`, `NSSound`,
 `NSStatusBar`, `NSStatusItem`, `NSHelpManager` and `NSFileWrapper`.
 
+A document-based application can use `NSDocument`,
+`NSDocumentController` and `NSWindowController`. A window can have an
+`NSToolbar` with `NSToolbarItem` and `NSToolbarItemGroup` (10.5) items.
+
+For Cocoa bindings there are `NSKeyValueBinding.h` (the binding
+methods and names), `NSController`, `NSObjectController`,
+`NSArrayController`, `NSTreeController`, `NSUserDefaultsController`,
+`NSDictionaryController` (10.5) and `NSTreeNode` (10.5). `NSNib` loads
+a nib file more than one time.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the
@@ -356,6 +366,23 @@ value.
 | `NSStatusBar` | 20 | `NSStatusItem` | 28 |
 | `NSHelpManager` | 16 | `NSWorkspace` | 20 |
 | `NSFileWrapper` | 40 | `NSGradient` | 28 |
+| `NSWindowController` | 44 | `NSDocument` | 60 |
+| `NSDocumentController` | 28 | `NSToolbar` | 84 |
+| `NSToolbarItem` | 104 | `NSToolbarItemGroup` | 112 |
+| `NSController` | 44 | `NSObjectController` | 84 |
+| `NSArrayController` | 132 | `NSTreeController` | 132 |
+| `NSUserDefaultsController` | 64 | `NSNib` | 28 |
+| `NSTreeNode` | 28 | `NSDictionaryController` | 164 |
+
+To compare these sizes with a real system, make the check program and
+run it on that release:
+
+    python3 tools/gen-classsizes.py classsizes.m
+    clang --target=ppc-apple-macosx10.4 -isysroot sysroots/macosx10.4 \
+        classsizes.m -framework Cocoa -lobjc -o classsizes
+
+The program prints `OK` or `DIFF` for each class. It reads only the
+class structures of the runtime.
 
 `NSPrintPanel` and `NSPageLayout` are panels in 10.4 (180 and 164
 bytes). From 10.5 they are subclasses of `NSObject` (52 and 36 bytes).
