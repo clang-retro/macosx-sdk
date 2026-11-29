@@ -95,6 +95,7 @@ the headers again. These frameworks come from Darwin:
 | Security | libsecurity_keychain, libsecurity_cssm, libsecurity_authorization, libsecurity_ssl, libsecurity_mds, libsecurity_asn1 |
 | CFNetwork (in CoreServices) | CFNetwork |
 | DirectoryService | DirectoryService |
+| PCSC | SmartCardServices |
 | CarbonCore (in CoreServices): `ConditionalMacros.h`, `MacTypes.h`, `MacErrors.h`, `Endian.h` | CarbonHeaders |
 
 The headers of each framework are the headers that the build of the
@@ -154,12 +155,21 @@ the public headers.
 | CUPS 1.1 | cups-86 | `cups/` |
 | BSM | bsm-2.11 | `bsm/` |
 | SQLite 3.1.3 | sqlite.org (public domain) | `sqlite3.h` |
+| OpenLDAP 2.2.19 | OpenLDAP-69.1.2 | `ldap.h`, `lber.h`, `lber_types.h`, `ldap_cdefs.h`, `ldap_features.h`, `ldap_schema.h`, `ldap_utf8.h`, `slapi-plugin.h` |
 
 The libxslt configure script needs an installed libxml2, so the script
 makes `xsltconfig.h` and `exsltconfig.h` from their templates with the
 values of the release. The CUPS Makefile also installs `cups/image.h`,
 but that header includes the `config.h` of the build. Thus the SDK does
 not have it.
+
+The OpenLDAP recipe does not run configure. It makes `lber_types.h` and
+`ldap_features.h` from their templates with the values that configure
+gives on Mac OS X: the version of `build/version.var`, POSIX threads,
+and no LDAPv2 referrals or Kerberos IV bind (the defaults). As the
+Makefile of the project does, it also copies `ldap.h` and `lber.h` into
+the LDAP framework. In C, include `<stddef.h>` before `ldap_utf8.h`,
+because it uses `wchar_t` and does not include a header for it.
 
 CI runs the script after it builds the sysroots and compares the result
 with `include/`.

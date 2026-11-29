@@ -52,7 +52,9 @@ for release in "$@"; do
     build "$arch" "$release" audiotoolbox "$here/link/audiotoolbox.c" -framework AudioToolbox -framework CoreServices
     case $release in
     10.0|10.1) ;;
-    *) build "$arch" "$release" sasl "$here/link/sasl.c" -lsasl2 ;;
+    *) build "$arch" "$release" sasl "$here/link/sasl.c" -lsasl2
+       build "$arch" "$release" pcsc "$here/link/pcsc.c" -framework PCSC
+       build "$arch" "$release" ldap "$here/link/ldap.c" -framework LDAP ;;
     esac
     case $release in
     10.0|10.1|10.2) ;;

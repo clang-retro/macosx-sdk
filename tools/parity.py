@@ -98,7 +98,7 @@ UMBRELLAS = {
     "Tk": ["tk.h"],
     "OpenAL": ["al.h", "alc.h", "alut.h"],
     "LDAP": ["ldap.h", "lber.h"],
-    "PCSC": ["winscard.h", "wintypes.h"],
+    "PCSC": ["winscard.h", "wintypes.h", "musclecard.h"],
     "IOKit": ["IOKitLib.h", "IOCFPlugIn.h", "IOCFBundle.h", "IOCFURLAccess.h",
               "IODataQueueClient.h", "hid/IOHIDLib.h", "usb/IOUSBLib.h",
               "pwr_mgt/IOPMLib.h", "ps/IOPowerSources.h", "ps/IOPSKeys.h",
