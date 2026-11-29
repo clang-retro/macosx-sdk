@@ -323,6 +323,12 @@ field. These classes are in Mac OS X 10.5 only: `NSViewController`,
 `NSPathComponentCell`, `NSRuleEditor`, `NSPredicateEditor` and
 `NSPredicateEditorRowTemplate`.
 
+`NSMovie` and `NSMovieView` play QuickTime movies. `NSQuickDrawView`
+draws with QuickDraw. `NSInputServer.h` has the server side of an
+input method. `NSColorPicker` and the `NSColorPicking.h` protocols make
+a color picker for `NSColorPanel`. `NSSpeechSynthesizer` and
+`NSSpeechRecognizer` (10.3) speak text and recognize spoken commands.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the
@@ -405,6 +411,10 @@ checked on 10.5. Each class has the same size on 10.4 and 10.5.
 | `NSPathComponentCell` | 76 | `NSPathCell` | 104 |
 | `NSPathControl` | 112 | `NSRuleEditor` | 204 |
 | `NSPredicateEditor` | 240 | `NSPredicateEditorRowTemplate` | 36 |
+| `NSMovie` | 24 | `NSMovieView` | 112 |
+| `NSQuickDrawView` | 92 | `NSInputServer` | 12 |
+| `NSColorPicker` | 16 | `NSSpeechSynthesizer` | 8 |
+| `NSSpeechRecognizer` | 8 | | |
 
 To compare these sizes with a real system, make the check program and
 run it on that release:

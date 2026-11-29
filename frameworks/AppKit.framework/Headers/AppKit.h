@@ -12,7 +12,8 @@
  * sounds, the status bar, documents, toolbars, the Cocoa bindings,
  * OpenGL views, the image representations, animations, token fields,
  * and the view controllers, tracking areas, collection views, path
- * controls and rule and predicate editors of 10.5.
+ * controls and rule and predicate editors of 10.5, movies, QuickDraw
+ * views, input servers, color pickers and speech.
  */
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
@@ -169,3 +170,11 @@
 #import <AppKit/NSRuleEditor.h>
 #import <AppKit/NSPredicateEditor.h>
 #import <AppKit/NSPredicateEditorRowTemplate.h>
+#import <AppKit/NSMovie.h>
+#import <AppKit/NSMovieView.h>
+#import <AppKit/NSQuickDrawView.h>
+#import <AppKit/NSInputServer.h>
+#import <AppKit/NSColorPicking.h>
+#import <AppKit/NSColorPicker.h>
+#import <AppKit/NSSpeechSynthesizer.h>
+#import <AppKit/NSSpeechRecognizer.h>

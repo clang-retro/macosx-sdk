@@ -125,6 +125,15 @@ SIZE(NSAnimation, 76);
 SIZE(NSViewAnimation, 120);
 SIZE(NSTokenFieldCell, 128);
 SIZE(NSTokenField, 120);
+SIZE(NSMovie, 24);
+SIZE(NSMovieView, 112);
+SIZE(NSQuickDrawView, 92);
+SIZE(NSInputServer, 12);
+SIZE(NSColorPicker, 16);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030
+SIZE(NSSpeechSynthesizer, 8);
+SIZE(NSSpeechRecognizer, 8);
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 SIZE(NSGradient, 32);
 SIZE(NSToolbarItemGroup, 84);
@@ -422,6 +431,32 @@ int main(void) {
       }
 #endif
       [tf release];
+    }
+    {
+      /* A movie view, a QuickDraw view, and speech. */
+      NSMovieView *mv = [[NSMovieView alloc] initWithFrame:NSMakeRect(0, 0, 16, 16)];
+      NSQuickDrawView *qv = [[NSQuickDrawView alloc] initWithFrame:NSMakeRect(0, 0, 16, 16)];
+      [mv setLoopMode:NSQTMovieLoopingPlayback];
+      if ([mv loopMode] != NSQTMovieLoopingPlayback || [mv movie] != nil) fails++;
+      (void)[NSMovie movieUnfilteredFileTypes];
+      (void)[qv qdPort];
+      (void)[NSColorPicker class];
+      (void)[NSInputServer class];
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1030
+      {
+        NSSpeechSynthesizer *ss = [[NSSpeechSynthesizer alloc] initWithVoice:nil];
+        NSSpeechRecognizer *sr = [[NSSpeechRecognizer alloc] init];
+        [sr setCommands:[NSArray arrayWithObject:@"stop"]];
+        (void)[NSSpeechSynthesizer attributesForVoice:[NSSpeechSynthesizer defaultVoice]];
+        if (NSVoiceName == nil || [ss isSpeaking]) fails++;
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+        (void)[ss objectForProperty:NSSpeechRateProperty error:NULL];
+        [ss stopSpeakingAtBoundary:NSSpeechWordBoundary];
+#endif
+        [sr release]; [ss release];
+      }
+#endif
+      [qv release]; [mv release];
     }
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }
