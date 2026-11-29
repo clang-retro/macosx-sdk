@@ -1,0 +1,39 @@
+/*
+ * NSURLConnection.h: load the resource of a URL request (10.3 and later).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
+ * Written from the published Foundation documentation.
+ */
+#import <Foundation/NSObject.h>
+
+@class NSCachedURLResponse, NSData, NSError, NSURLAuthenticationChallenge, NSURLRequest, NSURLResponse, NSRunLoop, NSString;
+
+/* Loads a request and sends the data to its delegate. */
+@interface NSURLConnection : NSObject {
+@private
+	void *_retro_internal;
+}
++ (BOOL)canHandleRequest:(NSURLRequest *)request;
++ (NSURLConnection *)connectionWithRequest:(NSURLRequest *)request delegate:(id)delegate;
+- (id)initWithRequest:(NSURLRequest *)request delegate:(id)delegate;
+- (id)initWithRequest:(NSURLRequest *)request delegate:(id)delegate startImmediately:(BOOL)startImmediately AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (void)start AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (void)scheduleInRunLoop:(NSRunLoop *)aRunLoop forMode:(NSString *)mode AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (void)unscheduleFromRunLoop:(NSRunLoop *)aRunLoop forMode:(NSString *)mode AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (void)cancel;
+@end
+
+/* The methods that the delegate of a connection can implement. */
+@interface NSObject (NSURLConnectionDelegate)
+- (NSURLRequest *)connection:(NSURLConnection *)connection willSendRequest:(NSURLRequest *)request redirectResponse:(NSURLResponse *)response;
+- (void)connection:(NSURLConnection *)connection didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge;
+- (void)connection:(NSURLConnection *)connection didCancelAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge;
+- (void)connection:(NSURLConnection *)connection didReceiveResponse:(NSURLResponse *)response;
+- (void)connection:(NSURLConnection *)connection didReceiveData:(NSData *)data;
+- (void)connectionDidFinishLoading:(NSURLConnection *)connection;
+- (void)connection:(NSURLConnection *)connection didFailWithError:(NSError *)error;
+- (NSCachedURLResponse *)connection:(NSURLConnection *)connection willCacheResponse:(NSCachedURLResponse *)cachedResponse;
+@end
+
+@interface NSURLConnection (NSURLConnectionSynchronousLoading)
++ (NSData *)sendSynchronousRequest:(NSURLRequest *)request returningResponse:(NSURLResponse **)response error:(NSError **)error;
+@end
