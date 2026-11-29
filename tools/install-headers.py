@@ -66,13 +66,15 @@ def strip_libc(text):
 # License tells us to mark each changed file with the change and its date.
 CHANGE_DATE = "2026-11-28"
 # The transforms that were changed later, and the date of the change.
-CHANGE_DATES = {"carboncore": "2026-11-29"}
+CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
     "xnu": "the kernel-only and private blocks were removed with unifdef, as the xnu build does",
     "carboncore": "the includes of the other CarbonHeaders files name the CarbonCore framework, "
                   "as in the CarbonCore framework of Mac OS X",
+    "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
+                    "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
 
 
@@ -83,12 +85,23 @@ def notice(source, transform):
             % (CHANGE_DATES.get(transform, CHANGE_DATE), NOTICES[transform], source))
 
 
+def carbon_config(text):
+    """Replace the @CONFIG_...@ values of TargetConditionals.h with 0.
+
+    The CarbonHeaders build gives them for each platform. On Mac OS X,
+    TARGET_OS_EMBEDDED, TARGET_OS_IPHONE and TARGET_IPHONE_SIMULATOR are 0.
+    Without this, "#if TARGET_OS_IPHONE" is not a valid expression.
+    """
+    return re.sub(r"@CONFIG_(EMBEDDED|IPHONE|IPHONE_SIMULATOR)@", "0", text)
+
+
 TRANSFORMS = {
     "copy": lambda t: t,
     "striplibc": strip_libc,
     "xnu": lambda t: unifdef(t, XNU_UNDEFINED),
     "carboncore": lambda t: re.sub(r"#include <(ConditionalMacros|MacTypes|MacErrors|Endian)\.h>",
                                    r"#include <CarbonCore/\1.h>", t),
+    "carbonconfig": carbon_config,
 }
 
 

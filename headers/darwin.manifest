@@ -6,7 +6,7 @@
 AssertMacros.h	CarbonHeaders-18.1/AssertMacros.h	copy
 AvailabilityMacros.h	CarbonHeaders-18.1/AvailabilityMacros.h	copy
 NSSystemDirectories.h	Libc-391.5.22/include/NSSystemDirectories.h	copy
-TargetConditionals.h	CarbonHeaders-18.1/TargetConditionals.h	copy
+TargetConditionals.h	CarbonHeaders-18.1/TargetConditionals.h	carbonconfig
 _locale.h	Libc-391.5.22/include/_locale.h	copy
 _types.h	Libc-391.5.22/include/_types.h	copy
 _wctype.h	Libc-391.5.22/include/_wctype.h	copy

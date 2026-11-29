@@ -40,7 +40,7 @@ for MIG.
 | File | Contents |
 |------|----------|
 | `headers/sources` | The Darwin projects and their tags. |
-| `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc` or `xnu`). |
+| `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc`, `xnu`, `carboncore` or `carbonconfig`). |
 | `headers/mig.list` | The Mach interface headers to make with MIG, and the `.defs` file of each. |
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
 | `headers/own-frameworks/` | Framework headers that we wrote. The script copies them into `frameworks/`. A header here replaces a Darwin header of the same name. |
@@ -55,6 +55,10 @@ The changes are these:
 - `xnu`: the kernel-only and private blocks are removed with
   `tools/unifdef.py`, as the xnu build does. The script removes only
   blocks with simple conditions, as the `unifdef` of Darwin did.
+- `carbonconfig`: in `TargetConditionals.h`, the values
+  `@CONFIG_EMBEDDED@`, `@CONFIG_IPHONE@` and `@CONFIG_IPHONE_SIMULATOR@`
+  become `0`, as the CarbonHeaders build does for Mac OS X. Without this
+  change, `#if TARGET_OS_IPHONE` does not compile.
 
 A changed file starts with a notice that gives the change and its date.
 The Apple Public Source License tells us to do this.
