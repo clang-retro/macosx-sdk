@@ -45,8 +45,19 @@ def fill(prev_path, cur_path, next_path):
 # of 10.4 already exports. The PowerPC file does not have them, so the
 # intersection would drop them. The Darwin source of the release shows
 # them (objc4-274: runtime/Messengers.subproj/objc-msg-i386.s).
+#
+# libgcc_s.1.dylib of Intel 10.4 comes from GCC 4.0.1 (gcc-5250), which
+# is newer than the libgcc of PowerPC 10.4. Its libgcc has the C99 complex
+# multiply and divide helpers (__mulsc3 and the others), which clang calls
+# for a complex multiply or divide, and the x87 long double conversions
+# (the "xf" helpers), which PowerPC does not have. Programs built with
+# Apple's MacOSX10.4u.sdk for i386 link these from libgcc_s.1.dylib.
 INTEL_ONLY_10_4 = {
     "/usr/lib/libobjc.A.dylib": ["_objc_msgSend_fpret", "_objc_msgSendv_fpret"],
+    "/usr/lib/libgcc_s.1.dylib": [
+        "___mulsc3", "___muldc3", "___mulxc3", "___divsc3", "___divdc3", "___divxc3",
+        "___fixunsxfdi", "___fixunsxfsi", "___fixxfdi", "___floatdixf", "___floatundixf",
+    ],
 }
 
 # The prefix of the 10.5 symbols that tell the linker that a symbol was in
