@@ -1,0 +1,258 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: CMError, type: long}
+- typedef: {name: CMProfileRef, type: struct OpaqueCMProfileRef *}
+- typedef: {name: CMProfileSearchRef, type: struct OpaqueCMProfileSearchRef *}
+- typedef: {name: CMMatchRef, type: struct OpaqueCMMatchRef *}
+- typedef: {name: CMWorldRef, type: struct OpaqueCMWorldRef *}
+- typedef: {name: CMDisplayIDType, type: UInt32}
+- typedef: {name: CMChromaticAdaptation, type: UInt32}
+- enum:
+    values:
+    - {name: cmUseDefaultChromaticAdaptation, value: 0}
+    - {name: cmLinearChromaticAdaptation, value: 1}
+    - {name: cmVonKriesChromaticAdaptation, value: 2}
+    - {name: cmBradfordChromaticAdaptation, value: 3}
+- typedef: {name: CMBitmapColorSpace, type: UInt32}
+- enum:
+    values:
+    - {name: cmNoSpace, value: 0x0000}
+    - {name: cmRGBSpace, value: 0x0001}
+    - {name: cmCMYKSpace, value: 0x0002}
+    - {name: cmHSVSpace, value: 0x0003}
+    - {name: cmHLSSpace, value: 0x0004}
+    - {name: cmYXYSpace, value: 0x0005}
+    - {name: cmXYZSpace, value: 0x0006}
+    - {name: cmLUVSpace, value: 0x0007}
+    - {name: cmLABSpace, value: 0x0008}
+    - {name: cmReservedSpace1, value: 0x0009}
+    - {name: cmGraySpace, value: 0x000A}
+    - {name: cmReservedSpace2, value: 0x000B}
+    - {name: cmGamutResultSpace, value: 0x000C}
+    - {name: cmNamedIndexedSpace, value: 0x0010}
+    - {name: cmMCFiveSpace, value: 0x0011}
+    - {name: cmMCSixSpace, value: 0x0012}
+    - {name: cmMCSevenSpace, value: 0x0013}
+    - {name: cmMCEightSpace, value: 0x0014}
+    - {name: cmAlphaPmulSpace, value: 0x0040}
+    - {name: cmAlphaSpace, value: 0x0080}
+- enum:
+    values:
+    - {name: cmNoProfileBase, value: 0}
+    - {name: cmFileBasedProfile, value: 1}
+    - {name: cmHandleBasedProfile, value: 2}
+    - {name: cmPtrBasedProfile, value: 3}
+    - {name: cmProcedureBasedProfile, value: 4}
+    - {name: cmPathBasedProfile, value: 5}
+    - {name: cmBufferBasedProfile, value: 6}
+- enum:
+    values:
+    - {name: cmOpenReadSpool, value: 1}
+    - {name: cmOpenWriteSpool, value: 2}
+    - {name: cmReadSpool, value: 3}
+    - {name: cmWriteSpool, value: 4}
+    - {name: cmCloseSpool, value: 5}
+- enum:
+    values:
+    - {name: cmOpenReadAccess, value: 1}
+    - {name: cmOpenWriteAccess, value: 2}
+    - {name: cmReadAccess, value: 3}
+    - {name: cmWriteAccess, value: 4}
+    - {name: cmCloseAccess, value: 5}
+    - {name: cmCreateNewAccess, value: 6}
+    - {name: cmAbortWriteAccess, value: 7}
+    - {name: cmBeginAccess, value: 8}
+    - {name: cmEndAccess, value: 9}
+- enum:
+    values:
+    - {name: cmInputUse, value: "'inpt'"}
+    - {name: cmOutputUse, value: "'outp'"}
+    - {name: cmDisplayUse, value: "'dply'"}
+    - {name: cmProofUse, value: "'pruf'"}
+- enum:
+    values:
+    - {name: kDefaultCMMSignature, value: "'appl'"}
+- struct:
+    name: CMRGBColor
+    size: 6
+    members:
+    - {name: red, type: UInt16}
+    - {name: green, type: UInt16}
+    - {name: blue, type: UInt16}
+- struct:
+    name: CMCMYKColor
+    size: 8
+    members:
+    - {name: cyan, type: UInt16}
+    - {name: magenta, type: UInt16}
+    - {name: yellow, type: UInt16}
+    - {name: black, type: UInt16}
+- struct:
+    name: CMCMYColor
+    size: 6
+    members:
+    - {name: cyan, type: UInt16}
+    - {name: magenta, type: UInt16}
+    - {name: yellow, type: UInt16}
+- struct:
+    name: CMHLSColor
+    size: 6
+    members:
+    - {name: hue, type: UInt16}
+    - {name: lightness, type: UInt16}
+    - {name: saturation, type: UInt16}
+- struct:
+    name: CMHSVColor
+    size: 6
+    members:
+    - {name: hue, type: UInt16}
+    - {name: saturation, type: UInt16}
+    - {name: value, type: UInt16}
+- struct:
+    name: CMLabColor
+    size: 6
+    members:
+    - {name: L, type: UInt16}
+    - {name: a, type: UInt16}
+    - {name: b, type: UInt16}
+- struct:
+    name: CMLuvColor
+    size: 6
+    members:
+    - {name: L, type: UInt16}
+    - {name: u, type: UInt16}
+    - {name: v, type: UInt16}
+- struct:
+    name: CMYxyColor
+    size: 6
+    members:
+    - {name: capY, type: UInt16}
+    - {name: x, type: UInt16}
+    - {name: y, type: UInt16}
+- struct:
+    name: CMGrayColor
+    size: 2
+    members:
+    - {name: gray, type: UInt16}
+- typedef: {name: CMXYZComponent, type: UInt16}
+- struct:
+    name: CMXYZColor
+    size: 6
+    members:
+    - {name: X, type: CMXYZComponent}
+    - {name: Y, type: CMXYZComponent}
+    - {name: Z, type: CMXYZComponent}
+- struct:
+    name: CMMultichannel5Color
+    size: 6
+    members:
+    - {name: components, type: "UInt8[5]"}
+- struct:
+    name: CMMultichannel6Color
+    size: 6
+    members:
+    - {name: components, type: "UInt8[6]"}
+- struct:
+    name: CMMultichannel7Color
+    size: 8
+    members:
+    - {name: components, type: "UInt8[7]"}
+- struct:
+    name: CMMultichannel8Color
+    size: 8
+    members:
+    - {name: components, type: "UInt8[8]"}
+- struct:
+    name: CMNamedColor
+    size: 4
+    members:
+    - {name: namedColorIndex, type: UInt32}
+- union:
+    name: CMColor
+    size: 8
+    members:
+    - {name: rgb, type: CMRGBColor}
+    - {name: hsv, type: CMHSVColor}
+    - {name: hls, type: CMHLSColor}
+    - {name: XYZ, type: CMXYZColor}
+    - {name: Lab, type: CMLabColor}
+    - {name: Luv, type: CMLuvColor}
+    - {name: Yxy, type: CMYxyColor}
+    - {name: cmyk, type: CMCMYKColor}
+    - {name: cmy, type: CMCMYColor}
+    - {name: gray, type: CMGrayColor}
+    - {name: mc5, type: CMMultichannel5Color}
+    - {name: mc6, type: CMMultichannel6Color}
+    - {name: mc7, type: CMMultichannel7Color}
+    - {name: mc8, type: CMMultichannel8Color}
+    - {name: namedColor, type: CMNamedColor}
+- struct:
+    name: CMBitmap
+    size: 32
+    members:
+    - {name: image, type: char *}
+    - {name: width, type: long}
+    - {name: height, type: long}
+    - {name: rowBytes, type: long}
+    - {name: pixelSize, type: long}
+    - {name: space, type: CMBitmapColorSpace}
+    - {name: user1, type: long}
+    - {name: user2, type: long}
+- callback: OSErr CMFlattenProcPtr(long command, long *size, void *data, void *refCon)
+- callback: Boolean CMBitmapCallBackProcPtr(long progress, void *refCon)
+- callback: Boolean CMConcatCallBackProcPtr(long progress, void *refCon)
+- callback: Boolean CMProfileFilterProcPtr(CMProfileRef prof, void *refCon)
+- callback: OSErr CMProfileAccessProcPtr(long command, long offset, long *size, void *data, void *refCon)
+- struct:
+    name: CMFileLocation
+    size: 70
+    members:
+    - {name: spec, type: FSSpec}
+- struct:
+    name: CMHandleLocation
+    size: 4
+    members:
+    - {name: h, type: Handle}
+- struct:
+    name: CMPtrLocation
+    size: 4
+    members:
+    - {name: p, type: Ptr}
+- struct:
+    name: CMProcedureLocation
+    size: 8
+    members:
+    - {name: proc, type: CMProfileAccessUPP}
+    - {name: refCon, type: void *}
+- struct:
+    name: CMPathLocation
+    size: 256
+    members:
+    - {name: path, type: "char[256]"}
+- struct:
+    name: CMBufferLocation
+    size: 8
+    members:
+    - {name: buffer, type: void *}
+    - {name: size, type: UInt32}
+- union:
+    name: CMProfLoc
+    size: 256
+    members:
+    - {name: fileLoc, type: CMFileLocation}
+    - {name: handleLoc, type: CMHandleLocation}
+    - {name: ptrLoc, type: CMPtrLocation}
+    - {name: procLoc, type: CMProcedureLocation}
+    - {name: pathLoc, type: CMPathLocation}
+    - {name: bufferLoc, type: CMBufferLocation}
+- struct:
+    name: CMProfileLocation
+    size: 258
+    members:
+    - {name: locType, type: short}
+    - {name: u, type: CMProfLoc}
+- enum:
+    values:
+    - {name: cmOriginalProfileLocationSize, value: 72}
+    - {name: cmCurrentProfileLocationSize, value: sizeof(CMProfileLocation)}

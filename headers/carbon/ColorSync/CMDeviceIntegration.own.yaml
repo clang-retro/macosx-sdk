@@ -1,0 +1,105 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CoreFoundation.h
+- typedef: {name: CMDeviceState, type: UInt32}
+- typedef: {name: CMDeviceID, type: UInt32}
+- typedef: {name: CMDeviceProfileID, type: UInt32}
+- typedef: {name: CMDeviceClass, type: OSType}
+- enum:
+    values:
+    - {name: cmScannerDeviceClass, value: "'scnr'"}
+    - {name: cmCameraDeviceClass, value: "'cmra'"}
+    - {name: cmDisplayDeviceClass, value: "'mntr'"}
+    - {name: cmPrinterDeviceClass, value: "'prtr'"}
+    - {name: cmProofDeviceClass, value: "'pruf'"}
+- enum:
+    values:
+    - {name: cmDeviceStateDefault, value: 0x00000000}
+    - {name: cmDeviceStateOffline, value: 0x00000001}
+    - {name: cmDeviceStateBusy, value: 0x00000002}
+    - {name: cmDeviceStateForceNotify, value: 0x80000000}
+    - {name: cmDeviceStateDeviceRsvdBits, value: 0x00FF0000}
+    - {name: cmDeviceStateAppleRsvdBits, value: 0xFF00FFFF}
+- enum:
+    values:
+    - {name: cmDefaultDeviceID, value: 0}
+    - {name: cmDefaultProfileID, value: 0}
+- enum:
+    values:
+    - {name: cmIterateFactoryDeviceProfiles, value: 0x00000001}
+    - {name: cmIterateCustomDeviceProfiles, value: 0x00000002}
+    - {name: cmIterateCurrentDeviceProfiles, value: 0x00000003}
+    - {name: cmIterateAllDeviceProfiles, value: 0x00000004}
+    - {name: cmIterateDeviceProfilesMask, value: 0x0000000F}
+- enum:
+    values:
+    - {name: cmDeviceInfoVersion1, value: 0x00010000}
+    - {name: cmDeviceProfileInfoVersion1, value: 0x00010000}
+    - {name: cmDeviceProfileInfoVersion2, value: 0x00020000}
+- struct:
+    name: CMDeviceScope
+    size: 8
+    members:
+    - {name: deviceUser, type: CFStringRef}
+    - {name: deviceHost, type: CFStringRef}
+- typedef: {name: CMDeviceProfileScope, type: CMDeviceScope}
+- struct:
+    name: CMDeviceInfo
+    size: 40
+    members:
+    - {name: dataVersion, type: UInt32}
+    - {name: deviceClass, type: CMDeviceClass}
+    - {name: deviceID, type: CMDeviceID}
+    - {name: deviceScope, type: CMDeviceScope}
+    - {name: deviceState, type: CMDeviceState}
+    - {name: defaultProfileID, type: CMDeviceProfileID}
+    - {name: deviceName, type: CFDictionaryRef *}
+    - {name: profileCount, type: UInt32}
+    - {name: reserved, type: UInt32}
+- typedef: {name: CMDeviceInfoPtr, type: CMDeviceInfo *}
+- struct:
+    name: CMDeviceProfileInfo
+    size: 274
+    members:
+    - {name: dataVersion, type: UInt32}
+    - {name: profileID, type: CMDeviceProfileID}
+    - {name: profileLoc, type: CMProfileLocation}
+    - {name: profileName, type: CFDictionaryRef}
+    - {name: reserved, type: UInt32}
+- struct:
+    name: NCMDeviceProfileInfo
+    size: 282
+    members:
+    - {name: dataVersion, type: UInt32}
+    - {name: profileID, type: CMDeviceProfileID}
+    - {name: profileLoc, type: CMProfileLocation}
+    - {name: profileName, type: CFDictionaryRef}
+    - {name: profileScope, type: CMDeviceProfileScope}
+    - {name: reserved, type: UInt32}
+- struct:
+    name: CMDeviceProfileArray
+    size: 278
+    members:
+    - {name: profileCount, type: UInt32}
+    - {name: profiles, type: "CMDeviceProfileInfo[1]"}
+- typedef: {name: CMDeviceProfileArrayPtr, type: CMDeviceProfileArray *}
+- callback: OSErr CMIterateDeviceInfoProcPtr(const CMDeviceInfo *deviceInfo, void *refCon)
+- callback: OSErr CMIterateDeviceProfileProcPtr(const CMDeviceInfo *deviceInfo, const NCMDeviceProfileInfo *profileInfo, void *refCon)
+- proto: CMError CMRegisterColorDevice(CMDeviceClass deviceClass, CMDeviceID deviceID, CFDictionaryRef deviceName, const CMDeviceScope *deviceScope)
+- proto: CMError CMUnregisterColorDevice(CMDeviceClass deviceClass, CMDeviceID deviceID)
+- proto: CMError CMSetDefaultDevice(CMDeviceClass deviceClass, CMDeviceID deviceID)
+- proto: CMError CMGetDefaultDevice(CMDeviceClass deviceClass, CMDeviceID *deviceID)
+- proto: CMError CMSetDeviceFactoryProfiles(CMDeviceClass deviceClass, CMDeviceID deviceID, CMDeviceProfileID defaultProfID, const CMDeviceProfileArray *deviceProfiles)
+- proto: CMError CMGetDeviceFactoryProfiles(CMDeviceClass deviceClass, CMDeviceID deviceID, CMDeviceProfileID *defaultProfID, UInt32 *arraySize, CMDeviceProfileArray *deviceProfiles)
+- proto: CMError CMSetDeviceProfiles(CMDeviceClass deviceClass, CMDeviceID deviceID, const CMDeviceProfileScope *profileScope, const CMDeviceProfileArray *deviceProfiles)
+- proto: CMError CMGetDeviceProfiles(CMDeviceClass deviceClass, CMDeviceID deviceID, UInt32 *arraySize, CMDeviceProfileArray *deviceProfiles)
+- proto: CMError CMSetDeviceDefaultProfileID(CMDeviceClass deviceClass, CMDeviceID deviceID, CMDeviceProfileID defaultProfID)
+- proto: CMError CMGetDeviceDefaultProfileID(CMDeviceClass deviceClass, CMDeviceID deviceID, CMDeviceProfileID *defaultProfID)
+- proto: CMError CMGetDeviceProfile(CMDeviceClass deviceClass, CMDeviceID deviceID, CMDeviceProfileID profileID, CMProfileLocation *deviceProfLoc)
+- proto: CMError CMSetDeviceProfile(CMDeviceClass deviceClass, CMDeviceID deviceID, const CMDeviceProfileScope *profileScope, CMDeviceProfileID profileID, const CMProfileLocation *deviceProfLoc)
+- proto: CMError CMSetDeviceState(CMDeviceClass deviceClass, CMDeviceID deviceID, CMDeviceState deviceState)
+- proto: CMError CMGetDeviceState(CMDeviceClass deviceClass, CMDeviceID deviceID, CMDeviceState *deviceState)
+- proto: CMError CMGetDeviceInfo(CMDeviceClass deviceClass, CMDeviceID deviceID, CMDeviceInfo *deviceInfo)
+- proto: CMError CMIterateColorDevices(CMIterateDeviceInfoProcPtr proc, UInt32 *seed, UInt32 *count, void *refCon)
+- proto: CMError CMIterateDeviceProfiles(CMIterateDeviceProfileProcPtr proc, UInt32 *seed, UInt32 *count, UInt32 flags, void *refCon)

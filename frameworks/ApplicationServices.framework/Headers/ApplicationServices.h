@@ -4,13 +4,14 @@
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  *
  * ApplicationServices holds these frameworks of this SDK: CoreGraphics
- * (Quartz 2D), QD (QuickDraw), AE (Apple events), LaunchServices (open
- * documents and applications, Uniform Type Identifiers), HIServices (the
- * Process Manager, icons and other services of the human interface) and
- * SpeechSynthesis. It includes Core Services first, as Apple's header
- * does. Include this header, not the headers of a framework in
- * ApplicationServices: clang finds a framework in an umbrella framework
- * only from a header of the umbrella.
+ * (Quartz 2D), ATS (fonts), ColorSync, QD (QuickDraw), AE (Apple
+ * events), LaunchServices (open documents and applications, Uniform Type
+ * Identifiers), HIServices (the Process Manager, icons and other
+ * services of the human interface), PrintCore (the Carbon Printing
+ * Manager) and SpeechSynthesis. It includes Core Services first, as
+ * Apple's header does. Include this header, not the headers of a
+ * framework in ApplicationServices: clang finds a framework in an
+ * umbrella framework only from a header of the umbrella.
  */
 #ifndef __APPLICATIONSERVICES__
 #define __APPLICATIONSERVICES__
@@ -26,11 +27,14 @@
 #if !defined(__has_include) || __has_include(<LaunchServices/LaunchServices.h>)
 #include <LaunchServices/LaunchServices.h>
 #endif
+#include <ATS/ATS.h>
+#include <ColorSync/ColorSync.h>
 #include <QD/QD.h>
 /* Mac OS X 10.0 and 10.1 have no HIServices framework. */
 #if !defined(__has_include) || __has_include(<HIServices/HIServices.h>)
 #include <HIServices/HIServices.h>
 #endif
+#include <PrintCore/PrintCore.h>
 #include <SpeechSynthesis/SpeechSynthesis.h>
 
 #endif

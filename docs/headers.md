@@ -214,9 +214,9 @@ These are the instance sizes, in bytes, from the classes of Mac OS X
 
 ## ApplicationServices
 
-The ApplicationServices umbrella framework holds CoreGraphics, QD, AE,
-LaunchServices, HIServices and SpeechSynthesis in its `Frameworks`
-folder. Include `<ApplicationServices/ApplicationServices.h>`. Clang
+The ApplicationServices umbrella framework holds CoreGraphics, ATS,
+ColorSync, QD, AE, LaunchServices, HIServices, PrintCore and
+SpeechSynthesis in its `Frameworks` folder. Include `<ApplicationServices/ApplicationServices.h>`. Clang
 finds a framework in an umbrella framework only from a header of the
 umbrella framework.
 
@@ -225,11 +225,14 @@ umbrella framework.
   context, bitmap contexts and the window levels. The blend modes of
   10.5 are only declared when `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or
   more. These headers were written for this SDK.
-- QD, AE, LaunchServices, HIServices and SpeechSynthesis: Carbon
-  headers made from definition files (see
+- ATS, ColorSync, QD, AE, LaunchServices, HIServices, PrintCore and
+  SpeechSynthesis: Carbon headers made from definition files (see
   [The Carbon headers](carbon.md)). QuickDraw has the opaque port and
-  region types of Carbon (`GrafPtr`, `RgnHandle`) and the port
-  accessors. HIServices has the Process Manager and Icon Services.
+  region types of Carbon (`GrafPtr`, `RgnHandle`), the port accessors
+  and the Carbon Font Manager (`FM*`). ATS has the font types and
+  `ATSFont.h`. ColorSync has the profile, color world, conversion and
+  device functions. PrintCore has `PMCore.h` and `PMDefinitions.h`.
+  HIServices has the Process Manager and Icon Services.
 
 Mac OS X 10.5 moved AE and LaunchServices to Core Services. Then
 `CoreServices.h` includes them, and `ApplicationServices.h` includes

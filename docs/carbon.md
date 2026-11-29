@@ -61,8 +61,8 @@ The files that we write can also use these short forms:
 `tools/gen-carbon.py` makes the headers into
 `frameworks/UMBRELLA.framework/Frameworks/FRAMEWORK.framework/Headers`.
 UMBRELLA is CoreServices for CarbonCore and OSServices, and
-ApplicationServices for QD, AE, LaunchServices, HIServices and
-SpeechSynthesis.
+ApplicationServices for ATS, ColorSync, QD, AE, LaunchServices,
+HIServices, PrintCore and SpeechSynthesis.
 `tools/install-headers.py` runs it as its last step. For each header,
 the script does these steps:
 
@@ -102,10 +102,13 @@ The script also writes:
 ## Coverage
 
 The headers declare the documented interface of CarbonCore and most of
-OSServices. In ApplicationServices, they declare QuickDraw, the Apple
-Event Manager, Launch Services, the Process Manager, Icon Services and
-the Speech Synthesis Manager. ATSUI, ColorSync, PrintCore and the other
-headers of HIServices are not there yet. The names that the frameworks
+OSServices. In ApplicationServices, they declare QuickDraw, the Font
+Manager, the ATS font interface, ColorSync, the Carbon Printing Manager
+(PrintCore), the Apple Event Manager, Launch Services, the Process
+Manager, Icon Services and the Speech Synthesis Manager. ATSUI, the
+ColorSync CMM interface, the PrintCore driver interface (tickets,
+templates, plug-ins) and the other headers of HIServices are not there
+yet. The names that the frameworks
 export but that the headers do not declare are mostly private or not
 done yet. To see them:
 
