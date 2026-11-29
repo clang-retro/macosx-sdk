@@ -5,8 +5,9 @@
  * These headers are written from the published Quartz 2D programming
  * interface of Mac OS X 10.0 to 10.5: geometry, transforms, paths,
  * colors, color spaces, patterns, shadings, functions, fonts, images,
- * data providers and consumers, drawing contexts, layers, PDF documents
- * and the PostScript converter.
+ * data providers and consumers, drawing contexts, layers, PDF documents,
+ * the PostScript converter, Quartz Display Services, Quartz Event
+ * Services and Quartz Window Services.
  */
 #ifndef COREGRAPHICS_H_
 #define COREGRAPHICS_H_
@@ -41,5 +42,16 @@
 #include <CoreGraphics/CGPSConverter.h>
 #include <CoreGraphics/CGShading.h>
 #include <CoreGraphics/CGWindowLevel.h>
+#include <CoreGraphics/CGDirectDisplay.h>
+#include <CoreGraphics/CGDirectPalette.h>
+#include <CoreGraphics/CGDisplayConfiguration.h>
+#include <CoreGraphics/CGDisplayFade.h>
+#include <CoreGraphics/CGError.h>
+#include <CoreGraphics/CGEvent.h>
+#include <CoreGraphics/CGEventSource.h>
+#include <CoreGraphics/CGEventTypes.h>
+#include <CoreGraphics/CGRemoteOperation.h>
+#include <CoreGraphics/CGSession.h>
+#include <CoreGraphics/CGWindow.h>
 
 #endif
