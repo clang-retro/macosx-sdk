@@ -1,6 +1,6 @@
 /*
  * NSImageRep.h: one representation of an image, such as a bitmap.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * Application Kit documentation.
  */
 #import <Foundation/NSObject.h>

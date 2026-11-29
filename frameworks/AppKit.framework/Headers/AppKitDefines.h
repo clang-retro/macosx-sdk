@@ -1,6 +1,6 @@
 /*
  * AppKitDefines.h: the export macros of AppKit.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  */
 #ifndef _APPKITDEFINES_H
 #define _APPKITDEFINES_H

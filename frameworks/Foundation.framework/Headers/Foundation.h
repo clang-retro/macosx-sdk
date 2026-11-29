@@ -1,6 +1,6 @@
 /*
  * Foundation.h: includes all Foundation headers of this SDK.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  *
  * These headers are written from the published Foundation programming
  * interface. They hold a subset of the classes and functions of

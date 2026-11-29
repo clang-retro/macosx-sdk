@@ -1,7 +1,7 @@
 /*
  * OpenGL.h: the functions of CGL, the OpenGL interface of the Core
  * OpenGL layer: pixel formats, renderers, contexts and pixel buffers.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * CGL documentation.
  *
  * On Mac OS X 10.0 to 10.5 for 32-bit processors, the counts and the

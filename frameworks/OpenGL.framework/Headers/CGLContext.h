@@ -1,6 +1,6 @@
 /*
  * CGLContext.h: the start of the structure of a CGL context.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * CGL documentation.
  */
 #ifndef _CGLCONTEXT_H

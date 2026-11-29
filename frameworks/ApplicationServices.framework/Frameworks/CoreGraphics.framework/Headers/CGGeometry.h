@@ -1,6 +1,6 @@
 /*
  * CGGeometry.h: points, sizes and rectangles of Quartz 2D.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * Quartz 2D documentation.
  */
 #ifndef CGGEOMETRY_H_

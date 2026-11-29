@@ -1,7 +1,7 @@
 /*
  * NSGeometry.h: points, sizes and rectangles, and the functions that
  * make and test them.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * Foundation documentation.
  *
  * On Mac OS X 10.0 to 10.5 for 32-bit processors, the coordinates are

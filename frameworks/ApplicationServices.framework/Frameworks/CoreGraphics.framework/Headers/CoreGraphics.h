@@ -1,6 +1,6 @@
 /*
  * CoreGraphics.h: includes the Quartz 2D headers of this SDK.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  *
  * These headers are written from the published Quartz 2D programming
  * interface. They hold a subset of CoreGraphics for Mac OS X 10.0 to

@@ -11,7 +11,7 @@
  * exports. The values are those of the specification. This file
  * declares only the functions that the 10.4 framework exports. It does
  * not declare the GLE and sphere map functions.
- * SPDX-License-Identifier: AGPL-3.0-only
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  */
 #ifndef __glut_h__
 #define __glut_h__

@@ -1,6 +1,6 @@
 /*
  * gliContext.h: the context of an OpenGL renderer.
- * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
  * CGL documentation.
  */
 #ifndef _GLICONTEXT_H
