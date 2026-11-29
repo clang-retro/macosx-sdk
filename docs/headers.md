@@ -281,6 +281,13 @@ For lists and trees there are `NSTableView`, `NSTableColumn`,
 and `NSBrowserCell`, with the informal protocols of their data sources
 and delegates.
 
+The panels are `NSPanel` (with the alert panel functions), `NSAlert`,
+`NSSavePanel`, `NSOpenPanel`, `NSColorPanel`, `NSFontPanel`,
+`NSPrintPanel`, `NSPageLayout` and `NSDrawer`. For printing there are
+`NSPrintInfo`, `NSPrintOperation` and `NSPrinter`. `NSApplication.h`
+has modal sessions, sheets, the services functions and
+`NSAppKitVersionNumber`. `NSNibLoading.h` loads nib files.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the
@@ -333,7 +340,15 @@ value.
 | `NSTableColumn` | 52 | `NSTableHeaderView` | 120 |
 | `NSTableHeaderCell` | 48 | `NSTableView` | 252 |
 | `NSOutlineView` | 332 | `NSBrowserCell` | 28 |
-| `NSBrowser` | 212 |  |  |
+| `NSBrowser` | 212 | `NSPanel` | 132 |
+| `NSSavePanel` | 260 | `NSOpenPanel` | 276 |
+| `NSAlert` | 108 | `NSColorPanel` | 228 |
+| `NSFontPanel` | 260 | `NSPrinter` | 28 |
+| `NSPrintInfo` | 16 | `NSPrintOperation` | 20 |
+| `NSDrawer` | 56 |  |  |
+
+`NSPrintPanel` and `NSPageLayout` are panels in 10.4 (180 and 164
+bytes). From 10.5 they are subclasses of `NSObject` (52 and 36 bytes).
 
 `NSTextInputClient.h` is for 10.5 and later. Use it only when
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more.
