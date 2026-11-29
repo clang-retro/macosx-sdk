@@ -1,0 +1,68 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/ToolboxEvent.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- function:
+    name: KeyTranslate
+    return: uint32_t
+    args:
+    - name: mapp
+      type: Ptr
+    - name: code
+      type: uint16_t
+    - name: state
+      type: uint32_t*
+- function:
+    name: GetNextEvent
+    return: Boolean
+    args:
+    - name: em
+      type: INTEGER
+    - name: evt
+      type: EventRecord*
+- function:
+    name: WaitNextEvent
+    return: Boolean
+    args:
+    - name: mask
+      type: INTEGER
+    - name: evp
+      type: EventRecord*
+    - name: sleep
+      type: LONGINT
+    - name: mousergn
+      type: RgnHandle
+- function:
+    name: EventAvail
+    return: Boolean
+    args:
+    - name: em
+      type: INTEGER
+    - name: evt
+      type: EventRecord*
+- function:
+    name: GetMouse
+    args:
+    - name: p
+      type: Point*
+- function:
+    name: Button
+    return: Boolean
+- function:
+    name: StillDown
+    return: Boolean
+- function:
+    name: WaitMouseUp
+    return: Boolean
+- function:
+    name: GetKeys
+    args:
+    - name: keys
+      type: uint8_t*
+- function:
+    name: GetDblTime
+    return: LONGINT
+- function:
+    name: GetCaretTime
+    return: LONGINT

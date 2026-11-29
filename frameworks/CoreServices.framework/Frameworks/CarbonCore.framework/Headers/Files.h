@@ -1124,8 +1124,8 @@ enum {
     kFSCatInfoAllDates = 992,
     kFSCatInfoGettableInfo = 262143,
     kFSCatInfoSettableInfo = 8163,
-    kFSCatInfoReserved = 4294705152,
 };
+#define kFSCatInfoReserved 0xFFFC0000U
 
 enum {
     kFSNodeLockedBit = 0,
@@ -1156,8 +1156,8 @@ enum {
     kFSIterateFlat = 0,
     kFSIterateSubtree = 1,
     kFSIterateDelete = 2,
-    kFSIterateReserved = 4294967292,
 };
+#define kFSIterateReserved 0xFFFFFFFCU
 
 struct FSCatalogInfo {
     UInt16 nodeFlags;

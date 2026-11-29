@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/ScrapMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- function:
+    name: UnloadScrap
+    return: LONGINT
+- function:
+    name: LoadScrap
+    return: LONGINT

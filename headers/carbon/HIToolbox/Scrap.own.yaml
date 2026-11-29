@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: ScrapRef, type: struct OpaqueScrapRef *}
+- define: {name: kScrapRefNone, value: "((ScrapRef)NULL)"}
+- define: {name: kScrapClipboardScrap, value: "CFSTR(\"com.apple.scrap.clipboard\")"}
+- define: {name: kScrapFindScrap, value: "CFSTR(\"com.apple.scrap.find\")"}
+- enum:
+    values:
+    - {name: kScrapGetNamedScrap, value: 0}
+    - {name: kScrapClearNamedScrap, value: 1 << 0}
+- typedef: {name: ScrapFlavorType, type: FourCharCode}
+- enum:
+    values:
+    - {name: kScrapFlavorTypePicture, value: "'PICT'"}
+    - {name: kScrapFlavorTypeText, value: "'TEXT'"}
+    - {name: kScrapFlavorTypeTextStyle, value: "'styl'"}
+    - {name: kScrapFlavorTypeMovie, value: "'moov'"}
+    - {name: kScrapFlavorTypeSound, value: "'snd '"}
+    - {name: kScrapFlavorTypeUnicode, value: "'utxt'"}
+    - {name: kScrapFlavorTypeUnicodeStyle, value: "'ustl'"}
+- typedef: {name: ScrapFlavorFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kScrapFlavorMaskNone, value: 0x00000000}
+    - {name: kScrapFlavorMaskSenderOnly, value: 0x00000001}
+    - {name: kScrapFlavorMaskTranslated, value: 0x00000002}
+- struct:
+    name: ScrapFlavorInfo
+    size: 8
+    members:
+    - {name: flavorType, type: ScrapFlavorType}
+    - {name: flavorFlags, type: ScrapFlavorFlags}
+- proto: OSStatus GetScrapByName(CFStringRef name, OptionBits options, ScrapRef *scrap)
+- proto: OSStatus GetCurrentScrap(ScrapRef *scrap)
+- proto: OSStatus GetScrapFlavorFlags(ScrapRef scrap, ScrapFlavorType flavorType, ScrapFlavorFlags *flavorFlags)
+- proto: OSStatus GetScrapFlavorSize(ScrapRef scrap, ScrapFlavorType flavorType, Size *byteCount)
+- proto: OSStatus GetScrapFlavorData(ScrapRef scrap, ScrapFlavorType flavorType, Size *byteCount, void *destination)
+- proto: OSStatus ClearCurrentScrap(void)
+- proto: OSStatus ClearScrap(ScrapRef *inOutScrap)
+- proto: OSStatus PutScrapFlavor(ScrapRef scrap, ScrapFlavorType flavorType, ScrapFlavorFlags flavorFlags, Size flavorSize, const void *flavorData)
+- callback: OSStatus ScrapPromiseKeeperProcPtr(ScrapRef scrap, ScrapFlavorType flavorType, void *userData)
+- proto: OSStatus SetScrapPromiseKeeper(ScrapRef scrap, ScrapPromiseKeeperUPP upp, const void *userData)
+- proto: OSStatus GetScrapFlavorCount(ScrapRef scrap, UInt32 *infoCount)
+- proto: OSStatus GetScrapFlavorInfoList(ScrapRef scrap, UInt32 *infoCount, ScrapFlavorInfo info[])
+- proto: OSStatus CallInScrapPromises(void)

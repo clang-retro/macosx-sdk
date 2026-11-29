@@ -1,0 +1,292 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: WindowPartCode, type: SInt16}
+- typedef: {name: WindowGroupRef, type: struct OpaqueWindowGroupRef *}
+- typedef: {name: WindowGroupAttributes, type: UInt32}
+- typedef: {name: WindowGroupContentOptions, type: UInt32}
+- typedef: {name: WindowGroupLevelType, type: UInt32}
+- typedef: {name: WindowModality, type: UInt32}
+- typedef: {name: WindowActivationScope, type: UInt32}
+- typedef: {name: WindowLatentVisibility, type: UInt32}
+- typedef: {name: WindowConstrainOptions, type: UInt32}
+- typedef: {name: WindowDrawerState, type: UInt32}
+- typedef: {name: WindowDefType, type: UInt32}
+- typedef: {name: HIWindowAvailability, type: OptionBits}
+- typedef: {name: HIWindowScaleMode, type: UInt32}
+- enum:
+    values:
+    - {name: kHelpWindowClass, value: 10}
+    - {name: kSheetWindowClass, value: 11}
+    - {name: kToolbarWindowClass, value: 12}
+    - {name: kPlainWindowClass, value: 13}
+    - {name: kOverlayWindowClass, value: 14}
+    - {name: kSheetAlertWindowClass, value: 15}
+    - {name: kAltPlainWindowClass, value: 16}
+    - {name: kSimpleWindowClass, value: 18}
+    - {name: kDrawerWindowClass, value: 20}
+    - {name: kUtilityWindowClass, value: 8}
+- enum:
+    values:
+    - {name: kWindowToolbarButtonAttribute, value: 1 << 6}
+    - {name: kWindowUnifiedTitleAndToolbarAttribute, value: 1 << 7}
+    - {name: kWindowMetalAttribute, value: 1 << 8}
+    - {name: kWindowNoTitleBarAttribute, value: 1 << 9}
+    - {name: kWindowTexturedSquareCornersAttribute, value: 1 << 10}
+    - {name: kWindowMetalNoContentSeparatorAttribute, value: 1 << 11}
+    - {name: kWindowDoesNotCycleAttribute, value: 1 << 15}
+    - {name: kWindowOpaqueForEventsAttribute, value: 1 << 18}
+    - {name: kWindowCompositingAttribute, value: 1 << 19}
+    - {name: kWindowFrameworkScaledAttribute, value: 1 << 20}
+    - {name: kWindowNoShadowAttribute, value: 1 << 21}
+    - {name: kWindowCanBeVisibleWithoutLoginAttribute, value: 1 << 22}
+    - {name: kWindowAsyncDragAttribute, value: 1 << 23}
+    - {name: kWindowHideOnSuspendAttribute, value: 1 << 24}
+    - {name: kWindowStandardHandlerAttribute, value: 1 << 25}
+    - {name: kWindowHideOnFullScreenAttribute, value: 1 << 26}
+    - {name: kWindowInWindowMenuAttribute, value: 1 << 27}
+    - {name: kWindowLiveResizeAttribute, value: 1 << 28}
+    - {name: kWindowIgnoreClicksAttribute, value: 1 << 29}
+- define: {name: kWindowNoConstrainAttribute, value: "((WindowAttributes)1 << 31)"}
+- enum:
+    values:
+    - {name: kWindowModalityNone, value: 0}
+    - {name: kWindowModalitySystemModal, value: 1}
+    - {name: kWindowModalityAppModal, value: 2}
+    - {name: kWindowModalityWindowModal, value: 3}
+- enum:
+    values:
+    - {name: kWindowActivationScopeNone, value: 0}
+    - {name: kWindowActivationScopeIndependent, value: 1}
+    - {name: kWindowActivationScopeAll, value: 2}
+- enum:
+    values:
+    - {name: kWindowGroupAttrSelectAsLayer, value: 1 << 0}
+    - {name: kWindowGroupAttrMoveTogether, value: 1 << 1}
+    - {name: kWindowGroupAttrLayerTogether, value: 1 << 2}
+    - {name: kWindowGroupAttrSharedActivation, value: 1 << 3}
+    - {name: kWindowGroupAttrHideOnCollapse, value: 1 << 4}
+    - {name: kWindowGroupAttrFixedLevel, value: 1 << 5}
+- enum:
+    values:
+    - {name: kWindowGroupContentsReturnWindows, value: 1 << 0}
+    - {name: kWindowGroupContentsRecurse, value: 1 << 1}
+    - {name: kWindowGroupContentsVisible, value: 1 << 2}
+- enum:
+    values:
+    - {name: kWindowGroupLevelActive, value: 1}
+    - {name: kWindowGroupLevelInactive, value: 2}
+    - {name: kWindowGroupLevelPromoted, value: 3}
+- enum:
+    values:
+    - {name: kWindowLatentVisibleFloater, value: 1 << 0}
+    - {name: kWindowLatentVisibleSuspend, value: 1 << 1}
+    - {name: kWindowLatentVisibleFullScreen, value: 1 << 2}
+    - {name: kWindowLatentVisibleAppHidden, value: 1 << 3}
+    - {name: kWindowLatentVisibleCollapsedOwner, value: 1 << 4}
+    - {name: kWindowLatentVisibleCollapsedGroup, value: 1 << 5}
+- enum:
+    values:
+    - {name: kWindowConstrainMayResize, value: 1 << 0}
+    - {name: kWindowConstrainMoveRegardlessOfFit, value: 1 << 1}
+    - {name: kWindowConstrainAllowPartial, value: 1 << 2}
+    - {name: kWindowConstrainCalcOnly, value: 1 << 3}
+    - {name: kWindowConstrainUseTransitionWindow, value: 1 << 4}
+    - {name: kWindowConstrainStandardOptions, value: 1 << 1}
+- enum:
+    values:
+    - {name: kWindowDrawerOpening, value: 1}
+    - {name: kWindowDrawerOpen, value: 2}
+    - {name: kWindowDrawerClosing, value: 3}
+    - {name: kWindowDrawerClosed, value: 4}
+- enum:
+    values:
+    - {name: kWindowEdgeDefault, value: 0}
+    - {name: kWindowEdgeTop, value: 1 << 0}
+    - {name: kWindowEdgeLeft, value: 1 << 1}
+    - {name: kWindowEdgeBottom, value: 1 << 2}
+    - {name: kWindowEdgeRight, value: 1 << 3}
+- enum:
+    values:
+    - {name: kWindowSheetTransitionEffect, value: 3}
+    - {name: kWindowSlideTransitionEffect, value: 4}
+    - {name: kWindowFadeTransitionEffect, value: 5}
+    - {name: kWindowGenieTransitionEffect, value: 6}
+    - {name: kWindowMoveTransitionAction, value: 3}
+    - {name: kWindowResizeTransitionAction, value: 4}
+- enum:
+    values:
+    - {name: kWindowPropertyPersistent, value: 1}
+- enum:
+    values:
+    - {name: kWindowDefProcPtr, value: 0}
+    - {name: kWindowDefObjectClass, value: 1}
+    - {name: kWindowDefProcID, value: 2}
+    - {name: kWindowDefHIView, value: 3}
+- enum:
+    values:
+    - {name: kHIWindowExposeHidden, value: 1 << 0}
+- enum:
+    values:
+    - {name: kHIWindowScaleModeUnscaled, value: 0}
+    - {name: kHIWindowScaleModeMagnified, value: 1}
+    - {name: kHIWindowScaleModeFrameworkScaled, value: 2}
+- struct:
+    name: WindowDefSpec
+    members:
+    - {name: defType, type: WindowDefType}
+    - name: u
+      union:
+      - {name: defProc, type: WindowDefUPP}
+      - {name: classRef, type: void *}
+      - {name: procID, type: short}
+      - {name: rootView, type: void *}
+- typedef: {name: WindowDefSpecPtr, type: WindowDefSpec *}
+- struct:
+    name: TransitionWindowOptions
+    members:
+    - {name: version, type: UInt32}
+    - {name: duration, type: EventTime}
+    - {name: window, type: WindowRef}
+    - {name: userData, type: void *}
+- struct:
+    name: GetGrowImageRegionRec
+    members:
+    - {name: growRect, type: Rect}
+    - {name: growImageRegion, type: RgnHandle}
+- proto: OSStatus CreateCustomWindow(const WindowDefSpec *def, WindowClass windowClass, WindowAttributes attributes, const Rect *contentBounds, WindowRef *outWindow)
+- proto: OSStatus ReshapeCustomWindow(WindowRef window)
+- proto: OSStatus RegisterWindowDefinition(SInt16 inResID, const WindowDefSpec *inDefSpec)
+- proto: OSStatus SetWindowClass(WindowRef inWindow, WindowClass inWindowClass)
+- proto: OSStatus HIWindowChangeClass(WindowRef inWindow, WindowClass inWindowClass)
+- proto: OSStatus GetAvailableWindowAttributes(WindowClass inClass, WindowAttributes *outAttributes)
+- proto: OSStatus ChangeWindowAttributes(WindowRef window, WindowAttributes setTheseAttributes, WindowAttributes clearTheseAttributes)
+- proto: OSStatus HIWindowChangeFeatures(WindowRef inWindow, UInt64 inSetThese, UInt64 inClearThese)
+- proto: OSStatus HIWindowChangeAvailability(WindowRef inWindow, HIWindowAvailability inSetAvailability, HIWindowAvailability inClearAvailability)
+- proto: OSStatus HIWindowGetAvailability(WindowRef inWindow, HIWindowAvailability *outAvailability)
+- proto: OSStatus HIWindowGetScaleMode(WindowRef inWindow, HIWindowScaleMode *outMode, float *outScaleFactor)
+- proto: OSStatus HIWindowInvalidateShadow(WindowRef inWindow)
+- proto: OSStatus HIWindowFlush(WindowRef inWindow)
+- proto: OSStatus HIWindowGetProxyFSRef(WindowRef window, FSRef *outRef)
+- proto: OSStatus HIWindowSetProxyFSRef(WindowRef window, const FSRef *inRef)
+- proto: Boolean HIWindowIsDocumentModalTarget(WindowRef inWindow, WindowRef *outOwner)
+- proto: OSStatus SetWindowKind(WindowRef inWindow, SInt16 inWindowKind)
+- proto: ItemCount GetWindowRetainCount(WindowRef inWindow)
+- proto: OSStatus RetainWindow(WindowRef inWindow)
+- proto: OSStatus ReleaseWindow(WindowRef inWindow)
+- proto: OSStatus SetWindowAlpha(WindowRef inWindow, float inAlpha)
+- proto: OSStatus GetWindowAlpha(WindowRef inWindow, float *outAlpha)
+- proto: OSStatus SetWindowModality(WindowRef inWindow, WindowModality inModalKind, WindowRef inUnavailableWindow)
+- proto: OSStatus GetWindowModality(WindowRef inWindow, WindowModality *outModalKind, WindowRef *outUnavailableWindow)
+- proto: OSStatus SetWindowActivationScope(WindowRef inWindow, WindowActivationScope inScope)
+- proto: OSStatus GetWindowActivationScope(WindowRef inWindow, WindowActivationScope *outScope)
+- proto: OSStatus SetWindowTitleWithCFString(WindowRef inWindow, CFStringRef inString)
+- proto: OSStatus CopyWindowTitleAsCFString(WindowRef inWindow, CFStringRef *outString)
+- proto: OSStatus SetWindowAlternateTitle(WindowRef inWindow, CFStringRef inTitle)
+- proto: OSStatus CopyWindowAlternateTitle(WindowRef inWindow, CFStringRef *outTitle)
+- proto: OSStatus SetWindowDefaultButton(WindowRef inWindow, ControlRef inControl)
+- proto: OSStatus SetWindowCancelButton(WindowRef inWindow, ControlRef inControl)
+- proto: OSStatus GetWindowDefaultButton(WindowRef inWindow, ControlRef *outControl)
+- proto: OSStatus GetWindowCancelButton(WindowRef inWindow, ControlRef *outControl)
+- proto: OSStatus GetWindowResizeLimits(WindowRef inWindow, HISize *outMinLimits, HISize *outMaxLimits)
+- proto: OSStatus SetWindowResizeLimits(WindowRef inWindow, const HISize *inMinLimits, const HISize *inMaxLimits)
+- proto: OSStatus GetWindowStructureWidths(WindowRef inWindow, Rect *outRect)
+- proto: OSStatus GetWindowGreatestAreaDevice(WindowRef inWindow, WindowRegionCode inRegion, GDHandle *outGreatestDevice, Rect *outGreatestDeviceRect)
+- proto: OSStatus ConstrainWindowToScreen(WindowRef inWindowRef, WindowRegionCode inRegionCode, WindowConstrainOptions inOptions, const Rect *inScreenRect, Rect *outStructure)
+- proto: OSStatus GetAvailableWindowPositioningBounds(GDHandle inDevice, Rect *outAvailableRect)
+- proto: OSStatus GetAvailableWindowPositioningRegion(GDHandle inDevice, RgnHandle ioRgn)
+- proto: OSStatus AutoPositionWindow(WindowRef inWindow, WindowPositionMethod inMethod, WindowRef inRelatedWindow)
+- proto: Boolean CheckWindowPosition(WindowRef inWindow, WindowRegionCode inRegion, Boolean inAdjust)
+- proto: Rect *GetWindowStandardState(WindowRef window, Rect *rect)
+- proto: void SetWindowStandardState(WindowRef window, const Rect *rect)
+- proto: Rect *GetWindowUserState(WindowRef window, Rect *rect)
+- proto: void SetWindowUserState(WindowRef window, const Rect *rect)
+- proto: Boolean IsWindowVisible(WindowRef window)
+- proto: Boolean IsWindowHilited(WindowRef window)
+- proto: Boolean IsWindowActive(WindowRef inWindow)
+- proto: OSStatus ActivateWindow(WindowRef inWindow, Boolean inActivate)
+- proto: Boolean IsWindowLatentVisible(WindowRef inWindow, WindowLatentVisibility *outLatentVisible)
+- proto: Boolean IsWindowUpdatePending(WindowRef window)
+- proto: Boolean IsValidWindowPtr(WindowRef possibleWindow)
+- proto: WindowRef GetNextWindow(WindowRef window)
+- proto: WindowRef GetPreviousWindow(WindowRef inWindow)
+- proto: WindowRef ActiveNonFloatingWindow(void)
+- proto: WindowRef GetFrontWindowOfClass(WindowClass inWindowClass, Boolean mustBeVisible)
+- proto: WindowRef GetNextWindowOfClass(WindowRef inWindow, WindowClass inWindowClass, Boolean mustBeVisible)
+- proto: OSStatus FindWindowOfClass(const Point *where, WindowClass inWindowClass, WindowRef *outWindow, WindowPartCode *outWindowPart)
+- proto: OSStatus GetIndexedWindow(WindowGroupRef inStartGroup, UInt32 inIndex, WindowGroupContentOptions inOptions, WindowRef *outWindow)
+- proto: OSStatus GetWindowIndex(WindowRef inWindow, WindowGroupRef inStartGroup, WindowGroupContentOptions inOptions, UInt32 *outIndex)
+- proto: WindowRef GetWindowFromPort(CGrafPtr port)
+- proto: OSStatus GetWindowWidgetHilite(WindowRef inWindow, WindowDefPartCode *outHilite)
+- proto: OSStatus GetWindowPropertyAttributes(WindowRef window, OSType propertyCreator, OSType propertyTag, UInt32 *attributes)
+- proto: OSStatus ChangeWindowPropertyAttributes(WindowRef window, OSType propertyCreator, OSType propertyTag, UInt32 attributesToSet, UInt32 attributesToClear)
+- proto: OSStatus TransitionWindowWithOptions(WindowRef inWindow, WindowTransitionEffect inEffect, WindowTransitionAction inAction, const HIRect *inBounds, Boolean inAsync, TransitionWindowOptions *inOptions)
+- proto: OSStatus TransitionWindowAndParent(WindowRef inWindow, WindowRef inParentWindow, WindowTransitionEffect inEffect, WindowTransitionAction inAction, const Rect *inRect)
+- proto: OSStatus ScrollWindowRect(WindowRef inWindow, const Rect *inScrollRect, SInt16 inHPixels, SInt16 inVPixels, ScrollWindowOptions inOptions, RgnHandle outExposedRgn)
+- proto: OSStatus ScrollWindowRegion(WindowRef inWindow, RgnHandle inScrollRgn, SInt16 inHPixels, SInt16 inVPixels, ScrollWindowOptions inOptions, RgnHandle outExposedRgn)
+- proto: OSStatus EraseWindowRegion(WindowRef inWindow, RgnHandle inRgn)
+- proto: OSStatus SetWindowHasRoundedCorners(WindowRef inWindow, Boolean inHasRoundedCorners)
+- typedef: {name: ScrollWindowOptions, type: UInt32}
+- enum:
+    values:
+    - {name: kScrollWindowNoOptions, value: 0}
+    - {name: kScrollWindowInvalidate, value: 1 << 0}
+    - {name: kScrollWindowEraseToPortBackground, value: 1 << 1}
+- proto: OSStatus BeginWindowProxyDrag(WindowRef window, DragReference *outNewDrag, RgnHandle outDragOutlineRgn)
+- proto: OSStatus EndWindowProxyDrag(WindowRef window, DragReference theDrag)
+- proto: OSStatus TrackWindowProxyFromExistingDrag(WindowRef window, Point startPt, DragReference drag, RgnHandle inDragOutlineRgn)
+- proto: Boolean IsWindowPathSelectEvent(WindowRef window, EventRef inEvent)
+- proto: OSStatus SetWindowGroup(WindowRef inWindow, WindowGroupRef inNewGroup)
+- proto: WindowGroupRef GetWindowGroup(WindowRef inWindow)
+- proto: WindowGroupRef GetWindowGroupOfClass(WindowClass windowClass)
+- proto: OSStatus CreateWindowGroup(WindowGroupAttributes inAttributes, WindowGroupRef *outGroup)
+- proto: OSStatus RetainWindowGroup(WindowGroupRef inGroup)
+- proto: OSStatus ReleaseWindowGroup(WindowGroupRef inGroup)
+- proto: ItemCount GetWindowGroupRetainCount(WindowGroupRef inGroup)
+- proto: OSStatus SetWindowGroupName(WindowGroupRef inGroup, CFStringRef inName)
+- proto: OSStatus CopyWindowGroupName(WindowGroupRef inGroup, CFStringRef *outName)
+- proto: OSStatus GetWindowGroupAttributes(WindowGroupRef inGroup, WindowGroupAttributes *outAttributes)
+- proto: OSStatus ChangeWindowGroupAttributes(WindowGroupRef inGroup, WindowGroupAttributes setTheseAttributes, WindowGroupAttributes clearTheseAttributes)
+- proto: OSStatus SetWindowGroupLevel(WindowGroupRef inGroup, SInt32 inLevel)
+- proto: OSStatus GetWindowGroupLevel(WindowGroupRef inGroup, SInt32 *outLevel)
+- proto: OSStatus SetWindowGroupLevelOfType(WindowGroupRef inGroup, UInt32 inLevelType, CGWindowLevel inLevel)
+- proto: OSStatus GetWindowGroupLevelOfType(WindowGroupRef inGroup, UInt32 inLevelType, CGWindowLevel *outLevel)
+- proto: OSStatus SendWindowGroupBehind(WindowGroupRef inGroup, WindowGroupRef behindGroup)
+- proto: WindowGroupRef GetWindowGroupSibling(WindowGroupRef inGroup, Boolean inNextGroup)
+- proto: WindowGroupRef GetWindowGroupParent(WindowGroupRef inGroup)
+- proto: OSStatus SetWindowGroupParent(WindowGroupRef inGroup, WindowGroupRef inNewGroup)
+- proto: WindowRef GetWindowGroupOwner(WindowGroupRef inGroup)
+- proto: OSStatus SetWindowGroupOwner(WindowGroupRef inGroup, WindowRef inWindow)
+- proto: ItemCount CountWindowGroupContents(WindowGroupRef inGroup, WindowGroupContentOptions inOptions)
+- proto: OSStatus GetWindowGroupContents(WindowGroupRef inGroup, WindowGroupContentOptions inOptions, ItemCount inAllowedItems, ItemCount *outNumItems, void **outItems)
+- proto: Boolean IsWindowContainedInGroup(WindowRef inWindow, WindowGroupRef inGroup)
+- proto: OSStatus DebugPrintWindowGroup(WindowGroupRef inGroup)
+- proto: void DebugPrintAllWindowGroups(void)
+- proto: OSStatus CreateStandardWindowMenu(OptionBits inOptions, MenuRef *outMenu)
+- enum:
+    values:
+    - {name: kWindowMenuIncludeRotate, value: 1 << 0}
+- proto: OSStatus CreateStandardSheet(AlertType alertType, CFStringRef error, CFStringRef explanation, const AlertStdCFStringAlertParamRec *param, EventTargetRef notifyTarget, DialogRef *outSheet)
+- proto: OSStatus CloseStandardSheet(DialogRef inSheet, UInt32 inResultCommand)
+- proto: OSStatus ShowSheetWindow(WindowRef inSheet, WindowRef inParentWindow)
+- proto: OSStatus HideSheetWindow(WindowRef inSheet)
+- proto: OSStatus DetachSheetWindow(WindowRef inSheet)
+- proto: OSStatus GetSheetWindowParent(WindowRef inSheet, WindowRef *outParentWindow)
+- proto: OptionBits GetDrawerPreferredEdge(WindowRef inDrawerWindow)
+- proto: OSStatus SetDrawerPreferredEdge(WindowRef inDrawerWindow, OptionBits inEdge)
+- proto: OptionBits GetDrawerCurrentEdge(WindowRef inDrawerWindow)
+- proto: WindowDrawerState GetDrawerState(WindowRef inDrawerWindow)
+- proto: WindowRef GetDrawerParent(WindowRef inDrawerWindow)
+- proto: OSStatus SetDrawerParent(WindowRef inDrawerWindow, WindowRef inParent)
+- proto: OSStatus SetDrawerOffsets(WindowRef inDrawerWindow, float inLeadingOffset, float inTrailingOffset)
+- proto: OSStatus GetDrawerOffsets(WindowRef inDrawerWindow, float *outLeadingOffset, float *outTrailingOffset)
+- proto: OSStatus ToggleDrawer(WindowRef inDrawerWindow)
+- proto: OSStatus OpenDrawer(WindowRef inDrawerWindow, OptionBits inEdge, Boolean inAsync)
+- proto: OSStatus CloseDrawer(WindowRef inDrawerWindow, Boolean inAsync)
+- proto: OSStatus SetWindowDockTileMenu(WindowRef inWindow, MenuRef inMenu)
+- proto: MenuRef GetWindowDockTileMenu(WindowRef inWindow)
+- proto: OSStatus CreateQDContextForCollapsedWindowDockTile(WindowRef inWindow, CGrafPtr *outContext)
+- proto: OSStatus ReleaseQDContextForCollapsedWindowDockTile(WindowRef inWindow, CGrafPtr inContext)
+- proto: OSStatus UpdateCollapsedWindowDockTile(WindowRef inWindow)
+- proto: OSStatus GetWindowTransform(WindowRef inWindow, CGAffineTransform *outTransform)
+- proto: OSStatus SetWindowTransform(WindowRef inWindow, const CGAffineTransform *inTransform)

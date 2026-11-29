@@ -1,0 +1,286 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/TextServices.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- typedef:
+    name: TSMDocumentID
+    type: struct OpaqueTSMDocumentID *
+- typedef:
+    name: InterfaceTypeList
+    type: OSType[1]
+- struct:
+    name: ScriptLanguageRecord
+    size: 4
+    members:
+    - name: fScript
+      type: ScriptCode
+    - name: fLanguage
+      type: LangCode
+- struct:
+    name: ScriptLanguageSupport
+    size: 6
+    members:
+    - name: fScriptLanguageCount
+      type: INTEGER
+    - name: fScriptLanguageArray
+      type: ScriptLanguageRecord[1]
+- typedef:
+    name: ScriptLanguageSupportPtr
+    type: ScriptLanguageSupport*
+- typedef:
+    name: ScriptLanguageSupportHandle
+    type: ScriptLanguageSupportPtr*
+- struct:
+    name: TextServiceInfo
+    size: 260
+    members:
+    - name: fComponent
+      type: Component
+    - name: fItemName
+      type: Str255
+- typedef:
+    name: TextServiceInfoPtr
+    type: TextServiceInfo*
+- struct:
+    name: TextServiceList
+    size: 262
+    members:
+    - name: fTextServiceCount
+      type: INTEGER
+    - name: fServices
+      type: TextServiceInfo[1]
+- typedef:
+    name: TextServiceListPtr
+    type: TextServiceList*
+- typedef:
+    name: TextServiceListHandle
+    type: TextServiceListPtr*
+- enum:
+    values:
+    - name: kTSMVersion
+      value: 336
+    - name: kTextService
+      value: '''tsvc'''
+    - name: kInputMethodService
+      value: '''inpm'''
+    - name: kTSMTEInterfaceType
+      value: '''tmTE'''
+    - name: kTextServiceDocumentInterfaceType
+      value: '''tdoc'''
+    - name: kUnicodeDocument
+      value: '''udoc'''
+    - name: kUnicodeTextService
+      value: '''utsv'''
+- enum:
+    values:
+    - name: bTakeActiveEvent
+      value: 15
+    - name: bHandleAERecording
+      value: 16
+    - name: bScriptMask
+      value: 32512
+    - name: bLanguageMask
+      value: 255
+    - name: bScriptLanguageMask
+      value: 32767
+- enum:
+    values:
+    - name: kUpdateActiveInputArea
+      value: '''updt'''
+    - name: kPos2Offset
+      value: '''p2st'''
+    - name: kOffset2Pos
+      value: '''st2p'''
+    - name: kShowHideInputWindow
+      value: '''shiw'''
+    - name: kGetSelectedText
+      value: '''gtxt'''
+    - name: kTextServiceClass
+      value: '''tsvc'''
+    - name: kCaretPosition
+      value: 1
+    - name: kRawText
+      value: 2
+    - name: kSelectedRawText
+      value: 3
+    - name: kConvertedText
+      value: 4
+    - name: kSelectedConvertedText
+      value: 5
+    - name: kBlockFillText
+      value: 6
+    - name: kOutlineText
+      value: 7
+    - name: kSelectedText
+      value: 8
+- function:
+    name: NewTSMDocument
+    return: OSErr
+    args:
+    - name: numOfInterface
+      type: INTEGER
+    - name: supportedInterfaceTypes
+      type: InterfaceTypeList
+    - name: idocID
+      type: TSMDocumentID*
+    - name: refcon
+      type: int32_t
+- function:
+    name: DeleteTSMDocument
+    return: OSErr
+    args:
+    - name: idocID
+      type: TSMDocumentID
+- function:
+    name: ActivateTSMDocument
+    return: OSErr
+    args:
+    - name: idocID
+      type: TSMDocumentID
+- function:
+    name: DeactivateTSMDocument
+    return: OSErr
+    args:
+    - name: idocID
+      type: TSMDocumentID
+- function:
+    name: FixTSMDocument
+    return: OSErr
+    args:
+    - name: idocID
+      type: TSMDocumentID
+- function:
+    name: GetServiceList
+    return: OSErr
+    args:
+    - name: numOfInterface
+      type: INTEGER
+    - name: supportedInterfaceTypes
+      type: OSType*
+    - name: serviceInfo
+      type: TextServiceListHandle*
+    - name: seedValue
+      type: int32_t*
+- function:
+    name: OpenTextService
+    return: OSErr
+    args:
+    - name: idocID
+      type: TSMDocumentID
+    - name: aComponent
+      type: Component
+    - name: aComponentInstance
+      type: ComponentInstance*
+- function:
+    name: CloseTextService
+    return: OSErr
+    args:
+    - name: idocID
+      type: TSMDocumentID
+    - name: aComponentInstance
+      type: ComponentInstance
+- function:
+    name: SendAEFromTSMComponent
+    return: OSErr
+    args:
+    - name: theAppleEvent
+      type: const AppleEvent*
+    - name: reply
+      type: AppleEvent*
+    - name: sendMode
+      type: AESendMode
+    - name: sendPriority
+      type: AESendPriority
+    - name: timeOutInTicks
+      type: int32_t
+    - name: idleProc
+      type: AEIdleUPP
+    - name: filterProc
+      type: AEFilterUPP
+- function:
+    name: SetDefaultInputMethod
+    return: OSErr
+    args:
+    - name: ts
+      type: Component
+    - name: slRecordPtr
+      type: ScriptLanguageRecord*
+- function:
+    name: GetDefaultInputMethod
+    return: OSErr
+    args:
+    - name: ts
+      type: Component*
+    - name: slRecordPtr
+      type: ScriptLanguageRecord*
+- function:
+    name: SetTextServiceLanguage
+    return: OSErr
+    args:
+    - name: slRecordPtr
+      type: ScriptLanguageRecord*
+- function:
+    name: GetTextServiceLanguage
+    return: OSErr
+    args:
+    - name: slRecordPtr
+      type: ScriptLanguageRecord*
+- function:
+    name: UseInputWindow
+    return: OSErr
+    args:
+    - name: idocID
+      type: TSMDocumentID
+    - name: useWindow
+      type: Boolean
+- function:
+    name: InitiateTextService
+    return: ComponentResult
+    args:
+    - name: ts
+      type: ComponentInstance
+- function:
+    name: TerminateTextService
+    return: ComponentResult
+    args:
+    - name: ts
+      type: ComponentInstance
+- function:
+    name: ActivateTextService
+    return: ComponentResult
+    args:
+    - name: ts
+      type: ComponentInstance
+- function:
+    name: DeactivateTextService
+    return: ComponentResult
+    args:
+    - name: ts
+      type: ComponentInstance
+- function:
+    name: GetTextServiceMenu
+    return: ComponentResult
+    args:
+    - name: ts
+      type: ComponentInstance
+    - name: serviceMenu
+      type: MenuHandle*
+- function:
+    name: FixTextService
+    return: ComponentResult
+    args:
+    - name: ts
+      type: ComponentInstance
+- function:
+    name: HidePaletteWindows
+    return: ComponentResult
+    args:
+    - name: ts
+      type: ComponentInstance
+- function:
+    name: GetScriptLanguageSupport
+    return: OSErr
+    args:
+    - name: scriptHdl
+      type: ScriptLanguageSupportHandle*

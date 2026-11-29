@@ -290,8 +290,8 @@ enum {
     clipPix = 1 << 28,
     stretchPix = 1 << 29,
     ditherPix = 1 << 30,
-    gwFlagErr = 1 << 31,
 };
+#define gwFlagErr 0x80000000U
 
 typedef SInt16 QDErr;
 
@@ -830,6 +830,16 @@ extern void LMSetLastFOND(Handle value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATE
 extern SInt16 LMGetFONDID(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern void LMSetFONDID(SInt16 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef struct OpaqueWindowPtr *WindowPtr;
+
+typedef WindowPtr CWindowPtr;
+
+typedef WindowPtr WindowRef;
+
+typedef struct OpaqueDialogPtr *DialogPtr;
+
+typedef DialogPtr DialogRef;
 
 typedef unsigned short SmallFract;
 

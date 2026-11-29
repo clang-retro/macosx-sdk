@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: SystemUIMode, type: UInt32}
+- enum:
+    values:
+    - {name: kUIModeNormal, value: 0}
+    - {name: kUIModeContentSuppressed, value: 1}
+    - {name: kUIModeContentHidden, value: 2}
+    - {name: kUIModeAllHidden, value: 3}
+    - {name: kUIModeAllSuppressed, value: 4}
+- typedef: {name: SystemUIOptions, type: OptionBits}
+- enum:
+    values:
+    - {name: kUIOptionAutoShowMenuBar, value: 1 << 0}
+    - {name: kUIOptionDisableAppleMenu, value: 1 << 2}
+    - {name: kUIOptionDisableProcessSwitch, value: 1 << 3}
+    - {name: kUIOptionDisableForceQuit, value: 1 << 4}
+    - {name: kUIOptionDisableSessionTerminate, value: 1 << 5}
+    - {name: kUIOptionDisableHide, value: 1 << 6}
+- proto: OSStatus SetSystemUIMode(SystemUIMode inMode, SystemUIOptions inOptions)
+- proto: void GetSystemUIMode(SystemUIMode *outMode, SystemUIOptions *outOptions)
+- proto: OSStatus SetApplicationDockTileImage(CGImageRef inImage)
+- proto: OSStatus OverlayApplicationDockTileImage(CGImageRef inImage)
+- proto: OSStatus RestoreApplicationDockTileImage(void)
+- proto: CGContextRef BeginCGContextForApplicationDockTile(void)
+- proto: void EndCGContextForApplicationDockTile(CGContextRef inContext)
+- proto: CGrafPtr BeginQDContextForApplicationDockTile(void)
+- proto: void EndQDContextForApplicationDockTile(CGrafPtr inContext)
+- proto: OSStatus SetApplicationDockTileMenu(MenuRef inMenu)
+- proto: MenuRef GetApplicationDockTileMenu(void)
+- proto: OSStatus CreateCGImageFromPixMaps(PixMapHandle inImage, PixMapHandle inMask, CGImageRef *outImage)
+- proto: TextEncoding GetApplicationTextEncoding(void)
+- proto: ScriptCode GetApplicationScript(void)
+- proto: OSStatus HIAboutBox(CFDictionaryRef inOptions)

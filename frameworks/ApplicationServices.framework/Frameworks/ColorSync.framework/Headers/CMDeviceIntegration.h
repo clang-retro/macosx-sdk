@@ -46,10 +46,10 @@ enum {
     cmDeviceStateDefault = 0,
     cmDeviceStateOffline = 1,
     cmDeviceStateBusy = 2,
-    cmDeviceStateForceNotify = 2147483648,
     cmDeviceStateDeviceRsvdBits = 16711680,
-    cmDeviceStateAppleRsvdBits = 4278255615,
 };
+#define cmDeviceStateForceNotify 0x80000000U
+#define cmDeviceStateAppleRsvdBits 0xFF00FFFFU
 
 enum {
     cmDefaultDeviceID = 0,

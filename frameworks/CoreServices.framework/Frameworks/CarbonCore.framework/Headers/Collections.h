@@ -41,16 +41,16 @@ enum {
     kCollectionDontWantIndex = 0,
     kCollectionDontWantData = 0,
     kCollectionNoAttributes = 0,
-    kCollectionAllAttributes = 4294967295,
     kCollectionUserAttributes = 65535,
     kCollectionDefaultAttributes = 1073741824,
     kCollectionUser0Bit = 0,
     kCollectionPersistenceBit = 30,
     kCollectionLockBit = 31,
     kCollectionPersistenceMask = 1073741824,
-    kCollectionLockMask = 2147483648,
     gestaltCollectionMgrVersion = 'cltn',
 };
+#define kCollectionAllAttributes 0xFFFFFFFFU
+#define kCollectionLockMask 0x80000000U
 
 typedef OSErr (*CollectionFlattenProcPtr)(SInt32 size, void *data, void *refCon);
 typedef CollectionFlattenProcPtr CollectionFlattenUPP;

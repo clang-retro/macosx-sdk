@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CoreFoundation.h
+- typedef: {name: TranslationRef, type: struct OpaqueTranslationRef *}
+- typedef: {name: TranslationFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kTranslationDataTranslation, value: 1 << 0}
+    - {name: kTranslationFileTranslation, value: 1 << 1}
+- proto: CFTypeID TranslationGetTypeID(void)
+- proto: OSStatus TranslationCreate(CFStringRef inSourceType, CFStringRef inDestinationType, TranslationFlags inTranslationFlags, TranslationRef *outTranslation)
+- proto: OSStatus TranslationCreateWithSourceArray(CFArrayRef inSourceTypes, TranslationFlags inTranslationFlags, CFArrayRef *outDestinationTypes, CFDictionaryRef *outTranslations)
+- proto: OSStatus TranslationPerformForData(TranslationRef inTranslation, CFDataRef inSourceData, CFDataRef *outDestinationData)
+- proto: OSStatus TranslationPerformForFile(TranslationRef inTranslation, const FSRef *inSourceFile, const FSRef *inDestinationDirectory, CFStringRef inDestinationName, FSRef *outTranslatedFile)
+- proto: OSStatus TranslationPerformForURL(TranslationRef inTranslation, CFURLRef inSourceURL, CFURLRef inDestinationURL, CFURLRef *outTranslatedURL)
+- proto: OSStatus TranslationCopySourceType(TranslationRef inTranslation, CFStringRef *outSourceType)
+- proto: OSStatus TranslationCopyDestinationType(TranslationRef inTranslation, CFStringRef *outDestinationType)
+- proto: OSStatus TranslationGetTranslationFlags(TranslationRef inTranslation, TranslationFlags *outFlags)

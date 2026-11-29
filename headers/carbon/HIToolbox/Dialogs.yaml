@@ -1,0 +1,644 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/DialogMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: ctrlItem
+      value: 4
+    - name: btnCtrl
+      value: 0
+    - name: chkCtrl
+      value: 1
+    - name: radCtrl
+      value: 2
+    - name: resCtrl
+      value: 3
+    - name: statText
+      value: 8
+    - name: editText
+      value: 16
+    - name: iconItem
+      value: 32
+    - name: picItem
+      value: 64
+    - name: userItem
+      value: 0
+    - name: itemDisable
+      value: 128
+- enum:
+    values:
+    - name: OK
+      value: 1
+    - name: Cancel
+      value: 2
+- enum:
+    values:
+    - name: stopIcon
+      value: 0
+    - name: noteIcon
+      value: 1
+    - name: cautionIcon
+      value: 2
+- struct:
+    name: DialogTemplate
+    members:
+    - name: boundsRect
+      type: Rect
+    - name: procID
+      type: INTEGER
+    - name: visible
+      type: Boolean
+    - name: filler1
+      type: Boolean
+    - name: goAwayFlag
+      type: Boolean
+    - name: filler2
+      type: Boolean
+    - name: refCon
+      type: LONGINT
+    - name: itemsID
+      type: INTEGER
+    - name: title
+      type: Str255
+    size: 276
+- typedef:
+    name: DialogTPtr
+    type: DialogTemplate*
+- typedef:
+    name: DialogTHndl
+    type: DialogTPtr*
+- typedef:
+    name: StageList
+    type: int16_t
+    size: 2
+- struct:
+    name: AlertTemplate
+    members:
+    - name: boundsRect
+      type: Rect
+    - name: itemsID
+      type: INTEGER
+    - name: stages
+      type: StageList
+    size: 12
+- typedef:
+    name: AlertTPtr
+    type: AlertTemplate*
+- typedef:
+    name: AlertTHndl
+    type: AlertTPtr*
+- enum:
+    values:
+    - name: overlayDITL
+      value: 0
+    - name: appendDITLRight
+      value: 1
+    - name: appendDITLBottom
+      value: 2
+- typedef:
+    name: DITLMethod
+    type: int16_t
+- enum:
+    values:
+    - name: TEdoFont
+      value: 1
+    - name: TEdoFace
+      value: 2
+    - name: TEdoSize
+      value: 4
+    - name: TEdoColor
+      value: 8
+    - name: TEdoAll
+      value: 15
+- enum:
+    values:
+    - name: TEaddSize
+      value: 16
+- enum:
+    values:
+    - name: doBColor
+      value: 8192
+    - name: doMode
+      value: 16384
+    - name: doFontName
+      value: 32768
+- funptr:
+    name: SoundUPP
+    args:
+    - name: soundNumber
+      type: INTEGER
+- funptr:
+    name: ModalFilterUPP
+    return: Boolean
+    args:
+    - name: theDialog
+      type: DialogPtr
+    - name: theEvent
+      type: EventRecord*
+    - name: itemHit
+      type: INTEGER*
+- funptr:
+    name: ModalFilterYDUPP
+    return: Boolean
+    args:
+    - name: theDialog
+      type: DialogPtr
+    - name: theEvent
+      type: EventRecord*
+    - name: itemHit
+      type: INTEGER*
+    - name: yourDataPtr
+      type: void*
+- funptr:
+    name: UserItemUPP
+    args:
+    - name: theDialog
+      type: DialogPtr
+    - name: itemNo
+      type: INTEGER
+- function:
+    name: Alert
+    return: INTEGER
+    args:
+    - name: id
+      type: INTEGER
+    - name: fp
+      type: ModalFilterUPP
+- function:
+    name: StopAlert
+    return: INTEGER
+    args:
+    - name: id
+      type: INTEGER
+    - name: fp
+      type: ModalFilterUPP
+- function:
+    name: NoteAlert
+    return: INTEGER
+    args:
+    - name: id
+      type: INTEGER
+    - name: fp
+      type: ModalFilterUPP
+- function:
+    name: CautionAlert
+    return: INTEGER
+    args:
+    - name: id
+      type: INTEGER
+    - name: fp
+      type: ModalFilterUPP
+- function:
+    name: NewDialog
+    return: DialogPtr
+    args:
+    - name: dst
+      type: void*
+    - name: r
+      type: const Rect*
+    - name: tit
+      type: ConstStringPtr
+    - name: vis
+      type: Boolean
+    - name: procid
+      type: INTEGER
+    - name: behind
+      type: WindowPtr
+    - name: gaflag
+      type: Boolean
+    - name: rc
+      type: LONGINT
+    - name: items
+      type: Handle
+- function:
+    name: GetNewDialog
+    return: DialogPtr
+    args:
+    - name: id
+      type: INTEGER
+    - name: dst
+      type: void*
+    - name: behind
+      type: WindowPtr
+- function:
+    name: DisposeDialog
+    args:
+    - name: dp
+      type: DialogPtr
+- function:
+    name: ModalDialog
+    args:
+    - name: fp
+      type: ModalFilterUPP
+    - name: item
+      type: INTEGER*
+- function:
+    name: IsDialogEvent
+    return: Boolean
+    args:
+    - name: evt
+      type: EventRecord*
+- function:
+    name: DrawDialog
+    args:
+    - name: dp
+      type: DialogPtr
+- function:
+    name: FindDialogItem
+    return: INTEGER
+    args:
+    - name: dp
+      type: DialogPtr
+    - name: pt
+      type: Point
+- function:
+    name: UpdateDialog
+    args:
+    - name: dp
+      type: DialogPtr
+    - name: rgn
+      type: RgnHandle
+- function:
+    name: DialogSelect
+    return: Boolean
+    args:
+    - name: evt
+      type: EventRecord*
+    - name: dpp
+      type: DialogPtr*
+    - name: item
+      type: INTEGER*
+- function:
+    name: DialogCut
+    args:
+    - name: dp
+      type: DialogPtr
+- function:
+    name: DialogCopy
+    args:
+    - name: dp
+      type: DialogPtr
+- function:
+    name: DialogPaste
+    args:
+    - name: dp
+      type: DialogPtr
+- function:
+    name: DialogDelete
+    args:
+    - name: dp
+      type: DialogPtr
+- function:
+    name: SetDialogFont
+    args:
+    - name: i
+      type: INTEGER
+- function:
+    name: ParamText
+    args:
+    - name: p0
+      type: ConstStringPtr
+    - name: p1
+      type: ConstStringPtr
+    - name: p2
+      type: ConstStringPtr
+    - name: p3
+      type: ConstStringPtr
+- function:
+    name: GetDialogItem
+    args:
+    - name: dp
+      type: DialogPtr
+    - name: itemno
+      type: INTEGER
+    - name: itype
+      type: INTEGER*
+    - name: item
+      type: Handle*
+    - name: r
+      type: Rect*
+- function:
+    name: SetDialogItem
+    args:
+    - name: dp
+      type: DialogPtr
+    - name: itemno
+      type: INTEGER
+    - name: itype
+      type: INTEGER
+    - name: item
+      type: Handle
+    - name: r
+      type: const Rect*
+- function:
+    name: GetDialogItemText
+    args:
+    - name: item
+      type: Handle
+    - name: text
+      type: StringPtr
+- function:
+    name: SetDialogItemText
+    args:
+    - name: item
+      type: Handle
+    - name: text
+      type: ConstStringPtr
+- function:
+    name: SelectDialogItemText
+    args:
+    - name: dp
+      type: DialogPtr
+    - name: itemno
+      type: INTEGER
+    - name: start
+      type: INTEGER
+    - name: stop
+      type: INTEGER
+- function:
+    name: GetAlertStage
+    return: INTEGER
+- function:
+    name: ResetAlertStage
+- function:
+    name: HideDialogItem
+    args:
+    - name: dp
+      type: DialogPtr
+    - name: item
+      type: INTEGER
+- function:
+    name: ShowDialogItem
+    args:
+    - name: dp
+      type: DialogPtr
+    - name: item
+      type: INTEGER
+- function:
+    name: NewColorDialog
+    return: DialogPtr
+    args:
+    - name: null
+      type: void*
+    - name: null
+      type: const Rect*
+    - name: null
+      type: ConstStringPtr
+    - name: null
+      type: Boolean
+    - name: null
+      type: INTEGER
+    - name: null
+      type: WindowPtr
+    - name: null
+      type: Boolean
+    - name: null
+      type: LONGINT
+    - name: null
+      type: Handle
+- function:
+    name: GetStdFilterProc
+    return: OSErr
+    args:
+    - name: proc
+      type: ProcPtr*
+- function:
+    name: SetDialogDefaultItem
+    return: OSErr
+    args:
+    - name: dialog
+      type: DialogPtr
+    - name: new_item
+      type: int16_t
+- function:
+    name: SetDialogCancelItem
+    return: OSErr
+    args:
+    - name: dialog
+      type: DialogPtr
+    - name: new_item
+      type: int16_t
+- function:
+    name: SetDialogTracksCursor
+    return: OSErr
+    args:
+    - name: dialog
+      type: DialogPtr
+    - name: tracks
+      type: Boolean
+- function:
+    name: AppendDITL
+    args:
+    - name: null
+      type: DialogPtr
+    - name: null
+      type: Handle
+    - name: null
+      type: DITLMethod
+- function:
+    name: ShortenDITL
+    args:
+    - name: null
+      type: DialogPtr
+    - name: null
+      type: int16_t
+- function:
+    name: CountDITL
+    return: int16_t
+    args:
+    - name: null
+      type: DialogPtr
+- typedef:
+    name: DialogItemIndex
+    type: int16_t
+- typedef:
+    name: DialogItemType
+    type: int16_t
+- function:
+    name: StdFilterProc
+    return: Boolean
+    args:
+    - name: theDialog
+      type: DialogPtr
+    - name: event
+      type: EventRecord*
+    - name: itemHit
+      type: DialogItemIndex*
+- typedef:
+    name: AlertType
+    type: SInt16
+- enum:
+    values:
+    - name: kAlertStopAlert
+      value: 0
+    - name: kAlertNoteAlert
+      value: 1
+    - name: kAlertCautionAlert
+      value: 2
+    - name: kAlertPlainAlert
+      value: 3
+    - name: kAlertDefaultOKText
+      value: -1
+    - name: kAlertDefaultCancelText
+      value: -1
+    - name: kAlertDefaultOtherText
+      value: -1
+    - name: kAlertStdAlertOKButton
+      value: 1
+    - name: kAlertStdAlertCancelButton
+      value: 2
+    - name: kAlertStdAlertOtherButton
+      value: 3
+    - name: kAlertStdAlertHelpButton
+      value: 4
+    - name: kDialogFlagsUseThemeBackground
+      value: 1
+    - name: kDialogFlagsUseControlHierarchy
+      value: 2
+    - name: kDialogFlagsHandleMovableModal
+      value: 4
+    - name: kDialogFlagsUseThemeControls
+      value: 8
+    - name: kAlertFlagsUseThemeBackground
+      value: 1
+    - name: kAlertFlagsUseControlHierarchy
+      value: 2
+    - name: kAlertFlagsAlertIsMovable
+      value: 4
+    - name: kAlertFlagsUseThemeControls
+      value: 8
+    - name: gestaltDialogMgrAttr
+      value: '''dlog'''
+    - name: gestaltDialogMgrPresent
+      value: 1
+    - name: gestaltDialogMgrPresentBit
+      value: 0
+- struct:
+    name: AlertStdAlertParamRec
+    size: 24
+    members:
+    - name: movable
+      type: Boolean
+    - name: helpButton
+      type: Boolean
+    - name: filterProc
+      type: ModalFilterUPP
+    - name: defaultText
+      type: StringPtr
+    - name: cancelText
+      type: StringPtr
+    - name: otherText
+      type: StringPtr
+    - name: defaultButton
+      type: SInt16
+    - name: cancelButton
+      type: SInt16
+    - name: position
+      type: UInt16
+- typedef:
+    name: AlertStdAlertParamPtr
+    type: AlertStdAlertParamRec*
+- function:
+    name: AutoSizeDialog
+    return: OSErr
+    args:
+    - name: inDialog
+      type: DialogRef
+- function:
+    name: GetDialogItemAsControl
+    return: OSErr
+    args:
+    - name: inDialog
+      type: DialogRef
+    - name: inItemNo
+      type: SInt16
+    - name: outControl
+      type: ControlRef*
+- function:
+    name: MoveDialogItem
+    return: OSErr
+    args:
+    - name: inDialog
+      type: DialogRef
+    - name: inItemNo
+      type: SInt16
+    - name: inHoriz
+      type: SInt16
+    - name: inVert
+      type: SInt16
+- function:
+    name: SizeDialogItem
+    return: OSErr
+    args:
+    - name: inDialog
+      type: DialogRef
+    - name: inItemNo
+      type: SInt16
+    - name: inWidth
+      type: SInt16
+    - name: inHeight
+      type: SInt16
+- function:
+    name: StandardAlert
+    return: OSErr
+    args:
+    - name: inAlertType
+      type: AlertType
+    - name: inError
+      type: StringPtr
+    - name: inExplanation
+      type: StringPtr
+    - name: inAlertParam
+      type: AlertStdAlertParamPtr
+    - name: outItemHit
+      type: SInt16*
+- function:
+    name: AppendDialogItemList
+    return: OSStatus
+    args:
+    - name: dialog
+      type: DialogRef
+    - name: ditlID
+      type: SInt16
+    - name: method
+      type: DITLMethod
+- function:
+    name: SetDialogTimeout
+    return: OSStatus
+    args:
+    - name: inDialog
+      type: DialogRef
+    - name: inButtonToPress
+      type: SInt16
+    - name: inSecondsToWait
+      type: UInt32
+- function:
+    name: GetDialogTimeout
+    return: OSStatus
+    args:
+    - name: inDialog
+      type: DialogRef
+    - name: outButtonToPress
+      type: SInt16*
+    - name: outSecondsToWait
+      type: UInt32*
+    - name: outSecondsRemaining
+      type: UInt32*
+- function:
+    name: SetModalDialogEventMask
+    return: OSStatus
+    args:
+    - name: inDialog
+      type: DialogRef
+    - name: inMask
+      type: EventMask
+- function:
+    name: GetModalDialogEventMask
+    return: OSStatus
+    args:
+    - name: inDialog
+      type: DialogRef
+    - name: outMask
+      type: EventMask*

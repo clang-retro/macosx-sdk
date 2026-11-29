@@ -1,0 +1,601 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/DragMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- typedef:
+    name: DragRef
+    type: struct OpaqueDragRef *
+- typedef:
+    name: DragItemRef
+    type: UInt32
+- typedef:
+    name: FlavorType
+    type: OSType
+- typedef:
+    name: DragAttributes
+    type: UInt32
+- typedef:
+    name: DragBehaviors
+    type: UInt32
+- typedef:
+    name: DragImageFlags
+    type: UInt32
+- typedef:
+    name: FlavorFlags
+    type: UInt32
+- typedef:
+    name: DragTrackingMessage
+    type: INTEGER
+- typedef:
+    name: DragRegionMessage
+    type: INTEGER
+- typedef:
+    name: ZoomAcceleration
+    type: INTEGER
+- typedef:
+    name: DragReference
+    type: DragRef
+- typedef:
+    name: ItemReference
+    type: DragItemRef
+- enum:
+    values:
+    - name: kDragHasLeftSenderWindow
+      value: 1
+    - name: kDragInsideSenderApplication
+      value: 2
+    - name: kDragInsideSenderWindow
+      value: 4
+- enum:
+    values:
+    - name: kDragBehaviorNone
+      value: 0
+    - name: kDragBehaviorZoomBackAnimation
+      value: 1
+- enum:
+    values:
+    - name: kDragRegionAndImage
+      value: 16
+- enum:
+    values:
+    - name: kDragStandardTranslucency
+      value: 0
+    - name: kDragDarkTranslucency
+      value: 1
+    - name: kDragDarkerTranslucency
+      value: 2
+    - name: kDragOpaqueTranslucency
+      value: 3
+- enum:
+    values:
+    - name: flavorSenderOnly
+      value: 1
+    - name: flavorSenderTranslated
+      value: 2
+    - name: flavorNotSaved
+      value: 4
+    - name: flavorSystemTranslated
+      value: 256
+- enum:
+    values:
+    - name: flavorTypeHFS
+      value: '''hfs '''
+    - name: flavorTypePromiseHFS
+      value: '''phfs'''
+    - name: flavorTypeDirectory
+      value: '''diry'''
+- enum:
+    values:
+    - name: kFlavorTypeClippingName
+      value: '''clnm'''
+    - name: kFlavorTypeClippingFilename
+      value: '''clfn'''
+    - name: kFlavorTypeDragToTrashOnly
+      value: '''fdtt'''
+    - name: kFlavorTypeFinderNoTrackingBehavior
+      value: '''fntb'''
+- enum:
+    values:
+    - name: kDragTrackingEnterHandler
+      value: 1
+    - name: kDragTrackingEnterWindow
+      value: 2
+    - name: kDragTrackingInWindow
+      value: 3
+    - name: kDragTrackingLeaveWindow
+      value: 4
+    - name: kDragTrackingLeaveHandler
+      value: 5
+- enum:
+    values:
+    - name: kDragRegionBegin
+      value: 1
+    - name: kDragRegionDraw
+      value: 2
+    - name: kDragRegionHide
+      value: 3
+    - name: kDragRegionIdle
+      value: 4
+    - name: kDragRegionEnd
+      value: 5
+- enum:
+    values:
+    - name: kZoomNoAcceleration
+      value: 0
+    - name: kZoomAccelerate
+      value: 1
+    - name: kZoomDecelerate
+      value: 2
+- struct:
+    name: HFSFlavor
+    members:
+    - name: fileType
+      type: OSType
+    - name: fileCreator
+      type: OSType
+    - name: fdFlags
+      type: UInt16
+    - name: fileSpec
+      type: FSSpec
+    size: 80
+- struct:
+    name: PromiseHFSFlavor
+    members:
+    - name: fileType
+      type: OSType
+    - name: fileCreator
+      type: OSType
+    - name: fdFlags
+      type: UInt16
+    - name: promisedFlavor
+      type: FlavorType
+    size: 14
+- funptr:
+    name: DragTrackingHandlerUPP
+    return: OSErr
+    args:
+    - name: message
+      type: DragTrackingMessage
+    - name: theWindow
+      type: WindowRef
+    - name: handlerRefCon
+      type: void*
+    - name: theDrag
+      type: DragRef
+- funptr:
+    name: DragReceiveHandlerUPP
+    return: OSErr
+    args:
+    - name: theWindow
+      type: WindowRef
+    - name: handlerRefCon
+      type: void*
+    - name: theDrag
+      type: DragRef
+- funptr:
+    name: DragSendDataUPP
+    return: OSErr
+    args:
+    - name: theType
+      type: FlavorType
+    - name: dragSendRefCon
+      type: void*
+    - name: theItemRef
+      type: DragItemRef
+    - name: theDrag
+      type: DragRef
+- funptr:
+    name: DragInputUPP
+    return: OSErr
+    args:
+    - name: mouse
+      type: Point*
+    - name: modifiers
+      type: INTEGER*
+    - name: dragInputRefCon
+      type: void*
+    - name: theDrag
+      type: DragRef
+- funptr:
+    name: DragDrawingUPP
+    return: OSErr
+    args:
+    - name: message
+      type: DragRegionMessage
+    - name: showRegion
+      type: RgnHandle
+    - name: showOrigin
+      type: Point
+    - name: hideRegion
+      type: RgnHandle
+    - name: hideOrigin
+      type: Point
+    - name: dragDrawingRefCon
+      type: void*
+    - name: theDrag
+      type: DragRef
+- function:
+    name: InstallTrackingHandler
+    return: OSErr
+    args:
+    - name: trackingHandler
+      type: DragTrackingHandlerUPP
+    - name: theWindow
+      type: WindowRef
+    - name: handlerRefCon
+      type: void*
+- function:
+    name: InstallReceiveHandler
+    return: OSErr
+    args:
+    - name: receiveHandler
+      type: DragReceiveHandlerUPP
+    - name: theWindow
+      type: WindowRef
+    - name: handlerRefCon
+      type: void*
+- function:
+    name: RemoveTrackingHandler
+    return: OSErr
+    args:
+    - name: trackingHandler
+      type: DragTrackingHandlerUPP
+    - name: theWindow
+      type: WindowRef
+- function:
+    name: RemoveReceiveHandler
+    return: OSErr
+    args:
+    - name: receiveHandler
+      type: DragReceiveHandlerUPP
+    - name: theWindow
+      type: WindowRef
+- function:
+    name: NewDrag
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef*
+- function:
+    name: DisposeDrag
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+- function:
+    name: AddDragItemFlavor
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: theItemRef
+      type: DragItemRef
+    - name: theType
+      type: FlavorType
+    - name: dataPtr
+      type: const void*
+    - name: dataSize
+      type: Size
+    - name: theFlags
+      type: FlavorFlags
+- function:
+    name: SetDragItemFlavorData
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: theItemRef
+      type: DragItemRef
+    - name: theType
+      type: FlavorType
+    - name: dataPtr
+      type: const void*
+    - name: dataSize
+      type: Size
+    - name: dataOffset
+      type: UInt32
+- function:
+    name: SetDragSendProc
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: sendProc
+      type: DragSendDataUPP
+    - name: dragSendRefCon
+      type: void*
+- function:
+    name: SetDragInputProc
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: inputProc
+      type: DragInputUPP
+    - name: dragInputRefCon
+      type: void*
+- function:
+    name: SetDragDrawingProc
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: drawingProc
+      type: DragDrawingUPP
+    - name: dragDrawingRefCon
+      type: void*
+- function:
+    name: TrackDrag
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: theEvent
+      type: const EventRecord*
+    - name: theRegion
+      type: RgnHandle
+- function:
+    name: CountDragItems
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: numItems
+      type: UInt16*
+- function:
+    name: GetDragItemReferenceNumber
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: index
+      type: UInt16
+    - name: theItemRef
+      type: DragItemRef*
+- function:
+    name: CountDragItemFlavors
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: theItemRef
+      type: DragItemRef
+    - name: numFlavors
+      type: UInt16*
+- function:
+    name: GetFlavorType
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: theItemRef
+      type: DragItemRef
+    - name: index
+      type: UInt16
+    - name: theType
+      type: FlavorType*
+- function:
+    name: GetFlavorFlags
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: theItemRef
+      type: DragItemRef
+    - name: theType
+      type: FlavorType
+    - name: theFlags
+      type: FlavorFlags*
+- function:
+    name: GetFlavorDataSize
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: theItemRef
+      type: DragItemRef
+    - name: theType
+      type: FlavorType
+    - name: dataSize
+      type: Size*
+- function:
+    name: GetFlavorData
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: theItemRef
+      type: DragItemRef
+    - name: theType
+      type: FlavorType
+    - name: dataPtr
+      type: void*
+    - name: dataSize
+      type: Size*
+    - name: dataOffset
+      type: UInt32
+- function:
+    name: GetDragItemBounds
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: theItemRef
+      type: DragItemRef
+    - name: itemBounds
+      type: Rect*
+- function:
+    name: SetDragItemBounds
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: theItemRef
+      type: DragItemRef
+    - name: itemBounds
+      type: const Rect*
+- function:
+    name: GetDropLocation
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: dropLocation
+      type: AEDesc*
+- function:
+    name: SetDropLocation
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: dropLocation
+      type: const AEDesc*
+- function:
+    name: GetDragAttributes
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: flags
+      type: DragAttributes*
+- function:
+    name: GetDragMouse
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: mouse
+      type: Point*
+    - name: globalPinnedMouse
+      type: Point*
+- function:
+    name: SetDragMouse
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: globalPinnedMouse
+      type: Point
+- function:
+    name: GetDragOrigin
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: globalInitialMouse
+      type: Point*
+- function:
+    name: GetDragModifiers
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: modifiers
+      type: INTEGER*
+    - name: mouseDownModifiers
+      type: INTEGER*
+    - name: mouseUpModifiers
+      type: INTEGER*
+- function:
+    name: ShowDragHilite
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: hiliteFrame
+      type: RgnHandle
+    - name: inside
+      type: Boolean
+- function:
+    name: HideDragHilite
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+- function:
+    name: DragPreScroll
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: dH
+      type: INTEGER
+    - name: dV
+      type: INTEGER
+- function:
+    name: DragPostScroll
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+- function:
+    name: UpdateDragHilite
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: updateRgn
+      type: RgnHandle
+- function:
+    name: WaitMouseMoved
+    return: Boolean
+    args:
+    - name: initialMouse
+      type: Point
+- function:
+    name: ZoomRects
+    return: OSErr
+    args:
+    - name: fromRect
+      type: const Rect*
+    - name: toRect
+      type: const Rect*
+    - name: zoomSteps
+      type: INTEGER
+    - name: acceleration
+      type: ZoomAcceleration
+- function:
+    name: ZoomRegion
+    return: OSErr
+    args:
+    - name: region
+      type: RgnHandle
+    - name: zoomDistance
+      type: Point
+    - name: zoomSteps
+      type: INTEGER
+    - name: acceleration
+      type: ZoomAcceleration
+- function:
+    name: GetDragHiliteColor
+    return: OSErr
+    args:
+    - name: window
+      type: WindowRef
+    - name: color
+      type: RGBColor*
+- function:
+    name: SetDragImage
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: imagePixMap
+      type: PixMapHandle
+    - name: imageRgn
+      type: RgnHandle
+    - name: imageOffsetPt
+      type: Point
+    - name: theImageFlags
+      type: DragImageFlags
+- function:
+    name: ChangeDragBehaviors
+    return: OSErr
+    args:
+    - name: theDrag
+      type: DragRef
+    - name: inBehaviorsToSet
+      type: DragBehaviors
+    - name: inBehaviorsToClear
+      type: DragBehaviors

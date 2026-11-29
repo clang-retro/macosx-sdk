@@ -1,0 +1,377 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/ListMgr.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- typedef:
+    name: Cell
+    type: Point
+- typedef:
+    name: DataArray
+    type: Byte[32001]
+- typedef:
+    name: DataPtr
+    type: DataArray*
+- typedef:
+    name: DataHandle
+    type: DataPtr*
+- funptr:
+    name: ListClickLoopUPP
+    return: Boolean
+- struct:
+    name: ListRec
+    members:
+    - name: rView
+      type: Rect
+    - name: port
+      type: GrafPtr
+    - name: indent
+      type: Point
+    - name: cellSize
+      type: Point
+    - name: visible
+      type: Rect
+    - name: vScroll
+      type: ControlHandle
+    - name: hScroll
+      type: ControlHandle
+    - name: selFlags
+      type: SignedByte
+    - name: lActive
+      type: Boolean
+    - name: lReserved
+      type: SignedByte
+    - name: listFlags
+      type: SignedByte
+    - name: clikTime
+      type: LONGINT
+    - name: clikLoc
+      type: Point
+    - name: mouseLoc
+      type: Point
+    - name: lClikLoop
+      type: ListClickLoopUPP
+    - name: lastClick
+      type: Cell
+    - name: refCon
+      type: LONGINT
+    - name: listDefProc
+      type: Handle
+    - name: userHandle
+      type: Handle
+    - name: dataBounds
+      type: Rect
+    - name: cells
+      type: DataHandle
+    - name: maxIndex
+      type: INTEGER
+    - name: cellArray
+      type: INTEGER[1]
+    size: 88
+- typedef:
+    name: ListPtr
+    type: ListRec*
+- typedef:
+    name: ListHandle
+    type: ListPtr*
+- funptr:
+    name: ListDefUPP
+    args:
+    - name: lMessage
+      type: INTEGER
+    - name: lSelect
+      type: Boolean
+    - name: lRect
+      type: Rect*
+    - name: lCell
+      type: Cell
+    - name: lDataOffset
+      type: INTEGER
+    - name: lDataLen
+      type: INTEGER
+    - name: lHandle
+      type: ListHandle
+- enum:
+    values:
+    - name: lGrowBox
+      value: 32
+    - name: lMysteryFlags
+      value: 20
+    - name: lDrawingModeOff
+      value: 8
+    - name: lDoVAutoscroll
+      value: 2
+    - name: lDoHAutoscroll
+      value: 1
+- enum:
+    values:
+    - name: lOnlyOne
+      value: -128
+    - name: lExtendDrag
+      value: 64
+    - name: lNoDisjoint
+      value: 32
+- enum:
+    values:
+    - name: lNoExtend
+      value: 16
+    - name: lNoRect
+      value: 8
+    - name: lUseSense
+      value: 4
+    - name: lNoNilHilite
+      value: 2
+- enum:
+    values:
+    - name: lInitMsg
+      value: 0
+    - name: lDrawMsg
+      value: 1
+    - name: lHiliteMsg
+      value: 2
+    - name: lCloseMsg
+      value: 3
+- function:
+    name: LGetCellDataLocation
+    args:
+    - name: offsetp
+      type: INTEGER*
+    - name: lenp
+      type: INTEGER*
+    - name: cell
+      type: Cell
+    - name: list
+      type: ListHandle
+- function:
+    name: LNextCell
+    return: Boolean
+    args:
+    - name: hnext
+      type: Boolean
+    - name: vnext
+      type: Boolean
+    - name: cellp
+      type: Cell*
+    - name: list
+      type: ListHandle
+- function:
+    name: LRect
+    args:
+    - name: cellrect
+      type: Rect*
+    - name: cell
+      type: Cell
+    - name: list
+      type: ListHandle
+- function:
+    name: LSearch
+    return: Boolean
+    args:
+    - name: dp
+      type: Ptr
+    - name: dl
+      type: INTEGER
+    - name: proc
+      type: Ptr
+    - name: cellp
+      type: Cell*
+    - name: list
+      type: ListHandle
+- function:
+    name: LSize
+    args:
+    - name: width
+      type: INTEGER
+    - name: height
+      type: INTEGER
+    - name: list
+      type: ListHandle
+- function:
+    name: LAddColumn
+    return: INTEGER
+    args:
+    - name: count
+      type: INTEGER
+    - name: coln
+      type: INTEGER
+    - name: list
+      type: ListHandle
+- function:
+    name: LAddRow
+    return: INTEGER
+    args:
+    - name: count
+      type: INTEGER
+    - name: rown
+      type: INTEGER
+    - name: list
+      type: ListHandle
+- function:
+    name: LDelColumn
+    args:
+    - name: count
+      type: INTEGER
+    - name: coln
+      type: INTEGER
+    - name: list
+      type: ListHandle
+- function:
+    name: LDelRow
+    args:
+    - name: count
+      type: INTEGER
+    - name: rown
+      type: INTEGER
+    - name: list
+      type: ListHandle
+- function:
+    name: LNew
+    return: ListHandle
+    args:
+    - name: rview
+      type: const Rect*
+    - name: bounds
+      type: const Rect*
+    - name: csize
+      type: Point
+    - name: proc
+      type: INTEGER
+    - name: wind
+      type: WindowPtr
+    - name: draw
+      type: Boolean
+    - name: grow
+      type: Boolean
+    - name: scrollh
+      type: Boolean
+    - name: scrollv
+      type: Boolean
+- function:
+    name: LDispose
+    args:
+    - name: list
+      type: ListHandle
+- function:
+    name: LDraw
+    args:
+    - name: cell
+      type: Cell
+    - name: list
+      type: ListHandle
+- function:
+    name: LSetDrawingMode
+    args:
+    - name: draw
+      type: Boolean
+    - name: list
+      type: ListHandle
+- function:
+    name: LScroll
+    args:
+    - name: ncol
+      type: INTEGER
+    - name: nrow
+      type: INTEGER
+    - name: list
+      type: ListHandle
+- function:
+    name: LAutoScroll
+    args:
+    - name: list
+      type: ListHandle
+- function:
+    name: LUpdate
+    args:
+    - name: rgn
+      type: RgnHandle
+    - name: list
+      type: ListHandle
+- function:
+    name: LActivate
+    args:
+    - name: act
+      type: Boolean
+    - name: list
+      type: ListHandle
+- function:
+    name: LClick
+    return: Boolean
+    args:
+    - name: pt
+      type: Point
+    - name: mods
+      type: INTEGER
+    - name: list
+      type: ListHandle
+- function:
+    name: LLastClick
+    return: LONGINT
+    args:
+    - name: list
+      type: ListHandle
+- function:
+    name: LSetSelect
+    args:
+    - name: setit
+      type: Boolean
+    - name: cell
+      type: Cell
+    - name: list
+      type: ListHandle
+- function:
+    name: LAddToCell
+    args:
+    - name: dp
+      type: Ptr
+    - name: dl
+      type: INTEGER
+    - name: cell
+      type: Cell
+    - name: list
+      type: ListHandle
+- function:
+    name: LClrCell
+    args:
+    - name: cell
+      type: Cell
+    - name: list
+      type: ListHandle
+- function:
+    name: LGetCell
+    args:
+    - name: dp
+      type: Ptr
+    - name: dlp
+      type: INTEGER*
+    - name: cell
+      type: Cell
+    - name: list
+      type: ListHandle
+- function:
+    name: LSetCell
+    args:
+    - name: dp
+      type: Ptr
+    - name: dl
+      type: INTEGER
+    - name: cell
+      type: Cell
+    - name: list
+      type: ListHandle
+- function:
+    name: LCellSize
+    args:
+    - name: csize
+      type: Point
+    - name: list
+      type: ListHandle
+- function:
+    name: LGetSelect
+    return: Boolean
+    args:
+    - name: next
+      type: Boolean
+    - name: cellp
+      type: Cell*
+    - name: list
+      type: ListHandle

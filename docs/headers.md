@@ -232,17 +232,38 @@ umbrella framework.
   and the Carbon Font Manager (`FM*`). ATS has the font types and
   `ATSFont.h`. ColorSync has the profile, color world, conversion and
   device functions. PrintCore has `PMCore.h` and `PMDefinitions.h`.
-  HIServices has the Process Manager and Icon Services.
+  HIServices has the Process Manager, Icon Services, the Pasteboard
+  Manager and Translation Services.
 
 Mac OS X 10.5 moved AE and LaunchServices to Core Services. Then
 `CoreServices.h` includes them, and `ApplicationServices.h` includes
 them only if they are in ApplicationServices. Mac OS X 10.0 and 10.1
 have no HIServices framework: their Process Manager is in HIToolbox of
-Carbon, which this SDK does not have yet.
+Carbon. In those sysroots, the HIServices headers are in HIToolbox.
 
 `MacTypes.h` of CarbonCore gives the basic types of Carbon (`UInt32`,
 `OSStatus`, `Boolean`, `Str255`, `Point`, `Rect` and the others) to these
 headers and to CoreFoundation.
+
+## Carbon
+
+The Carbon umbrella framework holds HIToolbox and NavigationServices in
+its `Frameworks` folder. Include `<Carbon/Carbon.h>`, which includes Core
+Services and ApplicationServices first, as Apple's header does.
+
+- HIToolbox: Carbon headers made from definition files (see
+  [The Carbon headers](carbon.md)). It has Carbon Events, the Window,
+  Menu, Control, Dialog and List Managers, TextEdit, the Carbon Scrap
+  Manager, the Drag Manager, Appearance, Help Tags, Interface Builder
+  nibs (`IBCarbonRuntime.h`) and the Apple Event interaction functions.
+  `HIGeometry.h` gives `HIPoint`, `HISize` and `HIRect`.
+- NavigationServices: the Navigation Services functions of the classic
+  Mac OS.
+
+QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
+the headers of HIToolbox can use them without a circular include. HIView,
+HIObject, HITheme, the Data Browser, MLTE, the Text Services Manager and
+the other frameworks of Carbon are not there yet.
 
 ## OpenGL and GLUT
 

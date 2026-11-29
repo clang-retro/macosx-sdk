@@ -31,8 +31,8 @@ enum {
 enum {
     cmCS1ProfileVersion = 256,
     cmCS2ProfileVersion = 35651584,
-    cmProfileMajorVersionMask = 4278190080,
 };
+#define cmProfileMajorVersionMask 0xFF000000U
 
 enum {
     cmPerceptual = 0,

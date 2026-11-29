@@ -11,7 +11,7 @@ All of its files can be passed on freely. It has:
 - start files (`crt1.o`, `dylib1.o`, `bundle1.o`) that we wrote,
 - the C library, kernel, Mach, Objective-C and CoreFoundation headers
   from the Darwin open source projects,
-- Foundation, AppKit, ApplicationServices, OpenGL and GLUT headers that
+- Foundation, AppKit, ApplicationServices, Carbon, OpenGL and GLUT headers that
   we wrote, and OpenGL headers made from the Khronos OpenGL registry.
 
 [NOTICE.md](NOTICE.md) gives the source and license of each part.

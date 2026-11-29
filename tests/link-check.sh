@@ -42,7 +42,9 @@ for release in "$@"; do
     build "$arch" "$release" carbon "$here/link/carbon.c" -framework CoreServices
     build "$arch" "$release" appservices "$here/link/appservices.c" -framework ApplicationServices \
       -framework CoreFoundation
-    build "$arch" "$release" carbonsizes "$here/link/carbonsizes.c" -framework ApplicationServices
+    build "$arch" "$release" carbonsizes "$here/link/carbonsizes.c" -framework Carbon
+    build "$arch" "$release" carbonui "$here/link/carbonui.c" -framework Carbon \
+      -framework CoreFoundation
     case $release in
     10.4|10.5)
       build "$arch" "$release" cocoa "$here/link/cocoa.m" -framework Cocoa -framework ApplicationServices \

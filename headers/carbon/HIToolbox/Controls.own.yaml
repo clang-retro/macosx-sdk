@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: ControlSize, type: UInt16}
+- enum:
+    values:
+    - {name: kControlSizeNormal, value: 0}
+    - {name: kControlSizeSmall, value: 1}
+    - {name: kControlSizeLarge, value: 2}
+    - {name: kControlSizeMini, value: 3}
+    - {name: kControlSizeAuto, value: 0xFFFF}
+- struct:
+    name: ControlKind
+    size: 8
+    members:
+    - {name: signature, type: OSType}
+    - {name: kind, type: OSType}
+- enum:
+    values:
+    - {name: kControlKindSignatureApple, value: "'appl'"}
+- struct:
+    name: ControlBackgroundRec
+    members:
+    - {name: depth, type: SInt16}
+    - {name: colorDevice, type: Boolean}
+- typedef: {name: ControlBackgroundPtr, type: ControlBackgroundRec *}
+- typedef: {name: ControlDefType, type: UInt32}
+- enum:
+    values:
+    - {name: kControlDefProcPtr, value: 0}
+    - {name: kControlDefObjectClass, value: 1}
+- struct:
+    name: ControlDefSpec
+    members:
+    - {name: defType, type: ControlDefType}
+    - name: u
+      union:
+      - {name: defProc, type: ControlDefUPP}
+      - {name: classRef, type: void *}
+- callback: OSStatus ControlCNTLToCollectionProcPtr(const Rect *bounds, SInt16 value, Boolean visible, SInt16 max, SInt16 min, SInt16 procID, SInt32 refCon, ConstStr255Param title, Collection collection)
+- callback: void ControlEditTextValidationProcPtr(ControlRef control)
+- callback: void ControlUserPaneBackgroundProcPtr(ControlRef control, ControlBackgroundPtr info)
+- proto: OSStatus CreateCustomControl(WindowRef owningWindow, const Rect *contBounds, const ControlDefSpec *def, Collection initData, ControlRef *outControl)
+- proto: OSStatus RegisterControlDefinition(SInt16 inCDEFResID, const ControlDefSpec *inControlDef, ControlCNTLToCollectionUPP inConversionProc)
+- proto: Boolean IsControlHilited(ControlRef control)
+- proto: UInt16 GetControlHilite(ControlRef control)
+- proto: OSStatus EnableControl(ControlRef inControl)
+- proto: OSStatus DisableControl(ControlRef inControl)
+- proto: Boolean IsControlEnabled(ControlRef inControl)
+- proto: OSStatus SetControlTitleWithCFString(ControlRef inControl, CFStringRef inString)
+- proto: OSStatus CopyControlTitleAsCFString(ControlRef inControl, CFStringRef *outString)
+- proto: Rect *GetControlBounds(ControlRef control, Rect *bounds)
+- proto: void SetControlBounds(ControlRef control, const Rect *bounds)
+- proto: WindowRef GetControlOwner(ControlRef control)
+- proto: Handle GetControlDataHandle(ControlRef control)
+- proto: void SetControlDataHandle(ControlRef control, Handle dataHandle)
+- proto: OSStatus GetControlCommandID(ControlRef inControl, UInt32 *outCommandID)
+- proto: OSStatus SetControlCommandID(ControlRef inControl, UInt32 inCommandID)
+- proto: OSStatus GetControlKind(ControlRef inControl, ControlKind *outControlKind)
+- proto: OSStatus GetControlPropertyAttributes(ControlRef control, OSType propertyCreator, OSType propertyTag, UInt32 *attributes)
+- proto: OSStatus ChangeControlPropertyAttributes(ControlRef control, OSType propertyCreator, OSType propertyTag, UInt32 attributesToSet, UInt32 attributesToClear)
+- proto: MenuRef GetControlPopupMenuHandle(ControlRef control)
+- proto: void SetControlPopupMenuHandle(ControlRef control, MenuRef popupMenu)
+- proto: short GetControlPopupMenuID(ControlRef control)
+- proto: void SetControlPopupMenuID(ControlRef control, short menuID)

@@ -1,0 +1,110 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: HMContentType, type: OSType}
+- enum:
+    values:
+    - {name: kHMNoContent, value: "'none'"}
+    - {name: kHMCFStringContent, value: "'cfst'"}
+    - {name: kHMCFStringLocalizedContent, value: "'cfsl'"}
+    - {name: kHMCFStringResContent, value: "'cfsr'"}
+    - {name: kHMTEHandleContent, value: "'txth'"}
+    - {name: kHMTextResContent, value: "'text'"}
+    - {name: kHMStrResContent, value: "'str#'"}
+- typedef: {name: HMTagDisplaySide, type: SInt16}
+- enum:
+    values:
+    - {name: kHMDefaultSide, value: 0}
+    - {name: kHMOutsideTopScriptAligned, value: 1}
+    - {name: kHMOutsideLeftCenterAligned, value: 2}
+    - {name: kHMOutsideBottomScriptAligned, value: 3}
+    - {name: kHMOutsideRightCenterAligned, value: 4}
+    - {name: kHMOutsideTopLeftAligned, value: 5}
+    - {name: kHMOutsideTopRightAligned, value: 6}
+    - {name: kHMOutsideLeftTopAligned, value: 7}
+    - {name: kHMOutsideLeftBottomAligned, value: 8}
+    - {name: kHMOutsideBottomLeftAligned, value: 9}
+    - {name: kHMOutsideBottomRightAligned, value: 10}
+    - {name: kHMOutsideRightTopAligned, value: 11}
+    - {name: kHMOutsideRightBottomAligned, value: 12}
+    - {name: kHMOutsideTopCenterAligned, value: 13}
+    - {name: kHMOutsideBottomCenterAligned, value: 14}
+    - {name: kHMInsideRightCenterAligned, value: 15}
+    - {name: kHMInsideLeftCenterAligned, value: 16}
+    - {name: kHMInsideBottomCenterAligned, value: 17}
+    - {name: kHMInsideTopCenterAligned, value: 18}
+    - {name: kHMInsideTopLeftCorner, value: 19}
+    - {name: kHMInsideTopRightCorner, value: 20}
+    - {name: kHMInsideBottomLeftCorner, value: 21}
+    - {name: kHMInsideBottomRightCorner, value: 22}
+    - {name: kHMAbsoluteCenterAligned, value: 23}
+- enum:
+    values:
+    - {name: kMacHelpVersion, value: 3}
+- enum:
+    values:
+    - {name: kHMMinimumContentIndex, value: 0}
+    - {name: kHMMaximumContentIndex, value: 1}
+- struct:
+    name: HMHelpContent
+    members:
+    - {name: contentType, type: HMContentType}
+    - name: u
+      union:
+      - {name: tagCFString, type: CFStringRef}
+      - {name: tagString, type: Str255}
+      - {name: tagStringRes, type: HMStringResType}
+      - {name: tagTEHandle, type: TEHandle}
+      - {name: tagTextRes, type: SInt16}
+      - {name: tagStrRes, type: SInt16}
+- struct:
+    name: HMHelpContentRec
+    members:
+    - {name: version, type: SInt32}
+    - {name: absHotRect, type: Rect}
+    - {name: tagSide, type: HMTagDisplaySide}
+    - {name: content, type: "HMHelpContent[2]"}
+- typedef: {name: HMHelpContentPtr, type: HMHelpContentRec *}
+- typedef: {name: HMContentRequest, type: SInt16}
+- enum:
+    values:
+    - {name: kHMSupplyContent, value: 0}
+    - {name: kHMDisposeContent, value: 1}
+- typedef: {name: HMContentProvidedType, type: SInt16}
+- enum:
+    values:
+    - {name: kHMContentProvided, value: 0}
+    - {name: kHMContentNotProvided, value: 1}
+    - {name: kHMContentNotProvidedDontPropagate, value: 2}
+- enum:
+    values:
+    - {name: kHMHideTagFade, value: 1 << 0}
+    - {name: kHMHideTagImmediately, value: 1 << 1}
+- callback: OSStatus HMControlContentProcPtr(ControlRef inControl, Point inGlobalMouse, HMContentRequest inRequest, HMContentProvidedType *outContentProvided, HMHelpContentPtr ioHelpContent)
+- callback: OSStatus HMWindowContentProcPtr(WindowRef inWindow, Point inGlobalMouse, HMContentRequest inRequest, HMContentProvidedType *outContentProvided, HMHelpContentPtr ioHelpContent)
+- callback: OSStatus HMMenuTitleContentProcPtr(MenuRef inMenu, HMContentRequest inRequest, HMContentProvidedType *outContentProvided, HMHelpContentPtr ioHelpContent)
+- callback: OSStatus HMMenuItemContentProcPtr(const MenuTrackingData *inTrackingData, HMContentRequest inRequest, HMContentProvidedType *outContentProvided, HMHelpContentPtr ioHelpContent)
+- proto: OSStatus HMGetHelpMenu(MenuRef *outHelpMenu, MenuItemIndex *outFirstCustomItemIndex)
+- proto: OSStatus HMSetControlHelpContent(ControlRef inControl, const HMHelpContentRec *inContent)
+- proto: OSStatus HMGetControlHelpContent(ControlRef inControl, HMHelpContentRec *outContent)
+- proto: OSStatus HMSetWindowHelpContent(WindowRef inWindow, const HMHelpContentRec *inContent)
+- proto: OSStatus HMGetWindowHelpContent(WindowRef inWindow, HMHelpContentRec *outContent)
+- proto: OSStatus HMSetMenuItemHelpContent(MenuRef inMenu, MenuItemIndex inItem, const HMHelpContentRec *inContent)
+- proto: OSStatus HMGetMenuItemHelpContent(MenuRef inMenu, MenuItemIndex inItem, HMHelpContentRec *outContent)
+- proto: OSStatus HMInstallControlContentCallback(ControlRef inControl, HMControlContentUPP inContentUPP)
+- proto: OSStatus HMInstallWindowContentCallback(WindowRef inWindow, HMWindowContentUPP inContentUPP)
+- proto: OSStatus HMInstallMenuTitleContentCallback(MenuRef inMenu, HMMenuTitleContentUPP inContentUPP)
+- proto: OSStatus HMInstallMenuItemContentCallback(MenuRef inMenu, HMMenuItemContentUPP inContentUPP)
+- proto: OSStatus HMGetControlContentCallback(ControlRef inControl, HMControlContentUPP *outContentUPP)
+- proto: OSStatus HMGetWindowContentCallback(WindowRef inWindow, HMWindowContentUPP *outContentUPP)
+- proto: OSStatus HMGetMenuTitleContentCallback(MenuRef inMenu, HMMenuTitleContentUPP *outContentUPP)
+- proto: OSStatus HMGetMenuItemContentCallback(MenuRef inMenu, HMMenuItemContentUPP *outContentUPP)
+- proto: Boolean HMAreHelpTagsDisplayed(void)
+- proto: OSStatus HMSetHelpTagsDisplayed(Boolean inDisplayTags)
+- proto: OSStatus HMSetTagDelay(Duration inDelay)
+- proto: OSStatus HMGetTagDelay(Duration *outDelay)
+- proto: OSStatus HMSetMenuHelpFromBalloonRsrc(MenuRef inMenu, SInt16 inHmnuRsrcID)
+- proto: OSStatus HMSetDialogHelpFromBalloonRsrc(DialogRef inDialog, SInt16 inHdlgRsrcID, SInt16 inItemStart)
+- proto: OSStatus HMDisplayTag(const HMHelpContentRec *inContent)
+- proto: OSStatus HMHideTag(void)
+- proto: OSStatus HMHideTagWithOptions(OptionBits inOptions)

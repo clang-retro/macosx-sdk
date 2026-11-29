@@ -60,9 +60,10 @@ The files that we write can also use these short forms:
 
 `tools/gen-carbon.py` makes the headers into
 `frameworks/UMBRELLA.framework/Frameworks/FRAMEWORK.framework/Headers`.
-UMBRELLA is CoreServices for CarbonCore and OSServices, and
+UMBRELLA is CoreServices for CarbonCore and OSServices,
 ApplicationServices for ATS, ColorSync, QD, AE, LaunchServices,
-HIServices, PrintCore and SpeechSynthesis.
+HIServices, PrintCore and SpeechSynthesis, and Carbon for HIToolbox and
+NavigationServices.
 `tools/install-headers.py` runs it as its last step. For each header,
 the script does these steps:
 
@@ -74,8 +75,13 @@ the script does these steps:
    `CoreServices.h`. AE and LaunchServices are in Core Services from
    10.5. The other headers of ApplicationServices include them with a
    `__has_include` test, and use `CoreServices.h` if the test fails.
+   A header of Carbon uses `ApplicationServices.h` if the test fails.
+   For HIServices, it first tries `<HIToolbox/HIServices.h>`: in 10.0
+   and 10.1, `build-sysroot.sh` puts the HIServices headers into
+   HIToolbox, because those releases have no HIServices framework.
 3. It declares each struct first. Then it writes the items, each after
-   the items that it needs.
+   the items that it needs. A function that returns a struct comes after
+   the struct.
 4. It changes the classic C types to the Mac OS X types: `int32_t` and
    `LONGINT` become `SInt32`, `uint32_t` becomes `UInt32`, and so on. A
    `long *` does not convert to an `int *`, so the 32-bit types must be
@@ -85,6 +91,8 @@ the script does these steps:
    `DisposeXUPP` and `InvokeXUPP`, the script declares them.
 6. It gives each function the availability macro of the first release
    whose exports have it (`AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER`).
+7. ISO C permits only `int` values in an enum. The script writes a
+   larger constant (such as `0xFFFFFFFF`) as a macro after the enum.
 
 The script stops with an error if no release exports a function of the
 definitions. This finds wrong names.
@@ -105,12 +113,20 @@ The headers declare the documented interface of CarbonCore and most of
 OSServices. In ApplicationServices, they declare QuickDraw, the Font
 Manager, the ATS font interface, ColorSync, the Carbon Printing Manager
 (PrintCore), the Apple Event Manager, Launch Services, the Process
-Manager, Icon Services and the Speech Synthesis Manager. ATSUI, the
-ColorSync CMM interface, the PrintCore driver interface (tickets,
-templates, plug-ins) and the other headers of HIServices are not there
-yet. The names that the frameworks
+Manager, Icon Services, the Pasteboard Manager, Translation Services
+and the Speech Synthesis Manager. In Carbon, HIToolbox has Carbon
+Events, the Window, Menu, Control, Dialog and List Managers, TextEdit,
+the Carbon Scrap Manager, the Drag Manager, Appearance, Help Tags,
+Interface Builder nibs, the Apple Event interaction functions and the
+dock tile and system UI mode functions. NavigationServices has the
+classic Navigation Services functions. ATSUI, the ColorSync CMM
+interface, the PrintCore driver interface (tickets, templates, plug-ins),
+the other headers of HIServices, HIView, HIObject, HITheme, the Data
+Browser, MLTE, the Text Services Manager and the other frameworks of
+Carbon are not there yet. The names that the frameworks
 export but that the headers do not declare are mostly private or not
 done yet. To see them:
 
     CLANG=path/to/clang python3 tools/parity.py --missing CoreServices
     CLANG=path/to/clang python3 tools/parity.py --missing ApplicationServices
+    CLANG=path/to/clang python3 tools/parity.py --missing Carbon

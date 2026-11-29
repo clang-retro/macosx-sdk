@@ -1,0 +1,85 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+ *
+ * Made by tools/gen-carbon.py of clang-retro/macosx-sdk from
+ * headers/carbon/HIToolbox/MacApplication*.yaml. Do not change this file: change the
+ * definitions and make the headers again.
+ */
+
+#ifndef __MACAPPLICATION__
+#define __MACAPPLICATION__
+
+#include <CoreServices/CoreServices.h>
+#include <AvailabilityMacros.h>
+#include <HIToolbox/Menus.h>
+#if !defined(__has_include) || __has_include(<QD/QD.h>)
+#include <QD/QD.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#pragma options align=mac68k
+
+
+typedef UInt32 SystemUIMode;
+
+enum {
+    kUIModeNormal = 0,
+    kUIModeContentSuppressed = 1,
+    kUIModeContentHidden = 2,
+    kUIModeAllHidden = 3,
+    kUIModeAllSuppressed = 4,
+};
+
+typedef OptionBits SystemUIOptions;
+
+enum {
+    kUIOptionAutoShowMenuBar = 1 << 0,
+    kUIOptionDisableAppleMenu = 1 << 2,
+    kUIOptionDisableProcessSwitch = 1 << 3,
+    kUIOptionDisableForceQuit = 1 << 4,
+    kUIOptionDisableSessionTerminate = 1 << 5,
+    kUIOptionDisableHide = 1 << 6,
+};
+
+extern OSStatus SetSystemUIMode(SystemUIMode inMode, SystemUIOptions inOptions) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern void GetSystemUIMode(SystemUIMode *outMode, SystemUIOptions *outOptions) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus SetApplicationDockTileImage(CGImageRef inImage) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OverlayApplicationDockTileImage(CGImageRef inImage) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus RestoreApplicationDockTileImage(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CGContextRef BeginCGContextForApplicationDockTile(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void EndCGContextForApplicationDockTile(CGContextRef inContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CGrafPtr BeginQDContextForApplicationDockTile(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void EndQDContextForApplicationDockTile(CGrafPtr inContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus SetApplicationDockTileMenu(MenuRef inMenu) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern MenuRef GetApplicationDockTileMenu(void) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern OSStatus CreateCGImageFromPixMaps(PixMapHandle inImage, PixMapHandle inMask, CGImageRef *outImage) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern TextEncoding GetApplicationTextEncoding(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ScriptCode GetApplicationScript(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus HIAboutBox(CFDictionaryRef inOptions) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+#pragma options align=reset
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __MACAPPLICATION__ */

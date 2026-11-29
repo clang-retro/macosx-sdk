@@ -1,0 +1,116 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- typedef: {name: ControlBevelThickness, type: UInt16}
+- enum:
+    values:
+    - {name: kControlBevelButtonNoBevel, value: 3}
+- typedef: {name: ControlBevelButtonBehavior, type: UInt16}
+- enum:
+    values:
+    - {name: kControlBehaviorCommandMenu, value: 0x2000}
+- typedef: {name: ControlBevelButtonMenuBehavior, type: UInt16}
+- typedef: {name: ControlBevelButtonMenuPlacement, type: UInt16}
+- enum:
+    values:
+    - {name: kControlBevelButtonMenuOnBottom, value: 0}
+- typedef: {name: ControlSliderOrientation, type: UInt16}
+- enum:
+    values:
+    - {name: kControlSliderPointsDownOrRight, value: 0}
+    - {name: kControlSliderPointsUpOrLeft, value: 1}
+    - {name: kControlSliderDoesNotPoint, value: 2}
+- typedef: {name: ControlDisclosureTriangleOrientation, type: UInt16}
+- enum:
+    values:
+    - {name: kControlDisclosureTrianglePointDefault, value: 0}
+    - {name: kControlDisclosureTrianglePointRight, value: 1}
+    - {name: kControlDisclosureTrianglePointLeft, value: 2}
+- typedef: {name: ControlTabSize, type: UInt16}
+- enum:
+    values:
+    - {name: kControlTabSizeLarge, value: kControlSizeNormal}
+    - {name: kControlTabSizeSmall, value: kControlSizeSmall}
+    - {name: kControlTabSizeMini, value: kControlSizeMini}
+- typedef: {name: ControlTabDirection, type: UInt16}
+- enum:
+    values:
+    - {name: kControlTabDirectionNorth, value: 0}
+    - {name: kControlTabDirectionSouth, value: 1}
+    - {name: kControlTabDirectionEast, value: 2}
+    - {name: kControlTabDirectionWest, value: 3}
+- struct:
+    name: ControlTabEntry
+    members:
+    - {name: icon, type: ControlButtonContentInfo *}
+    - {name: name, type: CFStringRef}
+    - {name: enabled, type: Boolean}
+- typedef: {name: ControlPopupArrowOrientation, type: UInt16}
+- enum:
+    values:
+    - {name: kControlPopupArrowOrientationEast, value: 0}
+    - {name: kControlPopupArrowOrientationWest, value: 1}
+    - {name: kControlPopupArrowOrientationNorth, value: 2}
+    - {name: kControlPopupArrowOrientationSouth, value: 3}
+- typedef: {name: ControlPopupArrowSize, type: UInt16}
+- enum:
+    values:
+    - {name: kControlPopupArrowSizeNormal, value: 0}
+    - {name: kControlPopupArrowSizeSmall, value: 1}
+- typedef: {name: ControlClockType, type: UInt16}
+- enum:
+    values:
+    - {name: kControlClockTypeHourMinute, value: 0}
+    - {name: kControlClockTypeHourMinuteSecond, value: 1}
+    - {name: kControlClockTypeMonthDayYear, value: 2}
+    - {name: kControlClockTypeMonthYear, value: 3}
+- typedef: {name: ControlClockFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kControlClockFlagsDefault, value: 0}
+    - {name: kControlClockFlagsDisplayOnly, value: 1}
+    - {name: kControlClockFlagsLive, value: 2}
+- typedef: {name: ControlPushButtonIconAlignment, type: UInt16}
+- enum:
+    values:
+    - {name: kControlPushButtonIconOnLeft, value: 6}
+    - {name: kControlPushButtonIconOnRight, value: 7}
+- typedef: {name: ControlRoundButtonSize, type: SInt16}
+- enum:
+    values:
+    - {name: kControlRoundButtonNormalSize, value: kControlSizeNormal}
+    - {name: kControlRoundButtonLargeSize, value: kControlSizeLarge}
+- proto: OSStatus CreateBevelButtonControl(WindowRef window, const Rect *boundsRect, CFStringRef title, ControlBevelThickness thickness, ControlBevelButtonBehavior behavior, ControlButtonContentInfoPtr info, SInt16 menuID, ControlBevelButtonMenuBehavior menuBehavior, ControlBevelButtonMenuPlacement menuPlacement, ControlRef *outControl)
+- proto: OSStatus CreateSliderControl(WindowRef window, const Rect *boundsRect, SInt32 value, SInt32 minimum, SInt32 maximum, ControlSliderOrientation orientation, UInt16 numTickMarks, Boolean liveTracking, ControlActionUPP liveTrackingProc, ControlRef *outControl)
+- proto: OSStatus CreateDisclosureTriangleControl(WindowRef inWindow, const Rect *inBoundsRect, ControlDisclosureTriangleOrientation inOrientation, CFStringRef inTitle, SInt32 inInitialValue, Boolean inDrawTitle, Boolean inAutoToggles, ControlRef *outControl)
+- proto: OSStatus CreateProgressBarControl(WindowRef window, const Rect *boundsRect, SInt32 value, SInt32 minimum, SInt32 maximum, Boolean indeterminate, ControlRef *outControl)
+- proto: OSStatus CreateRelevanceBarControl(WindowRef window, const Rect *boundsRect, SInt32 value, SInt32 minimum, SInt32 maximum, ControlRef *outControl)
+- proto: OSStatus CreateLittleArrowsControl(WindowRef window, const Rect *boundsRect, SInt32 value, SInt32 minimum, SInt32 maximum, SInt32 increment, ControlRef *outControl)
+- proto: OSStatus CreateChasingArrowsControl(WindowRef window, const Rect *boundsRect, ControlRef *outControl)
+- proto: OSStatus CreateTabsControl(WindowRef window, const Rect *boundsRect, ControlTabSize size, ControlTabDirection direction, UInt16 numTabs, const ControlTabEntry *tabArray, ControlRef *outControl)
+- proto: OSStatus CreateSeparatorControl(WindowRef window, const Rect *boundsRect, ControlRef *outControl)
+- proto: OSStatus CreateGroupBoxControl(WindowRef window, const Rect *boundsRect, CFStringRef title, Boolean primary, ControlRef *outControl)
+- proto: OSStatus CreateCheckGroupBoxControl(WindowRef window, const Rect *boundsRect, CFStringRef title, SInt32 initialValue, Boolean primary, Boolean autoToggle, ControlRef *outControl)
+- proto: OSStatus CreatePopupGroupBoxControl(WindowRef window, const Rect *boundsRect, CFStringRef title, Boolean primary, SInt16 menuID, Boolean variableWidth, SInt16 titleWidth, SInt16 titleJustification, Style titleStyle, ControlRef *outControl)
+- proto: OSStatus CreateImageWellControl(WindowRef window, const Rect *boundsRect, const ControlButtonContentInfo *info, ControlRef *outControl)
+- proto: OSStatus CreatePopupArrowControl(WindowRef window, const Rect *boundsRect, ControlPopupArrowOrientation orientation, ControlPopupArrowSize size, ControlRef *outControl)
+- proto: OSStatus CreatePlacardControl(WindowRef window, const Rect *boundsRect, ControlRef *outControl)
+- proto: OSStatus CreateClockControl(WindowRef window, const Rect *boundsRect, ControlClockType clockType, ControlClockFlags clockFlags, ControlRef *outControl)
+- proto: OSStatus CreateUserPaneControl(WindowRef window, const Rect *boundsRect, UInt32 features, ControlRef *outControl)
+- proto: OSStatus CreateEditTextControl(WindowRef window, const Rect *boundsRect, CFStringRef text, Boolean isPassword, Boolean useInlineInput, const ControlFontStyleRec *style, ControlRef *outControl)
+- proto: OSStatus CreateEditUnicodeTextControl(WindowRef window, const Rect *boundsRect, CFStringRef text, Boolean isPassword, const ControlFontStyleRec *style, ControlRef *outControl)
+- proto: OSStatus CreateStaticTextControl(WindowRef window, const Rect *boundsRect, CFStringRef text, const ControlFontStyleRec *style, ControlRef *outControl)
+- proto: OSStatus CreatePictureControl(WindowRef window, const Rect *boundsRect, const ControlButtonContentInfo *content, Boolean dontTrack, ControlRef *outControl)
+- proto: OSStatus CreateIconControl(WindowRef inWindow, const Rect *inBoundsRect, const ControlButtonContentInfo *inIconContent, Boolean inDontTrack, ControlRef *outControl)
+- proto: OSStatus CreateWindowHeaderControl(WindowRef window, const Rect *boundsRect, Boolean isListHeader, ControlRef *outControl)
+- proto: OSStatus CreateListBoxControl(WindowRef window, const Rect *boundsRect, Boolean autoSize, SInt16 numRows, SInt16 numColumns, Boolean horizScroll, Boolean vertScroll, SInt16 cellHeight, SInt16 cellWidth, Boolean hasGrowSpace, const ListDefSpec *listDef, ControlRef *outControl)
+- proto: OSStatus CreatePushButtonControl(WindowRef window, const Rect *boundsRect, CFStringRef title, ControlRef *outControl)
+- proto: OSStatus CreatePushButtonWithIconControl(WindowRef window, const Rect *boundsRect, CFStringRef title, ControlButtonContentInfo *icon, ControlPushButtonIconAlignment iconAlignment, ControlRef *outControl)
+- proto: OSStatus CreateRadioButtonControl(WindowRef window, const Rect *boundsRect, CFStringRef title, SInt32 initialValue, Boolean autoToggle, ControlRef *outControl)
+- proto: OSStatus CreateCheckBoxControl(WindowRef window, const Rect *boundsRect, CFStringRef title, SInt32 initialValue, Boolean autoToggle, ControlRef *outControl)
+- proto: OSStatus CreateScrollBarControl(WindowRef window, const Rect *boundsRect, SInt32 value, SInt32 minimum, SInt32 maximum, SInt32 viewSize, Boolean liveTracking, ControlActionUPP liveTrackingProc, ControlRef *outControl)
+- proto: OSStatus CreatePopupButtonControl(WindowRef window, const Rect *boundsRect, CFStringRef title, SInt16 menuID, Boolean variableWidth, SInt16 titleWidth, SInt16 titleJustification, Style titleStyle, ControlRef *outControl)
+- proto: OSStatus CreateRadioGroupControl(WindowRef window, const Rect *boundsRect, ControlRef *outControl)
+- proto: OSStatus CreateScrollingTextBoxControl(WindowRef window, const Rect *boundsRect, SInt16 contentResID, Boolean autoScroll, UInt32 delayBeforeAutoScroll, UInt32 delayBetweenAutoScroll, UInt16 autoScrollAmount, ControlRef *outControl)
+- proto: OSStatus CreateDisclosureButtonControl(WindowRef inWindow, const Rect *inBoundsRect, SInt32 inValue, Boolean inAutoToggles, ControlRef *outControl)
+- proto: OSStatus CreateRoundButtonControl(WindowRef inWindow, const Rect *inBoundsRect, ControlRoundButtonSize inSize, ControlButtonContentInfo *inContent, ControlRef *outControl)

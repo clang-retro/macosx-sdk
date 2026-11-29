@@ -160,9 +160,7 @@ enum {
     kSetFrontProcessFrontWindowOnly = 1 << 0,
 };
 
-enum {
-    kProcessDictionaryIncludeAllInformationMask = (long)0xFFFFFFFF,
-};
+#define kProcessDictionaryIncludeAllInformationMask 0xFFFFFFFFU
 
 extern OSErr LaunchApplication(LaunchPBPtr LaunchParams) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 

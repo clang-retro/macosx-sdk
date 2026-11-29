@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- include: CoreFoundation/CoreFoundation.h
+- typedef: {name: PasteboardRef, type: struct OpaquePasteboardRef *}
+- typedef: {name: PasteboardItemID, type: void *}
+- typedef: {name: PasteboardSyncFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kPasteboardModified, value: 1 << 0}
+    - {name: kPasteboardClientIsOwner, value: 1 << 1}
+- typedef: {name: PasteboardFlavorFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kPasteboardFlavorNoFlags, value: 0}
+    - {name: kPasteboardFlavorSenderOnly, value: 1 << 0}
+    - {name: kPasteboardFlavorSenderTranslated, value: 1 << 1}
+    - {name: kPasteboardFlavorNotSaved, value: 1 << 2}
+    - {name: kPasteboardFlavorRequestOnly, value: 1 << 3}
+    - {name: kPasteboardFlavorSystemTranslated, value: 1 << 8}
+    - {name: kPasteboardFlavorPromised, value: 1 << 9}
+- typedef: {name: PasteboardStandardLocation, type: OSType}
+- enum:
+    values:
+    - {name: kPasteboardStandardLocationTrash, value: "'trsh'"}
+    - {name: kPasteboardStandardLocationUnknown, value: "'unkn'"}
+- define: {name: kPasteboardClipboard, value: "CFSTR(\"com.apple.pasteboard.clipboard\")"}
+- define: {name: kPasteboardFind, value: "CFSTR(\"com.apple.pasteboard.find\")"}
+- define: {name: kPasteboardUniqueName, value: "((CFStringRef)NULL)"}
+- define: {name: kPasteboardResolveAllPromises, value: "((PasteboardRef)NULL)"}
+- proto: CFTypeID PasteboardGetTypeID(void)
+- proto: OSStatus PasteboardCreate(CFStringRef inName, PasteboardRef *outPasteboard)
+- proto: PasteboardSyncFlags PasteboardSynchronize(PasteboardRef inPasteboard)
+- proto: OSStatus PasteboardClear(PasteboardRef inPasteboard)
+- proto: OSStatus PasteboardCopyName(PasteboardRef inPasteboard, CFStringRef *outName)
+- proto: OSStatus PasteboardGetItemCount(PasteboardRef inPasteboard, ItemCount *outItemCount)
+- proto: OSStatus PasteboardGetItemIdentifier(PasteboardRef inPasteboard, CFIndex inIndex, PasteboardItemID *outItem)
+- proto: OSStatus PasteboardCopyItemFlavors(PasteboardRef inPasteboard, PasteboardItemID inItem, CFArrayRef *outFlavorTypes)
+- proto: OSStatus PasteboardGetItemFlavorFlags(PasteboardRef inPasteboard, PasteboardItemID inItem, CFStringRef inFlavorType, PasteboardFlavorFlags *outFlags)
+- proto: OSStatus PasteboardCopyItemFlavorData(PasteboardRef inPasteboard, PasteboardItemID inItem, CFStringRef inFlavorType, CFDataRef *outData)
+- proto: OSStatus PasteboardPutItemFlavor(PasteboardRef inPasteboard, PasteboardItemID inItem, CFStringRef inFlavorType, CFDataRef inData, PasteboardFlavorFlags inFlags)
+- proto: OSStatus PasteboardCopyPasteLocation(PasteboardRef inPasteboard, CFURLRef *outPasteLocation)
+- proto: OSStatus PasteboardSetPasteLocation(PasteboardRef inPasteboard, CFURLRef inPasteLocation)
+- callback: OSStatus PasteboardPromiseKeeperProcPtr(PasteboardRef pasteboard, PasteboardItemID item, CFStringRef flavorType, void *context)
+- proto: OSStatus PasteboardSetPromiseKeeper(PasteboardRef inPasteboard, PasteboardPromiseKeeperProcPtr inPromiseKeeper, void *inContext)
+- proto: OSStatus PasteboardResolvePromises(PasteboardRef inPasteboard)
