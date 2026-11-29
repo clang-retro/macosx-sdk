@@ -606,9 +606,17 @@ of the link.
 | `vDSP.h` | The signal processing functions: Fourier transforms, convolution, and vector and matrix arithmetic. The names with the `vDSP_` prefix are in 10.4 and later. The names without the prefix are in 10.0 and later. |
 | `vForce.h` | The array math functions (`vvsinf` and the others) of 10.4 and later. |
 | `clapack.h` | The LAPACK functions (`dgesv_` and the others) of 10.2 and later. Each function takes its arguments by address. A matrix is in column-major order. The header uses the type names `__CLPK_integer`, `__CLPK_real` and the others. |
+| `vfp.h` | vMathLib: the libm functions (`vsinf`, `vpowf` and the others) on vectors of four floats. |
+| `vBasicOps.h` | Integer arithmetic on vectors: division and multiplication of each element, and 64 bit and 128 bit add, subtract, shift and rotate. |
+| `vBigNum.h` | Arithmetic on integers of 128 to 1024 bits (`vU256`, `vS512` and the others). |
+| `vectorOps.h` | Matrix products of 4x4 to 32x32 matrices, and the BLAS on arrays of vectors (`vSdot`, `vSgemm` and the others). |
 
 Each function has the availability of the first release that exports
-it.
+it. The functions of `vfp.h`, `vBasicOps.h` and `vBigNum.h`, and the
+vector functions of `vectorOps.h`, are declared only when the compiler
+has AltiVec (`-maltivec`) or SSE2. `vectorOps.h` does not declare
+`vec_sdot`, because the `vec_` names belong to the AltiVec compiler
+interface.
 
 Before 10.5, an umbrella framework names the libraries that it
 re-exports with LC_SUB_UMBRELLA and LC_SUB_LIBRARY. The linker does not
