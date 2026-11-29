@@ -9,7 +9,8 @@
  * pasteboard, drag and drop, input methods, fonts, the controls and
  * their cells, the text system, the table, outline and browser views,
  * the standard panels, printing, paths and shadows, the workspace,
- * sounds, the status bar, documents, toolbars and the Cocoa bindings.
+ * sounds, the status bar, documents, toolbars, the Cocoa bindings,
+ * OpenGL views, the image representations and animations.
  */
 #import <Foundation/Foundation.h>
 #import <ApplicationServices/ApplicationServices.h>
@@ -144,3 +145,12 @@
 #import <AppKit/NSUserDefaultsController.h>
 #import <AppKit/NSDictionaryController.h>
 #import <AppKit/NSNib.h>
+#import <AppKit/NSOpenGL.h>
+#import <AppKit/NSOpenGLView.h>
+#import <AppKit/NSCachedImageRep.h>
+#import <AppKit/NSCustomImageRep.h>
+#import <AppKit/NSEPSImageRep.h>
+#import <AppKit/NSPDFImageRep.h>
+#import <AppKit/NSPICTImageRep.h>
+#import <AppKit/NSCIImageRep.h>
+#import <AppKit/NSAnimation.h>
