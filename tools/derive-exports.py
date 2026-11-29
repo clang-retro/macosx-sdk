@@ -20,6 +20,7 @@ Usage:
 """
 
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -49,12 +50,42 @@ def base_name(sym):
     return sym.split("$", 1)[0] if not sym.startswith("$") else sym
 
 
+def library_key(install_name):
+    """Return the name of the framework or library of INSTALL_NAME, without versions.
+
+    "/System/Library/Frameworks/ApplicationServices.framework/Versions/A/
+    Frameworks/AE.framework/Versions/A/AE" gives "AE.framework", and
+    "/usr/lib/libcurl.3.dylib" gives "libcurl".
+    """
+    m = re.search(r"([^/]+\.framework)/(Versions/[^/]+/)?[^/]+$", install_name)
+    if m:
+        return m.group(1)
+    return re.sub(r"(\.[0-9A-Z]+)*\.dylib$", "", os.path.basename(install_name))
+
+
+def counterpart(name, other):
+    """Return the library of OTHER for the library NAME of the base file.
+
+    That is the library with the same install name. When OTHER has no such
+    library, it is the library with the same framework or library name:
+    a framework that moved to another umbrella (AE and LaunchServices
+    moved from ApplicationServices to CoreServices in 10.5), or a
+    library with a new version in its name (libcurl.3 became libcurl.4).
+    """
+    if name in other:
+        return other[name]
+    key = library_key(name)
+    hits = [o for n, o in other.items() if library_key(n) == key]
+    return hits[0] if len(hits) == 1 else None
+
+
 def intersect(base_path, other_path, out_path):
     """Write the libraries of BASE that OTHER has, with the symbols of both."""
     base, other = exports.read(base_path), exports.read(other_path)
     out = {}
+    kept = {name for name in base if counterpart(name, other) is not None}
     for name, b in base.items():
-        o = other.get(name)
+        o = counterpart(name, other)
         if o is None:
             continue
         lib = exports.Library(name)
@@ -66,8 +97,8 @@ def intersect(base_path, other_path, out_path):
         lib.sub_umbrellas = list(b.sub_umbrellas)
         lib.sub_libraries = list(b.sub_libraries)
         lib.clients = list(b.clients)
-        lib.reexports = [r for r in b.reexports if r in other]
-        lib.reexport_commands = [r for r in b.reexport_commands if r in other]
+        lib.reexports = [r for r in b.reexports if r in kept]
+        lib.reexport_commands = [r for r in b.reexport_commands if r in kept]
         bases = {base_name(s) for s in b.symbols}
         for s, kind in o.symbols.items():
             if s in b.symbols or ("$" in s[1:] and base_name(s) in bases and s.endswith("$UNIX2003")):

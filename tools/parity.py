@@ -19,6 +19,7 @@ script does not need a built sysroot or the stub libraries.
 """
 
 import argparse
+import glob
 import os
 import re
 import shutil
@@ -41,28 +42,29 @@ USR_LIB_HEADERS = {
     "libbz2": ["bzlib.h"],
     "libiconv": ["iconv.h"],
     "libcharset": ["libcharset.h"],
-    "libxml2": ["libxml/parser.h", "libxml/tree.h", "libxml/xpath.h",
-                "libxml/xmlreader.h", "libxml/xmlwriter.h", "libxml/HTMLparser.h"],
-    "libxslt": ["libxslt/xslt.h", "libxslt/transform.h", "libxslt/xsltutils.h"],
-    "libexslt": ["libexslt/exslt.h"],
-    "libcrypto": ["openssl/evp.h", "openssl/rsa.h", "openssl/bn.h", "openssl/x509.h"],
-    "libssl": ["openssl/ssl.h"],
-    "libcurl": ["curl/curl.h", "curl/easy.h", "curl/multi.h"],
+    "libxml2": ["libxml2/libxml/*"],
+    "libxslt": ["libxslt/*"],
+    "libexslt": ["libexslt/*"],
+    "libcrypto": ["openssl/*"],
+    "libssl": ["openssl/*"],
+    "libcurl": ["curl/*"],
     "libncurses": ["ncurses.h", "term.h"],
     "libform": ["form.h"],
     "libmenu": ["menu.h"],
     "libpanel": ["panel.h"],
     "libedit": ["histedit.h", "readline/readline.h", "readline/history.h"],
-    "libpam": ["pam/pam_appl.h", "pam/pam_modules.h"],
+    "libpam": ["pam/pam_appl.h", "pam/pam_modules.h", "pam/pam_misc.h", "pam/pam_client.h"],
     "libpcap": ["pcap.h"],
     "libsqlite3": ["sqlite3.h"],
     "libsasl2": ["sasl/sasl.h"],
-    "libtidy": ["tidy/tidy.h"],
-    "libiodbc": ["sql.h", "sqlext.h"],
-    "libiodbcinst": ["odbcinst.h"],
-    "libcups": ["cups/cups.h", "cups/ppd.h", "cups/http.h", "cups/ipp.h"],
-    "libcupsimage": ["cups/raster.h", "cups/image.h"],
+    "libtidy": ["tidy/tidy.h", "tidy/buffio.h"],
+    "libiodbc": ["sql.h", "sqlext.h", "iodbcext.h"],
+    "libiodbcinst": ["iodbcinst.h"],
+    "libcups": ["cups/cups.h", "cups/ppd.h", "cups/http.h", "cups/ipp.h",
+                "cups/language.h", "cups/md5.h"],
+    "libcupsimage": ["cups/raster.h"],
     "libbsm": ["bsm/libbsm.h"],
+    "libpcap": ["pcap.h", "pcap-namedb.h"],
     "libresolv": ["resolv.h", "arpa/nameser.h"],
     "libipsec": ["netinet6/ipsec.h"],
     "libtcl8": ["tcl.h"],
@@ -99,6 +101,25 @@ UMBRELLAS = {
     "DirectoryService": ["DirectoryService.h"],
     "JavaVM": ["jni.h"],
 }
+
+
+def lib_includes(name):
+    """Return the headers of the /usr/lib library NAME that exist in include/.
+
+    An entry "DIR/*" stands for every header in include/DIR. libxml2's
+    headers are in include/libxml2/libxml and are included as <libxml/...>.
+    """
+    inc = os.path.join(HERE, "include")
+    out = []
+    for h in USR_LIB_HEADERS.get(name, []):
+        if h.endswith("/*"):
+            folder = h[:-2]
+            for f in sorted(glob.glob(os.path.join(inc, folder, "*.h"))):
+                rel = os.path.relpath(f, inc)
+                out.append(rel[len("libxml2/"):] if rel.startswith("libxml2/") else rel)
+        elif os.path.exists(os.path.join(inc, h)):
+            out.append(h)
+    return out
 
 
 def framework_of(install_name):
@@ -169,7 +190,8 @@ def declared(clang, root, includes, release, arch):
         return set(), set(), False
     triple = "%s-apple-macosx%s" % ("powerpc" if arch == "ppc" else arch, release)
     text = "".join("#import <%s>\n" % h for h in includes)
-    p = subprocess.run([clang, "--target=" + triple, "-isysroot", root, "-E", "-P",
+    p = subprocess.run([clang, "--target=" + triple, "-isysroot", root,
+                        "-isystem", os.path.join(root, "usr", "include", "libxml2"), "-E", "-P",
                         "-x", "objective-c", "-w", "-ferror-limit=0", "-"],
                        input=text, capture_output=True, text=True)
     out = p.stdout
@@ -226,8 +248,7 @@ def main():
             if kind == "framework":
                 includes = headers_of(os.path.join(fwroot, name + ".framework"), name)
             else:
-                includes = [h for h in USR_LIB_HEADERS.get(name, [])
-                            if os.path.exists(os.path.join(HERE, "include", h))]
+                includes = lib_includes(name)
             idents, iclasses, ok = declared(args.clang, tmp, includes, args.release, args.arch)
             if kind == "lib" and name == "libSystem":
                 # The C library has no umbrella header: read every header.

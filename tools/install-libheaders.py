@@ -1,0 +1,339 @@
+#!/usr/bin/env python3
+"""Install the headers of the /usr/lib libraries from their Darwin projects.
+
+Usage: install-libheaders.py SRC SYSROOT OUT [LIBRARY...]
+
+SRC holds the Darwin projects of headers/sources (tools/fetch-sources.sh).
+SYSROOT is a sysroot of this SDK for Mac OS X 10.4 (build-sysroot.sh),
+which the configure scripts of some libraries need. OUT is the include
+folder to write, normally include/ of this repository.
+
+For each library, the script does what the Makefile of its Darwin
+project does before the build: it unpacks the source archive and applies
+the patches of the project (AEP_Patches). When the library makes some
+of its headers with its configure script, the script runs configure for
+PowerPC Mac OS X 10.4 with clang. Then it copies the public headers into
+OUT.
+
+The configure scripts need clang (CLANG, default: clang) and ld64 for
+PowerPC (powerpc-apple-darwin8-ld on PATH).
+"""
+
+import glob
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+
+CLANG = os.environ.get("CLANG", "clang")
+HOST = "powerpc-apple-darwin8"
+
+
+def unpack(src, tag, archive, work):
+    """Unpack ARCHIVE of the project TAG into WORK and return the source folder."""
+    proj = os.path.join(src, tag)
+    with tarfile.open(os.path.join(proj, archive)) as t:
+        t.extractall(work, filter="fully_trusted")
+        top = t.getnames()[0].split("/")[0]
+    return os.path.join(work, top)
+
+
+def aep_patches(src, tag):
+    """Return the patches that the Makefile of the project TAG applies (AEP_Patches)."""
+    with open(os.path.join(src, tag, "Makefile")) as f:
+        text = f.read().replace("\\\n", " ")
+    m = re.search(r"^AEP_Patches\s*=([^#\n]*)", text, re.M)
+    return m.group(1).split() if m else []
+
+
+def patch(src, tag, tree, names=None):
+    """Apply the patches NAMES (default: AEP_Patches) of the project TAG to TREE.
+
+    Most Makefiles of the Darwin projects do not stop when a hunk of a
+    patch fails, and some patches have hunks that fail. This function
+    does the same: it applies the hunks that apply.
+    """
+    for name in names if names is not None else aep_patches(src, tag):
+        with open(os.path.join(src, tag, "patches", name)) as f:
+            subprocess.run(["patch", "-s", "-f", "-p0", "--no-backup-if-mismatch", "-d", tree],
+                           stdin=f, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def configure(tree, sysroot, *flags, script="./configure", out=None):
+    """Run the configure script of TREE for PowerPC Mac OS X 10.4.
+
+    The headers that the script installed before (in OUT) are on the
+    include path, so that configure finds the libraries that it needs.
+    """
+    cc = "%s --target=%s -isysroot %s -mmacosx-version-min=10.4" % (CLANG, HOST, sysroot)
+    if out:
+        cc += " -I" + out
+    env = dict(os.environ, CC=cc, CPP=cc + " -E", CFLAGS="-O2", LDFLAGS="")
+    subprocess.run([script, "--host=" + HOST, "--build=x86_64-pc-linux-gnu",
+                    "--prefix=/usr"] + list(flags), cwd=tree, env=env, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def subst(source, dest, values):
+    """Write SOURCE to DEST with each @NAME@ replaced by VALUES[NAME], as configure does."""
+    with open(source) as f:
+        text = f.read()
+    text = re.sub(r"@([A-Z_]+)@", lambda m: values[m.group(1)], text)
+    with open(dest, "w") as f:
+        f.write(text)
+
+
+def install(tree, out, pairs):
+    """Copy each (destination, source) of PAIRS from TREE into OUT."""
+    n = 0
+    for dest, source in pairs:
+        target = os.path.join(out, dest)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        shutil.copyfile(os.path.join(tree, source), target)
+        n += 1
+    return n
+
+
+def headers_in(tree, folder, dest, exclude=()):
+    """Return (destination, source) pairs for the headers in FOLDER of TREE."""
+    out = []
+    for path in sorted(glob.glob(os.path.join(tree, folder, "*.h"))):
+        name = os.path.basename(path)
+        if name not in exclude:
+            out.append((os.path.join(dest, name), os.path.join(folder, name)))
+    return out
+
+
+def makefile_list(tree, makefile, var):
+    """Return the words of the variable VAR in the Makefile.am at TREE/MAKEFILE."""
+    with open(os.path.join(tree, makefile)) as f:
+        text = f.read().replace("\\\n", " ")
+    m = re.search(r"^%s\s*=(.*)$" % re.escape(var), text, re.M)
+    return m.group(1).split() if m else []
+
+
+# Each recipe takes (src, sysroot, work, out) and returns the number of
+# headers that it installed.
+
+def zlib(src, sysroot, work, out):
+    """zlib 1.2.3: zlib.h and zconf.h (zconf.in.h after Apple's patch)."""
+    tree = unpack(src, "zlib-18", "zlib-1.2.3.tar.bz2", work)
+    patch(src, "zlib-18", tree, ["zconf.in.h.diff", "zlib.h.diff"])
+    return install(tree, out, [("zlib.h", "zlib.h"), ("zconf.h", "zconf.in.h")])
+
+
+def libxml2(src, sysroot, work, out):
+    """libxml2 2.6.16: libxml2/libxml/*.h (xmlversion.h from configure)."""
+    tag = "libxml2-16"
+    tree = unpack(src, tag, "libxml2-2.6.16.tar.bz2", work)
+    patch(src, tag, tree, [p for p in aep_patches(src, tag) if p != "xmlversion.h.diff"])
+    configure(tree, sysroot, "--enable-static=no", "--with-python=no", out=out)
+    names = makefile_list(tree, "include/libxml/Makefile.am", "xmlinc_HEADERS")
+    names += makefile_list(tree, "include/libxml/Makefile.am", "nodist_xmlinc_HEADERS")
+    names = sorted(set(names) | {"xmlversion.h"})
+    return install(tree, out, [("libxml2/libxml/" + n, "include/libxml/" + n) for n in names])
+
+
+def bzip2(src, sysroot, work, out):
+    """bzip2: bzlib.h."""
+    tag = "bzip2-16"
+    tree = unpack(src, tag, "bzip2-1.0.4.tar.gz", work)
+    return install(tree, out, [("bzlib.h", "bzlib.h")])
+
+
+def libiconv(src, sysroot, work, out):
+    """libiconv 1.9: iconv.h, libcharset.h and localcharset.h (from configure)."""
+    tree = os.path.join(work, "libiconv")
+    shutil.copytree(os.path.join(src, "libiconv-13.2", "libiconv"), tree, symlinks=True)
+    configure(tree, sysroot, "--disable-static", "--enable-extra-encodings", out=out)
+    return install(tree, out, [("iconv.h", "include/iconv.h"),
+                               ("libcharset.h", "libcharset/include/libcharset.h.in"),
+                               ("localcharset.h", "libcharset/include/localcharset.h.in")])
+
+
+def libxslt(src, sysroot, work, out):
+    """libxslt 1.1.12: libxslt/*.h and libexslt/*.h (the config headers from configure)."""
+    tag = "libxslt-8.4.3"
+    tree = unpack(src, tag, "libxslt-1.1.12.tar.bz2", work)
+    patch(src, tag, tree)
+    # The configure script needs xml2-config of an installed libxml2.
+    # The config headers take only these values of it.
+    values = {"VERSION": "1.1.12", "LIBXSLT_VERSION_NUMBER": "10112",
+              "LIBEXSLT_VERSION_NUMBER": "810", "LIBXSLT_VERSION_EXTRA": "",
+              "LIBEXSLT_VERSION_EXTRA": "", "WITH_DEBUGGER": "1", "WITH_MEM_DEBUG": "0",
+              "WITH_TRIO": "0", "WITH_XSLT_DEBUG": "1", "WITH_CRYPTO": "0"}
+    for name in ("libxslt/xsltconfig.h", "libexslt/exsltconfig.h"):
+        subst(os.path.join(tree, name + ".in"), os.path.join(tree, name), values)
+    pairs = []
+    for folder, var in (("libxslt", "xsltinc_HEADERS"), ("libexslt", "exsltinc_HEADERS")):
+        names = makefile_list(tree, folder + "/Makefile.am", var)
+        names += makefile_list(tree, folder + "/Makefile.am", "nodist_" + var)
+        for n in sorted(set(n for n in names if n.endswith(".h"))):
+            pairs.append((folder + "/" + n, folder + "/" + n))
+    return install(tree, out, pairs)
+
+
+def openssl(src, sysroot, work, out):
+    """OpenSSL 0.9.7i: openssl/*.h (opensslconf.h from Configure darwin-ppc-cc)."""
+    tag = "OpenSSL-26.2"
+    tree = unpack(src, tag, "openssl-0.9.7i.tar.gz", work)
+    patch(src, tag, tree)
+    subprocess.run(["perl", "./Configure", "darwin-ppc-cc", "no-idea", "no-asm",
+                    "--prefix=/usr"], cwd=tree, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    inc = os.path.join(tree, "include", "openssl")
+    pairs = []
+    for name in sorted(os.listdir(inc)):
+        # The files of include/openssl are links to the headers in crypto/
+        # and ssl/. Apple's Makefile removes the link dh.h after the
+        # unpack, and the build makes it again.
+        if name.endswith(".h"):
+            real = os.path.relpath(os.path.realpath(os.path.join(inc, name)), tree)
+            pairs.append(("openssl/" + name, real))
+    return install(tree, out, pairs)
+
+
+def curl(src, sysroot, work, out):
+    """curl 7.13.1: curl/*.h."""
+    tag = "curl-28.0.3"
+    tree = unpack(src, tag, "curl-7.13.1.tar.bz2", work)
+    patch(src, tag, tree)
+    names = makefile_list(tree, "include/curl/Makefile.am", "pkginclude_HEADERS")
+    return install(tree, out, [("curl/" + n, "include/curl/" + n) for n in names])
+
+
+def ncurses(src, sysroot, work, out):
+    """ncurses 5.4 with wide characters: curses.h, term.h, form.h and the others."""
+    tag = "ncurses-15"
+    tree = unpack(src, tag, "ncurses-5.4.tar.gz", work)
+    patch(src, tag, tree)
+    configure(tree, sysroot, "--with-shared", "--without-debug", "--enable-termcap",
+              "--without-cxx-binding", "--without-cxx", "--enable-widec",
+              "--with-abi-version=5.4", "--without-ada", out=out)
+    subprocess.run(["make", "-C", "include"], cwd=tree, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    pairs = [(n, "include/" + n) for n in
+             ("curses.h", "ncurses_dll.h", "term.h", "termcap.h", "unctrl.h")]
+    pairs += [("ncurses.h", "include/curses.h")]
+    pairs += [("eti.h", "menu/eti.h"), ("form.h", "form/form.h"), ("menu.h", "menu/menu.h"),
+              ("panel.h", "panel/panel.h")]
+    return install(tree, out, pairs)
+
+
+def libedit(src, sysroot, work, out):
+    """libedit 2.6.9: histedit.h and the readline/ headers."""
+    tag = "libedit-5.1"
+    tree = unpack(src, tag, "libedit-2.6.9.tar.gz", work)
+    patch(src, tag, tree)
+    return install(tree, out, [("histedit.h", "histedit.h"),
+                               ("readline/readline.h", "readline/readline.h"),
+                               ("readline/history.h", "readline/readline.h")])
+
+
+def libpcap(src, sysroot, work, out):
+    """libpcap 0.9.4: pcap.h, pcap-bpf.h and pcap-namedb.h."""
+    tag = "libpcap-16"
+    tree = unpack(src, tag, "libpcap-0.9.4.tar.gz", work)
+    return install(tree, out, [(n, n) for n in ("pcap.h", "pcap-bpf.h", "pcap-namedb.h")])
+
+
+def pam(src, sysroot, work, out):
+    """Linux-PAM: the pam/ headers that Apple's Makefile installs."""
+    tree = os.path.join(src, "pam-14", "pam")
+    names = [("_pam_aconf.h", "_pam_aconf.h"),
+             ("pam_client.h", "libpamc/include/pam/pam_client.h"),
+             ("pam_misc.h", "libpam_misc/include/pam/pam_misc.h")]
+    names += [(n, "libpam/include/pam/" + n) for n in
+              ("_pam_compat.h", "_pam_macros.h", "_pam_types.h", "pam_appl.h",
+               "pam_mod_misc.h", "pam_modules.h")]
+    return install(tree, out, [("pam/" + d, s) for d, s in names])
+
+
+def tidy(src, sysroot, work, out):
+    """HTML Tidy: tidy/*.h (HFILES of build/gmake/Makefile)."""
+    tree = os.path.join(src, "tidy-14", "tidy")
+    return install(tree, out, [("tidy/" + n, "include/" + n) for n in
+                               ("platform.h", "tidy.h", "tidyenum.h", "buffio.h")])
+
+
+def iodbc(src, sysroot, work, out):
+    """iODBC: the ODBC headers (include_HEADERS of include/Makefile.am)."""
+    tree = os.path.join(src, "iodbc-28", "iodbc")
+    names = makefile_list(tree, "include/Makefile.am", "include_HEADERS")
+    return install(tree, out, [(n, "include/" + n) for n in names])
+
+
+def cups(src, sysroot, work, out):
+    """CUPS 1.1: cups/*.h (HEADERS of cups/Makefile, and raster.h of filter/).
+
+    The Makefile of filter/ also installs image.h, but that header
+    includes the config.h of the build, so it is not installed here.
+    """
+    tree = os.path.join(src, "cups-86")
+    names = makefile_list(tree, "cups/Makefile", "HEADERS")
+    pairs = [("cups/" + n, "cups/" + n) for n in names]
+    pairs += [("cups/raster.h", "filter/raster.h")]
+    return install(tree, out, pairs)
+
+
+def bsm(src, sysroot, work, out):
+    """BSM audit library: bsm/libbsm.h and bsm/audit_uevents.h (LIB_HDRS)."""
+    tree = os.path.join(src, "bsm-2.11", "bsm", "lib")
+    return install(tree, out, [("bsm/" + n, n) for n in ("libbsm.h", "audit_uevents.h")])
+
+
+def sqlite(src, sysroot, work, out):
+    """SQLite 3.1.3: sqlite3.h, made from src/sqlite.h.in as its Makefile does."""
+    tree = os.path.join(src, "version-3.1.3")
+    with open(os.path.join(tree, "VERSION")) as f:
+        version = f.read().strip()
+    number = "%d%03d%03d" % tuple(int(x) for x in version.split("."))
+    with open(os.path.join(tree, "src", "sqlite.h.in")) as f:
+        text = f.read().replace("--VERS--", version).replace("--VERSION-NUMBER--", number)
+    with open(os.path.join(out, "sqlite3.h"), "w") as f:
+        f.write(text)
+    return 1
+
+
+RECIPES = {
+    "bsm": bsm,
+    "bzip2": bzip2,
+    "cups": cups,
+    "iodbc": iodbc,
+    "pam": pam,
+    "sqlite": sqlite,
+    "tidy": tidy,
+    "curl": curl,
+    "libedit": libedit,
+    "libiconv": libiconv,
+    "libpcap": libpcap,
+    "libxml2": libxml2,
+    "libxslt": libxslt,
+    "ncurses": ncurses,
+    "openssl": openssl,
+    "zlib": zlib,
+}
+
+# The order of the recipes: a library comes after the libraries whose
+# headers its configure script looks for.
+ORDER = ["zlib", "bzip2", "libiconv", "libxml2", "libxslt", "openssl", "curl",
+         "ncurses", "libedit", "libpcap", "pam", "tidy", "iodbc", "cups", "bsm", "sqlite"]
+
+
+def main():
+    """Run the recipes that the command line names (default: all)."""
+    if len(sys.argv) < 4:
+        sys.exit(__doc__)
+    src, sysroot, out = (os.path.abspath(a) for a in sys.argv[1:4])
+    names = sys.argv[4:] or ORDER
+    for name in names:
+        with tempfile.TemporaryDirectory() as work:
+            n = RECIPES[name](src, sysroot, work, out)
+        print("%s: %d headers" % (name, n))
+
+
+if __name__ == "__main__":
+    main()

@@ -37,3 +37,21 @@ libsecurity_mds libsecurity_mds-14
 libsecurity_asn1 libsecurity_asn1-9
 CFNetwork CFNetwork-129.20
 DirectoryService DirectoryService-353.6
+zlib zlib-18
+bzip2 bzip2-16
+libiconv libiconv-13.2
+libxml2 libxml2-16
+libxslt libxslt-8.4.3
+OpenSSL OpenSSL-26.2
+curl curl-28.0.3
+ncurses ncurses-15
+libedit libedit-5.1
+libpcap libpcap-16
+pam pam-14
+tidy tidy-14
+iodbc iodbc-28
+cups cups-86
+bsm bsm-2.11
+# A third column gives the git repository when it is not in
+# apple-oss-distributions. SQLite is the public domain source of sqlite.org.
+sqlite version-3.1.3 https://github.com/sqlite/sqlite

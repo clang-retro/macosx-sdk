@@ -173,15 +173,25 @@ def make_links(links_path, sysroot):
 
     A link is made only when its target exists, so that links to
     libraries without a stub are left out.
+
+    On the system, the file of some libraries has another name than the
+    install name, and the install name is a link to the file (for
+    example libz.1.dylib -> libz.1.2.2.dylib). The stub has the install
+    name, so the script makes the reverse link (libz.1.2.2.dylib ->
+    libz.1.dylib). Then the other links to the file (libz.dylib) work.
     """
     with open(links_path) as f:
-        for line in f:
-            rel, _, target = line.rstrip("\n").partition(" -> ")
-            path = os.path.join(sysroot, rel)
-            if os.path.lexists(path):
-                continue
-            os.makedirs(os.path.dirname(path), exist_ok=True)
-            os.symlink(target, path)
+        rows = [line.rstrip("\n").partition(" -> ") for line in f]
+    for rel, _, target in rows:
+        path = os.path.join(sysroot, rel)
+        if os.path.lexists(path):
+            if not os.path.islink(path) and "/" not in target:
+                real = os.path.join(os.path.dirname(path), target)
+                if not os.path.lexists(real):
+                    os.symlink(os.path.basename(rel), real)
+            continue
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        os.symlink(target, path)
     # Remove links whose targets do not exist, deepest first.
     for _ in range(4):
         for d, dirs, files in os.walk(sysroot):

@@ -107,6 +107,46 @@ includes `<CarbonCore/MacTypes.h>`.
 CarbonCore and CFNetwork. Include it, not the headers of a framework in
 CoreServices.
 
+## The headers of the /usr/lib libraries
+
+`tools/install-libheaders.py SRC SYSROOT include` installs the headers
+of the libraries in `/usr/lib` from the Darwin projects of Mac OS X
+10.4. For each library, it does the steps that the Makefile of the
+project does before the build: it unpacks the source archive and
+applies the patches of the project. Some libraries make headers with
+their configure scripts (`xmlversion.h`, `iconv.h`, `curses.h` and the
+other ncurses headers). For these, the script runs configure for
+PowerPC Mac OS X 10.4 with clang and the sysroot SYSROOT. Then it copies
+the public headers.
+
+| Library | Project | Headers |
+| --- | --- | --- |
+| zlib 1.2.3 | zlib-18 | `zlib.h`, `zconf.h` |
+| bzip2 | bzip2-16 | `bzlib.h` |
+| libiconv 1.9 | libiconv-13.2 | `iconv.h`, `libcharset.h`, `localcharset.h` |
+| libxml2 2.6.16 | libxml2-16 | `libxml2/libxml/` |
+| libxslt 1.1.12 | libxslt-8.4.3 | `libxslt/`, `libexslt/` |
+| OpenSSL 0.9.7i | OpenSSL-26.2 | `openssl/` |
+| curl 7.13.1 | curl-28.0.3 | `curl/` |
+| ncurses 5.4 | ncurses-15 | `curses.h`, `ncurses.h`, `term.h`, `form.h`, `menu.h`, `panel.h` and others |
+| libedit 2.6.9 | libedit-5.1 | `histedit.h`, `readline/` |
+| libpcap 0.9.4 | libpcap-16 | `pcap.h`, `pcap-bpf.h`, `pcap-namedb.h` |
+| Linux-PAM | pam-14 | `pam/` |
+| HTML Tidy | tidy-14 | `tidy/` |
+| iODBC | iodbc-28 | `sql.h`, `sqlext.h`, `iodbcinst.h` and others |
+| CUPS 1.1 | cups-86 | `cups/` |
+| BSM | bsm-2.11 | `bsm/` |
+| SQLite 3.1.3 | sqlite.org (public domain) | `sqlite3.h` |
+
+The libxslt configure script needs an installed libxml2, so the script
+makes `xsltconfig.h` and `exsltconfig.h` from their templates with the
+values of the release. The CUPS Makefile also installs `cups/image.h`,
+but that header includes the `config.h` of the build. Thus the SDK does
+not have it.
+
+CI runs the script after it builds the sysroots and compares the result
+with `include/`.
+
 ## Foundation
 
 The Foundation headers in `frameworks/Foundation.framework/Headers/`
