@@ -54,7 +54,8 @@ for release in "$@"; do
     10.0|10.1) ;;
     *) build "$arch" "$release" sasl "$here/link/sasl.c" -lsasl2
        build "$arch" "$release" pcsc "$here/link/pcsc.c" -framework PCSC
-       build "$arch" "$release" ldap "$here/link/ldap.c" -framework LDAP ;;
+       build "$arch" "$release" ldap "$here/link/ldap.c" -framework LDAP
+       build "$arch" "$release" kerberos "$here/link/kerberos.c" -framework Kerberos ;;
     esac
     case $release in
     10.0|10.1|10.2) ;;

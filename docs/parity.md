@@ -59,7 +59,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CFNetwork | Darwin (CFNetwork-129) | Done |
 | DirectoryService | Darwin | Done |
 | LDAP, PCSC | Darwin | Done |
-| Kerberos | Darwin | To do |
+| Kerberos | Darwin | Done |
 | OpenAL | Written (OpenAL 1.1 specification) | Done |
 | Tcl, Tk | Tcl and Tk 8.4.7 (BSD-style license) | Done |
 | Python | Python 2.3.5 and 2.5 (PSF license) | To do |
@@ -128,7 +128,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | IOBluetoothUI.framework | no | 29 | 0 | 0% |
 | IOKit.framework | yes | 601 | 205 | 34% |
 | JavaEmbedding.framework | no | 26 | 0 | 0% |
-| Kerberos.framework | no | 588 | 0 | 0% |
+| Kerberos.framework | yes | 588 | 513 | 87% |
 | LDAP.framework | yes | 217 | 217 | 100% |
 | Message.framework | no | 406 | 0 | 0% |
 | OpenAL.framework | yes | 77 | 75 | 97% |
@@ -184,5 +184,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 23806 | 42% |
+| **All** | | 55919 | 24319 | 43% |
 <!-- parity table end -->

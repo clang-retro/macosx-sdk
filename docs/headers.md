@@ -155,6 +155,7 @@ the public headers.
 | CUPS 1.1 | cups-86 | `cups/` |
 | BSM | bsm-2.11 | `bsm/` |
 | SQLite 3.1.3 | sqlite.org (public domain) | `sqlite3.h` |
+| Kerberos for Macintosh 5.5.3 | Kerberos-65.18 | `krb5.h`, `com_err.h`, `profile.h`, `des.h`, `krb.h`, `kerberosIV/`, `gssapi/`, and the headers of the Kerberos framework |
 | OpenLDAP 2.2.19 | OpenLDAP-69.1.2 | `ldap.h`, `lber.h`, `lber_types.h`, `ldap_cdefs.h`, `ldap_features.h`, `ldap_schema.h`, `ldap_utf8.h`, `slapi-plugin.h` |
 
 The libxslt configure script needs an installed libxml2, so the script
@@ -170,6 +171,19 @@ and no LDAPv2 referrals or Kerberos IV bind (the defaults). As the
 Makefile of the project does, it also copies `ldap.h` and `lber.h` into
 the LDAP framework. In C, include `<stddef.h>` before `ldap_utf8.h`,
 because it uses `wchar_t` and does not include a header for it.
+
+The Kerberos recipe does what the build phases of the KerberosFramework
+and Kerberos5 Xcode projects do, without configure. It has a Python
+copy of the `compile_et` script of the project, which makes the error
+table headers from the `.et` files with 32-bit signed codes. Then it
+puts the codes of the error tables before `krb5.hin`, `profile.hin` and
+`gssapi.hin`, as the `CatHeader` step does. `gssapi.h` takes the
+`SIZEOF` values of configure, which are the same for ppc and i386.
+`gssapi_krb5.h` takes the prologue of its Makefile with `<stdint.h>`.
+The framework copies name the framework in their includes
+(`<Kerberos/krb5.h>`), as the `MakeFrameworkHeader` step does. The 19
+framework headers are the public headers of the Xcode project; the
+recipe writes them into `frameworks/Kerberos.framework/Headers`.
 
 CI runs the script after it builds the sysroots and compares the result
 with `include/`.
