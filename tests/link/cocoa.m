@@ -56,6 +56,21 @@ SIZE(NSMenuItemCell, 116);
 SIZE(NSPopUpButtonCell, 128);
 SIZE(NSMatrix, 180);
 SIZE(NSTabView, 128);
+SIZE(NSFontManager, 52);
+SIZE(NSFontDescriptor, 28);
+SIZE(NSTextStorage, 28);
+SIZE(NSTextContainer, 28);
+SIZE(NSGlyphInfo, 8);
+SIZE(NSTextAttachment, 16);
+SIZE(NSTextAttachmentCell, 24);
+SIZE(NSTextList, 20);
+SIZE(NSRulerMarker, 32);
+SIZE(NSRulerView, 144);
+SIZE(NSLayoutManager, 324);
+SIZE(NSTypesetter, 20);
+SIZE(NSATSTypesetter, 164);
+SIZE(NSTextView, 124);
+SIZE(NSSpellChecker, 104);
 
 /* A view with an instance variable of its own, after those of NSView. */
 @interface TestView : NSView <NSTextInput> {
@@ -184,6 +199,22 @@ int main(void) {
     (void)[[[NSBox alloc] init] autorelease];
     (void)[[[NSForm alloc] init] autorelease];
     (void)[[[NSSecureTextField alloc] init] autorelease];
+    {
+      /* The text system: storage, layout manager, container and view. */
+      NSTextStorage *ts = [[NSTextStorage alloc] initWithString:@"abc"];
+      NSLayoutManager *lm = [[NSLayoutManager alloc] init];
+      NSTextContainer *tc = [[NSTextContainer alloc] initWithContainerSize:NSMakeSize(64, 64)];
+      NSTextView *tx;
+      [ts addLayoutManager:lm];
+      [lm addTextContainer:tc];
+      tx = [[NSTextView alloc] initWithFrame:NSMakeRect(0, 0, 64, 64) textContainer:tc];
+      [ts addAttribute:NSForegroundColorAttributeName value:[NSColor redColor] range:NSMakeRange(0, 1)];
+      if ([lm numberOfGlyphs] != 3 || [[tx string] length] != 3) fails++;
+      (void)[@"x" sizeWithAttributes:[NSDictionary dictionaryWithObject:[NSFont userFontOfSize:12] forKey:NSFontAttributeName]];
+      (void)[[NSFontManager sharedFontManager] availableFonts];
+      (void)[[NSSpellChecker sharedSpellChecker] language];
+      [tx release]; [tc release]; [lm release]; [ts release];
+    }
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }
   [win close];
