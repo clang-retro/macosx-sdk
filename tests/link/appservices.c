@@ -1,9 +1,10 @@
 /*
  * appservices.c: include the Carbon headers of ApplicationServices (QD,
- * AE, LaunchServices, HIServices, ATS, ColorSync, PrintCore and
- * SpeechSynthesis) and call some of their functions, so that the
+ * AE, LaunchServices, HIServices, ATS, ColorSync, PrintCore,
+ * SpeechSynthesis and CoreGraphics) and call some of their functions, so that the
  * program links against the stubs. It uses only functions of Mac OS X
- * 10.0, so that it links for each release.
+ * 10.0, so that it links for each release, except in the blocks that
+ * test MAC_OS_X_VERSION_MIN_REQUIRED.
  */
 #include <ApplicationServices/ApplicationServices.h>
 
@@ -19,6 +20,9 @@ int main(void)
 	NumVersion v;
 	PMPrintSession session;
 	CMProfileRef prof;
+	unsigned char pixels[16 * 16 * 4];
+	CGColorSpaceRef space;
+	CGContextRef ctx;
 
 	if (AECreateDesc(typeSInt32, &value, sizeof value, &desc) != noErr)
 		return 1;
@@ -42,6 +46,28 @@ int main(void)
 		CMCloseProfile(prof);
 	if (PMCreateSession(&session) == noErr)
 		PMRelease(session);
+	space = CGColorSpaceCreateDeviceRGB();
+	ctx = CGBitmapContextCreate(pixels, 16, 16, 8, 64, space, kCGImageAlphaPremultipliedLast);
+	CGColorSpaceRelease(space);
+	if (ctx == NULL)
+		return 4;
+	CGContextSetRGBFillColor(ctx, 1, 0, 0, 1);
+	CGContextSetLineCap(ctx, kCGLineCapRound);
+	CGContextBeginPath(ctx);
+	CGContextAddArc(ctx, 8, 8, 4, 0, 6.2831853f, 0);
+	CGContextDrawPath(ctx, kCGPathFillStroke);
+	CGContextSelectFont(ctx, "Helvetica", 12, kCGEncodingMacRoman);
+	CGContextShowTextAtPoint(ctx, 0, 0, "a", 1);
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
+	{
+		CGMutablePathRef path = CGPathCreateMutable();
+		CGPathAddEllipseInRect(path, NULL, CGRectMake(0, 0, 8, 8));
+		CGContextAddPath(ctx, path);
+		CGContextFillPath(ctx);
+		CGPathRelease(path);
+	}
+#endif
+	CGContextRelease(ctx);
 #ifdef __PROCESSES__
 	{
 		ProcessSerialNumber psn;

@@ -1,0 +1,50 @@
+/*
+ * CGPDFContext.h: contexts that write PDF documents.
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
+ * Quartz 2D documentation.
+ */
+#ifndef CGPDFCONTEXT_H_
+#define CGPDFCONTEXT_H_
+
+#include <CoreGraphics/CGContext.h>
+#include <CoreGraphics/CGDataConsumer.h>
+
+CG_EXTERN_C_BEGIN
+
+CG_EXTERN CGContextRef CGPDFContextCreate(CGDataConsumerRef consumer, const CGRect *mediaBox, CFDictionaryRef auxiliaryInfo);
+CG_EXTERN CGContextRef CGPDFContextCreateWithURL(CFURLRef url, const CGRect *mediaBox, CFDictionaryRef auxiliaryInfo);
+CG_EXTERN void CGPDFContextClose(CGContextRef context) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CG_EXTERN void CGPDFContextBeginPage(CGContextRef context, CFDictionaryRef pageInfo) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN void CGPDFContextEndPage(CGContextRef context) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN void CGPDFContextSetURLForRect(CGContextRef context, CFURLRef url, CGRect rect) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN void CGPDFContextAddDestinationAtPoint(CGContextRef context, CFStringRef name, CGPoint point) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN void CGPDFContextSetDestinationForRect(CGContextRef context, CFStringRef name, CGRect rect) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+/* The keys of the auxiliary information dictionary. */
+CG_EXTERN const CFStringRef kCGPDFContextMediaBox AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextCropBox AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextBleedBox AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextTrimBox AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextArtBox AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextTitle AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextAuthor AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextSubject AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextKeywords AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextCreator AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextOwnerPassword AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextUserPassword AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextEncryptionKeyLength AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextAllowsPrinting AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextAllowsCopying AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextOutputIntent AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFContextOutputIntents AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFXOutputIntentSubtype AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFXOutputConditionIdentifier AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFXOutputCondition AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFXRegistryName AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFXInfo AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN const CFStringRef kCGPDFXDestinationOutputProfile AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+CG_EXTERN_C_END
+
+#endif

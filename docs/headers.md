@@ -225,11 +225,17 @@ SpeechSynthesis in its `Frameworks` folder. Include `<ApplicationServices/Applic
 finds a framework in an umbrella framework only from a header of the
 umbrella framework.
 
-- CoreGraphics: `CGFloat` (a `float`), the geometry types, the affine
-  transforms, color spaces, data providers, images, the drawing
-  context, bitmap contexts and the window levels. The blend modes of
-  10.5 are only declared when `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or
-  more. These headers were written for this SDK.
+- CoreGraphics: the Quartz 2D interface. It has `CGFloat` (a
+  `float`), the geometry types, the affine transforms, paths, colors,
+  color spaces, patterns, shadings, functions, fonts, images, data
+  providers and consumers, the drawing context, bitmap contexts,
+  layers, the PDF interface (documents, pages, objects, PDF contexts
+  and the scanner), the PostScript converter, the OpenGL context and
+  the window levels. Each function has the availability macro of the
+  first release that exports it. The blend modes of 10.5 are only
+  declared when `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more. These
+  headers were written for this SDK. The display, event and remote
+  operation functions are not there yet.
 - ATS, ColorSync, QD, AE, LaunchServices, HIServices, PrintCore and
   SpeechSynthesis: Carbon headers made from definition files (see
   [The Carbon headers](carbon.md)). QuickDraw has the opaque port and

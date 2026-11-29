@@ -99,6 +99,14 @@ CG_EXTERN bool CGRectContainsPoint(CGRect rect, CGPoint point);
 CG_EXTERN bool CGRectContainsRect(CGRect rect1, CGRect rect2);
 CG_EXTERN bool CGRectIntersectsRect(CGRect rect1, CGRect rect2);
 
+/* The dictionary forms of the geometry types (10.5 and later). */
+CG_EXTERN CFDictionaryRef CGPointCreateDictionaryRepresentation(CGPoint point) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN bool CGPointMakeWithDictionaryRepresentation(CFDictionaryRef dict, CGPoint *point) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN CFDictionaryRef CGSizeCreateDictionaryRepresentation(CGSize size) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN bool CGSizeMakeWithDictionaryRepresentation(CFDictionaryRef dict, CGSize *size) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN CFDictionaryRef CGRectCreateDictionaryRepresentation(CGRect rect) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CG_EXTERN bool CGRectMakeWithDictionaryRepresentation(CFDictionaryRef dict, CGRect *rect) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 CG_EXTERN_C_END
 
 #endif
