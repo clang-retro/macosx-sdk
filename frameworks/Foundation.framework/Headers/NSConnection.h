@@ -1,0 +1,86 @@
+/*
+ * NSConnection.h: the connections of distributed objects.
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
+ * Written from the published Foundation documentation.
+ */
+#import <Foundation/NSObject.h>
+#import <Foundation/NSDate.h>
+
+@class NSArray, NSData, NSDictionary, NSDistantObject, NSException, NSMutableData,
+	NSPort, NSPortNameServer, NSRunLoop, NSString;
+
+FOUNDATION_EXPORT NSString * const NSConnectionReplyMode;
+FOUNDATION_EXPORT NSString * const NSConnectionDidDieNotification;
+FOUNDATION_EXPORT NSString * const NSConnectionDidInitializeNotification;
+FOUNDATION_EXPORT NSString * const NSFailedAuthenticationException;
+
+/* The keys of the dictionary that -statistics returns. */
+FOUNDATION_EXPORT NSString * const NSConnectionRepliesReceived;
+FOUNDATION_EXPORT NSString * const NSConnectionRepliesSent;
+FOUNDATION_EXPORT NSString * const NSConnectionRequestsReceived;
+FOUNDATION_EXPORT NSString * const NSConnectionRequestsSent;
+
+/* A connection between two threads or two processes. */
+@interface NSConnection : NSObject {
+@private
+	id _retro_receivePort;
+	id _retro_sendPort;
+	id _retro_reserved[20];
+}
++ (NSArray *)allConnections;
++ (NSConnection *)defaultConnection;
++ (NSConnection *)connectionWithRegisteredName:(NSString *)name host:(NSString *)hostName;
++ (NSConnection *)connectionWithRegisteredName:(NSString *)name host:(NSString *)hostName usingNameServer:(NSPortNameServer *)server;
++ (NSDistantObject *)rootProxyForConnectionWithRegisteredName:(NSString *)name host:(NSString *)hostName;
++ (NSDistantObject *)rootProxyForConnectionWithRegisteredName:(NSString *)name host:(NSString *)hostName usingNameServer:(NSPortNameServer *)server;
++ (id)serviceConnectionWithName:(NSString *)name rootObject:(id)root usingNameServer:(NSPortNameServer *)server AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
++ (id)serviceConnectionWithName:(NSString *)name rootObject:(id)root AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
++ (id)currentConversation;
++ (NSConnection *)connectionWithReceivePort:(NSPort *)receivePort sendPort:(NSPort *)sendPort;
+- (id)initWithReceivePort:(NSPort *)receivePort sendPort:(NSPort *)sendPort;
+- (void)setRequestTimeout:(NSTimeInterval)ti;
+- (NSTimeInterval)requestTimeout;
+- (void)setReplyTimeout:(NSTimeInterval)ti;
+- (NSTimeInterval)replyTimeout;
+- (void)setRootObject:(id)anObject;
+- (id)rootObject;
+- (NSDistantObject *)rootProxy;
+- (void)setDelegate:(id)anObject;
+- (id)delegate;
+- (void)setIndependentConversationQueueing:(BOOL)yorn;
+- (BOOL)independentConversationQueueing;
+- (BOOL)isValid;
+- (void)invalidate;
+- (void)addRequestMode:(NSString *)rmode;
+- (void)removeRequestMode:(NSString *)rmode;
+- (NSArray *)requestModes;
+- (BOOL)registerName:(NSString *)name;
+- (BOOL)registerName:(NSString *)name withNameServer:(NSPortNameServer *)server;
+- (NSPort *)sendPort;
+- (NSPort *)receivePort;
+- (void)enableMultipleThreads;
+- (BOOL)multipleThreadsEnabled;
+- (void)addRunLoop:(NSRunLoop *)runloop;
+- (void)removeRunLoop:(NSRunLoop *)runloop;
+- (void)runInNewThread;
+- (NSArray *)remoteObjects;
+- (NSArray *)localObjects;
+- (NSDictionary *)statistics;
+@end
+
+/* The methods that the delegate of a connection can have. */
+@interface NSObject (NSConnectionDelegateMethods)
+- (BOOL)makeNewConnection:(NSConnection *)conn sender:(NSConnection *)ancestor;
+- (BOOL)connection:(NSConnection *)ancestor shouldMakeNewConnection:(NSConnection *)conn;
+- (NSData *)authenticationDataForComponents:(NSArray *)components;
+- (BOOL)authenticateComponents:(NSArray *)components withData:(NSData *)signature;
+- (id)createConversationForConnection:(NSConnection *)conn;
+@end
+
+/* A request that a connection receives. */
+@interface NSDistantObjectRequest : NSObject
+- (NSInvocation *)invocation;
+- (NSConnection *)connection;
+- (id)conversation;
+- (void)replyWithException:(NSException *)exception;
+@end

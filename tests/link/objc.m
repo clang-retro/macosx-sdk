@@ -98,6 +98,14 @@ int main(void) {
     (void)[[NSDictionary dictionary] fileSize];
     if ([NSFileType length] == 0 || NSFoundationVersionNumber < 1) fails++;
   }
+  {
+    NSProtocolChecker *pc = [NSProtocolChecker protocolCheckerWithTarget:d protocol:@protocol(NSCopying)];
+    if ([pc target] != d || [NSConnectionReplyMode length] == 0) fails++;
+    (void)[NSConnection defaultConnection];
+    (void)[NSURLHandle cachedHandleForURL:[NSURL URLWithString:@"file:///"]];
+    (void)[NSPortCoder class];
+    (void)[NSDistantObject class];
+  }
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
   {
     NSData *keyed = [NSKeyedArchiver archivedDataWithRootObject:d];
@@ -105,8 +113,31 @@ int main(void) {
     (void)[NSPropertyListSerialization dataFromPropertyList:d format:NSPropertyListXMLFormat_v1_0 errorDescription:NULL];
   }
 #endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
+  {
+    NSNetServiceBrowser *b = [[NSNetServiceBrowser alloc] init];
+    [b release];
+    if ([NSNetServicesErrorDomain length] == 0) fails++;
+  }
+#endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1030
   {
+    {
+      NSURL *u = [NSURL URLWithString:@"http://localhost/"];
+      NSMutableURLRequest *req = [NSMutableURLRequest requestWithURL:u];
+      Counter *kc = [[Counter alloc] init];
+      [req setHTTPMethod:@"HEAD"];
+      if (![[req HTTPMethod] isEqual:@"HEAD"]) fails++;
+      (void)[NSURLCache sharedURLCache];
+      (void)[NSHTTPCookieStorage sharedHTTPCookieStorage];
+      (void)[NSURLCredentialStorage sharedCredentialStorage];
+      if ([NSURLErrorDomain length] == 0 || [NSKeyValueChangeNewKey length] == 0) fails++;
+      [kc addObserver:d forKeyPath:@"count" options:NSKeyValueObservingOptionNew context:NULL];
+      [kc removeObserver:d forKeyPath:@"count"];
+      [kc setValue:[NSNumber numberWithInt:3] forKey:@"count"];
+      if ([[kc valueForKey:@"count"] intValue] != 3) fails++;
+      [kc release];
+    }
     NSMutableIndexSet *set = [NSMutableIndexSet indexSet];
     NSError *err = [NSError errorWithDomain:NSPOSIXErrorDomain code:2 userInfo:nil];
     NSSortDescriptor *sd = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];

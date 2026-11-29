@@ -206,6 +206,16 @@ They also have these groups:
 - Streams and ports: `NSStream`, `NSInputStream`, `NSOutputStream`,
   `NSHost`, `NSPort`, `NSMachPort`, `NSMessagePort`, `NSSocketPort`,
   `NSPortMessage`, the port name servers and `NSProxy`.
+- URL loading (10.3 and later): `NSURLRequest`, `NSURLResponse`,
+  `NSURLConnection`, `NSURLDownload`, `NSURLProtocol`, `NSURLCache`, the
+  credential and authentication classes, `NSHTTPCookie`,
+  `NSHTTPCookieStorage` and the error codes of `NSURLError.h`.
+  `NSURLHandle` is there from 10.0.
+- Key-value coding, and key-value observing (10.3 and later).
+- Network services (10.2 and later): `NSNetService` and
+  `NSNetServiceBrowser`.
+- Distributed objects: `NSConnection`, `NSDistantObject`,
+  `NSDistantObjectRequest`, `NSProtocolChecker` and `NSPortCoder`.
 
 A class that programs can subclass has instance variables of the size
 that it has on 10.4, or more. Some classes do not have the same size on
