@@ -90,7 +90,12 @@ UMBRELLAS = {
     "OpenAL": ["al.h", "alc.h", "alut.h"],
     "LDAP": ["ldap.h", "lber.h"],
     "PCSC": ["winscard.h", "wintypes.h"],
-    "IOKit": None,          # no umbrella: all headers
+    "IOKit": ["IOKitLib.h", "IOCFPlugIn.h", "IOCFBundle.h", "IOCFURLAccess.h",
+              "IODataQueueClient.h", "hid/IOHIDLib.h", "usb/IOUSBLib.h",
+              "pwr_mgt/IOPMLib.h", "ps/IOPowerSources.h", "ps/IOPSKeys.h",
+              "graphics/IOGraphicsLib.h", "kext/KextManager.h",
+              "network/IONetworkLib.h", "firewire/IOFireWireLib.h",
+              "scsi/SCSITaskLib.h", "audio/IOAudioLib.h", "hidsystem/IOHIDLib.h"],
     "DirectoryService": ["DirectoryService.h"],
     "JavaVM": ["jni.h"],
 }

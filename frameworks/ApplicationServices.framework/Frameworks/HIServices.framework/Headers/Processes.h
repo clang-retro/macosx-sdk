@@ -13,13 +13,8 @@
 extern "C" {
 #endif
 
-/* The number that the Process Manager gives a process. */
-struct ProcessSerialNumber {
-	UInt32 highLongOfPSN;
-	UInt32 lowLongOfPSN;
-};
-typedef struct ProcessSerialNumber ProcessSerialNumber;
-typedef ProcessSerialNumber *ProcessSerialNumberPtr;
+/* MacTypes.h gives ProcessSerialNumber, the number that the Process
+   Manager gives a process. */
 
 /* Special values of lowLongOfPSN, with a highLongOfPSN of 0. */
 enum {

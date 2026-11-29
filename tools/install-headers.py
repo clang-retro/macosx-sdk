@@ -13,8 +13,12 @@ The script does these steps:
      build/migcom (tools/build-migcom.sh) or $MIGCOM.
   3. It installs the CoreFoundation headers of CF into
      OUT/../frameworks/CoreFoundation.framework/Headers.
-  4. It copies the headers of this project (headers/own) into OUT.
-  5. It applies the patches of headers/patches to OUT. Each patch adds
+  4. It installs the framework headers of headers/frameworks.manifest
+     into OUT/../frameworks. It first removes the Headers folders that
+     the manifest names, so that a header that leaves the manifest
+     also leaves the repository.
+  5. It copies the headers of this project (headers/own) into OUT.
+  6. It applies the patches of headers/patches to OUT. Each patch adds
      a notice that tells the change and its date.
 
 A changed Darwin header starts with a notice that tells the change and
@@ -55,10 +59,14 @@ def strip_libc(text):
 # The date of the last change to the transforms. The Apple Public Source
 # License tells us to mark each changed file with the change and its date.
 CHANGE_DATE = "2026-11-28"
+# The transforms that were changed later, and the date of the change.
+CHANGE_DATES = {"carboncore": "2026-11-29"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
     "xnu": "the kernel-only and private blocks were removed with unifdef, as the xnu build does",
+    "carboncore": "the includes of the other CarbonHeaders files name the CarbonCore framework, "
+                  "as in the CarbonCore framework of Mac OS X",
 }
 
 
@@ -66,13 +74,15 @@ def notice(source, transform):
     """Return the comment that tells how the file from SOURCE was changed."""
     return ("/*\n * clang-retro macosx-sdk changed this file on %s: %s.\n"
             " * The original file is %s of the Darwin sources.\n */\n"
-            % (CHANGE_DATE, NOTICES[transform], source))
+            % (CHANGE_DATES.get(transform, CHANGE_DATE), NOTICES[transform], source))
 
 
 TRANSFORMS = {
     "copy": lambda t: t,
     "striplibc": strip_libc,
     "xnu": lambda t: unifdef(t, XNU_UNDEFINED),
+    "carboncore": lambda t: re.sub(r"#include <(ConditionalMacros|MacTypes|MacErrors|Endian)\.h>",
+                                   r"#include <CarbonCore/\1.h>", t),
 }
 
 
@@ -153,6 +163,24 @@ def install_cf(src, out):
     return n
 
 
+def install_frameworks(src, out):
+    """Install the headers of headers/frameworks.manifest into the frameworks folder."""
+    rows = read_table(os.path.join(ROOT, "headers", "frameworks.manifest"))
+    fwroot = os.path.join(os.path.dirname(out), "frameworks")
+    for hdir in sorted({row[0].split("/Headers/")[0] for row in rows}):
+        path = os.path.join(fwroot, hdir, "Headers")
+        if os.path.isdir(path):
+            shutil.rmtree(path)
+    for dest, source, transform in rows:
+        with open(os.path.join(src, source), encoding="latin-1") as f:
+            text = f.read()
+        changed = TRANSFORMS[transform](text)
+        if changed != text:
+            changed = notice(source, transform) + changed
+        write(os.path.join(fwroot, dest), changed)
+    return len(rows)
+
+
 def install_own(out):
     """Copy the headers of this project (headers/own) into OUT."""
     own = os.path.join(here, "..", "headers", "own")
@@ -190,10 +218,11 @@ def main():
     n = install_manifest(src, out)
     m = run_mig(src, out)
     c = install_cf(src, out)
+    f = install_frameworks(src, out)
     o = install_own(out)
     p = apply_patches(out)
-    print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers, %d own headers;"
-          " applied %d patches" % (n, m, c, o, p))
+    print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
+          " %d framework headers, %d own headers; applied %d patches" % (n, m, c, f, o, p))
 
 
 if __name__ == "__main__":

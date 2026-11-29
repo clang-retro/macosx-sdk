@@ -52,11 +52,13 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Foundation, AppKit, Cocoa | Written | Part: the classes that mfc uses |
 | CoreGraphics, HIServices | Written | Part |
 | OpenGL, GLUT | Khronos registry, written | Done for the exported calls |
-| IOKit | Darwin (IOKitUser, IOKit families) | To do |
-| DiskArbitration, SystemConfiguration | Darwin | To do |
-| Security, SecurityFoundation | Darwin (libsecurity projects) | To do |
-| CFNetwork | Darwin (CFNetwork-129) | To do |
-| DirectoryService, Kerberos, LDAP, PCSC | Darwin | To do |
+| IOKit | Darwin (IOKitUser, IOKit families) | Done |
+| DiskArbitration, SystemConfiguration | Darwin | Done |
+| Security | Darwin (libsecurity projects) | Done |
+| SecurityFoundation, SecurityInterface | Written | To do |
+| CFNetwork | Darwin (CFNetwork-129) | Done |
+| DirectoryService | Darwin | Done |
+| Kerberos, LDAP, PCSC | Darwin | To do |
 | Tcl, Tk, Python, OpenAL | Free projects | To do |
 | `/usr/include` libraries (zlib, bzip2, iconv, libxml2, libxslt, OpenSSL, curl, ncurses, libedit, PAM, pcap, SQLite, SASL, tidy, iODBC, CUPS, BSM) | Darwin and free projects | To do |
 | CoreServices (CarbonCore, OSServices, AE, LaunchServices, Metadata, SearchKit, WebServicesCore) | mac-sdk definitions, written | To do |
@@ -97,11 +99,11 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreFoundation.framework | yes | 1046 | 700 | 66% |
 | CoreMIDI.framework | no | 127 | 0 | 0% |
 | CoreMIDIServer.framework | no | 128 | 0 | 0% |
-| CoreServices.framework | no | 3064 | 0 | 0% |
-| DirectoryService.framework | no | 95 | 0 | 0% |
+| CoreServices.framework | yes | 3064 | 161 | 5% |
+| DirectoryService.framework | yes | 95 | 95 | 100% |
 | DiscRecording.framework | no | 867 | 0 | 0% |
 | DiscRecordingUI.framework | no | 28 | 0 | 0% |
-| DiskArbitration.framework | no | 131 | 0 | 0% |
+| DiskArbitration.framework | yes | 131 | 76 | 58% |
 | DrawSprocket.framework | no | 36 | 0 | 0% |
 | DVComponentGlue.framework | no | 25 | 0 | 0% |
 | DVDPlayback.framework | no | 200 | 0 | 0% |
@@ -115,7 +117,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | InstantMessage.framework | no | 150 | 0 | 0% |
 | IOBluetooth.framework | no | 1056 | 0 | 0% |
 | IOBluetoothUI.framework | no | 29 | 0 | 0% |
-| IOKit.framework | no | 601 | 0 | 0% |
+| IOKit.framework | yes | 601 | 205 | 34% |
 | JavaEmbedding.framework | no | 26 | 0 | 0% |
 | Kerberos.framework | no | 588 | 0 | 0% |
 | LDAP.framework | no | 217 | 0 | 0% |
@@ -132,11 +134,11 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QuickTime.framework | no | 4457 | 0 | 0% |
 | ScreenSaver.framework | no | 31 | 0 | 0% |
 | Scripting.framework | no | 2 | 0 | 0% |
-| Security.framework | no | 1073 | 0 | 0% |
+| Security.framework | yes | 1073 | 691 | 64% |
 | SecurityFoundation.framework | no | 16 | 0 | 0% |
 | SecurityInterface.framework | no | 22 | 0 | 0% |
 | SyncServices.framework | no | 440 | 0 | 0% |
-| SystemConfiguration.framework | no | 486 | 0 | 0% |
+| SystemConfiguration.framework | yes | 486 | 393 | 80% |
 | Tcl.framework | no | 970 | 0 | 0% |
 | Tk.framework | no | 924 | 0 | 0% |
 | TWAIN.framework | no | 1 | 0 | 0% |
@@ -173,5 +175,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | no | 1564 | 0 | 0% |
 | libxslt | no | 228 | 0 | 0% |
 | libz | no | 51 | 0 | 0% |
-| **All** | | 55919 | 4189 | 7% |
+| **All** | | 55919 | 5810 | 10% |
 <!-- parity table end -->

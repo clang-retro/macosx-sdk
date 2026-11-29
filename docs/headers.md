@@ -72,6 +72,41 @@ have:
 For the C99 functions that 10.0 to 10.2 do not have, use libc99 of
 clang-retro/dos-sdk (`scripts/build-c99-macosx.sh`).
 
+## Frameworks from the Darwin sources
+
+`headers/frameworks.manifest` lists the framework headers that come
+from the Darwin projects of Mac OS X 10.4. Each row gives the
+destination under `frameworks/`, the source and the change. The script
+removes each Headers folder that the manifest names before it installs
+the headers again. These frameworks come from Darwin:
+
+| Framework | Darwin projects |
+| --- | --- |
+| IOKit | IOKitUser, xnu (`iokit/IOKit`), IOHIDFamily, IOUSBFamily, IOGraphics, IOStorageFamily, IOSerialFamily, IONetworkingFamily, IOAudioFamily, IOFireWireFamily, IOSCSIArchitectureModelFamily, IOCDStorageFamily, IODVDStorageFamily |
+| DiskArbitration | DiskArbitration |
+| SystemConfiguration | configd |
+| Security | libsecurity_keychain, libsecurity_cssm, libsecurity_authorization, libsecurity_ssl, libsecurity_mds, libsecurity_asn1 |
+| CFNetwork (in CoreServices) | CFNetwork |
+| DirectoryService | DirectoryService |
+| CarbonCore (in CoreServices): `ConditionalMacros.h`, `MacTypes.h`, `MacErrors.h`, `Endian.h` | CarbonHeaders |
+
+The headers of each framework are the headers that the build of the
+project installs in the public Headers folder of the framework (the
+copy phases of the Xcode project, `PUBLIC_HEADERS` of a ProjectBuilder
+project, or `INSTALL_MI_LIST` of xnu). For Security, they are
+`Security.h` of libsecurity_keychain, the headers that it includes,
+`AuthorizationPlugin.h`, `eisl.h` and `SecAsn1Coder.h`.
+
+The CarbonHeaders files include each other as `<MacTypes.h>`. The
+change `carboncore` makes these includes name the framework
+(`<CarbonCore/MacTypes.h>`). `usr/include/CarbonCore/MacTypes.h`
+includes the `MacTypes.h` of the framework, because `CFBase.h`
+includes `<CarbonCore/MacTypes.h>`.
+
+`CoreServices.h` was written for this SDK. It includes the headers of
+CarbonCore and CFNetwork. Include it, not the headers of a framework in
+CoreServices.
+
 ## Foundation
 
 The Foundation headers in `frameworks/Foundation.framework/Headers/`
@@ -146,10 +181,10 @@ in an umbrella framework only from a header of the umbrella framework.
 - HIServices: `Processes.h`, with `ProcessSerialNumber`,
   `GetCurrentProcess`, `SetFrontProcess` and `TransformProcessType`.
 
-These headers were written for this SDK. `headers/own/CarbonCore/
-MacTypes.h` gives the basic types of Carbon (`UInt32`, `OSStatus`,
-`Boolean`, `Str255`, `Point`, `Rect` and the others) to these headers
-and to CoreFoundation.
+These headers were written for this SDK. `MacTypes.h` of CarbonCore
+gives the basic types of Carbon (`UInt32`, `OSStatus`, `Boolean`,
+`Str255`, `Point`, `Rect` and the others) to these headers and to
+CoreFoundation.
 
 ## OpenGL and GLUT
 
