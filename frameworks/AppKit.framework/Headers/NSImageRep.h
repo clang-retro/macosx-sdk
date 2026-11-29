@@ -1,0 +1,34 @@
+/*
+ * NSImageRep.h: one representation of an image, such as a bitmap.
+ * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Application Kit documentation.
+ */
+#import <Foundation/NSObject.h>
+#import <Foundation/NSGeometry.h>
+#import <AppKit/AppKitDefines.h>
+
+@class NSString;
+
+/* One representation of an image. */
+@interface NSImageRep : NSObject <NSCopying, NSCoding> {
+@private
+	void *_retro_NSImageRep_reserved[6];
+}
+- (BOOL)draw;
+- (BOOL)drawAtPoint:(NSPoint)point;
+- (BOOL)drawInRect:(NSRect)rect;
+- (void)setSize:(NSSize)aSize;
+- (NSSize)size;
+- (void)setAlpha:(BOOL)flag;
+- (BOOL)hasAlpha;
+- (void)setOpaque:(BOOL)flag;
+- (BOOL)isOpaque;
+- (void)setColorSpaceName:(NSString *)string;
+- (NSString *)colorSpaceName;
+- (void)setBitsPerSample:(int)anInt;
+- (int)bitsPerSample;
+- (void)setPixelsWide:(int)anInt;
+- (int)pixelsWide;
+- (void)setPixelsHigh:(int)anInt;
+- (int)pixelsHigh;
+@end

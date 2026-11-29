@@ -1,0 +1,158 @@
+/*
+ * NSWindow.h: the windows of an application.
+ * Part of clang-retro macosx-sdk (GNU AGPL 3.0). Written from the public
+ * Application Kit documentation.
+ */
+#import <AppKit/NSResponder.h>
+#import <AppKit/NSGraphics.h>
+#import <Foundation/NSGeometry.h>
+#import <ApplicationServices/ApplicationServices.h>
+
+@class NSColor, NSEvent, NSImage, NSScreen, NSView, NSGraphicsContext, NSString, NSNotification, NSButton,
+    NSPasteboard;
+
+/* The style of a window: its title bar and its border. */
+enum {
+	NSBorderlessWindowMask = 0,
+	NSTitledWindowMask = 1 << 0,
+	NSClosableWindowMask = 1 << 1,
+	NSMiniaturizableWindowMask = 1 << 2,
+	NSResizableWindowMask = 1 << 3,
+	NSTexturedBackgroundWindowMask = 1 << 8,
+	NSUnifiedTitleAndToolbarWindowMask = 1 << 12
+};
+
+/* The levels of the windows. A window shows above the windows of a lower
+ * level. */
+#define NSNormalWindowLevel kCGNormalWindowLevel
+#define NSFloatingWindowLevel kCGFloatingWindowLevel
+#define NSSubmenuWindowLevel kCGTornOffMenuWindowLevel
+#define NSTornOffMenuWindowLevel kCGTornOffMenuWindowLevel
+#define NSMainMenuWindowLevel kCGMainMenuWindowLevel
+#define NSStatusWindowLevel kCGStatusWindowLevel
+#define NSModalPanelWindowLevel kCGModalPanelWindowLevel
+#define NSPopUpMenuWindowLevel kCGPopUpMenuWindowLevel
+#define NSScreenSaverWindowLevel kCGScreenSaverWindowLevel
+
+/* A window. */
+@interface NSWindow : NSResponder {
+@private
+	void *_retro_NSWindow_reserved[31];
+}
++ (NSRect)frameRectForContentRect:(NSRect)cRect styleMask:(unsigned int)aStyle;
++ (NSRect)contentRectForFrameRect:(NSRect)fRect styleMask:(unsigned int)aStyle;
+- (id)initWithContentRect:(NSRect)contentRect styleMask:(unsigned int)aStyle backing:(NSBackingStoreType)bufferingType
+		    defer:(BOOL)flag;
+- (id)initWithContentRect:(NSRect)contentRect styleMask:(unsigned int)aStyle backing:(NSBackingStoreType)bufferingType
+		    defer:(BOOL)flag screen:(NSScreen *)screen;
+- (NSString *)title;
+- (void)setTitle:(NSString *)aString;
+- (void)setContentView:(NSView *)aView;
+- (id)contentView;
+- (void)setDelegate:(id)anObject;
+- (id)delegate;
+- (int)windowNumber;
+- (unsigned int)styleMask;
+- (NSRect)frame;
+- (void)setFrame:(NSRect)frameRect display:(BOOL)flag;
+- (void)setFrame:(NSRect)frameRect display:(BOOL)displayFlag animate:(BOOL)animateFlag;
+- (void)setFrameOrigin:(NSPoint)aPoint;
+- (void)setFrameTopLeftPoint:(NSPoint)aPoint;
+- (void)setContentSize:(NSSize)aSize;
+- (void)center;
+- (void)setMinSize:(NSSize)size;
+- (void)setMaxSize:(NSSize)size;
+- (void)useOptimizedDrawing:(BOOL)flag;
+- (void)disableFlushWindow;
+- (void)enableFlushWindow;
+- (void)flushWindow;
+- (void)flushWindowIfNeeded;
+- (void)setViewsNeedDisplay:(BOOL)flag;
+- (BOOL)viewsNeedDisplay;
+- (void)displayIfNeeded;
+- (void)display;
+- (void)setAutodisplay:(BOOL)flag;
+- (BOOL)isAutodisplay;
+- (BOOL)makeFirstResponder:(NSResponder *)aResponder;
+- (NSResponder *)firstResponder;
+- (void)close;
+- (void)setReleasedWhenClosed:(BOOL)flag;
+- (BOOL)isReleasedWhenClosed;
+- (void)miniaturize:(id)sender;
+- (void)deminiaturize:(id)sender;
+- (BOOL)isZoomed;
+- (void)zoom:(id)sender;
+- (BOOL)isMiniaturized;
+- (void)setBackgroundColor:(NSColor *)color;
+- (NSColor *)backgroundColor;
+- (void)setHasShadow:(BOOL)hasShadow;
+- (BOOL)hasShadow;
+- (void)setAlphaValue:(float)windowAlpha;
+- (float)alphaValue;
+- (void)setOpaque:(BOOL)isOpaque;
+- (BOOL)isOpaque;
+- (void)setIgnoresMouseEvents:(BOOL)flag;
+- (BOOL)ignoresMouseEvents;
+- (void)setAcceptsMouseMovedEvents:(BOOL)flag;
+- (BOOL)acceptsMouseMovedEvents;
+- (NSPoint)convertBaseToScreen:(NSPoint)aPoint;
+- (NSPoint)convertScreenToBase:(NSPoint)aPoint;
+- (NSPoint)mouseLocationOutsideOfEventStream;
+- (void)performClose:(id)sender;
+- (void)performMiniaturize:(id)sender;
+- (void)performZoom:(id)sender;
+- (void)orderOut:(id)sender;
+- (void)orderBack:(id)sender;
+- (void)orderFront:(id)sender;
+- (void)orderWindow:(NSWindowOrderingMode)place relativeTo:(int)otherWin;
+- (void)orderFrontRegardless;
+- (void)makeKeyAndOrderFront:(id)sender;
+- (void)makeKeyWindow;
+- (void)makeMainWindow;
+- (void)becomeKeyWindow;
+- (void)resignKeyWindow;
+- (void)becomeMainWindow;
+- (void)resignMainWindow;
+- (BOOL)canBecomeKeyWindow;
+- (BOOL)canBecomeMainWindow;
+- (BOOL)isKeyWindow;
+- (BOOL)isMainWindow;
+- (BOOL)isVisible;
+- (void)setLevel:(int)newLevel;
+- (int)level;
+- (void)sendEvent:(NSEvent *)theEvent;
+- (NSEvent *)currentEvent;
+- (NSEvent *)nextEventMatchingMask:(unsigned int)mask;
+- (NSEvent *)nextEventMatchingMask:(unsigned int)mask untilDate:(NSDate *)expiration inMode:(NSString *)mode
+			 dequeue:(BOOL)deqFlag;
+- (void)postEvent:(NSEvent *)event atStart:(BOOL)flag;
+- (NSScreen *)screen;
+- (NSGraphicsContext *)graphicsContext;
+- (void)invalidateCursorRectsForView:(NSView *)aView;
+- (void)setHidesOnDeactivate:(BOOL)flag;
+- (BOOL)hidesOnDeactivate;
+- (void)setMiniwindowImage:(NSImage *)image;
+- (void)setMiniwindowTitle:(NSString *)title;
+- (void)registerForDraggedTypes:(NSArray *)newTypes;
+- (void)unregisterDraggedTypes;
+@end
+
+/* The messages that a window sends to its delegate. */
+@interface NSObject (NSWindowNotifications)
+- (void)windowDidBecomeKey:(NSNotification *)notification;
+- (void)windowDidResignKey:(NSNotification *)notification;
+- (void)windowDidBecomeMain:(NSNotification *)notification;
+- (void)windowDidResignMain:(NSNotification *)notification;
+- (void)windowDidResize:(NSNotification *)notification;
+- (void)windowDidMove:(NSNotification *)notification;
+- (void)windowWillClose:(NSNotification *)notification;
+- (BOOL)windowShouldClose:(id)sender;
+@end
+
+APPKIT_EXTERN NSString *NSWindowDidBecomeKeyNotification;
+APPKIT_EXTERN NSString *NSWindowDidResignKeyNotification;
+APPKIT_EXTERN NSString *NSWindowDidBecomeMainNotification;
+APPKIT_EXTERN NSString *NSWindowDidResignMainNotification;
+APPKIT_EXTERN NSString *NSWindowDidResizeNotification;
+APPKIT_EXTERN NSString *NSWindowDidMoveNotification;
+APPKIT_EXTERN NSString *NSWindowWillCloseNotification;

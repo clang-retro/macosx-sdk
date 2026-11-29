@@ -34,6 +34,7 @@
  * the int and unsigned int of the older interfaces. */
 typedef int NSInteger;
 typedef unsigned int NSUInteger;
+#define NSINTEGER_DEFINED 1
 #define NSIntegerMax INT_MAX
 #define NSIntegerMin INT_MIN
 #define NSUIntegerMax UINT_MAX

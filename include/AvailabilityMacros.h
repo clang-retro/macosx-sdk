@@ -122,13 +122,18 @@
 #endif
 
 /*
- * if max OS not specified, assume largerof(10.6, min)
+ * if max OS not specified, assume largerof(10.4, min)
+ *
+ * clang-retro macosx-sdk changed this file on 2026-11-29: the headers of
+ * this SDK are those of 10.4, so the default is 10.4, as in the 10.4 SDK
+ * of Apple. It was largerof(10.6, min), which let programs use the
+ * interfaces of 10.5 and 10.6 when they were built for 10.4.
  */
 #ifndef MAC_OS_X_VERSION_MAX_ALLOWED
-    #if MAC_OS_X_VERSION_MIN_REQUIRED > MAC_OS_X_VERSION_10_6
+    #if MAC_OS_X_VERSION_MIN_REQUIRED > MAC_OS_X_VERSION_10_4
         #define MAC_OS_X_VERSION_MAX_ALLOWED MAC_OS_X_VERSION_MIN_REQUIRED
     #else
-        #define MAC_OS_X_VERSION_MAX_ALLOWED MAC_OS_X_VERSION_10_6
+        #define MAC_OS_X_VERSION_MAX_ALLOWED MAC_OS_X_VERSION_10_4
     #endif
 #endif
 
