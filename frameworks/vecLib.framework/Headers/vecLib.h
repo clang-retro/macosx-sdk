@@ -13,5 +13,6 @@
 #include <vecLib/vDSP.h>
 #include <vecLib/vBLAS.h>
 #include <vecLib/vForce.h>
+#include <vecLib/clapack.h>
 
 #endif

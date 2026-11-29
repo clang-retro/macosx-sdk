@@ -589,8 +589,10 @@ map functions of that framework.
 
 `frameworks/vecLib.framework/Headers` holds the vecLib headers. They
 were written for this SDK. `cblas.h` is written from the CBLAS
-interface of the BLAS Technical Forum standard. The other headers are
-written from the published vecLib documentation. Accelerate (10.3 and
+interface of the BLAS Technical Forum standard. `clapack.h` is made by
+`tools/gen-clapack.py` from `clapack.h` of CLAPACK 3.2.1 (netlib), and
+it is under the LAPACK license (`LICENSES/LAPACK.txt`). The other
+headers are written from the published vecLib documentation. Accelerate (10.3 and
 later) has vecLib as a sub-framework.
 `frameworks/Accelerate.framework/Frameworks/vecLib.framework/Headers`
 is a link to the same headers, and `build-sysroot.sh` copies the files
@@ -603,6 +605,7 @@ of the link.
 | `cblas.h`, `vBLAS.h` | The BLAS. Mac OS X 10.0 has 11 functions. 10.2 and later have all of them. |
 | `vDSP.h` | The signal processing functions: Fourier transforms, convolution, and vector and matrix arithmetic. The names with the `vDSP_` prefix are in 10.4 and later. The names without the prefix are in 10.0 and later. |
 | `vForce.h` | The array math functions (`vvsinf` and the others) of 10.4 and later. |
+| `clapack.h` | The LAPACK functions (`dgesv_` and the others) of 10.2 and later. Each function takes its arguments by address. A matrix is in column-major order. The header uses the type names `__CLPK_integer`, `__CLPK_real` and the others. |
 
 Each function has the availability of the first release that exports
 it.
