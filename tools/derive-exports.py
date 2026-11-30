@@ -70,6 +70,16 @@ MOVED_IN_10_5 = {
         "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
 }
 
+# Libraries of 10.4 whose symbols 10.5 put into another library. Mac OS
+# X 10.5 has no DiscRecordingEngine and DiscRecordingContent frameworks:
+# DiscRecording has their symbols.
+MERGED_IN_10_5 = {
+    "/System/Library/Frameworks/DiscRecording.framework/Versions/A/Frameworks/DiscRecordingEngine.framework/Versions/A/DiscRecordingEngine":
+        "/System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording",
+    "/System/Library/Frameworks/DiscRecording.framework/Versions/A/Frameworks/DiscRecordingContent.framework/Versions/A/DiscRecordingContent":
+        "/System/Library/Frameworks/DiscRecording.framework/Versions/A/DiscRecording",
+}
+
 # The prefix of the 10.5 symbols that tell the linker that a symbol was in
 # a library on 10.4.
 ADD_10_4 = "$ld$add$os10.4$"
@@ -104,6 +114,8 @@ def counterpart(name, other):
     """
     if name in other:
         return other[name]
+    if MERGED_IN_10_5.get(name) in other:
+        return other[MERGED_IN_10_5[name]]
     key = library_key(name)
     hits = [o for n, o in other.items() if library_key(n) == key]
     return hits[0] if len(hits) == 1 else None

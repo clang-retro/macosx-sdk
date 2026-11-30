@@ -949,7 +949,12 @@ that exports it.
 | AddressBook (10.2 and later) | `AddressBook.h`, `AddressBookUI.h` and the `AB*.h` headers | The C interface (`ABAddressBookC.h`) and the Objective-C classes: the address book, records, people, groups, multi-values, search elements, the people picker and the action plug-ins. The `kAB*` constants are `NSString *` in Objective-C and `CFStringRef` in C. |
 | DVDPlayback (10.3 and later) | `DVDPlayback.h` | DVD playback: the player, the media, navigation, audio, subpictures and events. |
 | CoreMIDIServer (10.0 and later) | `CoreMIDIServer.h`, `MIDIDriver.h` | The driver plug-in interface. The `kMIDIDriverTypeID` and `kMIDIDriverInterfaceID` UUIDs are not there yet. |
+| DiscRecording, DiscRecordingUI (10.2 and later) | `DiscRecording.h`, `DiscRecordingEngine.h`, `DiscRecordingContent.h`, `DiscRecordingUI.h` and the `DR*.h` headers | The C and Objective-C interfaces: devices, burns, erases, tracks, the file system content objects, CD-Text, and the burn and erase panels. All headers are in `DiscRecording`, as in 10.5. |
+| IOBluetooth, IOBluetoothUI (10.2 and later) | `IOBluetooth.h`, `Bluetooth.h`, `OBEX.h`, the `objc/` headers and `IOBluetoothUI.h` | The Bluetooth types and assigned numbers, the C interface, the device, inquiry, L2CAP, RFCOMM, SDP and OBEX classes, and the device selector, pairing, service browser and object push panels. |
 | PreferencePanes (10.1 and later) | `PreferencePanes.h`, `NSPreferencePane.h` | The `NSPreferencePane` class. |
+
+The headers of IOBluetooth and DiscRecording do not declare the instance
+variables of their classes. Do not subclass these classes.
 
 `headers/patches/frameworks` adds the functions of 10.5 to the Darwin
 headers of PCSC (`winscard.h`) and DiskArbitration (`DADisk.h`).
