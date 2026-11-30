@@ -17,6 +17,19 @@ Source License or BSD license in each file (see
 The 10.6 sysroot has the headers of 10.5, with the 64-bit changes of
 [The 64-bit headers of 10.6](headers.md#the-64-bit-headers-of-106).
 
+## What the SDK has
+
+The SDK has these parts:
+
+- stub libraries, made from lists of the names and versions of the
+  interfaces of each release (`exports/`),
+- start files (`crt1.o`, `crt1.10.5.o`, `crt1.10.6.o`, `dylib1.o`,
+  `bundle1.o`) that we wrote,
+- the C library, kernel, Mach, Objective-C and CoreFoundation headers
+  from the Darwin open source projects,
+- Foundation, AppKit, ApplicationServices, Carbon, OpenGL and GLUT headers that
+  we wrote, and OpenGL headers made from the Khronos OpenGL registry.
+
 ## Contents
 
 - [Building a sysroot](building.md)
