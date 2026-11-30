@@ -1,0 +1,11 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The identity authorities of the
+# Identity Services of Mac OS X 10.5.
+- include: CoreFoundation/CoreFoundation.h
+- typedef: {name: CSIdentityAuthorityRef, type: struct __CSIdentityAuthority*}
+- proto: CFTypeID CSIdentityAuthorityGetTypeID(void)
+- proto: CSIdentityAuthorityRef CSGetDefaultIdentityAuthority(void)
+- proto: CSIdentityAuthorityRef CSGetLocalIdentityAuthority(void)
+- proto: CSIdentityAuthorityRef CSGetManagedIdentityAuthority(void)
+- proto: CFStringRef CSIdentityAuthorityCopyLocalizedName(CSIdentityAuthorityRef authority)

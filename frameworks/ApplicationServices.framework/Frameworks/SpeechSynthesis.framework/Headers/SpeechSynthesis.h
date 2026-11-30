@@ -208,6 +208,10 @@ extern const CFStringRef kSpeechSyncCallBack AVAILABLE_MAC_OS_X_VERSION_10_5_AND
 
 extern const CFStringRef kSpeechPhonemeCallBack AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+extern const CFStringRef kSpeechErrorCallBack AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kSpeechWordCallBack AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 extern const CFStringRef kSpeechErrorCFCallBack AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 extern const CFStringRef kSpeechWordCFCallBack AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;

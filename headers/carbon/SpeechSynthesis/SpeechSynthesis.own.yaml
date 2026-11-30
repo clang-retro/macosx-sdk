@@ -112,6 +112,8 @@
 - variable: "const CFStringRef kSpeechSpeechDoneCallBack"
 - variable: "const CFStringRef kSpeechSyncCallBack"
 - variable: "const CFStringRef kSpeechPhonemeCallBack"
+- variable: "const CFStringRef kSpeechErrorCallBack"
+- variable: "const CFStringRef kSpeechWordCallBack"
 - variable: "const CFStringRef kSpeechErrorCFCallBack"
 - variable: "const CFStringRef kSpeechWordCFCallBack"
 - variable: "const CFStringRef kSpeechModeText"

@@ -44,3 +44,11 @@
 - proto: CFStringRef HICopyAccessibilityRoleDescription(CFStringRef inRole, CFStringRef inSubrole)
 - proto: CFStringRef HICopyAccessibilityActionDescription(CFStringRef inAction)
 - proto: OSStatus HIObjectOverrideAccessibilityContainment(HIObjectRef inHIObject, AXUIElementRef inDesiredParent, AXUIElementRef inDesiredWindow, AXUIElementRef inDesiredTopLevelUIElement)
+# Mac OS X 10.5: delegates of an object, and the object of an event target.
+- typedef: {name: HIDelegatePosition, type: CFStringRef}
+- variable: const CFStringRef kHIDelegateBeforeKey
+- variable: const CFStringRef kHIDelegateAfterKey
+- proto: OSStatus HIObjectAddDelegate(HIObjectRef inObject, HIObjectRef inDelegate, HIDelegatePosition inPosition)
+- proto: OSStatus HIObjectRemoveDelegate(HIObjectRef inObject, HIObjectRef inDelegate, HIDelegatePosition inPosition)
+- proto: OSStatus HIObjectCopyDelegates(HIObjectRef inObject, HIDelegatePosition inPosition, CFArrayRef *outDelegates)
+- proto: HIObjectRef HIObjectFromEventTarget(EventTargetRef inTarget)

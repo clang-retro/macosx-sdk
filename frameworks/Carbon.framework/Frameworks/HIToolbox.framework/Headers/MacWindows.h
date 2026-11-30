@@ -28,6 +28,11 @@
 #include <HIToolbox/HIGeometry.h>
 #include <HIToolbox/HIToolbar.h>
 #include <HIToolbox/Menus.h>
+#if !defined(__has_include) || __has_include(<LaunchServices/LaunchServices.h>)
+#include <LaunchServices/LaunchServices.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
 #include <QD/QD.h>
 #else
@@ -606,6 +611,16 @@ extern OSStatus SetWindowToolbar(WindowRef inWindow, HIToolbarRef inToolbar) AVA
 extern OSStatus ShowHideWindowToolbar(WindowRef inWindow, Boolean inShow, Boolean inAnimate) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 extern Boolean IsWindowToolbarVisible(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIWindowSetBottomBarHeight(WindowRef inWindow, CGFloat inHeight) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIWindowGetBottomBarHeight(WindowRef inWindow, CGFloat *outHeight) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+extern HIPoint * HIGetMousePosition(HICoordinateSpace inSpace, void *inObject, HIPoint *outPoint) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 enum {
     documentProc = 0,

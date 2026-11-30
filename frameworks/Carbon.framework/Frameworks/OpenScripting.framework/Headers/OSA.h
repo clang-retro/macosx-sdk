@@ -216,6 +216,12 @@ extern OSAError OSALoadExecuteFile(ComponentInstance scriptingComponent, const F
 
 extern OSAError OSADoScriptFile(ComponentInstance scriptingComponent, const FSRef *scriptFile, OSAID contextID, DescType desiredType, SInt32 modeFlags, AEDesc *resultingText) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+extern OSAError OSACopyScriptingDefinitionFromURL(CFURLRef url, SInt32 modeFlags, CFDataRef *sdef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSAError OSACopySourceString(ComponentInstance scriptingComponent, OSAID scriptID, SInt32 modeFlags, CFAttributedStringRef *result) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSAError OSACopyDisplayString(ComponentInstance scriptingComponent, OSAID scriptID, SInt32 modeFlags, CFAttributedStringRef *result) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

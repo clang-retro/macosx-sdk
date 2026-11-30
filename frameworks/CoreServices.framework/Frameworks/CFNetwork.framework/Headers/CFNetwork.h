@@ -94,6 +94,13 @@
 #include <CFNetwork/CFProxySupport.h>
 #endif
 
+/*
+ * clang-retro macosx-sdk added this header of Mac OS X 10.5 on 2026-11-30.
+ */
+#ifndef __CFNETWORKERRORS__
+#include <CFNetwork/CFNetworkErrors.h>
+#endif
+
 
 #endif /* __CFNETWORK__ */
 

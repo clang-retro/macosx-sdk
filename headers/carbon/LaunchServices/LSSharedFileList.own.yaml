@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The shared file lists of Mac OS X
+# 10.5: the login items, the recent items and the favorites of the
+# sidebar.
+- include: CoreFoundation/CoreFoundation.h
+- include: Security/Authorization.h
+- typedef: {name: LSSharedFileListRef, type: struct OpaqueLSSharedFileListRef*}
+- typedef: {name: LSSharedFileListItemRef, type: struct OpaqueLSSharedFileListItemRef*}
+- variable: const CFStringRef kLSSharedFileListFavoriteVolumes
+- variable: const CFStringRef kLSSharedFileListFavoriteItems
+- variable: const CFStringRef kLSSharedFileListRecentApplicationItems
+- variable: const CFStringRef kLSSharedFileListRecentDocumentItems
+- variable: const CFStringRef kLSSharedFileListRecentServerItems
+- variable: const CFStringRef kLSSharedFileListSessionLoginItems
+- variable: const CFStringRef kLSSharedFileListGlobalLoginItems
+- variable: const CFStringRef kLSSharedFileListRecentItemsMaxAmount
+- variable: const CFStringRef kLSSharedFileListVolumesComputerVisible
+- variable: const CFStringRef kLSSharedFileListVolumesIDiskVisible
+- variable: const CFStringRef kLSSharedFileListVolumesNetworkVisible
+- variable: LSSharedFileListItemRef kLSSharedFileListItemBeforeFirst
+- variable: LSSharedFileListItemRef kLSSharedFileListItemLast
+- variable: const CFStringRef kLSSharedFileListItemHidden
+- enum:
+    values:
+    - {name: kLSSharedFileListNoUserInteraction, value: 1}
+    - {name: kLSSharedFileListDoNotMountVolumes, value: 2}
+- typedef: {name: LSSharedFileListResolutionFlags, type: UInt32}
+- callback: void LSSharedFileListChangedProcPtr(LSSharedFileListRef inList, void *context)
+- proto: CFTypeID LSSharedFileListGetTypeID(void)
+- proto: CFTypeID LSSharedFileListItemGetTypeID(void)
+- proto: LSSharedFileListRef LSSharedFileListCreate(CFAllocatorRef inAllocator, CFStringRef inListType, CFTypeRef listOptions)
+- proto: OSStatus LSSharedFileListSetAuthorization(LSSharedFileListRef inList, AuthorizationRef inAuthorization)
+- proto: void LSSharedFileListAddObserver(LSSharedFileListRef inList, CFRunLoopRef inRunloop, CFStringRef inRunloopMode, LSSharedFileListChangedProcPtr callback, void *context)
+- proto: void LSSharedFileListRemoveObserver(LSSharedFileListRef inList, CFRunLoopRef inRunloop, CFStringRef inRunloopMode, LSSharedFileListChangedProcPtr callback, void *context)
+- proto: UInt32 LSSharedFileListGetSeedValue(LSSharedFileListRef inList)
+- proto: CFTypeRef LSSharedFileListCopyProperty(LSSharedFileListRef inList, CFStringRef inPropertyName)
+- proto: OSStatus LSSharedFileListSetProperty(LSSharedFileListRef inList, CFStringRef inPropertyName, CFTypeRef inPropertyData)
+- proto: CFArrayRef LSSharedFileListCopySnapshot(LSSharedFileListRef inList, UInt32 *outSnapshotSeed)
+- proto: LSSharedFileListItemRef LSSharedFileListInsertItemURL(LSSharedFileListRef inList, LSSharedFileListItemRef insertAfterThisItem, CFStringRef inDisplayName, IconRef inIconRef, CFURLRef inURL, CFDictionaryRef inPropertiesToSet, CFArrayRef inPropertiesToClear)
+- proto: LSSharedFileListItemRef LSSharedFileListInsertItemFSRef(LSSharedFileListRef inList, LSSharedFileListItemRef insertAfterThisItem, CFStringRef inDisplayName, IconRef inIconRef, const FSRef *inFSRef, CFDictionaryRef inPropertiesToSet, CFArrayRef inPropertiesToClear)
+- proto: OSStatus LSSharedFileListItemMove(LSSharedFileListRef inList, LSSharedFileListItemRef inItem, LSSharedFileListItemRef inMoveAfterItem)
+- proto: OSStatus LSSharedFileListItemRemove(LSSharedFileListRef inList, LSSharedFileListItemRef inItem)
+- proto: OSStatus LSSharedFileListRemoveAllItems(LSSharedFileListRef inList)
+- proto: UInt32 LSSharedFileListItemGetID(LSSharedFileListItemRef inItem)
+- proto: IconRef LSSharedFileListItemCopyIconRef(LSSharedFileListItemRef inItem)
+- proto: CFStringRef LSSharedFileListItemCopyDisplayName(LSSharedFileListItemRef inItem)
+- proto: OSStatus LSSharedFileListItemResolve(LSSharedFileListItemRef inItem, UInt32 inFlags, CFURLRef *outURL, FSRef *outRef)
+- proto: CFTypeRef LSSharedFileListItemCopyProperty(LSSharedFileListItemRef inItem, CFStringRef inPropertyName)
+- proto: OSStatus LSSharedFileListItemSetProperty(LSSharedFileListItemRef inItem, CFStringRef inPropertyName, CFTypeRef inPropertyData)

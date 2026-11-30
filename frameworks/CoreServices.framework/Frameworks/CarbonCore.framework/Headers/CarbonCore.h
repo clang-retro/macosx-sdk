@@ -17,6 +17,7 @@
 #include <CarbonCore/Endian.h>
 #include <CarbonCore/AVLTree.h>
 #include <CarbonCore/Aliases.h>
+#include <CarbonCore/BackupCore.h>
 #include <CarbonCore/CodeFragments.h>
 #include <CarbonCore/Collections.h>
 #include <CarbonCore/Components.h>

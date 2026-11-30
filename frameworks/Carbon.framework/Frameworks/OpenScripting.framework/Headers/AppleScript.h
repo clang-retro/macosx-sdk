@@ -72,6 +72,10 @@ extern OSAError ASGetSourceStyles(ComponentInstance scriptingComponent, STHandle
 
 extern OSAError ASGetSourceStyleNames(ComponentInstance scriptingComponent, long modeFlags, AEDescList *resultingSourceStyleNamesList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern OSAError ASCopySourceAttributes(ComponentInstance scriptingComponent, CFArrayRef *resultingAttributes) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSAError ASSetSourceAttributes(ComponentInstance scriptingComponent, CFArrayRef attributes) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

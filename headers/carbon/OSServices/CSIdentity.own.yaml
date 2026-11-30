@@ -1,0 +1,76 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The identities (users and groups)
+# of the Identity Services of Mac OS X 10.5. The items that use
+# CFErrorRef are only for 10.5, because CFError.h has CFErrorRef only
+# for 10.5.
+- include: CoreFoundation/CoreFoundation.h
+- include: sys/types.h
+- include: Security/SecBase.h
+- include: Security/Authorization.h
+- typedef: {name: CSIdentityRef, type: struct __CSIdentity*}
+- typedef: {name: CSIdentityQueryRef, type: struct __CSIdentityQuery*}
+- variable: const CFStringRef kCSIdentityGeneratePosixName
+- enum:
+    values:
+    - {name: kCSIdentityClassUser, value: 1}
+    - {name: kCSIdentityClassGroup, value: 2}
+- typedef: {name: CSIdentityClass, type: CFIndex}
+- enum:
+    values:
+    - {name: kCSIdentityFlagNone, value: 0}
+    - {name: kCSIdentityFlagHidden, value: 1}
+- typedef: {name: CSIdentityFlags, type: CFOptionFlags}
+- proto: CFTypeID CSIdentityGetTypeID(void)
+- proto: CSIdentityRef CSIdentityCreate(CFAllocatorRef allocator, CSIdentityClass identityClass, CFStringRef fullName, CFStringRef posixName, CSIdentityFlags flags, CSIdentityAuthorityRef authority)
+- proto: CSIdentityRef CSIdentityCreateCopy(CFAllocatorRef allocator, CSIdentityRef identity)
+- proto: CSIdentityClass CSIdentityGetClass(CSIdentityRef identity)
+- proto: CSIdentityAuthorityRef CSIdentityGetAuthority(CSIdentityRef identity)
+- proto: CFUUIDRef CSIdentityGetUUID(CSIdentityRef identity)
+- proto: CFStringRef CSIdentityGetFullName(CSIdentityRef identity)
+- proto: id_t CSIdentityGetPosixID(CSIdentityRef identity)
+- proto: CFStringRef CSIdentityGetPosixName(CSIdentityRef identity)
+- proto: CFStringRef CSIdentityGetEmailAddress(CSIdentityRef identity)
+- proto: CFURLRef CSIdentityGetImageURL(CSIdentityRef identity)
+- proto: CFDataRef CSIdentityGetImageData(CSIdentityRef identity)
+- proto: CFStringRef CSIdentityGetImageDataType(CSIdentityRef identity)
+- proto: CFArrayRef CSIdentityGetAliases(CSIdentityRef identity)
+- proto: Boolean CSIdentityIsMemberOfGroup(CSIdentityRef identity, CSIdentityRef group)
+- proto: Boolean CSIdentityIsHidden(CSIdentityRef identity)
+- proto: CFDataRef CSIdentityCreatePersistentReference(CFAllocatorRef allocator, CSIdentityRef identity)
+- proto: Boolean CSIdentityIsEnabled(CSIdentityRef user)
+- proto: Boolean CSIdentityAuthenticateUsingPassword(CSIdentityRef user, CFStringRef password)
+- proto: SecCertificateRef CSIdentityGetCertificate(CSIdentityRef user)
+- proto: CSIdentityQueryRef CSIdentityCreateGroupMembershipQuery(CFAllocatorRef allocator, CSIdentityRef group)
+- proto: void CSIdentitySetFullName(CSIdentityRef identity, CFStringRef fullName)
+- proto: void CSIdentitySetEmailAddress(CSIdentityRef identity, CFStringRef emailAddress)
+- proto: void CSIdentitySetImageURL(CSIdentityRef identity, CFURLRef url)
+- proto: void CSIdentitySetImageData(CSIdentityRef identity, CFDataRef imageData, CFStringRef imageDataType)
+- proto: void CSIdentityAddAlias(CSIdentityRef identity, CFStringRef alias)
+- proto: void CSIdentityRemoveAlias(CSIdentityRef identity, CFStringRef alias)
+- proto: void CSIdentityAddMember(CSIdentityRef group, CSIdentityRef member)
+- proto: void CSIdentityRemoveMember(CSIdentityRef group, CSIdentityRef member)
+- proto: void CSIdentitySetIsEnabled(CSIdentityRef user, Boolean isEnabled)
+- proto: void CSIdentitySetPassword(CSIdentityRef user, CFStringRef password)
+- proto: void CSIdentitySetCertificate(CSIdentityRef user, SecCertificateRef certificate)
+- proto: void CSIdentityDelete(CSIdentityRef identity)
+- {proto: "Boolean CSIdentityCommit(CSIdentityRef identity, AuthorizationRef authorization, CFErrorRef *error)", if: &v105 "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- enum:
+    values:
+    - {name: kCSIdentityCommitCompleted, value: 1}
+- callback: void CSIdentityStatusUpdatedCallback(CSIdentityRef identity, CFIndex status, CFErrorRef error, void *info)
+  if: *v105
+- struct:
+    name: CSIdentityClientContext
+    if: *v105
+    align: power
+    members:
+    - {name: version, type: CFIndex}
+    - {name: info, type: void*}
+    - {name: retainInfo, type: CFAllocatorRetainCallBack}
+    - {name: releaseInfo, type: CFAllocatorReleaseCallBack}
+    - {name: copyInfoDescription, type: CFAllocatorCopyDescriptionCallBack}
+    - {name: statusUpdated, type: CSIdentityStatusUpdatedCallback}
+- {proto: "Boolean CSIdentityCommitAsynchronously(CSIdentityRef identity, const CSIdentityClientContext *clientContext, CFRunLoopRef runLoop, CFStringRef runLoopMode, AuthorizationRef authorization)", if: *v105}
+- proto: Boolean CSIdentityIsCommitting(CSIdentityRef identity)
+- proto: void CSIdentityRemoveClient(CSIdentityRef identity)

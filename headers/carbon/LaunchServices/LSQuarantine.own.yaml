@@ -1,0 +1,18 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The keys and values of the
+# quarantine properties of a file (kLSItemQuarantineProperties), Mac OS X
+# 10.5.
+- include: CoreFoundation/CoreFoundation.h
+- variable: const CFStringRef kLSQuarantineAgentNameKey
+- variable: const CFStringRef kLSQuarantineAgentBundleIdentifierKey
+- variable: const CFStringRef kLSQuarantineTimeStampKey
+- variable: const CFStringRef kLSQuarantineTypeKey
+- variable: const CFStringRef kLSQuarantineTypeWebDownload
+- variable: const CFStringRef kLSQuarantineTypeOtherDownload
+- variable: const CFStringRef kLSQuarantineTypeEmailAttachment
+- variable: const CFStringRef kLSQuarantineTypeInstantMessageAttachment
+- variable: const CFStringRef kLSQuarantineTypeCalendarEventAttachment
+- variable: const CFStringRef kLSQuarantineTypeOtherAttachment
+- variable: const CFStringRef kLSQuarantineOriginURLKey
+- variable: const CFStringRef kLSQuarantineDataURLKey

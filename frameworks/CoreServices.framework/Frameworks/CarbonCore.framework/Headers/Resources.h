@@ -51,6 +51,10 @@ extern OSErr GetNextResourceFile(SInt16 curRefNum, SInt16 *nextRefNum) AVAILABLE
 
 extern OSErr FSCreateResourceFork(const FSRef *ref, UniCharCount forkNameLength, const UniChar *forkName, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
+typedef SInt16 ResFileRefNum;
+
+extern OSErr FSOpenOrphanResFile(const FSRef *ref, SignedByte permission, ResFileRefNum *refNum) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 enum {
     resSysHeap = 64,
     resPurgeable = 32,

@@ -118,6 +118,10 @@ NO_HEADERS = {
 # Extra compiler flags for frameworks whose headers include each other
 # by short names. FW is replaced with the Frameworks folder.
 FLAGS = {
+    # AE and LaunchServices are in CoreServices from 10.5, but their
+    # headers are in ApplicationServices in frameworks/ (build-sysroot.sh
+    # moves them). With this flag, CoreServices.h finds and counts them.
+    "CoreServices": ["-FFW/ApplicationServices.framework/Frameworks"],
     "Tcl": ["-DMAC_OSX_TCL", "-IFW/Tcl.framework/Headers"],
     "Tk": ["-DMAC_OSX_TCL", "-DMAC_OSX_TK", "-IFW/Tcl.framework/Headers",
            "-IFW/Tk.framework/Headers"],
@@ -239,6 +243,79 @@ PRIVATE = [
      "private interfaces of HIServices for the Dock, drag, scrap and appearance"),
     (("ApplicationServices",), "c", r"^AXTextMarker",
      "private text marker objects of the accessibility interface"),
+    (("ApplicationServices",), "c",
+     r"^CG(ApplicationProperty|BitmapContextDelegate|ColorCodeFragment|LogContext|Preferences|"
+     r"LayerKit)[A-Z]|^CG(DefaultsCopyString|CFStringCreate|ErrorBreakpoint|GetMD5DigestOfBytes|"
+     r"CopyBasicPropertiesOfImageAtPath|SetTransformNotificationHandler|TextClippingCreatePath|"
+     r"WindowContextGetTransform|RectApplyInverseAffineTransform|PointInIconRef|RectInIconRef|"
+     r"PathApplyByClosingSubpaths|(Function|Layer|Shading)NotificationCenter|"
+     r"Shading(CreateCustom|CreateWithCallbacks|CreateWithCoreImage|CreateWithShading|"
+     r"DelegateDrawShading|GetAuxiliaryInfo|GetBackground|GetDescriptor)|"
+     r"Pattern(DelegateDrawPattern|GetAuxiliaryInfo)|"
+     r"BitmapContext(GetTransform|SetData|SetDataWithAlpha)|"
+     r"ColorSpace(CopyDefaultColor|CreateCodeFragment|GetMD5Digest|GetProcessColorModel|"
+     r"SupportsOutput)|"
+     r"Data(ConsumerClose|ConsumerCreateWithFilename|ProviderCreateWithFaultDataCallback|"
+     r"ProviderCreateWithSwappedProvider|ProviderGetSize2|ProviderUngetBytePtr)|"
+     r"Event(CopyIOHIDEvent|SetIOHIDEvent|CopyNextEvent|CreateNextEvent|CreateDataWithOptions|"
+     r"CreateFromDataAndSource|GetUnflippedWindowLocation)|"
+     r"Function(CopyPDFDescription|CreateLinearInterpolation|EvaluateFloat|"
+     r"SetPDFDescriptionCallback)|Gradient(GetColorSpace|GetFunction|Print)|"
+     r"PDF(ArrayGetOffset|DictionaryGetOffset|StringGetRawBytePtr|"
+     r"ContentStreamCreateResolvedColor|ContentStreamGetDeviceColorSpace|ContextAddAnnotation|"
+     r"ContextAddCatalogEntry|Scanner(Pop|Push)(MarkedContent|Table))|"
+     r"PDFDocument(AuthenticateOwnerPassword|AuthenticateUserPassword|CopyInfoDictionary|"
+     r"CopyOutputIntents|Error|GetErrorHandler|SetErrorHandler)|"
+     r"PSConverterCreateSynchronous\w*)$|^kCG(PDFDocument|PSDSC)[A-Z]|"
+     r"^kCG((Function|Layer|Pattern|Shading)WillDeallocate|AllowDebuggingDefaults|"
+     r"ColorSpaceGenericRGBHDR|Domain|PSFeatureInfoKey|PSGenerateProtectedOutput|"
+     r"PSOutputDeviceDPI|PSOutputFormatKey|TransparencyLayerContentBounds)$",
+     "private CoreGraphics names of 10.5: PDF document internals, shading and pattern "
+     "delegates, color code fragments, event serialization, preferences and logging"),
+    (("ApplicationServices",), "c",
+     r"^CTFont(CollectionCreateForLocale|CopyOTFontFeatureTable|CopyQuickdrawInstances|"
+     r"CopySampleString|CreateForCharacters|GetTransformed\w+|MatchesPrimaryLanguage)$|"
+     r"^CTFontDescriptor(CompareFontFamilyNames|CopyAvailableFontFamilyNames|"
+     r"CopyAvailableFontNames|CreateMatchingFontDescriptorsWithOptions|"
+     r"CreateWithAttributesAndOptions|GetSymbolicTraits|IsVisible|MatchesPrimaryLanguage)$|"
+     r"^CTLine(CopyCaretPathForStringIndex|CopyHighlightPathForStringRange|"
+     r"GetTypographicBoundsOfAttributedString)$|^CTTypesetterCreateLineWithOptions$|"
+     r"^kCT(BaselineAttributeName|FontDesignLanguagesAttribute|FontQuickdraw\w+|"
+     r"FontSystemPrefix|FrameHangingDescendersAttributeName|FrameIntegerLineMetricsAttributeName|"
+     r"IntegerMetricsAttributeName|LineOptionAllowStringAccess|RenderingStyleAttributeName)$",
+     "private Core Text names of 10.5 (font matching, QuickDraw font, caret path "
+     "and frame options); the CoreText headers declare the public names"),
+    (("ApplicationServices",), "class", r"^CTGlyphStorageInterface$",
+     "internal glyph storage class of Core Text"),
+    (("ApplicationServices",), "c",
+     r"^PMQuartzFilter|^PM(CreatePaperInfoTicketFromPPDPaperName|LogError|"
+     r"PPDCreateTranslated(Choice|Option)|PageFormatComputeAdjustedRects|"
+     r"PaperGetStandardPaperName|PaperSetCustom|PrintSettingsToOptionsWithPrinter|"
+     r"PrinterCopyMembers|PrinterCopyRequiredUserCredentails|PrinterGetConsumablesDisclaimer|"
+     r"PrinterGetCustomPaperSizeHardwareSheetSize|PrinterGetImage|PrinterGetPrinterInfo|"
+     r"PrinterIsGenericPrinter|PrinterIsTioga|PrinterIsTiogaPrinter|"
+     r"PrinterRequiresUserCredentials|PrinterSetConsumablesDisclaimer|"
+     r"PrinterSupportsMatchingMode|SessionBeginDocumentNoDialogPrivate|"
+     r"Session(Disable|Enable)PresetsPopUp|Session(Get|Set)ColorMatchingModeLock|"
+     r"SessionSetColorMatchingModeNoLock|SessionSetDefaultButtonTitleCFString|"
+     r"Session(Get|Set)DocumentTags|SessionSetPrintingDialogTitleCFString|"
+     r"TemplateCreateLightXML|TicketCopyKeys|TicketCreateMutableDict|TicketToLightXML)$|"
+     r"^(PPDQuickLookIsPPD|addPercentEscapes|getMatchedMediaNameFromPrinter|"
+     r"getPDFSpoolingFunctionCallbacks|parsePostScriptStatus|service_(en|dis)able(_job)?)$",
+     "private Quartz filter, printer, session and ticket names of PrintCore (10.5)"),
+    (("ApplicationServices",), "c",
+     r"^ATS(CopyFontForAutoActivationIfNecessary|CopySpecifiedSetting|FontCanBeAutoActivated|"
+     r"FontCopyAutoActivationConfirmDialogResult|FontCopyMDQueryResult|"
+     r"FontCopyPostSriptNameAndFindSuitcaseFromLWFN|FontFindSuitcaseFromLWFN|FontFindWithROS|"
+     r"FontQueryHasHandler|IsFontFileX|SendFontQuery)$|^kATSAutoActivationConfirm|"
+     r"^kATSValidation(GenerateFontChecksum|IgnoreDumpFiles|SkipDuplicateFontCheck)$|"
+     r"^(kSpeechBlockTemporarilyProperty|kVoiceSupportedCharacters|"
+     r"kVoiceIndividuallySpokenCharacters|SRSetSecurityFlags|HIDPIGetScaleFactor|"
+     r"MSHMIGSourceSet(NoSendersCallback|SendOnceCallback)|"
+     r"DCM(CopyParametersFromData|CreateDataWithParameters)|"
+     r"kAX(ParagraphStyleTextAttribute|TextAlignmentKey|VisualTextAlignmentKey))$",
+     "private font auto-activation, speech, Mach message and accessibility names "
+     "of ATS, SpeechSynthesis and HIServices (10.5)"),
     (("ApplicationServices",), "c", r"^QD(Platform|Debug)[A-Z]",
      "internal platform and debug layers of QuickDraw"),
     (("ApplicationServices",), "c", r"^(CPL|PJC|CPX)[A-Z]",
@@ -260,6 +337,37 @@ PRIVATE = [
      r"Segment(Create|Destroy|Dot|MinStrokeSize)|"
      r"Stroke(Averages|Destroy|Duplicate|FindBounds|Sort))$",
      "internal functions of the Ink handwriting recognizer"),
+    (("Carbon",), "c",
+     r"^PM(Command|Compatibility|Manufacturer|Model|Serial)(Abbrv2?)?String$|"
+     r"^PM(CreatePrinterInfoController|CreatePrinterSupplyController|DriverSupportsPrinter|"
+     r"ExtractDriverName)$|^PMPrepareAppKit|^USB(GetDeviceID|GetDeviceInfo2?|IteratePrinters)$|"
+     r"^(CheckPrinterList|ComputerLocation|addPrinter|dprintf|examineBundle|examineFile|"
+     r"getAttributesForPrinters|getKnownDevices|getPrinterNames|getPrinters|kInitialTuples|"
+     r"kMaxBackoff|kMetaDataDictionaryKey|kTimeToLive|openPreferencesPane|"
+     r"stringWithKnownEncodings|supports(Current|Intel|PowerPC)Arcitecture|MatchNameAndQueueID|"
+     r"ProcessDirectory)$",
+     "internal printer browser, printer setup and AppKit bridge functions of the "
+     "Print framework (10.5)"),
+    (("Carbon",), "class",
+     r"^(AppleTalk(LookupBrowser|Printer)|ConnectionInfo|DNSSD(Browser|Configure|Printer)|"
+     r"IOMHost|IOModule|LookupInfo(Item|List)|PBM(Host|Module)|PM(Banner|BarBackground|"
+     r"BrowserNoUIPlugin|BrowserPlugin|BrowserPrinter|Host|Module|PluginsManager)|"
+     r"PPD(Banner|Manager|PopUpButton)|Printer(Configure|Inspector)|Shared(Browser|Printer)|"
+     r"Tioga(Host|Module|ModuleCache|ModuleFactory))$",
+     "Objective-C classes of the printer browser and printer setup plug-ins of the "
+     "Print framework (10.5)"),
+    (("Carbon",), "c",
+     r"^HI(LevelIndicator|Drag|MenuItemView)[A-Z]|^HIMenu((Copy|Set)ItemViewClass|GetItemView)$|"
+     r"^HIView(DrawNSImage|(Retain|Release|Set)ImageContent|CopyImageContentWithSize|"
+     r"GetThemeTextInfo|SetUpTextColor)$|^HIWindow(GetThemeBackground|SetToolbarView)$|"
+     r"^(CreateCGImageFromPixMapList|GetPixMapList\w*|GetPreviousMenu|InvalidateMenuBarFilter|"
+     r"KeyEventMatchesUniCharAndModifiers|KeyEventSetDerivedData|PostFakeMenuSelectionEvent|"
+     r"ProcessInputSourceSwitchEventCandidate|RegisterUndoEventForHIObject|"
+     r"SetCocoaAccessibilityCallbacks|(New|Dispose|Invoke)EventParamPromiseUPP|"
+     r"KLCreateKCAPDataForKbdType|OpenDotInkWebPage|HIEditUnicodeTextSetFormatter|"
+     r"kFontPanel(BackgroundColorAttributeName|MouseTrackingState))$",
+     "private level indicator, drag tracking, menu item view, image content, "
+     "Cocoa bridge and keyboard functions of HIToolbox (10.5)"),
     (("Carbon",), "c", r"^(SFS|IBX|IBCarbon|TXNLL|NSLX|PMDNSSD)[A-Z]|^HIPerfTest|^CCP_",
      "private speech feedback, nib coder, MLTE low level, NSL dialog, "
      "printer browsing, performance test and Carbon/Cocoa panel layers"),
@@ -283,6 +391,80 @@ PRIVATE = [
      r"^(NWNode|NWBrowser|NSLX|DTDB|AIAT|CCFM_|FSReservation|DCSDictionary|DCSRecord)|_VDI$",
      "private network browser, NSL, desktop database, allocator, CFM, "
      "file reservation and dictionary layers"),
+    (("CoreServices",), "c",
+     r"^(CFURL(Request|Response|Connection|Credential|Cache|Protocol|Download|ProtectionSpace|"
+     r"AuthChallenge)|CFCachedURLResponse|CFHTTPCookie|CFHTTPConnection|CFNScheduling|Ntlm)[A-Z]|"
+     r"^kCFURL(Connection|Credential|Response)[A-Z]|"
+     r"^kCFStreamProperty(CONNECT|PreviousCONNECT|DataContext|HTTPErrorOnLostConnection$|"
+     r"HTTPRequest$|ProxyExceptionsList$|UseAddressCache$)|"
+     r"^(kCFStreamErrorHTTPConnectionLost|kCFHTTPRedirectionResponse|"
+     r"kCFStreamSocketSecurityLevelTLSv1SSLv3|CFHTTPAuthenticationAllowsSingleSignOn|"
+     r"CFNetServiceIsBonjourAvailable|CFReadStreamCreateWithFormArray|"
+     r"CFStreamCreatePairWithNetServicePieces)$",
+     "private URL loading, cookie, cache, credential and download layers of "
+     "CFNetwork (Foundation uses them; they are public only in later releases)"),
+    (("CoreServices",), "c", r"^kNW(Node|Browser)[A-Z]",
+     "constants of the private network browser (NWNode, NWBrowser)"),
+    (("CoreServices",), "c",
+     r"^kCSBackup|^k(Backups?|Snapshot)[A-Z]|^(kCompletionDateXAttrKey|kCSBackToMyMacStateChanged|"
+     r"kCSAOSResourcesUpdatedNotification)$",
+     "keys and notifications of the Time Machine backup daemon; BackupCore.h "
+     "declares only CSBackupSetItemExcluded and CSBackupIsItemExcluded"),
+    (("CoreServices",), "c",
+     r"^kMD(Indexing|Config|S[A-Z]|ExclusionsNotification$|ServerPortName$|ScopeArray$)|"
+     r"^kMDQuery(Batch|GroupMaxCount$|IsLive$|MatchOnlyFinderFiles$|MatchSupportFiles$|"
+     r"MaxCount$|ResultMatchedFields$|String|WantsPerfData$)|"
+     r"^MDItem(Set|Remove)Attribute|^MDItem(CopyAttributesBulk|CreateForAbsolutePaths|"
+     r"SetLocalizedAttribute)$|^MDQuery(IsStopped|SetMatchesSupportFiles)$|"
+     r"^kMDAttribute(Array|PreviewValues|RelatedValues)$|^kMDItem(DocumentLineage|SupportFileType)$",
+     "private indexing, configuration, server and attribute setter names of "
+     "Metadata (Spotlight)"),
+    (("CoreServices",), "c",
+     r"^DCS(?!CopyTextDefinition$|GetTermRangeInString$)[A-Z]|^k?IDX[A-Z]|"
+     r"^(kDCSActiveDictionariesChangedNotification|CopySimpleDefinitionForTerm)$",
+     "private dictionary panel and dictionary index (IDX) functions of "
+     "DictionaryServices; DictionaryServices.h declares DCSCopyTextDefinition "
+     "and DCSGetTermRangeInString"),
+    (("CoreServices",), "c",
+     r"^CSIdentityStore|^CSIdentity(CreateUser|CreateGroup|GetVariant)$|"
+     r"^(IdentitySyncDotMacUserCert|kCS(Default|Local|Network)IdentityAuthority|"
+     r"kCS(Local|Network|System)IdentityStoreName)$",
+     "private identity store layer of the Identity Services; the public "
+     "functions use CSIdentityAuthorityRef"),
+    (("CoreServices",), "c",
+     r"^kLSSharedFileList(AFP|FTP|NMB|SMB|Sharing|SharePoints|GuestAccess|TimedShutdown|"
+     r"CancelShutdown|Automounted|Dock|FavoriteServers|Managed|NetworkBrowser|RecentHostItems|"
+     r"Restricted|SavedSearches|VolumesShow|ApplicationRecentDocuments|"
+     r"Item(Locked|Managed|Persistent|ShareName|SharePointNotAvailable)$)|"
+     r"^LSSharedFileList(InsertItemAlias|ItemCopyAliasData|ItemSet)$|^SFLItemGetURLRef$",
+     "private lists (file sharing, Dock, sidebar settings) and alias calls of "
+     "the shared file lists"),
+    (("CoreServices",), "c",
+     r"^kLS((Computer|Network|RemoteDisc)RootCanonicalName|"
+     r"(Local|Network|System|User)LibraryBundleIdentifier|ItemArchitectures\w+|"
+     r"ItemDisplayKindWithPlatformInfo|ItemIsInBackupSnapshot)$|^LSGetOpenRoles$|"
+     r"^kUTType(AppleMac|ApplicationsFolder|Computer|Device|DotMac|DropFolder|FileSharepoint|"
+     r"GenericPC|LibraryFolder|NetworkNeighborhood|ServersFolder|UnixExecutable)$|^kUTTagClassDeviceModelCode$|"
+     r"^UTTypeCopy(Child|Parent)Identifiers$|^UTTypeShow$",
+     "private item attributes, device and folder types and type tree calls of "
+     "Launch Services"),
+    (("CoreServices",), "c",
+     r"^kFS(FileManagerVolumeProperty|VolumeProperty|VolumeRefNum|"
+     r"Is(Airport|NetworkOptical|TimeMachine)Volume|ReservationPidArray)|"
+     r"^FS(Path)?(Copy|Move)Object(Async|Sync)WithCallbacks$|"
+     r"^FS(Path)?(Copy|Set|Remove)ExtendedAttribute",
+     "private volume property, extended attribute and callback copy calls of "
+     "the File Manager"),
+    (("CoreServices",), "c",
+     r"^kIS(Icon|ARGB|CGImageRef)|^(GetIconRefFromUTI|GetIconRefFromSharedImageRef|"
+     r"GetSharedImageRefFromIconRef|IsDataAvailableInImageRef|DebugDumpGestalt|DebugGestalt|"
+     r"DebugGestaltStr|GetScriptManagerVariable_Internal|"
+     r"SetScriptManagerVariable_KeyScriptOverride|LMInvalidateKeyCache|PrintFSRefPath|"
+     r"SKIndexFlushCache|SKIndexShouldFlushCache|SKSetDefault|gSCKnownSKPlugins|gSKGlobalFlags|"
+     r"UCCompileuchr|UCCreateUSetForUchr|UCGenerateSwappedUchr|CreateUSetForKCHR|"
+     r"GetFolderNameUnicode|AEDescribeDesc|mach_msg_dispatch\w*|mach_port_set_queue_limit)$",
+     "private icon image, debug, script, keyboard layout and SearchKit cache "
+     "functions of 10.5"),
     (("AppKit",), "class",
      r"^NS(Nav|Theme|ToolTip|AppleMenu|Download|Accessibility)|Binder$|"
      r"^NS(Window|View|Menu|TextView|Text)Template$|"
@@ -820,6 +1002,54 @@ PRIVATE = [
      "BLAS, LAPACK or vForce name, for Fortran callers"),
     (("QuickTime",), "c", r"^(WF|Warhol|QTVU|Dbg)[A-Z]",
      "private file, alias, visual unit and debug layers of QuickTime"),
+    (("QuickTime",), "c",
+     r"^(AudioContext|ChannelLayoutAccumulator|QTSecurityPolicy|QTMovieStatus|QTMovieExportSession|"
+     r"QTUIPanel|Private|VisualCompositorVU)[A-Z]|^kQT(ClosedCaption|Subtitle)[A-Z]|"
+     r"^QTMetaData(GetContainerProperty\w*|SetContainerProperty|GetItemWithPersistentID|New\w*)$|"
+     r"^QT(Copy|Set|Update)(Movie|Track)ProfileInformation$|^QT(Copy|Get|Set)SampleMetaData\w*$|"
+     r"^QTSampleTableCopyMetaData$|"
+     r"^QTComponentPropertyListenerCollection(AddDeferredListener|DispatchDeferredIfNeeded|"
+     r"MakeDeferrable)$|"
+     r"^(AudioAnalyzerCreateForTrack|AudioChannelLayoutContainsDuplicateDescriptions|"
+     r"ValidateAudioChannelLayout|ClockGetFastDispatchInfo|ClockGetSampleForHostTime|"
+     r"ClockSetSampleOffset|ClockSetSampleOffsetAndLatency|ClockUpdateSoundSamplesAndTimeStamp|"
+     r"GetMP4ASBDfromESDS|GetTimeBaseTimesForLastChange|ICMCompressionSessionSmash|"
+     r"MCSetMouseStateCallback|OpenADataHandler2|QTBuildListOfExportComponents|QTBuyProNow|"
+     r"QTGetBuyProURL|QTCopyUnclonedMediaIntoClonedMedia|QTCountChildrenOfTypeWithSizeCheck|"
+     r"QTCreateNumericKeyForOSTypePair|QTGetOSTypePairFromNumericKey|"
+     r"QTDataSource(Get|Set)Property(Info)?|QTDebugShowMeTheBackTrace|QTGetMoviePlayabilityState|"
+     r"QTGetMovieSecurityPolicy|QT(Install|Remove)FrequentTimer|QTMovieNeedsTimeToExtentTable|"
+     r"QTNewRegion(For|From)Storage|QTReEncodeTextHandleToNativeUsingCF|"
+     r"QTTrackStateMediaDisplayTimeToSampleTime|QTsyscall|SCAudioFillBuffer|SCAudioReset|"
+     r"ScamFSRefFromOpenFile|SubLeafAtomNoSkip|kQTImageBufferUseHighQualityGammaCorrectionKey)$",
+     "private audio context, security policy, movie status, export session, subtitle, "
+     "closed caption, profile and other internal layers of QuickTime 7.2 and 7.3 (10.5)"),
+    (("QuickTime",), "c",
+     r"^QTAudioContext(?!Retain$|Release$|CreateForAudioDevice$|GetTypeID$)[A-Z]|"
+     r"^QTAudio(DeviceContext|OutputProcContext)Create$|"
+     r"^QTVisualContext(AddPropertyListener|AttributeChanged|CopyPixelBufferOptions|Create|"
+     r"GetExpectedReadAhead|GetProperty|GetPropertyInfo|GetVisualGraph|NewImageAvailable|"
+     r"RemovePropertyListener|Set(AttributeChangedCallback|GenerateImageCallback|"
+     r"GetAttributeCallback|IsNewImageAvailableCallback|Property|VisualGraph))$|^QTVisualGraph[A-Z]|"
+     r"^kQTVisualContext(AllowHardwareDecode|AvoidUnneededUploadKey|FixColorMatrixInCodecKey|"
+     r"OpenGLDisplayMaskKey|RenderPath\w*|BackgroundColor\w*|DebuggingNameKey|"
+     r"DecompressionSessionPixelBufferAttributesKey|InternalTargetDimensionsKey|"
+     r"KeepPantherFromGoingToSleepKey|LastImageBufferMovieTimeKey|MaximumTextureSizeKey|"
+     r"ReturnBackgroundForEmptyImagesKey)$|"
+     r"^QTSampleTable(AddDataRef|AddEntr|CopyDataRef|CreateMutableCopyFromRange|"
+     r"DecodeTimeToSampleNum|Entry|GetAny|GetEntr|GetMinAndMax|GetNumberOfEntries|"
+     r"GetTotalDecodeDuration|ReplaceEntries|SampleNum|SetDataRef|SetEntr|SetNumberOfEntries|"
+     r"SetSampleDescription)|^QTSampleNumToChunkNum$|^QTGetMediaChunk[A-Z]",
+     "private parts of the audio context, visual context and sample table "
+     "interfaces of QuickTime 7; Movies.h declares the public calls"),
+    (("QuickTime",), "c",
+     r"^(AudioEngine|Audio(Pull|Push)TimeStampGenerator|CGDataImport|CGFileCache|CGSubscription|"
+     r"ChannelGuide|MIMEPrefsUpdater|PluginHelper|QDImageQueueVU|QTCacheH|QTChunkPool|"
+     r"QTCodecClock|QTDRMPrivAPI|QTDataObject|QTDataSource|QTDebugKeys|QTExportSession|"
+     r"QTGetWarhol|QTHashTable|QTImageQueue|QTMediaKey|QTSBandwidthCache|QTSMemAlloc|"
+     r"QTTrackState|QTWorkContext|UpdateLogFile)[A-Z]",
+     "internal audio engine, channel guide, browser plug-in helper, file cache, hash table, "
+     "work context, image queue, DRM and debug layers of QuickTime"),
     (("QuickTime",), "c", r"_priv$",
      "private variants of other QuickTime functions"),
     (("QuickTime",), "c",

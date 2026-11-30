@@ -221,3 +221,11 @@
 - proto: OSStatus UpdateStandardFontMenu(MenuRef menu, ItemCount *outHierMenuCount)
 - proto: OSStatus GetFontFamilyFromMenuSelection(MenuRef menu, MenuItemIndex item, FMFontFamily *outFontFamily, FMFontStyle *outStyle)
 - proto: OSStatus CopyServicesMenuCommandKeys(CFArrayRef *outCommandKeyArray)
+# Mac OS X 10.5: the font and the attributed text of a menu item, and the
+# parent menus. CTFontRef is only for 10.5 (Core Text).
+- include: ApplicationServices/ApplicationServices.h
+- {proto: "OSStatus HIMenuSetFont(MenuRef inMenu, MenuItemIndex inItem, CTFontRef inFont)", if: &ct "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && defined(CTFONT_H_)"}
+- {proto: "CTFontRef HIMenuCopyFont(MenuRef inMenu, MenuItemIndex inItem)", if: *ct}
+- proto: OSStatus HIMenuSetAttributedItemText(MenuRef inMenu, MenuItemIndex inItem, CFAttributedStringRef inText)
+- proto: CFAttributedStringRef HIMenuCopyAttributedItemText(MenuRef inMenu, MenuItemIndex inItem)
+- proto: CFArrayRef HIMenuCopyParents(MenuRef inMenu)

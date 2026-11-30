@@ -236,6 +236,16 @@ extern OSStatus RegisterEventHotKey(UInt32 inHotKeyCode, UInt32 inHotKeyModifier
 
 extern OSStatus UnregisterEventHotKey(EventHotKeyRef inHotKey) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern OSStatus RemoveEventParameter(EventRef inEvent, EventParamName inName) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern CGEventRef CopyEventCGEvent(EventRef inEvent) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus CreateEventWithCGEvent(CFAllocatorRef inAllocator, CGEventRef inEvent, EventAttributes inAttributes, EventRef *outEvent) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

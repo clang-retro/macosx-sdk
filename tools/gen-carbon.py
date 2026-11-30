@@ -245,10 +245,16 @@ def normalize(item):
       variable: "const CFStringRef kName"        an exported variable
       include: "CoreFoundation/CFString.h"       a header that this one needs
 
+    A short form can have the key "if" too: {proto: "...", if: COND}.
+
     The long form of an include is {file: F, else: [LINES]}: the header
     includes F only if a release has it, and writes the C LINES if not.
     """
     kind, v = next(iter(item.items()))
+    if kind in ("proto", "callback", "variable") and "if" in item:
+        # A short form can have a condition: {proto: "...", if: COND}.
+        kind2, body = normalize({kind: v})
+        return kind2, dict(body, **{"if": item["if"]})
     if kind == "proto":
         return "function", parse_proto(v)
     if kind == "callback":
@@ -629,12 +635,21 @@ class Generator:
         return "\n".join(out)
 
     def forward(self, fw, name):
-        """Return the text of the header NAME, which includes the umbrella header."""
+        """Return the text of the header NAME, which includes the umbrella header.
+
+        If a header of another framework has the same name (IconsCore.h
+        moved from OSServices to LaunchServices in 10.5), the guard gets
+        the name of the framework, so that the guard does not hide that
+        header.
+        """
+        g = guard(name)
+        if any(h.name == name and h.framework != fw for h in self.headers):
+            g = guard(fw + "_" + name)
         return ("/*\n * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception\n *\n"
                 " * Made by tools/gen-carbon.py of clang-retro/macosx-sdk. The\n"
                 " * declarations of %s.h are in the other headers of %s.\n */\n"
                 "#ifndef %s\n#define %s\n#include <%s/%s.h>\n#endif\n"
-                % (name, fw, guard(name), guard(name), fw, fw))
+                % (name, fw, g, g, fw, fw))
 
     def write(self, root):
         """Write all headers into the frameworks folder ROOT."""

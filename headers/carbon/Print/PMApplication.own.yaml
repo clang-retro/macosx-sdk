@@ -39,3 +39,20 @@
 - proto: OSStatus PMPrintDialogInitWithPageFormat(PMPrintSettings printSettings, PMPageFormat constPageFormat, PMDialog *newDialog)
 - proto: OSStatus PMPrintDialogMain(PMPrintSettings printSettings, PMPageFormat constPageFormat, Boolean *accepted, PMPrintDialogInitUPP myInitProc)
 - proto: OSStatus PMPageSetupDialogMain(PMPageFormat pageFormat, Boolean *accepted, PMPageSetupDialogInitUPP myInitProc)
+# Mac OS X 10.5: the print dialog with the items of the inline panel,
+# and the page setup dialog as a sheet.
+- typedef: {name: PMPrintDialogOptionFlags, type: OptionBits}
+- enum:
+    values:
+    - {name: kPMHideInlineItems, value: 0}
+    - {name: kPMShowDefaultInlineItems, value: 1 << 15}
+    - {name: kPMShowInlineCopies, value: 1 << 0}
+    - {name: kPMShowInlinePageRange, value: 1 << 1}
+    - {name: kPMShowInlinePageRangeWithSelection, value: 1 << 6}
+    - {name: kPMShowInlinePaperSize, value: 1 << 2}
+    - {name: kPMShowInlineOrientation, value: 1 << 3}
+    - {name: kPMShowInlineScale, value: 1 << 7}
+    - {name: kPMShowPageAttributesPDE, value: 1 << 8}
+- proto: OSStatus PMShowPrintDialogWithOptions(PMPrintSession printSession, PMPrintSettings printSettings, PMPageFormat pageFormat, PMPrintDialogOptionFlags printDialogOptions, Boolean *accepted)
+- proto: OSStatus PMShowPrintDialogWithOptionsAsSheet(PMPrintSession printSession, PMPrintSettings printSettings, PMPageFormat pageFormat, PMPrintDialogOptionFlags printDialogOptions, WindowRef documentWindow, PMSheetDoneUPP sheetDoneProc)
+- proto: OSStatus PMShowPageSetupDialogAsSheet(PMPrintSession printSession, PMPageFormat pageFormat, WindowRef documentWindow, PMSheetDoneUPP sheetDoneProc)

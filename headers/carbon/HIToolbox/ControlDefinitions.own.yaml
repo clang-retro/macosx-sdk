@@ -119,3 +119,6 @@
     values:
     - {name: kControlEditUnicodeTextPostUpdateProcTag, value: "'upup'"}
 - callback: void EditUnicodePostUpdateProcPtr(UniCharArrayHandle uniText, UniCharCount uniTextLength, UniCharArrayOffset iStartOffset, UniCharArrayOffset iEndOffset, void *refcon)
+# Mac OS X 10.5: show the title of a disclosure triangle.
+- proto: OSStatus HIDisclosureTriangleSetDisplaysTitle(HIViewRef inDisclosureTriangle, Boolean inDisplaysTitle)
+- proto: Boolean HIDisclosureTriangleGetDisplaysTitle(HIViewRef inDisclosureTriangle)

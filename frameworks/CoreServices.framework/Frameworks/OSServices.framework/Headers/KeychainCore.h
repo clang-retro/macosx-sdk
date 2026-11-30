@@ -96,6 +96,8 @@ extern OSStatus kcfindinternetpasswordwithpath(const char *serverName, const cha
 
 extern OSStatus kcfindgenericpassword(const char *serviceName, const char *accountName, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern OSStatus KCMakeKCRefFromFSRef(FSRef *inKeychainFSRef, KCRef *outKeychain) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 typedef struct OpaqueKCSearchRef *KCSearchRef;
 
 typedef UInt32 KCStatus;

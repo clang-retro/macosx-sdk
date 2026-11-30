@@ -504,6 +504,18 @@ extern OSStatus HIMenuGetContentView(MenuRef inMenu, ThemeMenuType inMenuType, H
 
 extern MenuRef HIMenuViewGetMenu(HIViewRef inView) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+extern const HIViewID kHIViewWindowCloseBoxID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const HIViewID kHIViewWindowCollapseBoxID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const HIViewID kHIViewWindowZoomBoxID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const HIViewID kHIViewWindowToolbarButtonID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const HIViewID kHIViewWindowTitleID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const HIViewID kHIViewWindowToolbarID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

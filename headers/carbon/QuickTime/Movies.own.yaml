@@ -750,3 +750,97 @@
 - proto: "ComponentResult Media3DSetCameraRange(MediaHandler mh, void *tQ3CameraRange)"
 - proto: "ComponentResult Media3DGetCameraRange(MediaHandler mh, void *tQ3CameraRange)"
 - proto: "ComponentResult Media3DGetViewObject(MediaHandler mh, void *tq3viewObject)"
+
+# -- Audio contexts (QuickTime 7) --------------------------------------
+
+- proto: "QTAudioContextRef QTAudioContextRetain(QTAudioContextRef audioContext)"
+- proto: "void QTAudioContextRelease(QTAudioContextRef audioContext)"
+- proto: "OSStatus QTAudioContextCreateForAudioDevice(CFAllocatorRef allocator, CFStringRef audioDeviceUID, CFDictionaryRef options, QTAudioContextRef *newAudioContext)"
+
+# -- Metadata (QuickTime 7) --------------------------------------------
+
+- enum:
+    values:
+    - {name: kQTMetaDataItemUninitialized, value: 0}
+- enum:
+    values:
+    - {name: kQTMetaDataStorageFormatWildcard, value: 0}
+    - {name: kQTMetaDataStorageFormatQuickTime, value: "'mdta'"}
+    - {name: kQTMetaDataStorageFormatiTunes, value: "'itms'"}
+- enum:
+    values:
+    - {name: kQTMetaDataKeyFormatWildcard, value: 0}
+    - {name: kQTMetaDataKeyFormatQuickTime, value: "'mdta'"}
+    - {name: kQTMetaDataKeyFormatiTunesLongForm, value: "'itlk'"}
+    - {name: kQTMetaDataKeyFormatiTunesShortForm, value: "'itsk'"}
+    - {name: kQTMetaDataKeyFormatCommon, value: "'comn'"}
+- enum:
+    values:
+    - {name: kQTMetaDataCommonKeyAuthor, value: "'auth'"}
+    - {name: kQTMetaDataCommonKeyComment, value: "'cmmt'"}
+    - {name: kQTMetaDataCommonKeyCopyright, value: "'cprt'"}
+    - {name: kQTMetaDataCommonKeyDisplayName, value: "'name'"}
+    - {name: kQTMetaDataCommonKeyInformation, value: "'info'"}
+    - {name: kQTMetaDataCommonKeyKeywords, value: "'keyw'"}
+    - {name: kQTMetaDataCommonKeyDescription, value: "'desc'"}
+    - {name: kQTMetaDataCommonKeyFormat, value: "'frmt'"}
+    - {name: kQTMetaDataCommonKeyContentIdentifier, value: "'cnid'"}
+    - {name: kQTMetaDataCommonKeyAlbum, value: "'albm'"}
+    - {name: kQTMetaDataCommonKeyArtist, value: "'arts'"}
+    - {name: kQTMetaDataCommonKeyArtwork, value: "'artw'"}
+    - {name: kQTMetaDataCommonKeyChapterName, value: "'chap'"}
+    - {name: kQTMetaDataCommonKeyComposer, value: "'comp'"}
+    - {name: kQTMetaDataCommonKeyDirector, value: "'dtor'"}
+    - {name: kQTMetaDataCommonKeyProducer, value: "'prod'"}
+    - {name: kQTMetaDataCommonKeyPublisher, value: "'publ'"}
+    - {name: kQTMetaDataCommonKeySoftware, value: "'soft'"}
+- enum:
+    values:
+    - {name: kQTMetaDataTypeBinary, value: 0}
+    - {name: kQTMetaDataTypeUTF8, value: 1}
+    - {name: kQTMetaDataTypeUTF16BE, value: 2}
+    - {name: kQTMetaDataTypeMacEncodedText, value: 3}
+    - {name: kQTMetaDataTypeSignedIntegerBE, value: 21}
+    - {name: kQTMetaDataTypeUnsignedIntegerBE, value: 22}
+    - {name: kQTMetaDataTypeFloat32BE, value: 23}
+    - {name: kQTMetaDataTypeFloat64BE, value: 24}
+- enum:
+    values:
+    - {name: kPropertyClass_MetaData, value: "'meta'"}
+    - {name: kQTMetaDataPropertyID_StorageFormats, value: "'fmts'"}
+    - {name: kQTMetaDataPropertyID_OwnerType, value: "'ownt'"}
+    - {name: kQTMetaDataPropertyID_Owner, value: "'ownr'"}
+- enum:
+    values:
+    - {name: kPropertyClass_MetaDataItem, value: "'mdit'"}
+    - {name: kQTMetaDataItemPropertyID_Value, value: "'valu'"}
+    - {name: kQTMetaDataItemPropertyID_DataType, value: "'dtyp'"}
+    - {name: kQTMetaDataItemPropertyID_StorageFormat, value: "'sfmt'"}
+    - {name: kQTMetaDataItemPropertyID_Key, value: "'key '"}
+    - {name: kQTMetaDataItemPropertyID_KeyFormat, value: "'keyf'"}
+    - {name: kQTMetaDataItemPropertyID_Locale, value: "'loc '"}
+- proto: "QTMetaDataRef QTMetaDataRetain(QTMetaDataRef inMetaData)"
+- proto: "void QTMetaDataRelease(QTMetaDataRef inMetaData)"
+- proto: "OSStatus QTMetaDataCreateFromBuffer(const UInt8 *inBufferPtr, ByteCount inBufferSize, QTMetaDataRef *outMetaData)"
+- proto: "OSStatus QTMetaDataGetBytes(QTMetaDataRef inMetaData, ByteCount inBufferSize, UInt8 *inBufferPtr, ByteCount *outBufferSizeNeeded)"
+- proto: "OSStatus QTMetaDataGetPropertyInfo(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropFlags)"
+- proto: "OSStatus QTMetaDataGetProperty(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus QTMetaDataSetProperty(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress)"
+- proto: "OSStatus QTMetaDataAddItem(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTMetaDataKeyFormat inKeyFormat, const UInt8 *inKeyPtr, ByteCount inKeySize, const UInt8 *inValuePtr, ByteCount inValueSize, UInt32 inDataType, QTMetaDataItem *outItem)"
+- proto: "OSStatus QTMetaDataSetItem(QTMetaDataRef inMetaData, QTMetaDataItem inItem, UInt8 *inValuePtr, ByteCount inValueSize, UInt32 inDataType)"
+- proto: "OSStatus QTMetaDataGetNextItem(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTMetaDataItem inCurrentItem, QTMetaDataKeyFormat inKeyFormat, const UInt8 *inKeyPtr, ByteCount inKeySize, QTMetaDataItem *outNextItem)"
+- proto: "OSStatus QTMetaDataRemoveItem(QTMetaDataRef inMetaData, QTMetaDataItem inItem)"
+- proto: "OSStatus QTMetaDataRemoveItemsWithKey(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTMetaDataKeyFormat inKeyFormat, const UInt8 *inKeyPtr, ByteCount inKeySize)"
+- proto: "OSStatus QTMetaDataGetItemValue(QTMetaDataRef inMetaData, QTMetaDataItem inItem, UInt8 *outValuePtr, ByteCount inValueSize, ByteCount *outActualSize)"
+- proto: "OSStatus QTMetaDataGetItemCountWithKey(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTMetaDataKeyFormat inKeyFormat, const UInt8 *inKeyPtr, ByteCount inKeySize, ItemCount *outCount)"
+- proto: "OSStatus QTMetaDataGetItemPropertyInfo(QTMetaDataRef inMetaData, QTMetaDataItem inItem, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropFlags)"
+- proto: "OSStatus QTMetaDataGetItemProperty(QTMetaDataRef inMetaData, QTMetaDataItem inItem, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus QTMetaDataSetItemProperty(QTMetaDataRef inMetaData, QTMetaDataItem inItem, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress)"
+
+# -- Aperture modes (QuickTime 7.1) ------------------------------------
+
+- proto: "OSErr GenerateMovieApertureModeDimensions(Movie movie)"
+- proto: "OSErr GenerateTrackApertureModeDimensions(Track track)"
+- proto: "OSErr RemoveMovieApertureModeDimensions(Movie movie)"
+- proto: "OSErr RemoveTrackApertureModeDimensions(Track track)"
+- proto: "OSErr SetTrackApertureModeDimensionsUsingSampleDescription(Track track, SampleDescriptionHandle sampleDesc)"

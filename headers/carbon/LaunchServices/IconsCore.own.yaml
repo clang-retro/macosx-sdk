@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The Icon Services functions that
+# do not use QuickDraw. LaunchServices exports them from 10.5 (IconsCore.h);
+# before, HIServices (or HIToolbox) exports them.
+- include: CoreFoundation/CoreFoundation.h
+- proto: OSErr GetIconRefFromFileInfo(const FSRef *inRef, UniCharCount inFileNameLength, const UniChar *inFileName, FSCatalogInfoBitmap inWhichInfo, const FSCatalogInfo *inCatalogInfo, IconServicesUsageFlags inUsageFlags, IconRef *outIconRef, SInt16 *outLabel)
+- proto: Boolean IsDataAvailableInIconRef(OSType inIconKind, IconRef inIconRef)
+- proto: OSErr ReadIconFromFSRef(const FSRef *ref, IconFamilyHandle *iconFamily)
+- proto: OSErr RegisterIconRefFromFSRef(OSType creator, OSType iconType, const FSRef *iconFile, IconRef *theIconRef)
+- proto: OSStatus GetIconRefFromIconFamilyPtr(const IconFamilyResource *inIconFamilyPtr, Size inSize, IconRef *outIconRef)
+- proto: OSErr GetIconRefFromTypeInfo(OSType inCreator, OSType inType, CFStringRef inExtension, CFStringRef inMIMEType, IconServicesUsageFlags inUsageFlags, IconRef *outIconRef)
+- proto: OSErr GetIconRefFromComponent(Component inComponent, IconRef *outIconRef)

@@ -15,3 +15,6 @@
 - proto: SInt16 LMGetTheMenu(void)
 - proto: UInt8 LMGetWordRedraw(void)
 - proto: void LMSetWordRedraw(UInt8 value)
+# The number of ticks (sixtieths of a second) since the system started.
+# CarbonCore exports it, but Apple's SDK declares it in Events.h.
+- proto: UInt32 TickCount(void)

@@ -1,0 +1,49 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The identity queries of the
+# Identity Services of Mac OS X 10.5. The items that use CFErrorRef are
+# only for 10.5, because CFError.h has CFErrorRef only for 10.5.
+- include: CoreFoundation/CoreFoundation.h
+- include: sys/types.h
+- proto: CFTypeID CSIdentityQueryGetTypeID(void)
+- enum:
+    values:
+    - {name: kCSIdentityQueryGenerateUpdateEvents, value: 0x0001}
+    - {name: kCSIdentityQueryIncludeHiddenIdentities, value: 0x0002}
+- typedef: {name: CSIdentityQueryFlags, type: CFOptionFlags}
+- enum:
+    values:
+    - {name: kCSIdentityQueryStringEquals, value: 1}
+    - {name: kCSIdentityQueryStringBeginsWith, value: 2}
+- typedef: {name: CSIdentityQueryStringComparisonMethod, type: CFIndex}
+- proto: CSIdentityQueryRef CSIdentityQueryCreate(CFAllocatorRef allocator, CSIdentityClass identityClass, CSIdentityAuthorityRef authority)
+- proto: CSIdentityQueryRef CSIdentityQueryCreateForName(CFAllocatorRef allocator, CFStringRef name, CSIdentityQueryStringComparisonMethod comparisonMethod, CSIdentityClass identityClass, CSIdentityAuthorityRef authority)
+- proto: CSIdentityQueryRef CSIdentityQueryCreateForUUID(CFAllocatorRef allocator, CFUUIDRef uuid, CSIdentityAuthorityRef authority)
+- proto: CSIdentityQueryRef CSIdentityQueryCreateForPosixID(CFAllocatorRef allocator, id_t posixID, CSIdentityClass identityClass, CSIdentityAuthorityRef authority)
+- proto: CSIdentityQueryRef CSIdentityQueryCreateForPersistentReference(CFAllocatorRef allocator, CFDataRef referenceData)
+- proto: CSIdentityQueryRef CSIdentityQueryCreateForCurrentUser(CFAllocatorRef allocator)
+- proto: CFArrayRef CSIdentityQueryCopyResults(CSIdentityQueryRef query)
+- {proto: "Boolean CSIdentityQueryExecute(CSIdentityQueryRef query, CSIdentityQueryFlags flags, CFErrorRef *error)", if: &v105 "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- enum:
+    values:
+    - {name: kCSIdentityQueryEventSearchPhaseFinished, value: 1}
+    - {name: kCSIdentityQueryEventResultsAdded, value: 2}
+    - {name: kCSIdentityQueryEventResultsChanged, value: 3}
+    - {name: kCSIdentityQueryEventResultsRemoved, value: 4}
+    - {name: kCSIdentityQueryEventErrorOccurred, value: 5}
+- typedef: {name: CSIdentityQueryEvent, type: CFIndex}
+- callback: void CSIdentityQueryReceiveEventCallback(CSIdentityQueryRef query, CSIdentityQueryEvent event, CFArrayRef identities, CFErrorRef error, void *info)
+  if: *v105
+- struct:
+    name: CSIdentityQueryClientContext
+    if: *v105
+    align: power
+    members:
+    - {name: version, type: CFIndex}
+    - {name: info, type: void*}
+    - {name: retainInfo, type: CFAllocatorRetainCallBack}
+    - {name: releaseInfo, type: CFAllocatorReleaseCallBack}
+    - {name: copyInfoDescription, type: CFAllocatorCopyDescriptionCallBack}
+    - {name: receiveEvent, type: CSIdentityQueryReceiveEventCallback}
+- {proto: "Boolean CSIdentityQueryExecuteAsynchronously(CSIdentityQueryRef query, CSIdentityQueryFlags flags, const CSIdentityQueryClientContext *clientContext, CFRunLoopRef runLoop, CFStringRef runLoopMode)", if: *v105}
+- proto: void CSIdentityQueryStop(CSIdentityQueryRef query)

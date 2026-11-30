@@ -50,6 +50,9 @@ for release in "$@"; do
       -framework CoreFoundation
     build "$arch" "$release" carbonparity "$here/link/carbonparity.c" -framework Carbon \
       -framework CoreFoundation
+    build "$arch" "$release" release105 "$here/link/release105.c" -framework Carbon \
+      -framework QuickTime -framework ApplicationServices -framework CoreServices \
+      -framework CoreFoundation
     build "$arch" "$release" psops "$here/link/psops.c" -framework AppKit
     build "$arch" "$release" veclib "$here/link/accelerate.c" -framework vecLib
     build "$arch" "$release" coremidi "$here/link/coremidi.c" -framework CoreMIDI -framework CoreFoundation

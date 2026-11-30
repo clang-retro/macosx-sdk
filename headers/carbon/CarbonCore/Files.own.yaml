@@ -147,3 +147,38 @@
 # test an FSRef.
 - proto: "OSErr FSCreateFileAndOpenForkUnicode(const FSRef *parentRef, UniCharCount nameLength, const UniChar *name, FSCatalogInfoBitmap whichInfo, const FSCatalogInfo *catalogInfo, UniCharCount forkNameLength, const UniChar *forkName, SInt8 permissions, SInt16 *forkRefNum, FSRef *newRef)"
 - proto: "Boolean FSIsFSRefValid(const FSRef *ref)"
+# Mac OS X 10.5: move to the trash, replace an object safely, unlink,
+# resolve a node ID, flush a volume, volume parameters and mount
+# information, and the Disk Arbitration disk of a volume.
+- include:
+    file: DiskArbitration/DADisk.h
+    else: ["typedef struct __DADisk *DADiskRef;"]
+- proto: OSStatus FSMoveObjectToTrashSync(const FSRef *source, FSRef *target, OptionBits options)
+- proto: OSStatus FSMoveObjectToTrashAsync(FSFileOperationRef fileOp, const FSRef *source, OptionBits flags)
+- proto: OSStatus FSPathMoveObjectToTrashSync(const char *sourcePath, char **targetPath, OptionBits options)
+- proto: OSStatus FSPathMoveObjectToTrashAsync(FSFileOperationRef fileOp, const char *sourcePath, OptionBits flags)
+- enum:
+    values:
+    - {name: kFSReplaceObjectDefaultOptions, value: 0}
+    - {name: kFSReplaceObjectReplaceMetadata, value: 0x01}
+    - {name: kFSReplaceObjectSaveOriginalAsABackup, value: 0x02}
+    - {name: kFSReplaceObjectReplacePermissionInfo, value: 0x04}
+    - {name: kFSReplaceObjectPreservePermissionInfo, value: 0x08}
+    - {name: kFSReplaceObjectDoNotCheckObjectWriteAccess, value: 0x10}
+- proto: OSStatus FSReplaceObject(const FSRef *originalObject, const FSRef *replacementObject, CFStringRef newName, CFStringRef temporaryName, const FSRef *temporaryDirectory, OptionBits flags, FSRef *resultObject)
+- proto: OSStatus FSPathReplaceObject(const char *originalObjectPath, const char *replacementObjectPath, CFStringRef newName, CFStringRef temporaryName, const char *temporaryDirectoryPath, OptionBits flags)
+- proto: OSStatus FSGetTemporaryDirectoryForReplaceObject(const FSRef *originalObject, FSRef *temporaryDirectory, OptionBits flags)
+- proto: OSStatus FSPathGetTemporaryDirectoryForReplaceObject(const char *originalObjectPath, char *temporaryDirectoryPath, UInt32 maxPathSize, OptionBits flags)
+- proto: OSErr FSUnlinkObject(const FSRef *ref)
+- proto: OSErr PBUnlinkObjectSync(FSRefParamPtr paramBlock)
+- proto: void PBUnlinkObjectAsync(FSRefParamPtr paramBlock)
+- proto: OSErr FSResolveNodeID(FSVolumeRefNum volume, UInt32 nodeID, FSRefPtr newRef)
+- proto: OSErr PBFSResolveNodeIDSync(FSRefParamPtr paramBlock)
+- proto: void PBFSResolveNodeIDAsync(FSRefParamPtr paramBlock)
+- proto: OSStatus FSFlushVolume(FSVolumeRefNum vRefNum)
+- proto: OSStatus FSGetVolumeParms(FSVolumeRefNum volume, GetVolParmsInfoBuffer *buffer, ByteCount bufferSize)
+- proto: OSStatus FSGetVolumeMountInfoSize(FSVolumeRefNum volume, ByteCount *size)
+- proto: OSStatus FSGetVolumeMountInfo(FSVolumeRefNum volume, BytePtr buffer, ByteCount bufferSize, ByteCount *actualSize)
+- proto: OSStatus FSVolumeMount(BytePtr buffer, FSVolumeRefNum *mountedVolume)
+- proto: OSStatus FSCopyDADiskForVolume(FSVolumeRefNum vRefNum, DADiskRef *disk)
+- proto: OSStatus FSGetVolumeForDADisk(DADiskRef disk, FSVolumeRefNum *vRefNum)

@@ -16,6 +16,7 @@
 #else
 #include <ApplicationServices/ApplicationServices.h>
 #endif
+#include <HIToolbox/CarbonEventsCore.h>
 #include <HIToolbox/Events.h>
 #include <HIToolbox/Notification.h>
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
@@ -80,6 +81,8 @@ extern OSErr AEResumeTheCurrentEvent(const AppleEvent *theAppleEvent, const Appl
 extern OSErr AEGetTheCurrentEvent(AppleEvent *theAppleEvent) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr AESetTheCurrentEvent(const AppleEvent *theAppleEvent) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus AEProcessEvent(EventRef inEvent) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 #pragma options align=reset
 
