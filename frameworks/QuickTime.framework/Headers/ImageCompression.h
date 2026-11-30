@@ -14,6 +14,16 @@
 #include <CoreServices/CoreServices.h>
 #include <ApplicationServices/ApplicationServices.h>
 #include <AvailabilityMacros.h>
+#if !defined(__has_include) || __has_include(<QuartzCore/CoreVideo.h>)
+#include <QuartzCore/CoreVideo.h>
+#else
+#include <OpenGL/OpenGL.h>
+typedef struct __CVBuffer *CVBufferRef;
+typedef CVBufferRef CVImageBufferRef;
+typedef CVImageBufferRef CVPixelBufferRef;
+typedef struct __CVPixelBufferPool *CVPixelBufferPoolRef;
+typedef struct CVTimeStamp CVTimeStamp;
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -21,6 +31,12 @@ extern "C" {
 
 #pragma options align=mac68k
 
+typedef struct ICMEncodedFrameOutputRecord ICMEncodedFrameOutputRecord;
+typedef struct ICMSourceTrackingCallbackRecord ICMSourceTrackingCallbackRecord;
+typedef struct ICMDecompressionTrackingCallbackRecord ICMDecompressionTrackingCallbackRecord;
+typedef struct ICMMultiPassStorageCallbacks ICMMultiPassStorageCallbacks;
+typedef struct ICMFrameTimeRecord ICMFrameTimeRecord;
+typedef struct ICMPixelFormatInfo ICMPixelFormatInfo;
 typedef struct MovieRecord MovieRecord;
 typedef struct MatrixRecord MatrixRecord;
 typedef struct ProgressProcRecord ProgressProcRecord;
@@ -132,6 +148,601 @@ extern QTComponentPropertyListenerFilterUPP NewQTComponentPropertyListenerFilter
 extern void DisposeQTComponentPropertyListenerFilterUPP(QTComponentPropertyListenerFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 extern Boolean InvokeQTComponentPropertyListenerFilterUPP(QTComponentPropertyListenersRef inCollection, const void *inFilterProcRefCon, ComponentInstance inNotifier, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inListenerCallbackProc, const void *inListenerProcRefCon, QTComponentPropertyListenerFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+typedef SInt64 TimeValue64;
+
+typedef UInt32 MediaSampleFlags;
+
+typedef struct OpaqueQTVisualContext *QTVisualContextRef;
+
+typedef struct OpaqueICMCompressionSession *ICMCompressionSessionRef;
+
+typedef struct OpaqueICMCompressionSessionOptions *ICMCompressionSessionOptionsRef;
+
+typedef struct OpaqueICMCompressionFrameOptions *ICMCompressionFrameOptionsRef;
+
+typedef const struct OpaqueICMEncodedFrame *ICMEncodedFrameRef;
+
+typedef struct OpaqueICMEncodedFrame *ICMMutableEncodedFrameRef;
+
+typedef struct OpaqueICMDecompressionSession *ICMDecompressionSessionRef;
+
+typedef struct OpaqueICMDecompressionSessionOptions *ICMDecompressionSessionOptionsRef;
+
+typedef struct OpaqueICMDecompressionFrameOptions *ICMDecompressionFrameOptionsRef;
+
+typedef struct OpaqueICMMultiPassStorage *ICMMultiPassStorageRef;
+
+typedef struct OpaqueICMCompressorSession *ICMCompressorSessionRef;
+
+typedef struct OpaqueICMCompressorSourceFrame *ICMCompressorSourceFrameRef;
+
+typedef UInt16 ICMFrameType;
+
+typedef UInt32 ICMValidTimeFlags;
+
+typedef UInt32 ICMCompressionPassModeFlags;
+
+typedef UInt32 ICMDecompressionTrackingFlags;
+
+typedef UInt32 ICMSourceTrackingFlags;
+
+typedef UInt32 ICMMultiPassStorageStep;
+
+typedef UInt32 ICMMultiPassStorageCreationFlags;
+
+typedef long ImageSequenceDataSource;
+
+typedef long ImageTranscodeSequence;
+
+typedef long ImageFieldSequence;
+
+enum {
+    kICMFrameType_I = 'I',
+    kICMFrameType_P = 'P',
+    kICMFrameType_B = 'B',
+    kICMFrameType_Unknown = 0,
+};
+
+enum {
+    kICMValidTime_DisplayTimeStampIsValid = 1 << 0,
+    kICMValidTime_DisplayDurationIsValid = 1 << 1,
+    kICMValidTime_DecodeTimeStampIsValid = 1 << 2,
+    kICMValidTime_DecodeDurationIsValid = 1 << 3,
+    kICMValidTime_DisplayOffsetIsValid = 1 << 4,
+};
+
+enum {
+    kICMCompressionPassMode_OutputEncodedFrames = 1 << 0,
+    kICMCompressionPassMode_WriteToMultiPassStorage = 1 << 1,
+    kICMCompressionPassMode_ReadFromMultiPassStorage = 1 << 2,
+};
+
+enum {
+    kICMDecompressionTracking_LastCall = 1 << 0,
+    kICMDecompressionTracking_ReleaseSourceData = 1 << 1,
+    kICMDecompressionTracking_EmittingFrame = 1 << 2,
+    kICMDecompressionTracking_FrameDecoded = 1 << 3,
+    kICMDecompressionTracking_FrameDropped = 1 << 4,
+    kICMDecompressionTracking_FrameNeedsRequeueing = 1 << 5,
+};
+
+enum {
+    kICMSourceTracking_LastCall = 1 << 0,
+    kICMSourceTracking_ReleasedPixelBuffer = 1 << 1,
+    kICMSourceTracking_FrameWasEncoded = 1 << 2,
+    kICMSourceTracking_FrameWasDropped = 1 << 3,
+    kICMSourceTracking_FrameWasMerged = 1 << 4,
+    kICMSourceTracking_FrameTimeWasChanged = 1 << 5,
+    kICMSourceTracking_CopiedPixelBuffer = 1 << 6,
+};
+
+enum {
+    kICMMultiPassStorage_GetFirstTimeStamp = 1,
+    kICMMultiPassStorage_GetPreviousTimeStamp = 2,
+    kICMMultiPassStorage_GetNextTimeStamp = 3,
+    kICMMultiPassStorage_GetFirstTimeStampAfter = 4,
+    kICMMultiPassStorage_GetLastTimeStampBefore = 5,
+};
+
+enum {
+    kICMMultiPassStorage_DoNotDeleteWhenDone = 1 << 0,
+};
+
+typedef OSStatus (*ICMEncodedFrameOutputCallback)(void *encodedFrameOutputRefCon, ICMCompressionSessionRef session, OSStatus err, ICMEncodedFrameRef encodedFrame, void *reserved);
+
+typedef void (*ICMSourceTrackingCallback)(void *sourceTrackingRefCon, ICMSourceTrackingFlags sourceTrackingFlags, void *sourceFrameRefCon, void *reserved);
+
+typedef void (*ICMDecompressionTrackingCallback)(void *decompressionTrackingRefCon, OSStatus result, ICMDecompressionTrackingFlags decompressionTrackingFlags, CVPixelBufferRef pixelBuffer, TimeValue64 displayTime, TimeValue64 displayDuration, ICMValidTimeFlags validTimeFlags, void *reserved, void *sourceFrameRefCon);
+
+typedef OSStatus (*ICMMultiPassSetDataAtTimeStampCallback)(void *storageRefCon, TimeValue64 timeStamp, long index, CFDataRef data);
+
+typedef OSStatus (*ICMMultiPassGetTimeStampCallback)(void *storageRefCon, TimeValue64 fromTimeStamp, ICMMultiPassStorageStep step, TimeValue64 *timeStampOut);
+
+typedef OSStatus (*ICMMultiPassCopyDataAtTimeStampCallback)(void *storageRefCon, TimeValue64 timeStamp, long index, CFMutableDataRef *dataOut);
+
+typedef void (*ICMMultiPassReleaseCallback)(void *storageRefCon);
+
+struct ICMEncodedFrameOutputRecord {
+    ICMEncodedFrameOutputCallback encodedFrameOutputCallback;
+    void *encodedFrameOutputRefCon;
+    CFAllocatorRef frameDataAllocator;
+};
+
+struct ICMSourceTrackingCallbackRecord {
+    ICMSourceTrackingCallback sourceTrackingCallback;
+    void *sourceTrackingRefCon;
+};
+
+struct ICMDecompressionTrackingCallbackRecord {
+    ICMDecompressionTrackingCallback decompressionTrackingCallback;
+    void *decompressionTrackingRefCon;
+};
+
+struct ICMMultiPassStorageCallbacks {
+    UInt32 version;
+    void *storageRefCon;
+    ICMMultiPassSetDataAtTimeStampCallback setDataAtTimeStampCallback;
+    ICMMultiPassGetTimeStampCallback getTimeStampCallback;
+    ICMMultiPassCopyDataAtTimeStampCallback copyDataAtTimeStampCallback;
+    ICMMultiPassReleaseCallback releaseCallback;
+};
+
+typedef OSErr (*ICMDataProcPtr)(Ptr *dataP, long bytesNeeded, long refcon);
+typedef ICMDataProcPtr ICMDataUPP;
+extern ICMDataUPP NewICMDataUPP(ICMDataProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeICMDataUPP(ICMDataUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeICMDataUPP(Ptr *dataP, long bytesNeeded, long refcon, ICMDataUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*ICMFlushProcPtr)(Ptr data, long bytesAdded, long refcon);
+typedef ICMFlushProcPtr ICMFlushUPP;
+extern ICMFlushUPP NewICMFlushUPP(ICMFlushProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeICMFlushUPP(ICMFlushUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeICMFlushUPP(Ptr data, long bytesAdded, long refcon, ICMFlushUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef void (*ICMCompletionProcPtr)(OSErr result, short flags, long refcon);
+typedef ICMCompletionProcPtr ICMCompletionUPP;
+extern ICMCompletionUPP NewICMCompletionUPP(ICMCompletionProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeICMCompletionUPP(ICMCompletionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeICMCompletionUPP(OSErr result, short flags, long refcon, ICMCompletionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*ICMProgressProcPtr)(short message, Fixed completeness, long refcon);
+typedef ICMProgressProcPtr ICMProgressUPP;
+extern ICMProgressUPP NewICMProgressUPP(ICMProgressProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeICMProgressUPP(ICMProgressUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeICMProgressUPP(short message, Fixed completeness, long refcon, ICMProgressUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef void (*ICMAlignmentProcPtr)(Rect *rp, long refcon);
+typedef ICMAlignmentProcPtr ICMAlignmentUPP;
+extern ICMAlignmentUPP NewICMAlignmentUPP(ICMAlignmentProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeICMAlignmentUPP(ICMAlignmentUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeICMAlignmentUPP(Rect *rp, long refcon, ICMAlignmentUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef void (*ICMCursorShieldedProcPtr)(const Rect *r, void *refcon, long flags);
+typedef ICMCursorShieldedProcPtr ICMCursorShieldedUPP;
+extern ICMCursorShieldedUPP NewICMCursorShieldedUPP(ICMCursorShieldedProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeICMCursorShieldedUPP(ICMCursorShieldedUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeICMCursorShieldedUPP(const Rect *r, void *refcon, long flags, ICMCursorShieldedUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef void (*ICMMemoryDisposedProcPtr)(Ptr memoryBlock, void *refcon);
+typedef ICMMemoryDisposedProcPtr ICMMemoryDisposedUPP;
+extern ICMMemoryDisposedUPP NewICMMemoryDisposedUPP(ICMMemoryDisposedProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeICMMemoryDisposedUPP(ICMMemoryDisposedUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeICMMemoryDisposedUPP(Ptr memoryBlock, void *refcon, ICMMemoryDisposedUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*ICMConvertDataFormatProcPtr)(void *refCon, long flags, Handle desiredFormat, Handle sourceDataFormat, void *srcData, long srcDataSize, void **dstData, long *dstDataSize);
+typedef ICMConvertDataFormatProcPtr ICMConvertDataFormatUPP;
+extern ICMConvertDataFormatUPP NewICMConvertDataFormatUPP(ICMConvertDataFormatProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeICMConvertDataFormatUPP(ICMConvertDataFormatUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeICMConvertDataFormatUPP(void *refCon, long flags, Handle desiredFormat, Handle sourceDataFormat, void *srcData, long srcDataSize, void **dstData, long *dstDataSize, ICMConvertDataFormatUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*QDPixProcPtr)(PixMap *src, Rect *srcRect, MatrixRecord *matrix, short mode, RgnHandle mask, PixMap *matte, Rect *matteRect, short flags);
+typedef QDPixProcPtr QDPixUPP;
+extern QDPixUPP NewQDPixUPP(QDPixProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeQDPixUPP(QDPixUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeQDPixUPP(PixMap *src, Rect *srcRect, MatrixRecord *matrix, short mode, RgnHandle mask, PixMap *matte, Rect *matteRect, short flags, QDPixUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef DataProcRecord ICMDataProcRecord;
+
+typedef DataProcRecord *ICMDataProcRecordPtr;
+
+typedef FlushProcRecord ICMFlushProcRecord;
+
+typedef FlushProcRecord *ICMFlushProcRecordPtr;
+
+typedef CompletionProcRecord ICMCompletionProcRecord;
+
+typedef CompletionProcRecord *ICMCompletionProcRecordPtr;
+
+typedef ProgressProcRecord ICMProgressProcRecord;
+
+typedef ProgressProcRecord *ICMProgressProcRecordPtr;
+
+typedef AlignmentProcRecord ICMAlignmentProcRecord;
+
+typedef AlignmentProcRecord *ICMAlignmentProcRecordPtr;
+
+struct ICMFrameTimeRecord {
+    wide value;
+    long scale;
+    void *base;
+    long duration;
+    Fixed rate;
+    long recordSize;
+    long frameNumber;
+    long flags;
+    wide virtualStartTime;
+    long virtualDuration;
+};
+
+typedef ICMFrameTimeRecord *ICMFrameTimePtr;
+
+struct ICMPixelFormatInfo {
+    long size;
+    unsigned long formatFlags;
+    short bitsPerPixel[14];
+    Fixed defaultGammaLevel;
+    short horizontalSubsampling[14];
+    short verticalSubsampling[14];
+    long cmpCount;
+    long cmpSize;
+};
+
+typedef ICMPixelFormatInfo *ICMPixelFormatInfoPtr;
+
+extern CFTypeID ICMCompressionSessionGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMCompressionSessionRef ICMCompressionSessionRetain(ICMCompressionSessionRef session) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void ICMCompressionSessionRelease(ICMCompressionSessionRef session) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+typedef OSType CodecType;
+
+extern OSStatus ICMCompressionSessionCreate(CFAllocatorRef allocator, int width, int height, CodecType cType, TimeScale timescale, ICMCompressionSessionOptionsRef compressionOptions, CFDictionaryRef sourcePixelBufferAttributes, ICMEncodedFrameOutputRecord *encodedFrameOutputRecord, ICMCompressionSessionRef *compressionSessionOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CVPixelBufferPoolRef ICMCompressionSessionGetPixelBufferPool(ICMCompressionSessionRef session) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionEncodeFrame(ICMCompressionSessionRef session, CVPixelBufferRef pixelBuffer, TimeValue64 displayTimeStamp, TimeValue64 displayDuration, ICMValidTimeFlags validTimeFlags, ICMCompressionFrameOptionsRef frameOptions, ICMSourceTrackingCallbackRecord *sourceTrackingCallback, void *sourceFrameRefCon) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionCompleteFrames(ICMCompressionSessionRef session, Boolean completeAllFrames, TimeValue64 completeUntilDisplayTimeStamp, TimeValue64 nextDisplayTimeStamp) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Boolean ICMCompressionSessionSupportsMultiPassEncoding(ICMCompressionSessionRef session, UInt32 multiPassStyleFlags, ICMCompressionPassModeFlags *firstPassModeFlagsOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionBeginPass(ICMCompressionSessionRef session, ICMCompressionPassModeFlags passModeFlags, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionEndPass(ICMCompressionSessionRef session) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionProcessBetweenPasses(ICMCompressionSessionRef session, UInt32 flags, Boolean *interpassProcessingDoneOut, ICMCompressionPassModeFlags *requestedNextPassModeFlagsOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+typedef ImageDescription **ImageDescriptionHandle;
+
+extern OSStatus ICMCompressionSessionGetImageDescription(ICMCompressionSessionRef session, ImageDescriptionHandle *imageDescOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeScale ICMCompressionSessionGetTimeScale(ICMCompressionSessionRef session) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionGetPropertyInfo(ICMCompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionGetProperty(ICMCompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionSetProperty(ICMCompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFTypeID ICMCompressionSessionOptionsGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionOptionsCreate(CFAllocatorRef allocator, ICMCompressionSessionOptionsRef *options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionOptionsCreateCopy(CFAllocatorRef allocator, ICMCompressionSessionOptionsRef originalOptions, ICMCompressionSessionOptionsRef *copiedOptions) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMCompressionSessionOptionsRef ICMCompressionSessionOptionsRetain(ICMCompressionSessionOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void ICMCompressionSessionOptionsRelease(ICMCompressionSessionOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionOptionsSetAllowTemporalCompression(ICMCompressionSessionOptionsRef options, Boolean allowTemporalCompression) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Boolean ICMCompressionSessionOptionsGetAllowTemporalCompression(ICMCompressionSessionOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionOptionsSetAllowFrameReordering(ICMCompressionSessionOptionsRef options, Boolean allowFrameReordering) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Boolean ICMCompressionSessionOptionsGetAllowFrameReordering(ICMCompressionSessionOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionOptionsSetMaxKeyFrameInterval(ICMCompressionSessionOptionsRef options, SInt32 maxKeyFrameInterval) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern SInt32 ICMCompressionSessionOptionsGetMaxKeyFrameInterval(ICMCompressionSessionOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionOptionsSetAllowFrameTimeChanges(ICMCompressionSessionOptionsRef options, Boolean allowFrameTimeChanges) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Boolean ICMCompressionSessionOptionsGetAllowFrameTimeChanges(ICMCompressionSessionOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionOptionsSetDurationsNeeded(ICMCompressionSessionOptionsRef options, Boolean decodeDurationsNeeded) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Boolean ICMCompressionSessionOptionsGetDurationsNeeded(ICMCompressionSessionOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionOptionsGetPropertyInfo(ICMCompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionOptionsGetProperty(ICMCompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionSessionOptionsSetProperty(ICMCompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFTypeID ICMCompressionFrameOptionsGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionFrameOptionsCreate(CFAllocatorRef allocator, ICMCompressionSessionRef session, ICMCompressionFrameOptionsRef *options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionFrameOptionsCreateCopy(CFAllocatorRef allocator, ICMCompressionFrameOptionsRef originalOptions, ICMCompressionFrameOptionsRef *copiedOptions) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMCompressionFrameOptionsRef ICMCompressionFrameOptionsRetain(ICMCompressionFrameOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void ICMCompressionFrameOptionsRelease(ICMCompressionFrameOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionFrameOptionsSetForceKeyFrame(ICMCompressionFrameOptionsRef options, Boolean forceKeyFrame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Boolean ICMCompressionFrameOptionsGetForceKeyFrame(ICMCompressionFrameOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionFrameOptionsSetFrameType(ICMCompressionFrameOptionsRef options, ICMFrameType frameType) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMFrameType ICMCompressionFrameOptionsGetFrameType(ICMCompressionFrameOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionFrameOptionsGetPropertyInfo(ICMCompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionFrameOptionsGetProperty(ICMCompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressionFrameOptionsSetProperty(ICMCompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFTypeID ICMEncodedFrameGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMEncodedFrameRef ICMEncodedFrameRetain(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void ICMEncodedFrameRelease(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern UInt8 * ICMEncodedFrameGetDataPtr(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ByteCount ICMEncodedFrameGetBufferSize(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ByteCount ICMEncodedFrameGetDataSize(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameSetDataSize(ICMMutableEncodedFrameRef frame, ByteCount dataSize) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern UInt32 ICMEncodedFrameGetDecodeNumber(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeScale ICMEncodedFrameGetTimeScale(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameGetImageDescription(ICMEncodedFrameRef frame, ImageDescriptionHandle *imageDescOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMValidTimeFlags ICMEncodedFrameGetValidTimeFlags(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 ICMEncodedFrameGetDecodeTimeStamp(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 ICMEncodedFrameGetDisplayTimeStamp(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 ICMEncodedFrameGetDisplayOffset(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 ICMEncodedFrameGetDecodeDuration(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 ICMEncodedFrameGetDisplayDuration(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameSetValidTimeFlags(ICMMutableEncodedFrameRef frame, ICMValidTimeFlags validTimeFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameSetDecodeTimeStamp(ICMMutableEncodedFrameRef frame, TimeValue64 decodeTimeStamp) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameSetDisplayTimeStamp(ICMMutableEncodedFrameRef frame, TimeValue64 displayTimeStamp) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameSetDecodeDuration(ICMMutableEncodedFrameRef frame, TimeValue64 decodeDuration) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameSetDisplayDuration(ICMMutableEncodedFrameRef frame, TimeValue64 displayDuration) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern MediaSampleFlags ICMEncodedFrameGetMediaSampleFlags(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameSetMediaSampleFlags(ICMMutableEncodedFrameRef frame, MediaSampleFlags mediaSampleFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMFrameType ICMEncodedFrameGetFrameType(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameSetFrameType(ICMMutableEncodedFrameRef frame, ICMFrameType frameType) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Float32 ICMEncodedFrameGetSimilarity(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameSetSimilarity(ICMMutableEncodedFrameRef frame, Float32 similarity) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void * ICMEncodedFrameGetSourceFrameRefCon(ICMEncodedFrameRef frame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMEncodedFrameCreateMutable(ICMCompressorSessionRef session, ICMCompressorSourceFrameRef sourceFrame, ByteCount bufferSize, ICMMutableEncodedFrameRef *frameOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFTypeID ICMDecompressionSessionGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMDecompressionSessionRef ICMDecompressionSessionRetain(ICMDecompressionSessionRef session) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void ICMDecompressionSessionRelease(ICMDecompressionSessionRef session) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionCreate(CFAllocatorRef allocator, ImageDescriptionHandle desc, ICMDecompressionSessionOptionsRef decompressionOptions, CFDictionaryRef destinationPixelBufferAttributes, ICMDecompressionTrackingCallbackRecord *trackingCallbackRecord, ICMDecompressionSessionRef *decompressionSessionOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionCreateForVisualContext(CFAllocatorRef allocator, ImageDescriptionHandle desc, ICMDecompressionSessionOptionsRef decompressionOptions, QTVisualContextRef visualContext, ICMDecompressionTrackingCallbackRecord *trackingCallbackRecord, ICMDecompressionSessionRef *decompressionSessionOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionDecodeFrame(ICMDecompressionSessionRef session, const UInt8 *data, ByteCount dataSize, ICMDecompressionFrameOptionsRef frameOptions, void *sourceFrameRefCon) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionGetPropertyInfo(ICMDecompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionGetProperty(ICMDecompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionSetProperty(ICMDecompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionSetNonScheduledDisplayTime(ICMDecompressionSessionRef session, TimeValue64 nonScheduledDisplayTime, TimeScale nonScheduledDisplayTimeScale, UInt32 unusedFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionSetNonScheduledDisplayDirection(ICMDecompressionSessionRef session, Fixed rate) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionFlush(ICMDecompressionSessionRef session) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFTypeID ICMDecompressionSessionOptionsGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMDecompressionSessionOptionsRef ICMDecompressionSessionOptionsRetain(ICMDecompressionSessionOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void ICMDecompressionSessionOptionsRelease(ICMDecompressionSessionOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionOptionsCreate(CFAllocatorRef allocator, ICMDecompressionSessionOptionsRef *options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionOptionsCreateCopy(CFAllocatorRef allocator, ICMDecompressionSessionOptionsRef originalOptions, ICMDecompressionSessionOptionsRef *copiedOptions) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionOptionsGetPropertyInfo(ICMDecompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionOptionsGetProperty(ICMDecompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionSessionOptionsSetProperty(ICMDecompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFTypeID ICMDecompressionFrameOptionsGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMDecompressionFrameOptionsRef ICMDecompressionFrameOptionsRetain(ICMDecompressionFrameOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void ICMDecompressionFrameOptionsRelease(ICMDecompressionFrameOptionsRef options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionFrameOptionsCreate(CFAllocatorRef allocator, ICMDecompressionFrameOptionsRef *options) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionFrameOptionsCreateCopy(CFAllocatorRef allocator, ICMDecompressionFrameOptionsRef originalOptions, ICMDecompressionFrameOptionsRef *copiedOptions) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionFrameOptionsGetPropertyInfo(ICMDecompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionFrameOptionsGetProperty(ICMDecompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMDecompressionFrameOptionsSetProperty(ICMDecompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFTypeID ICMMultiPassStorageGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMMultiPassStorageRef ICMMultiPassStorageRetain(ICMMultiPassStorageRef multiPassStorage) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void ICMMultiPassStorageRelease(ICMMultiPassStorageRef multiPassStorage) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMMultiPassStorageCreateWithTemporaryFile(CFAllocatorRef allocator, FSRef *directoryRef, CFStringRef fileName, ICMMultiPassStorageCreationFlags flags, ICMMultiPassStorageRef *multiPassStorageOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMMultiPassStorageCreateWithCallbacks(CFAllocatorRef allocator, ICMMultiPassStorageCallbacks *callbacks, ICMMultiPassStorageRef *multiPassStorageOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMMultiPassStorageSetDataAtTimeStamp(ICMMultiPassStorageRef multiPassStorage, TimeValue64 timeStamp, long index, CFDataRef data) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMMultiPassStorageGetTimeStamp(ICMMultiPassStorageRef multiPassStorage, TimeValue64 fromTimeStamp, ICMMultiPassStorageStep step, TimeValue64 *timeStampOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMMultiPassStorageCopyDataAtTimeStamp(ICMMultiPassStorageRef multiPassStorage, TimeValue64 timeStamp, long index, CFMutableDataRef *dataOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMImageDescriptionGetPropertyInfo(ImageDescriptionHandle inDesc, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMImageDescriptionGetProperty(ImageDescriptionHandle inDesc, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMImageDescriptionSetProperty(ImageDescriptionHandle inDesc, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+typedef UInt16 CodecFlags;
+
+typedef UInt32 CodecQ;
+
+typedef Component DecompressorComponent;
+
+typedef SInt32 ImageSequence;
+
+typedef MatrixRecord *MatrixRecordPtr;
+
+extern OSErr DecompressSequenceBeginS(ImageSequence *seqID, ImageDescriptionHandle desc, Ptr data, long dataSize, CGrafPtr port, GDHandle gdh, const Rect *srcRect, MatrixRecordPtr matrix, short mode, RgnHandle mask, CodecFlags flags, CodecQ accuracy, DecompressorComponent codec) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr DecompressSequenceFrameS(ImageSequence seqID, Ptr data, long dataSize, CodecFlags inFlags, CodecFlags *outFlags, ICMCompletionProcRecordPtr asyncCompletionProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr DecompressSequenceFrameWhen(ImageSequence seqID, Ptr data, long dataSize, CodecFlags inFlags, CodecFlags *outFlags, ICMCompletionProcRecordPtr asyncCompletionProc, const ICMFrameTimeRecord *frameTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetCSequenceMaxCompressionSize(ImageSequence seqID, PixMapHandle src, long *size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetCSequencePreferredPacketSize(ImageSequence seqID, long preferredPacketSizeInBytes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetDSequenceMatrix(ImageSequence seqID, MatrixRecordPtr matrix) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetDSequenceFlags(ImageSequence seqID, long flags, long flagsMask) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetDSequenceTimeCode(ImageSequence seqID, void *timeCodeFormat, void *timeCodeTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetDSequenceNonScheduledDisplayTime(ImageSequence sequence, TimeValue64 displayTime, TimeScale displayTimeScale, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr GetDSequenceNonScheduledDisplayTime(ImageSequence sequence, TimeValue64 *displayTime, TimeScale *displayTimeScale) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr SetDSequenceNonScheduledDisplayDirection(ImageSequence sequence, Fixed rate) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr GetDSequenceNonScheduledDisplayDirection(ImageSequence sequence, Fixed *rate) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr ReplaceDSequenceImageDescription(ImageSequence seqID, ImageDescriptionHandle newDesc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr PtInDSequenceData(ImageSequence seqID, void *data, Size dataSize, Point where, Boolean *hit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr HitTestDSequenceData(ImageSequence seqID, void *data, Size dataSize, Point where, long *hit, long hitFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceEquivalentImageDescription(ImageSequence seqID, ImageDescriptionHandle newDesc, Boolean *equivalent) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceEquivalentImageDescriptionS(ImageSequence seqID, ImageDescriptionHandle newDesc, Boolean *equivalent, Boolean *canSwitch) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceNewMemory(ImageSequence seqID, Ptr *data, Size dataSize, long dataUse, ICMMemoryDisposedUPP memoryGoneProc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceDisposeMemory(ImageSequence seqID, Ptr data) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceNewDataSource(ImageSequence seqID, ImageSequenceDataSource *sourceID, OSType sourceType, long sourceInputNumber, Handle dataDescription, ICMConvertDataFormatUPP transferProc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceDisposeDataSource(ImageSequenceDataSource sourceID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceSetSourceData(ImageSequenceDataSource sourceID, void *data, long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceChangedSourceData(ImageSequenceDataSource sourceID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceSetSourceDataQueue(ImageSequenceDataSource sourceID, QHdrPtr dataQueue) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceGetDataSource(ImageSequence seqID, ImageSequenceDataSource *sourceID, OSType sourceType, long sourceInputNumber) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceSetTimeBase(ImageSequence seqID, void *base) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceFlush(ImageSequence seqID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CDSequenceInvalidate(ImageSequence seqID, RgnHandle invalRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ICMShieldSequenceCursor(ImageSequence seqID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void ICMDecompressComplete(ImageSequence seqID, OSErr err, short flag, ICMCompletionProcRecordPtr completionRtn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ICMDecompressCompleteS(ImageSequence seqID, OSErr err, short flag, ICMCompletionProcRecordPtr completionRtn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ICMSequenceLockBits(ImageSequence seqID, PixMapPtr dst, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ICMSequenceUnlockBits(ImageSequence seqID, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ICMSequenceGetInfo(ImageSequence seqID, OSType which, void *data) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ICMSequenceSetInfo(ImageSequence seqID, OSType which, void *data, Size dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ICMSequenceGetChainMember(ImageSequence seqID, ImageSequence *retSeqID, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ICMGetPixelFormatInfo(OSType PixelFormat, ICMPixelFormatInfoPtr theInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ICMSetPixelFormatInfo(OSType PixelFormat, ICMPixelFormatInfoPtr theInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ImageFieldSequenceBegin(ImageFieldSequence *ifs, ImageDescriptionHandle desc1, ImageDescriptionHandle desc2, ImageDescriptionHandle descOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ImageFieldSequenceExtractCombine(ImageFieldSequence ifs, long fieldFlags, void *data1, long dataSize1, void *data2, long dataSize2, void *outputData, long *outDataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ImageFieldSequenceEnd(ImageFieldSequence ifs) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ImageTranscodeSequenceBegin(ImageTranscodeSequence *its, ImageDescriptionHandle srcDesc, OSType destType, ImageDescriptionHandle *dstDesc, void *data, long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ImageTranscodeSequenceEnd(ImageTranscodeSequence its) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ImageTranscodeFrame(ImageTranscodeSequence its, void *srcData, long srcDataSize, void **dstData, long *dstDataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ImageTranscodeDisposeFrameData(ImageTranscodeSequence its, void *dstData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr AddImageDescriptionExtension(ImageDescriptionHandle desc, Handle extension, long idType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr MakeImageDescriptionForPixMap(PixMapHandle pixmap, ImageDescriptionHandle *idh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern short QTGetPixelSize(OSType PixelFormat) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern short QTGetPixelFormatDepthForImageDescription(OSType PixelFormat) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTNewGWorld(GWorldPtr *offscreenGWorld, OSType PixelFormat, const Rect *boundsRect, CTabHandle cTable, GDHandle aGDevice, GWorldFlags flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTNewGWorldFromPtr(GWorldPtr *gw, OSType pixelFormat, const Rect *boundsRect, CTabHandle cTable, GDHandle aGDevice, GWorldFlags flags, void *baseAddr, long rowBytes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern GWorldFlags QTUpdateGWorld(GWorldPtr *offscreenGWorld, OSType PixelFormat, const Rect *boundsRect, CTabHandle cTable, GDHandle aGDevice, GWorldFlags flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTPhotoSetSampling(ComponentInstance codec, short yH, short yV, short cbH, short cbV, short crH, short crV) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTPhotoSetRestartInterval(ComponentInstance codec, unsigned short restartInterval) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTPhotoDefineHuffmanTable(ComponentInstance codec, short componentNumber, Boolean isDC, unsigned char *lengthCounts, unsigned char *values) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTPhotoDefineQuantizationTable(ComponentInstance codec, short componentNumber, unsigned char *table) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 struct MovieRecord {
     SInt32 data[1];
 };
@@ -150,17 +761,7 @@ struct MatrixRecord {
     Fixed matrix[3][3];
 };
 
-typedef MatrixRecord *MatrixRecordPtr;
-
 typedef Component CompressorComponent;
-
-typedef Component DecompressorComponent;
-
-typedef OSType CodecType;
-
-typedef UInt16 CodecFlags;
-
-typedef UInt32 CodecQ;
 
 typedef OSErr (*DataProcPtr)(Ptr*, SInt32, SInt32);
 typedef DataProcPtr DataUPP;
@@ -179,8 +780,6 @@ typedef StdPixProcPtr StdPixUPP;
 extern StdPixUPP NewStdPixUPP(StdPixProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void DisposeStdPixUPP(StdPixUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void InvokeStdPixUPP(PixMap*, Rect*, MatrixRecord*, SInt16, RgnHandle, PixMap*, Rect*, SInt16, StdPixUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-typedef SInt32 ImageSequence;
 
 struct ProgressProcRecord {
     ProgressProcPtr progressProc;
@@ -254,8 +853,6 @@ struct ImageDescription {
 };
 
 typedef ImageDescription *ImageDescriptionPtr;
-
-typedef ImageDescription **ImageDescriptionHandle;
 
 struct CodecInfo {
     char typeName[32];

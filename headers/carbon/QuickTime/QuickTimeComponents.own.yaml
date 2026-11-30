@@ -12,3 +12,603 @@
 - typedef:
     name: VDGamRecPtr
     type: VDGammaRecord*
+
+# -- Graphics importers and exporters (QuickTime 3 to 7) -----------
+
+- typedef: {name: GraphicsImportComponent, type: ComponentInstance}
+- typedef: {name: GraphicsExportComponent, type: ComponentInstance}
+- proto: "OSErr GetGraphicsImporterForFile(const FSSpec *theFile, ComponentInstance *gi)"
+- proto: "OSErr GetGraphicsImporterForDataRef(Handle dataRef, OSType dataRefType, ComponentInstance *gi)"
+- proto: "OSErr GetGraphicsImporterForFileWithFlags(const FSSpec *theFile, ComponentInstance *gi, long flags)"
+- proto: "OSErr GetGraphicsImporterForDataRefWithFlags(Handle dataRef, OSType dataRefType, ComponentInstance *gi, long flags)"
+- proto: "ComponentResult GraphicsImageImportSetSequenceEnabled(GraphicsImportComponent ci, Boolean enable)"
+- proto: "ComponentResult GraphicsImageImportGetSequenceEnabled(GraphicsImportComponent ci, Boolean *enable)"
+- proto: "ComponentResult GraphicsImportSetDataReference(GraphicsImportComponent ci, Handle dataRef, OSType dataReType)"
+- proto: "ComponentResult GraphicsImportGetDataReference(GraphicsImportComponent ci, Handle *dataRef, OSType *dataReType)"
+- proto: "ComponentResult GraphicsImportSetDataFile(GraphicsImportComponent ci, const FSSpec *theFile)"
+- proto: "ComponentResult GraphicsImportGetDataFile(GraphicsImportComponent ci, FSSpec *theFile)"
+- proto: "ComponentResult GraphicsImportSetDataHandle(GraphicsImportComponent ci, Handle h)"
+- proto: "ComponentResult GraphicsImportGetDataHandle(GraphicsImportComponent ci, Handle *h)"
+- proto: "ComponentResult GraphicsImportGetImageDescription(GraphicsImportComponent ci, ImageDescriptionHandle *desc)"
+- proto: "ComponentResult GraphicsImportGetDataOffsetAndSize(GraphicsImportComponent ci, unsigned long *offset, unsigned long *size)"
+- proto: "ComponentResult GraphicsImportReadData(GraphicsImportComponent ci, void *dataPtr, unsigned long dataOffset, unsigned long dataSize)"
+- proto: "ComponentResult GraphicsImportSetClip(GraphicsImportComponent ci, RgnHandle clipRgn)"
+- proto: "ComponentResult GraphicsImportGetClip(GraphicsImportComponent ci, RgnHandle *clipRgn)"
+- proto: "ComponentResult GraphicsImportSetSourceRect(GraphicsImportComponent ci, const Rect *sourceRect)"
+- proto: "ComponentResult GraphicsImportGetSourceRect(GraphicsImportComponent ci, Rect *sourceRect)"
+- proto: "ComponentResult GraphicsImportGetNaturalBounds(GraphicsImportComponent ci, Rect *naturalBounds)"
+- proto: "ComponentResult GraphicsImportDraw(GraphicsImportComponent ci)"
+- proto: "ComponentResult GraphicsImportSetGWorld(GraphicsImportComponent ci, CGrafPtr port, GDHandle gd)"
+- proto: "ComponentResult GraphicsImportGetGWorld(GraphicsImportComponent ci, CGrafPtr *port, GDHandle *gd)"
+- proto: "ComponentResult GraphicsImportSetMatrix(GraphicsImportComponent ci, const MatrixRecord *matrix)"
+- proto: "ComponentResult GraphicsImportGetMatrix(GraphicsImportComponent ci, MatrixRecord *matrix)"
+- proto: "ComponentResult GraphicsImportSetBoundsRect(GraphicsImportComponent ci, const Rect *bounds)"
+- proto: "ComponentResult GraphicsImportGetBoundsRect(GraphicsImportComponent ci, Rect *bounds)"
+- proto: "ComponentResult GraphicsImportSaveAsPicture(GraphicsImportComponent ci, const FSSpec *fss, ScriptCode scriptTag)"
+- proto: "ComponentResult GraphicsImportSetGraphicsMode(GraphicsImportComponent ci, long graphicsMode, const RGBColor *opColor)"
+- proto: "ComponentResult GraphicsImportGetGraphicsMode(GraphicsImportComponent ci, long *graphicsMode, RGBColor *opColor)"
+- proto: "ComponentResult GraphicsImportSetQuality(GraphicsImportComponent ci, CodecQ quality)"
+- proto: "ComponentResult GraphicsImportGetQuality(GraphicsImportComponent ci, CodecQ *quality)"
+- proto: "ComponentResult GraphicsImportSaveAsQuickTimeImageFile(GraphicsImportComponent ci, const FSSpec *fss, ScriptCode scriptTag)"
+- proto: "ComponentResult GraphicsImportSetDataReferenceOffsetAndLimit(GraphicsImportComponent ci, unsigned long offset, unsigned long limit)"
+- proto: "ComponentResult GraphicsImportGetDataReferenceOffsetAndLimit(GraphicsImportComponent ci, unsigned long *offset, unsigned long *limit)"
+- proto: "ComponentResult GraphicsImportGetAliasedDataReference(GraphicsImportComponent ci, Handle *dataRef, OSType *dataRefType)"
+- proto: "ComponentResult GraphicsImportValidate(GraphicsImportComponent ci, Boolean *valid)"
+- proto: "ComponentResult GraphicsImportGetMetaData(GraphicsImportComponent ci, void *userData)"
+- proto: "ComponentResult GraphicsImportGetMIMETypeList(GraphicsImportComponent ci, void *qtAtomContainerPtr)"
+- proto: "ComponentResult GraphicsImportDoesDrawAllPixels(GraphicsImportComponent ci, short *drawsAllPixels)"
+- proto: "ComponentResult GraphicsImportGetAsPicture(GraphicsImportComponent ci, PicHandle *picture)"
+- proto: "ComponentResult GraphicsImportExportImageFile(GraphicsImportComponent ci, OSType fileType, OSType fileCreator, const FSSpec *fss, ScriptCode scriptTag)"
+- proto: "ComponentResult GraphicsImportGetExportImageTypeList(GraphicsImportComponent ci, void *qtAtomContainerPtr)"
+- proto: "ComponentResult GraphicsImportDoExportImageFileDialog(GraphicsImportComponent ci, const FSSpec *inDefaultSpec, StringPtr prompt, ModalFilterYDUPP filterProc, OSType *outExportedType, FSSpec *outExportedSpec, ScriptCode *outScriptTag)"
+- proto: "ComponentResult GraphicsImportGetExportSettingsAsAtomContainer(GraphicsImportComponent ci, void *qtAtomContainerPtr)"
+- proto: "ComponentResult GraphicsImportSetExportSettingsFromAtomContainer(GraphicsImportComponent ci, void *qtAtomContainer)"
+- proto: "ComponentResult GraphicsImportSetProgressProc(GraphicsImportComponent ci, ICMProgressProcRecordPtr progressProc)"
+- proto: "ComponentResult GraphicsImportGetProgressProc(GraphicsImportComponent ci, ICMProgressProcRecordPtr progressProc)"
+- proto: "ComponentResult GraphicsImportGetImageCount(GraphicsImportComponent ci, unsigned long *imageCount)"
+- proto: "ComponentResult GraphicsImportSetImageIndex(GraphicsImportComponent ci, unsigned long imageIndex)"
+- proto: "ComponentResult GraphicsImportGetImageIndex(GraphicsImportComponent ci, unsigned long *imageIndex)"
+- proto: "ComponentResult GraphicsImportGetDataOffsetAndSize64(GraphicsImportComponent ci, wide *offset, wide *size)"
+- proto: "ComponentResult GraphicsImportReadData64(GraphicsImportComponent ci, void *dataPtr, const wide *dataOffset, unsigned long dataSize)"
+- proto: "ComponentResult GraphicsImportSetDataReferenceOffsetAndLimit64(GraphicsImportComponent ci, const wide *offset, const wide *limit)"
+- proto: "ComponentResult GraphicsImportGetDataReferenceOffsetAndLimit64(GraphicsImportComponent ci, wide *offset, wide *limit)"
+- proto: "ComponentResult GraphicsImportGetDefaultMatrix(GraphicsImportComponent ci, MatrixRecord *defaultMatrix)"
+- proto: "ComponentResult GraphicsImportGetDefaultClip(GraphicsImportComponent ci, RgnHandle *defaultRgn)"
+- proto: "ComponentResult GraphicsImportGetDefaultGraphicsMode(GraphicsImportComponent ci, long *defaultGraphicsMode, RGBColor *defaultOpColor)"
+- proto: "ComponentResult GraphicsImportGetDefaultSourceRect(GraphicsImportComponent ci, Rect *defaultSourceRect)"
+- proto: "ComponentResult GraphicsImportGetColorSyncProfile(GraphicsImportComponent ci, Handle *profile)"
+- proto: "ComponentResult GraphicsImportSetDestRect(GraphicsImportComponent ci, const Rect *destRect)"
+- proto: "ComponentResult GraphicsImportGetDestRect(GraphicsImportComponent ci, Rect *destRect)"
+- proto: "ComponentResult GraphicsImportSetFlags(GraphicsImportComponent ci, long flags)"
+- proto: "ComponentResult GraphicsImportGetFlags(GraphicsImportComponent ci, long *flags)"
+- proto: "ComponentResult GraphicsImportGetBaseDataOffsetAndSize64(GraphicsImportComponent ci, wide *offset, wide *size)"
+- proto: "ComponentResult GraphicsImportSetImageIndexToThumbnail(GraphicsImportComponent ci)"
+- proto: "ComponentResult GraphicsImportCreateCGImage(GraphicsImportComponent ci, CGImageRef *imageRefOut, UInt32 flags)"
+- proto: "ComponentResult GraphicsImportSaveAsPictureToDataRef(GraphicsImportComponent ci, Handle dataRef, OSType dataRefType)"
+- proto: "ComponentResult GraphicsImportSaveAsQuickTimeImageFileToDataRef(GraphicsImportComponent ci, Handle dataRef, OSType dataRefType)"
+- proto: "ComponentResult GraphicsImportExportImageFileToDataRef(GraphicsImportComponent ci, OSType fileType, OSType fileCreator, Handle dataRef, OSType dataRefType)"
+- proto: "ComponentResult GraphicsImportDoExportImageFileToDataRefDialog(GraphicsImportComponent ci, Handle inDataRef, OSType inDataRefType, CFStringRef prompt, ModalFilterYDUPP filterProc, OSType *outExportedType, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "ComponentResult GraphicsImportSetOverrideSourceColorSyncProfileRef(GraphicsImportComponent ci, CMProfileRef newOverrideSourceProfileRef)"
+- proto: "ComponentResult GraphicsImportGetOverrideSourceColorSyncProfileRef(GraphicsImportComponent ci, CMProfileRef *outOverrideSourceProfileRef)"
+- proto: "ComponentResult GraphicsImportSetDestinationColorSyncProfileRef(GraphicsImportComponent ci, CMProfileRef newDestinationProfileRef)"
+- proto: "ComponentResult GraphicsImportGetDestinationColorSyncProfileRef(GraphicsImportComponent ci, CMProfileRef *outDestinationProfileRef)"
+- proto: "ComponentResult GraphicsImportWillUseColorMatching(GraphicsImportComponent ci, Boolean *outWillMatch)"
+- proto: "ComponentResult GraphicsImportGetGenericColorSyncProfile(GraphicsImportComponent ci, OSType pixelFormat, void *reservedSetToNULL, UInt32 flags, Handle *genericColorSyncProfileOut)"
+- proto: "ComponentResult GraphicsImportSetReturnGenericColorSyncProfile(GraphicsImportComponent ci, Boolean returnGenericProfilesUnlessDontMatchFlagSet)"
+- proto: "ComponentResult GraphicsImportGetReturnGenericColorSyncProfile(GraphicsImportComponent ci, Boolean *returnGenericProfilesUnlessDontMatchFlagSet)"
+- proto: "ComponentResult GraphicsExportDoExport(GraphicsExportComponent ci, unsigned long *actualSizeWritten)"
+- proto: "ComponentResult GraphicsExportCanTranscode(GraphicsExportComponent ci, Boolean *canTranscode)"
+- proto: "ComponentResult GraphicsExportDoTranscode(GraphicsExportComponent ci)"
+- proto: "ComponentResult GraphicsExportCanUseCompressor(GraphicsExportComponent ci, Boolean *canUseCompressor, void *codecSettingsAtomContainerPtr)"
+- proto: "ComponentResult GraphicsExportDoUseCompressor(GraphicsExportComponent ci, void *codecSettingsAtomContainer, ImageDescriptionHandle *outDesc)"
+- proto: "ComponentResult GraphicsExportDoStandaloneExport(GraphicsExportComponent ci)"
+- proto: "ComponentResult GraphicsExportGetDefaultFileTypeAndCreator(GraphicsExportComponent ci, OSType *fileType, OSType *fileCreator)"
+- proto: "ComponentResult GraphicsExportGetDefaultFileNameExtension(GraphicsExportComponent ci, OSType *fileNameExtension)"
+- proto: "ComponentResult GraphicsExportGetMIMETypeList(GraphicsExportComponent ci, void *qtAtomContainerPtr)"
+- proto: "ComponentResult GraphicsExportRequestSettings(GraphicsExportComponent ci, ModalFilterYDUPP filterProc, void *yourDataProc)"
+- proto: "ComponentResult GraphicsExportSetSettingsFromAtomContainer(GraphicsExportComponent ci, void *qtAtomContainer)"
+- proto: "ComponentResult GraphicsExportGetSettingsAsAtomContainer(GraphicsExportComponent ci, void *qtAtomContainerPtr)"
+- proto: "ComponentResult GraphicsExportGetSettingsAsText(GraphicsExportComponent ci, Handle *theText)"
+- proto: "ComponentResult GraphicsExportSetDontRecompress(GraphicsExportComponent ci, Boolean dontRecompress)"
+- proto: "ComponentResult GraphicsExportGetDontRecompress(GraphicsExportComponent ci, Boolean *dontRecompress)"
+- proto: "ComponentResult GraphicsExportSetInterlaceStyle(GraphicsExportComponent ci, unsigned long interlaceStyle)"
+- proto: "ComponentResult GraphicsExportGetInterlaceStyle(GraphicsExportComponent ci, unsigned long *interlaceStyle)"
+- proto: "ComponentResult GraphicsExportSetMetaData(GraphicsExportComponent ci, void *userData)"
+- proto: "ComponentResult GraphicsExportGetMetaData(GraphicsExportComponent ci, void *userData)"
+- proto: "ComponentResult GraphicsExportSetTargetDataSize(GraphicsExportComponent ci, unsigned long targetDataSize)"
+- proto: "ComponentResult GraphicsExportGetTargetDataSize(GraphicsExportComponent ci, unsigned long *targetDataSize)"
+- proto: "ComponentResult GraphicsExportSetCompressionMethod(GraphicsExportComponent ci, long compressionMethod)"
+- proto: "ComponentResult GraphicsExportGetCompressionMethod(GraphicsExportComponent ci, long *compressionMethod)"
+- proto: "ComponentResult GraphicsExportSetCompressionQuality(GraphicsExportComponent ci, CodecQ spatialQuality)"
+- proto: "ComponentResult GraphicsExportGetCompressionQuality(GraphicsExportComponent ci, CodecQ *spatialQuality)"
+- proto: "ComponentResult GraphicsExportSetResolution(GraphicsExportComponent ci, Fixed horizontalResolution, Fixed verticalResolution)"
+- proto: "ComponentResult GraphicsExportGetResolution(GraphicsExportComponent ci, Fixed *horizontalResolution, Fixed *verticalResolution)"
+- proto: "ComponentResult GraphicsExportSetDepth(GraphicsExportComponent ci, long depth)"
+- proto: "ComponentResult GraphicsExportGetDepth(GraphicsExportComponent ci, long *depth)"
+- proto: "ComponentResult GraphicsExportSetColorSyncProfile(GraphicsExportComponent ci, Handle colorSyncProfile)"
+- proto: "ComponentResult GraphicsExportGetColorSyncProfile(GraphicsExportComponent ci, Handle *colorSyncProfile)"
+- proto: "ComponentResult GraphicsExportSetProgressProc(GraphicsExportComponent ci, ICMProgressProcRecordPtr progressProc)"
+- proto: "ComponentResult GraphicsExportGetProgressProc(GraphicsExportComponent ci, ICMProgressProcRecordPtr progressProc)"
+- proto: "ComponentResult GraphicsExportSetInputDataReference(GraphicsExportComponent ci, Handle dataRef, OSType dataRefType, ImageDescriptionHandle desc)"
+- proto: "ComponentResult GraphicsExportGetInputDataReference(GraphicsExportComponent ci, Handle *dataRef, OSType *dataRefType)"
+- proto: "ComponentResult GraphicsExportSetInputFile(GraphicsExportComponent ci, const FSSpec *theFile, ImageDescriptionHandle desc)"
+- proto: "ComponentResult GraphicsExportGetInputFile(GraphicsExportComponent ci, FSSpec *theFile)"
+- proto: "ComponentResult GraphicsExportSetInputHandle(GraphicsExportComponent ci, Handle h, ImageDescriptionHandle desc)"
+- proto: "ComponentResult GraphicsExportGetInputHandle(GraphicsExportComponent ci, Handle *h)"
+- proto: "ComponentResult GraphicsExportSetInputPtr(GraphicsExportComponent ci, Ptr p, unsigned long size, ImageDescriptionHandle desc)"
+- proto: "ComponentResult GraphicsExportGetInputPtr(GraphicsExportComponent ci, Ptr *p, unsigned long *size)"
+- proto: "ComponentResult GraphicsExportSetInputGraphicsImporter(GraphicsExportComponent ci, GraphicsImportComponent grip)"
+- proto: "ComponentResult GraphicsExportGetInputGraphicsImporter(GraphicsExportComponent ci, GraphicsImportComponent *grip)"
+- proto: "ComponentResult GraphicsExportSetInputPicture(GraphicsExportComponent ci, PicHandle picture)"
+- proto: "ComponentResult GraphicsExportGetInputPicture(GraphicsExportComponent ci, PicHandle *picture)"
+- proto: "ComponentResult GraphicsExportSetInputGWorld(GraphicsExportComponent ci, GWorldPtr gworld)"
+- proto: "ComponentResult GraphicsExportGetInputGWorld(GraphicsExportComponent ci, GWorldPtr *gworld)"
+- proto: "ComponentResult GraphicsExportSetInputPixmap(GraphicsExportComponent ci, PixMapHandle pixmap)"
+- proto: "ComponentResult GraphicsExportGetInputPixmap(GraphicsExportComponent ci, PixMapHandle *pixmap)"
+- proto: "ComponentResult GraphicsExportSetInputOffsetAndLimit(GraphicsExportComponent ci, unsigned long offset, unsigned long limit)"
+- proto: "ComponentResult GraphicsExportGetInputOffsetAndLimit(GraphicsExportComponent ci, unsigned long *offset, unsigned long *limit)"
+- proto: "ComponentResult GraphicsExportMayExporterReadInputData(GraphicsExportComponent ci, Boolean *mayReadInputData)"
+- proto: "ComponentResult GraphicsExportGetInputDataSize(GraphicsExportComponent ci, unsigned long *size)"
+- proto: "ComponentResult GraphicsExportReadInputData(GraphicsExportComponent ci, void *dataPtr, unsigned long dataOffset, unsigned long dataSize)"
+- proto: "ComponentResult GraphicsExportGetInputImageDescription(GraphicsExportComponent ci, ImageDescriptionHandle *desc)"
+- proto: "ComponentResult GraphicsExportGetInputImageDimensions(GraphicsExportComponent ci, Rect *dimensions)"
+- proto: "ComponentResult GraphicsExportGetInputImageDepth(GraphicsExportComponent ci, long *inputDepth)"
+- proto: "ComponentResult GraphicsExportDrawInputImage(GraphicsExportComponent ci, CGrafPtr gw, GDHandle gd, const Rect *srcRect, const Rect *dstRect)"
+- proto: "ComponentResult GraphicsExportSetOutputDataReference(GraphicsExportComponent ci, Handle dataRef, OSType dataRefType)"
+- proto: "ComponentResult GraphicsExportGetOutputDataReference(GraphicsExportComponent ci, Handle *dataRef, OSType *dataRefType)"
+- proto: "ComponentResult GraphicsExportSetOutputFile(GraphicsExportComponent ci, const FSSpec *theFile)"
+- proto: "ComponentResult GraphicsExportGetOutputFile(GraphicsExportComponent ci, FSSpec *theFile)"
+- proto: "ComponentResult GraphicsExportSetOutputHandle(GraphicsExportComponent ci, Handle h)"
+- proto: "ComponentResult GraphicsExportGetOutputHandle(GraphicsExportComponent ci, Handle *h)"
+- proto: "ComponentResult GraphicsExportSetOutputOffsetAndMaxSize(GraphicsExportComponent ci, unsigned long offset, unsigned long maxSize, Boolean truncateFile)"
+- proto: "ComponentResult GraphicsExportGetOutputOffsetAndMaxSize(GraphicsExportComponent ci, unsigned long *offset, unsigned long *maxSize, Boolean *truncateFile)"
+- proto: "ComponentResult GraphicsExportSetOutputFileTypeAndCreator(GraphicsExportComponent ci, OSType fileType, OSType fileCreator)"
+- proto: "ComponentResult GraphicsExportGetOutputFileTypeAndCreator(GraphicsExportComponent ci, OSType *fileType, OSType *fileCreator)"
+- proto: "ComponentResult GraphicsExportWriteOutputData(GraphicsExportComponent ci, const void *dataPtr, unsigned long dataSize)"
+- proto: "ComponentResult GraphicsExportSetOutputMark(GraphicsExportComponent ci, unsigned long mark)"
+- proto: "ComponentResult GraphicsExportGetOutputMark(GraphicsExportComponent ci, unsigned long *mark)"
+- proto: "ComponentResult GraphicsExportReadOutputData(GraphicsExportComponent ci, void *dataPtr, unsigned long dataOffset, unsigned long dataSize)"
+- proto: "ComponentResult GraphicsExportSetThumbnailEnabled(GraphicsExportComponent ci, Boolean enableThumbnail, long maxThumbnailWidth, long maxThumbnailHeight)"
+- proto: "ComponentResult GraphicsExportGetThumbnailEnabled(GraphicsExportComponent ci, Boolean *thumbnailEnabled, long *maxThumbnailWidth, long *maxThumbnailHeight)"
+- proto: "ComponentResult GraphicsExportSetExifEnabled(GraphicsExportComponent ci, Boolean enableExif)"
+- proto: "ComponentResult GraphicsExportGetExifEnabled(GraphicsExportComponent ci, Boolean *exifEnabled)"
+- proto: "ComponentResult GraphicsExportSetInputCGImage(GraphicsExportComponent ci, CGImageRef imageRef)"
+- proto: "ComponentResult GraphicsExportGetInputCGImage(GraphicsExportComponent ci, CGImageRef *imageRefOut)"
+- proto: "ComponentResult GraphicsExportSetInputCGBitmapContext(GraphicsExportComponent ci, CGContextRef bitmapContextRef)"
+- proto: "ComponentResult GraphicsExportGetInputCGBitmapContext(GraphicsExportComponent ci, CGContextRef *bitmapContextRefOut)"
+- proto: "ComponentResult GraphicsExportSetFlags(GraphicsExportComponent ci, UInt32 flags)"
+- proto: "ComponentResult GraphicsExportGetFlags(GraphicsExportComponent ci, UInt32 *flagsOut)"
+
+# -- Data handlers ------------------------------------------------
+
+- callback: "void DataHCompletionProcPtr(Ptr request, long refcon, OSErr err)"
+- struct:
+    name: DataHScheduleRecord
+    members:
+    - {name: timeNeededBy, type: TimeRecord}
+    - {name: extendedID, type: long}
+    - {name: extendedVers, type: long}
+    - {name: priority, type: Fixed}
+- typedef: {name: DataHSchedulePtr, type: DataHScheduleRecord*}
+- struct:
+    name: DataHVolumeListRecord
+    members:
+    - {name: vRefNum, type: short}
+    - {name: flags, type: long}
+- typedef: {name: DataHVolumeListPtr, type: DataHVolumeListRecord*}
+- typedef: {name: DataHVolumeList, type: DataHVolumeListRecord**}
+- typedef: {name: DataHFileTypeOrderingPtr, type: OSType*}
+- typedef: {name: DataHFileTypeOrderingHandle, type: OSType**}
+- proto: "ComponentResult DataHGetData(DataHandler dh, Handle h, long hOffset, long offset, long size)"
+- proto: "ComponentResult DataHPutData(DataHandler dh, Handle h, long hOffset, long *offset, long size)"
+- proto: "ComponentResult DataHFlushData(DataHandler dh)"
+- proto: "ComponentResult DataHOpenForWrite(DataHandler dh)"
+- proto: "ComponentResult DataHCloseForWrite(DataHandler dh)"
+- proto: "ComponentResult DataHOpenForRead(DataHandler dh)"
+- proto: "ComponentResult DataHCloseForRead(DataHandler dh)"
+- proto: "ComponentResult DataHSetDataRef(DataHandler dh, Handle dataRef)"
+- proto: "ComponentResult DataHGetDataRef(DataHandler dh, Handle *dataRef)"
+- proto: "ComponentResult DataHCompareDataRef(DataHandler dh, Handle dataRef, Boolean *equal)"
+- proto: "ComponentResult DataHTask(DataHandler dh)"
+- proto: "ComponentResult DataHScheduleData(DataHandler dh, Ptr PlaceToPutDataPtr, long FileOffset, long DataSize, long RefCon, DataHSchedulePtr scheduleRec, DataHCompletionUPP CompletionRtn)"
+- proto: "ComponentResult DataHFinishData(DataHandler dh, Ptr PlaceToPutDataPtr, Boolean Cancel)"
+- proto: "ComponentResult DataHFlushCache(DataHandler dh)"
+- proto: "ComponentResult DataHResolveDataRef(DataHandler dh, Handle theDataRef, Boolean *wasChanged, Boolean userInterfaceAllowed)"
+- proto: "ComponentResult DataHGetFileSize(DataHandler dh, long *fileSize)"
+- proto: "ComponentResult DataHCanUseDataRef(DataHandler dh, Handle dataRef, long *useFlags)"
+- proto: "ComponentResult DataHGetVolumeList(DataHandler dh, DataHVolumeList *volumeList)"
+- proto: "ComponentResult DataHWrite(DataHandler dh, Ptr data, long offset, long size, DataHCompletionUPP completion, long refCon)"
+- proto: "ComponentResult DataHPreextend(DataHandler dh, unsigned long maxToAdd, unsigned long *spaceAdded)"
+- proto: "ComponentResult DataHSetFileSize(DataHandler dh, long fileSize)"
+- proto: "ComponentResult DataHGetFreeSpace(DataHandler dh, unsigned long *freeSize)"
+- proto: "ComponentResult DataHCreateFile(DataHandler dh, OSType creator, Boolean deleteExisting)"
+- proto: "ComponentResult DataHGetPreferredBlockSize(DataHandler dh, long *blockSize)"
+- proto: "ComponentResult DataHGetDeviceIndex(DataHandler dh, long *deviceIndex)"
+- proto: "ComponentResult DataHIsStreamingDataHandler(DataHandler dh, Boolean *yes)"
+- proto: "ComponentResult DataHGetDataInBuffer(DataHandler dh, long startOffset, long *size)"
+- proto: "ComponentResult DataHGetScheduleAheadTime(DataHandler dh, long *millisecs)"
+- proto: "ComponentResult DataHSetCacheSizeLimit(DataHandler dh, Size cacheSizeLimit)"
+- proto: "ComponentResult DataHGetCacheSizeLimit(DataHandler dh, Size *cacheSizeLimit)"
+- proto: "ComponentResult DataHGetMovie(DataHandler dh, Movie *theMovie, short *id)"
+- proto: "ComponentResult DataHAddMovie(DataHandler dh, Movie theMovie, short *id)"
+- proto: "ComponentResult DataHUpdateMovie(DataHandler dh, Movie theMovie, short id)"
+- proto: "ComponentResult DataHDoesBuffer(DataHandler dh, Boolean *buffersReads, Boolean *buffersWrites)"
+- proto: "ComponentResult DataHGetFileName(DataHandler dh, Str255 str)"
+- proto: "ComponentResult DataHGetAvailableFileSize(DataHandler dh, long *fileSize)"
+- proto: "ComponentResult DataHGetMacOSFileType(DataHandler dh, OSType *fileType)"
+- proto: "ComponentResult DataHGetMIMEType(DataHandler dh, Str255 mimeType)"
+- proto: "ComponentResult DataHSetDataRefWithAnchor(DataHandler dh, Handle anchorDataRef, OSType dataRefType, Handle dataRef)"
+- proto: "ComponentResult DataHGetDataRefWithAnchor(DataHandler dh, Handle anchorDataRef, OSType dataRefType, Handle *dataRef)"
+- proto: "ComponentResult DataHSetMacOSFileType(DataHandler dh, OSType fileType)"
+- proto: "ComponentResult DataHSetTimeBase(DataHandler dh, TimeBase tb)"
+- proto: "ComponentResult DataHGetInfoFlags(DataHandler dh, UInt32 *flags)"
+- proto: "ComponentResult DataHScheduleData64(DataHandler dh, Ptr PlaceToPutDataPtr, const wide *FileOffset, long DataSize, long RefCon, DataHSchedulePtr scheduleRec, DataHCompletionUPP CompletionRtn)"
+- proto: "ComponentResult DataHWrite64(DataHandler dh, Ptr data, const wide *offset, long size, DataHCompletionUPP completion, long refCon)"
+- proto: "ComponentResult DataHGetFileSize64(DataHandler dh, wide *fileSize)"
+- proto: "ComponentResult DataHPreextend64(DataHandler dh, const wide *maxToAdd, wide *spaceAdded)"
+- proto: "ComponentResult DataHSetFileSize64(DataHandler dh, const wide *fileSize)"
+- proto: "ComponentResult DataHGetFreeSpace64(DataHandler dh, wide *freeSize)"
+- proto: "ComponentResult DataHAppend64(DataHandler dh, void *data, wide *fileOffset, unsigned long size)"
+- proto: "ComponentResult DataHReadAsync(DataHandler dh, void *dataPtr, UInt32 dataSize, const wide *dataOffset, DataHCompletionUPP completion, long refCon)"
+- proto: "ComponentResult DataHPollRead(DataHandler dh, void *dataPtr, UInt32 *dataSizeSoFar)"
+- proto: "ComponentResult DataHGetDataAvailability(DataHandler dh, long offset, long len, long *missing_offset, long *missing_len)"
+- proto: "ComponentResult DataHGetFileSizeAsync(DataHandler dh, wide *fileSize, DataHCompletionUPP completionRtn, long refCon)"
+- proto: "ComponentResult DataHGetDataRefAsType(DataHandler dh, OSType requestedType, Handle *dataRef)"
+- proto: "ComponentResult DataHSetDataRefExtension(DataHandler dh, Handle extension, OSType idType)"
+- proto: "ComponentResult DataHGetDataRefExtension(DataHandler dh, Handle *extension, OSType idType)"
+- proto: "ComponentResult DataHGetMovieWithFlags(DataHandler dh, Movie *theMovie, short *id, short flags)"
+- proto: "ComponentResult DataHGetFileTypeOrdering(DataHandler dh, DataHFileTypeOrderingHandle *orderingListHandle)"
+- proto: "ComponentResult DataHCreateFileWithFlags(DataHandler dh, OSType creator, Boolean deleteExisting, UInt32 flags)"
+- proto: "ComponentResult DataHGetMIMETypeAsync(DataHandler dh, Str255 mimeType, DataHCompletionUPP completionRtn, long refCon)"
+- proto: "ComponentResult DataHGetInfo(DataHandler dh, OSType what, void *info)"
+- proto: "ComponentResult DataHSetIdleManager(DataHandler dh, IdleManager im)"
+- proto: "ComponentResult DataHDeleteFile(DataHandler dh)"
+- proto: "ComponentResult DataHSetMovieUsageFlags(DataHandler dh, long flags)"
+- proto: "ComponentResult DataHUseTemporaryDataRef(DataHandler dh, long inFlags)"
+- proto: "ComponentResult DataHGetTemporaryDataRefCapabilities(DataHandler dh, long *outUnderstoodFlags)"
+- proto: "ComponentResult DataHRenameFile(DataHandler dh, Handle newDataRef)"
+- proto: "ComponentResult DataHGetAvailableFileSize64(DataHandler dh, wide *fileSize)"
+- proto: "ComponentResult DataHGetDataAvailability64(DataHandler dh, const wide *offset, long len, wide *missing_offset, long *missing_len)"
+- proto: "ComponentResult DataHPlaybackHints(DataHandler dh, long flags, unsigned long minFileOffset, unsigned long maxFileOffset, long bytesPerSecond)"
+- proto: "ComponentResult DataHPlaybackHints64(DataHandler dh, long flags, const wide *minFileOffset, const wide *maxFileOffset, long bytesPerSecond)"
+- proto: "ComponentResult DataHGetDataRate(DataHandler dh, long flags, long *bytesPerSecond)"
+- proto: "ComponentResult DataHSetTimeHints(DataHandler dh, long flags, long bandwidthPriority, TimeScale scale, TimeValue minTime, TimeValue maxTime)"
+
+# -- Clock components ---------------------------------------------------
+
+- proto: "ComponentResult ClockGetTime(ComponentInstance aClock, TimeRecord *out)"
+- proto: "ComponentResult ClockGetRate(ComponentInstance aClock, Fixed *rate)"
+- proto: "ComponentResult ClockGetRateChangeConstraints(ComponentInstance aClock, TimeRecord *minimumDelay, TimeRecord *maximumDelay)"
+- proto: "ComponentResult ClockGetTimesForRateChange(ComponentInstance aClock, Fixed fromRate, Fixed toRate, TimeRecord *currentTime, TimeRecord *preferredTime, TimeRecord *safeIncrementForPreferredTime)"
+
+# -- Movie import and export components ---------------------------------
+
+- callback: "OSErr MovieExportGetPropertyProcPtr(void *refcon, long trackID, OSType propertyType, void *propertyValue)"
+- struct:
+    name: MovieExportGetDataParams
+    members:
+    - {name: recordSize, type: long}
+    - {name: trackID, type: long}
+    - {name: sourceTimeScale, type: TimeScale}
+    - {name: requestedTime, type: TimeValue}
+    - {name: actualTime, type: TimeValue}
+    - {name: dataPtr, type: Ptr}
+    - {name: dataSize, type: long}
+    - {name: desc, type: SampleDescriptionHandle}
+    - {name: descType, type: OSType}
+    - {name: descSeed, type: long}
+    - {name: requestedSampleCount, type: long}
+    - {name: actualSampleCount, type: long}
+    - {name: durationPerSample, type: TimeValue}
+    - {name: sampleFlags, type: long}
+- callback: "OSErr MovieExportGetDataProcPtr(void *refCon, MovieExportGetDataParams *params)"
+- callback: "OSErr MovieExportStageReachedCallbackProcPtr(OSType inStage, Movie inMovie, ComponentInstance inDataHandler, Handle inDataRef, OSType inDataRefType, void *refCon)"
+- proto: "ComponentResult MovieImportDataRef(MovieImportComponent ci, Handle dataRef, OSType dataRefType, Movie theMovie, Track targetTrack, Track *usedTrack, TimeValue atTime, TimeValue *addedDuration, long inFlags, long *outFlags)"
+- proto: "ComponentResult MovieImportDoUserDialogDataRef(MovieImportComponent ci, Handle dataRef, OSType dataRefType, Boolean *canceled)"
+- proto: "ComponentResult MovieImportGetMIMETypeList(MovieImportComponent ci, QTAtomContainer *mimeInfo)"
+- proto: "ComponentResult MovieImportSetOffsetAndLimit(MovieImportComponent ci, unsigned long offset, unsigned long limit)"
+- proto: "ComponentResult MovieImportSetOffsetAndLimit64(MovieImportComponent ci, const wide *offset, const wide *limit)"
+- proto: "ComponentResult MovieImportGetSettingsAsAtomContainer(MovieImportComponent ci, QTAtomContainer *settings)"
+- proto: "ComponentResult MovieImportSetSettingsFromAtomContainer(MovieImportComponent ci, QTAtomContainer settings)"
+- proto: "ComponentResult MovieImportSetMediaDataRef(MovieImportComponent ci, Handle dataRef, OSType dataRefType)"
+- proto: "ComponentResult MovieImportValidate(MovieImportComponent ci, const FSSpec *theFile, Handle theData, Boolean *valid)"
+- proto: "ComponentResult MovieImportValidateDataRef(MovieImportComponent ci, Handle dataRef, OSType dataRefType, UInt8 *valid)"
+- proto: "ComponentResult MovieImportGetFileType(MovieImportComponent ci, OSType *fileType)"
+- proto: "ComponentResult MovieImportGetDestinationMediaType(MovieImportComponent ci, OSType *mediaType)"
+- proto: "ComponentResult MovieImportGetSampleDescription(MovieImportComponent ci, SampleDescriptionHandle *desc, OSType *mediaType)"
+- proto: "ComponentResult MovieImportGetAuxiliaryDataType(MovieImportComponent ci, Handle dataRef, OSType dataRefType, OSType *auxType)"
+- proto: "ComponentResult MovieImportIdle(MovieImportComponent ci, long inFlags, long *outFlags)"
+- proto: "ComponentResult MovieImportGetLoadState(MovieImportComponent ci, long *importerLoadState)"
+- proto: "ComponentResult MovieImportGetMaxLoadedTime(MovieImportComponent ci, TimeValue *time)"
+- proto: "ComponentResult MovieImportEstimateCompletionTime(MovieImportComponent ci, TimeRecord *time)"
+- proto: "ComponentResult MovieImportSetDontBlock(MovieImportComponent ci, Boolean dontBlock)"
+- proto: "ComponentResult MovieImportGetDontBlock(MovieImportComponent ci, Boolean *willBlock)"
+- proto: "ComponentResult MovieImportSetIdleManager(MovieImportComponent ci, IdleManager im)"
+- proto: "ComponentResult MovieImportSetNewMovieFlags(MovieImportComponent ci, long newMovieFlags)"
+- proto: "ComponentResult MovieExportToDataRef(MovieExportComponent ci, Handle dataRef, OSType dataRefType, Movie theMovie, Track onlyThisTrack, TimeValue startTime, TimeValue duration)"
+- proto: "ComponentResult MovieExportFromProceduresToDataRef(MovieExportComponent ci, Handle dataRef, OSType dataRefType)"
+- proto: "ComponentResult MovieExportAddDataSource(MovieExportComponent ci, OSType trackType, TimeScale scale, long *trackID, MovieExportGetPropertyUPP getPropertyProc, MovieExportGetDataUPP getDataProc, void *refCon)"
+- proto: "ComponentResult MovieExportValidate(MovieExportComponent ci, Movie theMovie, Track onlyThisTrack, Boolean *valid)"
+- proto: "ComponentResult MovieExportGetSettingsAsAtomContainer(MovieExportComponent ci, QTAtomContainer *settings)"
+- proto: "ComponentResult MovieExportSetSettingsFromAtomContainer(MovieExportComponent ci, QTAtomContainer settings)"
+- proto: "ComponentResult MovieExportGetFileNameExtension(MovieExportComponent ci, OSType *extension)"
+- proto: "ComponentResult MovieExportGetShortFileTypeString(MovieExportComponent ci, Str255 typeString)"
+- proto: "ComponentResult MovieExportGetSourceMediaType(MovieExportComponent ci, OSType *mediaType)"
+- proto: "ComponentResult MovieExportSetGetMoviePropertyProc(MovieExportComponent ci, MovieExportGetPropertyUPP getPropertyProc, void *refCon)"
+- proto: "ComponentResult MovieExportGetCreatorType(MovieExportComponent ci, OSType *creator)"
+- proto: "ComponentResult MovieExportSetSampleDescription(MovieExportComponent ci, SampleDescriptionHandle desc, OSType mediaType)"
+- proto: "ComponentResult MovieExportNewGetDataAndPropertiesProcs(MovieExportComponent ci, OSType trackType, TimeScale *scale, Movie theMovie, Track theTrack, TimeValue startTime, TimeValue duration, MovieExportGetPropertyUPP *getPropertyProc, MovieExportGetDataUPP *getDataProc, void **refCon)"
+- proto: "ComponentResult MovieExportDisposeGetDataAndPropertiesProcs(MovieExportComponent ci, MovieExportGetPropertyUPP getPropertyProc, MovieExportGetDataUPP getDataProc, void *refCon)"
+
+# -- Text export and MIDI import components -----------------------------
+
+- typedef: {name: TextExportComponent, type: ComponentInstance}
+- struct:
+    name: TextDisplayData
+    members:
+    - {name: displayFlags, type: long}
+    - {name: textJustification, type: long}
+    - {name: bgColor, type: RGBColor}
+    - {name: textBox, type: Rect}
+    - {name: beginHilite, type: short}
+    - {name: endHilite, type: short}
+    - {name: hiliteColor, type: RGBColor}
+    - {name: doHiliteColor, type: Boolean}
+    - {name: filler, type: SInt8}
+    - {name: scrollDelayDur, type: TimeValue}
+    - {name: dropShadowOffset, type: Point}
+    - {name: dropShadowTransparency, type: short}
+- typedef: {name: TextDisplayDataPtr, type: TextDisplayData*}
+- proto: "ComponentResult TextExportGetDisplayData(TextExportComponent ci, TextDisplayData *textDisplay)"
+- proto: "ComponentResult TextExportGetTimeFraction(TextExportComponent ci, long *movieTimeFraction)"
+- proto: "ComponentResult TextExportSetTimeFraction(TextExportComponent ci, long movieTimeFraction)"
+- proto: "ComponentResult TextExportGetSettings(TextExportComponent ci, long *setting)"
+- proto: "ComponentResult TextExportSetSettings(TextExportComponent ci, long setting)"
+- proto: "ComponentResult MIDIImportGetSettings(TextExportComponent ci, long *setting)"
+- proto: "ComponentResult MIDIImportSetSettings(TextExportComponent ci, long setting)"
+
+# -- The XML parser component -------------------------------------------
+
+- typedef: {name: XMLDoc, type: struct XMLDocRecord*}
+- callback: "ComponentResult StartDocumentHandlerProcPtr(long refcon)"
+- callback: "ComponentResult EndDocumentHandlerProcPtr(long refcon)"
+- callback: "ComponentResult StartElementHandlerProcPtr(const char *name, const char **atts, long refcon)"
+- callback: "ComponentResult EndElementHandlerProcPtr(const char *name, long refcon)"
+- callback: "ComponentResult CharDataHandlerProcPtr(const char *charData, long refcon)"
+- callback: "ComponentResult PreprocessInstructionHandlerProcPtr(const char *name, const char *const atts[], long refcon)"
+- callback: "ComponentResult CommentHandlerProcPtr(const char *comment, long refcon)"
+- callback: "ComponentResult CDataHandlerProcPtr(const char *cdata, long refcon)"
+- proto: "ComponentResult XMLParseDataRef(ComponentInstance aParser, Handle dataRef, OSType dataRefType, long parseFlags, XMLDoc *document)"
+- proto: "ComponentResult XMLParseFile(ComponentInstance aParser, ConstFSSpecPtr fileSpec, long parseFlags, XMLDoc *document)"
+- proto: "ComponentResult XMLParseDisposeXMLDoc(ComponentInstance aParser, XMLDoc document)"
+- proto: "ComponentResult XMLParseGetDetailedParseError(ComponentInstance aParser, long *errorLine, StringPtr errDesc)"
+- proto: "ComponentResult XMLParseAddElement(ComponentInstance aParser, char *elementName, UInt32 nameSpaceID, UInt32 *elementID, long elementFlags)"
+- proto: "ComponentResult XMLParseAddAttribute(ComponentInstance aParser, UInt32 elementID, UInt32 nameSpaceID, char *attributeName, UInt32 *attributeID)"
+- proto: "ComponentResult XMLParseAddMultipleAttributes(ComponentInstance aParser, UInt32 elementID, UInt32 *nameSpaceIDs, char *attributeNames, UInt32 *attributeIDs)"
+- proto: "ComponentResult XMLParseAddAttributeAndValue(ComponentInstance aParser, UInt32 elementID, UInt32 nameSpaceID, char *attributeName, UInt32 *attributeID, UInt32 attributeValueKind, void *attributeValueKindInfo)"
+- proto: "ComponentResult XMLParseAddMultipleAttributesAndValues(ComponentInstance aParser, UInt32 elementID, UInt32 *nameSpaceIDs, char *attributeNames, UInt32 *attributeIDs, UInt32 *attributeValueKinds, void **attributeValueKindInfos)"
+- proto: "ComponentResult XMLParseAddAttributeValueKind(ComponentInstance aParser, UInt32 elementID, UInt32 attributeID, UInt32 attributeValueKind, void *attributeValueKindInfo)"
+- proto: "ComponentResult XMLParseAddNameSpace(ComponentInstance aParser, char *nameSpaceURL, UInt32 *nameSpaceID)"
+- proto: "ComponentResult XMLParseSetOffsetAndLimit(ComponentInstance aParser, UInt32 offset, UInt32 limit)"
+- proto: "ComponentResult XMLParseSetEventParseRefCon(ComponentInstance aParser, long refcon)"
+- proto: "ComponentResult XMLParseSetStartDocumentHandler(ComponentInstance aParser, StartDocumentHandlerUPP startDocument)"
+- proto: "ComponentResult XMLParseSetEndDocumentHandler(ComponentInstance aParser, EndDocumentHandlerUPP endDocument)"
+- proto: "ComponentResult XMLParseSetStartElementHandler(ComponentInstance aParser, StartElementHandlerUPP startElement)"
+- proto: "ComponentResult XMLParseSetEndElementHandler(ComponentInstance aParser, EndElementHandlerUPP endElement)"
+- proto: "ComponentResult XMLParseSetCharDataHandler(ComponentInstance aParser, CharDataHandlerUPP charData)"
+- proto: "ComponentResult XMLParseSetPreprocessInstructionHandler(ComponentInstance aParser, PreprocessInstructionHandlerUPP preprocessInstruction)"
+- proto: "ComponentResult XMLParseSetCommentHandler(ComponentInstance aParser, CommentHandlerUPP comment)"
+- proto: "ComponentResult XMLParseSetCDataHandler(ComponentInstance aParser, CDataHandlerUPP cdata)"
+
+# -- The timecode media handler ------------------------------------------
+
+- struct:
+    name: TimeCodeTime
+    members:
+    - {name: hours, type: UInt8}
+    - {name: minutes, type: UInt8}
+    - {name: seconds, type: UInt8}
+    - {name: frames, type: UInt8}
+    size: 4
+- struct:
+    name: TimeCodeCounter
+    members:
+    - {name: counter, type: long}
+    size: 4
+- union:
+    name: TimeCodeRecord
+    members:
+    - {name: t, type: TimeCodeTime}
+    - {name: c, type: TimeCodeCounter}
+    size: 4
+- struct:
+    name: TimeCodeDef
+    members:
+    - {name: flags, type: long}
+    - {name: fTimeScale, type: TimeScale}
+    - {name: frameDuration, type: TimeValue}
+    - {name: numFrames, type: UInt8}
+    - {name: padding, type: UInt8}
+    size: 14
+- struct:
+    name: TimeCodeDescription
+    members:
+    - {name: descSize, type: long}
+    - {name: dataFormat, type: long}
+    - {name: resvd1, type: long}
+    - {name: resvd2, type: short}
+    - {name: dataRefIndex, type: short}
+    - {name: flags, type: long}
+    - {name: timeCodeDef, type: TimeCodeDef}
+    - {name: srcRef, type: "long[1]"}
+- typedef: {name: TimeCodeDescriptionPtr, type: TimeCodeDescription*}
+- typedef: {name: TimeCodeDescriptionHandle, type: TimeCodeDescription**}
+- struct:
+    name: TCTextOptions
+    members:
+    - {name: txFont, type: short}
+    - {name: txFace, type: short}
+    - {name: txSize, type: short}
+    - {name: pad, type: short}
+    - {name: foreColor, type: RGBColor}
+    - {name: backColor, type: RGBColor}
+    size: 20
+- typedef: {name: TCTextOptionsPtr, type: TCTextOptions*}
+- proto: "HandlerError TCGetCurrentTimeCode(MediaHandler mh, long *frameNum, TimeCodeDef *tcdef, TimeCodeRecord *tcrec, UserData *srcRefH)"
+- proto: "HandlerError TCGetTimeCodeAtTime(MediaHandler mh, TimeValue mediaTime, long *frameNum, TimeCodeDef *tcdef, TimeCodeRecord *tcdata, UserData *srcRefH)"
+- proto: "HandlerError TCTimeCodeToString(MediaHandler mh, TimeCodeDef *tcdef, TimeCodeRecord *tcrec, StringPtr tcStr)"
+- proto: "HandlerError TCTimeCodeToFrameNumber(MediaHandler mh, TimeCodeDef *tcdef, TimeCodeRecord *tcrec, long *frameNumber)"
+- proto: "HandlerError TCFrameNumberToTimeCode(MediaHandler mh, long frameNumber, TimeCodeDef *tcdef, TimeCodeRecord *tcrec)"
+- proto: "HandlerError TCGetSourceRef(MediaHandler mh, TimeCodeDescriptionHandle tcdH, UserData *srefH)"
+- proto: "HandlerError TCSetSourceRef(MediaHandler mh, TimeCodeDescriptionHandle tcdH, UserData srefH)"
+- proto: "HandlerError TCSetTimeCodeFlags(MediaHandler mh, long flags, long flagsMask)"
+- proto: "HandlerError TCGetTimeCodeFlags(MediaHandler mh, long *flags)"
+- proto: "HandlerError TCSetDisplayOptions(MediaHandler mh, TCTextOptionsPtr textOptions)"
+- proto: "HandlerError TCGetDisplayOptions(MediaHandler mh, TCTextOptionsPtr textOptions)"
+
+# -- Tween components ----------------------------------------------------
+
+- typedef: {name: TweenerComponent, type: ComponentInstance}
+- callback: "ComponentResult TweenerDataProcPtr(struct TweenRecord *tr, void *tweenData, long tweenDataSize, long dataDescSeed, Handle dataDesc, ICMCompletionProcRecordPtr asyncCompletionProc, UniversalProcPtr transferProc, void *refCon)"
+- struct:
+    name: TweenRecord
+    members:
+    - {name: version, type: long}
+    - {name: container, type: QTAtomContainer}
+    - {name: tweenAtom, type: QTAtom}
+    - {name: dataAtom, type: QTAtom}
+    - {name: percent, type: Fixed}
+    - {name: dataProc, type: TweenerDataUPP}
+    - {name: private1, type: void*}
+    - {name: private2, type: void*}
+- proto: "ComponentResult TweenerInitialize(TweenerComponent tc, QTAtomContainer container, QTAtom tweenAtom, QTAtom dataAtom)"
+- proto: "ComponentResult TweenerDoTween(TweenerComponent tc, TweenRecord *tr)"
+- proto: "ComponentResult TweenerReset(TweenerComponent tc)"
+- proto: "OSErr QTNewTween(QTTweener *tween, QTAtomContainer container, QTAtom tweenAtom, TimeValue maxTime)"
+- proto: "void QTDisposeTween(QTTweener tween)"
+- proto: "OSErr QTDoTween(QTTweener tween, TimeValue atTime, Handle result, long *resultSize, TweenerDataUPP tweenDataProc, void *tweenDataRefCon)"
+
+# -- Video output components ---------------------------------------------
+
+- typedef: {name: QTVideoOutputComponent, type: ComponentInstance}
+- proto: "ComponentResult QTVideoOutputGetDisplayModeList(QTVideoOutputComponent vo, QTAtomContainer *outputs)"
+- proto: "ComponentResult QTVideoOutputGetCurrentClientName(QTVideoOutputComponent vo, Str255 str)"
+- proto: "ComponentResult QTVideoOutputSetClientName(QTVideoOutputComponent vo, ConstStr255Param str)"
+- proto: "ComponentResult QTVideoOutputGetClientName(QTVideoOutputComponent vo, Str255 str)"
+- proto: "ComponentResult QTVideoOutputBegin(QTVideoOutputComponent vo)"
+- proto: "ComponentResult QTVideoOutputEnd(QTVideoOutputComponent vo)"
+- proto: "ComponentResult QTVideoOutputSetDisplayMode(QTVideoOutputComponent vo, long displayModeID)"
+- proto: "ComponentResult QTVideoOutputGetDisplayMode(QTVideoOutputComponent vo, long *displayModeID)"
+- proto: "ComponentResult QTVideoOutputCustomConfigureDisplay(QTVideoOutputComponent vo, ModalFilterUPP filter)"
+- proto: "ComponentResult QTVideoOutputSaveState(QTVideoOutputComponent vo, QTAtomContainer *state)"
+- proto: "ComponentResult QTVideoOutputRestoreState(QTVideoOutputComponent vo, QTAtomContainer state)"
+- proto: "ComponentResult QTVideoOutputGetGWorld(QTVideoOutputComponent vo, GWorldPtr *gw)"
+- proto: "ComponentResult QTVideoOutputGetGWorldParameters(QTVideoOutputComponent vo, Ptr *baseAddr, long *rowBytes, CTabHandle *colorTable)"
+- proto: "ComponentResult QTVideoOutputGetIndSoundOutput(QTVideoOutputComponent vo, long index, Component *outputComponent)"
+- proto: "ComponentResult QTVideoOutputGetClock(QTVideoOutputComponent vo, ComponentInstance *clock)"
+- proto: "ComponentResult QTVideoOutputSetEchoPort(QTVideoOutputComponent vo, CGrafPtr echoPort)"
+- proto: "ComponentResult QTVideoOutputGetIndImageDecompressor(QTVideoOutputComponent vo, long index, Component *codec)"
+- proto: "ComponentResult QTVideoOutputBaseSetEchoPort(QTVideoOutputComponent vo, CGrafPtr echoPort)"
+- proto: "ComponentResult QTVideoOutputCopyIndAudioOutputDeviceUID(QTVideoOutputComponent vo, long index, CFStringRef *audioDeviceUID)"
+
+# -- The sequence grabber (QuickTime 3 to 7) -----------------------------
+
+- typedef: {name: SGOutput, type: struct SGOutputRecord*}
+- struct:
+    name: SeqGrabExtendedFrameInfo
+    members:
+    - {name: frameOffset, type: wide}
+    - {name: frameTime, type: long}
+    - {name: frameSize, type: long}
+    - {name: frameChannel, type: SGChannel}
+    - {name: frameRefCon, type: long}
+    - {name: frameOutput, type: SGOutput}
+- typedef: {name: SeqGrabExtendedFrameInfoPtr, type: SeqGrabExtendedFrameInfo*}
+- proto: "ComponentResult SGNewOutput(SeqGrabComponent s, Handle dataRef, OSType dataRefType, long whereFlags, SGOutput *sgOut)"
+- proto: "ComponentResult SGDisposeOutput(SeqGrabComponent s, SGOutput sgOut)"
+- proto: "ComponentResult SGSetOutputFlags(SeqGrabComponent s, SGOutput sgOut, long whereFlags)"
+- proto: "ComponentResult SGSetChannelOutput(SeqGrabComponent s, SGChannel c, SGOutput sgOut)"
+- proto: "ComponentResult SGGetDataOutputStorageSpaceRemaining(SeqGrabComponent s, SGOutput sgOut, unsigned long *space)"
+- proto: "ComponentResult SGGetDataOutputStorageSpaceRemaining64(SeqGrabComponent s, SGOutput sgOut, wide *space)"
+- proto: "ComponentResult SGGetStorageSpaceRemaining64(SeqGrabComponent s, wide *bytes)"
+- proto: "ComponentResult SGHandleUpdateEvent(SeqGrabComponent s, const EventRecord *event, Boolean *handled)"
+- proto: "ComponentResult SGSetOutputNextOutput(SeqGrabComponent s, SGOutput sgOut, SGOutput nextOut)"
+- proto: "ComponentResult SGGetOutputNextOutput(SeqGrabComponent s, SGOutput sgOut, SGOutput *nextOut)"
+- proto: "ComponentResult SGSetOutputMaximumOffset(SeqGrabComponent s, SGOutput sgOut, const wide *maxOffset)"
+- proto: "ComponentResult SGGetOutputMaximumOffset(SeqGrabComponent s, SGOutput sgOut, wide *maxOffset)"
+- proto: "ComponentResult SGGetOutputDataReference(SeqGrabComponent s, SGOutput sgOut, Handle *dataRef, OSType *dataRefType)"
+- proto: "ComponentResult SGWriteExtendedMovieData(SeqGrabComponent s, SGChannel c, Ptr p, long len, wide *offset, SGOutput *sgOut)"
+- proto: "ComponentResult SGAddExtendedFrameReference(SeqGrabComponent s, SeqGrabExtendedFrameInfoPtr frameInfo)"
+- proto: "ComponentResult SGGetNextExtendedFrameReference(SeqGrabComponent s, SeqGrabExtendedFrameInfoPtr frameInfo, TimeValue *frameDuration, long *frameNumber)"
+- proto: "ComponentResult SGAddExtendedMovieData(SeqGrabComponent s, SGChannel c, Ptr p, long len, wide *offset, long chRefCon, TimeValue time, short writeType, SGOutput *whichOutput)"
+- proto: "ComponentResult SGAddOutputDataRefToMedia(SeqGrabComponent s, SGOutput sgOut, Media theMedia, SampleDescriptionHandle desc)"
+- proto: "ComponentResult SGSetSettingsSummary(SeqGrabComponent s, Handle summaryText)"
+- proto: "ComponentResult SGSetDataRef(SeqGrabComponent s, Handle dataRef, OSType dataRefType, long whereFlags)"
+- proto: "ComponentResult SGGetDataRef(SeqGrabComponent s, Handle *dataRef, OSType *dataRefType, long *whereFlags)"
+- proto: "ComponentResult SGGetMode(SeqGrabComponent s, Boolean *previewMode, Boolean *recordMode)"
+- proto: "ComponentResult SGGetChannelRefCon(SGChannel c, long *refCon)"
+- proto: "ComponentResult SGGetChannelTimeBase(SGChannel c, TimeBase *tb)"
+- proto: "ComponentResult SGChannelPutPicture(SGChannel c)"
+- proto: "ComponentResult SGChannelSetRequestedDataRate(SGChannel c, long bytesPerSecond)"
+- proto: "ComponentResult SGChannelGetRequestedDataRate(SGChannel c, long *bytesPerSecond)"
+- proto: "ComponentResult SGChannelSetDataSourceName(SGChannel c, ConstStr255Param name, ScriptCode scriptTag)"
+- proto: "ComponentResult SGChannelGetDataSourceName(SGChannel c, Str255 name, ScriptCode *scriptTag)"
+- proto: "ComponentResult SGChannelSetCodecSettings(SGChannel c, Handle settings)"
+- proto: "ComponentResult SGChannelGetCodecSettings(SGChannel c, Handle *settings)"
+- proto: "ComponentResult SGGetChannelDeviceAndInputNames(SGChannel c, Str255 outDeviceName, Str255 outInputName, short *outInputNumber)"
+- proto: "ComponentResult SGSetChannelDeviceInput(SGChannel c, short inInputNumber)"
+- proto: "ComponentResult SGSetChannelSettingsStateChanging(SGChannel c, UInt32 inFlags)"
+- proto: "ComponentResult SGSetPreferredPacketSize(SGChannel c, long preferredPacketSizeInBytes)"
+- proto: "ComponentResult SGGetPreferredPacketSize(SGChannel c, long *preferredPacketSizeInBytes)"
+- proto: "ComponentResult SGSetUserVideoCompressorList(SGChannel c, Handle compressorTypes)"
+- proto: "ComponentResult SGGetUserVideoCompressorList(SGChannel c, Handle *compressorTypes)"
+- proto: "ComponentResult SGSetAdditionalSoundRates(SGChannel c, Handle rates)"
+- proto: "ComponentResult SGGetAdditionalSoundRates(SGChannel c, Handle *rates)"
+- proto: "ComponentResult SGPanelGetDitl(SeqGrabComponent s, Handle *ditl)"
+- proto: "ComponentResult SGPanelGetTitle(SeqGrabComponent s, Str255 title)"
+- proto: "ComponentResult SGPanelSetEventFilter(SeqGrabComponent s, SGModalFilterUPP proc, long refCon)"
+- proto: "ComponentResult SGPanelGetDITLForSize(SeqGrabComponent s, Handle *ditl, Point *requestedSize)"
+- proto: "ComponentResult SGSetFontName(SGChannel c, StringPtr pstr)"
+- proto: "ComponentResult SGSetFontSize(SGChannel c, short fontSize)"
+- proto: "ComponentResult SGSetTextForeColor(SGChannel c, RGBColor *theColor)"
+- proto: "ComponentResult SGSetTextBackColor(SGChannel c, RGBColor *theColor)"
+- proto: "ComponentResult SGSetJustification(SGChannel c, short just)"
+- proto: "ComponentResult SGGetTextReturnToSpaceValue(SGChannel c, short *rettospace)"
+- proto: "ComponentResult SGSetTextReturnToSpaceValue(SGChannel c, short rettospace)"
+
+# -- Video digitizers (QuickTime 3 to 7) ---------------------------------
+
+- proto: "VideoDigitizerError VDSetDataRate(VideoDigitizerComponent ci, long bytesPerSecond)"
+- proto: "VideoDigitizerError VDGetTimeCode(VideoDigitizerComponent ci, TimeRecord *atTime, void *timeCodeFormat, void *timeCodeTime)"
+- proto: "VideoDigitizerError VDUseSafeBuffers(VideoDigitizerComponent ci, Boolean useSafeBuffers)"
+- proto: "VideoDigitizerError VDGetSoundInputSource(VideoDigitizerComponent ci, long videoInput, long *soundInput)"
+- proto: "VideoDigitizerError VDGetCompressionTime(VideoDigitizerComponent ci, OSType compressionType, short depth, Rect *srcRect, CodecQ *spatialQuality, CodecQ *temporalQuality, unsigned long *compressTime)"
+- proto: "VideoDigitizerError VDSetPreferredPacketSize(VideoDigitizerComponent ci, long preferredPacketSizeInBytes)"
+- proto: "VideoDigitizerError VDSetPreferredImageDimensions(VideoDigitizerComponent ci, long width, long height)"
+- proto: "VideoDigitizerError VDGetPreferredImageDimensions(VideoDigitizerComponent ci, long *width, long *height)"
+- proto: "VideoDigitizerError VDGetInputName(VideoDigitizerComponent ci, long videoInput, Str255 name)"
+- proto: "VideoDigitizerError VDSetDestinationPort(VideoDigitizerComponent ci, CGrafPtr destPort)"
+- proto: "VideoDigitizerError VDGetDeviceNameAndFlags(VideoDigitizerComponent ci, Str255 outName, UInt32 *outNameFlags)"
+- proto: "VideoDigitizerError VDCaptureStateChanging(VideoDigitizerComponent ci, UInt32 inStateFlags)"
+- proto: "VideoDigitizerError VDGetUniqueIDs(VideoDigitizerComponent ci, UInt64 *outDeviceID, UInt64 *outInputID)"
+- proto: "VideoDigitizerError VDSelectUniqueIDs(VideoDigitizerComponent ci, const UInt64 *inDeviceID, const UInt64 *inInputID)"
+- proto: "VideoDigitizerError VDCopyPreferredAudioDevice(VideoDigitizerComponent ci, CFStringRef *outAudioDeviceUID)"
+- proto: "VideoDigitizerError VDIIDCGetFeatures(VideoDigitizerComponent ci, QTAtomContainer *container)"
+- proto: "VideoDigitizerError VDIIDCSetFeatures(VideoDigitizerComponent ci, QTAtomContainer container)"
+- proto: "VideoDigitizerError VDIIDCGetDefaultFeatures(VideoDigitizerComponent ci, QTAtomContainer *container)"
+- proto: "VideoDigitizerError VDIIDCGetCSRData(VideoDigitizerComponent ci, Boolean offsetFromUnitBase, UInt32 offset, UInt32 *data)"
+- proto: "VideoDigitizerError VDIIDCSetCSRData(VideoDigitizerComponent ci, Boolean offsetFromUnitBase, UInt32 offset, UInt32 data)"
+- proto: "VideoDigitizerError VDIIDCGetFeaturesForSpecifier(VideoDigitizerComponent ci, OSType specifier, QTAtomContainer *container)"
+
+# -- The standard compression component (QuickTime 3 to 7) ---------------
+
+- proto: "ComponentResult SCSetCompressFlags(ComponentInstance ci, long flags)"
+- proto: "ComponentResult SCGetCompressFlags(ComponentInstance ci, long *flags)"
+- proto: "ComponentResult SCGetSettingsAsText(ComponentInstance ci, Handle *text)"
+- proto: "ComponentResult SCGetSettingsAsAtomContainer(ComponentInstance ci, QTAtomContainer *settings)"
+- proto: "ComponentResult SCSetSettingsFromAtomContainer(ComponentInstance ci, QTAtomContainer settings)"
+- proto: "ComponentResult SCCompressSequenceFrameAsync(ComponentInstance ci, PixMapHandle src, const Rect *srcRect, Handle *data, long *dataSize, short *notSyncFlag, ICMCompletionProcRecordPtr asyncCompletionProc)"
+- proto: "ComponentResult SCAsyncIdle(ComponentInstance ci)"
+- proto: "ComponentResult SCGetCompressionExtended(ComponentInstance ci, SCParams *params, Point where, SCModalFilterProcPtr filterProc, SCModalHookProcPtr hookProc, long refcon, StringPtr customName)"
+- proto: "ComponentResult SCCopyCompressionSessionOptions(ComponentInstance ci, ICMCompressionSessionOptionsRef *outOptions)"
+- proto: "ComponentResult SCAudioInvokeLegacyCodecOptionsDialog(ComponentInstance ci)"

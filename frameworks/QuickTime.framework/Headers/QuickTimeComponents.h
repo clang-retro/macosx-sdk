@@ -25,6 +25,18 @@ extern "C" {
 #pragma options align=mac68k
 
 typedef struct VDGammaRecord VDGammaRecord;
+typedef struct DataHScheduleRecord DataHScheduleRecord;
+typedef struct DataHVolumeListRecord DataHVolumeListRecord;
+typedef struct MovieExportGetDataParams MovieExportGetDataParams;
+typedef struct TextDisplayData TextDisplayData;
+typedef struct TimeCodeTime TimeCodeTime;
+typedef struct TimeCodeCounter TimeCodeCounter;
+typedef union TimeCodeRecord TimeCodeRecord;
+typedef struct TimeCodeDef TimeCodeDef;
+typedef struct TimeCodeDescription TimeCodeDescription;
+typedef struct TCTextOptions TCTextOptions;
+typedef struct TweenRecord TweenRecord;
+typedef struct SeqGrabExtendedFrameInfo SeqGrabExtendedFrameInfo;
 typedef struct seqGrabFrameInfo seqGrabFrameInfo;
 typedef struct SGDeviceName SGDeviceName;
 typedef struct SGDeviceListRecord SGDeviceListRecord;
@@ -45,6 +57,1098 @@ struct VDGammaRecord {
 };
 
 typedef VDGammaRecord *VDGamRecPtr;
+
+typedef ComponentInstance GraphicsImportComponent;
+
+typedef ComponentInstance GraphicsExportComponent;
+
+extern OSErr GetGraphicsImporterForFile(const FSSpec *theFile, ComponentInstance *gi) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetGraphicsImporterForDataRef(Handle dataRef, OSType dataRefType, ComponentInstance *gi) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetGraphicsImporterForFileWithFlags(const FSSpec *theFile, ComponentInstance *gi, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetGraphicsImporterForDataRefWithFlags(Handle dataRef, OSType dataRefType, ComponentInstance *gi, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImageImportSetSequenceEnabled(GraphicsImportComponent ci, Boolean enable) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImageImportGetSequenceEnabled(GraphicsImportComponent ci, Boolean *enable) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetDataReference(GraphicsImportComponent ci, Handle dataRef, OSType dataReType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDataReference(GraphicsImportComponent ci, Handle *dataRef, OSType *dataReType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetDataFile(GraphicsImportComponent ci, const FSSpec *theFile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDataFile(GraphicsImportComponent ci, FSSpec *theFile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetDataHandle(GraphicsImportComponent ci, Handle h) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDataHandle(GraphicsImportComponent ci, Handle *h) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetImageDescription(GraphicsImportComponent ci, ImageDescriptionHandle *desc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDataOffsetAndSize(GraphicsImportComponent ci, unsigned long *offset, unsigned long *size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportReadData(GraphicsImportComponent ci, void *dataPtr, unsigned long dataOffset, unsigned long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetClip(GraphicsImportComponent ci, RgnHandle clipRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetClip(GraphicsImportComponent ci, RgnHandle *clipRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetSourceRect(GraphicsImportComponent ci, const Rect *sourceRect) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetSourceRect(GraphicsImportComponent ci, Rect *sourceRect) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetNaturalBounds(GraphicsImportComponent ci, Rect *naturalBounds) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportDraw(GraphicsImportComponent ci) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetGWorld(GraphicsImportComponent ci, CGrafPtr port, GDHandle gd) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetGWorld(GraphicsImportComponent ci, CGrafPtr *port, GDHandle *gd) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetMatrix(GraphicsImportComponent ci, const MatrixRecord *matrix) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetMatrix(GraphicsImportComponent ci, MatrixRecord *matrix) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetBoundsRect(GraphicsImportComponent ci, const Rect *bounds) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetBoundsRect(GraphicsImportComponent ci, Rect *bounds) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSaveAsPicture(GraphicsImportComponent ci, const FSSpec *fss, ScriptCode scriptTag) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetGraphicsMode(GraphicsImportComponent ci, long graphicsMode, const RGBColor *opColor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetGraphicsMode(GraphicsImportComponent ci, long *graphicsMode, RGBColor *opColor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetQuality(GraphicsImportComponent ci, CodecQ quality) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetQuality(GraphicsImportComponent ci, CodecQ *quality) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSaveAsQuickTimeImageFile(GraphicsImportComponent ci, const FSSpec *fss, ScriptCode scriptTag) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetDataReferenceOffsetAndLimit(GraphicsImportComponent ci, unsigned long offset, unsigned long limit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDataReferenceOffsetAndLimit(GraphicsImportComponent ci, unsigned long *offset, unsigned long *limit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetAliasedDataReference(GraphicsImportComponent ci, Handle *dataRef, OSType *dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportValidate(GraphicsImportComponent ci, Boolean *valid) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetMetaData(GraphicsImportComponent ci, void *userData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetMIMETypeList(GraphicsImportComponent ci, void *qtAtomContainerPtr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportDoesDrawAllPixels(GraphicsImportComponent ci, short *drawsAllPixels) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetAsPicture(GraphicsImportComponent ci, PicHandle *picture) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportExportImageFile(GraphicsImportComponent ci, OSType fileType, OSType fileCreator, const FSSpec *fss, ScriptCode scriptTag) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetExportImageTypeList(GraphicsImportComponent ci, void *qtAtomContainerPtr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportDoExportImageFileDialog(GraphicsImportComponent ci, const FSSpec *inDefaultSpec, StringPtr prompt, ModalFilterYDUPP filterProc, OSType *outExportedType, FSSpec *outExportedSpec, ScriptCode *outScriptTag) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetExportSettingsAsAtomContainer(GraphicsImportComponent ci, void *qtAtomContainerPtr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetExportSettingsFromAtomContainer(GraphicsImportComponent ci, void *qtAtomContainer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetProgressProc(GraphicsImportComponent ci, ICMProgressProcRecordPtr progressProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetProgressProc(GraphicsImportComponent ci, ICMProgressProcRecordPtr progressProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetImageCount(GraphicsImportComponent ci, unsigned long *imageCount) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetImageIndex(GraphicsImportComponent ci, unsigned long imageIndex) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetImageIndex(GraphicsImportComponent ci, unsigned long *imageIndex) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDataOffsetAndSize64(GraphicsImportComponent ci, wide *offset, wide *size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportReadData64(GraphicsImportComponent ci, void *dataPtr, const wide *dataOffset, unsigned long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetDataReferenceOffsetAndLimit64(GraphicsImportComponent ci, const wide *offset, const wide *limit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDataReferenceOffsetAndLimit64(GraphicsImportComponent ci, wide *offset, wide *limit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDefaultMatrix(GraphicsImportComponent ci, MatrixRecord *defaultMatrix) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDefaultClip(GraphicsImportComponent ci, RgnHandle *defaultRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDefaultGraphicsMode(GraphicsImportComponent ci, long *defaultGraphicsMode, RGBColor *defaultOpColor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDefaultSourceRect(GraphicsImportComponent ci, Rect *defaultSourceRect) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetColorSyncProfile(GraphicsImportComponent ci, Handle *profile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetDestRect(GraphicsImportComponent ci, const Rect *destRect) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDestRect(GraphicsImportComponent ci, Rect *destRect) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportSetFlags(GraphicsImportComponent ci, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetFlags(GraphicsImportComponent ci, long *flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsImportGetBaseDataOffsetAndSize64(GraphicsImportComponent ci, wide *offset, wide *size) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern ComponentResult GraphicsImportSetImageIndexToThumbnail(GraphicsImportComponent ci) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult GraphicsImportCreateCGImage(GraphicsImportComponent ci, CGImageRef *imageRefOut, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportSaveAsPictureToDataRef(GraphicsImportComponent ci, Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportSaveAsQuickTimeImageFileToDataRef(GraphicsImportComponent ci, Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportExportImageFileToDataRef(GraphicsImportComponent ci, OSType fileType, OSType fileCreator, Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportDoExportImageFileToDataRefDialog(GraphicsImportComponent ci, Handle inDataRef, OSType inDataRefType, CFStringRef prompt, ModalFilterYDUPP filterProc, OSType *outExportedType, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportSetOverrideSourceColorSyncProfileRef(GraphicsImportComponent ci, CMProfileRef newOverrideSourceProfileRef) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportGetOverrideSourceColorSyncProfileRef(GraphicsImportComponent ci, CMProfileRef *outOverrideSourceProfileRef) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportSetDestinationColorSyncProfileRef(GraphicsImportComponent ci, CMProfileRef newDestinationProfileRef) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportGetDestinationColorSyncProfileRef(GraphicsImportComponent ci, CMProfileRef *outDestinationProfileRef) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportWillUseColorMatching(GraphicsImportComponent ci, Boolean *outWillMatch) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportGetGenericColorSyncProfile(GraphicsImportComponent ci, OSType pixelFormat, void *reservedSetToNULL, UInt32 flags, Handle *genericColorSyncProfileOut) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportSetReturnGenericColorSyncProfile(GraphicsImportComponent ci, Boolean returnGenericProfilesUnlessDontMatchFlagSet) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsImportGetReturnGenericColorSyncProfile(GraphicsImportComponent ci, Boolean *returnGenericProfilesUnlessDontMatchFlagSet) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsExportDoExport(GraphicsExportComponent ci, unsigned long *actualSizeWritten) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportCanTranscode(GraphicsExportComponent ci, Boolean *canTranscode) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportDoTranscode(GraphicsExportComponent ci) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportCanUseCompressor(GraphicsExportComponent ci, Boolean *canUseCompressor, void *codecSettingsAtomContainerPtr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportDoUseCompressor(GraphicsExportComponent ci, void *codecSettingsAtomContainer, ImageDescriptionHandle *outDesc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportDoStandaloneExport(GraphicsExportComponent ci) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetDefaultFileTypeAndCreator(GraphicsExportComponent ci, OSType *fileType, OSType *fileCreator) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetDefaultFileNameExtension(GraphicsExportComponent ci, OSType *fileNameExtension) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetMIMETypeList(GraphicsExportComponent ci, void *qtAtomContainerPtr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportRequestSettings(GraphicsExportComponent ci, ModalFilterYDUPP filterProc, void *yourDataProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetSettingsFromAtomContainer(GraphicsExportComponent ci, void *qtAtomContainer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetSettingsAsAtomContainer(GraphicsExportComponent ci, void *qtAtomContainerPtr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetSettingsAsText(GraphicsExportComponent ci, Handle *theText) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetDontRecompress(GraphicsExportComponent ci, Boolean dontRecompress) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetDontRecompress(GraphicsExportComponent ci, Boolean *dontRecompress) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInterlaceStyle(GraphicsExportComponent ci, unsigned long interlaceStyle) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInterlaceStyle(GraphicsExportComponent ci, unsigned long *interlaceStyle) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetMetaData(GraphicsExportComponent ci, void *userData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetMetaData(GraphicsExportComponent ci, void *userData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetTargetDataSize(GraphicsExportComponent ci, unsigned long targetDataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetTargetDataSize(GraphicsExportComponent ci, unsigned long *targetDataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetCompressionMethod(GraphicsExportComponent ci, long compressionMethod) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetCompressionMethod(GraphicsExportComponent ci, long *compressionMethod) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetCompressionQuality(GraphicsExportComponent ci, CodecQ spatialQuality) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetCompressionQuality(GraphicsExportComponent ci, CodecQ *spatialQuality) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetResolution(GraphicsExportComponent ci, Fixed horizontalResolution, Fixed verticalResolution) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetResolution(GraphicsExportComponent ci, Fixed *horizontalResolution, Fixed *verticalResolution) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetDepth(GraphicsExportComponent ci, long depth) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetDepth(GraphicsExportComponent ci, long *depth) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetColorSyncProfile(GraphicsExportComponent ci, Handle colorSyncProfile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetColorSyncProfile(GraphicsExportComponent ci, Handle *colorSyncProfile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetProgressProc(GraphicsExportComponent ci, ICMProgressProcRecordPtr progressProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetProgressProc(GraphicsExportComponent ci, ICMProgressProcRecordPtr progressProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputDataReference(GraphicsExportComponent ci, Handle dataRef, OSType dataRefType, ImageDescriptionHandle desc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputDataReference(GraphicsExportComponent ci, Handle *dataRef, OSType *dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputFile(GraphicsExportComponent ci, const FSSpec *theFile, ImageDescriptionHandle desc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputFile(GraphicsExportComponent ci, FSSpec *theFile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputHandle(GraphicsExportComponent ci, Handle h, ImageDescriptionHandle desc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputHandle(GraphicsExportComponent ci, Handle *h) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputPtr(GraphicsExportComponent ci, Ptr p, unsigned long size, ImageDescriptionHandle desc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputPtr(GraphicsExportComponent ci, Ptr *p, unsigned long *size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputGraphicsImporter(GraphicsExportComponent ci, GraphicsImportComponent grip) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputGraphicsImporter(GraphicsExportComponent ci, GraphicsImportComponent *grip) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputPicture(GraphicsExportComponent ci, PicHandle picture) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputPicture(GraphicsExportComponent ci, PicHandle *picture) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputGWorld(GraphicsExportComponent ci, GWorldPtr gworld) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputGWorld(GraphicsExportComponent ci, GWorldPtr *gworld) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputPixmap(GraphicsExportComponent ci, PixMapHandle pixmap) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputPixmap(GraphicsExportComponent ci, PixMapHandle *pixmap) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputOffsetAndLimit(GraphicsExportComponent ci, unsigned long offset, unsigned long limit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputOffsetAndLimit(GraphicsExportComponent ci, unsigned long *offset, unsigned long *limit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportMayExporterReadInputData(GraphicsExportComponent ci, Boolean *mayReadInputData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputDataSize(GraphicsExportComponent ci, unsigned long *size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportReadInputData(GraphicsExportComponent ci, void *dataPtr, unsigned long dataOffset, unsigned long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputImageDescription(GraphicsExportComponent ci, ImageDescriptionHandle *desc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputImageDimensions(GraphicsExportComponent ci, Rect *dimensions) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputImageDepth(GraphicsExportComponent ci, long *inputDepth) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportDrawInputImage(GraphicsExportComponent ci, CGrafPtr gw, GDHandle gd, const Rect *srcRect, const Rect *dstRect) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetOutputDataReference(GraphicsExportComponent ci, Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetOutputDataReference(GraphicsExportComponent ci, Handle *dataRef, OSType *dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetOutputFile(GraphicsExportComponent ci, const FSSpec *theFile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetOutputFile(GraphicsExportComponent ci, FSSpec *theFile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetOutputHandle(GraphicsExportComponent ci, Handle h) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetOutputHandle(GraphicsExportComponent ci, Handle *h) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetOutputOffsetAndMaxSize(GraphicsExportComponent ci, unsigned long offset, unsigned long maxSize, Boolean truncateFile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetOutputOffsetAndMaxSize(GraphicsExportComponent ci, unsigned long *offset, unsigned long *maxSize, Boolean *truncateFile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetOutputFileTypeAndCreator(GraphicsExportComponent ci, OSType fileType, OSType fileCreator) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetOutputFileTypeAndCreator(GraphicsExportComponent ci, OSType *fileType, OSType *fileCreator) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportWriteOutputData(GraphicsExportComponent ci, const void *dataPtr, unsigned long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetOutputMark(GraphicsExportComponent ci, unsigned long mark) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportGetOutputMark(GraphicsExportComponent ci, unsigned long *mark) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportReadOutputData(GraphicsExportComponent ci, void *dataPtr, unsigned long dataOffset, unsigned long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult GraphicsExportSetThumbnailEnabled(GraphicsExportComponent ci, Boolean enableThumbnail, long maxThumbnailWidth, long maxThumbnailHeight) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern ComponentResult GraphicsExportGetThumbnailEnabled(GraphicsExportComponent ci, Boolean *thumbnailEnabled, long *maxThumbnailWidth, long *maxThumbnailHeight) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern ComponentResult GraphicsExportSetExifEnabled(GraphicsExportComponent ci, Boolean enableExif) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern ComponentResult GraphicsExportGetExifEnabled(GraphicsExportComponent ci, Boolean *exifEnabled) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputCGImage(GraphicsExportComponent ci, CGImageRef imageRef) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputCGImage(GraphicsExportComponent ci, CGImageRef *imageRefOut) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsExportSetInputCGBitmapContext(GraphicsExportComponent ci, CGContextRef bitmapContextRef) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsExportGetInputCGBitmapContext(GraphicsExportComponent ci, CGContextRef *bitmapContextRefOut) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsExportSetFlags(GraphicsExportComponent ci, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult GraphicsExportGetFlags(GraphicsExportComponent ci, UInt32 *flagsOut) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef void (*DataHCompletionProcPtr)(Ptr request, long refcon, OSErr err);
+typedef DataHCompletionProcPtr DataHCompletionUPP;
+extern DataHCompletionUPP NewDataHCompletionUPP(DataHCompletionProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeDataHCompletionUPP(DataHCompletionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeDataHCompletionUPP(Ptr request, long refcon, OSErr err, DataHCompletionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+struct DataHScheduleRecord {
+    TimeRecord timeNeededBy;
+    long extendedID;
+    long extendedVers;
+    Fixed priority;
+};
+
+typedef DataHScheduleRecord *DataHSchedulePtr;
+
+struct DataHVolumeListRecord {
+    short vRefNum;
+    long flags;
+};
+
+typedef DataHVolumeListRecord *DataHVolumeListPtr;
+
+typedef DataHVolumeListRecord **DataHVolumeList;
+
+typedef OSType *DataHFileTypeOrderingPtr;
+
+typedef OSType **DataHFileTypeOrderingHandle;
+
+extern ComponentResult DataHGetData(DataHandler dh, Handle h, long hOffset, long offset, long size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHPutData(DataHandler dh, Handle h, long hOffset, long *offset, long size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHFlushData(DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHOpenForWrite(DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHCloseForWrite(DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHOpenForRead(DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHCloseForRead(DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHSetDataRef(DataHandler dh, Handle dataRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetDataRef(DataHandler dh, Handle *dataRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHCompareDataRef(DataHandler dh, Handle dataRef, Boolean *equal) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHTask(DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHScheduleData(DataHandler dh, Ptr PlaceToPutDataPtr, long FileOffset, long DataSize, long RefCon, DataHSchedulePtr scheduleRec, DataHCompletionUPP CompletionRtn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHFinishData(DataHandler dh, Ptr PlaceToPutDataPtr, Boolean Cancel) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHFlushCache(DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHResolveDataRef(DataHandler dh, Handle theDataRef, Boolean *wasChanged, Boolean userInterfaceAllowed) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetFileSize(DataHandler dh, long *fileSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHCanUseDataRef(DataHandler dh, Handle dataRef, long *useFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetVolumeList(DataHandler dh, DataHVolumeList *volumeList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHWrite(DataHandler dh, Ptr data, long offset, long size, DataHCompletionUPP completion, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHPreextend(DataHandler dh, unsigned long maxToAdd, unsigned long *spaceAdded) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHSetFileSize(DataHandler dh, long fileSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetFreeSpace(DataHandler dh, unsigned long *freeSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHCreateFile(DataHandler dh, OSType creator, Boolean deleteExisting) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetPreferredBlockSize(DataHandler dh, long *blockSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetDeviceIndex(DataHandler dh, long *deviceIndex) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHIsStreamingDataHandler(DataHandler dh, Boolean *yes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetDataInBuffer(DataHandler dh, long startOffset, long *size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetScheduleAheadTime(DataHandler dh, long *millisecs) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHSetCacheSizeLimit(DataHandler dh, Size cacheSizeLimit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetCacheSizeLimit(DataHandler dh, Size *cacheSizeLimit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetMovie(DataHandler dh, Movie *theMovie, short *id) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHAddMovie(DataHandler dh, Movie theMovie, short *id) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHUpdateMovie(DataHandler dh, Movie theMovie, short id) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHDoesBuffer(DataHandler dh, Boolean *buffersReads, Boolean *buffersWrites) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetFileName(DataHandler dh, Str255 str) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetAvailableFileSize(DataHandler dh, long *fileSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetMacOSFileType(DataHandler dh, OSType *fileType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetMIMEType(DataHandler dh, Str255 mimeType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHSetDataRefWithAnchor(DataHandler dh, Handle anchorDataRef, OSType dataRefType, Handle dataRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetDataRefWithAnchor(DataHandler dh, Handle anchorDataRef, OSType dataRefType, Handle *dataRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHSetMacOSFileType(DataHandler dh, OSType fileType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHSetTimeBase(DataHandler dh, TimeBase tb) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetInfoFlags(DataHandler dh, UInt32 *flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHScheduleData64(DataHandler dh, Ptr PlaceToPutDataPtr, const wide *FileOffset, long DataSize, long RefCon, DataHSchedulePtr scheduleRec, DataHCompletionUPP CompletionRtn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHWrite64(DataHandler dh, Ptr data, const wide *offset, long size, DataHCompletionUPP completion, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetFileSize64(DataHandler dh, wide *fileSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHPreextend64(DataHandler dh, const wide *maxToAdd, wide *spaceAdded) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHSetFileSize64(DataHandler dh, const wide *fileSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetFreeSpace64(DataHandler dh, wide *freeSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHAppend64(DataHandler dh, void *data, wide *fileOffset, unsigned long size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHReadAsync(DataHandler dh, void *dataPtr, UInt32 dataSize, const wide *dataOffset, DataHCompletionUPP completion, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHPollRead(DataHandler dh, void *dataPtr, UInt32 *dataSizeSoFar) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetDataAvailability(DataHandler dh, long offset, long len, long *missing_offset, long *missing_len) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetFileSizeAsync(DataHandler dh, wide *fileSize, DataHCompletionUPP completionRtn, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetDataRefAsType(DataHandler dh, OSType requestedType, Handle *dataRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHSetDataRefExtension(DataHandler dh, Handle extension, OSType idType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetDataRefExtension(DataHandler dh, Handle *extension, OSType idType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetMovieWithFlags(DataHandler dh, Movie *theMovie, short *id, short flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetFileTypeOrdering(DataHandler dh, DataHFileTypeOrderingHandle *orderingListHandle) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHCreateFileWithFlags(DataHandler dh, OSType creator, Boolean deleteExisting, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetMIMETypeAsync(DataHandler dh, Str255 mimeType, DataHCompletionUPP completionRtn, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetInfo(DataHandler dh, OSType what, void *info) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern ComponentResult DataHSetIdleManager(DataHandler dh, IdleManager im) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult DataHDeleteFile(DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult DataHSetMovieUsageFlags(DataHandler dh, long flags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult DataHUseTemporaryDataRef(DataHandler dh, long inFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult DataHGetTemporaryDataRefCapabilities(DataHandler dh, long *outUnderstoodFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult DataHRenameFile(DataHandler dh, Handle newDataRef) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult DataHGetAvailableFileSize64(DataHandler dh, wide *fileSize) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult DataHGetDataAvailability64(DataHandler dh, const wide *offset, long len, wide *missing_offset, long *missing_len) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult DataHPlaybackHints(DataHandler dh, long flags, unsigned long minFileOffset, unsigned long maxFileOffset, long bytesPerSecond) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHPlaybackHints64(DataHandler dh, long flags, const wide *minFileOffset, const wide *maxFileOffset, long bytesPerSecond) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHGetDataRate(DataHandler dh, long flags, long *bytesPerSecond) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult DataHSetTimeHints(DataHandler dh, long flags, long bandwidthPriority, TimeScale scale, TimeValue minTime, TimeValue maxTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult ClockGetTime(ComponentInstance aClock, TimeRecord *out) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult ClockGetRate(ComponentInstance aClock, Fixed *rate) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult ClockGetRateChangeConstraints(ComponentInstance aClock, TimeRecord *minimumDelay, TimeRecord *maximumDelay) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult ClockGetTimesForRateChange(ComponentInstance aClock, Fixed fromRate, Fixed toRate, TimeRecord *currentTime, TimeRecord *preferredTime, TimeRecord *safeIncrementForPreferredTime) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef OSErr (*MovieExportGetPropertyProcPtr)(void *refcon, long trackID, OSType propertyType, void *propertyValue);
+typedef MovieExportGetPropertyProcPtr MovieExportGetPropertyUPP;
+extern MovieExportGetPropertyUPP NewMovieExportGetPropertyUPP(MovieExportGetPropertyProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeMovieExportGetPropertyUPP(MovieExportGetPropertyUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeMovieExportGetPropertyUPP(void *refcon, long trackID, OSType propertyType, void *propertyValue, MovieExportGetPropertyUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+struct MovieExportGetDataParams {
+    long recordSize;
+    long trackID;
+    TimeScale sourceTimeScale;
+    TimeValue requestedTime;
+    TimeValue actualTime;
+    Ptr dataPtr;
+    long dataSize;
+    SampleDescriptionHandle desc;
+    OSType descType;
+    long descSeed;
+    long requestedSampleCount;
+    long actualSampleCount;
+    TimeValue durationPerSample;
+    long sampleFlags;
+};
+
+typedef OSErr (*MovieExportGetDataProcPtr)(void *refCon, MovieExportGetDataParams *params);
+typedef MovieExportGetDataProcPtr MovieExportGetDataUPP;
+extern MovieExportGetDataUPP NewMovieExportGetDataUPP(MovieExportGetDataProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeMovieExportGetDataUPP(MovieExportGetDataUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeMovieExportGetDataUPP(void *refCon, MovieExportGetDataParams *params, MovieExportGetDataUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*MovieExportStageReachedCallbackProcPtr)(OSType inStage, Movie inMovie, ComponentInstance inDataHandler, Handle inDataRef, OSType inDataRefType, void *refCon);
+typedef MovieExportStageReachedCallbackProcPtr MovieExportStageReachedCallbackUPP;
+extern MovieExportStageReachedCallbackUPP NewMovieExportStageReachedCallbackUPP(MovieExportStageReachedCallbackProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+extern void DisposeMovieExportStageReachedCallbackUPP(MovieExportStageReachedCallbackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+extern OSErr InvokeMovieExportStageReachedCallbackUPP(OSType inStage, Movie inMovie, ComponentInstance inDataHandler, Handle inDataRef, OSType inDataRefType, void *refCon, MovieExportStageReachedCallbackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+typedef ComponentInstance MovieImportComponent;
+
+extern ComponentResult MovieImportDataRef(MovieImportComponent ci, Handle dataRef, OSType dataRefType, Movie theMovie, Track targetTrack, Track *usedTrack, TimeValue atTime, TimeValue *addedDuration, long inFlags, long *outFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportDoUserDialogDataRef(MovieImportComponent ci, Handle dataRef, OSType dataRefType, Boolean *canceled) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult MovieImportGetMIMETypeList(MovieImportComponent ci, QTAtomContainer *mimeInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportSetOffsetAndLimit(MovieImportComponent ci, unsigned long offset, unsigned long limit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportSetOffsetAndLimit64(MovieImportComponent ci, const wide *offset, const wide *limit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportGetSettingsAsAtomContainer(MovieImportComponent ci, QTAtomContainer *settings) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportSetSettingsFromAtomContainer(MovieImportComponent ci, QTAtomContainer settings) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportSetMediaDataRef(MovieImportComponent ci, Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult MovieImportValidate(MovieImportComponent ci, const FSSpec *theFile, Handle theData, Boolean *valid) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportValidateDataRef(MovieImportComponent ci, Handle dataRef, OSType dataRefType, UInt8 *valid) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportGetFileType(MovieImportComponent ci, OSType *fileType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportGetDestinationMediaType(MovieImportComponent ci, OSType *mediaType) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult MovieImportGetSampleDescription(MovieImportComponent ci, SampleDescriptionHandle *desc, OSType *mediaType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportGetAuxiliaryDataType(MovieImportComponent ci, Handle dataRef, OSType dataRefType, OSType *auxType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportIdle(MovieImportComponent ci, long inFlags, long *outFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportGetLoadState(MovieImportComponent ci, long *importerLoadState) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportGetMaxLoadedTime(MovieImportComponent ci, TimeValue *time) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportEstimateCompletionTime(MovieImportComponent ci, TimeRecord *time) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportSetDontBlock(MovieImportComponent ci, Boolean dontBlock) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportGetDontBlock(MovieImportComponent ci, Boolean *willBlock) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieImportSetIdleManager(MovieImportComponent ci, IdleManager im) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult MovieImportSetNewMovieFlags(MovieImportComponent ci, long newMovieFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef ComponentInstance MovieExportComponent;
+
+extern ComponentResult MovieExportToDataRef(MovieExportComponent ci, Handle dataRef, OSType dataRefType, Movie theMovie, Track onlyThisTrack, TimeValue startTime, TimeValue duration) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportFromProceduresToDataRef(MovieExportComponent ci, Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportAddDataSource(MovieExportComponent ci, OSType trackType, TimeScale scale, long *trackID, MovieExportGetPropertyUPP getPropertyProc, MovieExportGetDataUPP getDataProc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportValidate(MovieExportComponent ci, Movie theMovie, Track onlyThisTrack, Boolean *valid) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportGetSettingsAsAtomContainer(MovieExportComponent ci, QTAtomContainer *settings) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportSetSettingsFromAtomContainer(MovieExportComponent ci, QTAtomContainer settings) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportGetFileNameExtension(MovieExportComponent ci, OSType *extension) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportGetShortFileTypeString(MovieExportComponent ci, Str255 typeString) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportGetSourceMediaType(MovieExportComponent ci, OSType *mediaType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportSetGetMoviePropertyProc(MovieExportComponent ci, MovieExportGetPropertyUPP getPropertyProc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportGetCreatorType(MovieExportComponent ci, OSType *creator) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportSetSampleDescription(MovieExportComponent ci, SampleDescriptionHandle desc, OSType mediaType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportNewGetDataAndPropertiesProcs(MovieExportComponent ci, OSType trackType, TimeScale *scale, Movie theMovie, Track theTrack, TimeValue startTime, TimeValue duration, MovieExportGetPropertyUPP *getPropertyProc, MovieExportGetDataUPP *getDataProc, void **refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieExportDisposeGetDataAndPropertiesProcs(MovieExportComponent ci, MovieExportGetPropertyUPP getPropertyProc, MovieExportGetDataUPP getDataProc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentInstance TextExportComponent;
+
+struct TextDisplayData {
+    long displayFlags;
+    long textJustification;
+    RGBColor bgColor;
+    Rect textBox;
+    short beginHilite;
+    short endHilite;
+    RGBColor hiliteColor;
+    Boolean doHiliteColor;
+    SInt8 filler;
+    TimeValue scrollDelayDur;
+    Point dropShadowOffset;
+    short dropShadowTransparency;
+};
+
+typedef TextDisplayData *TextDisplayDataPtr;
+
+extern ComponentResult TextExportGetDisplayData(TextExportComponent ci, TextDisplayData *textDisplay) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextExportGetTimeFraction(TextExportComponent ci, long *movieTimeFraction) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextExportSetTimeFraction(TextExportComponent ci, long movieTimeFraction) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextExportGetSettings(TextExportComponent ci, long *setting) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextExportSetSettings(TextExportComponent ci, long setting) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MIDIImportGetSettings(TextExportComponent ci, long *setting) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MIDIImportSetSettings(TextExportComponent ci, long setting) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef struct XMLDocRecord *XMLDoc;
+
+typedef ComponentResult (*StartDocumentHandlerProcPtr)(long refcon);
+typedef StartDocumentHandlerProcPtr StartDocumentHandlerUPP;
+extern StartDocumentHandlerUPP NewStartDocumentHandlerUPP(StartDocumentHandlerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeStartDocumentHandlerUPP(StartDocumentHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern ComponentResult InvokeStartDocumentHandlerUPP(long refcon, StartDocumentHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentResult (*EndDocumentHandlerProcPtr)(long refcon);
+typedef EndDocumentHandlerProcPtr EndDocumentHandlerUPP;
+extern EndDocumentHandlerUPP NewEndDocumentHandlerUPP(EndDocumentHandlerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeEndDocumentHandlerUPP(EndDocumentHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern ComponentResult InvokeEndDocumentHandlerUPP(long refcon, EndDocumentHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentResult (*StartElementHandlerProcPtr)(const char *name, const char **atts, long refcon);
+typedef StartElementHandlerProcPtr StartElementHandlerUPP;
+extern StartElementHandlerUPP NewStartElementHandlerUPP(StartElementHandlerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeStartElementHandlerUPP(StartElementHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern ComponentResult InvokeStartElementHandlerUPP(const char *name, const char **atts, long refcon, StartElementHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentResult (*EndElementHandlerProcPtr)(const char *name, long refcon);
+typedef EndElementHandlerProcPtr EndElementHandlerUPP;
+extern EndElementHandlerUPP NewEndElementHandlerUPP(EndElementHandlerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeEndElementHandlerUPP(EndElementHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern ComponentResult InvokeEndElementHandlerUPP(const char *name, long refcon, EndElementHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentResult (*CharDataHandlerProcPtr)(const char *charData, long refcon);
+typedef CharDataHandlerProcPtr CharDataHandlerUPP;
+extern CharDataHandlerUPP NewCharDataHandlerUPP(CharDataHandlerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeCharDataHandlerUPP(CharDataHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern ComponentResult InvokeCharDataHandlerUPP(const char *charData, long refcon, CharDataHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentResult (*PreprocessInstructionHandlerProcPtr)(const char *name, const char *constatts[], long refcon);
+typedef PreprocessInstructionHandlerProcPtr PreprocessInstructionHandlerUPP;
+extern PreprocessInstructionHandlerUPP NewPreprocessInstructionHandlerUPP(PreprocessInstructionHandlerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposePreprocessInstructionHandlerUPP(PreprocessInstructionHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern ComponentResult InvokePreprocessInstructionHandlerUPP(const char *name, const char *constatts[], long refcon, PreprocessInstructionHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentResult (*CommentHandlerProcPtr)(const char *comment, long refcon);
+typedef CommentHandlerProcPtr CommentHandlerUPP;
+extern CommentHandlerUPP NewCommentHandlerUPP(CommentHandlerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeCommentHandlerUPP(CommentHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern ComponentResult InvokeCommentHandlerUPP(const char *comment, long refcon, CommentHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentResult (*CDataHandlerProcPtr)(const char *cdata, long refcon);
+typedef CDataHandlerProcPtr CDataHandlerUPP;
+extern CDataHandlerUPP NewCDataHandlerUPP(CDataHandlerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+extern void DisposeCDataHandlerUPP(CDataHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+extern ComponentResult InvokeCDataHandlerUPP(const char *cdata, long refcon, CDataHandlerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult XMLParseDataRef(ComponentInstance aParser, Handle dataRef, OSType dataRefType, long parseFlags, XMLDoc *document) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseFile(ComponentInstance aParser, ConstFSSpecPtr fileSpec, long parseFlags, XMLDoc *document) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseDisposeXMLDoc(ComponentInstance aParser, XMLDoc document) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseGetDetailedParseError(ComponentInstance aParser, long *errorLine, StringPtr errDesc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseAddElement(ComponentInstance aParser, char *elementName, UInt32 nameSpaceID, UInt32 *elementID, long elementFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseAddAttribute(ComponentInstance aParser, UInt32 elementID, UInt32 nameSpaceID, char *attributeName, UInt32 *attributeID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseAddMultipleAttributes(ComponentInstance aParser, UInt32 elementID, UInt32 *nameSpaceIDs, char *attributeNames, UInt32 *attributeIDs) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseAddAttributeAndValue(ComponentInstance aParser, UInt32 elementID, UInt32 nameSpaceID, char *attributeName, UInt32 *attributeID, UInt32 attributeValueKind, void *attributeValueKindInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseAddMultipleAttributesAndValues(ComponentInstance aParser, UInt32 elementID, UInt32 *nameSpaceIDs, char *attributeNames, UInt32 *attributeIDs, UInt32 *attributeValueKinds, void **attributeValueKindInfos) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseAddAttributeValueKind(ComponentInstance aParser, UInt32 elementID, UInt32 attributeID, UInt32 attributeValueKind, void *attributeValueKindInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseAddNameSpace(ComponentInstance aParser, char *nameSpaceURL, UInt32 *nameSpaceID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseSetOffsetAndLimit(ComponentInstance aParser, UInt32 offset, UInt32 limit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseSetEventParseRefCon(ComponentInstance aParser, long refcon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseSetStartDocumentHandler(ComponentInstance aParser, StartDocumentHandlerUPP startDocument) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseSetEndDocumentHandler(ComponentInstance aParser, EndDocumentHandlerUPP endDocument) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseSetStartElementHandler(ComponentInstance aParser, StartElementHandlerUPP startElement) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseSetEndElementHandler(ComponentInstance aParser, EndElementHandlerUPP endElement) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseSetCharDataHandler(ComponentInstance aParser, CharDataHandlerUPP charData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseSetPreprocessInstructionHandler(ComponentInstance aParser, PreprocessInstructionHandlerUPP preprocessInstruction) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseSetCommentHandler(ComponentInstance aParser, CommentHandlerUPP comment) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult XMLParseSetCDataHandler(ComponentInstance aParser, CDataHandlerUPP cdata) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+struct TimeCodeTime {
+    UInt8 hours;
+    UInt8 minutes;
+    UInt8 seconds;
+    UInt8 frames;
+};
+
+struct TimeCodeCounter {
+    long counter;
+};
+
+union TimeCodeRecord {
+    TimeCodeTime t;
+    TimeCodeCounter c;
+};
+
+struct TimeCodeDef {
+    long flags;
+    TimeScale fTimeScale;
+    TimeValue frameDuration;
+    UInt8 numFrames;
+    UInt8 padding;
+};
+
+struct TimeCodeDescription {
+    long descSize;
+    long dataFormat;
+    long resvd1;
+    short resvd2;
+    short dataRefIndex;
+    long flags;
+    TimeCodeDef timeCodeDef;
+    long srcRef[1];
+};
+
+typedef TimeCodeDescription *TimeCodeDescriptionPtr;
+
+typedef TimeCodeDescription **TimeCodeDescriptionHandle;
+
+struct TCTextOptions {
+    short txFont;
+    short txFace;
+    short txSize;
+    short pad;
+    RGBColor foreColor;
+    RGBColor backColor;
+};
+
+typedef TCTextOptions *TCTextOptionsPtr;
+
+extern HandlerError TCGetCurrentTimeCode(MediaHandler mh, long *frameNum, TimeCodeDef *tcdef, TimeCodeRecord *tcrec, UserData *srcRefH) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern HandlerError TCGetTimeCodeAtTime(MediaHandler mh, TimeValue mediaTime, long *frameNum, TimeCodeDef *tcdef, TimeCodeRecord *tcdata, UserData *srcRefH) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern HandlerError TCTimeCodeToString(MediaHandler mh, TimeCodeDef *tcdef, TimeCodeRecord *tcrec, StringPtr tcStr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern HandlerError TCTimeCodeToFrameNumber(MediaHandler mh, TimeCodeDef *tcdef, TimeCodeRecord *tcrec, long *frameNumber) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern HandlerError TCFrameNumberToTimeCode(MediaHandler mh, long frameNumber, TimeCodeDef *tcdef, TimeCodeRecord *tcrec) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern HandlerError TCGetSourceRef(MediaHandler mh, TimeCodeDescriptionHandle tcdH, UserData *srefH) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern HandlerError TCSetSourceRef(MediaHandler mh, TimeCodeDescriptionHandle tcdH, UserData srefH) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern HandlerError TCSetTimeCodeFlags(MediaHandler mh, long flags, long flagsMask) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern HandlerError TCGetTimeCodeFlags(MediaHandler mh, long *flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern HandlerError TCSetDisplayOptions(MediaHandler mh, TCTextOptionsPtr textOptions) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern HandlerError TCGetDisplayOptions(MediaHandler mh, TCTextOptionsPtr textOptions) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentInstance TweenerComponent;
+
+typedef ComponentResult (*TweenerDataProcPtr)(struct TweenRecord *tr, void *tweenData, long tweenDataSize, long dataDescSeed, Handle dataDesc, ICMCompletionProcRecordPtr asyncCompletionProc, UniversalProcPtr transferProc, void *refCon);
+typedef TweenerDataProcPtr TweenerDataUPP;
+extern TweenerDataUPP NewTweenerDataUPP(TweenerDataProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeTweenerDataUPP(TweenerDataUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern ComponentResult InvokeTweenerDataUPP(struct TweenRecord *tr, void *tweenData, long tweenDataSize, long dataDescSeed, Handle dataDesc, ICMCompletionProcRecordPtr asyncCompletionProc, UniversalProcPtr transferProc, void *refCon, TweenerDataUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+struct TweenRecord {
+    long version;
+    QTAtomContainer container;
+    QTAtom tweenAtom;
+    QTAtom dataAtom;
+    Fixed percent;
+    TweenerDataUPP dataProc;
+    void *private1;
+    void *private2;
+};
+
+extern ComponentResult TweenerInitialize(TweenerComponent tc, QTAtomContainer container, QTAtom tweenAtom, QTAtom dataAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TweenerDoTween(TweenerComponent tc, TweenRecord *tr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TweenerReset(TweenerComponent tc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTNewTween(QTTweener *tween, QTAtomContainer container, QTAtom tweenAtom, TimeValue maxTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void QTDisposeTween(QTTweener tween) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTDoTween(QTTweener tween, TimeValue atTime, Handle result, long *resultSize, TweenerDataUPP tweenDataProc, void *tweenDataRefCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentInstance QTVideoOutputComponent;
+
+extern ComponentResult QTVideoOutputGetDisplayModeList(QTVideoOutputComponent vo, QTAtomContainer *outputs) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputGetCurrentClientName(QTVideoOutputComponent vo, Str255 str) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputSetClientName(QTVideoOutputComponent vo, ConstStr255Param str) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputGetClientName(QTVideoOutputComponent vo, Str255 str) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputBegin(QTVideoOutputComponent vo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputEnd(QTVideoOutputComponent vo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputSetDisplayMode(QTVideoOutputComponent vo, long displayModeID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputGetDisplayMode(QTVideoOutputComponent vo, long *displayModeID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputCustomConfigureDisplay(QTVideoOutputComponent vo, ModalFilterUPP filter) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputSaveState(QTVideoOutputComponent vo, QTAtomContainer *state) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputRestoreState(QTVideoOutputComponent vo, QTAtomContainer state) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputGetGWorld(QTVideoOutputComponent vo, GWorldPtr *gw) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputGetGWorldParameters(QTVideoOutputComponent vo, Ptr *baseAddr, long *rowBytes, CTabHandle *colorTable) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputGetIndSoundOutput(QTVideoOutputComponent vo, long index, Component *outputComponent) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputGetClock(QTVideoOutputComponent vo, ComponentInstance *clock) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputSetEchoPort(QTVideoOutputComponent vo, CGrafPtr echoPort) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputGetIndImageDecompressor(QTVideoOutputComponent vo, long index, Component *codec) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult QTVideoOutputBaseSetEchoPort(QTVideoOutputComponent vo, CGrafPtr echoPort) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult QTVideoOutputCopyIndAudioOutputDeviceUID(QTVideoOutputComponent vo, long index, CFStringRef *audioDeviceUID) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef struct SGOutputRecord *SGOutput;
+
+typedef ComponentInstance SGChannel;
+
+struct SeqGrabExtendedFrameInfo {
+    wide frameOffset;
+    long frameTime;
+    long frameSize;
+    SGChannel frameChannel;
+    long frameRefCon;
+    SGOutput frameOutput;
+};
+
+typedef SeqGrabExtendedFrameInfo *SeqGrabExtendedFrameInfoPtr;
+
+typedef ComponentInstance SeqGrabComponent;
+
+extern ComponentResult SGNewOutput(SeqGrabComponent s, Handle dataRef, OSType dataRefType, long whereFlags, SGOutput *sgOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGDisposeOutput(SeqGrabComponent s, SGOutput sgOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetOutputFlags(SeqGrabComponent s, SGOutput sgOut, long whereFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetChannelOutput(SeqGrabComponent s, SGChannel c, SGOutput sgOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetDataOutputStorageSpaceRemaining(SeqGrabComponent s, SGOutput sgOut, unsigned long *space) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetDataOutputStorageSpaceRemaining64(SeqGrabComponent s, SGOutput sgOut, wide *space) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetStorageSpaceRemaining64(SeqGrabComponent s, wide *bytes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGHandleUpdateEvent(SeqGrabComponent s, const EventRecord *event, Boolean *handled) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetOutputNextOutput(SeqGrabComponent s, SGOutput sgOut, SGOutput nextOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetOutputNextOutput(SeqGrabComponent s, SGOutput sgOut, SGOutput *nextOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetOutputMaximumOffset(SeqGrabComponent s, SGOutput sgOut, const wide *maxOffset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetOutputMaximumOffset(SeqGrabComponent s, SGOutput sgOut, wide *maxOffset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetOutputDataReference(SeqGrabComponent s, SGOutput sgOut, Handle *dataRef, OSType *dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGWriteExtendedMovieData(SeqGrabComponent s, SGChannel c, Ptr p, long len, wide *offset, SGOutput *sgOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGAddExtendedFrameReference(SeqGrabComponent s, SeqGrabExtendedFrameInfoPtr frameInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetNextExtendedFrameReference(SeqGrabComponent s, SeqGrabExtendedFrameInfoPtr frameInfo, TimeValue *frameDuration, long *frameNumber) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGAddExtendedMovieData(SeqGrabComponent s, SGChannel c, Ptr p, long len, wide *offset, long chRefCon, TimeValue time, short writeType, SGOutput *whichOutput) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGAddOutputDataRefToMedia(SeqGrabComponent s, SGOutput sgOut, Media theMedia, SampleDescriptionHandle desc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetSettingsSummary(SeqGrabComponent s, Handle summaryText) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult SGSetDataRef(SeqGrabComponent s, Handle dataRef, OSType dataRefType, long whereFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetDataRef(SeqGrabComponent s, Handle *dataRef, OSType *dataRefType, long *whereFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetMode(SeqGrabComponent s, Boolean *previewMode, Boolean *recordMode) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetChannelRefCon(SGChannel c, long *refCon) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult SGGetChannelTimeBase(SGChannel c, TimeBase *tb) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGChannelPutPicture(SGChannel c) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGChannelSetRequestedDataRate(SGChannel c, long bytesPerSecond) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGChannelGetRequestedDataRate(SGChannel c, long *bytesPerSecond) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGChannelSetDataSourceName(SGChannel c, ConstStr255Param name, ScriptCode scriptTag) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGChannelGetDataSourceName(SGChannel c, Str255 name, ScriptCode *scriptTag) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGChannelSetCodecSettings(SGChannel c, Handle settings) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGChannelGetCodecSettings(SGChannel c, Handle *settings) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetChannelDeviceAndInputNames(SGChannel c, Str255 outDeviceName, Str255 outInputName, short *outInputNumber) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult SGSetChannelDeviceInput(SGChannel c, short inInputNumber) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult SGSetChannelSettingsStateChanging(SGChannel c, UInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult SGSetPreferredPacketSize(SGChannel c, long preferredPacketSizeInBytes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetPreferredPacketSize(SGChannel c, long *preferredPacketSizeInBytes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetUserVideoCompressorList(SGChannel c, Handle compressorTypes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetUserVideoCompressorList(SGChannel c, Handle *compressorTypes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetAdditionalSoundRates(SGChannel c, Handle rates) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetAdditionalSoundRates(SGChannel c, Handle *rates) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGPanelGetDitl(SeqGrabComponent s, Handle *ditl) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGPanelGetTitle(SeqGrabComponent s, Str255 title) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef Boolean (*SGModalFilterProcPtr)(DialogPtr, EventRecord*, SInt16*, SInt32);
+typedef SGModalFilterProcPtr SGModalFilterUPP;
+extern SGModalFilterUPP NewSGModalFilterUPP(SGModalFilterProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeSGModalFilterUPP(SGModalFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern Boolean InvokeSGModalFilterUPP(DialogPtr, EventRecord*, SInt16*, SInt32, SGModalFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGPanelSetEventFilter(SeqGrabComponent s, SGModalFilterUPP proc, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGPanelGetDITLForSize(SeqGrabComponent s, Handle *ditl, Point *requestedSize) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult SGSetFontName(SGChannel c, StringPtr pstr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetFontSize(SGChannel c, short fontSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetTextForeColor(SGChannel c, RGBColor *theColor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetTextBackColor(SGChannel c, RGBColor *theColor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetJustification(SGChannel c, short just) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetTextReturnToSpaceValue(SGChannel c, short *rettospace) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetTextReturnToSpaceValue(SGChannel c, short rettospace) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentInstance VideoDigitizerComponent;
+
+typedef ComponentResult VideoDigitizerError;
+
+extern VideoDigitizerError VDSetDataRate(VideoDigitizerComponent ci, long bytesPerSecond) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern VideoDigitizerError VDGetTimeCode(VideoDigitizerComponent ci, TimeRecord *atTime, void *timeCodeFormat, void *timeCodeTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern VideoDigitizerError VDUseSafeBuffers(VideoDigitizerComponent ci, Boolean useSafeBuffers) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern VideoDigitizerError VDGetSoundInputSource(VideoDigitizerComponent ci, long videoInput, long *soundInput) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern VideoDigitizerError VDGetCompressionTime(VideoDigitizerComponent ci, OSType compressionType, short depth, Rect *srcRect, CodecQ *spatialQuality, CodecQ *temporalQuality, unsigned long *compressTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern VideoDigitizerError VDSetPreferredPacketSize(VideoDigitizerComponent ci, long preferredPacketSizeInBytes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern VideoDigitizerError VDSetPreferredImageDimensions(VideoDigitizerComponent ci, long width, long height) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern VideoDigitizerError VDGetPreferredImageDimensions(VideoDigitizerComponent ci, long *width, long *height) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern VideoDigitizerError VDGetInputName(VideoDigitizerComponent ci, long videoInput, Str255 name) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern VideoDigitizerError VDSetDestinationPort(VideoDigitizerComponent ci, CGrafPtr destPort) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern VideoDigitizerError VDGetDeviceNameAndFlags(VideoDigitizerComponent ci, Str255 outName, UInt32 *outNameFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern VideoDigitizerError VDCaptureStateChanging(VideoDigitizerComponent ci, UInt32 inStateFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern VideoDigitizerError VDGetUniqueIDs(VideoDigitizerComponent ci, UInt64 *outDeviceID, UInt64 *outInputID) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern VideoDigitizerError VDSelectUniqueIDs(VideoDigitizerComponent ci, const UInt64 *inDeviceID, const UInt64 *inInputID) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern VideoDigitizerError VDCopyPreferredAudioDevice(VideoDigitizerComponent ci, CFStringRef *outAudioDeviceUID) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern VideoDigitizerError VDIIDCGetFeatures(VideoDigitizerComponent ci, QTAtomContainer *container) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern VideoDigitizerError VDIIDCSetFeatures(VideoDigitizerComponent ci, QTAtomContainer container) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern VideoDigitizerError VDIIDCGetDefaultFeatures(VideoDigitizerComponent ci, QTAtomContainer *container) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern VideoDigitizerError VDIIDCGetCSRData(VideoDigitizerComponent ci, Boolean offsetFromUnitBase, UInt32 offset, UInt32 *data) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern VideoDigitizerError VDIIDCSetCSRData(VideoDigitizerComponent ci, Boolean offsetFromUnitBase, UInt32 offset, UInt32 data) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern VideoDigitizerError VDIIDCGetFeaturesForSpecifier(VideoDigitizerComponent ci, OSType specifier, QTAtomContainer *container) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern ComponentResult SCSetCompressFlags(ComponentInstance ci, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SCGetCompressFlags(ComponentInstance ci, long *flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SCGetSettingsAsText(ComponentInstance ci, Handle *text) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SCGetSettingsAsAtomContainer(ComponentInstance ci, QTAtomContainer *settings) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SCSetSettingsFromAtomContainer(ComponentInstance ci, QTAtomContainer settings) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SCCompressSequenceFrameAsync(ComponentInstance ci, PixMapHandle src, const Rect *srcRect, Handle *data, long *dataSize, short *notSyncFlag, ICMCompletionProcRecordPtr asyncCompletionProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SCAsyncIdle(ComponentInstance ci) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef Boolean (*SCModalFilterProcPtr)(DialogPtr, EventRecord*, SInt16*, SInt32);
+typedef SCModalFilterProcPtr SCModalFilterUPP;
+extern SCModalFilterUPP NewSCModalFilterUPP(SCModalFilterProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeSCModalFilterUPP(SCModalFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern Boolean InvokeSCModalFilterUPP(DialogPtr, EventRecord*, SInt16*, SInt32, SCModalFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef SInt16 (*SCModalHookProcPtr)(DialogPtr, SInt16, void*, SInt32);
+typedef SCModalHookProcPtr SCModalHookUPP;
+extern SCModalHookUPP NewSCModalHookUPP(SCModalHookProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeSCModalHookUPP(SCModalHookUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern SInt16 InvokeSCModalHookUPP(DialogPtr, SInt16, void*, SInt32, SCModalHookUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SCGetCompressionExtended(ComponentInstance ci, SCParams *params, Point where, SCModalFilterProcPtr filterProc, SCModalHookProcPtr hookProc, long refcon, StringPtr customName) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SCCopyCompressionSessionOptions(ComponentInstance ci, ICMCompressionSessionOptionsRef *outOptions) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult SCAudioInvokeLegacyCodecOptionsDialog(ComponentInstance ci) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 extern QTCallBack ClockNewCallBack(ComponentInstance aClock, TimeBase tb, SInt16 callBackType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -74,10 +1178,6 @@ enum {
     kClockStartStopChangedSelect = 9,
     kClockGetRateSelect = 10,
 };
-
-typedef ComponentInstance SeqGrabComponent;
-
-typedef ComponentInstance SGChannel;
 
 enum {
     seqGrabToDisk = 1,
@@ -162,12 +1262,6 @@ enum {
     channelFlagDontOpenResFile = 2,
     channelFlagHasDependency = 4,
 };
-
-typedef Boolean (*SGModalFilterProcPtr)(DialogPtr, EventRecord*, SInt16*, SInt32);
-typedef SGModalFilterProcPtr SGModalFilterUPP;
-extern SGModalFilterUPP NewSGModalFilterUPP(SGModalFilterProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void DisposeSGModalFilterUPP(SGModalFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern Boolean InvokeSGModalFilterUPP(DialogPtr, EventRecord*, SInt16*, SInt32, SGModalFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern ComponentResult SGInitialize(SeqGrabComponent s) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -580,10 +1674,6 @@ enum {
     kSGCGetSoundInputParametersSelect = 264,
 };
 
-typedef ComponentInstance VideoDigitizerComponent;
-
-typedef ComponentResult VideoDigitizerError;
-
 struct DigitizerInfo {
     SInt16 vdigType;
     SInt32 inputCapabilityFlags;
@@ -892,18 +1982,6 @@ enum {
     kSelectVDReleaseAsyncBuffers = 82,
 };
 
-typedef Boolean (*SCModalFilterProcPtr)(DialogPtr, EventRecord*, SInt16*, SInt32);
-typedef SCModalFilterProcPtr SCModalFilterUPP;
-extern SCModalFilterUPP NewSCModalFilterUPP(SCModalFilterProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void DisposeSCModalFilterUPP(SCModalFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern Boolean InvokeSCModalFilterUPP(DialogPtr, EventRecord*, SInt16*, SInt32, SCModalFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-typedef SInt16 (*SCModalHookProcPtr)(DialogPtr, SInt16, void*, SInt32);
-typedef SCModalHookProcPtr SCModalHookUPP;
-extern SCModalHookUPP NewSCModalHookUPP(SCModalHookProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void DisposeSCModalHookUPP(SCModalHookUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern SInt16 InvokeSCModalHookUPP(DialogPtr, SInt16, void*, SInt32, SCModalHookUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
 struct SCSpatialSettings {
     CodecType codecType;
     CodecComponent codec;
@@ -983,10 +2061,6 @@ struct SCParams {
     SInt32 reserved1;
     SInt32 reserved2;
 };
-
-typedef ComponentInstance MovieImportComponent;
-
-typedef ComponentInstance MovieExportComponent;
 
 enum {
     canMovieImportHandles = 1,

@@ -84,3 +84,362 @@
 - typedef: {name: QTComponentPropertyListenersRef, type: struct OpaqueQTComponentPropertyListenerCollection*}
 - callback: "void QTComponentPropertyListenerProcPtr(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, void *inUserData)"
 - callback: "Boolean QTComponentPropertyListenerFilterProcPtr(QTComponentPropertyListenersRef inCollection, const void *inFilterProcRefCon, ComponentInstance inNotifier, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inListenerCallbackProc, const void *inListenerProcRefCon)"
+
+# -- QuickTime 7 -------------------------------------------------------
+
+# The Core Video types of the sessions. Core Video is in QuartzCore from
+# Mac OS X 10.4. The earlier releases have only the opaque types.
+- include:
+    file: QuartzCore/CoreVideo.h
+    else:
+    - "#include <OpenGL/OpenGL.h>"
+    - "typedef struct __CVBuffer *CVBufferRef;"
+    - "typedef CVBufferRef CVImageBufferRef;"
+    - "typedef CVImageBufferRef CVPixelBufferRef;"
+    - "typedef struct __CVPixelBufferPool *CVPixelBufferPoolRef;"
+    - "typedef struct CVTimeStamp CVTimeStamp;"
+
+- typedef: {name: TimeValue64, type: SInt64}
+- typedef: {name: MediaSampleFlags, type: UInt32}
+- typedef: {name: QTVisualContextRef, type: struct OpaqueQTVisualContext*}
+- typedef: {name: ICMCompressionSessionRef, type: struct OpaqueICMCompressionSession*}
+- typedef: {name: ICMCompressionSessionOptionsRef, type: struct OpaqueICMCompressionSessionOptions*}
+- typedef: {name: ICMCompressionFrameOptionsRef, type: struct OpaqueICMCompressionFrameOptions*}
+- typedef: {name: ICMEncodedFrameRef, type: const struct OpaqueICMEncodedFrame*}
+- typedef: {name: ICMMutableEncodedFrameRef, type: struct OpaqueICMEncodedFrame*}
+- typedef: {name: ICMDecompressionSessionRef, type: struct OpaqueICMDecompressionSession*}
+- typedef: {name: ICMDecompressionSessionOptionsRef, type: struct OpaqueICMDecompressionSessionOptions*}
+- typedef: {name: ICMDecompressionFrameOptionsRef, type: struct OpaqueICMDecompressionFrameOptions*}
+- typedef: {name: ICMMultiPassStorageRef, type: struct OpaqueICMMultiPassStorage*}
+- typedef: {name: ICMCompressorSessionRef, type: struct OpaqueICMCompressorSession*}
+- typedef: {name: ICMCompressorSourceFrameRef, type: struct OpaqueICMCompressorSourceFrame*}
+- typedef: {name: ICMFrameType, type: UInt16}
+- typedef: {name: ICMValidTimeFlags, type: UInt32}
+- typedef: {name: ICMCompressionPassModeFlags, type: UInt32}
+- typedef: {name: ICMDecompressionTrackingFlags, type: UInt32}
+- typedef: {name: ICMSourceTrackingFlags, type: UInt32}
+- typedef: {name: ICMMultiPassStorageStep, type: UInt32}
+- typedef: {name: ICMMultiPassStorageCreationFlags, type: UInt32}
+- typedef: {name: ImageSequenceDataSource, type: long}
+- typedef: {name: ImageTranscodeSequence, type: long}
+- typedef: {name: ImageFieldSequence, type: long}
+
+# The types of frames.
+- enum:
+    values:
+    - {name: kICMFrameType_I, value: "'I'"}
+    - {name: kICMFrameType_P, value: "'P'"}
+    - {name: kICMFrameType_B, value: "'B'"}
+    - {name: kICMFrameType_Unknown, value: "0"}
+# The times of a frame that are valid.
+- enum:
+    values:
+    - {name: kICMValidTime_DisplayTimeStampIsValid, value: "1 << 0"}
+    - {name: kICMValidTime_DisplayDurationIsValid, value: "1 << 1"}
+    - {name: kICMValidTime_DecodeTimeStampIsValid, value: "1 << 2"}
+    - {name: kICMValidTime_DecodeDurationIsValid, value: "1 << 3"}
+    - {name: kICMValidTime_DisplayOffsetIsValid, value: "1 << 4"}
+# The modes of a compression pass.
+- enum:
+    values:
+    - {name: kICMCompressionPassMode_OutputEncodedFrames, value: "1 << 0"}
+    - {name: kICMCompressionPassMode_WriteToMultiPassStorage, value: "1 << 1"}
+    - {name: kICMCompressionPassMode_ReadFromMultiPassStorage, value: "1 << 2"}
+# The flags of the decompression tracking callback.
+- enum:
+    values:
+    - {name: kICMDecompressionTracking_LastCall, value: "1 << 0"}
+    - {name: kICMDecompressionTracking_ReleaseSourceData, value: "1 << 1"}
+    - {name: kICMDecompressionTracking_EmittingFrame, value: "1 << 2"}
+    - {name: kICMDecompressionTracking_FrameDecoded, value: "1 << 3"}
+    - {name: kICMDecompressionTracking_FrameDropped, value: "1 << 4"}
+    - {name: kICMDecompressionTracking_FrameNeedsRequeueing, value: "1 << 5"}
+# The flags of the source tracking callback.
+- enum:
+    values:
+    - {name: kICMSourceTracking_LastCall, value: "1 << 0"}
+    - {name: kICMSourceTracking_ReleasedPixelBuffer, value: "1 << 1"}
+    - {name: kICMSourceTracking_FrameWasEncoded, value: "1 << 2"}
+    - {name: kICMSourceTracking_FrameWasDropped, value: "1 << 3"}
+    - {name: kICMSourceTracking_FrameWasMerged, value: "1 << 4"}
+    - {name: kICMSourceTracking_FrameTimeWasChanged, value: "1 << 5"}
+    - {name: kICMSourceTracking_CopiedPixelBuffer, value: "1 << 6"}
+# The steps of the multipass storage.
+- enum:
+    values:
+    - {name: kICMMultiPassStorage_GetFirstTimeStamp, value: "1"}
+    - {name: kICMMultiPassStorage_GetPreviousTimeStamp, value: "2"}
+    - {name: kICMMultiPassStorage_GetNextTimeStamp, value: "3"}
+    - {name: kICMMultiPassStorage_GetFirstTimeStampAfter, value: "4"}
+    - {name: kICMMultiPassStorage_GetLastTimeStampBefore, value: "5"}
+- enum:
+    values:
+    - {name: kICMMultiPassStorage_DoNotDeleteWhenDone, value: "1 << 0"}
+
+# The callbacks of the sessions.
+- callback: "OSStatus ICMEncodedFrameOutputCallback(void *encodedFrameOutputRefCon, ICMCompressionSessionRef session, OSStatus err, ICMEncodedFrameRef encodedFrame, void *reserved)"
+- callback: "void ICMSourceTrackingCallback(void *sourceTrackingRefCon, ICMSourceTrackingFlags sourceTrackingFlags, void *sourceFrameRefCon, void *reserved)"
+- callback: "void ICMDecompressionTrackingCallback(void *decompressionTrackingRefCon, OSStatus result, ICMDecompressionTrackingFlags decompressionTrackingFlags, CVPixelBufferRef pixelBuffer, TimeValue64 displayTime, TimeValue64 displayDuration, ICMValidTimeFlags validTimeFlags, void *reserved, void *sourceFrameRefCon)"
+- callback: "OSStatus ICMMultiPassSetDataAtTimeStampCallback(void *storageRefCon, TimeValue64 timeStamp, long index, CFDataRef data)"
+- callback: "OSStatus ICMMultiPassGetTimeStampCallback(void *storageRefCon, TimeValue64 fromTimeStamp, ICMMultiPassStorageStep step, TimeValue64 *timeStampOut)"
+- callback: "OSStatus ICMMultiPassCopyDataAtTimeStampCallback(void *storageRefCon, TimeValue64 timeStamp, long index, CFMutableDataRef *dataOut)"
+- callback: "void ICMMultiPassReleaseCallback(void *storageRefCon)"
+- struct:
+    name: ICMEncodedFrameOutputRecord
+    members:
+    - {name: encodedFrameOutputCallback, type: ICMEncodedFrameOutputCallback}
+    - {name: encodedFrameOutputRefCon, type: void*}
+    - {name: frameDataAllocator, type: CFAllocatorRef}
+- struct:
+    name: ICMSourceTrackingCallbackRecord
+    members:
+    - {name: sourceTrackingCallback, type: ICMSourceTrackingCallback}
+    - {name: sourceTrackingRefCon, type: void*}
+- struct:
+    name: ICMDecompressionTrackingCallbackRecord
+    members:
+    - {name: decompressionTrackingCallback, type: ICMDecompressionTrackingCallback}
+    - {name: decompressionTrackingRefCon, type: void*}
+- struct:
+    name: ICMMultiPassStorageCallbacks
+    members:
+    - {name: version, type: UInt32}
+    - {name: storageRefCon, type: void*}
+    - {name: setDataAtTimeStampCallback, type: ICMMultiPassSetDataAtTimeStampCallback}
+    - {name: getTimeStampCallback, type: ICMMultiPassGetTimeStampCallback}
+    - {name: copyDataAtTimeStampCallback, type: ICMMultiPassCopyDataAtTimeStampCallback}
+    - {name: releaseCallback, type: ICMMultiPassReleaseCallback}
+
+# The callbacks of QuickTime 3 and later, with the ICM names.
+- callback: "OSErr ICMDataProcPtr(Ptr *dataP, long bytesNeeded, long refcon)"
+- callback: "OSErr ICMFlushProcPtr(Ptr data, long bytesAdded, long refcon)"
+- callback: "void ICMCompletionProcPtr(OSErr result, short flags, long refcon)"
+- callback: "OSErr ICMProgressProcPtr(short message, Fixed completeness, long refcon)"
+- callback: "void ICMAlignmentProcPtr(Rect *rp, long refcon)"
+- callback: "void ICMCursorShieldedProcPtr(const Rect *r, void *refcon, long flags)"
+- callback: "void ICMMemoryDisposedProcPtr(Ptr memoryBlock, void *refcon)"
+- callback: "OSErr ICMConvertDataFormatProcPtr(void *refCon, long flags, Handle desiredFormat, Handle sourceDataFormat, void *srcData, long srcDataSize, void **dstData, long *dstDataSize)"
+- callback: "OSErr QDPixProcPtr(PixMap *src, Rect *srcRect, MatrixRecord *matrix, short mode, RgnHandle mask, PixMap *matte, Rect *matteRect, short flags)"
+- typedef: {name: ICMDataProcRecord, type: DataProcRecord}
+- typedef: {name: ICMDataProcRecordPtr, type: DataProcRecord*}
+- typedef: {name: ICMFlushProcRecord, type: FlushProcRecord}
+- typedef: {name: ICMFlushProcRecordPtr, type: FlushProcRecord*}
+- typedef: {name: ICMCompletionProcRecord, type: CompletionProcRecord}
+- typedef: {name: ICMCompletionProcRecordPtr, type: CompletionProcRecord*}
+- typedef: {name: ICMProgressProcRecord, type: ProgressProcRecord}
+- typedef: {name: ICMProgressProcRecordPtr, type: ProgressProcRecord*}
+- typedef: {name: ICMAlignmentProcRecord, type: AlignmentProcRecord}
+- typedef: {name: ICMAlignmentProcRecordPtr, type: AlignmentProcRecord*}
+
+# The time of a frame for DecompressSequenceFrameWhen.
+- struct:
+    name: ICMFrameTimeRecord
+    members:
+    - {name: value, type: wide}
+    - {name: scale, type: long}
+    - {name: base, type: void*}
+    - {name: duration, type: long}
+    - {name: rate, type: Fixed}
+    - {name: recordSize, type: long}
+    - {name: frameNumber, type: long}
+    - {name: flags, type: long}
+    - {name: virtualStartTime, type: wide}
+    - {name: virtualDuration, type: long}
+- typedef: {name: ICMFrameTimePtr, type: ICMFrameTimeRecord*}
+
+# The description of a pixel format.
+- struct:
+    name: ICMPixelFormatInfo
+    members:
+    - {name: size, type: long}
+    - {name: formatFlags, type: unsigned long}
+    - {name: bitsPerPixel, type: "short[14]"}
+    - {name: defaultGammaLevel, type: Fixed}
+    - {name: horizontalSubsampling, type: "short[14]"}
+    - {name: verticalSubsampling, type: "short[14]"}
+    - {name: cmpCount, type: long}
+    - {name: cmpSize, type: long}
+- typedef: {name: ICMPixelFormatInfoPtr, type: ICMPixelFormatInfo*}
+
+# Compression sessions.
+- proto: "CFTypeID ICMCompressionSessionGetTypeID(void)"
+- proto: "ICMCompressionSessionRef ICMCompressionSessionRetain(ICMCompressionSessionRef session)"
+- proto: "void ICMCompressionSessionRelease(ICMCompressionSessionRef session)"
+- proto: "OSStatus ICMCompressionSessionCreate(CFAllocatorRef allocator, int width, int height, CodecType cType, TimeScale timescale, ICMCompressionSessionOptionsRef compressionOptions, CFDictionaryRef sourcePixelBufferAttributes, ICMEncodedFrameOutputRecord *encodedFrameOutputRecord, ICMCompressionSessionRef *compressionSessionOut)"
+- proto: "CVPixelBufferPoolRef ICMCompressionSessionGetPixelBufferPool(ICMCompressionSessionRef session)"
+- proto: "OSStatus ICMCompressionSessionEncodeFrame(ICMCompressionSessionRef session, CVPixelBufferRef pixelBuffer, TimeValue64 displayTimeStamp, TimeValue64 displayDuration, ICMValidTimeFlags validTimeFlags, ICMCompressionFrameOptionsRef frameOptions, ICMSourceTrackingCallbackRecord *sourceTrackingCallback, void *sourceFrameRefCon)"
+- proto: "OSStatus ICMCompressionSessionCompleteFrames(ICMCompressionSessionRef session, Boolean completeAllFrames, TimeValue64 completeUntilDisplayTimeStamp, TimeValue64 nextDisplayTimeStamp)"
+- proto: "Boolean ICMCompressionSessionSupportsMultiPassEncoding(ICMCompressionSessionRef session, UInt32 multiPassStyleFlags, ICMCompressionPassModeFlags *firstPassModeFlagsOut)"
+- proto: "OSStatus ICMCompressionSessionBeginPass(ICMCompressionSessionRef session, ICMCompressionPassModeFlags passModeFlags, UInt32 flags)"
+- proto: "OSStatus ICMCompressionSessionEndPass(ICMCompressionSessionRef session)"
+- proto: "OSStatus ICMCompressionSessionProcessBetweenPasses(ICMCompressionSessionRef session, UInt32 flags, Boolean *interpassProcessingDoneOut, ICMCompressionPassModeFlags *requestedNextPassModeFlagsOut)"
+- proto: "OSStatus ICMCompressionSessionGetImageDescription(ICMCompressionSessionRef session, ImageDescriptionHandle *imageDescOut)"
+- proto: "TimeScale ICMCompressionSessionGetTimeScale(ICMCompressionSessionRef session)"
+- proto: "OSStatus ICMCompressionSessionGetPropertyInfo(ICMCompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSStatus ICMCompressionSessionGetProperty(ICMCompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus ICMCompressionSessionSetProperty(ICMCompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress)"
+- proto: "CFTypeID ICMCompressionSessionOptionsGetTypeID(void)"
+- proto: "OSStatus ICMCompressionSessionOptionsCreate(CFAllocatorRef allocator, ICMCompressionSessionOptionsRef *options)"
+- proto: "OSStatus ICMCompressionSessionOptionsCreateCopy(CFAllocatorRef allocator, ICMCompressionSessionOptionsRef originalOptions, ICMCompressionSessionOptionsRef *copiedOptions)"
+- proto: "ICMCompressionSessionOptionsRef ICMCompressionSessionOptionsRetain(ICMCompressionSessionOptionsRef options)"
+- proto: "void ICMCompressionSessionOptionsRelease(ICMCompressionSessionOptionsRef options)"
+- proto: "OSStatus ICMCompressionSessionOptionsSetAllowTemporalCompression(ICMCompressionSessionOptionsRef options, Boolean allowTemporalCompression)"
+- proto: "Boolean ICMCompressionSessionOptionsGetAllowTemporalCompression(ICMCompressionSessionOptionsRef options)"
+- proto: "OSStatus ICMCompressionSessionOptionsSetAllowFrameReordering(ICMCompressionSessionOptionsRef options, Boolean allowFrameReordering)"
+- proto: "Boolean ICMCompressionSessionOptionsGetAllowFrameReordering(ICMCompressionSessionOptionsRef options)"
+- proto: "OSStatus ICMCompressionSessionOptionsSetMaxKeyFrameInterval(ICMCompressionSessionOptionsRef options, SInt32 maxKeyFrameInterval)"
+- proto: "SInt32 ICMCompressionSessionOptionsGetMaxKeyFrameInterval(ICMCompressionSessionOptionsRef options)"
+- proto: "OSStatus ICMCompressionSessionOptionsSetAllowFrameTimeChanges(ICMCompressionSessionOptionsRef options, Boolean allowFrameTimeChanges)"
+- proto: "Boolean ICMCompressionSessionOptionsGetAllowFrameTimeChanges(ICMCompressionSessionOptionsRef options)"
+- proto: "OSStatus ICMCompressionSessionOptionsSetDurationsNeeded(ICMCompressionSessionOptionsRef options, Boolean decodeDurationsNeeded)"
+- proto: "Boolean ICMCompressionSessionOptionsGetDurationsNeeded(ICMCompressionSessionOptionsRef options)"
+- proto: "OSStatus ICMCompressionSessionOptionsGetPropertyInfo(ICMCompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSStatus ICMCompressionSessionOptionsGetProperty(ICMCompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus ICMCompressionSessionOptionsSetProperty(ICMCompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress)"
+- proto: "CFTypeID ICMCompressionFrameOptionsGetTypeID(void)"
+- proto: "OSStatus ICMCompressionFrameOptionsCreate(CFAllocatorRef allocator, ICMCompressionSessionRef session, ICMCompressionFrameOptionsRef *options)"
+- proto: "OSStatus ICMCompressionFrameOptionsCreateCopy(CFAllocatorRef allocator, ICMCompressionFrameOptionsRef originalOptions, ICMCompressionFrameOptionsRef *copiedOptions)"
+- proto: "ICMCompressionFrameOptionsRef ICMCompressionFrameOptionsRetain(ICMCompressionFrameOptionsRef options)"
+- proto: "void ICMCompressionFrameOptionsRelease(ICMCompressionFrameOptionsRef options)"
+- proto: "OSStatus ICMCompressionFrameOptionsSetForceKeyFrame(ICMCompressionFrameOptionsRef options, Boolean forceKeyFrame)"
+- proto: "Boolean ICMCompressionFrameOptionsGetForceKeyFrame(ICMCompressionFrameOptionsRef options)"
+- proto: "OSStatus ICMCompressionFrameOptionsSetFrameType(ICMCompressionFrameOptionsRef options, ICMFrameType frameType)"
+- proto: "ICMFrameType ICMCompressionFrameOptionsGetFrameType(ICMCompressionFrameOptionsRef options)"
+- proto: "OSStatus ICMCompressionFrameOptionsGetPropertyInfo(ICMCompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSStatus ICMCompressionFrameOptionsGetProperty(ICMCompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus ICMCompressionFrameOptionsSetProperty(ICMCompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress)"
+
+# Encoded frames.
+- proto: "CFTypeID ICMEncodedFrameGetTypeID(void)"
+- proto: "ICMEncodedFrameRef ICMEncodedFrameRetain(ICMEncodedFrameRef frame)"
+- proto: "void ICMEncodedFrameRelease(ICMEncodedFrameRef frame)"
+- proto: "UInt8 *ICMEncodedFrameGetDataPtr(ICMEncodedFrameRef frame)"
+- proto: "ByteCount ICMEncodedFrameGetBufferSize(ICMEncodedFrameRef frame)"
+- proto: "ByteCount ICMEncodedFrameGetDataSize(ICMEncodedFrameRef frame)"
+- proto: "OSStatus ICMEncodedFrameSetDataSize(ICMMutableEncodedFrameRef frame, ByteCount dataSize)"
+- proto: "UInt32 ICMEncodedFrameGetDecodeNumber(ICMEncodedFrameRef frame)"
+- proto: "TimeScale ICMEncodedFrameGetTimeScale(ICMEncodedFrameRef frame)"
+- proto: "OSStatus ICMEncodedFrameGetImageDescription(ICMEncodedFrameRef frame, ImageDescriptionHandle *imageDescOut)"
+- proto: "ICMValidTimeFlags ICMEncodedFrameGetValidTimeFlags(ICMEncodedFrameRef frame)"
+- proto: "TimeValue64 ICMEncodedFrameGetDecodeTimeStamp(ICMEncodedFrameRef frame)"
+- proto: "TimeValue64 ICMEncodedFrameGetDisplayTimeStamp(ICMEncodedFrameRef frame)"
+- proto: "TimeValue64 ICMEncodedFrameGetDisplayOffset(ICMEncodedFrameRef frame)"
+- proto: "TimeValue64 ICMEncodedFrameGetDecodeDuration(ICMEncodedFrameRef frame)"
+- proto: "TimeValue64 ICMEncodedFrameGetDisplayDuration(ICMEncodedFrameRef frame)"
+- proto: "OSStatus ICMEncodedFrameSetValidTimeFlags(ICMMutableEncodedFrameRef frame, ICMValidTimeFlags validTimeFlags)"
+- proto: "OSStatus ICMEncodedFrameSetDecodeTimeStamp(ICMMutableEncodedFrameRef frame, TimeValue64 decodeTimeStamp)"
+- proto: "OSStatus ICMEncodedFrameSetDisplayTimeStamp(ICMMutableEncodedFrameRef frame, TimeValue64 displayTimeStamp)"
+- proto: "OSStatus ICMEncodedFrameSetDecodeDuration(ICMMutableEncodedFrameRef frame, TimeValue64 decodeDuration)"
+- proto: "OSStatus ICMEncodedFrameSetDisplayDuration(ICMMutableEncodedFrameRef frame, TimeValue64 displayDuration)"
+- proto: "MediaSampleFlags ICMEncodedFrameGetMediaSampleFlags(ICMEncodedFrameRef frame)"
+- proto: "OSStatus ICMEncodedFrameSetMediaSampleFlags(ICMMutableEncodedFrameRef frame, MediaSampleFlags mediaSampleFlags)"
+- proto: "ICMFrameType ICMEncodedFrameGetFrameType(ICMEncodedFrameRef frame)"
+- proto: "OSStatus ICMEncodedFrameSetFrameType(ICMMutableEncodedFrameRef frame, ICMFrameType frameType)"
+- proto: "Float32 ICMEncodedFrameGetSimilarity(ICMEncodedFrameRef frame)"
+- proto: "OSStatus ICMEncodedFrameSetSimilarity(ICMMutableEncodedFrameRef frame, Float32 similarity)"
+- proto: "void *ICMEncodedFrameGetSourceFrameRefCon(ICMEncodedFrameRef frame)"
+- proto: "OSStatus ICMEncodedFrameCreateMutable(ICMCompressorSessionRef session, ICMCompressorSourceFrameRef sourceFrame, ByteCount bufferSize, ICMMutableEncodedFrameRef *frameOut)"
+
+# Decompression sessions.
+- proto: "CFTypeID ICMDecompressionSessionGetTypeID(void)"
+- proto: "ICMDecompressionSessionRef ICMDecompressionSessionRetain(ICMDecompressionSessionRef session)"
+- proto: "void ICMDecompressionSessionRelease(ICMDecompressionSessionRef session)"
+- proto: "OSStatus ICMDecompressionSessionCreate(CFAllocatorRef allocator, ImageDescriptionHandle desc, ICMDecompressionSessionOptionsRef decompressionOptions, CFDictionaryRef destinationPixelBufferAttributes, ICMDecompressionTrackingCallbackRecord *trackingCallbackRecord, ICMDecompressionSessionRef *decompressionSessionOut)"
+- proto: "OSStatus ICMDecompressionSessionCreateForVisualContext(CFAllocatorRef allocator, ImageDescriptionHandle desc, ICMDecompressionSessionOptionsRef decompressionOptions, QTVisualContextRef visualContext, ICMDecompressionTrackingCallbackRecord *trackingCallbackRecord, ICMDecompressionSessionRef *decompressionSessionOut)"
+- proto: "OSStatus ICMDecompressionSessionDecodeFrame(ICMDecompressionSessionRef session, const UInt8 *data, ByteCount dataSize, ICMDecompressionFrameOptionsRef frameOptions, void *sourceFrameRefCon)"
+- proto: "OSStatus ICMDecompressionSessionGetPropertyInfo(ICMDecompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSStatus ICMDecompressionSessionGetProperty(ICMDecompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus ICMDecompressionSessionSetProperty(ICMDecompressionSessionRef session, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress)"
+- proto: "OSStatus ICMDecompressionSessionSetNonScheduledDisplayTime(ICMDecompressionSessionRef session, TimeValue64 nonScheduledDisplayTime, TimeScale nonScheduledDisplayTimeScale, UInt32 unusedFlags)"
+- proto: "OSStatus ICMDecompressionSessionSetNonScheduledDisplayDirection(ICMDecompressionSessionRef session, Fixed rate)"
+- proto: "OSStatus ICMDecompressionSessionFlush(ICMDecompressionSessionRef session)"
+- proto: "CFTypeID ICMDecompressionSessionOptionsGetTypeID(void)"
+- proto: "ICMDecompressionSessionOptionsRef ICMDecompressionSessionOptionsRetain(ICMDecompressionSessionOptionsRef options)"
+- proto: "void ICMDecompressionSessionOptionsRelease(ICMDecompressionSessionOptionsRef options)"
+- proto: "OSStatus ICMDecompressionSessionOptionsCreate(CFAllocatorRef allocator, ICMDecompressionSessionOptionsRef *options)"
+- proto: "OSStatus ICMDecompressionSessionOptionsCreateCopy(CFAllocatorRef allocator, ICMDecompressionSessionOptionsRef originalOptions, ICMDecompressionSessionOptionsRef *copiedOptions)"
+- proto: "OSStatus ICMDecompressionSessionOptionsGetPropertyInfo(ICMDecompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSStatus ICMDecompressionSessionOptionsGetProperty(ICMDecompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus ICMDecompressionSessionOptionsSetProperty(ICMDecompressionSessionOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress)"
+- proto: "CFTypeID ICMDecompressionFrameOptionsGetTypeID(void)"
+- proto: "ICMDecompressionFrameOptionsRef ICMDecompressionFrameOptionsRetain(ICMDecompressionFrameOptionsRef options)"
+- proto: "void ICMDecompressionFrameOptionsRelease(ICMDecompressionFrameOptionsRef options)"
+- proto: "OSStatus ICMDecompressionFrameOptionsCreate(CFAllocatorRef allocator, ICMDecompressionFrameOptionsRef *options)"
+- proto: "OSStatus ICMDecompressionFrameOptionsCreateCopy(CFAllocatorRef allocator, ICMDecompressionFrameOptionsRef originalOptions, ICMDecompressionFrameOptionsRef *copiedOptions)"
+- proto: "OSStatus ICMDecompressionFrameOptionsGetPropertyInfo(ICMDecompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSStatus ICMDecompressionFrameOptionsGetProperty(ICMDecompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus ICMDecompressionFrameOptionsSetProperty(ICMDecompressionFrameOptionsRef options, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress)"
+
+# Multipass storage.
+- proto: "CFTypeID ICMMultiPassStorageGetTypeID(void)"
+- proto: "ICMMultiPassStorageRef ICMMultiPassStorageRetain(ICMMultiPassStorageRef multiPassStorage)"
+- proto: "void ICMMultiPassStorageRelease(ICMMultiPassStorageRef multiPassStorage)"
+- proto: "OSStatus ICMMultiPassStorageCreateWithTemporaryFile(CFAllocatorRef allocator, FSRef *directoryRef, CFStringRef fileName, ICMMultiPassStorageCreationFlags flags, ICMMultiPassStorageRef *multiPassStorageOut)"
+- proto: "OSStatus ICMMultiPassStorageCreateWithCallbacks(CFAllocatorRef allocator, ICMMultiPassStorageCallbacks *callbacks, ICMMultiPassStorageRef *multiPassStorageOut)"
+- proto: "OSStatus ICMMultiPassStorageSetDataAtTimeStamp(ICMMultiPassStorageRef multiPassStorage, TimeValue64 timeStamp, long index, CFDataRef data)"
+- proto: "OSStatus ICMMultiPassStorageGetTimeStamp(ICMMultiPassStorageRef multiPassStorage, TimeValue64 fromTimeStamp, ICMMultiPassStorageStep step, TimeValue64 *timeStampOut)"
+- proto: "OSStatus ICMMultiPassStorageCopyDataAtTimeStamp(ICMMultiPassStorageRef multiPassStorage, TimeValue64 timeStamp, long index, CFMutableDataRef *dataOut)"
+
+# Image description properties.
+- proto: "OSStatus ICMImageDescriptionGetPropertyInfo(ImageDescriptionHandle inDesc, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSStatus ICMImageDescriptionGetProperty(ImageDescriptionHandle inDesc, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus ICMImageDescriptionSetProperty(ImageDescriptionHandle inDesc, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress)"
+
+# -- The Image Compression Manager of QuickTime 3 to 6 -----------------
+
+- proto: "OSErr DecompressSequenceBeginS(ImageSequence *seqID, ImageDescriptionHandle desc, Ptr data, long dataSize, CGrafPtr port, GDHandle gdh, const Rect *srcRect, MatrixRecordPtr matrix, short mode, RgnHandle mask, CodecFlags flags, CodecQ accuracy, DecompressorComponent codec)"
+- proto: "OSErr DecompressSequenceFrameS(ImageSequence seqID, Ptr data, long dataSize, CodecFlags inFlags, CodecFlags *outFlags, ICMCompletionProcRecordPtr asyncCompletionProc)"
+- proto: "OSErr DecompressSequenceFrameWhen(ImageSequence seqID, Ptr data, long dataSize, CodecFlags inFlags, CodecFlags *outFlags, ICMCompletionProcRecordPtr asyncCompletionProc, const ICMFrameTimeRecord *frameTime)"
+- proto: "OSErr GetCSequenceMaxCompressionSize(ImageSequence seqID, PixMapHandle src, long *size)"
+- proto: "OSErr SetCSequencePreferredPacketSize(ImageSequence seqID, long preferredPacketSizeInBytes)"
+- proto: "OSErr GetDSequenceMatrix(ImageSequence seqID, MatrixRecordPtr matrix)"
+- proto: "OSErr SetDSequenceFlags(ImageSequence seqID, long flags, long flagsMask)"
+- proto: "OSErr SetDSequenceTimeCode(ImageSequence seqID, void *timeCodeFormat, void *timeCodeTime)"
+- proto: "OSErr SetDSequenceNonScheduledDisplayTime(ImageSequence sequence, TimeValue64 displayTime, TimeScale displayTimeScale, UInt32 flags)"
+- proto: "OSErr GetDSequenceNonScheduledDisplayTime(ImageSequence sequence, TimeValue64 *displayTime, TimeScale *displayTimeScale)"
+- proto: "OSErr SetDSequenceNonScheduledDisplayDirection(ImageSequence sequence, Fixed rate)"
+- proto: "OSErr GetDSequenceNonScheduledDisplayDirection(ImageSequence sequence, Fixed *rate)"
+- proto: "OSErr ReplaceDSequenceImageDescription(ImageSequence seqID, ImageDescriptionHandle newDesc)"
+- proto: "OSErr PtInDSequenceData(ImageSequence seqID, void *data, Size dataSize, Point where, Boolean *hit)"
+- proto: "OSErr HitTestDSequenceData(ImageSequence seqID, void *data, Size dataSize, Point where, long *hit, long hitFlags)"
+- proto: "OSErr CDSequenceEquivalentImageDescription(ImageSequence seqID, ImageDescriptionHandle newDesc, Boolean *equivalent)"
+- proto: "OSErr CDSequenceEquivalentImageDescriptionS(ImageSequence seqID, ImageDescriptionHandle newDesc, Boolean *equivalent, Boolean *canSwitch)"
+- proto: "OSErr CDSequenceNewMemory(ImageSequence seqID, Ptr *data, Size dataSize, long dataUse, ICMMemoryDisposedUPP memoryGoneProc, void *refCon)"
+- proto: "OSErr CDSequenceDisposeMemory(ImageSequence seqID, Ptr data)"
+- proto: "OSErr CDSequenceNewDataSource(ImageSequence seqID, ImageSequenceDataSource *sourceID, OSType sourceType, long sourceInputNumber, Handle dataDescription, ICMConvertDataFormatUPP transferProc, void *refCon)"
+- proto: "OSErr CDSequenceDisposeDataSource(ImageSequenceDataSource sourceID)"
+- proto: "OSErr CDSequenceSetSourceData(ImageSequenceDataSource sourceID, void *data, long dataSize)"
+- proto: "OSErr CDSequenceChangedSourceData(ImageSequenceDataSource sourceID)"
+- proto: "OSErr CDSequenceSetSourceDataQueue(ImageSequenceDataSource sourceID, QHdrPtr dataQueue)"
+- proto: "OSErr CDSequenceGetDataSource(ImageSequence seqID, ImageSequenceDataSource *sourceID, OSType sourceType, long sourceInputNumber)"
+- proto: "OSErr CDSequenceSetTimeBase(ImageSequence seqID, void *base)"
+- proto: "OSErr CDSequenceFlush(ImageSequence seqID)"
+- proto: "OSErr CDSequenceInvalidate(ImageSequence seqID, RgnHandle invalRgn)"
+- proto: "OSErr ICMShieldSequenceCursor(ImageSequence seqID)"
+- proto: "void ICMDecompressComplete(ImageSequence seqID, OSErr err, short flag, ICMCompletionProcRecordPtr completionRtn)"
+- proto: "OSErr ICMDecompressCompleteS(ImageSequence seqID, OSErr err, short flag, ICMCompletionProcRecordPtr completionRtn)"
+- proto: "OSErr ICMSequenceLockBits(ImageSequence seqID, PixMapPtr dst, long flags)"
+- proto: "OSErr ICMSequenceUnlockBits(ImageSequence seqID, long flags)"
+- proto: "OSErr ICMSequenceGetInfo(ImageSequence seqID, OSType which, void *data)"
+- proto: "OSErr ICMSequenceSetInfo(ImageSequence seqID, OSType which, void *data, Size dataSize)"
+- proto: "OSErr ICMSequenceGetChainMember(ImageSequence seqID, ImageSequence *retSeqID, long flags)"
+- proto: "OSErr ICMGetPixelFormatInfo(OSType PixelFormat, ICMPixelFormatInfoPtr theInfo)"
+- proto: "OSErr ICMSetPixelFormatInfo(OSType PixelFormat, ICMPixelFormatInfoPtr theInfo)"
+- proto: "OSErr ImageFieldSequenceBegin(ImageFieldSequence *ifs, ImageDescriptionHandle desc1, ImageDescriptionHandle desc2, ImageDescriptionHandle descOut)"
+- proto: "OSErr ImageFieldSequenceExtractCombine(ImageFieldSequence ifs, long fieldFlags, void *data1, long dataSize1, void *data2, long dataSize2, void *outputData, long *outDataSize)"
+- proto: "OSErr ImageFieldSequenceEnd(ImageFieldSequence ifs)"
+- proto: "OSErr ImageTranscodeSequenceBegin(ImageTranscodeSequence *its, ImageDescriptionHandle srcDesc, OSType destType, ImageDescriptionHandle *dstDesc, void *data, long dataSize)"
+- proto: "OSErr ImageTranscodeSequenceEnd(ImageTranscodeSequence its)"
+- proto: "OSErr ImageTranscodeFrame(ImageTranscodeSequence its, void *srcData, long srcDataSize, void **dstData, long *dstDataSize)"
+- proto: "OSErr ImageTranscodeDisposeFrameData(ImageTranscodeSequence its, void *dstData)"
+- proto: "OSErr AddImageDescriptionExtension(ImageDescriptionHandle desc, Handle extension, long idType)"
+- proto: "OSErr MakeImageDescriptionForPixMap(PixMapHandle pixmap, ImageDescriptionHandle *idh)"
+- proto: "short QTGetPixelSize(OSType PixelFormat)"
+- proto: "short QTGetPixelFormatDepthForImageDescription(OSType PixelFormat)"
+- proto: "OSErr QTNewGWorld(GWorldPtr *offscreenGWorld, OSType PixelFormat, const Rect *boundsRect, CTabHandle cTable, GDHandle aGDevice, GWorldFlags flags)"
+- proto: "OSErr QTNewGWorldFromPtr(GWorldPtr *gw, OSType pixelFormat, const Rect *boundsRect, CTabHandle cTable, GDHandle aGDevice, GWorldFlags flags, void *baseAddr, long rowBytes)"
+- proto: "GWorldFlags QTUpdateGWorld(GWorldPtr *offscreenGWorld, OSType PixelFormat, const Rect *boundsRect, CTabHandle cTable, GDHandle aGDevice, GWorldFlags flags)"
+- proto: "OSErr QTPhotoSetSampling(ComponentInstance codec, short yH, short yV, short cbH, short cbV, short crH, short crV)"
+- proto: "OSErr QTPhotoSetRestartInterval(ComponentInstance codec, unsigned short restartInterval)"
+- proto: "OSErr QTPhotoDefineHuffmanTable(ComponentInstance codec, short componentNumber, Boolean isDC, unsigned char *lengthCounts, unsigned char *values)"
+- proto: "OSErr QTPhotoDefineQuantizationTable(ComponentInstance codec, short componentNumber, unsigned char *table)"

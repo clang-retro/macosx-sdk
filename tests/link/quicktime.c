@@ -51,6 +51,14 @@ int main(void)
 	if (QTCountChildrenOfType(atoms, kParentAtomIsContainer, 'test') != 1)
 		return 7;
 	QTDisposeAtomContainer(atoms);
+	{
+		GraphicsImportComponent importer = NULL;
+		Handle ref = NewHandle(0);
+
+		if (GetGraphicsImporterForDataRef(ref, 'hndl', &importer) == noErr)
+			CloseComponent(importer);
+		DisposeHandle(ref);
+	}
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
 	{
 		TimeScale scale = 0;
@@ -58,9 +66,15 @@ int main(void)
 
 		if (SetMovieAudioGain(movie, 0.5f, 0) != noErr)
 			return 8;
+		ICMCompressionSessionOptionsRef options = NULL;
+
 		if (QTGetMovieProperty(movie, kQTPropertyClass_Movie, kQTMoviePropertyID_TimeScale,
 		                       sizeof scale, &scale, &used) != noErr || scale != 600)
 			return 9;
+		if (ICMCompressionSessionOptionsCreate(kCFAllocatorDefault, &options) != noErr)
+			return 10;
+		ICMCompressionSessionOptionsSetAllowFrameReordering(options, false);
+		ICMCompressionSessionOptionsRelease(options);
 	}
 #endif
 	(void)MCIsPlayerEvent(NULL, NULL);

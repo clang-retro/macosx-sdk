@@ -871,14 +871,29 @@ function has the availability of the first release that exports it.
 
 The files that end in `.own.yaml` add the interface of QuickTime 3 to 7
 that the import does not give. They were written for this SDK from the
-published QuickTime API reference. `Movies.h` has the movie storage
-functions, the movie, track and process properties, the audio and
-visual context functions, the audio extraction, the idle manager, atom
-containers, data references, sprites, the movie controller additions,
-`HIMovieView` and the effects functions. The headers do not yet have
-the Image Compression Manager sessions of QuickTime 7, graphics
-importers and exporters, data handlers, music, QuickTime VR, streaming
-and the other component interfaces.
+published QuickTime API reference.
+
+- `Movies.h` has the movie storage functions, the movie, track and
+  process properties, the audio and visual contexts, the audio
+  extraction, the idle manager, atom containers, data references,
+  sprites, tweens, the movie controller additions, `HIMovieView` and
+  the effects functions.
+- `ImageCompression.h` has the compression and decompression sessions
+  of QuickTime 7, encoded frames, multipass storage, the image sequence
+  functions of QuickTime 3 to 6 and the codec types. It includes
+  `<QuartzCore/CoreVideo.h>` if the release has it. For 10.0 to 10.3 it
+  declares the opaque Core Video types only.
+- `ImageCodec.h` has the compressor side of the compression sessions
+  and the image transcoders.
+- `QuickTimeComponents.h` has graphics importers and exporters, data
+  handlers, clocks, movie import and export, text export, the XML
+  parser, the timecode media handler, tween and video output
+  components, and the additions to the sequence grabber, video
+  digitizers and the standard compression component.
+
+The headers do not yet have the media handler additions, music,
+QuickTime VR, streaming and the private interfaces. `XMLDoc` is an
+opaque type: the headers do not give the fields of the parsed document.
 
 ## AvailabilityMacros
 
