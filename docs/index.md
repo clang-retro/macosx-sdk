@@ -1,6 +1,6 @@
 # Mac OS X SDK
 
-This SDK lets clang build programs for 32-bit Mac OS X 10.0 to 10.5,
+This SDK lets clang build programs for Mac OS X 10.0 to 10.6,
 without Apple's SDKs. All of its files are free to copy and change. The
 headers that we wrote are under the Apache License 2.0 with LLVM
 Exceptions, the license of LLVM. Our tools, stubs and start files are
@@ -8,10 +8,15 @@ under the GNU AGPL 3.0. The headers from Darwin keep the Apple Public
 Source License or BSD license in each file (see
 [NOTICE.md](../NOTICE.md)).
 
-| Release | PowerPC | Intel |
-|---------|---------|-------|
-| 10.0 to 10.3 | yes | no (there was no Intel release) |
-| 10.4, 10.5 | yes | yes |
+| Release | PowerPC | 32-bit Intel | 64-bit Intel |
+|---------|---------|--------------|--------------|
+| 10.0 to 10.3 | yes | no (there was no Intel release) | no |
+| 10.4, 10.5 | yes | yes | no |
+| 10.6 | no (10.6 does not run on PowerPC) | yes | part (see below) |
+
+The 10.6 sysroot has the headers of 10.5. The 64-bit Intel headers of
+the C library, CoreFoundation, OpenGL, GLUT and the other C frameworks
+work. The Carbon and Cocoa headers are not ready for 64-bit yet.
 
 ## Contents
 

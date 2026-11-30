@@ -6,11 +6,24 @@ them into `SYSROOT/usr/lib`.
 | File | Release | Use |
 |------|---------|-----|
 | `crt1.o` | all | Start code of a program for 10.0 to 10.4. |
-| `crt1.10.5.o` | 10.5 | Start code of a program for 10.5. |
+| `crt1.10.5.o` | 10.5, 10.6 | Start code of a program for 10.5. |
+| `crt1.10.6.o` | 10.6 | Start code of a program for 10.6 and later (i386 and x86_64). |
 | `dylib1.o`, `dylib1.10.5.o` | all, 10.5 | Glue of a dynamic library. |
 | `bundle1.o` | all | Glue of a bundle. |
 
-clang selects the file from the target release.
+clang selects the file from the target release. In the 10.6 sysroot,
+the files for older targets have only the i386 part, so a 64-bit
+program must target 10.6 or later.
+
+## Start code for 10.6
+
+`crt1.10.6.o` (`crt/i386.S` and `crt/x86_64.S` with `CRT1_106`) has
+no dyld glue: the dyld of 10.6 binds symbols without help from the
+program. `start` finds argc, argv, envp and the "apple" strings, calls
+`main` and gives its result to `exit`. The program variables (the
+Mach-O header and the addresses of `NXArgc`, `NXArgv`, `environ` and
+`__progname`) are in the `__DATA,__program_vars` section, where the
+dyld of 10.6 finds them, as in Csu-79 of the Darwin sources.
 
 ## The dyld glue
 

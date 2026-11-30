@@ -27,8 +27,11 @@ int main(void)
 			krb5_cccol_cursor_free(context, &cursor);
 		krb5_free_error_message(context, krb5_get_error_message(context, 0));
 		krb5_clear_error_message(context);
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1060
+		/* 10.6 does not export gss_mech_krb5_wrong. */
 		if (gss_mech_krb5_wrong == NULL)
 			return 1;
+#endif
 #endif
 		krb5_free_context(context);
 	}

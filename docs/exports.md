@@ -46,6 +46,7 @@ the releases came from these sources:
 | 10.1 to 10.3 | The install CDs: the base system at the root of the CD and the Essentials and BSD packages. |
 | 10.4 | An installed system (10.4, PowerPC). |
 | 10.5 | An installed system (10.5.4, PowerPC and Intel). |
+| 10.6 | The install DVD (10.6, build 10A432): the BaseSystem, Essentials and BSD packages. Only the Intel files (i386 and x86_64) are kept, because 10.6 does not run on PowerPC. |
 
 The extraction did not find the libraries that vecLib.framework of
 10.3 and 10.4 loads. The load commands were read on a 10.4 system, and
@@ -81,7 +82,7 @@ DiscRecordingContent into DiscRecording. `MERGED_IN_10_5` names the
 
 To make the files again:
 
-    for v in 10.0 10.1 10.2 10.3 10.4 10.5; do
+    for v in 10.0 10.1 10.2 10.3 10.4 10.5 10.6; do
       tools/extract-exports.py /path/to/root-$v exports/$v
     done
     cd exports
@@ -90,5 +91,6 @@ To make the files again:
       ../tools/derive-exports.py fill $1/ppc.exports $2/ppc.exports $3/ppc.exports
     done
     ../tools/derive-exports.py intersect 10.4/ppc.exports 10.5/i386.exports 10.4/i386.exports
+    rm 10.6/ppc.exports
 
 The script leaves out the libraries of Java, PHP and Apache.

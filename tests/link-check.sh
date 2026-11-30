@@ -16,14 +16,24 @@ SYSROOTS=${SYSROOTS:-$PWD/sysroots}
 CLANG=${CLANG:-clang}
 LD=${LD:-$(command -v powerpc-apple-darwin8-ld)}
 OUT=${OUT:-$PWD/build/link-check}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6
 mkdir -p "$OUT"
 fails=0
+
+# The 64-bit headers are not complete yet. For x86_64, only the programs
+# of this list are built. The others are reported as "todo".
+X86_64_READY="hello libsystem corefoundation glut coremidi coreaudio sasl pcsc ldap opengl resolv vimage"
 
 # build ARCH RELEASE NAME SOURCE FLAGS...: compile and link one program.
 build() {
   arch=$1 release=$2 name=$3 src=$4
   shift 4
+  if [ "$arch" = x86_64 ]; then
+    case " $X86_64_READY " in
+    *" $name "*) ;;
+    *) echo "todo $name $arch $release"; return 0 ;;
+    esac
+  fi
   if "$CLANG" --target="$arch-apple-macosx$release" -isysroot "$SYSROOTS/macosx$release" \
       -fuse-ld="$LD" -Werror "$src" "$@" -o "$OUT/$name-$arch-$release"; then
     echo "ok   $name $arch $release"
@@ -35,7 +45,7 @@ build() {
 
 for release in "$@"; do
   arches=ppc
-  case $release in 10.4|10.5) arches="ppc i386" ;; esac
+  case $release in 10.4|10.5) arches="ppc i386" ;; 10.6) arches="i386 x86_64" ;; esac
   for arch in $arches; do
     build "$arch" "$release" hello "$here/link/hello.c"
     build "$arch" "$release" libsystem "$here/link/libsystem.c"
