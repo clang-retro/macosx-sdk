@@ -1353,6 +1353,33 @@ headers of PCSC (`winscard.h`), DiskArbitration (`DADisk.h`),
 DirectoryService (`DirServicesUtils.h`) and IOKit (`IODataQueueClient.h`
 and `pwr_mgt/IOPMLib.h`).
 
+## The C library and kernel headers of 10.6
+
+The 10.6 sysroot gets the C library, kernel and Mach headers of Mac OS X
+10.6. `install-headers.py` installs them into `include-10.6/`, and
+`build-sysroot.sh` copies this folder over `include/` for 10.6. The
+folder has:
+
+- The headers of `headers/darwin-10.6.manifest`, from Libc-594.1.4,
+  xnu-1456.1.26, Libm-315, Libinfo-330 and launchd-328 (the versions of
+  Mac OS X 10.6.0), and `<dispatch/*.h>` from libdispatch-84.5. The
+  transform `xnu106` removes the kernel-only blocks, as the xnu build
+  does. The transform `libc106` removes the `//Begin-Libc` blocks and
+  the `UNIFDEF_` blocks, as the Libc build does for Mac OS X.
+- The MIG headers of `headers/mig-10.6.list`, from the `.defs` files
+  of xnu-1456.1.26 (with `mach/x86_64/task.h` and
+  `mach/x86_64/thread_act.h`).
+- Our own `Block.h`, `Availability.h` and `AvailabilityInternal.h`
+  (`headers/own-10.6/`). They have no Apple text.
+- The patches of `headers/patches-10.6/` (the RPC prototypes and the
+  `bool` type of `yp_prot.h`, as for 10.4 and 10.5).
+
+The headers of 10.4 and 10.5 that 10.6 does not change stay. With the
+10.6 headers, a deployment target of 10.6 uses the 64-bit inode
+(`$INODE64`) and UNIX 2003 symbol names, as on Mac OS X 10.6. Some
+headers of xnu-1456 do not compile alone (for example `sys/proc.h`),
+as in the 10.6 SDK.
+
 ## The 64-bit headers of 10.6
 
 Mac OS X 10.6 has x86_64 libraries for all frameworks. `build-sysroot.sh`
