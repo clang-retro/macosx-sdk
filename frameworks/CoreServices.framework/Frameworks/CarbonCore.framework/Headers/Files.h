@@ -739,6 +739,8 @@ typedef FSSpec *FSSpecPtr;
 
 typedef FSSpecPtr FSSpecArrayPtr;
 
+typedef const FSSpec *ConstFSSpecPtr;
+
 extern OSErr FSRead(SInt16 rn, SInt32 *count, void *buffp) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr FSWrite(SInt16 rn, SInt32 *count, const void *buffp) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;

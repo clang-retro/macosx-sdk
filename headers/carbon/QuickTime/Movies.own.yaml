@@ -5,13 +5,11 @@
 
 # -- Types -------------------------------------------------------------
 
-- typedef: {name: TimeValue64, type: SInt64}
 - typedef: {name: QTPropertyClass, type: OSType}
 - typedef: {name: QTPropertyID, type: OSType}
 - typedef: {name: QTPropertyValueType, type: OSType}
 - typedef: {name: QTPropertyValuePtr, type: void*}
 - typedef: {name: ConstQTPropertyValuePtr, type: const void*}
-- typedef: {name: QTVisualContextRef, type: struct OpaqueQTVisualContext*}
 - typedef: {name: QTAudioContextRef, type: struct OpaqueQTAudioContext*}
 - typedef: {name: MovieAudioExtractionRef, type: struct MovieAudioExtractionRefRecord*}
 - typedef: {name: QTRestrictionSet, type: struct QTRestrictionSetRecord*}
@@ -27,7 +25,6 @@
 - typedef: {name: QTBandwidthReference, type: struct QTBandwidthUsageRecord*}
 - typedef: {name: QTScheduledBandwidthReference, type: struct QTScheduledBandwidthUsageRecord*}
 - typedef: {name: QTParameterDialog, type: SInt32}
-- typedef: {name: MediaSampleFlags, type: UInt32}
 - typedef: {name: QTSampleDescriptionID, type: UInt32}
 - typedef: {name: QTMutableSampleTableRef, type: struct OpaqueQTSampleTable*}
 - typedef: {name: QTSampleTableRef, type: const struct OpaqueQTSampleTable*}
@@ -686,3 +683,28 @@
     - {name: kQTAudioPropertyID_Gain, value: "'gain'"}
     - {name: kQTAudioPropertyID_Mute, value: "'mute'"}
     - {name: kQTAudioPropertyID_Balance, value: "'bala'"}
+
+# -- Visual contexts (QuickTime 7) -------------------------------------
+
+- callback: "void QTVisualContextImageAvailableCallback(QTVisualContextRef visualContext, const CVTimeStamp *timeStamp, void *refCon)"
+- variable: "const CFStringRef kQTVisualContextTypeKey"
+- variable: "const CFStringRef kQTVisualContextType_PixelBuffer"
+- variable: "const CFStringRef kQTVisualContextType_OpenGLTexture"
+- variable: "const CFStringRef kQTVisualContextTargetDimensionsKey"
+- variable: "const CFStringRef kQTVisualContextTargetDimensions_WidthKey"
+- variable: "const CFStringRef kQTVisualContextTargetDimensions_HeightKey"
+- variable: "const CFStringRef kQTVisualContextWorkingColorSpaceKey"
+- variable: "const CFStringRef kQTVisualContextOutputColorSpaceKey"
+- variable: "const CFStringRef kQTVisualContextExpectedReadAheadKey"
+- variable: "const CFStringRef kQTVisualContextPixelBufferAttributesKey"
+- proto: "CFTypeID QTVisualContextGetTypeID(void)"
+- proto: "QTVisualContextRef QTVisualContextRetain(QTVisualContextRef visualContext)"
+- proto: "void QTVisualContextRelease(QTVisualContextRef visualContext)"
+- proto: "OSStatus QTVisualContextSetAttribute(QTVisualContextRef visualContext, CFStringRef attributeKey, CFTypeRef attributeValue)"
+- proto: "OSStatus QTVisualContextGetAttribute(QTVisualContextRef visualContext, CFStringRef attributeKey, CFTypeRef *attributeValueOut)"
+- proto: "OSStatus QTVisualContextSetImageAvailableCallback(QTVisualContextRef visualContext, QTVisualContextImageAvailableCallback imageAvailableCallback, void *refCon)"
+- proto: "Boolean QTVisualContextIsNewImageAvailable(QTVisualContextRef visualContext, const CVTimeStamp *timeStamp)"
+- proto: "OSStatus QTVisualContextCopyImageForTime(QTVisualContextRef visualContext, CFAllocatorRef allocator, const CVTimeStamp *timeStamp, CVImageBufferRef *newImage)"
+- proto: "void QTVisualContextTask(QTVisualContextRef visualContext)"
+- proto: "OSStatus QTPixelBufferContextCreate(CFAllocatorRef allocator, CFDictionaryRef attributes, QTVisualContextRef *newPixelBufferContext)"
+- proto: "OSStatus QTOpenGLTextureContextCreate(CFAllocatorRef allocator, CGLContextObj cglContext, CGLPixelFormatObj cglPixelFormat, CFDictionaryRef attributes, QTVisualContextRef *newTextureContext)"

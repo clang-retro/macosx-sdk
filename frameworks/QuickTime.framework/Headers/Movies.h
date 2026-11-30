@@ -44,8 +44,6 @@ typedef struct TextDescription TextDescription;
 typedef struct CallBackRecord CallBackRecord;
 typedef struct QTCallBackHeader QTCallBackHeader;
 
-typedef SInt64 TimeValue64;
-
 typedef OSType QTPropertyClass;
 
 typedef OSType QTPropertyID;
@@ -55,8 +53,6 @@ typedef OSType QTPropertyValueType;
 typedef void *QTPropertyValuePtr;
 
 typedef const void *ConstQTPropertyValuePtr;
-
-typedef struct OpaqueQTVisualContext *QTVisualContextRef;
 
 typedef struct OpaqueQTAudioContext *QTAudioContextRef;
 
@@ -87,8 +83,6 @@ typedef struct QTBandwidthUsageRecord *QTBandwidthReference;
 typedef struct QTScheduledBandwidthUsageRecord *QTScheduledBandwidthReference;
 
 typedef SInt32 QTParameterDialog;
-
-typedef UInt32 MediaSampleFlags;
 
 typedef UInt32 QTSampleDescriptionID;
 
@@ -1235,6 +1229,50 @@ enum {
     kQTAudioPropertyID_Mute = 'mute',
     kQTAudioPropertyID_Balance = 'bala',
 };
+
+typedef void (*QTVisualContextImageAvailableCallback)(QTVisualContextRef visualContext, const CVTimeStamp *timeStamp, void *refCon);
+
+extern const CFStringRef kQTVisualContextTypeKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kQTVisualContextType_PixelBuffer AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kQTVisualContextType_OpenGLTexture AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kQTVisualContextTargetDimensionsKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kQTVisualContextTargetDimensions_WidthKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kQTVisualContextTargetDimensions_HeightKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kQTVisualContextWorkingColorSpaceKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kQTVisualContextOutputColorSpaceKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kQTVisualContextExpectedReadAheadKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kQTVisualContextPixelBufferAttributesKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFTypeID QTVisualContextGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern QTVisualContextRef QTVisualContextRetain(QTVisualContextRef visualContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void QTVisualContextRelease(QTVisualContextRef visualContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTVisualContextSetAttribute(QTVisualContextRef visualContext, CFStringRef attributeKey, CFTypeRef attributeValue) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTVisualContextGetAttribute(QTVisualContextRef visualContext, CFStringRef attributeKey, CFTypeRef *attributeValueOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTVisualContextSetImageAvailableCallback(QTVisualContextRef visualContext, QTVisualContextImageAvailableCallback imageAvailableCallback, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Boolean QTVisualContextIsNewImageAvailable(QTVisualContextRef visualContext, const CVTimeStamp *timeStamp) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTVisualContextCopyImageForTime(QTVisualContextRef visualContext, CFAllocatorRef allocator, const CVTimeStamp *timeStamp, CVImageBufferRef *newImage) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void QTVisualContextTask(QTVisualContextRef visualContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTPixelBufferContextCreate(CFAllocatorRef allocator, CFDictionaryRef attributes, QTVisualContextRef *newPixelBufferContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTOpenGLTextureContextCreate(CFAllocatorRef allocator, CGLContextObj cglContext, CGLPixelFormatObj cglPixelFormat, CFDictionaryRef attributes, QTVisualContextRef *newTextureContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 extern OSErr EnterMovies(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 

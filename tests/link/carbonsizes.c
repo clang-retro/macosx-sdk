@@ -512,6 +512,11 @@ CHECK(QTErrorReplacementRecord, 8);
 #endif
 #ifdef __QUICKTIMECOMPONENTS__
 CHECK(VDGammaRecord, 4);
+CHECK(TimeCodeTime, 4);
+CHECK(TimeCodeCounter, 4);
+CHECK(TimeCodeRecord, 4);
+CHECK(TimeCodeDef, 14);
+CHECK(TCTextOptions, 20);
 #endif
 #ifdef __URLACCESS__
 CHECK(URLCallbackInfo, 20);

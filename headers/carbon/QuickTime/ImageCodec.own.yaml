@@ -1,0 +1,24 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# The image codec definitions of QuickTime 3 to 7 that the import does
+# not give. Written for clang-retro from the published QuickTime API
+# reference.
+
+- typedef: {name: ImageTranscoderComponent, type: ComponentInstance}
+
+# The compressor side of the compression sessions (QuickTime 7).
+- proto: "OSStatus ICMCompressorSessionDropFrame(ICMCompressorSessionRef session, ICMCompressorSourceFrameRef sourceFrame)"
+- proto: "OSStatus ICMCompressorSessionEmitEncodedFrame(ICMCompressorSessionRef session, ICMMutableEncodedFrameRef encodedFrame, long numberOfSourceFrames, ICMCompressorSourceFrameRef sourceFrames[])"
+- proto: "CFTypeID ICMCompressorSourceFrameGetTypeID(void)"
+- proto: "ICMCompressorSourceFrameRef ICMCompressorSourceFrameRetain(ICMCompressorSourceFrameRef sourceFrame)"
+- proto: "void ICMCompressorSourceFrameRelease(ICMCompressorSourceFrameRef sourceFrame)"
+- proto: "CVPixelBufferRef ICMCompressorSourceFrameGetPixelBuffer(ICMCompressorSourceFrameRef sourceFrame)"
+- proto: "long ICMCompressorSourceFrameGetDisplayNumber(ICMCompressorSourceFrameRef sourceFrame)"
+- proto: "OSStatus ICMCompressorSourceFrameGetDisplayTimeStampAndDuration(ICMCompressorSourceFrameRef sourceFrame, TimeValue64 *displayTimeStampOut, TimeValue64 *displayDurationOut, TimeScale *timeScaleOut, ICMValidTimeFlags *validTimeFlagsOut)"
+- proto: "ICMCompressionFrameOptionsRef ICMCompressorSourceFrameGetFrameOptions(ICMCompressorSourceFrameRef sourceFrame)"
+- proto: "OSStatus ICMCompressorSourceFrameDetachPixelBuffer(ICMCompressorSourceFrameRef sourceFrame)"
+
+# Image transcoder components.
+- proto: "ComponentResult ImageTranscoderBeginSequence(ImageTranscoderComponent itc, ImageDescriptionHandle srcDesc, ImageDescriptionHandle *dstDesc, void *data, long dataSize)"
+- proto: "ComponentResult ImageTranscoderConvert(ImageTranscoderComponent itc, void *srcData, long srcDataSize, void **dstData, long *dstDataSize)"
+- proto: "ComponentResult ImageTranscoderDisposeData(ImageTranscoderComponent itc, void *dstData)"
+- proto: "ComponentResult ImageTranscoderEndSequence(ImageTranscoderComponent itc)"

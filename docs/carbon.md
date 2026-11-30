@@ -55,6 +55,7 @@ The files that we write can also use these short forms:
 | `callback: "void XProcPtr(Handle h)"` | A callback type. |
 | `variable: "const CFStringRef kName"` | An exported variable. |
 | `include: "CoreFoundation/CFString.h"` | An include that the header needs. |
+| `include: {file: F, else: [LINES]}` | An include of a header that some releases do not have. The header writes the C LINES when the release does not have F. |
 
 ## How the headers are made
 

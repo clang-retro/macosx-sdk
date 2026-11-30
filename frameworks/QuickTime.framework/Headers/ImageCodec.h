@@ -26,6 +26,36 @@ typedef struct CodecCapabilities CodecCapabilities;
 typedef struct CodecCompressParams CodecCompressParams;
 typedef struct CodecDecompressParams CodecDecompressParams;
 
+typedef ComponentInstance ImageTranscoderComponent;
+
+extern OSStatus ICMCompressorSessionDropFrame(ICMCompressorSessionRef session, ICMCompressorSourceFrameRef sourceFrame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressorSessionEmitEncodedFrame(ICMCompressorSessionRef session, ICMMutableEncodedFrameRef encodedFrame, long numberOfSourceFrames, ICMCompressorSourceFrameRef sourceFrames[]) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFTypeID ICMCompressorSourceFrameGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMCompressorSourceFrameRef ICMCompressorSourceFrameRetain(ICMCompressorSourceFrameRef sourceFrame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void ICMCompressorSourceFrameRelease(ICMCompressorSourceFrameRef sourceFrame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CVPixelBufferRef ICMCompressorSourceFrameGetPixelBuffer(ICMCompressorSourceFrameRef sourceFrame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern long ICMCompressorSourceFrameGetDisplayNumber(ICMCompressorSourceFrameRef sourceFrame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressorSourceFrameGetDisplayTimeStampAndDuration(ICMCompressorSourceFrameRef sourceFrame, TimeValue64 *displayTimeStampOut, TimeValue64 *displayDurationOut, TimeScale *timeScaleOut, ICMValidTimeFlags *validTimeFlagsOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ICMCompressionFrameOptionsRef ICMCompressorSourceFrameGetFrameOptions(ICMCompressorSourceFrameRef sourceFrame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus ICMCompressorSourceFrameDetachPixelBuffer(ICMCompressorSourceFrameRef sourceFrame) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult ImageTranscoderBeginSequence(ImageTranscoderComponent itc, ImageDescriptionHandle srcDesc, ImageDescriptionHandle *dstDesc, void *data, long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult ImageTranscoderConvert(ImageTranscoderComponent itc, void *srcData, long srcDataSize, void **dstData, long *dstDataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult ImageTranscoderDisposeData(ImageTranscoderComponent itc, void *dstData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult ImageTranscoderEndSequence(ImageTranscoderComponent itc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 struct CodecCapabilities {
     SInt32 flags;
     SInt16 wantedPixelSize;

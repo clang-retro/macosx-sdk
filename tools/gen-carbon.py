@@ -244,6 +244,9 @@ def normalize(item):
       callback: "void XProcPtr(Handle h)"        a callback and its UPP type
       variable: "const CFStringRef kName"        an exported variable
       include: "CoreFoundation/CFString.h"       a header that this one needs
+
+    The long form of an include is {file: F, else: [LINES]}: the header
+    includes F only if a release has it, and writes the C LINES if not.
     """
     kind, v = next(iter(item.items()))
     if kind == "proto":
@@ -254,7 +257,7 @@ def normalize(item):
         m = re.match(r"^(.*?)(\w+)$", v.strip())
         return "variable", {"name": m.group(2), "type": m.group(1).strip()}
     if kind == "include":
-        return "include", {"file": v}
+        return "include", v if isinstance(v, dict) else {"file": v}
     return kind, v
 
 
@@ -510,7 +513,10 @@ class Generator:
                 else:
                     out += ["#else", "#include <CoreServices/CoreServices.h>", "#endif"]
         for kind, v in h.items:
-            if kind == "include":
+            if kind == "include" and "else" in v:
+                out += ["#if !defined(__has_include) || __has_include(<%s>)" % v["file"],
+                        "#include <%s>" % v["file"], "#else"] + v["else"] + ["#endif"]
+            elif kind == "include":
                 out.append("#include <%s>" % v["file"])
         out += ["", "#ifdef __cplusplus", 'extern "C" {', "#endif", "",
                 "#pragma options align=mac68k", ""]

@@ -639,6 +639,9 @@
 - typedef:
     name: FSSpecArrayPtr
     type: FSSpecPtr
+- typedef:
+    name: ConstFSSpecPtr
+    type: const FSSpec*
 - function:
     name: FSRead
     return: OSErr
