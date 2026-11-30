@@ -1,0 +1,178 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# The QuickTime VR Manager. Written for clang-retro from the published
+# QuickTime VR API reference.
+
+- typedef: {name: QTVRInstance, type: struct OpaqueQTVRInstance*}
+- typedef: {name: QTVRAngularUnits, type: UInt32}
+- typedef: {name: QTVRNudgeControl, type: UInt32}
+- typedef: {name: QTVRImagingMode, type: UInt32}
+- typedef: {name: QTVRProcSelector, type: UInt32}
+- typedef: {name: QTVRViewStateType, type: UInt32}
+- typedef: {name: QTVRObjectAnimationSetting, type: UInt32}
+- typedef: {name: QTVRControlSetting, type: UInt32}
+
+# The angular units.
+- enum:
+    values:
+    - {name: kQTVRDegrees, value: "0"}
+    - {name: kQTVRRadians, value: "1"}
+# The directions of a nudge.
+- enum:
+    values:
+    - {name: kQTVRRight, value: "0"}
+    - {name: kQTVRUpRight, value: "45"}
+    - {name: kQTVRUp, value: "90"}
+    - {name: kQTVRUpLeft, value: "135"}
+    - {name: kQTVRLeft, value: "180"}
+    - {name: kQTVRDownLeft, value: "225"}
+    - {name: kQTVRDown, value: "270"}
+    - {name: kQTVRDownRight, value: "315"}
+# The imaging modes.
+- enum:
+    values:
+    - {name: kQTVRCurrentMode, value: "0"}
+    - {name: kQTVRStatic, value: "1"}
+    - {name: kQTVRMotion, value: "2"}
+    - {name: kQTVRAllModes, value: "100"}
+# The node types.
+- enum:
+    values:
+    - {name: kQTVRPanoramaType, value: "'pano'"}
+    - {name: kQTVRObjectType, value: "'obje'"}
+
+- struct:
+    name: QTVRFloatPoint
+    members:
+    - {name: x, type: float}
+    - {name: y, type: float}
+    size: 8
+- struct:
+    name: QTVRCursorRecord
+    members:
+    - {name: theType, type: UInt16}
+    - {name: rsrcID, type: SInt16}
+    - {name: handle, type: Handle}
+    size: 8
+- struct:
+    name: QTVRAreaOfInterest
+    members:
+    - {name: panAngle, type: float}
+    - {name: tiltAngle, type: float}
+    - {name: width, type: float}
+    - {name: height, type: float}
+    - {name: flags, type: UInt32}
+    size: 20
+- struct:
+    name: QTVRInterceptRecord
+    members:
+    - {name: reserved1, type: SInt32}
+    - {name: selector, type: SInt32}
+    - {name: reserved2, type: SInt32}
+    - {name: reserved3, type: SInt32}
+    - {name: paramCount, type: SInt32}
+    - {name: parameter, type: "void*[6]"}
+    size: 44
+- typedef: {name: QTVRInterceptPtr, type: QTVRInterceptRecord*}
+
+- callback: "void QTVRInterceptProcPtr(QTVRInstance qtvr, QTVRInterceptPtr qtvrMsg, SInt32 refCon, Boolean *cancel)"
+- callback: "OSErr QTVRLeavingNodeProcPtr(QTVRInstance qtvr, UInt32 fromNodeID, UInt32 toNodeID, Boolean *cancel, SInt32 refCon)"
+- callback: "OSErr QTVREnteringNodeProcPtr(QTVRInstance qtvr, UInt32 nodeID, SInt32 refCon)"
+- callback: "OSErr QTVRMouseOverHotSpotProcPtr(QTVRInstance qtvr, UInt32 hotSpotID, UInt32 flags, SInt32 refCon)"
+- callback: "OSErr QTVRImagingCompleteProcPtr(QTVRInstance qtvr, SInt32 refCon)"
+- callback: "OSErr QTVRBackBufferImagingProcPtr(QTVRInstance qtvr, Rect *drawRect, UInt16 areaIndex, UInt32 flagsIn, UInt32 *flagsOut, SInt32 refCon)"
+
+- proto: "Track QTVRGetQTVRTrack(Movie theMovie, SInt32 index)"
+- proto: "OSErr QTVRGetQTVRInstance(QTVRInstance *qtvr, Track qtvrTrack, MovieController mc)"
+- proto: "OSErr QTVRSetAngularUnits(QTVRInstance qtvr, QTVRAngularUnits units)"
+- proto: "QTVRAngularUnits QTVRGetAngularUnits(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetPanAngle(QTVRInstance qtvr, float panAngle)"
+- proto: "float QTVRGetPanAngle(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetTiltAngle(QTVRInstance qtvr, float tiltAngle)"
+- proto: "float QTVRGetTiltAngle(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetFieldOfView(QTVRInstance qtvr, float fieldOfView)"
+- proto: "float QTVRGetFieldOfView(QTVRInstance qtvr)"
+- proto: "OSErr QTVRShowDefaultView(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetViewCenter(QTVRInstance qtvr, const QTVRFloatPoint *viewCenter)"
+- proto: "OSErr QTVRGetViewCenter(QTVRInstance qtvr, QTVRFloatPoint *viewCenter)"
+- proto: "OSErr QTVRNudge(QTVRInstance qtvr, QTVRNudgeControl direction)"
+- proto: "OSErr QTVRInteractionNudge(QTVRInstance qtvr, QTVRNudgeControl direction)"
+- proto: "OSErr QTVRGetVRWorld(QTVRInstance qtvr, QTAtomContainer *VRWorld)"
+- proto: "OSErr QTVRGetNodeInfo(QTVRInstance qtvr, UInt32 nodeID, QTAtomContainer *nodeInfo)"
+- proto: "OSErr QTVRGoToNodeID(QTVRInstance qtvr, UInt32 nodeID)"
+- proto: "UInt32 QTVRGetCurrentNodeID(QTVRInstance qtvr)"
+- proto: "OSType QTVRGetNodeType(QTVRInstance qtvr, UInt32 nodeID)"
+- proto: "OSErr QTVRPtToHotSpotID(QTVRInstance qtvr, Point pt, UInt32 *hotSpotID)"
+- proto: "OSErr QTVRGetHotSpotType(QTVRInstance qtvr, UInt32 hotSpotID, OSType *hotSpotType)"
+- proto: "OSErr QTVRTriggerHotSpot(QTVRInstance qtvr, UInt32 hotSpotID, QTAtomContainer nodeInfo, QTAtom selectedAtom)"
+- proto: "OSErr QTVRSetMouseOverHotSpotProc(QTVRInstance qtvr, QTVRMouseOverHotSpotUPP mouseOverHotSpotProc, SInt32 refCon, UInt32 flags)"
+- proto: "OSErr QTVREnableHotSpot(QTVRInstance qtvr, UInt32 enableFlag, UInt32 hotSpotValue, Boolean enable)"
+- proto: "UInt32 QTVRGetVisibleHotSpots(QTVRInstance qtvr, Handle hotSpots)"
+- proto: "OSErr QTVRGetHotSpotRegion(QTVRInstance qtvr, UInt32 hotSpotID, RgnHandle hotSpotRegion)"
+- proto: "OSErr QTVRSetMouseOverTracking(QTVRInstance qtvr, Boolean enable)"
+- proto: "Boolean QTVRGetMouseOverTracking(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetMouseDownTracking(QTVRInstance qtvr, Boolean enable)"
+- proto: "Boolean QTVRGetMouseDownTracking(QTVRInstance qtvr)"
+- proto: "OSErr QTVRMouseEnter(QTVRInstance qtvr, Point pt, UInt32 *hotSpotID, WindowRef w)"
+- proto: "OSErr QTVRMouseWithin(QTVRInstance qtvr, Point pt, UInt32 *hotSpotID, WindowRef w)"
+- proto: "OSErr QTVRMouseLeave(QTVRInstance qtvr, Point pt, WindowRef w)"
+- proto: "OSErr QTVRMouseDown(QTVRInstance qtvr, Point pt, UInt32 when, UInt16 modifiers, UInt32 *hotSpotID, WindowRef w)"
+- proto: "OSErr QTVRMouseStillDown(QTVRInstance qtvr, Point pt, UInt32 *hotSpotID, WindowRef w)"
+- proto: "OSErr QTVRMouseUp(QTVRInstance qtvr, Point pt, UInt32 *hotSpotID, WindowRef w)"
+- proto: "OSErr QTVRMouseStillDownExtended(QTVRInstance qtvr, Point pt, UInt32 *hotSpotID, WindowRef w, UInt32 when, UInt16 modifiers)"
+- proto: "OSErr QTVRMouseUpExtended(QTVRInstance qtvr, Point pt, UInt32 *hotSpotID, WindowRef w, UInt32 when, UInt16 modifiers)"
+- proto: "OSErr QTVRInstallInterceptProc(QTVRInstance qtvr, QTVRProcSelector selector, QTVRInterceptUPP interceptProc, SInt32 refCon, UInt32 flags)"
+- proto: "OSErr QTVRCallInterceptedProc(QTVRInstance qtvr, QTVRInterceptRecord *qtvrMsg)"
+- proto: "OSErr QTVRSetLeavingNodeProc(QTVRInstance qtvr, QTVRLeavingNodeUPP leavingNodeProc, SInt32 refCon, UInt32 flags)"
+- proto: "OSErr QTVRSetEnteringNodeProc(QTVRInstance qtvr, QTVREnteringNodeUPP enteringNodeProc, SInt32 refCon, UInt32 flags)"
+- proto: "OSErr QTVRReplaceCursor(QTVRInstance qtvr, QTVRCursorRecord *cursRecord)"
+- proto: "OSErr QTVRGetViewingLimits(QTVRInstance qtvr, UInt16 kind, float *hMin, float *hMax, float *vMin, float *vMax, float *fMin, float *fMax)"
+- proto: "UInt32 QTVRGetConstraintStatus(QTVRInstance qtvr)"
+- proto: "OSErr QTVRGetConstraints(QTVRInstance qtvr, UInt16 kind, float *minValue, float *maxValue)"
+- proto: "OSErr QTVRSetConstraints(QTVRInstance qtvr, UInt16 kind, float minValue, float maxValue)"
+- proto: "OSErr QTVRGetAvailableResolutions(QTVRInstance qtvr, UInt16 *resolutionsMask)"
+- proto: "OSErr QTVRGetBackBufferMemInfo(QTVRInstance qtvr, UInt32 geometry, UInt16 resolution, UInt32 cachePixelFormat, SInt32 *minCacheBytes, SInt32 *suggestedCacheBytes, SInt32 *fullCacheBytes)"
+- proto: "OSErr QTVRGetBackBufferSettings(QTVRInstance qtvr, UInt32 *geometry, UInt16 *resolution, UInt32 *cachePixelFormat, SInt16 *cacheSize)"
+- proto: "OSErr QTVRSetBackBufferPrefs(QTVRInstance qtvr, UInt32 geometry, UInt16 resolution, UInt32 cachePixelFormat, SInt16 cacheSize)"
+- proto: "OSErr QTVRSetPrescreenImagingCompleteProc(QTVRInstance qtvr, QTVRImagingCompleteUPP imagingCompleteProc, SInt32 refCon, UInt32 flags)"
+- proto: "OSErr QTVRSetBackBufferImagingProc(QTVRInstance qtvr, QTVRBackBufferImagingUPP backBufferImagingProc, UInt16 numAreas, QTVRAreaOfInterest areasOfInterest[], SInt32 refCon)"
+- proto: "OSErr QTVRRefreshBackBuffer(QTVRInstance qtvr, UInt32 flags)"
+- proto: "OSErr QTVRCoordToAngles(QTVRInstance qtvr, QTVRFloatPoint *coord, float *panAngle, float *tiltAngle)"
+- proto: "OSErr QTVRAnglesToCoord(QTVRInstance qtvr, float panAngle, float tiltAngle, QTVRFloatPoint *coord)"
+- proto: "OSErr QTVRPtToAngles(QTVRInstance qtvr, Point pt, float *panAngle, float *tiltAngle)"
+- proto: "short QTVRPanToColumn(QTVRInstance qtvr, float panAngle)"
+- proto: "float QTVRColumnToPan(QTVRInstance qtvr, short column)"
+- proto: "short QTVRTiltToRow(QTVRInstance qtvr, float tiltAngle)"
+- proto: "float QTVRRowToTilt(QTVRInstance qtvr, short row)"
+- proto: "OSErr QTVRWrapAndConstrain(QTVRInstance qtvr, short kind, float value, float *result)"
+- proto: "OSErr QTVRSetTransitionProperty(QTVRInstance qtvr, UInt32 transitionType, UInt32 transitionProperty, SInt32 transitionValue)"
+- proto: "OSErr QTVREnableTransition(QTVRInstance qtvr, UInt32 transitionType, Boolean enable)"
+- proto: "OSErr QTVRUpdate(QTVRInstance qtvr, QTVRImagingMode imagingMode)"
+- proto: "OSErr QTVRBeginUpdateStream(QTVRInstance qtvr, QTVRImagingMode imagingMode)"
+- proto: "OSErr QTVREndUpdateStream(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetImagingProperty(QTVRInstance qtvr, QTVRImagingMode imagingMode, UInt32 imagingProperty, SInt32 propertyValue)"
+- proto: "OSErr QTVRGetImagingProperty(QTVRInstance qtvr, QTVRImagingMode imagingMode, UInt32 imagingProperty, SInt32 *propertyValue)"
+- proto: "OSErr QTVRSetInteractionProperty(QTVRInstance qtvr, UInt32 property, void *value)"
+- proto: "OSErr QTVRGetInteractionProperty(QTVRInstance qtvr, UInt32 property, void *value)"
+- proto: "OSErr QTVRSetVisible(QTVRInstance qtvr, Boolean visible)"
+- proto: "Boolean QTVRGetVisible(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetFrameRate(QTVRInstance qtvr, float rate)"
+- proto: "float QTVRGetFrameRate(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetViewRate(QTVRInstance qtvr, float rate)"
+- proto: "float QTVRGetViewRate(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetViewCurrentTime(QTVRInstance qtvr, TimeValue time)"
+- proto: "TimeValue QTVRGetViewCurrentTime(QTVRInstance qtvr)"
+- proto: "TimeValue QTVRGetCurrentViewDuration(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetViewState(QTVRInstance qtvr, QTVRViewStateType viewStateType, UInt16 state)"
+- proto: "OSErr QTVRGetViewState(QTVRInstance qtvr, QTVRViewStateType viewStateType, UInt16 *state)"
+- proto: "UInt16 QTVRGetViewStateCount(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetAnimationSetting(QTVRInstance qtvr, QTVRObjectAnimationSetting setting, Boolean enable)"
+- proto: "OSErr QTVRGetAnimationSetting(QTVRInstance qtvr, QTVRObjectAnimationSetting setting, Boolean *enable)"
+- proto: "OSErr QTVRSetControlSetting(QTVRInstance qtvr, QTVRControlSetting setting, Boolean enable)"
+- proto: "OSErr QTVRGetControlSetting(QTVRInstance qtvr, QTVRControlSetting setting, Boolean *enable)"
+- proto: "OSErr QTVREnableFrameAnimation(QTVRInstance qtvr, Boolean enable)"
+- proto: "Boolean QTVRGetFrameAnimation(QTVRInstance qtvr)"
+- proto: "OSErr QTVREnableViewAnimation(QTVRInstance qtvr, Boolean enable)"
+- proto: "Boolean QTVRGetViewAnimation(QTVRInstance qtvr)"
+- proto: "UInt32 QTVRGetCurrentMouseMode(QTVRInstance qtvr)"
+- proto: "OSErr QTVRSetViewParameter(QTVRInstance qtvr, UInt32 viewParameter, void *value, UInt32 flagsIn)"
+- proto: "OSErr QTVRGetViewParameter(QTVRInstance qtvr, UInt32 viewParameter, void *value, UInt32 flagsIn, UInt32 *flagsOut)"

@@ -79,6 +79,12 @@ int main(void)
 #endif
 	(void)MCIsPlayerEvent(NULL, NULL);
 	(void)SGInitialize(NULL);
+	/* Take the address only: a QuickTime VR call needs a VR movie. */
+	{
+		volatile void *vr = (void *)&QTVRGetQTVRInstance;
+
+		(void)vr;
+	}
 	DisposeHandle((Handle)desc);
 	DisposeMovie(movie);
 	ExitMovies();

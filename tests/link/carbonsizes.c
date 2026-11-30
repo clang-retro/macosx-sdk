@@ -518,6 +518,12 @@ CHECK(TimeCodeRecord, 4);
 CHECK(TimeCodeDef, 14);
 CHECK(TCTextOptions, 20);
 #endif
+#ifdef __QUICKTIMEVR__
+CHECK(QTVRFloatPoint, 8);
+CHECK(QTVRCursorRecord, 8);
+CHECK(QTVRAreaOfInterest, 20);
+CHECK(QTVRInterceptRecord, 44);
+#endif
 #ifdef __URLACCESS__
 CHECK(URLCallbackInfo, 20);
 #endif
