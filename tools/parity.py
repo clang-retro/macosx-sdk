@@ -89,6 +89,7 @@ FLAGS = {
 }
 
 UMBRELLAS = {
+    "AppKit": ["AppKit.h", "psops.h"],
     "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h"],
     "GLUT": ["glut.h"],
     "AGL": ["agl.h", "aglRenderers.h"],

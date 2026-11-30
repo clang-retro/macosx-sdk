@@ -45,6 +45,7 @@ for release in "$@"; do
     build "$arch" "$release" carbonsizes "$here/link/carbonsizes.c" -framework Carbon
     build "$arch" "$release" carbonui "$here/link/carbonui.c" -framework Carbon \
       -framework CoreFoundation
+    build "$arch" "$release" psops "$here/link/psops.c" -framework AppKit
     build "$arch" "$release" veclib "$here/link/accelerate.c" -framework vecLib
     build "$arch" "$release" coremidi "$here/link/coremidi.c" -framework CoreMIDI -framework CoreFoundation
     build "$arch" "$release" coreaudio "$here/link/coreaudio.c" -framework CoreAudio
