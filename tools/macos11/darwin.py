@@ -1554,7 +1554,16 @@ int	utimensat(int, const char *, const struct timespec[2], int);
 __END_DECLS
 #endif
 """,
-    "unistd.h": r"""#if !defined(_ANSI_SOURCE)
+    "unistd.h": r"""#if !defined(_ANSI_SOURCE) && (!defined(_POSIX_C_SOURCE) || defined(_DARWIN_C_SOURCE))
+#ifndef _SC_NPROCESSORS_CONF
+#define	_SC_NPROCESSORS_CONF		57
+#define	_SC_NPROCESSORS_ONLN		58
+#endif
+#ifndef _SC_PHYS_PAGES
+#define	_SC_PHYS_PAGES			200
+#endif
+#endif
+#if !defined(_ANSI_SOURCE)
 __BEGIN_DECLS
 int	faccessat(int, const char *, int, int);
 int	fchownat(int, const char *, uid_t, gid_t, int);
@@ -1562,6 +1571,19 @@ int	linkat(int, const char *, int, const char *, int);
 ssize_t	readlinkat(int, const char *, char *, size_t);
 int	symlinkat(const char *, int, const char *);
 int	unlinkat(int, const char *, int);
+__END_DECLS
+#endif
+""",
+    "mach-o/getsect.h": r"""#ifndef KERNEL
+#include <stdint.h>
+__BEGIN_DECLS
+#ifndef __LP64__
+uint8_t *getsectiondata(const struct mach_header *, const char *, const char *, unsigned long *);
+uint8_t *getsegmentdata(const struct mach_header *, const char *, unsigned long *);
+#else
+uint8_t *getsectiondata(const struct mach_header_64 *, const char *, const char *, unsigned long *);
+uint8_t *getsegmentdata(const struct mach_header_64 *, const char *, unsigned long *);
+#endif
 __END_DECLS
 #endif
 """,

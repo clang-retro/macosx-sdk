@@ -28,6 +28,8 @@ _dyld_get_program_sdk_version
 _dyld_get_sdk_version
 _dyld_get_program_min_os_version
 _dyld_image_path_containing_address
+_getsectiondata
+_getsegmentdata
 _dlopen_preflight
 
 # Compiler support (libcompiler_rt)
