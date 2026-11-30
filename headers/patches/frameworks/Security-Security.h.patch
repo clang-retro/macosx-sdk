@@ -1,0 +1,19 @@
+--- a/Security.framework/Headers/Security.h
++++ b/Security.framework/Headers/Security.h
+@@ -69,3 +69,16 @@
+ 
+ #include <Security/CipherSuite.h>
+ #include <Security/SecureTransport.h>
++
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the headers
++ * that the Security.h of Mac OS X 10.5 also includes were added. They
++ * declare their names when MAC_OS_X_VERSION_MAX_ALLOWED is 1050 or more.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++#include <Security/SecTrustSettings.h>
++#include <Security/CMSDecoder.h>
++#include <Security/CMSEncoder.h>
++#include <Security/SecureDownload.h>
++#endif

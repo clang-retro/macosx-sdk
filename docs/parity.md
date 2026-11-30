@@ -201,6 +201,16 @@ Objective-C classes. These rules apply to all patterns:
 | libdtrace | `^ctf_` | C | The CTF type library (libctf) in libdtrace. Its headers are not installed (10.5). |
 | libdtrace | `Pstate`, `Pstatus`, `Pxlookup_by_addr`, `dtrace_setup`, `dtrace_sprintf` and 5 other names | C | Internal functions of libdtrace and of its libproc layer (`libproc.h`, `dt_impl.h`, `dt_ld.h`) (10.5). |
 | libxar | 70 names, such as `xar_file_new`, `xar_prop_serialize`, `xar_gzip_toheap_in`, `xar_1VersionString` | C | Internal functions of libxar (the headers of `xar/lib`, which are not installed) and the version variables that Xcode makes (10.5). |
+| Kerberos | 52 names that `krb5.h` and `krb.h` declare only when `KRB5_PRIVATE` or `KRB_PRIVATE` is set (`krb5_free_kdc_rep`, `krb5_send_tgs`, `krb5_set_config_files`, `decomp_ticket`) | C | The build of Kerberos sets these macros. Programs do not. |
+| Kerberos | `^(krb5int_\|gssint_\|spnego_gss_\|generic_gss_\|gss_krb5int_\|apple_gss_\|kg_\|asn1\|encode_krb5_\|decode_krb5_\|ccapi_\|cci_\|kipc_\|KLIPC\|com_err_thread_\|krb5_stdcc\|krb5_ser_\|krb5_rc_\|krb5_ktfile\|mit_\|pki[A-Z]\|pkinit_)`, `^krb5_os_` but not `krb5_os_localaddr`, `^krb5_gss_` but not `krb5_gss_register_acceptor_identity` and `krb5_gss_oid_array`, the internal `profile_...` names (`profile_add_node`, `profile_open_file`) | C | Internal layers of Kerberos for Macintosh (`k5-int.h` and the other headers of the build): krb5int, the GSS-API mechanisms (krb5, SPNEGO, mechglue), the ASN.1 encoder, the CCAPI server and IPC, the replay cache, the keytab file, the serializer, crypto, PKINIT and the profile parser. |
+| Kerberos | `^krb5_\w+_ops$` and about 60 other `krb5_...` names (`krb5_do_preauth`, `krb5_locate_kdc`, `krb5_max_dgram_size`, `krb5_free_sam_challenge`) | C | Internal functions, operation tables and variables of the krb5 library (`k5-int.h`). |
+| Kerberos | `^KP[A-Z]`, `^FSp_`, `^kDefault`, `^kKL`, `des_set_key` and 25 other names, `des_read_pw_string`, `krb524_init_ets`, `krb524_convert_creds_kdc` | C | Internals that the headers of the 10.4 SDK do not declare: KerberosPreferences, the FSSpec calls, the KerberosLogin defaults, the CCAPI glue and the DES and Kerberos 4 internals, and three old names that the headers use only in macros. |
+| PCSC | `^(SYS_\|DYN_\|DebugLog\|TP[A-Z]\|tp[_a-z]\|msc[A-Z]\|MSG[A-Z])`, `PCSCVersionNumber`, `PCSCVersionString`, `SCardUnload` and 7 other names | C | Internals of the PC/SC daemon and of the MUSCLE card layer (`sys_generic.h`, `dyn_generic.h`, `debuglog.h`, `tokenfactory.h`, the token parser) and the version symbols of the build. |
+| Security | 108 names of the `*Priv.h` headers of 10.4 (`SecKeychainLogin`, `SecCertificateFindByEmail`, `SSLInternalMasterSecret`, `SessionSetDistinguishedUser`), `^SecManifest`, `^SecCertificateRequest`, `checkpw`, `cssmErrorString` | C | Private interfaces of the libsecurity projects of 10.4. The names that the headers of 10.5 make public (`SecCopyErrorMessageString`, `SecTrustSetPolicies` and 7 others) are not in the pattern; they are declared for 10.5. |
+| Security | `^(SecCode\|SecStaticCode\|SecRequirement\|SecHost\|kSecCode\|kSecCFError\|kSecGuestAttribute)`, `SecGetRootCode`, `^SecItem(Add\|CopyMatching\|...)$` | C | Code signing and SecItem. Mac OS X 10.5 exports them, but their headers are public only from 10.6. |
+| Security | `CMSDecoderGetCmsMessage` and 5 other `CMS...` names, 4 `SecTrustSettings...` names, the keychain item extended attributes, `SecKeychainSetBatchMode` and other names (32 names in all) | C | Private interfaces of 10.5 (`CMSPrivate.h`, `SecTrustSettingsPriv.h`, `SecKeychainItemExtendedAttributes.h` and the other `*Priv.h` headers). |
+| SecurityFoundation | all names; all classes except `SFAuthorization` | C, class | The FileVault, certificate authority and certificate assistant layers. The public interface is `SFAuthorization.h`. |
+| SecurityInterface | all classes except the 8 classes of the headers (`SFAuthorizationView`, `SFCertificatePanel`, `SFCertificateTrustPanel`, `SFCertificateView`, `SFChooseIdentityPanel`, `SFKeychainSavePanel`, `SFKeychainSettingsPanel`, `SFAuthorizationPluginView`) | class | Parts of the public views and panels: the lock button, the password assistant, the certificate data and the token plug-in support. |
 
 `libtcl8` (`/usr/lib/libtcl8.3.dylib`, Mac OS X 10.0 to 10.4) is Tcl
 8.3. It is not the same library as Tcl.framework (Tcl 8.4), but its
@@ -230,7 +240,7 @@ private groups.
 | Carbon | 376 | `MChannel...` 7, `ICASharedMemory...` 4, `SetKeyboardEventKey...` 3, `HITheme...` text functions | `HIThemeGetTextColorForThemeBrush`, `HIThemeSetTextStroke` and `HIThemeGetUIFontType` have no known prototype. |
 | CoreServices | 408 | `kCFStreamProperty...` 4, `OTSet...`/`OTInit...` 8, `CFHTTPConnection...` 4, `kWSAuth...` 3 | Mostly private CFNetwork and Open Transport names. |
 | libSystem | 408 | `xdr__lu_...` 31, private `notify...` 12, `malloc_zones` and other malloc globals 12, `CC_..._Transform` 3 | Probably all private (lookupd internals, `notify_private.h`, malloc debug globals). |
-| Security | 119 | `SecKeychain...` 41, `SecCertificate...` 21 | On 10.4 these are in the `*Priv.h` headers of libsecurity_keychain; the 10.5 public names are declared for 10.5. |
+| Security | 108 | `SecKeychain...` and `SecCertificate...` of the 10.4 `*Priv.h` headers | Private on 10.4; the names that 10.5 makes public are declared for 10.5. |
 | IOBluetooth | 181 | `IOBluetooth...` C functions, `OBEXFileTransferServices...` 32, `IOBluetooth...` classes 20 | The `IOBluetooth...` names and classes that are left are probably private. No public C header for `OBEXFileTransferServices...` is known; the Objective-C class is declared. |
 | QuartzCore | 114 | `kCIContext...` 13, `kCIFormat...` 13, `kCIKernel...` 11 | Probably private or public only after 10.5. `kCISamplerColorSpace` is possibly public. |
 | QTKit | 100 | `QTMovie...` 34, `QTObject...` 10, `QTTrack...` 7 | The public QTKit names are declared; the rest are not in the public headers. |
@@ -266,7 +276,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | IOKit | Darwin (IOKitUser, IOKit families) | Done |
 | DiskArbitration, SystemConfiguration | Darwin | Done |
 | Security | Darwin (libsecurity projects) | Done |
-| SecurityFoundation, SecurityInterface | Written | To do |
+| SecurityFoundation, SecurityInterface | Written | Done (10.3 to 10.5) |
 | CFNetwork | Darwin (CFNetwork-129) | Done |
 | DirectoryService | Darwin | Done |
 | LDAP, PCSC | Darwin | Done |
@@ -340,13 +350,13 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | IOBluetoothUI.framework | yes | 29 | 14 | 48% | 0 | 48% |
 | IOKit.framework | yes | 601 | 306 | 50% | 218 | 79% |
 | JavaEmbedding.framework | no | 26 | 0 | 0% | 0 | 0% |
-| Kerberos.framework | yes | 588 | 513 | 87% | 0 | 87% |
+| Kerberos.framework | yes | 588 | 549 | 93% | 39 | 100% |
 | LDAP.framework | yes | 217 | 217 | 100% | 0 | 100% |
 | Message.framework | yes | 406 | 6 | 1% | 400 | 100% |
 | OpenAL.framework | yes | 77 | 75 | 97% | 0 | 97% |
 | OpenGL.framework | yes | 1471 | 963 | 65% | 508 | 100% |
 | OSAKit.framework | yes | 111 | 14 | 12% | 97 | 100% |
-| PCSC.framework | yes | 149 | 60 | 40% | 0 | 40% |
+| PCSC.framework | yes | 149 | 60 | 40% | 89 | 100% |
 | PreferencePanes.framework | yes | 86 | 3 | 3% | 83 | 100% |
 | Python.framework | no | 909 | 0 | 0% | 0 | 0% |
 | QTKit.framework | yes | 355 | 169 | 47% | 86 | 62% |
@@ -355,9 +365,9 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QuickTime.framework | yes | 4457 | 2535 | 56% | 707 | 67% |
 | ScreenSaver.framework | yes | 31 | 3 | 9% | 0 | 9% |
 | Scripting.framework | no | 2 | 0 | 0% | 0 | 0% |
-| Security.framework | yes | 1073 | 954 | 88% | 0 | 88% |
-| SecurityFoundation.framework | no | 16 | 0 | 0% | 0 | 0% |
-| SecurityInterface.framework | no | 22 | 0 | 0% | 0 | 0% |
+| Security.framework | yes | 1073 | 954 | 88% | 108 | 98% |
+| SecurityFoundation.framework | yes | 16 | 1 | 6% | 15 | 100% |
+| SecurityInterface.framework | yes | 22 | 7 | 31% | 15 | 100% |
 | SyncServices.framework | yes | 440 | 32 | 7% | 408 | 100% |
 | SystemConfiguration.framework | yes | 486 | 400 | 82% | 83 | 99% |
 | Tcl.framework | yes | 970 | 501 | 51% | 441 | 94% |
@@ -396,5 +406,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 31998 | 57% | 17234 | 82% |
+| **All** | | 55919 | 32042 | 57% | 17500 | 83% |
 <!-- parity table end -->

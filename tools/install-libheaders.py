@@ -325,7 +325,7 @@ def openldap(src, sysroot, work, out):
     The config headers take the values that configure gives on Mac OS X:
     POSIX threads, no LDAPv2 referrals and no Kerberos IV bind (the
     defaults). The LDAP framework gets copies of ldap.h and lber.h, as the
-    Makefile of the project does.
+    Makefile of the project does, and of ldap_schema.h and ldap_utf8.h.
     """
     tree = os.path.join(src, "OpenLDAP-69.1.2", "OpenLDAP")
     inc = os.path.join(tree, "include")
@@ -348,7 +348,10 @@ def openldap(src, sysroot, work, out):
     n += install(inc, out, [(h, h) for h in ("lber.h", "ldap.h", "ldap_cdefs.h",
                                             "ldap_schema.h", "ldap_utf8.h", "slapi-plugin.h")])
     fw = os.path.join(out, os.pardir, "frameworks", "LDAP.framework", "Headers")
-    return n + install(inc, fw, [(h, h) for h in ("ldap.h", "lber.h")])
+    # The LDAP framework of Mac OS X 10.5 exports the schema and UTF-8
+    # functions, thus the framework also gets their headers.
+    return n + install(inc, fw, [(h, h) for h in ("ldap.h", "lber.h", "ldap_schema.h",
+                                                  "ldap_utf8.h")])
 
 
 # The character values of the error table names (com_err).
@@ -502,7 +505,21 @@ def kerberos(src, sysroot, work, out):
             os.makedirs(os.path.dirname(os.path.join(root, name)), exist_ok=True)
             with open(os.path.join(root, name), "w") as f:
                 f.write(text)
+    kerberos_patches(os.path.join(out, os.pardir, "frameworks"))
     return len(include) + len(framework)
+
+
+def kerberos_patches(fwroot):
+    """Apply the patches of headers/patches/kerberos to the frameworks in FWROOT.
+
+    The patches add the names of Kerberos for Macintosh 6.0 (Mac OS X
+    10.5) to the framework headers, in MAC_OS_X_VERSION_MAX_ALLOWED blocks.
+    """
+    pdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir,
+                        "headers", "patches", "kerberos")
+    for name in sorted(glob.glob(os.path.join(pdir, "*.patch"))):
+        subprocess.run(["patch", "-s", "-p1", "--no-backup-if-mismatch", "-d", fwroot,
+                        "-i", name], check=True)
 
 
 RECIPES = {

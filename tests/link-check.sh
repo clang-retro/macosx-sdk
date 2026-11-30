@@ -112,7 +112,9 @@ for release in "$@"; do
     esac
     case $release in
     10.0|10.1|10.2) ;;
-    *) build "$arch" "$release" dvdplayback "$here/link/dvdplayback.c" -framework DVDPlayback ;;
+    *) build "$arch" "$release" dvdplayback "$here/link/dvdplayback.c" -framework DVDPlayback
+       build "$arch" "$release" securityui "$here/link/securityui.m" -framework SecurityInterface \
+         -framework SecurityFoundation -framework AppKit -framework Foundation -lobjc ;;
     esac
     # Mac OS X 10.0 has no two-level namespace: the OpenGL framework does
     # not re-export libGL and libGLU, so the program links them itself.
@@ -155,6 +157,7 @@ for release in "$@"; do
         -framework Security -framework DirectoryService
       build "$arch" "$release" security "$here/link/security.c" -framework Security
       build "$arch" "$release" seccms "$here/link/seccms.c" -framework Security -framework CoreFoundation
+      build "$arch" "$release" secnew "$here/link/secnew.c" -framework Security -framework CoreFoundation
       build "$arch" "$release" libs "$here/link/libs.c" -I"$SYSROOTS/macosx$release/usr/include/libxml2" \
         -lz -lbz2 -liconv -lxml2 -lxslt -lexslt -lssl -lcrypto -lcurl -lncurses -lform -lmenu \
         -lpanel -ledit -lpcap -lpam -ltidy -liodbc -lcups -lbsm -lsqlite3 ;;

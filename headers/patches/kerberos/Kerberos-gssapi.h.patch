@@ -1,0 +1,24 @@
+--- a/Kerberos.framework/Headers/gssapi.h
++++ b/Kerberos.framework/Headers/gssapi.h
+@@ -820,6 +820,21 @@
+ 		 gss_name_t *		/* output_name */
+ 	);
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the function
++ * of the GSS-API version 2 C bindings (RFC 2744) that the Kerberos
++ * framework of Mac OS X 10.5 exports was added. It is visible when
++ * MAC_OS_X_VERSION_MAX_ALLOWED is 1050 or more.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++OM_uint32 KRB5_CALLCONV gss_inquire_mechs_for_name
++(OM_uint32 *,		/* minor_status */
++	    const gss_name_t,	/* input_name */
++	    gss_OID_set *	/* mech_types */
++	   );
++#endif
++
+ #if TARGET_OS_MAC
+ #  pragma options align=reset
+ #endif

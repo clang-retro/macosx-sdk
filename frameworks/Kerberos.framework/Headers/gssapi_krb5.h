@@ -75,6 +75,15 @@ GSS_DLLIMP extern const gss_OID_desc * const GSS_KRB5_NT_PRINCIPAL_NAME;
 
 extern const gss_OID_desc * const gss_mech_krb5;
 extern const gss_OID_desc * const gss_mech_krb5_old;
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the object
+ * identifier of the Kerberos mechanism with the wrong encoding that old
+ * Microsoft clients send (Mac OS X 10.5) was added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const gss_OID_desc * const gss_mech_krb5_wrong;
+#endif
 extern const gss_OID_set_desc * const gss_mech_set_krb5;
 extern const gss_OID_set_desc * const gss_mech_set_krb5_old;
 extern const gss_OID_set_desc * const gss_mech_set_krb5_both;
