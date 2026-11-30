@@ -290,6 +290,17 @@ extern Boolean IOBluetoothSDPServiceRecordHasServiceFromArray(IOBluetoothSDPServ
 extern IOReturn IOBluetoothAddServiceDict(CFDictionaryRef serviceDict, IOBluetoothSDPServiceRecordRef *outServiceRecord);
 extern IOReturn IOBluetoothRemoveServiceWithRecordHandle(BluetoothSDPServiceRecordHandle serviceRecordHandle);
 
+/* Get the object ID of the channel that started a launched service from
+   the arguments of main(). */
+extern IOBluetoothObjectID IOBluetoothGetObjectIDFromArguments(int argc, const char *argv[]);
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+/* Make a remote device available as an SCO (headset) audio device, and
+   remove it again. */
+extern IOReturn IOBluetoothAddSCOAudioDevice(IOBluetoothDeviceRef device, CFDictionaryRef configDict);
+extern IOReturn IOBluetoothRemoveSCOAudioDevice(IOBluetoothDeviceRef device);
+#endif
+
 /* SDP UUIDs. */
 extern IOBluetoothSDPUUIDRef IOBluetoothSDPUUIDCreateWithBytes(const void *bytes, UInt8 length);
 extern IOBluetoothSDPUUIDRef IOBluetoothSDPUUIDCreateWithData(CFDataRef data);

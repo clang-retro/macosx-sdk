@@ -44,6 +44,11 @@ for release in "$@"; do
     fw=${h#./}
     fw=${fw%/Headers}
     dest=$root/System/Library/Frameworks/$fw
+    # Core Text is public from 10.5. Mac OS X 10.4 has a private
+    # framework of the same name, and its SDK has no Core Text headers.
+    case $release:$fw in
+    10.[0-4]:*/CoreText.framework) continue ;;
+    esac
     # Some frameworks moved to another umbrella framework (AE and
     # LaunchServices moved from ApplicationServices to CoreServices in
     # 10.5). Their headers go where the release has the framework.

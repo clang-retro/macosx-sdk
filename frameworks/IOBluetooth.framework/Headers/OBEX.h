@@ -261,6 +261,28 @@ extern OBEXError OBEXAddImageDescriptorHeader(const void *inHeaderData, uint32_t
                                               CFMutableDictionaryRef dictRef);
 #endif
 
+/* Make a vCard (text/x-vcard) from the given fields. Each field is a
+   byte string and its length; give NULL and 0 for a field that is not
+   used. The caller releases the result. */
+extern CFDataRef OBEXCreateVCard(const void *inNameCharset, uint32_t inNameCharsetLength,
+	const void *inFirstName, uint32_t inFirstNameLength, const void *inLastName, uint32_t inLastNameLength,
+	const void *inFriendlyName, uint32_t inFriendlyNameLength, const void *inNameCharsetEncoded,
+	uint32_t inNameCharsetEncodedLength, const void *inHomePhone, uint32_t inHomePhoneLength,
+	const void *inWorkPhone, uint32_t inWorkPhoneLength, const void *inCellPhone, uint32_t inCellPhoneLength,
+	const void *inFaxPhone, uint32_t inFaxPhoneLength, const void *inEMailAddress, uint32_t inEMailAddressLength,
+	const void *inEMailAddressCharset, uint32_t inEMailAddressCharsetLength, const void *inOrganization,
+	uint32_t inOrganizationLength, const void *inOrganizationCharset, uint32_t inOrganizationCharsetLength,
+	const void *inTitle, uint32_t inTitleLength);
+
+/* Make a vEvent (text/x-vcalendar) from the given fields. Each field is
+   a string and its length; give NULL and 0 for a field that is not
+   used. The caller releases the result. */
+extern CFDataRef OBEXCreateVEvent(const char *inCharset, uint32_t inCharsetLength, const char *inEncoding,
+	uint32_t inEncodingLength, const char *inEventStartDate, uint32_t inEventStartDateLength,
+	const char *inEventEndDate, uint32_t inEventEndDateLength, const char *inAlarmDate, uint32_t inAlarmDateLength,
+	const char *inCategory, uint32_t inCategoryLength, const char *inSummary, uint32_t inSummaryLength,
+	const char *inLocation, uint32_t inLocationLength, const char *inXIRMCLUID, uint32_t inXIRMCLUIDLength);
+
 /* The events of an OBEX session. */
 typedef UInt32 OBEXSessionEventType;
 enum {

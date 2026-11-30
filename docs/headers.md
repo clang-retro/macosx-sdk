@@ -743,7 +743,8 @@ umbrella framework.
   has the font types, `ATSFont.h`, the layout types and the SFNT
   types. ColorSync has the profile, color world, conversion and
   device functions and the QuickDraw matching functions. PrintCore has
-  `PMCore.h`, `PMDefinitions.h` and the job ticket core (`PMTicket.h`).
+  `PMCore.h`, `PMDefinitions.h`, the job ticket core (`PMTicket.h`) and
+  the ticket templates (`PMTemplate.h`).
   QD also has the Display Manager list callbacks and the classic
   low-memory accessors. HIServices has the Process Manager, Icon
   Services, Internet Config (`InternetConfig.h`), the Pasteboard
@@ -756,8 +757,9 @@ umbrella framework.
 - CoreText (10.5 and later): fonts, font descriptors and collections,
   glyph info, attributed string keys, run delegates, paragraph styles,
   tabs, runs, lines, typesetters, frames and framesetters. Mac OS X 10.4
-  has a private framework of the same name, so the 10.4 sysroot has the
-  headers too. All of the functions are marked 10.5 and later, and
+  has a private framework of the same name, but `build-sysroot.sh` puts
+  the headers only in the 10.5 sysroot. All of the functions are marked
+  10.5 and later, and
   `ApplicationServices.h` includes `CoreText.h` only when
   `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more. These headers were
   written for this SDK.

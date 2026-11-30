@@ -46,6 +46,9 @@ int main(void)
 	(void)IOBluetoothOBEXSessionOpenTransportConnection;
 	(void)IOBluetoothGetDeviceSelectorController;
 	(void)IOBluetoothServiceBrowserControllerCreate;
+	(void)IOBluetoothGetObjectIDFromArguments;
+	(void)OBEXCreateVCard;
+	(void)OBEXCreateVEvent;
 
 	objDevice = [IOBluetoothDevice withAddress:&address];
 	(void)[objDevice getNameOrAddress];
@@ -64,6 +67,8 @@ int main(void)
 	(void)[OBEXFileTransferServices class];
 	(void)[IOBluetoothObjectPushUIController class];
 	(void)IOBluetoothCFStringFromDeviceAddress(&address);
+	(void)IOBluetoothAddSCOAudioDevice;
+	(void)IOBluetoothRemoveSCOAudioDevice;
 #endif
 	[pool release];
 	return 0;

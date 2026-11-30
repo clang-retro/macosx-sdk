@@ -71,6 +71,7 @@ CG_EXTERN CGDisplayErr CGGetDisplaysWithOpenGLDisplayMask(CGOpenGLDisplayMask ma
 CG_EXTERN CGDisplayErr CGGetActiveDisplayList(CGDisplayCount maxDisplays, CGDirectDisplayID *activeDspys, CGDisplayCount *dspyCnt);
 CG_EXTERN CGDisplayErr CGGetOnlineDisplayList(CGDisplayCount maxDisplays, CGDirectDisplayID *onlineDspys, CGDisplayCount *dspyCnt) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 CG_EXTERN CGOpenGLDisplayMask CGDisplayIDToOpenGLDisplayMask(CGDirectDisplayID display);
+CG_EXTERN CGDirectDisplayID CGOpenGLDisplayMaskToDisplayID(CGOpenGLDisplayMask mask) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 /* The size and the modes of a display. */
 CG_EXTERN CGRect CGDisplayBounds(CGDirectDisplayID display);
