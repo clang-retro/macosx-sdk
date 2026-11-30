@@ -879,6 +879,8 @@ Components.
 | `QuickTimeComponents.h` | Clock components, the sequence grabber, video digitizers, the standard compression dialog, movie import and export, and preview components. |
 | `MediaHandlers.h` | The media handler component interface. |
 | `ImageCodec.h` | The codec capabilities and the compress and decompress parameters. |
+| `QuickTimeMusic.h` | The QuickTime Music Architecture: music components, the note allocator, the tune player and QuickTime MIDI. |
+| `QuickTimeStreaming.h` | QuickTime Streaming: presentations, streams, stream buffers, sourcers, RTP media packetizers, packet builders and reassemblers. |
 | `QuickTimeVR.h` | The QuickTime VR Manager: panoramas, object movies, nodes, hot spots, views and the intercept procedures. |
 
 The headers include `CoreServices.h` and `ApplicationServices.h`. They
@@ -908,9 +910,16 @@ published QuickTime API reference.
   digitizers and the standard compression component.
 - `QuickTimeVR.h` has all of the QuickTime VR Manager. It comes from
   `QuickTimeVR.own.yaml` only.
+- `MediaHandlers.h` adds the media handler calls of QuickTime 3 to 7
+  and the wired action call.
+- `QuickTimeMusic.h` and `QuickTimeStreaming.h` come from
+  `QuickTimeMusic.own.yaml` and `QuickTimeStreaming.own.yaml` only.
+  The streaming parameter blocks (`QTSStreamBuffer`, `QTSMediaParams`
+  and the others) are incomplete types: a program can use pointers to
+  them, but not their fields.
 
-The headers do not yet have the media handler additions, music,
-streaming and the private interfaces. `XMLDoc` is an
+The headers do not yet have the stream handler internals, the
+Instrument and MusicExport calls and the private interfaces. `XMLDoc` is an
 opaque type: the headers do not give the fields of the parsed document.
 
 ## AvailabilityMacros

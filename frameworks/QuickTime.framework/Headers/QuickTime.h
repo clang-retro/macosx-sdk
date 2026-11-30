@@ -16,6 +16,8 @@
 #include <QuickTime/MediaHandlers.h>
 #include <QuickTime/Movies.h>
 #include <QuickTime/QuickTimeComponents.h>
+#include <QuickTime/QuickTimeMusic.h>
+#include <QuickTime/QuickTimeStreaming.h>
 #include <QuickTime/QuickTimeVR.h>
 
 #endif /* __QUICKTIME__ */

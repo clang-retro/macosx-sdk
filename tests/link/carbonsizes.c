@@ -500,6 +500,11 @@ CHECK(MatchRec, 10);
 #ifdef __IMAGECOMPRESSION__
 CHECK(MovieRecord, 4);
 #endif
+#ifdef __MEDIAHANDLERS__
+CHECK(QTCustomActionTargetRecord, 36);
+CHECK(LevelMeterInfo, 4);
+CHECK(MediaEQSpectrumBandsRecord, 6);
+#endif
 #ifdef __MOVIES__
 CHECK(QTUUID, 16);
 CHECK(QTNewMoviePropertyElement, 20);
@@ -517,6 +522,21 @@ CHECK(TimeCodeCounter, 4);
 CHECK(TimeCodeRecord, 4);
 CHECK(TimeCodeDef, 14);
 CHECK(TCTextOptions, 20);
+#endif
+#ifdef __QUICKTIMEMUSIC__
+CHECK(ToneDescription, 76);
+CHECK(NoteRequestInfo, 8);
+CHECK(NoteRequest, 84);
+CHECK(SynthesizerConnections, 32);
+CHECK(SynthesizerDescription, 132);
+CHECK(KnobDescription, 84);
+CHECK(InstrumentAboutInfo, 16);
+CHECK(InstrumentInfoRecord, 16);
+CHECK(InstrumentInfoList, 28);
+CHECK(MusicMIDIPacket, 256);
+CHECK(QTMIDIPort, 96);
+CHECK(QTMIDIPortList, 98);
+CHECK(TuneStatus, 32);
 #endif
 #ifdef __QUICKTIMEVR__
 CHECK(QTVRFloatPoint, 8);
