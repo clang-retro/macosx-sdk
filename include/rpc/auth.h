@@ -178,6 +178,14 @@ typedef struct {
 
 extern struct opaque_auth _null_auth;
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the prototypes of
+ * xdr_opaque_auth, which libSystem has, were added.
+ */
+__BEGIN_DECLS
+extern bool_t xdr_opaque_auth __P((XDR *, struct opaque_auth *));
+__END_DECLS
+
 
 /*
  * These are the various implementations of client side authenticators.

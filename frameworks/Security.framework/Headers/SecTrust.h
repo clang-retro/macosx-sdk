@@ -205,6 +205,19 @@ OSStatus SecTrustGetUserTrust(SecCertificateRef certificate, SecPolicyRef policy
 OSStatus SecTrustSetUserTrust(SecCertificateRef certificate, SecPolicyRef policy, SecTrustUserSetting trustSetting);
 
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the functions
+ * that the SecTrust.h of Mac OS X 10.5 declares and that are not above
+ * were added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+OSStatus SecTrustSetPolicies(SecTrustRef trust, CFTypeRef policies);
+OSStatus SecTrustCopyPolicies(SecTrustRef trust, CFArrayRef *policies);
+OSStatus SecTrustGetCssmResultCode(SecTrustRef trust, OSStatus *resultCode);
+OSStatus SecTrustCopyCustomAnchorCertificates(SecTrustRef trust, CFArrayRef *anchors);
+#endif
+
 #if defined(__cplusplus)
 }
 #endif

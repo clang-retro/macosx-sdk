@@ -1,0 +1,26 @@
+--- a/netinfo/ni.h
++++ b/netinfo/ni.h
+@@ -129,5 +129,9 @@
+ }
+ #endif
+ 
+-#endif __NI_HEADER__
++/*
++ * clang-retro macosx-sdk changed this line on 2026-11-30: the name
++ * after #endif is in a comment now.
++ */
++#endif /* __NI_HEADER__ */
+ 
+--- a/netinfo/ni_util.h
++++ b/netinfo/ni_util.h
+@@ -103,5 +103,9 @@
+ }
+ #endif
+ 
+-#endif !_NI_UTIL_H_
++/*
++ * clang-retro macosx-sdk changed this line on 2026-11-30: the name
++ * after #endif is in a comment now.
++ */
++#endif /* !_NI_UTIL_H_ */
+ 

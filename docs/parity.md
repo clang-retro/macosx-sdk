@@ -149,8 +149,8 @@ private groups.
 | AppKit | 546 | `NSAccessibility...` 28, `NSSpeech...` 10, `NSColor...` classes 9, `NSToolbar...` classes 9, `NSFont...` 8, `NSRuler...` 8 | Many are private notification and key names. |
 | Carbon | 497 | `DrawTheme...WithContext` and other Appearance names 31, `TSM...`, the private `TIS...` names, some UPPs (`EventLoopObserver`, `TXN...`) | Probably private: no published prototype is known. |
 | CoreServices | 475 | `ExceptionHandler` and `NSL...Notify` UPPs, `CFNetDiagnostic...`, private `kCFStream...` properties | `ExceptionHandler` needs a full `MachineExceptions.h`; the rest is probably private. |
-| libSystem | 579 | `xdr...` 89, `ni...` 70, `notify...` 21, `malloc...` 13 | `xdr` (`rpc/xdr.h`), NetInfo (`netinfo/ni.h`) and `notify.h` are public. |
-| Security | 217 | `SecCms...` 95, `SecKeychain...` 41, `SecCertificate...` 21 | `SecCms` is public in 10.5 (`SecCmsBase.h` and others). |
+| libSystem | 408 | `xdr__lu_...` 31, private `notify...` 12, `malloc_zones` and other malloc globals 12, `CC_..._Transform` 3 | Probably all private (lookupd internals, `notify_private.h`, malloc debug globals). |
+| Security | 119 | `SecKeychain...` 41, `SecCertificate...` 21 | On 10.4 these are in the `*Priv.h` headers of libsecurity_keychain; the 10.5 public names are declared for 10.5. |
 | IOBluetooth | 186 | `IOBluetooth...` 120, `OBEXFile...` 32, `IOBluetooth...` classes 20 | Public C functions and classes of `IOBluetoothUserLib.h` and of the 10.5 OBEX file transfer. |
 | Foundation | 182 | `NSError...` 4, `NSHash...` 4, `NSURLConnection...` classes 4 | Small groups; many private. |
 | CoreFoundation | 181 | `CFPasteboard...` 24, `kCFStream...` 19, `CFWeak...` 17 | `CFPasteboard` and `CFWeak` are private. |
@@ -281,7 +281,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QuickTime.framework | yes | 4457 | 2529 | 56% | 211 | 59% |
 | ScreenSaver.framework | yes | 31 | 3 | 9% | 0 | 9% |
 | Scripting.framework | no | 2 | 0 | 0% | 0 | 0% |
-| Security.framework | yes | 1073 | 856 | 79% | 0 | 79% |
+| Security.framework | yes | 1073 | 954 | 88% | 0 | 88% |
 | SecurityFoundation.framework | no | 16 | 0 | 0% | 0 | 0% |
 | SecurityInterface.framework | no | 22 | 0 | 0% | 0 | 0% |
 | SyncServices.framework | yes | 440 | 32 | 7% | 408 | 100% |
@@ -316,11 +316,11 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libsasl2 | yes | 60 | 44 | 73% | 0 | 73% |
 | libsqlite3 | yes | 469 | 94 | 20% | 375 | 100% |
 | libssl | yes | 326 | 195 | 59% | 130 | 99% |
-| libSystem | yes | 2753 | 2174 | 78% | 0 | 78% |
+| libSystem | yes | 2753 | 2345 | 85% | 0 | 85% |
 | libtcl8 | yes | 795 | 418 | 52% | 350 | 93% |
 | libtidy | yes | 312 | 291 | 93% | 0 | 93% |
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 31522 | 56% | 14109 | 75% |
+| **All** | | 55919 | 31791 | 56% | 14109 | 76% |
 <!-- parity table end -->

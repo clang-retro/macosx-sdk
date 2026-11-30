@@ -186,6 +186,16 @@ OSStatus SecKeyCreatePair(
 OSStatus SecKeyGetCSSMKey(SecKeyRef key, const CSSM_KEY **cssmKey);
 
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the functions
+ * that the SecKey.h of Mac OS X 10.5 declares and that are not above
+ * were added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+OSStatus SecKeyGetCSPHandle(SecKeyRef keyRef, CSSM_CSP_HANDLE *cspHandle);
+#endif
+
 #if defined(__cplusplus)
 }
 #endif

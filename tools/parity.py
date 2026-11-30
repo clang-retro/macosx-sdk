@@ -132,7 +132,11 @@ UMBRELLAS = {
     "Security": ["Security.h", "AuthSession.h", "AuthorizationPlugin.h", "SecAsn1Coder.h",
                  "asn1Templates.h", "X509Templates.h", "certExtensionTemplates.h",
                  "csrTemplates.h", "keyTemplates.h", "nameTemplates.h", "ocspTemplates.h",
-                 "osKeyTemplates.h"],
+                 "osKeyTemplates.h", "SecCmsBase.h", "SecCmsContentInfo.h",
+                 "SecCmsDecoder.h", "SecCmsDigestContext.h", "SecCmsDigestedData.h",
+                 "SecCmsEncoder.h", "SecCmsEncryptedData.h", "SecCmsEnvelopedData.h",
+                 "SecCmsMessage.h", "SecCmsRecipientInfo.h", "SecCmsSignedData.h",
+                 "SecCmsSignerInfo.h", "SecSMIME.h"],
     "JavaVM": ["jni.h"],
     "WebKit": ["WebKit.h", "CarbonUtils.h", "HIWebView.h"],
 }

@@ -38,6 +38,7 @@ for release in "$@"; do
   case $release in 10.4|10.5) arches="ppc i386" ;; esac
   for arch in $arches; do
     build "$arch" "$release" hello "$here/link/hello.c"
+    build "$arch" "$release" libsystem "$here/link/libsystem.c"
     build "$arch" "$release" objc "$here/link/objc.m" -framework Foundation -lobjc
     build "$arch" "$release" carbon "$here/link/carbon.c" -framework CoreServices
     build "$arch" "$release" appservices "$here/link/appservices.c" -framework ApplicationServices \
@@ -144,6 +145,7 @@ for release in "$@"; do
         -framework IOKit -framework DiskArbitration -framework SystemConfiguration \
         -framework Security -framework DirectoryService
       build "$arch" "$release" security "$here/link/security.c" -framework Security
+      build "$arch" "$release" seccms "$here/link/seccms.c" -framework Security -framework CoreFoundation
       build "$arch" "$release" libs "$here/link/libs.c" -I"$SYSROOTS/macosx$release/usr/include/libxml2" \
         -lz -lbz2 -liconv -lxml2 -lxslt -lexslt -lssl -lcrypto -lcurl -lncurses -lform -lmenu \
         -lpanel -ledit -lpcap -lpam -ltidy -liodbc -lcups -lbsm -lsqlite3 ;;

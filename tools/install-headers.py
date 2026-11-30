@@ -84,7 +84,7 @@ CHANGE_DATE = "2026-11-28"
 # The transforms that were changed later, and the date of the change.
 CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "xnukernel": "2026-11-30", "xnuversion": "2026-11-30",
-                "ionetkernel": "2026-11-30"}
+                "ionetkernel": "2026-11-30", "rpcgen": "2026-11-30"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -97,6 +97,9 @@ NOTICES = {
                   "and the private blocks were removed, as the xnu build does for Kernel.framework",
     "ionetkernel": "the __MBUF_TRANSITION blocks were removed with unifdef and __MBUF_PROTO "
                    "was replaced with mbuf_t, as the IONetworkingFamily build does for Kernel.framework",
+    "rpcgen": "the header was made from this RPC protocol file with \"rpcgen -h -C\", "
+              "as the Libinfo build does, and the prototypes of the server (_svc) "
+              "functions, which the library does not have, were removed",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -139,6 +142,27 @@ def ionet_kernel(text):
     return unifdef(text, (), {"__MBUF_TRANSITION_STRIP"}).replace("__MBUF_PROTO", "mbuf_t")
 
 
+def rpcgen_header(path):
+    """Return the C header that rpcgen makes from the RPC protocol file at PATH.
+
+    The Libinfo build installs the NetInfo headers in this way. The
+    server (_svc) prototypes are removed, because the library has only
+    the client functions. rpcgen does not keep the comments of the
+    file, thus the license comment at the top of the file is put back.
+    """
+    with open(path, encoding="latin-1") as f:
+        lead = re.match(r"\s*(/\*.*?\*/\n)", f.read(), re.S)
+    with tempfile.TemporaryDirectory() as tmp:
+        name = os.path.basename(path)
+        shutil.copyfile(path, os.path.join(tmp, name))
+        out = name[:-2] + ".h"
+        subprocess.run(["rpcgen", "-h", "-C", "-o", out, name], check=True, cwd=tmp)
+        with open(os.path.join(tmp, out), encoding="latin-1") as f:
+            text = f.read()
+    text = re.sub(r"(?m)^extern .*_svc\(.*\n", "", text)
+    return (lead.group(1) if lead else "") + text
+
+
 TRANSFORMS = {
     "copy": lambda t: t,
     "striplibc": strip_libc,
@@ -175,7 +199,10 @@ def install_manifest(src, out):
     for dest, source, transform in rows:
         with open(os.path.join(src, source), encoding="latin-1") as f:
             text = f.read()
-        changed = TRANSFORMS[transform](text)
+        if transform == "rpcgen":
+            changed = rpcgen_header(os.path.join(src, source))
+        else:
+            changed = TRANSFORMS[transform](text)
         if changed != text:
             changed = notice(source, transform) + changed
         write(os.path.join(out, dest), changed)
