@@ -100,3 +100,12 @@ measured layouts. It confirmed these values:
 The system did not give the other CFNetwork codes in these tests. They
 continue the same sequences. The system ignores `COPYFILE_MOVE`. Its
 value comes from the Darwin `copyfile.h`.
+
+## macOS 11 link tests
+
+`tests/macos11-check.sh` compiles and links the programs of
+`tests/macos11` (C, C++ with libc++, and Cocoa with OpenGL) for x86_64
+and arm64, against the sysroot of `tools/make-macos11.py`. It uses
+clang-18 and ld64.lld. It does not run the programs.
+
+    SYSROOT=sysroots/macos11 tests/macos11-check.sh

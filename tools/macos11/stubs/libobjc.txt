@@ -1,0 +1,319 @@
+# The Objective-C 2 runtime of macOS 11 (objc4-818.2). The names come
+# from the headers of objc4-818.2 (runtime.h, message.h, objc.h,
+# objc-sync.h, objc-exception.h, objc-abi.h, objc-internal.h,
+# hashtable2.h, maptable.h). The 64-bit runtime does not have the
+# functions of the old runtime, so the stub does not use the 10.5 list.
+library /usr/lib/libobjc.A.dylib
+current-version 228.0.0
+replace
+
+objc-class NSObject
+objc-class Protocol
+
+# Message dispatch
+_objc_msgSend
+_objc_msgSendSuper
+_objc_msgSendSuper2
+_objc_msgSend_stret x86_64
+_objc_msgSendSuper_stret x86_64
+_objc_msgSendSuper2_stret x86_64
+_objc_msgSend_fpret x86_64
+_objc_msgSend_fp2ret x86_64
+_objc_msgSend_noarg
+_objc_msgSend_debug
+_objc_msgSendSuper2_debug
+_objc_msgSend_stret_debug x86_64
+_objc_msgSendSuper2_stret_debug x86_64
+_objc_msgSend_fpret_debug x86_64
+_objc_msgSend_fp2ret_debug x86_64
+_objc_msgLookup
+_objc_msgLookupSuper2
+_objc_msgLookup_stret x86_64
+_objc_msgLookupSuper2_stret x86_64
+_objc_msgLookup_fpret x86_64
+_objc_msgLookup_fp2ret x86_64
+_objc_msgSend_fixup x86_64
+_objc_msgSend_stret_fixup x86_64
+_objc_msgSendSuper2_fixup x86_64
+_objc_msgSendSuper2_stret_fixup x86_64
+_objc_msgSend_fpret_fixup x86_64
+_objc_msgSend_fp2ret_fixup x86_64
+__objc_msgForward
+__objc_msgForward_stret x86_64
+_method_invoke
+_method_invoke_stret x86_64
+__objc_empty_cache
+__objc_empty_vtable
+
+# Exceptions
+_objc_exception_throw
+_objc_exception_rethrow
+_objc_begin_catch
+_objc_end_catch
+_objc_terminate
+_objc_setExceptionPreprocessor
+_objc_setExceptionMatcher
+_objc_setUncaughtExceptionHandler
+_objc_addExceptionHandler
+_objc_removeExceptionHandler
+___objc_personality_v0
+_objc_ehtype_vtable
+_OBJC_EHTYPE_id
+
+# Synchronization
+_objc_sync_enter
+_objc_sync_exit
+_objc_sync_try_enter
+
+# Properties and accessors
+_objc_getProperty
+_objc_setProperty
+_objc_setProperty_atomic
+_objc_setProperty_nonatomic
+_objc_setProperty_atomic_copy
+_objc_setProperty_nonatomic_copy
+_objc_copyStruct
+_objc_copyCppObjectAtomic
+_objc_enumerationMutation
+_objc_setEnumerationMutationHandler
+_objc_setForwardHandler
+
+# Memory management, ARC and allocation entry points
+_objc_alloc
+_objc_allocWithZone
+_objc_alloc_init
+_objc_opt_new
+_objc_opt_self
+_objc_opt_class
+_objc_opt_respondsToSelector
+_objc_opt_isKindOfClass
+_objc_retain
+_objc_release
+_objc_autorelease
+_objc_autoreleaseReturnValue
+_objc_retainAutorelease
+_objc_retainAutoreleaseReturnValue
+_objc_retainAutoreleasedReturnValue
+_objc_unsafeClaimAutoreleasedReturnValue
+_objc_retain_autorelease
+_objc_retainBlock
+_objc_storeStrong
+_objc_loadWeak
+_objc_loadWeakRetained
+_objc_storeWeak
+_objc_storeWeakOrNil
+_objc_initWeak
+_objc_initWeakOrNil
+_objc_destroyWeak
+_objc_copyWeak
+_objc_moveWeak
+_objc_autoreleasePoolPush
+_objc_autoreleasePoolPop
+__objc_autoreleasePoolPush
+__objc_autoreleasePoolPop
+__objc_autoreleasePoolPrint
+_objc_should_deallocate
+_objc_clear_deallocating
+__objc_rootAlloc
+__objc_rootAllocWithZone
+__objc_rootAutorelease
+__objc_rootDealloc
+__objc_rootFinalize
+__objc_rootHash
+__objc_rootInit
+__objc_rootIsDeallocating
+__objc_rootRelease
+__objc_rootReleaseWasZero
+__objc_rootRetain
+__objc_rootRetainCount
+__objc_rootTryRetain
+__objc_rootZone
+_objc_setAssociatedObject
+_objc_getAssociatedObject
+_objc_removeAssociatedObjects
+
+# Classes
+_objc_getClass
+_objc_getMetaClass
+_objc_lookUpClass
+_objc_getRequiredClass
+_objc_getClassList
+_objc_copyClassList
+_objc_getFutureClass
+_objc_allocateClassPair
+_objc_registerClassPair
+_objc_duplicateClass
+_objc_disposeClassPair
+_objc_initializeClassPair
+_objc_readClassPair
+_objc_constructInstance
+_objc_destructInstance
+_objc_loadClassref
+_objc_copyImageNames
+_objc_copyClassNamesForImage
+_objc_copyClassNamesForImageHeader
+_objc_copyClassesForImage
+_objc_setHook_getImageName
+_objc_setHook_getClass
+_objc_setHook_lazyClassNamer
+_objc_addLoadImageFunc
+__objc_realizeClassFromSwift
+__objc_flush_caches
+__objc_getFreedObjectClass
+__objc_setBadAllocHandler
+__objc_setClassCopyFixupHandler
+__objc_registerTaggedPointerClass
+__objc_getClassForTag
+__objc_init
+__objc_atfork_prepare
+__objc_atfork_parent
+__objc_atfork_child
+_instrumentObjcMessageSends
+_class_getName
+_class_isMetaClass
+_class_getSuperclass
+_class_setSuperclass
+_class_getVersion
+_class_setVersion
+_class_getInstanceSize
+_class_getInstanceVariable
+_class_getClassVariable
+_class_copyIvarList
+_class_getInstanceMethod
+_class_getClassMethod
+_class_getMethodImplementation
+_class_getMethodImplementation_stret x86_64
+_class_respondsToSelector
+_class_copyMethodList
+_class_conformsToProtocol
+_class_copyProtocolList
+_class_getProperty
+_class_copyPropertyList
+_class_getIvarLayout
+_class_getWeakIvarLayout
+_class_addMethod
+_class_replaceMethod
+_class_addMethodsBulk
+_class_replaceMethodsBulk
+_class_addIvar
+_class_addProtocol
+_class_addProperty
+_class_replaceProperty
+_class_setIvarLayout
+_class_setWeakIvarLayout
+_class_createInstance
+_class_createInstances
+_class_getImageName
+_class_lookupMethod
+_class_respondsToMethod
+__class_getIvarMemoryManagement
+__class_isFutureClass
+__class_isSwift
+
+# Objects
+_object_copy
+_object_dispose
+_object_getClass
+_object_setClass
+_object_isClass
+_object_getClassName
+_object_getIndexedIvars
+_object_getIvar
+_object_setIvar
+_object_setIvarWithStrongDefault
+_object_setInstanceVariable
+_object_setInstanceVariableWithStrongDefault
+_object_getInstanceVariable
+_object_getMethodImplementation
+_object_getMethodImplementation_stret x86_64
+
+# Methods, ivars, properties, selectors
+_method_getName
+_method_getImplementation
+_method_getTypeEncoding
+_method_getNumberOfArguments
+_method_copyReturnType
+_method_copyArgumentType
+_method_getReturnType
+_method_getArgumentType
+_method_getDescription
+_method_setImplementation
+_method_exchangeImplementations
+__method_setImplementationRawUnsafe
+_ivar_getName
+_ivar_getTypeEncoding
+_ivar_getOffset
+_property_getName
+_property_getAttributes
+_property_copyAttributeList
+_property_copyAttributeValue
+_sel_getName
+_sel_getUid
+_sel_registerName
+_sel_isMapped
+_sel_isEqual
+_imp_implementationWithBlock
+_imp_getBlock
+_imp_removeBlock
+
+# Protocols
+_objc_getProtocol
+_objc_copyProtocolList
+_objc_allocateProtocol
+_objc_registerProtocol
+_protocol_conformsToProtocol
+_protocol_isEqual
+_protocol_getName
+_protocol_getMethodDescription
+_protocol_copyMethodDescriptionList
+_protocol_getProperty
+_protocol_copyPropertyList
+_protocol_copyPropertyList2
+_protocol_copyProtocolList
+_protocol_addMethodDescription
+_protocol_addProtocol
+_protocol_addProperty
+__protocol_getMethodTypeEncoding
+
+# Hash tables and map tables
+_NXCompareHashTables
+_NXCompareMapTables
+_NXCopyHashTable
+_NXCountHashTable
+_NXCountMapTable
+_NXCreateHashTable
+_NXCreateHashTableFromZone
+_NXCreateMapTable
+_NXCreateMapTableFromZone
+_NXEmptyHashTable
+_NXFreeHashTable
+_NXFreeMapTable
+_NXHashGet
+_NXHashInsert
+_NXHashInsertIfAbsent
+_NXHashMember
+_NXHashRemove
+_NXInitHashState
+_NXInitMapState
+_NXMapGet
+_NXMapInsert
+_NXMapMember
+_NXMapRemove
+_NXNextHashState
+_NXNextMapState
+_NXNoEffectFree
+_NXObjectMapPrototype
+_NXPtrHash
+_NXPtrIsEqual
+_NXPtrPrototype
+_NXPtrStructKeyPrototype
+_NXPtrValueMapPrototype
+_NXReallyFree
+_NXResetHashTable
+_NXResetMapTable
+_NXStrHash
+_NXStrIsEqual
+_NXStrPrototype
+_NXStrStructKeyPrototype
+_NXStrValueMapPrototype
+end

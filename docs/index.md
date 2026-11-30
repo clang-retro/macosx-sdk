@@ -23,6 +23,7 @@ Source License or BSD license in each file (see
 - [The Carbon headers](carbon.md)
 - [Tests](tests.md)
 - [Parity with the 10.4u SDK](parity.md)
+- [The macOS 11 sysroot (x86_64, arm64)](macos11.md)
 
 ## What you need
 

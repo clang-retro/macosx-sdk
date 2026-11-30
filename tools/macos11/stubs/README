@@ -1,0 +1,23 @@
+Symbol lists for the macOS 11 stubs (tools/macos11/stubs.py).
+
+The export files of 10.5 (exports/10.5/i386.exports) give most of the
+symbols. The files here give the symbols that 64-bit code and macOS 11
+need, but that 10.5 for i386 does not have. Each name is the name of a
+symbol that the library exports on macOS 11. We wrote the lists from the
+public interfaces (the headers of the Darwin projects and the compilers'
+calling conventions); no file comes from an Apple SDK.
+
+Format (lines that start with "#" are comments):
+
+    library INSTALL-NAME     start a block for this library
+    current-version X.Y.Z    the current version on macOS 11
+    replace                  do not use the 10.5 symbols of the library
+    copy-of INSTALL-NAME     start with the symbols of that library
+    reexport INSTALL-NAME    add a re-exported library
+    NAME [ARCH ...]          a symbol (default: x86_64 and arm64)
+    weak NAME [ARCH ...]     a weak definition
+    tls NAME [ARCH ...]      a thread-local variable
+    objc-class NAME          an Objective-C class (_OBJC_CLASS_$_NAME,
+                             _OBJC_METACLASS_$_NAME)
+    objc-eh-type NAME        _OBJC_EHTYPE_$_NAME
+    end                      end the block
