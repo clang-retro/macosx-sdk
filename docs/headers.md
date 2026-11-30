@@ -864,6 +864,7 @@ Components.
 | `QuickTimeComponents.h` | Clock components, the sequence grabber, video digitizers, the standard compression dialog, movie import and export, and preview components. |
 | `MediaHandlers.h` | The media handler component interface. |
 | `ImageCodec.h` | The codec capabilities and the compress and decompress parameters. |
+| `QuickTimeVR.h` | The QuickTime VR Manager: panoramas, object movies, nodes, hot spots, views and the intercept procedures. |
 
 The headers include `CoreServices.h` and `ApplicationServices.h`. They
 include `Carbon.h` if they use a name of the Carbon frameworks. Each
@@ -890,9 +891,11 @@ published QuickTime API reference.
   parser, the timecode media handler, tween and video output
   components, and the additions to the sequence grabber, video
   digitizers and the standard compression component.
+- `QuickTimeVR.h` has all of the QuickTime VR Manager. It comes from
+  `QuickTimeVR.own.yaml` only.
 
 The headers do not yet have the media handler additions, music,
-QuickTime VR, streaming and the private interfaces. `XMLDoc` is an
+streaming and the private interfaces. `XMLDoc` is an
 opaque type: the headers do not give the fields of the parsed document.
 
 ## AvailabilityMacros
