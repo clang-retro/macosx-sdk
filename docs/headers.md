@@ -41,6 +41,8 @@ for MIG.
 |------|----------|
 | `headers/sources` | The Darwin projects and their tags. |
 | `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc`, `xnu`, `carboncore`, `carbonconfig` or `rpcgen`). |
+| `headers/darwin-10.5.manifest` | The headers of the Mac OS X 10.5 libraries, in the same format, with the changes `copy`, `xnu`, `configure` and `autoheader` (see [The libraries of Mac OS X 10.5](#the-libraries-of-mac-os-x-105)). |
+| `headers/configure/` | The configure values of the `configure` and `autoheader` changes. |
 | `headers/kernel.manifest` | The Kernel.framework headers, in the same format as `headers/frameworks.manifest` (see [Kernel.framework](#kernelframework)). |
 | `headers/mig.list` | The Mach interface headers to make with MIG, the `.defs` file of each, and optional C preprocessor flags. A destination that starts with `../frameworks/` is a framework header. |
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
@@ -132,6 +134,59 @@ have:
 
 For the C99 functions that 10.0 to 10.2 do not have, use libc99 of
 clang-retro/dos-sdk (`scripts/build-c99-macosx.sh`).
+
+## The libraries of Mac OS X 10.5
+
+`headers/darwin-10.5.manifest` lists the headers of the open source
+libraries that only Mac OS X 10.5 has. `tools/install-headers.py`
+installs them into `include/` as it does for `headers/darwin.manifest`.
+`build-sysroot.sh` removes them from the sysroots of 10.0 to 10.4.
+
+| Library | Headers | Project |
+| --- | --- | --- |
+| libapr, libaprutil (APR 1.2.7) | `apr-1/` | apr-12 |
+| libsvn_* (Subversion 1.4.4) | `subversion-1/` | subversion-16 |
+| libneon (neon 0.26.3) | `neon/` | neon-8 |
+| libexpat (expat 2.0.0) | `expat.h`, `expat_external.h` | expat-6 |
+| libfcgi (FastCGI 2.4.0) | `fastcgi.h`, `fcgi_config.h`, `fcgi_stdio.h`, `fcgiapp.h`, `fcgimisc.h`, `fcgio.h`, `fcgios.h` | FastCGI-4 |
+| libwrap (tcp_wrappers 7.6) | `tcpd.h` | tcp_wrappers-18 |
+| libxar | `xar/xar.h` | xar-36.1 |
+| libffi | `ffi/` | libffi-10 |
+| libdtrace | `dtrace.h`, `sys/dtrace.h`, `sys/dtrace_glue.h` | dtrace-48, xnu-1228.5.20 |
+
+The configure script of a library makes some of its headers from a
+template. Two changes make these headers in the same way, with the
+values of the configure script for Mac OS X 10.5 in
+`headers/configure/` (one file for each header):
+
+- `configure`: each `@NAME@` of the template becomes its value, as
+  `config.status` does (`apr.h`, `apu.h`, `apu_want.h`, `apr_ldap.h`).
+  A name without a value, or a value that the template does not use,
+  stops the script.
+- `autoheader`: each `#undef NAME` line becomes `#define NAME VALUE`,
+  or `/* #undef NAME */` when the file gives no value, as
+  `config.status` does for a configuration header (`fcgi_config.h`).
+
+The values come from the configure scripts and from the libraries of
+10.5: for example, libaprutil has the SQLite 3 driver but no LDAP
+functions, thus `APU_HAVE_SQLITE3` is 1 and `APR_HAS_LDAP` is 0.
+
+Use the headers as the projects tell:
+
+- APR and Subversion: give `-I$SDK/usr/include/apr-1` (the output of
+  `apr-1-config --includes`). Some APR-util headers, such as
+  `apr_dbd.h`, need `apu.h` and `apr_pools.h` first.
+- libffi: give `-DMACOSX` and include `<ffi/ffi.h>`.
+- DTrace: give `-D_LONGLONG_TYPE`, as the dtrace project does, for the
+  32-bit `GElf` types of `dtrace.h`.
+- `fcgio.h` is a C++ header.
+
+These headers are not installed: `mod_dav_svn.h` of Subversion (it
+needs the Apache httpd headers), the headers of the SWIG bindings of
+Subversion, Net-SNMP (the net_snmp Makefile sets
+`GnuNoInstallHeaders`), libzfs (its source is not in
+apple-oss-distributions) and libutil (it installs its headers in
+`/usr/local/include`).
 
 ## Frameworks from the Darwin sources
 

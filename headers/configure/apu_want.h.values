@@ -1,0 +1,4 @@
+# The value that the configure script of APR-util 1.2.7 (apr-12) gives
+# for include/apu_want.h.in on Mac OS X 10.5. There is no Berkeley DB
+# (--without-berkeley-db), thus the header name is empty.
+apu_db_header

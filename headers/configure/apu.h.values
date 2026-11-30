@@ -1,0 +1,16 @@
+# The values that the configure script of APR-util 1.2.7 (apr-12) gives
+# for include/apu.h.in on Mac OS X 10.5. The Makefile of apr-12 gives
+# --without-berkeley-db. libaprutil of 10.5 has the SDBM and SQLite 3
+# drivers (apr_dbm_type_sdbm, apr_dbd_sqlite3_driver) and the iconv
+# conversions.
+apu_have_sdbm 1
+apu_have_gdbm 0
+apu_have_ndbm 0
+apu_have_db 0
+apu_db_version 0
+apu_have_pgsql 0
+apu_have_mysql 0
+apu_have_sqlite3 1
+apu_have_sqlite2 0
+have_apr_iconv 0
+have_iconv 1

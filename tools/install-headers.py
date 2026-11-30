@@ -8,7 +8,10 @@ tools/fetch-sources.sh). OUT is the include folder to write, normally
 include/ of this repository.
 
 The script does these steps:
-  1. It installs the headers of headers/darwin.manifest from SRC.
+  1. It installs the headers of headers/darwin.manifest from SRC, and
+     the headers of the Mac OS X 10.5 libraries of
+     headers/darwin-10.5.manifest (build-sysroot.sh removes these from
+     the sysroots of 10.0 to 10.4).
   2. It installs the CoreFoundation headers of CF into
      OUT/../frameworks/CoreFoundation.framework/Headers.
   3. It installs the framework headers of headers/frameworks.manifest
@@ -84,7 +87,8 @@ CHANGE_DATE = "2026-11-28"
 # The transforms that were changed later, and the date of the change.
 CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "xnukernel": "2026-11-30", "xnuversion": "2026-11-30",
-                "ionetkernel": "2026-11-30", "rpcgen": "2026-11-30"}
+                "ionetkernel": "2026-11-30", "rpcgen": "2026-11-30",
+                "configure": "2026-11-30", "autoheader": "2026-11-30"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -100,6 +104,12 @@ NOTICES = {
     "rpcgen": "the header was made from this RPC protocol file with \"rpcgen -h -C\", "
               "as the Libinfo build does, and the prototypes of the server (_svc) "
               "functions, which the library does not have, were removed",
+    "configure": "the @NAME@ names were replaced with the values of the configure script "
+                 "for Mac OS X 10.5 (headers/configure/ of clang-retro macosx-sdk), "
+                 "as config.status does",
+    "autoheader": "the #undef lines were replaced with the values of the configure script "
+                  "for Mac OS X 10.5 (headers/configure/ of clang-retro macosx-sdk), "
+                  "as config.status does",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -163,6 +173,58 @@ def rpcgen_header(path):
     return (lead.group(1) if lead else "") + text
 
 
+def read_values(name):
+    """Return the configure values of the file NAME in headers/configure.
+
+    Each line gives a name and its value, which is the rest of the line
+    (it can be empty). A line that starts with "#" is a comment.
+    """
+    values = {}
+    with open(os.path.join(ROOT, "headers", "configure", name)) as f:
+        for line in f:
+            line = line.rstrip("\n")
+            if line.strip() and not line.startswith("#"):
+                key, _, value = line.partition(" ")
+                values[key] = value
+    return values
+
+
+def configure_subst(text, values):
+    """Put VALUES in place of the @NAME@ names of TEXT, as config.status does.
+
+    A name that VALUES does not give is an error, so that a value is not
+    forgotten. A name of VALUES that TEXT does not use is also an error.
+    """
+    names = set(re.findall(r"@([A-Za-z_][A-Za-z0-9_]*)@", text))
+    missing = names - set(values)
+    unused = set(values) - names
+    if missing or unused:
+        raise SystemExit("configure values: missing %s, unused %s"
+                         % (sorted(missing), sorted(unused)))
+    return re.sub(r"@([A-Za-z_][A-Za-z0-9_]*)@", lambda m: values[m.group(1)], text)
+
+
+def autoheader_subst(text, values):
+    """Change the "#undef NAME" lines of TEXT as config.status does.
+
+    A NAME that VALUES gives becomes "#define NAME VALUE". The other
+    lines become "/* #undef NAME */". A name of VALUES that TEXT does not
+    have is an error.
+    """
+    names = set(re.findall(r"(?m)^#undef ([A-Za-z_][A-Za-z0-9_]*)\s*$", text))
+    unused = set(values) - names
+    if unused:
+        raise SystemExit("autoheader values: unused %s" % sorted(unused))
+
+    def line(m):
+        """Return the line that config.status writes for one #undef line."""
+        name = m.group(1)
+        if name in values:
+            return "#define %s %s" % (name, values[name])
+        return "/* #undef %s */" % name
+    return re.sub(r"(?m)^#undef ([A-Za-z_][A-Za-z0-9_]*)\s*$", line, text)
+
+
 TRANSFORMS = {
     "copy": lambda t: t,
     "striplibc": strip_libc,
@@ -193,14 +255,23 @@ def write(path, text):
         f.write(text)
 
 
-def install_manifest(src, out):
-    """Install the headers of headers/darwin.manifest from SRC into OUT."""
-    rows = read_table(os.path.join(ROOT, "headers", "darwin.manifest"))
-    for dest, source, transform in rows:
+def install_manifest(src, out, name="darwin.manifest"):
+    """Install the headers of the manifest NAME (in headers/) from SRC into OUT.
+
+    The configure and autoheader transforms take a fourth column: the
+    file of headers/configure that gives the values.
+    """
+    rows = read_table(os.path.join(ROOT, "headers", name))
+    for row in rows:
+        dest, source, transform = row[:3]
         with open(os.path.join(src, source), encoding="latin-1") as f:
             text = f.read()
         if transform == "rpcgen":
             changed = rpcgen_header(os.path.join(src, source))
+        elif transform == "configure":
+            changed = configure_subst(text, read_values(row[3]))
+        elif transform == "autoheader":
+            changed = autoheader_subst(text, read_values(row[3]))
         else:
             changed = TRANSFORMS[transform](text)
         if changed != text:
@@ -353,7 +424,7 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     src, out = sys.argv[1], sys.argv[2]
-    n = install_manifest(src, out)
+    n = install_manifest(src, out) + install_manifest(src, out, "darwin-10.5.manifest")
     c = install_cf(src, out)
     f = install_frameworks(src, out)
     # After install_frameworks, which removes the framework Headers folders.
