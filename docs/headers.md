@@ -48,6 +48,7 @@ for MIG.
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
 | `headers/own-frameworks/` | Framework headers that we wrote. The script copies them into `frameworks/`. A header here replaces a Darwin header of the same name. |
 | `headers/patches/` | Patches that the script applies to `include/` at the end, and patches in `headers/patches/frameworks/` that it applies to `frameworks/`. Each patch adds a notice with the change and its date. |
+| `headers/patches/libs/` | Patches that `tools/install-libheaders.py` applies to the headers of a library after it installs them, one folder for each library (for example `libs/cups`). They add the names of Mac OS X 10.5. |
 | `headers/carbon/` | The definitions of the Carbon headers (see [The Carbon headers](carbon.md)). |
 
 The changes are these:
@@ -416,7 +417,11 @@ applies the patches of the project. Some libraries make headers with
 their configure scripts (`xmlversion.h`, `iconv.h`, `curses.h` and the
 other ncurses headers). For these, the script runs configure for
 PowerPC Mac OS X 10.4 with clang and the sysroot SYSROOT. Then it copies
-the public headers.
+the public headers and applies the patches of
+`headers/patches/libs/LIBRARY`. These patches add the functions of the
+newer versions in Mac OS X 10.5 (libedit, CUPS 1.3, curl 7.16.3,
+SQLite 3.4 and iODBC 3.52), in `MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`
+blocks.
 
 | Library | Project | Headers |
 | --- | --- | --- |
@@ -1140,10 +1145,10 @@ documentation.
 | `MusicDevice.h` | The music device functions: MIDI events, SysEx and notes. |
 | `AudioUnitProperties.h` | The general property IDs and their data types. |
 | `AudioCodec.h` | The audio codec component interface. |
+| `AudioUnitCarbonView.h` | The Carbon view component: `AudioUnitCarbonViewCreate` and its event listener. `AudioUnit.h` does not include it, because it needs Carbon. |
 
 Each function has the availability of the first release that exports
-it. The SDK does not have the Carbon view interface
-(`AudioUnitCarbonView.h`) or the version 1 interface. The headers do not
+it. The SDK does not have the version 1 interface. The headers do not
 declare the properties of the individual Apple units.
 
 ## AudioToolbox
@@ -1320,15 +1325,27 @@ that exports it.
 | AppleScriptKit (10.2 and later) | `AppleScriptKit.h`, `ASKPluginObject.h` | `ASKInitialize` and `ASKPluginObject` (10.3). |
 | SecurityFoundation (10.3 and later) | `SFAuthorization.h` | `SFAuthorization`, with the `obtainWithRight...` methods of 10.5. |
 | SecurityInterface (10.3 and later) | `SFAuthorizationView.h`, `SFCertificatePanel.h`, `SFCertificateTrustPanel.h`, `SFCertificateView.h`, `SFChooseIdentityPanel.h`, `SFKeychainSavePanel.h`, `SFKeychainSettingsPanel.h`, `SFAuthorizationPluginView.h` | The authorization lock view, the certificate panels and view, the identity chooser, the keychain save and settings panels, and the authorization plug-in view of 10.5. Include each header. |
+| AppleTalk (10.0 and later) | `AppleTalk.h`, `at_proto.h` | The functions of the AppleTalk library: ADSP sockets, ATP, NBP, PAP, ZIP and the default address and zone. The data types are in `<netat/appletalk.h>`. The ASP (`SP...`) functions are not there yet. |
+| DrawSprocket (10.0 and later) | `DrawSprocket.h` | Display contexts, display modes, page flipping, gamma fades and color tables. |
+| ForceFeedback (10.3 and later) | `ForceFeedback.h`, `ForceFeedbackConstants.h` | Devices, effects, their parameters and the constants. The UUIDs of the effect types are not there yet. |
+| TWAIN (10.2 and later) | `TWAIN.h` | `DSM_Entry` and the basic TWAIN types only. |
+| CoreAudioKit (10.4 and later) | `CoreAudioKit.h`, `AUGenericView.h`, `AUPannerView.h` | `AUGenericView`, and `AUPannerView` (10.5). |
+| Collaboration (10.5) | `Collaboration.h`, `CBIdentity.h`, `CBIdentityAuthority.h`, `CBIdentityPicker.h` | Identities, users, groups, the identity authorities and the identity picker. |
+| InputMethodKit (10.5) | `InputMethodKit.h`, `IMKServer.h`, `IMKInputController.h`, `IMKCandidates.h` | The input method server, the input controller and its protocols, and the candidate window. |
 
-The headers of IOBluetooth and DiscRecording do not declare the instance
-variables of their classes. Do not subclass these classes.
+The headers of IOBluetooth, DiscRecording, CoreAudioKit, Collaboration
+and InputMethodKit do not declare the instance variables of their
+classes. Do not subclass these classes. The Input Method Kit classes
+declare one private instance variable, so an input method can subclass
+`IMKInputController`.
 The instance sizes of the SecurityInterface classes are not known. Each
 class holds an array `_retro_<class>_reserved` of 16 pointers. Do not
 make subclasses of them with instance variables.
 
 `headers/patches/frameworks` adds the functions of 10.5 to the Darwin
-headers of PCSC (`winscard.h`) and DiskArbitration (`DADisk.h`).
+headers of PCSC (`winscard.h`), DiskArbitration (`DADisk.h`),
+DirectoryService (`DirServicesUtils.h`) and IOKit (`IODataQueueClient.h`
+and `pwr_mgt/IOPMLib.h`).
 
 ## AvailabilityMacros
 

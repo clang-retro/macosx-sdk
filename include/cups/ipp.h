@@ -457,6 +457,21 @@ extern void		_ipp_free_attr(ipp_attribute_t *);
  * C++ magic...
  */
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the functions that
+ * the ipp.h of CUPS 1.3 (Mac OS X 10.5) adds were added.
+ */
+#  include <AvailabilityMacros.h>
+#  if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern ipp_attribute_t	*ippAddOctetString(ipp_t *ipp, ipp_tag_t group,
+			                   const char *name, const void *data,
+			                   int datalen);
+extern ipp_status_t	ippErrorValue(const char *name);
+extern ipp_t		*ippNewRequest(ipp_op_t op);
+extern const char	*ippOpString(ipp_op_t op);
+extern ipp_op_t		ippOpValue(const char *name);
+#  endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
+
 #  ifdef __cplusplus
 }
 #  endif /* __cplusplus */

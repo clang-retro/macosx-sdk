@@ -217,6 +217,16 @@ extern cups_lang_t	*cupsLangGet(const char *language);
 extern void		_cupsRestoreLocale(int category, char *oldlocale);
 extern char		*_cupsSaveLocale(int category, const char *locale);
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: cupsLangDefault
+ * is a function in the language.h of CUPS 1.3 (Mac OS X 10.5).
+ */
+#  include <AvailabilityMacros.h>
+#  if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#    undef cupsLangDefault
+extern cups_lang_t	*cupsLangDefault(void);
+#  endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
+
 #  ifdef __cplusplus
 }
 #  endif /* __cplusplus */

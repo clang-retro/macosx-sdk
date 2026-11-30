@@ -1220,6 +1220,59 @@ int sqlite3_expired(sqlite3_stmt*);
 */
 extern char *sqlite3_temp_directory;
 
+/*
+** clang-retro macosx-sdk changed this file on 2026-11-30: the functions
+** that SQLite 3.4.0 (Mac OS X 10.5) adds, written from the published
+** SQLite C API documentation. The virtual table and blob structures are
+** opaque here.
+*/
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+typedef struct sqlite3_blob sqlite3_blob;
+typedef struct sqlite3_module sqlite3_module;
+
+int sqlite3_prepare_v2(sqlite3 *db, const char *zSql, int nByte,
+                       sqlite3_stmt **ppStmt, const char **pzTail);
+int sqlite3_prepare16_v2(sqlite3 *db, const void *zSql, int nByte,
+                         sqlite3_stmt **ppStmt, const void **pzTail);
+int sqlite3_bind_zeroblob(sqlite3_stmt*, int, int n);
+sqlite3_value *sqlite3_column_value(sqlite3_stmt*, int iCol);
+sqlite3 *sqlite3_db_handle(sqlite3_stmt*);
+int sqlite3_transfer_bindings(sqlite3_stmt*, sqlite3_stmt*);
+int sqlite3_value_numeric_type(sqlite3_value*);
+void sqlite3_result_error_toobig(sqlite3_context*);
+void sqlite3_result_zeroblob(sqlite3_context*, int n);
+
+int sqlite3_create_collation_v2(sqlite3*, const char *zName, int eTextRep,
+    void*, int(*xCompare)(void*,int,const void*,int,const void*),
+    void(*xDestroy)(void*));
+int sqlite3_overload_function(sqlite3*, const char *zFuncName, int nArg);
+int sqlite3_create_module(sqlite3 *db, const char *zName,
+                          const sqlite3_module *p, void *pClientData);
+int sqlite3_declare_vtab(sqlite3*, const char *zCreateTable);
+
+int sqlite3_blob_open(sqlite3*, const char *zDb, const char *zTable,
+                      const char *zColumn, sqlite_int64 iRow, int flags,
+                      sqlite3_blob **ppBlob);
+int sqlite3_blob_close(sqlite3_blob *);
+int sqlite3_blob_bytes(sqlite3_blob *);
+int sqlite3_blob_read(sqlite3_blob *, void *z, int n, int iOffset);
+int sqlite3_blob_write(sqlite3_blob *, const void *z, int n, int iOffset);
+
+int sqlite3_enable_shared_cache(int);
+int sqlite3_extended_result_codes(sqlite3*, int onoff);
+int sqlite3_get_autocommit(sqlite3*);
+int sqlite3_global_recover(void);
+void sqlite3_thread_cleanup(void);
+void *sqlite3_malloc(int);
+void *sqlite3_realloc(void*, int);
+void *sqlite3_profile(sqlite3*,
+    void(*xProfile)(void*,const char*,sqlite_uint64), void*);
+void *sqlite3_rollback_hook(sqlite3*, void(*)(void *), void*);
+void *sqlite3_update_hook(sqlite3*,
+    void(*)(void *,int ,char const *,char const *,sqlite_int64), void*);
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
+
 #ifdef __cplusplus
 }  /* End of the 'extern "C"' block */
 #endif

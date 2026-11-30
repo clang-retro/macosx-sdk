@@ -1,0 +1,54 @@
+--- a/objc/objc-auto.h
++++ b/objc/objc-auto.h
+@@ -56,4 +56,51 @@
+ OBJC_EXPORT BOOL objc_is_finalized(void *ptr);
+ 
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the garbage
++ * collection functions of the objc-auto.h of Mac OS X 10.5 were added.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++/* The options of objc_collect. */
++enum {
++    OBJC_RATIO_COLLECTION        = (0 << 0),
++    OBJC_GENERATIONAL_COLLECTION = (1 << 0),
++    OBJC_FULL_COLLECTION         = (2 << 0),
++    OBJC_EXHAUSTIVE_COLLECTION   = (3 << 0),
++    OBJC_COLLECT_IF_NEEDED       = (1 << 3),
++    OBJC_WAIT_UNTIL_DONE         = (1 << 4)
++};
++
++/* The options of objc_clear_stack. */
++enum {
++    OBJC_CLEAR_RESIDENT_STACK = (1 << 0)
++};
++
++OBJC_EXPORT void objc_collect(unsigned long options);
++OBJC_EXPORT BOOL objc_collectingEnabled(void);
++OBJC_EXPORT void objc_setCollectionThreshold(size_t threshold);
++OBJC_EXPORT void objc_setCollectionRatio(size_t ratio);
++OBJC_EXPORT void objc_startCollectorThread(void);
++OBJC_EXPORT void objc_clear_stack(unsigned long options);
++OBJC_EXPORT void objc_finalizeOnMainThread(Class cls);
++
++OBJC_EXPORT BOOL objc_atomicCompareAndSwapGlobal(id predicate, id replacement,
++                                                 volatile id *objectLocation);
++OBJC_EXPORT BOOL objc_atomicCompareAndSwapGlobalBarrier(id predicate, id replacement,
++                                                        volatile id *objectLocation);
++OBJC_EXPORT BOOL objc_atomicCompareAndSwapInstanceVariable(id predicate, id replacement,
++                                                           volatile id *objectLocation);
++OBJC_EXPORT BOOL objc_atomicCompareAndSwapInstanceVariableBarrier(id predicate,
++                                                                  id replacement,
++                                                                  volatile id *objectLocation);
++OBJC_EXPORT id objc_assign_weak(id value, id *location);
++OBJC_EXPORT id objc_read_weak(id *location);
++
++/* The old names of Mac OS X 10.4. */
++OBJC_EXPORT void objc_set_collection_threshold(size_t threshold);
++OBJC_EXPORT void objc_set_collection_ratio(size_t ratio);
++OBJC_EXPORT void objc_start_collector_thread(void);
++#endif
++
+ #endif

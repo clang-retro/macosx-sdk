@@ -580,6 +580,19 @@ int fsctl(const char *,unsigned long,void*,unsigned long);
 extern int optreset;
 
 #endif /* !_POSIX_C_SOURCE */
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: lchflags and
+ * gethostuuid of Mac OS X 10.5 were added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#if !defined(_POSIX_C_SOURCE)
+struct timespec;
+int	 lchflags(const char *, unsigned int);
+int	 gethostuuid(unsigned char [16], const struct timespec *);
+#endif
+#endif
+
 __END_DECLS
 
 #endif /* !_UNISTD_H_ */

@@ -1,0 +1,40 @@
+--- a/libkern/OSAtomic.h
++++ b/libkern/OSAtomic.h
+@@ -154,6 +154,37 @@
+  */
+ void    OSMemoryBarrier( void );
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the
++ * functions that the OSAtomic.h of Mac OS X 10.5 adds were added.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++int32_t	OSAtomicOr32Orig( uint32_t theMask, volatile uint32_t *theValue );
++int32_t	OSAtomicOr32OrigBarrier( uint32_t theMask, volatile uint32_t *theValue );
++int32_t	OSAtomicAnd32Orig( uint32_t theMask, volatile uint32_t *theValue );
++int32_t	OSAtomicAnd32OrigBarrier( uint32_t theMask, volatile uint32_t *theValue );
++int32_t	OSAtomicXor32Orig( uint32_t theMask, volatile uint32_t *theValue );
++int32_t	OSAtomicXor32OrigBarrier( uint32_t theMask, volatile uint32_t *theValue );
++bool	OSAtomicCompareAndSwapInt( int oldValue, int newValue, volatile int *theValue );
++bool	OSAtomicCompareAndSwapIntBarrier( int oldValue, int newValue, volatile int *theValue );
++bool	OSAtomicCompareAndSwapLong( long oldValue, long newValue, volatile long *theValue );
++bool	OSAtomicCompareAndSwapLongBarrier( long oldValue, long newValue, volatile long *theValue );
++bool	OSAtomicCompareAndSwapPtr( void *oldValue, void *newValue, void * volatile *theValue );
++bool	OSAtomicCompareAndSwapPtrBarrier( void *oldValue, void *newValue, void * volatile *theValue );
++
++/* A lockless LIFO queue. */
++typedef volatile struct {
++	void	*opaque1;
++	long	 opaque2;
++} OSQueueHead;
++
++#define	OS_ATOMIC_QUEUE_INIT	{ NULL, 0 }
++
++void	OSAtomicEnqueue( OSQueueHead *list, void *element, size_t offset );
++void	*OSAtomicDequeue( OSQueueHead *list, size_t offset );
++#endif
++
+ __END_DECLS
+ 
+ #endif /* _OSATOMIC_H_ */

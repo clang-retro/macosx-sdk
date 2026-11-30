@@ -71,6 +71,17 @@ extern void * dlsym(void * __handle, const char * __symbol);
 #define	RTLD_DEFAULT	((void *) -2)	/* Use default search algorithm. */
 #endif /* not POSIX */
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: dlopen_preflight of
+ * Mac OS X 10.5 was added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#ifndef _POSIX_C_SOURCE
+extern int dlopen_preflight(const char * __path);
+#endif
+#endif
+
 #ifdef __cplusplus
 }
 #endif

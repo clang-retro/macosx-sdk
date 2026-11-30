@@ -81,13 +81,16 @@ mach_port_t IODataQueueAllocateNotificationPort();
 
 /*
  * clang-retro macosx-sdk changed this file on 2026-11-30: it adds
- * IODataQueueEnqueue, which IOKit of Mac OS X 10.5 exports and the
- * Mac OS X 10.5 SDK declares.
+ * IODataQueueEnqueue and IODataQueueSetNotificationPort, which IOKit of
+ * Mac OS X 10.5 exports and the Mac OS X 10.5 SDK declares.
  */
 #include <AvailabilityMacros.h>
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_5
 /* Put DATASIZE bytes of DATA at the tail of DATAQUEUE. */
 IOReturn IODataQueueEnqueue(IODataQueueMemory *dataQueue, void *data, uint32_t dataSize)
+    AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+/* Set the port that gets a message when data comes into DATAQUEUE. */
+IOReturn IODataQueueSetNotificationPort(IODataQueueMemory *dataQueue, mach_port_t notifyPort)
     AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 

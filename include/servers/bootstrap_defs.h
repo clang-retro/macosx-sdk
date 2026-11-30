@@ -58,4 +58,20 @@ typedef boolean_t *bool_array_t;
 #define BOOTSTRAP_STATUS_ACTIVE			1
 #define BOOTSTRAP_STATUS_ON_DEMAND		2
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: bootstrap_strerror
+ * of Mac OS X 10.5 was added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#include <mach/kern_return.h>
+#ifdef __cplusplus
+extern "C" {
+#endif
+const char *bootstrap_strerror(kern_return_t);
+#ifdef __cplusplus
+}
+#endif
+#endif
+
 #endif /* _BOOTSTRAP_DEFS_ */

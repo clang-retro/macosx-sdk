@@ -1,0 +1,20 @@
+--- a/objc/Protocol.h
++++ b/objc/Protocol.h
+@@ -32,10 +32,17 @@
+ 
+ #import <objc/Object.h>
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: <objc/runtime.h>
++ * also defines this structure, thus the definition has a guard.
++ */
++#ifndef _OBJC_METHOD_DESCRIPTION_DEFINED
++#define _OBJC_METHOD_DESCRIPTION_DEFINED
+ struct objc_method_description {
+ 	SEL name;
+ 	char *types;
+ };
++#endif
+ struct objc_method_description_list {
+         int count;
+         struct objc_method_description list[1];

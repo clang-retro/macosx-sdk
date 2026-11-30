@@ -1415,6 +1415,31 @@ CURL_EXTERN const char *curl_easy_strerror(CURLcode);
  */
 CURL_EXTERN const char *curl_share_strerror(CURLSHcode);
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the socket type
+ * and the functions that curl 7.16.3 (Mac OS X 10.5) adds, from the
+ * curl.h of that version.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#ifndef curl_socket_typedef
+typedef int curl_socket_t;
+#define CURL_SOCKET_BAD -1
+#define curl_socket_typedef
+#endif /* curl_socket_typedef */
+
+typedef size_t (*curl_formget_callback)(void *arg, const char *buf, size_t len);
+CURL_EXTERN int curl_formget(struct curl_httppost *form, void *arg,
+                             curl_formget_callback append);
+CURL_EXTERN char *curl_easy_escape(CURL *handle,
+                                   const char *string,
+                                   int length);
+CURL_EXTERN char *curl_easy_unescape(CURL *handle,
+                                     const char *string,
+                                     int length,
+                                     int *outlength);
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
+
 #ifdef  __cplusplus
 }
 #endif
