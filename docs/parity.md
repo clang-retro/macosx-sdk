@@ -82,6 +82,42 @@ Objective-C classes. These rules apply to all patterns:
 | AppKit | `^NS(Nav\|FBE\|AppleMenu\|Download\|DrawTruth)[A-Z]`, `^NSAFM\w*Handle$`, `^NSAccessibilityRaise\w*Exception$` but not `NSAccessibilityRaiseBadArgumentException`, `^kTheme[A-Z]`, `^NX\w*Rect$` | C | Private names of AppKit: Navigation panels, file browser engine, Apple menu, downloads, theme metrics, accessibility errors and old NeXT rectangle functions. |
 | Foundation | `^NS(KeyValue\|Concrete\|Placeholder)`, `PredicateOperator$`, `^NSScript\w*Description$` but not `NSScriptClassDescription` and `NSScriptCommandDescription` | class | Private classes of Foundation: key-value coding helpers, class-cluster members, predicate operators and scripting descriptions. |
 | Foundation | `^NS(LRUFileList\|URLLog\|URLReport\|URLDownload)` | C | Private file cache, log and download names of the URL loading system. |
+| AppKit | `^DPS(AllocUserObjectLock\|HostName\|NextUserObject\|ContextExceptionInfo)$`, `^DPS\w+ExceptionUserInfo$`, `^NS(DPS\|Graphics)RunLoopMode$` | C | Display PostScript client state and run loop modes that no header declares. `psops.h` and the `DPS...Exception` names stay public. |
+| AppKit | 18 `^NSAFM...$` table names (`NSAFMCharWidth`, `NSAFMIsFixedPitch`), `Blockname$` | C | Tables and block names of the AFM font metrics parser. The `NSAFM...` keys of `NSFont.h` (`NSAFMAscender`) stay public. |
+| AppKit | `^NSAccessibility...$` helpers (`NSAccessibilityAttributeGetter`, `NSAccessibilityLogError`), `^Raise(Get\|Set)AttributeNilHelpingParentException$` | C | Internal helpers of the accessibility interface of AppKit. |
+| AppKit | `^NSDraw(HelpArea\|HelpResults\|Menu\|Overlay\|ScopeBar\|SearchArea\|SearchResults\|SourceList)` | C | Private drawing functions of menus, the menu search and source lists (10.5). |
+| AppKit | `^NS\w+InterfaceStyleDefault(Value)?$` and 3 other `...Default` keys, old default names (`NSSystemFont`, `NSMenuFlashCount`, `NSGetBooleanDefault`) | C | User defaults keys and default values of AppKit. `NSInterfaceStyleDefault` stays public. |
+| AppKit | `^NS(Click\|FocusReceived\|Hilited\|Idle\|Key...\|Mouse...\|Scrolled\|SelectionMade)Notification$` | C | Old NeXTSTEP event notifications. |
+| AppKit | `^NSApple\w+Changed(Notification)?$`, other private notifications (`NSWindowDidOrderOnScreenNotification`, `NSComboBoxCell...Notification`), `^NSPreferences(ContentSize\|SelectedIndex\|DidChange)$` | C | Private notifications of AppKit and of the preferences window. |
+| AppKit | `Trace$`, `^NSMiscTraceFlavor$` | C | Debug trace flags of the text system. |
+| AppKit | `^NS(Embossment\|Glow\|Recoloring\|Shadow\|Tint)\w*EffectKey$`, `^NSImageName(MoveSpl\w+\|Script)Template$` | C | Private image effect keys and image names (10.5). |
+| AppKit | `^NS(Font\|Main\|RecentDocuments\|Services\|Windows)MenuName$` | C | Names of the standard menus in nib files. |
+| AppKit | `^NSRuler(Unit\w+\|Hash\w+\|LabelInterval\|DocViewToRulerConversion)$`, `RulerMarkerTag$` | C | Keys of the ruler unit table and tags of the ruler markers. |
+| AppKit | `^NS(DIB\|PNG\|RectangularTextSelection\|Selection\|Typed\w+)PboardType$` | C | Private pasteboard types. |
+| AppKit | `NSConvertFile`, `NSConvertType`, `NSExpandPasteboard`, `NSPossibleConversionSourcesForType`, `NSServiceListenerName`, `NSInputManagerPortName`, `^NXWorkspace(Reply)?Name$` | C | Internals of the pasteboard filter services, the services and the input managers. |
+| AppKit | `CanonicalStringBuffer$` | C | Internal string buffer of the key binding manager. |
+| AppKit, Foundation | `^NS(ClassAndMethod\|ErrorCode\|LastTransaction\|Selector)ExceptionInfo$`, `^NS(RTF\|Serialize\|Deserialize\|OtherSerialization)Exception$` | C | Exception user info keys and exceptions of the RTF and serialization code. |
+| AppKit | 5 `...DocumentAttribute` names (`NSUTIDocumentAttribute`), `NSZipTextDocumentType`, `NSUnderlineSpellingMask`, 8 `...AttributeName` names (`NSSmallCapsAttributeName`) | C | Private document and text attributes of the text system. |
+| AppKit | `^NSSpeech(RecognizerCommands\|RecognizerDisplayed\|SynthesizerBoundary)` | C | Private keys of the speech recognizer and the speech synthesizer. |
+| AppKit | `PropertyTag$`, `NSViewCarbonControlMagicPartCode`, `NSMenuToCarbonIndex`, `GetCarbonMenu`, `^NSAccessoryViewPDE(Create\|Destroy)$` | C | Bridge between Carbon and Cocoa windows, controls, menus and print dialogs. |
+| AppKit | `^NSHelp(RTFD?Key\|Version(Key\|Value))$`, `NSToolTipHelpKey`, `NSContextHelpFilename`, `NSShowSystemInfoPanel` | C | Keys of the help files and the system information panel. |
+| AppKit | `^NSFont(Collection\|Favorites)(Path\|Filename)(ForUser)?$`, `NSFontFlippedMatrix`, `NSTextFontInfo`, `NSGlyphGeneratorSetCoversCharacter` | C | Internals of the font panel and the font collections. |
+| AppKit | `^NSFullScreenMode(Animation\|AspectRatio\|BackgroundColor)$`, `^NS(Localized)?(Key\|Value)DictionaryControllerKey$`, `^NSPrintInfo\w+AttributeKeys$`, `NSPrintReverseOrientation`, `^NSStringFromToolbar\w+$`, `NSToolbarFixedWidthSpaceItemIdentifier`, `^NSRuleEditorRowCountChange(Indexes\|Type)$` | C | Private keys of full screen mode, the dictionary controller, the print info, the toolbar and the rule editor. The public `NSFullScreenMode...` keys stay public. |
+| AppKit | internal geometry, range and document names (`NSCompositeRect`, `NSRectToCGSRect`, `NSOrderRanges`, `NSDataLinkFilenameExtension`), `^(GDB\|IB)\w+$` | C | Internal geometry, drawing, range and document names, and debug and Interface Builder names. |
+| AppKit | 21 `^NS...Option$` names of 10.3 (`NSAllowsNullArgumentOption`), `^NS(Color\|Icon\|PathValue\|Font\w*Value)Binding$` | C | Binding names that 10.3 exports but that no header declared (the 10.3 headers had no binding name constants). 10.4 renamed the options to `NS...BindingOption` and declares them. |
+| AppKit, Foundation | `^NS(AppKit\|Foundation)VersionString$` | C | Version strings of the framework. Programs use the version numbers. |
+| AppKit, Foundation | `^NSChunk(Zone)?(Malloc\|Realloc)$` | C | Internal memory functions. |
+| AppKit | `^(?!NS\|NX\|DPS\|PS)[A-Z]` | C | Internal functions of the image readers and writers (GIF, Targa) and of the RTF reader (`RTFGetToken`). |
+| AppKit, Foundation | `^[a-z]`, but not `fontPanel`, `isMultiThreaded` and `panel` | C | Internal functions and variables with a lower case name (callbacks, tables, image codecs). The three names that are kept are method names in the headers. |
+| Foundation | `^(YES\|NO\|nil\|Nil\|NULL)$` | C | Data symbols with the names of the macros `YES`, `NO`, `nil`, `Nil` and `NULL`. The headers define them as macros. |
+| Foundation | `^NS(Allocate\|Reallocate\|Free)(ObjectArray\|ScannedUncollectable)$`, `^NS(Collected)?(Scanned\|Unscanned)Zone$`, `NSMallocZone`, `NSZoneReallyFree` | C | Internal memory zones and allocation functions of the garbage collector. |
+| Foundation | `^NS(Push\|Pop)AutoreleasePool$`, `^NS(Top)?AutoreleasePoolCount$`, `NSAutoreleaseObject`, 6 debug names (`NSLog2`, `NSHangOnMallocError`) | C | Internal autorelease pool and debug functions. |
+| AppKit, Foundation | 20 internal names (`NSHashCString`, `NSConvertToLower`, `NSIntersectsRange`, `NSNeXTRootDirectory`, `NSAffineTransformStructIdentity`) | C | Internal string, range, path and geometry functions. |
+| Foundation | `^NS(DebugDescription\|Description\|DestinationFilePath\|UserStringVariant)ErrorKey$`, `^NSError(ClientCertificate(Chain\|State)\|PeerCertificateChain\|FailingURL)Key$`, `NSFileExtendedAttributes` | C | Private keys of errors and file attributes. Some are public after 10.5. |
+| Foundation | `^NSHTTPCookie(LocationHeader\|StorageServerCookies(Changed\|Synced))$`, `NSURLLocalizedString`, `NSXMLTidyBufferDecode` | C | Internals of the URL loading system and of the XML parser. |
+| Foundation | 9 `^NSJava...$` names that `NSJavaSetup.h` does not declare (`NSJavaSetSystemProperty`), `^NS_CF` | C | Internals of the Java bridge and of the CoreFoundation bridge. |
+| AppKit | every class that is not one of the 164 public classes (the pattern lists them: `^(?!NS(?:ATSTypesetter\|ActionCell\|...)$)`) | class | Classes that are not in the class lists of the AppKit references of 10.0 to 10.5: cluster members, cells and views of the panels, readers and writers, Carbon bridges and other internal classes. |
+| Foundation | every class that is not one of the 170 public classes (the pattern lists them: `^(?!NS(?:AffineTransform\|AppleEventDescriptor\|...)$)`) | class | Classes that are not in the class lists of the Foundation references of 10.0 to 10.5: cluster members (`NSPathStore2`, `NSintNumber`), URL protocol, expression and XML internals. |
 | IOBluetooth | names that do not start with `IOBluetooth`, `OBEX`, `Bluetooth` or `k` | C | Internal functions of IOBluetooth: a copy of MoreFiles, the notification library and the device manager. |
 | IOBluetooth | `^BluetoothHCI[A-Z]`, `^IOBluetooth(Preference\|CSRLib\|NotificationLib)` | C | Private HCI, preference, CSR chip and notification layers. |
 | IOBluetooth | classes that do not start with `IOBluetooth` or `OBEX`, `^IOBluetoothConcrete`, `IOBluetoothNS...UserNotification`, `...CSupportObject` | class | Private classes of IOBluetooth. |
@@ -146,13 +182,11 @@ private groups.
 | --- | ---: | --- | --- |
 | QuickTime | 1717 | `Media...` 234, `QTSCond...` 67, `QTSSourcer...` 45, `QTList...` 44, other `New/Dispose/Invoke...UPP` | Most `Media...` names are the internal media layer. `QTSSourcer` and `QTList` are possibly public; their prototypes are not known. `QTSCond` is possibly private. |
 | ApplicationServices | 1444 | `CGContext...` 129, `CTFont...` 81, `CGFont...` 79, `kCTFont...` 64, `CGImage...` 53 | The 10.5 CoreText headers are installed for 10.5 only; the CoreText names that are left are not public in 10.5. The `CGContext`, `CGFont` and `CGImage` names that are left are not in the 10.0 to 10.5 documentation and are probably private. |
-| AppKit | 546 | `NSAccessibility...` 28, `NSSpeech...` 10, `NSColor...` classes 9, `NSToolbar...` classes 9, `NSFont...` 8, `NSRuler...` 8 | Many are private notification and key names. |
 | Carbon | 497 | `DrawTheme...WithContext` and other Appearance names 31, `TSM...`, the private `TIS...` names, some UPPs (`EventLoopObserver`, `TXN...`) | Probably private: no published prototype is known. |
 | CoreServices | 475 | `ExceptionHandler` and `NSL...Notify` UPPs, `CFNetDiagnostic...`, private `kCFStream...` properties | `ExceptionHandler` needs a full `MachineExceptions.h`; the rest is probably private. |
 | libSystem | 408 | `xdr__lu_...` 31, private `notify...` 12, `malloc_zones` and other malloc globals 12, `CC_..._Transform` 3 | Probably all private (lookupd internals, `notify_private.h`, malloc debug globals). |
 | Security | 119 | `SecKeychain...` 41, `SecCertificate...` 21 | On 10.4 these are in the `*Priv.h` headers of libsecurity_keychain; the 10.5 public names are declared for 10.5. |
 | IOBluetooth | 181 | `IOBluetooth...` C functions, `OBEXFileTransferServices...` 32, `IOBluetooth...` classes 20 | The `IOBluetooth...` names and classes that are left are probably private. No public C header for `OBEXFileTransferServices...` is known; the Objective-C class is declared. |
-| Foundation | 182 | `NSError...` 4, `NSHash...` 4, `NSURLConnection...` classes 4 | Small groups; many private. |
 | CoreFoundation | 181 | `CFPasteboard...` 24, `kCFStream...` 19, `CFWeak...` 17 | `CFPasteboard` and `CFWeak` are private. |
 | AddressBook | 178 | `ABInitial...` 11, `ABBuilt...` 10, `ABPeople...` 6 | Mostly private. |
 | DiscRecording | 173 | `DRXMLNode...` 94, `DiscRec...` 53 | Probably private (XML and internal layers). |
@@ -228,7 +262,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Accelerate.framework | yes | 7075 | 2566 | 36% | 4500 | 99% |
 | AddressBook.framework | yes | 363 | 185 | 50% | 0 | 50% |
 | AGL.framework | yes | 71 | 42 | 59% | 0 | 59% |
-| AppKit.framework | yes | 2477 | 1475 | 59% | 456 | 72% |
+| AppKit.framework | yes | 2477 | 1475 | 59% | 1000 | 99% |
 | AppKitScripting.framework | no | 2 | 0 | 0% | 0 | 0% |
 | AppleScriptKit.framework | yes | 120 | 2 | 1% | 0 | 1% |
 | AppleShareClient.framework | no | 14 | 0 | 0% | 0 | 0% |
@@ -256,7 +290,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | DVDPlayback.framework | yes | 200 | 113 | 56% | 0 | 56% |
 | ExceptionHandling.framework | yes | 5 | 5 | 100% | 0 | 100% |
 | ForceFeedback.framework | no | 20 | 0 | 0% | 0 | 0% |
-| Foundation.framework | yes | 984 | 581 | 59% | 221 | 76% |
+| Foundation.framework | yes | 984 | 583 | 59% | 401 | 100% |
 | FWAUserLib.framework | no | 83 | 0 | 0% | 0 | 0% |
 | GLUT.framework | yes | 189 | 126 | 66% | 0 | 66% |
 | ICADevices.framework | no | 176 | 0 | 0% | 29 | 0% |
@@ -322,5 +356,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 31848 | 56% | 14109 | 76% |
+| **All** | | 55919 | 31850 | 56% | 14833 | 77% |
 <!-- parity table end -->

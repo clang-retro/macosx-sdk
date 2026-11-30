@@ -48,6 +48,12 @@ APPKIT_EXTERN NSString *NSFindPanelSearchOptionsPboardType AVAILABLE_MAC_OS_X_VE
 APPKIT_EXTERN NSString *NSFindPanelCaseInsensitiveSearch AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 APPKIT_EXTERN NSString *NSFindPanelSubstringMatch AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The locale identifier that allows all the Roman input sources, for
+   setAllowedInputSourceLocales: (10.5 and later). */
+APPKIT_EXTERN NSString *NSAllRomanInputSourcesLocaleIdentifier AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 /* The kinds of substring match of the find panel (10.5 and later). */
 typedef enum {
 	NSFindPanelSubstringMatchTypeContains = 0,
