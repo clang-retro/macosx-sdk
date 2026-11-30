@@ -46,6 +46,7 @@ typedef struct TXNTab TXNTab;
 typedef struct TXNMargins TXNMargins;
 typedef union TXNControlData TXNControlData;
 typedef struct TXNCarbonEventInfo TXNCarbonEventInfo;
+typedef struct TXNTextBoxOptionsData TXNTextBoxOptionsData;
 
 typedef struct OpaqueTXNObject *TXNObject;
 
@@ -740,6 +741,36 @@ extern TXNVersionValue TXNVersionInformation(TXNFeatureBits *oFeatureFlags) AVAI
 extern OSStatus HITextViewCreate(const HIRect *inBoundsRect, OptionBits inOptions, TXNFrameOptions inTXNFrameOptions, HIViewRef *outTextView) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
 extern TXNObject HITextViewGetTXNObject(HIViewRef inTextView) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus HITextViewSetBackgroundColor(HIViewRef inTextView, CGColorRef inColor) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus HITextViewCopyBackgroundColor(HIViewRef inTextView, CGColorRef *outColor) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus TXNIsObjectAttachedToSpecificWindow(TXNObject iTXNObject, WindowRef iWindow, Boolean *oAttached) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OptionBits TXNTextBoxOptions;
+
+enum {
+    kTXNSetFlushnessMask = 1 << 0,
+    kTXNSetJustificationMask = 1 << 1,
+    kTXNUseFontFallBackMask = 1 << 2,
+    kTXNRotateTextMask = 1 << 3,
+    kTXNUseVerticalTextMask = 1 << 4,
+    kTXNDontUpdateBoxRectMask = 1 << 5,
+    kTXNUseCGContextRefMask = 1 << 6,
+};
+
+struct TXNTextBoxOptionsData {
+    TXNTextBoxOptions optionTags;
+    Fract flushness;
+    Fract justification;
+    Fixed rotation;
+    void *options;
+};
+
+extern OSStatus TXNDrawUnicodeTextBox(const UniChar *iText, UniCharCount iLen, Rect *ioBox, ATSUStyle iStyle, const TXNTextBoxOptionsData *iOptions) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus TXNDrawCFStringTextBox(CFStringRef iText, Rect *ioBox, ATSUStyle iStyle, const TXNTextBoxOptionsData *iOptions) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 #pragma options align=reset
 

@@ -11,6 +11,11 @@
 
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
+#if !defined(__has_include) || __has_include(<QD/QD.h>)
+#include <QD/QD.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -87,6 +92,10 @@ extern void DisposeGetScrapDataUPP(GetScrapDataUPP userUPP) AVAILABLE_MAC_OS_X_V
 extern OSErr InvokeGetScrapDataUPP(ScrapType requestedFormat, Handle dataH, void *srcDataGetterRefCon, GetScrapDataUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr TranslateScrap(GetScrapDataUPP sourceDataGetter, void *sourceDataGetterRefCon, ScrapType destinationFormat, Handle destinationData, short progressDialogID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetTranslationAdvertisement(ComponentInstance self, PicHandle advertisement) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr UpdateTranslationProgress(ComponentInstance self, short percentDone, Boolean *canceled) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 #pragma options align=reset
 

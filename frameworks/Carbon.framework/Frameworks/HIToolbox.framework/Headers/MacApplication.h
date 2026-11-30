@@ -11,6 +11,7 @@
 
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
+#include <HIToolbox/HIObject.h>
 #include <HIToolbox/Menus.h>
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
 #include <QD/QD.h>
@@ -77,6 +78,34 @@ extern ScriptCode GetApplicationScript(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND
 extern OSStatus HIAboutBox(CFDictionaryRef inOptions) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
 extern OSStatus HISearchWindowShow(CFStringRef inSearchString, OptionBits inFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const double kHIToolboxVersionNumber AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern HIObjectRef HIApplicationGetCurrent(void) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+enum {
+    kHIHotKeyModeAllEnabled = 0,
+    kHIHotKeyModeAllDisabled = 1 << 0,
+    kHIHotKeyModeAllDisabledExceptUniversalAccess = 1 << 1,
+};
+
+#define kHISymbolicHotKeyCode CFSTR("kHISymbolicHotKeyCode")
+
+#define kHISymbolicHotKeyModifiers CFSTR("kHISymbolicHotKeyModifiers")
+
+#define kHISymbolicHotKeyEnabled CFSTR("kHISymbolicHotKeyEnabled")
+
+extern OSStatus CopySymbolicHotKeys(CFArrayRef *outHotKeyArray) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern void * PushSymbolicHotKeyMode(OptionBits inOptions) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void PopSymbolicHotKeyMode(void *inToken) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OptionBits GetSymbolicHotKeyMode(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFStringRef CreateTypeStringWithOSType(OSType inType) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern OSStatus HICreateTransformedCGImage(CGImageRef inImage, OptionBits inTransform, CGImageRef *outImage) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 #pragma options align=reset
 

@@ -108,6 +108,28 @@ extern SInt32 GetCaretTime(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern Boolean IsCmdChar(const EventRecord *event, short test) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern UInt8 LMGetKbdLast(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetKbdLast(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern UInt8 LMGetKbdType(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetKbdType(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern SInt16 LMGetKeyRepThresh(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetKeyRepThresh(SInt16 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern SInt16 LMGetKeyThresh(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetKeyThresh(SInt16 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern SInt16 LMGetTheMenu(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern UInt8 LMGetWordRedraw(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetWordRedraw(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 enum {
     nullEvent = 0,
     mouseDown = 1,

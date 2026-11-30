@@ -658,8 +658,9 @@ Services and ApplicationServices first, as Apple's header does.
   (`Ink.h`). `Carbon.h` includes it only if the release has Ink.
 - ImageCapture: the classic Image Capture API (`ICAApplication.h`):
   the parameter blocks, objects, properties and the download
-  functions. The dictionary functions of 10.4 and 10.5 and the `kICA*`
-  string keys are not there yet.
+  functions, the session and upload functions of 10.4 and the `kICA*`
+  string keys of 10.4 and 10.5. The device dictionary functions are
+  not there yet.
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
 the headers of HIToolbox can use them without a circular include.

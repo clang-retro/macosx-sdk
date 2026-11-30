@@ -11,6 +11,13 @@
 
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
+#if !defined(__has_include) || __has_include(<HIServices/HIServices.h>)
+#include <HIServices/HIServices.h>
+#elif __has_include(<HIToolbox/HIServices.h>)
+#include <HIToolbox/HIServices.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
 #include <HIToolbox/CarbonEventsCore.h>
 
 #ifdef __cplusplus
@@ -80,6 +87,20 @@ extern const CFStringRef kHIObjectCustomDataSuperClassIDKey AVAILABLE_MAC_OS_X_V
 extern const CFStringRef kHIObjectCustomDataCDEFProcIDKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 extern const CFStringRef kHIObjectCustomDataClassIDKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern AXUIElementRef AXUIElementCreateWithHIObjectAndIdentifier(HIObjectRef inHIObject, UInt64 inIdentifier) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern HIObjectRef AXUIElementGetHIObject(AXUIElementRef inUIElement) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern void AXUIElementGetIdentifier(AXUIElementRef inUIElement, UInt64 *outIdentifier) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern void AXNotificationHIObjectNotify(CFStringRef inNotification, HIObjectRef inHIObject, UInt64 inIdentifier) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern CFStringRef HICopyAccessibilityRoleDescription(CFStringRef inRole, CFStringRef inSubrole) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFStringRef HICopyAccessibilityActionDescription(CFStringRef inAction) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus HIObjectOverrideAccessibilityContainment(HIObjectRef inHIObject, AXUIElementRef inDesiredParent, AXUIElementRef inDesiredWindow, AXUIElementRef inDesiredTopLevelUIElement) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 #pragma options align=reset
 

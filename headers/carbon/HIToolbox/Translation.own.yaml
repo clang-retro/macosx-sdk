@@ -46,3 +46,6 @@
 - proto: OSErr GetTranslationExtensionName(const FileTranslationSpec *translationMethod, Str31 extensionName)
 - callback: OSErr GetScrapDataProcPtr(ScrapType requestedFormat, Handle dataH, void *srcDataGetterRefCon)
 - proto: OSErr TranslateScrap(GetScrapDataUPP sourceDataGetter, void *sourceDataGetterRefCon, ScrapType destinationFormat, Handle destinationData, short progressDialogID)
+# The functions that a translator calls while it translates.
+- proto: OSErr SetTranslationAdvertisement(ComponentInstance self, PicHandle advertisement)
+- proto: OSErr UpdateTranslationProgress(ComponentInstance self, short percentDone, Boolean *canceled)

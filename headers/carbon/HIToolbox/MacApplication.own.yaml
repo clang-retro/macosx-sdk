@@ -34,3 +34,21 @@
 - proto: ScriptCode GetApplicationScript(void)
 - proto: OSStatus HIAboutBox(CFDictionaryRef inOptions)
 - proto: OSStatus HISearchWindowShow(CFStringRef inSearchString, OptionBits inFlags)
+# The version of HIToolbox.
+- variable: const double kHIToolboxVersionNumber
+- proto: HIObjectRef HIApplicationGetCurrent(void)
+# Symbolic hot keys (the keyboard shortcuts of the system).
+- enum:
+    values:
+    - {name: kHIHotKeyModeAllEnabled, value: 0}
+    - {name: kHIHotKeyModeAllDisabled, value: 1 << 0}
+    - {name: kHIHotKeyModeAllDisabledExceptUniversalAccess, value: 1 << 1}
+- define: {name: kHISymbolicHotKeyCode, value: "CFSTR(\"kHISymbolicHotKeyCode\")"}
+- define: {name: kHISymbolicHotKeyModifiers, value: "CFSTR(\"kHISymbolicHotKeyModifiers\")"}
+- define: {name: kHISymbolicHotKeyEnabled, value: "CFSTR(\"kHISymbolicHotKeyEnabled\")"}
+- proto: OSStatus CopySymbolicHotKeys(CFArrayRef *outHotKeyArray)
+- proto: void *PushSymbolicHotKeyMode(OptionBits inOptions)
+- proto: void PopSymbolicHotKeyMode(void *inToken)
+- proto: OptionBits GetSymbolicHotKeyMode(void)
+- proto: CFStringRef CreateTypeStringWithOSType(OSType inType)
+- proto: OSStatus HICreateTransformedCGImage(CGImageRef inImage, OptionBits inTransform, CGImageRef *outImage)

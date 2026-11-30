@@ -365,6 +365,8 @@ extern OSStatus UpdateStandardFontMenu(MenuRef menu, ItemCount *outHierMenuCount
 
 extern OSStatus GetFontFamilyFromMenuSelection(MenuRef menu, MenuItemIndex item, FMFontFamily *outFontFamily, FMFontStyle *outStyle) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern OSStatus CopyServicesMenuCommandKeys(CFArrayRef *outCommandKeyArray) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 enum {
     noMark = 0,
 };
