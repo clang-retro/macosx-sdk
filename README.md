@@ -25,4 +25,7 @@ Refer to [docs/index.md](docs/index.md).
 
 ## License
 
-Each part has its own license. Refer to [NOTICE.md](NOTICE.md).
+The files that we wrote are under the Apache License v2.0 with LLVM
+Exceptions, the license of the LLVM Project. The headers from Darwin and
+other projects keep their own licenses. Refer to [LICENSE](LICENSE),
+[NOTICE.md](NOTICE.md) and [docs/license.md](docs/license.md).
