@@ -74,7 +74,9 @@ for release in "$@"; do
        build "$arch" "$release" bluetooth "$here/link/bluetooth.m" -framework IOBluetooth \
          -framework IOBluetoothUI -framework Foundation -framework CoreFoundation -lobjc
        build "$arch" "$release" discrecording "$here/link/discrecording.m" -framework DiscRecording \
-         -framework DiscRecordingUI -framework Foundation -framework CoreFoundation -lobjc ;;
+         -framework DiscRecordingUI -framework Foundation -framework CoreFoundation -lobjc
+       build "$arch" "$release" coreservices "$here/link/coreservices.c" -framework CoreServices \
+         -framework CoreFoundation ;;
     esac
     case $release in
     10.0|10.1|10.2) ;;

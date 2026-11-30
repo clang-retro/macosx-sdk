@@ -29,11 +29,19 @@ typedef struct InetMailExchange InetMailExchange;
 typedef struct DNSQueryInfo DNSQueryInfo;
 typedef struct InetInterfaceInfo InetInterfaceInfo;
 
+typedef ProviderRef InetSvcRef;
+
+extern InetSvcRef OTOpenInternetServicesInContext(OTConfigurationRef cfig, OTOpenFlags oflag, OSStatus *err, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTAsyncOpenInternetServicesInContext(OTConfigurationRef cfig, OTOpenFlags oflag, OTNotifyUPP upp, void *contextPtr, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+#define OTOpenInternetServices(cfig, oflags, err) OTOpenInternetServicesInContext(cfig, oflags, err, NULL)
+
+#define OTAsyncOpenInternetServices(cfig, oflags, proc, contextPtr) OTAsyncOpenInternetServicesInContext(cfig, oflags, proc, contextPtr, NULL)
+
 typedef UInt16 InetPort;
 
 typedef UInt32 InetHost;
-
-typedef ProviderRef InetSvcRef;
 
 typedef char InetDomainName[256];
 

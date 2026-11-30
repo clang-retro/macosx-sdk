@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+#
+# Method invocations of the Web Services Core: call an XML-RPC or SOAP
+# method of a remote server (10.2 and later).
+- include: CoreFoundation/CoreFoundation.h
+# The protocols.
+- variable: "const CFStringRef kWSXMLRPCProtocol"
+- variable: "const CFStringRef kWSSOAP1999Protocol"
+- variable: "const CFStringRef kWSSOAP2001Protocol"
+# The keys of the result dictionary.
+- variable: "const CFStringRef kWSFaultString"
+- variable: "const CFStringRef kWSFaultCode"
+- variable: "const CFStringRef kWSFaultExtra"
+- variable: "const CFStringRef kWSNetworkStreamFaultString"
+- variable: "const CFStringRef kWSMethodInvocationResult"
+- variable: "const CFStringRef kWSMethodInvocationResultParameterName"
+- variable: "const CFStringRef kWSMethodInvocationTimeoutValue"
+# The debug properties.
+- variable: "const CFStringRef kWSDebugOutgoingHeaders"
+- variable: "const CFStringRef kWSDebugOutgoingBody"
+- variable: "const CFStringRef kWSDebugIncomingHeaders"
+- variable: "const CFStringRef kWSDebugIncomingBody"
+# The HTTP properties.
+- variable: "const CFStringRef kWSHTTPMessage"
+- variable: "const CFStringRef kWSHTTPResponseMessage"
+- variable: "const CFStringRef kWSHTTPVersion"
+- variable: "const CFStringRef kWSHTTPExtraHeaders"
+- variable: "const CFStringRef kWSHTTPProxy"
+- variable: "const CFStringRef kWSHTTPFollowsRedirects"
+# The SOAP properties.
+- variable: "const CFStringRef kWSSOAPBodyEncodingStyle"
+- variable: "const CFStringRef kWSSOAPMethodNamespaceURI"
+- variable: "const CFStringRef kWSSOAPStyleDoc"
+- variable: "const CFStringRef kWSSOAPStyleRPC"
+- variable: "const CFStringRef kWSSOAPMessageHeaders"
+# The keys of a record (a dictionary that is a SOAP struct).
+- variable: "const CFStringRef kWSRecordParameterOrder"
+- variable: "const CFStringRef kWSRecordNamespaceURI"
+- variable: "const CFStringRef kWSRecordType"
+- typedef: {name: WSMethodInvocationRef, type: struct OpaqueWSMethodInvocationRef*}
+- proto: "CFTypeID WSMethodInvocationGetTypeID(void)"
+- proto: "WSMethodInvocationRef WSMethodInvocationCreate(CFURLRef url, CFStringRef methodName, CFStringRef protocol)"
+- proto: "WSMethodInvocationRef WSMethodInvocationCreateFromSerialization(CFDataRef contract)"
+- proto: "CFDataRef WSMethodInvocationCopySerialization(WSMethodInvocationRef invocation)"
+- proto: "void WSMethodInvocationSetParameters(WSMethodInvocationRef invocation, CFDictionaryRef parameters, CFArrayRef parameterOrder)"
+- proto: "CFDictionaryRef WSMethodInvocationCopyParameters(WSMethodInvocationRef invocation, CFArrayRef* parameterOrder)"
+- proto: "void WSMethodInvocationSetProperty(WSMethodInvocationRef invocation, CFStringRef propertyName, CFTypeRef propertyValue)"
+- proto: "CFTypeRef WSMethodInvocationCopyProperty(WSMethodInvocationRef invocation, CFStringRef propertyName)"
+- proto: "CFDictionaryRef WSMethodInvocationInvoke(WSMethodInvocationRef invocation)"
+- funptr:
+    name: WSMethodInvocationCallBackProcPtr
+    callconv: C
+    return: void
+    args:
+    - {name: invocation, type: WSMethodInvocationRef}
+    - {name: info, type: void*}
+    - {name: outRef, type: CFDictionaryRef}
+- proto: "void WSMethodInvocationSetCallBack(WSMethodInvocationRef invocation, WSMethodInvocationCallBackProcPtr clientCB, WSClientContext* context)"
+- proto: "void WSMethodInvocationScheduleWithRunLoop(WSMethodInvocationRef invocation, CFRunLoopRef runLoop, CFStringRef runLoopMode)"
+- proto: "void WSMethodInvocationUnscheduleFromRunLoop(WSMethodInvocationRef invocation, CFRunLoopRef runLoop, CFStringRef runLoopMode)"
+- proto: "Boolean WSMethodResultIsFault(CFDictionaryRef methodResult)"
+- funptr:
+    name: WSMethodInvocationSerializationProcPtr
+    callconv: C
+    return: CFStringRef
+    args:
+    - {name: invocation, type: WSMethodInvocationRef}
+    - {name: obj, type: CFTypeRef}
+    - {name: info, type: void*}
+- proto: "void WSMethodInvocationAddSerializationOverride(WSMethodInvocationRef invocation, CFTypeID objType, WSMethodInvocationSerializationProcPtr serializationProc, WSClientContext* context)"
+- funptr:
+    name: WSMethodInvocationDeserializationProcPtr
+    callconv: C
+    return: CFTypeRef
+    args:
+    - {name: invocation, type: WSMethodInvocationRef}
+    - {name: msgRoot, type: CFXMLTreeRef}
+    - {name: deserializeRoot, type: CFXMLTreeRef}
+    - {name: info, type: void*}
+- proto: "void WSMethodInvocationAddDeserializationOverride(WSMethodInvocationRef invocation, CFStringRef typeNamespace, CFStringRef typeName, WSMethodInvocationDeserializationProcPtr deserializationProc, WSClientContext* context)"

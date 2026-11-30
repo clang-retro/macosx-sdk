@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+- proto: "InetSvcRef OTOpenInternetServicesInContext(OTConfigurationRef cfig, OTOpenFlags oflag, OSStatus *err, OTClientContextPtr clientContext)"
+- proto: "OSStatus OTAsyncOpenInternetServicesInContext(OTConfigurationRef cfig, OTOpenFlags oflag, OTNotifyUPP upp, void *contextPtr, OTClientContextPtr clientContext)"
+- define: {name: "OTOpenInternetServices(cfig, oflags, err)", value: "OTOpenInternetServicesInContext(cfig, oflags, err, NULL)"}
+- define: {name: "OTAsyncOpenInternetServices(cfig, oflags, proc, contextPtr)", value: "OTAsyncOpenInternetServicesInContext(cfig, oflags, proc, contextPtr, NULL)"}

@@ -277,6 +277,12 @@ extern OSStatus FSFileSecurityGetMode(FSFileSecurityRef fileSec, UInt16 *mode) A
 
 extern OSStatus FSFileSecuritySetMode(FSFileSecurityRef fileSec, UInt16 mode) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+typedef UInt32 FSCatalogInfoBitmap;
+
+extern OSErr FSCreateFileAndOpenForkUnicode(const FSRef *parentRef, UniCharCount nameLength, const UniChar *name, FSCatalogInfoBitmap whichInfo, const FSCatalogInfo *catalogInfo, UniCharCount forkNameLength, const UniChar *forkName, SInt8 permissions, SInt16 *forkRefNum, FSRef *newRef) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Boolean FSIsFSRefValid(const FSRef *ref) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 enum {
     fOnDesk = 1,
     fHasBundle = 8192,
@@ -1100,8 +1106,6 @@ typedef UTCDateTime *UTCDateTimePtr;
 typedef UTCDateTimePtr *UTCDateTimeHandle;
 
 typedef UTCDateTime LocalDateTime;
-
-typedef UInt32 FSCatalogInfoBitmap;
 
 enum {
     kFSCatInfoNone = 0,

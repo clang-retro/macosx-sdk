@@ -15,6 +15,7 @@
 #include <CarbonCore/MacTypes.h>
 #include <CarbonCore/MacErrors.h>
 #include <CarbonCore/Endian.h>
+#include <CarbonCore/AVLTree.h>
 #include <CarbonCore/Aliases.h>
 #include <CarbonCore/CodeFragments.h>
 #include <CarbonCore/Collections.h>
@@ -24,8 +25,10 @@
 #include <CarbonCore/Devices.h>
 #include <CarbonCore/DriverServices.h>
 #include <CarbonCore/DriverSynchronization.h>
+#include <CarbonCore/FSEvents.h>
 #include <CarbonCore/Files.h>
 #include <CarbonCore/Finder.h>
+#include <CarbonCore/Folders.h>
 #include <CarbonCore/Gestalt.h>
 #include <CarbonCore/IntlResources.h>
 #include <CarbonCore/LowMem.h>

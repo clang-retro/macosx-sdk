@@ -2,9 +2,8 @@
 # Written for clang-retro/macosx-sdk from the published documentation of
 # the interface (see docs/carbon.md).
 - include: ApplicationServices/ApplicationServices.h
-- typedef: {name: HIPoint, type: CGPoint}
-- typedef: {name: HISize, type: CGSize}
-- typedef: {name: HIRect, type: CGRect}
+# HIPoint, HISize and HIRect are in HIShape.h of HIServices, because HIShape
+# moved to HIServices in Mac OS X 10.5.
 - typedef: {name: HICoordinateSpace, type: UInt32}
 - enum:
     values:

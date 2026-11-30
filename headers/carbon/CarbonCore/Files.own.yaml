@@ -143,3 +143,7 @@
 - proto: OSStatus FSFileSecuritySetGroup(FSFileSecurityRef fileSec, UInt32 group)
 - proto: OSStatus FSFileSecurityGetMode(FSFileSecurityRef fileSec, UInt16 *mode)
 - proto: OSStatus FSFileSecuritySetMode(FSFileSecurityRef fileSec, UInt16 mode)
+# Mac OS X 10.4: make a file and open one of its forks in one call, and
+# test an FSRef.
+- proto: "OSErr FSCreateFileAndOpenForkUnicode(const FSRef *parentRef, UniCharCount nameLength, const UniChar *name, FSCatalogInfoBitmap whichInfo, const FSCatalogInfo *catalogInfo, UniCharCount forkNameLength, const UniChar *forkName, SInt8 permissions, SInt16 *forkRefNum, FSRef *newRef)"
+- proto: "Boolean FSIsFSRefValid(const FSRef *ref)"

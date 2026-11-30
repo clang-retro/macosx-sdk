@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+#
+# The types of the Web Services Core (10.2 and later): the XML-RPC and
+# SOAP types and the client context of the callbacks.
+- include: CoreFoundation/CoreFoundation.h
+- enum:
+    values:
+    - {name: errWSInternalError, value: -65793}
+    - {name: errWSTransportError, value: -65794}
+    - {name: errWSParseError, value: -65795}
+    - {name: errWSTimeoutError, value: -65796}
+- enum:
+    name: WSTypeID
+    values:
+    - {name: eWSUnknownType, value: 0}
+    - {name: eWSNullType, value: 1}
+    - {name: eWSBooleanType, value: 2}
+    - {name: eWSIntegerType, value: 3}
+    - {name: eWSDoubleType, value: 4}
+    - {name: eWSStringType, value: 5}
+    - {name: eWSDateType, value: 6}
+    - {name: eWSDataType, value: 7}
+    - {name: eWSArrayType, value: 8}
+    - {name: eWSDictionaryType, value: 9}
+- funptr:
+    name: WSClientContextRetainCallBackProcPtr
+    callconv: C
+    return: void*
+    args:
+    - {name: info, type: void*}
+- funptr:
+    name: WSClientContextReleaseCallBackProcPtr
+    callconv: C
+    return: void
+    args:
+    - {name: info, type: void*}
+- funptr:
+    name: WSClientContextCopyDescriptionCallBackProcPtr
+    callconv: C
+    return: CFStringRef
+    args:
+    - {name: info, type: void*}
+- struct:
+    name: WSClientContext
+    size: 20
+    align: power
+    members:
+    - {name: version, type: CFIndex}
+    - {name: info, type: void*}
+    - {name: retain, type: WSClientContextRetainCallBackProcPtr}
+    - {name: release, type: WSClientContextReleaseCallBackProcPtr}
+    - {name: copyDescription, type: WSClientContextCopyDescriptionCallBackProcPtr}
+# The keys of the error dictionary of a stream error.
+- variable: "const CFStringRef kWSStreamErrorMessage"
+- variable: "const CFStringRef kWSStreamErrorDomain"
+- variable: "const CFStringRef kWSStreamErrorError"
+- proto: "CFTypeID WSGetCFTypeIDFromWSTypeID(WSTypeID typeID)"
+- proto: "WSTypeID WSGetWSTypeIDFromCFType(CFTypeRef ref)"

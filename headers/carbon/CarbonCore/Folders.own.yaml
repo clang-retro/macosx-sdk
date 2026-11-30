@@ -1,0 +1,26 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+#
+# The folder notifications: tell the clients that the contents of a
+# folder changed, and subscribe to these notifications. The other
+# Folder Manager functions are in Aliases.h (see Aliases.yaml).
+# A program that includes Folders.h gets FindFolder too.
+- include: CarbonCore/Aliases.h
+- typedef: {name: FNMessage, type: UInt32}
+- enum:
+    values:
+    - {name: kFNDirectoryModifiedMessage, value: 1}
+- typedef: {name: FNSubscriptionRef, type: struct OpaqueFNSubscriptionRef*}
+- enum:
+    values:
+    - {name: kFNNoImplicitAllSubscription, value: 1 << 0}
+    - {name: kFNNotifyInBackground, value: 1 << 1}
+- callback: "void FNSubscriptionProcPtr(FNMessage message, OptionBits flags, void *refcon, FNSubscriptionRef subscription)"
+- proto: "OSStatus FNNotify(const FSRef *ref, FNMessage message, OptionBits flags)"
+- proto: "OSStatus FNNotifyByPath(const UInt8 *path, FNMessage message, OptionBits flags)"
+- proto: "OSStatus FNNotifyAll(FNMessage message, OptionBits flags)"
+- proto: "OSStatus FNSubscribe(const FSRef *directoryRef, FNSubscriptionUPP callback, void *refcon, OptionBits flags, FNSubscriptionRef *subscription)"
+- proto: "OSStatus FNSubscribeByPath(const UInt8 *directoryPath, FNSubscriptionUPP callback, void *refcon, OptionBits flags, FNSubscriptionRef *subscription)"
+- proto: "OSStatus FNUnsubscribe(FNSubscriptionRef subscription)"
+- proto: "OSStatus FNGetDirectoryForSubscription(FNSubscriptionRef subscription, FSRef *ref)"

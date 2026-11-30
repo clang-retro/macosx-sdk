@@ -1,10 +1,124 @@
 /*
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  *
- * Made by tools/gen-carbon.py of clang-retro/macosx-sdk. The
- * declarations of WSMethodInvocation.h are in the other headers of OSServices.
+ * Made by tools/gen-carbon.py of clang-retro/macosx-sdk from
+ * headers/carbon/OSServices/WSMethodInvocation*.yaml. Do not change this file: change the
+ * definitions and make the headers again.
  */
+
 #ifndef __WSMETHODINVOCATION__
 #define __WSMETHODINVOCATION__
-#include <OSServices/OSServices.h>
+
+#include <CarbonCore/CarbonCore.h>
+#include <AvailabilityMacros.h>
+#include <OSServices/WSTypes.h>
+#include <CoreFoundation/CoreFoundation.h>
+
+#ifdef __cplusplus
+extern "C" {
 #endif
+
+#pragma options align=mac68k
+
+
+extern const CFStringRef kWSXMLRPCProtocol AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSSOAP1999Protocol AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSSOAP2001Protocol AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSFaultString AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSFaultCode AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSFaultExtra AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSNetworkStreamFaultString AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSMethodInvocationResult AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSMethodInvocationResultParameterName AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSMethodInvocationTimeoutValue AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern const CFStringRef kWSDebugOutgoingHeaders AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSDebugOutgoingBody AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSDebugIncomingHeaders AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSDebugIncomingBody AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSHTTPMessage AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern const CFStringRef kWSHTTPResponseMessage AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSHTTPVersion AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSHTTPExtraHeaders AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSHTTPProxy AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSHTTPFollowsRedirects AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSSOAPBodyEncodingStyle AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSSOAPMethodNamespaceURI AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSSOAPStyleDoc AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSSOAPStyleRPC AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSSOAPMessageHeaders AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSRecordParameterOrder AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSRecordNamespaceURI AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern const CFStringRef kWSRecordType AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef struct OpaqueWSMethodInvocationRef *WSMethodInvocationRef;
+
+extern CFTypeID WSMethodInvocationGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern WSMethodInvocationRef WSMethodInvocationCreate(CFURLRef url, CFStringRef methodName, CFStringRef protocol) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern WSMethodInvocationRef WSMethodInvocationCreateFromSerialization(CFDataRef contract) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern CFDataRef WSMethodInvocationCopySerialization(WSMethodInvocationRef invocation) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern void WSMethodInvocationSetParameters(WSMethodInvocationRef invocation, CFDictionaryRef parameters, CFArrayRef parameterOrder) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern CFDictionaryRef WSMethodInvocationCopyParameters(WSMethodInvocationRef invocation, CFArrayRef *parameterOrder) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern void WSMethodInvocationSetProperty(WSMethodInvocationRef invocation, CFStringRef propertyName, CFTypeRef propertyValue) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern CFTypeRef WSMethodInvocationCopyProperty(WSMethodInvocationRef invocation, CFStringRef propertyName) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern CFDictionaryRef WSMethodInvocationInvoke(WSMethodInvocationRef invocation) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef void (*WSMethodInvocationCallBackProcPtr)(WSMethodInvocationRef invocation, void *info, CFDictionaryRef outRef);
+
+extern void WSMethodInvocationSetCallBack(WSMethodInvocationRef invocation, WSMethodInvocationCallBackProcPtr clientCB, WSClientContext *context) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern void WSMethodInvocationScheduleWithRunLoop(WSMethodInvocationRef invocation, CFRunLoopRef runLoop, CFStringRef runLoopMode) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern void WSMethodInvocationUnscheduleFromRunLoop(WSMethodInvocationRef invocation, CFRunLoopRef runLoop, CFStringRef runLoopMode) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern Boolean WSMethodResultIsFault(CFDictionaryRef methodResult) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef CFStringRef (*WSMethodInvocationSerializationProcPtr)(WSMethodInvocationRef invocation, CFTypeRef obj, void *info);
+
+extern void WSMethodInvocationAddSerializationOverride(WSMethodInvocationRef invocation, CFTypeID objType, WSMethodInvocationSerializationProcPtr serializationProc, WSClientContext *context) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef CFTypeRef (*WSMethodInvocationDeserializationProcPtr)(WSMethodInvocationRef invocation, CFXMLTreeRef msgRoot, CFXMLTreeRef deserializeRoot, void *info);
+
+extern void WSMethodInvocationAddDeserializationOverride(WSMethodInvocationRef invocation, CFStringRef typeNamespace, CFStringRef typeName, WSMethodInvocationDeserializationProcPtr deserializationProc, WSClientContext *context) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+#pragma options align=reset
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __WSMETHODINVOCATION__ */

@@ -16,5 +16,9 @@
 #include <OSServices/OpenTransportProviders.h>
 #include <OSServices/Power.h>
 #include <OSServices/SCSI.h>
+#include <OSServices/SystemSound.h>
+#include <OSServices/WSMethodInvocation.h>
+#include <OSServices/WSProtocolHandler.h>
+#include <OSServices/WSTypes.h>
 
 #endif /* __OSSERVICES__ */

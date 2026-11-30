@@ -11,11 +11,16 @@
 
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
+#if !defined(__has_include) || __has_include(<HIServices/HIServices.h>)
+#include <HIServices/HIServices.h>
+#elif __has_include(<HIToolbox/HIServices.h>)
+#include <HIToolbox/HIServices.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
 #include <HIToolbox/Appearance.h>
 #include <HIToolbox/CarbonEventsCore.h>
 #include <HIToolbox/Controls.h>
-#include <HIToolbox/HIGeometry.h>
-#include <HIToolbox/HIShape.h>
 #include <HIToolbox/Menus.h>
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
 #include <QD/QD.h>

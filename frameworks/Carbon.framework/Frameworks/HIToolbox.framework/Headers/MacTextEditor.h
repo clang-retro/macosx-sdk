@@ -11,9 +11,15 @@
 
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
+#if !defined(__has_include) || __has_include(<HIServices/HIServices.h>)
+#include <HIServices/HIServices.h>
+#elif __has_include(<HIToolbox/HIServices.h>)
+#include <HIToolbox/HIServices.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
 #include <HIToolbox/Drag.h>
 #include <HIToolbox/Events.h>
-#include <HIToolbox/HIGeometry.h>
 #include <HIToolbox/HIObject.h>
 #include <HIToolbox/HIView.h>
 #include <HIToolbox/Menus.h>

@@ -25,7 +25,6 @@
 #include <HIToolbox/Dialogs.h>
 #include <HIToolbox/Drag.h>
 #include <HIToolbox/Events.h>
-#include <HIToolbox/HIGeometry.h>
 #include <HIToolbox/HIToolbar.h>
 #include <HIToolbox/Menus.h>
 #if !defined(__has_include) || __has_include(<QD/QD.h>)

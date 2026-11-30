@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+#
+# The system sounds: play the alert sound, or a sound file as a system
+# sound (10.2 and later).
+- include: CoreFoundation/CoreFoundation.h
+- enum:
+    values:
+    - {name: kSystemSoundNoError, value: 0}
+    - {name: kSystemSoundUnspecifiedError, value: -1500}
+    - {name: kSystemSoundClientTimedOutErr, value: -1501}
+- typedef: {name: SystemSoundActionID, type: UInt32}
+- callback: "OSStatus SystemSoundCompletionProcPtr(SystemSoundActionID actionID, void *userData)"
+- proto: "void AlertSoundPlay(void)"
+- proto: "void AlertSoundPlayCustomSound(SystemSoundActionID inAction)"
+- proto: "void SystemSoundPlay(SystemSoundActionID inAction)"
+- proto: "OSStatus SystemSoundGetActionID(const FSRef *userFile, SystemSoundActionID *outAction)"
+- proto: "OSStatus SystemSoundRemoveActionID(SystemSoundActionID inAction)"
+- proto: "OSStatus SystemSoundSetCompletionRoutine(SystemSoundActionID inAction, CFRunLoopRef inRunLoop, CFStringRef inRunLoopMode, SystemSoundCompletionUPP inCompletionRoutine, void *inUserData)"
+- proto: "void SystemSoundRemoveCompletionRoutine(SystemSoundActionID inAction)"
