@@ -28,7 +28,10 @@ The script does these steps:
   6. It applies the patches of headers/patches to OUT, and the patches of
      headers/patches/frameworks to OUT/../frameworks. Each patch adds
      a notice that tells the change and its date.
-  7. It makes the Carbon headers of headers/carbon with
+  7. It installs the headers of Mac OS X 10.6 into OUT/../include-10.6
+     (headers/darwin-10.6.manifest, headers/mig-10.6.list,
+     headers/own-10.6 and headers/patches-10.6).
+  8. It makes the Carbon headers of headers/carbon with
      tools/gen-carbon.py.
 
 A changed Darwin header starts with a notice that tells the change and
@@ -88,7 +91,8 @@ CHANGE_DATE = "2026-11-28"
 CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "xnukernel": "2026-11-30", "xnuversion": "2026-11-30",
                 "ionetkernel": "2026-11-30", "rpcgen": "2026-11-30",
-                "configure": "2026-11-30", "autoheader": "2026-11-30"}
+                "configure": "2026-11-30", "autoheader": "2026-11-30",
+                "xnu106": "2026-11-30", "libc106": "2026-11-30"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -110,6 +114,10 @@ NOTICES = {
     "autoheader": "the #undef lines were replaced with the values of the configure script "
                   "for Mac OS X 10.5 (headers/configure/ of clang-retro macosx-sdk), "
                   "as config.status does",
+    "xnu106": "the kernel-only and private blocks were removed with unifdef, as the xnu build "
+              "does for the user headers of Mac OS X 10.6",
+    "libc106": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
+               "as the Libc build does for Mac OS X 10.6",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -120,6 +128,21 @@ def notice(source, transform):
     return ("/*\n * clang-retro macosx-sdk changed this file on %s: %s.\n"
             " * The original file is %s of the Darwin sources.\n */\n"
             % (CHANGE_DATES.get(transform, CHANGE_DATE), NOTICES[transform], source))
+
+
+# The UNIFDEF_ macros of the Libc-594 build for Mac OS X
+# (Platforms/MacOSX/Makefile.inc and Makefile.features).
+LIBC106_DEFINED = {"UNIFDEF_BLOCKS", "UNIFDEF_LEGACY_64_APIS", "UNIFDEF_LEGACY_RUNE_APIS",
+                   "UNIFDEF_LEGACY_UTMP_APIS"}
+LIBC106_UNDEFINED = {"UNIFDEF_MOVE_LOCALTIME"}
+
+
+def libc106(text):
+    """Make a Libc-594 header as its build does: strip the Libc blocks, then run unifdef."""
+    text = strip_libc(text)
+    if "UNIFDEF" in text:
+        text = unifdef(text, LIBC106_UNDEFINED, LIBC106_DEFINED)
+    return text
 
 
 def carbon_config(text):
@@ -229,6 +252,9 @@ TRANSFORMS = {
     "copy": lambda t: t,
     "striplibc": strip_libc,
     "xnu": lambda t: unifdef(t, XNU_UNDEFINED),
+    # SINCFRAME_UNIFDEF of xnu-1456 also defines _OPEN_SOURCE_.
+    "xnu106": lambda t: unifdef(t, XNU_UNDEFINED, {"_OPEN_SOURCE_"}),
+    "libc106": libc106,
     "xnukernel": xnu_kernel,
     "xnuversion": xnu_version,
     "ionetkernel": ionet_kernel,
@@ -280,9 +306,11 @@ def install_manifest(src, out, name="darwin.manifest"):
     return len(rows)
 
 
-def run_mig(src, out):
-    """Make the Mach interface headers of headers/mig.list into OUT.
+def run_mig(src, out, name="mig.list", xnu_tag="xnu-792.25.20"):
+    """Make the Mach interface headers of headers/NAME into OUT.
 
+    XNU_TAG is the xnu project whose osfmk folder has the included .defs
+    files.
     A destination that starts with "../frameworks/" is a framework header.
     An optional fourth column gives more C preprocessor flags ("-" for
     none). The flag -sheader makes the server header in place of the user
@@ -290,8 +318,8 @@ def run_mig(src, out):
     column gives a transform (see TRANSFORMS) for the header that MIG
     makes.
     """
-    rows = read_table(os.path.join(ROOT, "headers", "mig.list"))
-    xnu = os.path.join(src, "xnu-792.25.20", "osfmk")
+    rows = read_table(os.path.join(ROOT, "headers", name))
+    xnu = os.path.join(src, xnu_tag, "osfmk")
     with tempfile.TemporaryDirectory() as tmp:
         for row in rows:
             dest, defs, arch = row[:3]
@@ -302,7 +330,8 @@ def run_mig(src, out):
                 flags.remove("-sheader")
                 kind = "-sheader"
             defs_path = os.path.join(src, defs)
-            target = {"ppc": "powerpc", "i386": "i386", "-": "powerpc"}[arch]
+            target = {"ppc": "powerpc", "i386": "i386", "x86_64": "x86_64",
+                      "-": "powerpc"}[arch]
             cpp = subprocess.run(
                 [CLANG, "--target=%s-apple-darwin8" % target, "-E", "-x", "c",
                  "-D__MACH30__"] + flags + ["-I", os.path.dirname(defs_path), "-I", xnu,
@@ -398,6 +427,42 @@ def install_own_frameworks(out):
     return n
 
 
+def copy_tree(src_dir, out):
+    """Copy the files of SRC_DIR into OUT and return their number."""
+    n = 0
+    for d, _, files in os.walk(src_dir):
+        for name in files:
+            rel = os.path.relpath(os.path.join(d, name), src_dir)
+            with open(os.path.join(d, name)) as f:
+                write(os.path.join(out, rel), f.read())
+            n += 1
+    return n
+
+
+def install_106(src, out):
+    """Install the headers of Mac OS X 10.6 into OUT/../include-10.6.
+
+    The folder holds only the headers that are different on Mac OS X
+    10.6: the headers of headers/darwin-10.6.manifest (Libc-594,
+    xnu-1456, libdispatch-84.5 and others), the MIG headers of
+    headers/mig-10.6.list and our own headers of headers/own-10.6.
+    Then the patches of headers/patches-10.6 are applied.
+    build-sysroot.sh copies the folder over include/ for the 10.6
+    sysroot. The function returns the number of headers.
+    """
+    out106 = os.path.join(os.path.dirname(os.path.abspath(out)), "include-10.6")
+    if os.path.isdir(out106):
+        shutil.rmtree(out106)
+    n = install_manifest(src, out106, "darwin-10.6.manifest")
+    n += run_mig(src, out106, "mig-10.6.list", "xnu-1456.1.26")
+    n += copy_tree(os.path.join(ROOT, "headers", "own-10.6"), out106)
+    pdir = os.path.join(ROOT, "headers", "patches-10.6")
+    for name in sorted(x for x in os.listdir(pdir) if x.endswith(".patch")):
+        subprocess.run(["patch", "-s", "-p1", "--no-backup-if-mismatch", "-d", out106,
+                        "-i", os.path.join(pdir, name)], check=True)
+    return n
+
+
 def apply_patches(out):
     """Apply the patches of headers/patches to the headers in OUT."""
     pdir = os.path.join(ROOT, "headers", "patches")
@@ -431,8 +496,10 @@ def main():
     m = run_mig(src, out)
     o = install_own(out) + install_own_frameworks(out)
     p = apply_patches(out)
+    s = install_106(src, out)
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
-          " %d framework headers, %d own headers; applied %d patches" % (n, m, c, f, o, p))
+          " %d framework headers, %d own headers; applied %d patches; %d headers of 10.6"
+          % (n, m, c, f, o, p, s))
     subprocess.run([sys.executable, os.path.join(here, "gen-carbon.py"),
                     os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")], check=True)
 

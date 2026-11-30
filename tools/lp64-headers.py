@@ -10,10 +10,10 @@ Carbon, Cocoa and the other frameworks. On x86_64 (LP64), the types of
 these frameworks change (for example NSInteger is a long and CGFloat is
 a double), and some APIs are not available.
 
-The script uses the LP64 changes of tools/macos11 (also used by
-make-macos11.py):
+The C library and kernel headers of the 10.6 sysroot (Libc-594 and
+xnu-1456) are already correct for LP64. The script uses these LP64
+changes of tools/macos11 (also used by make-macos11.py):
 
-- darwin._lp64: limits.h, math.h and mach/i386/exception.h for LP64.
 - darwin._pragmas: "#pragma pack(push, 2)" in place of the mac68k
   alignment in usr/include, because clang does not accept it on
   64-bit targets.
@@ -195,7 +195,6 @@ def main():
     if len(sys.argv) != 3:
         sys.exit(__doc__)
     root, release = sys.argv[1], sys.argv[2]
-    darwin._lp64(root)
     darwin._pragmas(root)
     frameworks.apply(root, top_level_links=False)
     for name in NOT_LP64_HEADERS:

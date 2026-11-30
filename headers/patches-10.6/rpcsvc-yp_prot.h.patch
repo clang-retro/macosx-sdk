@@ -1,0 +1,16 @@
+--- a/rpcsvc/yp_prot.h
++++ b/rpcsvc/yp_prot.h
+@@ -90,7 +90,12 @@
+  * YPPROC_MAPLIST	takes (char *), returns (struct ypmaplist *).
+  */
+ 
+-#ifndef BOOL_DEFINED
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the typedef of
++ * bool is only for C without <stdbool.h>, because C++ has a bool type and
++ * <stdbool.h> makes bool a macro.
++ */
++#if !defined(BOOL_DEFINED) && !defined(__cplusplus) && !defined(bool)
+ typedef unsigned int bool;
+ #define BOOL_DEFINED
+ #endif

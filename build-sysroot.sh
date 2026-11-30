@@ -24,6 +24,12 @@ for release in "$@"; do
   sh "$here/crt/build.sh" "$release" "$root"
   mkdir -p "$root/usr"
   cp -R "$here/include" "$root/usr/include"
+  # The C library, kernel, Mach and dispatch headers of Mac OS X 10.6
+  # (Libc-594, xnu-1456, libdispatch-84.5) replace those of 10.4 and 10.5.
+  case $release in
+  10.[0-5]) ;;
+  *) cp -R "$here/include-10.6/." "$root/usr/include/" ;;
+  esac
   # The libraries of headers/darwin-10.5.manifest (APR, Subversion, neon,
   # expat and others) are only in Mac OS X 10.5. The older sysroots do
   # not get their headers, and not the folders that only they use.
