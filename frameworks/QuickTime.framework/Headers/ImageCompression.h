@@ -108,6 +108,30 @@ typedef Component CodecComponent;
 
 #define bestCompressionCodec ((CodecComponent)-3)
 
+typedef OSType ComponentPropertyClass;
+
+typedef OSType ComponentPropertyID;
+
+typedef OSType ComponentValueType;
+
+typedef void *ComponentValuePtr;
+
+typedef const void *ConstComponentValuePtr;
+
+typedef struct OpaqueQTComponentPropertyListenerCollection *QTComponentPropertyListenersRef;
+
+typedef void (*QTComponentPropertyListenerProcPtr)(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, void *inUserData);
+typedef QTComponentPropertyListenerProcPtr QTComponentPropertyListenerUPP;
+extern QTComponentPropertyListenerUPP NewQTComponentPropertyListenerUPP(QTComponentPropertyListenerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern void DisposeQTComponentPropertyListenerUPP(QTComponentPropertyListenerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern void InvokeQTComponentPropertyListenerUPP(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, void *inUserData, QTComponentPropertyListenerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef Boolean (*QTComponentPropertyListenerFilterProcPtr)(QTComponentPropertyListenersRef inCollection, const void *inFilterProcRefCon, ComponentInstance inNotifier, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inListenerCallbackProc, const void *inListenerProcRefCon);
+typedef QTComponentPropertyListenerFilterProcPtr QTComponentPropertyListenerFilterUPP;
+extern QTComponentPropertyListenerFilterUPP NewQTComponentPropertyListenerFilterUPP(QTComponentPropertyListenerFilterProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern void DisposeQTComponentPropertyListenerFilterUPP(QTComponentPropertyListenerFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern Boolean InvokeQTComponentPropertyListenerFilterUPP(QTComponentPropertyListenersRef inCollection, const void *inFilterProcRefCon, ComponentInstance inNotifier, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inListenerCallbackProc, const void *inListenerProcRefCon, QTComponentPropertyListenerFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
 struct MovieRecord {
     SInt32 data[1];
 };
