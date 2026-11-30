@@ -14,10 +14,13 @@
       type: TimerUPP
     - name: tmCount
       type: LONGINT
+      lp64: long
     - name: tmWakeUp
       type: LONGINT
+      lp64: long
     - name: tmReserved
       type: LONGINT
+      lp64: long
     size: 22
 - typedef:
     name: TMTaskPtr

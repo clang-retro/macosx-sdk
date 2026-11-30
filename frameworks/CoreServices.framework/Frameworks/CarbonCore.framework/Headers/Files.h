@@ -417,6 +417,7 @@ typedef enum {
 
 typedef Ptr IOMiscType;
 
+#if !__LP64__
 struct IOParam {
     QElemPtr qLink;
     SInt16 qType;
@@ -436,7 +437,9 @@ struct IOParam {
     SInt16 ioPosMode;
     SInt32 ioPosOffset;
 };
+#endif
 
+#if !__LP64__
 struct FileParam {
     QElemPtr qLink;
     SInt16 qType;
@@ -463,7 +466,9 @@ struct FileParam {
     UInt32 ioFlCrDat;
     UInt32 ioFlMdDat;
 };
+#endif
 
+#if !__LP64__
 struct VolumeParam {
     QElemPtr qLink;
     SInt16 qType;
@@ -488,7 +493,9 @@ struct VolumeParam {
     SInt32 ioVNxtFNum;
     UInt16 ioVFrBlk;
 };
+#endif
 
+#if !__LP64__
 struct CntrlParam {
     QElemPtr qLink;
     SInt16 qType;
@@ -502,16 +509,20 @@ struct CntrlParam {
     SInt16 csCode;
     SInt16 csParam[11];
 };
+#endif
 
+#if !__LP64__
 union ParamBlockRec {
     IOParam ioParam;
     FileParam fileParam;
     VolumeParam volumeParam;
     CntrlParam cntrlParam;
 };
+#endif
 
 typedef ParamBlockRec *ParmBlkPtr;
 
+#if !__LP64__
 struct HIoParam {
     QElemPtr qLink;
     SInt16 qType;
@@ -531,7 +542,9 @@ struct HIoParam {
     SInt16 ioPosMode;
     SInt32 ioPosOffset;
 };
+#endif
 
+#if !__LP64__
 struct HFileParam {
     QElemPtr qLink;
     SInt16 qType;
@@ -558,7 +571,9 @@ struct HFileParam {
     UInt32 ioFlCrDat;
     UInt32 ioFlMdDat;
 };
+#endif
 
+#if !__LP64__
 struct HVolumeParam {
     QElemPtr qLink;
     SInt16 qType;
@@ -593,12 +608,15 @@ struct HVolumeParam {
     SInt32 ioVDirCnt;
     SInt32 ioVFndrInfo[8];
 };
+#endif
 
+#if !__LP64__
 union HParamBlockRec {
     HIoParam ioParam;
     HFileParam fileParam;
     HVolumeParam volumeParam;
 };
+#endif
 
 typedef HParamBlockRec *HParmBlkPtr;
 
@@ -607,6 +625,7 @@ typedef enum {
     dirInfo,
 } CInfoType;
 
+#if !__LP64__
 struct HFileInfo {
     QElemPtr qLink;
     SInt16 qType;
@@ -637,7 +656,9 @@ struct HFileInfo {
     SInt32 ioFlParID;
     SInt32 ioFlClpSiz;
 };
+#endif
 
+#if !__LP64__
 struct DirInfo {
     QElemPtr qLink;
     SInt16 qType;
@@ -663,14 +684,18 @@ struct DirInfo {
     DXInfo ioDrFndrInfo;
     SInt32 ioDrParID;
 };
+#endif
 
+#if !__LP64__
 union CInfoPBRec {
     HFileInfo hFileInfo;
     DirInfo dirInfo;
 };
+#endif
 
 typedef CInfoPBRec *CInfoPBPtr;
 
+#if !__LP64__
 struct CMovePBRec {
     QElemPtr qLink;
     SInt16 qType;
@@ -687,9 +712,11 @@ struct CMovePBRec {
     SInt32 filler3[2];
     SInt32 ioDirID;
 };
+#endif
 
 typedef CMovePBRec *CMovePBPtr;
 
+#if !__LP64__
 struct WDPBRec {
     QElemPtr qLink;
     SInt16 qType;
@@ -706,9 +733,11 @@ struct WDPBRec {
     SInt16 filler2[7];
     SInt32 ioWDDirID;
 };
+#endif
 
 typedef WDPBRec *WDPBPtr;
 
+#if !__LP64__
 struct FCBPBRec {
     QElemPtr qLink;
     SInt16 qType;
@@ -732,9 +761,11 @@ struct FCBPBRec {
     SInt32 ioFCBClpSiz;
     SInt32 ioFCBParID;
 };
+#endif
 
 typedef FCBPBRec *FCBPBPtr;
 
+#if !__LP64__
 struct VCB {
     QElemPtr qLink;
     SInt16 qType;
@@ -782,9 +813,11 @@ struct VCB {
     SInt32 vcbDirIDM;
     UInt16 vcbOffsM;
 };
+#endif
 
 typedef VCB *VCBPtr;
 
+#if !__LP64__
 struct DrvQEl {
     QElemPtr qLink;
     SInt16 qType;
@@ -794,6 +827,7 @@ struct DrvQEl {
     UInt16 dQDrvSz;
     UInt16 dQDrvSz2;
 };
+#endif
 
 struct FSSpec {
     SInt16 vRefNum;
@@ -994,6 +1028,9 @@ struct GetVolParmsInfoBuffer {
     SInt32 vMServerAdr;
     SInt32 vMVolumeGrade;
     SInt16 vMForeignPrivID;
+    SInt32 vMExtendedAttributes;
+    void *vMDeviceID;
+    UniCharCount vMMaxNameLength;
 };
 
 enum {
@@ -1237,7 +1274,11 @@ struct FSCatalogInfo {
     UTCDateTime attributeModDate;
     UTCDateTime accessDate;
     UTCDateTime backupDate;
+#if __LP64__
+    UInt32 permissions[5];
+#else
     UInt32 permissions[4];
+#endif
     UInt8 finderInfo[16];
     UInt8 extFinderInfo[16];
     UInt64 dataLogicalSize;
@@ -1333,7 +1374,11 @@ struct FSForkIOParam {
     OSErr ioResult;
     void *reserved1;
     SInt16 reserved2;
+#if __LP64__
+    int forkRefNum;
+#else
     SInt16 forkRefNum;
+#endif
     UInt8 reserved3;
     SInt8 permissions;
     const FSRef *ref;
@@ -1374,9 +1419,17 @@ struct FSForkCBInfoParam {
     Ptr ioCmdAddr;
     IOCompletionUPP ioCompletion;
     OSErr ioResult;
+#if __LP64__
+    int desiredRefNum;
+#else
     SInt16 desiredRefNum;
+#endif
     SInt16 volumeRefNum;
+#if __LP64__
+    int iterator;
+#else
     SInt16 iterator;
+#endif
     SInt16 actualRefNum;
     FSRef *ref;
     FSForkInfo *forkInfo;
@@ -1441,7 +1494,11 @@ struct FSVolumeInfo {
     UInt16 filesystemID;
     UInt16 signature;
     UInt16 driveNumber;
+#if __LP64__
+    int driverRefNum;
+#else
     SInt16 driverRefNum;
+#endif
 };
 
 typedef FSVolumeInfo *FSVolumeInfoPtr;

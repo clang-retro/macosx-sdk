@@ -145,8 +145,10 @@
       type: Handle
     - name: sExtra
       type: LONGINT
+      lp64: long
     - name: style
       type: LONGINT
+      lp64: long
     - name: fID
       type: INTEGER
     - name: fSize

@@ -92,8 +92,8 @@
     - {name: filetype, type: OSType}
     - {name: creator, type: OSType}
     - {name: extension, type: CFStringRef}
-    - {name: iconFileName, type: CFStringRef}
-    - {name: kindID, type: LSKindID}
+    - {name: iconFileName, type: CFStringRef, if: '!__LP64__'}
+    - {name: kindID, type: LSKindID, if: '!__LP64__'}
 - typedef: {name: LSHandlerOptions, type: OptionBits}
 - enum:
     values:

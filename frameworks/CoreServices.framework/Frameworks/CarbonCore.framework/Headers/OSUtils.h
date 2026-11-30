@@ -42,6 +42,7 @@ enum {
     UNIXMachine = 1127,
 };
 
+#if !__LP64__
 struct SysParmType {
     Byte valid;
     Byte aTalkA;
@@ -55,6 +56,7 @@ struct SysParmType {
     SInt16 volClik;
     SInt16 misc;
 };
+#endif
 
 typedef SysParmType *SysPPtr;
 
@@ -93,6 +95,7 @@ struct DateTimeRec {
     SInt16 dayOfWeek;
 };
 
+#if !__LP64__
 struct SysEnvRec {
     SInt16 environsVersion;
     SInt16 machineType;
@@ -104,6 +107,7 @@ struct SysEnvRec {
     SInt16 atDrvrVersNum;
     SInt16 sysVRefNum;
 };
+#endif
 
 typedef SysEnvRec *SysEnvRecPtr;
 
@@ -211,7 +215,11 @@ extern void CopyPascalStringToC(ConstStr255Param src, char *dst) AVAILABLE_MAC_O
 
 union MachineLocationDelta {
     SInt8 dlsDelta;
+#if __LP64__
+    long gmtDelta;
+#else
     SInt32 gmtDelta;
+#endif
 };
 
 struct MachineLocation {
@@ -231,8 +239,16 @@ struct DeferredTask {
     SInt16 qType;
     SInt16 dtFlags;
     DeferredTaskUPP dtAddr;
+#if __LP64__
+    long dtParam;
+#else
     SInt32 dtParam;
+#endif
+#if __LP64__
+    long dtReserved;
+#else
     SInt32 dtReserved;
+#endif
 };
 
 typedef DeferredTask *DeferredTaskPtr;

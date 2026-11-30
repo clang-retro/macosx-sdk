@@ -35,10 +35,12 @@ enum {
     watchCursor = 4,
 };
 
+#if !__LP64__
 struct Int64Bit {
     SInt32 hiLong;
     SInt32 loLong;
 };
+#endif
 
 extern Fract FracSqrt(Fract x) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 

@@ -12,7 +12,7 @@
     - {name: domWildcard, value: 3}
 - typedef: {name: TypesBlock, type: "FileType[64]"}
 - typedef: {name: TypesBlockPtr, type: FileType *}
-- typedef: {name: TranslationAttributes, type: short}
+- typedef: {name: TranslationAttributes, type: OptionBits}
 - enum:
     values:
     - {name: taDstDocNeedsResourceFork, value: 1}
@@ -25,7 +25,7 @@
     - {name: flags, type: TranslationAttributes}
     - {name: catInfoType, type: OSType}
     - {name: catInfoCreator, type: OSType}
-    size: 18
+    size: 20
 - struct:
     name: FileTranslationSpec
     members:
@@ -33,7 +33,7 @@
     - {name: translationSystemInfo, type: const void *}
     - {name: src, type: FileTypeSpec}
     - {name: dst, type: FileTypeSpec}
-    size: 44
+    size: 48
 - typedef: {name: FileTranslationSpecArrayPtr, type: FileTranslationSpec *}
 - typedef: {name: FileTranslationSpecArrayHandle, type: FileTranslationSpecArrayPtr *}
 - proto: OSErr GetFileTypesThatAppCanNativelyOpen(short appVRefNumHint, OSType appSignature, FileType *nativeTypes)

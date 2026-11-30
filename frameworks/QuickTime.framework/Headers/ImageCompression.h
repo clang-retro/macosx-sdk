@@ -743,9 +743,11 @@ extern OSErr QTPhotoDefineHuffmanTable(ComponentInstance codec, short componentN
 
 extern OSErr QTPhotoDefineQuantizationTable(ComponentInstance codec, short componentNumber, unsigned char *table) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct MovieRecord {
     SInt32 data[1];
 };
+#endif
 
 typedef MovieRecord *Movie;
 

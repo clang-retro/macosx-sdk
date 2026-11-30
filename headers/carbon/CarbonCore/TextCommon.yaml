@@ -23,7 +23,7 @@
     type: UniCharArrayPtr *
 - typedef:
     name: UniCharArrayOffset
-    type: UInt32
+    type: unsigned long
 - typedef:
     name: TextEncodingBase
     type: UInt32

@@ -131,87 +131,196 @@ enum {
     kDefaultCMMSignature = 'appl',
 };
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMRGBColor {
     UInt16 red;
     UInt16 green;
     UInt16 blue;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMCMYKColor {
     UInt16 cyan;
     UInt16 magenta;
     UInt16 yellow;
     UInt16 black;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMCMYColor {
     UInt16 cyan;
     UInt16 magenta;
     UInt16 yellow;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMHLSColor {
     UInt16 hue;
     UInt16 lightness;
     UInt16 saturation;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMHSVColor {
     UInt16 hue;
     UInt16 saturation;
     UInt16 value;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMLabColor {
     UInt16 L;
     UInt16 a;
     UInt16 b;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMLuvColor {
     UInt16 L;
     UInt16 u;
     UInt16 v;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMYxyColor {
     UInt16 capY;
     UInt16 x;
     UInt16 y;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMGrayColor {
     UInt16 gray;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 typedef UInt16 CMXYZComponent;
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMXYZColor {
     CMXYZComponent X;
     CMXYZComponent Y;
     CMXYZComponent Z;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMMultichannel5Color {
     UInt8 components[5];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMMultichannel6Color {
     UInt8 components[6];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMMultichannel7Color {
     UInt8 components[7];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMMultichannel8Color {
     UInt8 components[8];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMNamedColor {
     UInt32 namedColorIndex;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 union CMColor {
     CMRGBColor rgb;
     CMHSVColor hsv;
@@ -229,7 +338,14 @@ union CMColor {
     CMMultichannel8Color mc8;
     CMNamedColor namedColor;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMBitmap {
     char *image;
     long width;
@@ -237,9 +353,20 @@ struct CMBitmap {
     long rowBytes;
     long pixelSize;
     CMBitmapColorSpace space;
+#if __LP64__
+    UInt32 user1;
+#else
     long user1;
+#endif
+#if __LP64__
+    UInt32 user2;
+#else
     long user2;
+#endif
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 typedef OSErr (*CMFlattenProcPtr)(long command, long *size, void *data, void *refCon);
 typedef CMFlattenProcPtr CMFlattenUPP;
@@ -271,32 +398,82 @@ extern CMProfileAccessUPP NewCMProfileAccessUPP(CMProfileAccessProcPtr userRouti
 extern void DisposeCMProfileAccessUPP(CMProfileAccessUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern OSErr InvokeCMProfileAccessUPP(long command, long offset, long *size, void *data, void *refCon, CMProfileAccessUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMFileLocation {
     FSSpec spec;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMHandleLocation {
     Handle h;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMPtrLocation {
     Ptr p;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMProcedureLocation {
     CMProfileAccessUPP proc;
     void *refCon;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMPathLocation {
+#if __LP64__
+    char path[1024];
+#else
     char path[256];
+#endif
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMBufferLocation {
     void *buffer;
     UInt32 size;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 union CMProfLoc {
     CMFileLocation fileLoc;
     CMHandleLocation handleLoc;
@@ -305,11 +482,21 @@ union CMProfLoc {
     CMPathLocation pathLoc;
     CMBufferLocation bufferLoc;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMProfileLocation {
     short locType;
     CMProfLoc u;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 enum {
     cmOriginalProfileLocationSize = 72,

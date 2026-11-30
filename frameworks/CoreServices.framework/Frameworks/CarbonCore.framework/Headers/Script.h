@@ -145,9 +145,11 @@ enum {
 
 typedef UInt8 StyledLineBreakCode;
 
+#if !__LP64__
 struct DateCacheRec {
     SInt16 hidden[256];
 };
+#endif
 
 typedef DateCacheRec *DateCachePtr;
 
@@ -212,10 +214,18 @@ typedef UInt8 LongDateField;
 typedef char DateDelta;
 
 struct TogglePB {
+#if __LP64__
+    long togFlags;
+#else
     SInt32 togFlags;
+#endif
     ResType amChars;
     ResType pmChars;
+#if __LP64__
+    long reserved[4];
+#else
     SInt32 reserved[4];
+#endif
 };
 
 enum {
@@ -278,11 +288,13 @@ extern SInt16 CharacterType(Ptr textbufp, SInt16 offset, ScriptCode script) AVAI
 
 extern SInt16 TransliterateText(Handle srch, Handle dsth, SInt16 target, SInt32 srcmask, ScriptCode script) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct BreakTable {
     char charTypes[256];
     SInt16 tripleLength;
     SInt16 triples[1];
 };
+#endif
 
 typedef BreakTable *BreakTablePtr;
 
@@ -319,7 +331,11 @@ typedef ScriptTokenType CommentType[4];
 struct TokenRec {
     ScriptTokenType theToken;
     Ptr position;
+#if __LP64__
+    long length;
+#else
     SInt32 length;
+#endif
     StringPtr stringPosition;
 };
 
@@ -327,13 +343,33 @@ typedef TokenRec *TokenRecPtr;
 
 struct TokenBlock {
     Ptr source;
+#if __LP64__
+    long sourceLength;
+#else
     SInt32 sourceLength;
+#endif
     Ptr tokenList;
+#if __LP64__
+    long tokenLength;
+#else
     SInt32 tokenLength;
+#endif
+#if __LP64__
+    long tokenCount;
+#else
     SInt32 tokenCount;
+#endif
     Ptr stringList;
+#if __LP64__
+    long stringLength;
+#else
     SInt32 stringLength;
+#endif
+#if __LP64__
+    long stringCount;
+#else
     SInt32 stringCount;
+#endif
     Boolean doString;
     Boolean doAppend;
     Boolean doAlphanumeric;
@@ -345,7 +381,11 @@ struct TokenBlock {
     ScriptTokenType escapeCode;
     ScriptTokenType decimalCode;
     Handle itlResource;
+#if __LP64__
+    long reserved[8];
+#else
     SInt32 reserved[8];
+#endif
 };
 
 typedef TokenBlock *TokenBlockPtr;

@@ -25,6 +25,7 @@ extern "C" {
 
 typedef struct DTPBRec DTPBRec;
 
+#if !__LP64__
 struct DTPBRec {
     QElemPtr qLink;
     SInt16 qType;
@@ -52,6 +53,7 @@ struct DTPBRec {
     SInt16 ioFiller4[14];
     SInt32 ioAPPLParID;
 };
+#endif
 
 typedef DTPBRec *DTPBRecPtr;
 

@@ -29,7 +29,7 @@ typedef UInt8 ISAType;
 
 typedef UInt16 CallingConventionType;
 
-typedef UInt32 ProcInfoType;
+typedef unsigned long ProcInfoType;
 
 typedef UInt16 RegisterSelectorType;
 

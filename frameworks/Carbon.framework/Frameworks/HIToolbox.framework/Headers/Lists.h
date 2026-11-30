@@ -155,12 +155,20 @@ struct ListRec {
     Boolean lActive;
     SignedByte lReserved;
     SignedByte listFlags;
+#if __LP64__
+    long clikTime;
+#else
     SInt32 clikTime;
+#endif
     Point clikLoc;
     Point mouseLoc;
     ListClickLoopUPP lClikLoop;
     Cell lastClick;
+#if __LP64__
+    long refCon;
+#else
     SInt32 refCon;
+#endif
     Handle listDefProc;
     Handle userHandle;
     Rect dataBounds;

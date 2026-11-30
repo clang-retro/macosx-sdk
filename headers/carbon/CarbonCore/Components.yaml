@@ -8,6 +8,7 @@
     members:
     - name: data
       type: LONGINT[1]
+      lp64: 'long[1]'
     size: 4
 - typedef:
     name: Component
@@ -17,6 +18,7 @@
     members:
     - name: data
       type: LONGINT[1]
+      lp64: 'long[1]'
     size: 4
 - typedef:
     name: ComponentInstance
@@ -157,8 +159,10 @@
       type: UInt8
     - name: what
       type: INTEGER
+    - {name: padding, type: UInt32, if: __LP64__}
     - name: params
       type: int32_t[1]
+      lp64: 'long[1]'
     size: 8
 - funptr:
     name: ComponentRoutineProcPtr

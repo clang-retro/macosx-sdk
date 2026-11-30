@@ -33,6 +33,7 @@ typedef struct InitBlock InitBlock;
 typedef struct CFragConnection CFragConnection;
 typedef struct CFragClosure CFragClosure;
 
+#if !__LP64__
 struct cfrg_resource_t {
     UInt32 reserved0;
     UInt32 reserved1;
@@ -43,7 +44,9 @@ struct cfrg_resource_t {
     UInt32 reserved5;
     SInt32 n_descripts;
 };
+#endif
 
+#if !__LP64__
 struct cfir_t {
     OSType isa;
     UInt32 update_level;
@@ -60,6 +63,7 @@ struct cfir_t {
     UInt16 cfir_length;
     UInt8 name[1];
 };
+#endif
 
 enum {
     kImportLibraryCFrag,
@@ -97,6 +101,7 @@ enum {
 
 typedef UInt32 LoadFlags;
 
+#if !__LP64__
 struct MemFragment {
     Ptr address;
     UInt32 length;
@@ -104,20 +109,26 @@ struct MemFragment {
     UInt8 reservedA;
     UInt16 reservedB;
 };
+#endif
 
+#if !__LP64__
 struct DiskFragment {
     FSSpecPtr fileSpec;
     UInt32 offset;
     UInt32 length;
 };
+#endif
 
+#if !__LP64__
 struct SegmentedFragment {
     FSSpecPtr fileSpec;
     OSType rsrcType;
     SInt16 rsrcID;
     UInt16 reservedA;
 };
+#endif
 
+#if !__LP64__
 struct FragmentLocator {
     UInt32 where;
     union {
@@ -126,7 +137,9 @@ struct FragmentLocator {
         SegmentedFragment inSegs;
     } u;
 };
+#endif
 
+#if !__LP64__
 struct InitBlock {
     UInt32 contextID;
     UInt32 closureID;
@@ -135,6 +148,7 @@ struct InitBlock {
     StringPtr libName;
     UInt32 reserved4;
 };
+#endif
 
 typedef CFragConnection *ConnectionID;
 

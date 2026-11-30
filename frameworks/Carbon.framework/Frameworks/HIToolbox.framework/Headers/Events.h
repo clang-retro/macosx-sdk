@@ -33,7 +33,11 @@ struct EvQEl {
     QElemPtr qLink;
     SInt16 qType;
     SInt16 evtQWhat;
+#if __LP64__
+    long evtQMessage;
+#else
     SInt32 evtQMessage;
+#endif
     SInt32 evtQWhen;
     Point evtQWhere;
     SInt16 evtQModifiers;
@@ -196,7 +200,11 @@ enum {
 
 struct EventRecord {
     SInt16 what;
+#if __LP64__
+    unsigned long message;
+#else
     SInt32 message;
+#endif
     SInt32 when;
     Point where;
     SInt16 modifiers;

@@ -151,21 +151,25 @@ typedef void (*InterruptEnabler)(InterruptSetMember ISTmember, void *refCon);
 
 typedef InterruptSourceState (*InterruptDisabler)(InterruptSetMember ISTmember, void *refCon);
 
+#if !__LP64__
 #pragma options align=power
 struct AddressRange {
     void *base;
     ByteCount length;
 };
 #pragma options align=reset
+#endif
 
 typedef AddressRange *AddressRangeTablePtr;
 
+#if !__LP64__
 #pragma options align=power
 struct MultipleAddressRange {
     ItemCount entryCount;
     AddressRangeTablePtr rangeTable;
 };
 #pragma options align=reset
+#endif
 
 typedef LogicalAddress *LogicalMappingTablePtr;
 
@@ -192,6 +196,7 @@ enum {
     kIOStateDone = 1,
 };
 
+#if !__LP64__
 #pragma options align=power
 struct IOPreparationTable {
     IOPreparationOptions options;
@@ -210,6 +215,7 @@ struct IOPreparationTable {
     } rangeInfo;
 };
 #pragma options align=reset
+#endif
 
 typedef OptionBits IOCheckpointOptions;
 
@@ -226,12 +232,14 @@ enum {
     kInitialDriverDescriptor = 0,
 };
 
+#if !__LP64__
 #pragma options align=power
 struct DriverType {
     Str31 nameInfoStr;
     NumVersion version;
 };
 #pragma options align=reset
+#endif
 
 typedef DriverType *DriverTypePtr;
 
@@ -245,6 +253,7 @@ enum {
     kDriverQueuesIOPB = 16,
 };
 
+#if !__LP64__
 #pragma options align=power
 struct DriverOSRuntime {
     RuntimeOptions driverRuntime;
@@ -252,9 +261,11 @@ struct DriverOSRuntime {
     UInt32 driverDescReserved[8];
 };
 #pragma options align=reset
+#endif
 
 typedef DriverOSRuntime *DriverOSRuntimePtr;
 
+#if !__LP64__
 #pragma options align=power
 struct DriverServiceInfo {
     OSType serviceCategory;
@@ -262,6 +273,7 @@ struct DriverServiceInfo {
     NumVersion serviceVersion;
 };
 #pragma options align=reset
+#endif
 
 typedef DriverServiceInfo *DriverServiceInfoPtr;
 
@@ -275,15 +287,18 @@ enum {
 
 typedef UInt32 ServiceCount;
 
+#if !__LP64__
 #pragma options align=power
 struct DriverOSService {
     ServiceCount nServices;
     DriverServiceInfo service[1];
 };
 #pragma options align=reset
+#endif
 
 typedef DriverOSService *DriverOSServicePtr;
 
+#if !__LP64__
 #pragma options align=power
 struct DriverDescription {
     OSType driverDescSignature;
@@ -293,6 +308,7 @@ struct DriverDescription {
     DriverOSService driverServices;
 };
 #pragma options align=reset
+#endif
 
 typedef DriverDescription *DriverDescriptionPtr;
 

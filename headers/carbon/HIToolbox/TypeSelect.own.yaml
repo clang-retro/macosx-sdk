@@ -10,7 +10,7 @@
 - struct:
     name: TypeSelectRecord
     members:
-    - {name: tsrLastKeyTime, type: unsigned long}
+    - {name: tsrLastKeyTime, type: unsigned long, lp64: UInt32}
     - {name: tsrScript, type: ScriptCode}
     - {name: tsrKeyStrokes, type: Str63}
     size: 70

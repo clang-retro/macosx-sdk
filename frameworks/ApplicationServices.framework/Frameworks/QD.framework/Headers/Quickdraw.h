@@ -119,7 +119,11 @@ struct GDevice {
     SInt16 gdCCDepth;
     Handle gdCCXData;
     Handle gdCCXMask;
+#if __LP64__
+    long gdReserved;
+#else
     SInt32 gdReserved;
+#endif
 };
 
 typedef UInt32 DeviceLoopFlags;
@@ -148,10 +152,21 @@ typedef struct OpaqueGrafPtr *GrafPtr;
 
 struct Palette {
     SInt16 pmEntries;
+#if !__LP64__
     GrafPtr pmWindow;
+#endif
+#if !__LP64__
     SInt16 pmPrivate;
+#endif
+#if !__LP64__
     SInt32 pmDevices;
+#endif
+#if !__LP64__
     Handle pmSeeds;
+#endif
+#if __LP64__
+    short pmDataFields[7];
+#endif
     ColorInfo pmInfo[1];
 };
 
@@ -218,9 +233,17 @@ typedef CommentSpecPtr *CommentSpecHandle;
 struct FontSpec {
     SInt16 pictFontID;
     SInt16 sysFontID;
+#if __LP64__
+    long size[4];
+#else
     SInt32 size[4];
+#endif
     SInt16 style;
+#if __LP64__
+    long nameOffset;
+#else
     SInt32 nameOffset;
+#endif
 };
 
 typedef FontSpec *FontSpecPtr;
@@ -233,31 +256,95 @@ typedef CTabPtr *CTabHandle;
 
 struct PictInfo {
     SInt16 version;
+#if __LP64__
+    long uniqueColors;
+#else
     SInt32 uniqueColors;
+#endif
     PaletteHandle thePalette;
     CTabHandle theColorTable;
     Fixed hRes;
     Fixed vRes;
     SInt16 depth;
     Rect sourceRect;
+#if __LP64__
+    long textCount;
+#else
     SInt32 textCount;
+#endif
+#if __LP64__
+    long lineCount;
+#else
     SInt32 lineCount;
+#endif
+#if __LP64__
+    long rectCount;
+#else
     SInt32 rectCount;
+#endif
+#if __LP64__
+    long rRectCount;
+#else
     SInt32 rRectCount;
+#endif
+#if __LP64__
+    long ovalCount;
+#else
     SInt32 ovalCount;
+#endif
+#if __LP64__
+    long arcCount;
+#else
     SInt32 arcCount;
+#endif
+#if __LP64__
+    long polyCount;
+#else
     SInt32 polyCount;
+#endif
+#if __LP64__
+    long regionCount;
+#else
     SInt32 regionCount;
+#endif
+#if __LP64__
+    long bitMapCount;
+#else
     SInt32 bitMapCount;
+#endif
+#if __LP64__
+    long pixMapCount;
+#else
     SInt32 pixMapCount;
+#endif
+#if __LP64__
+    long commentCount;
+#else
     SInt32 commentCount;
+#endif
+#if __LP64__
+    long uniqueComments;
+#else
     SInt32 uniqueComments;
+#endif
     CommentSpecHandle commentHandle;
+#if __LP64__
+    long uniqueFonts;
+#else
     SInt32 uniqueFonts;
+#endif
     FontSpecHandle fontHandle;
     Handle fontNamesHandle;
+#if __LP64__
+    long reserved1;
+#else
     SInt32 reserved1;
+#endif
+#if __LP64__
+    long reserved2;
+#else
     SInt32 reserved2;
+#endif
 };
 
 typedef PictInfo *PictInfoPtr;
@@ -1258,23 +1345,29 @@ enum {
     defQDColors = 127,
 };
 
+#if !__LP64__
 struct HSVColor {
     SmallFract hue;
     SmallFract saturation;
     SmallFract value;
 };
+#endif
 
+#if !__LP64__
 struct HSLColor {
     SmallFract hue;
     SmallFract saturation;
     SmallFract lightness;
 };
+#endif
 
+#if !__LP64__
 struct CMYColor {
     SmallFract cyan;
     SmallFract magenta;
     SmallFract yellow;
 };
+#endif
 
 struct ColorSpec {
     SInt16 value;
@@ -1367,7 +1460,11 @@ struct MatchRec {
     UInt16 red;
     UInt16 green;
     UInt16 blue;
+#if __LP64__
+    long matchData;
+#else
     SInt32 matchData;
+#endif
 };
 
 extern void CopyBits(const BitMap *src_bitmap, const BitMap *dst_bitmap, const Rect *src_rect, const Rect *dst_rect, SInt16 mode, RgnHandle mask) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;

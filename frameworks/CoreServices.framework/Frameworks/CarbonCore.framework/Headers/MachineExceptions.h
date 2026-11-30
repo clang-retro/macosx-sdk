@@ -127,6 +127,7 @@ struct VectorInformationPowerPC {
 };
 #pragma options align=reset
 
+#if !__LP64__
 #pragma options align=power
 struct MachineInformationIntel {
     unsigned long CS;
@@ -142,7 +143,9 @@ struct MachineInformationIntel {
     unsigned long ExceptAddr;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct RegisterInformationIntel {
     unsigned long EAX;
@@ -155,9 +158,11 @@ struct RegisterInformationIntel {
     unsigned long ESP;
 };
 #pragma options align=reset
+#endif
 
 typedef unsigned char FPRegIntel[10];
 
+#if !__LP64__
 #pragma options align=power
 struct FPUInformationIntel {
     FPRegIntel Registers[8];
@@ -173,6 +178,7 @@ struct FPUInformationIntel {
     unsigned short Reserved2;
 };
 #pragma options align=reset
+#endif
 
 #pragma options align=power
 union Vector128Intel {

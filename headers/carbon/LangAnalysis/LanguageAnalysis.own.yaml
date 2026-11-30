@@ -7,21 +7,23 @@
 - typedef: {name: LAPropertyKey, type: AEKeyword}
 - typedef: {name: LAPropertyType, type: DescType}
 - struct:
+    lp64_align: natural
     name: LAMorphemeRec
     size: 20
     members:
-    - {name: sourceTextLength, type: ByteCount}
+    - {name: sourceTextLength, type: ByteCount, lp64: UInt32}
     - {name: sourceTextPtr, type: LogicalAddress}
-    - {name: morphemeTextLength, type: ByteCount}
+    - {name: morphemeTextLength, type: ByteCount, lp64: UInt32}
     - {name: morphemeTextPtr, type: LogicalAddress}
     - {name: partOfSpeech, type: UInt32}
 - struct:
+    lp64_align: natural
     name: LAMorphemesArray
     size: 32
     members:
     - {name: morphemesCount, type: ItemCount}
-    - {name: processedTextLength, type: ByteCount}
-    - {name: morphemesTextLength, type: ByteCount}
+    - {name: processedTextLength, type: ByteCount, lp64: UInt32}
+    - {name: morphemesTextLength, type: ByteCount, lp64: UInt32}
     - {name: morphemes, type: "LAMorphemeRec[1]"}
 - typedef: {name: LAMorphemesArrayPtr, type: LAMorphemesArray *}
 - typedef: {name: LAMorphemeBundle, type: AERecord}

@@ -34,14 +34,22 @@ struct NMRec {
     QElemPtr qLink;
     SInt16 qType;
     SInt16 nmFlags;
+#if __LP64__
+    long nmPrivate;
+#else
     SInt32 nmPrivate;
+#endif
     SInt16 nmReserved;
     SInt16 nmMark;
     Handle nmIcon;
     Handle nmSound;
     StringPtr nmStr;
     ProcPtr nmResp;
+#if __LP64__
+    long nmRefCon;
+#else
     SInt32 nmRefCon;
+#endif
 };
 
 extern OSErr NMInstall(NMRecPtr nmptr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;

@@ -102,15 +102,18 @@ typedef Float32 QTFloatSingle;
 
 typedef Float64 QTFloatDouble;
 
+#if !__LP64__
 struct QTUUID {
     UInt32 data1;
     UInt16 data2;
     UInt16 data3;
     UInt8 data4[8];
 };
+#endif
 
 typedef QTUUID QTMediaContextID;
 
+#if !__LP64__
 struct QTNewMoviePropertyElement {
     QTPropertyClass propClass;
     QTPropertyID propID;
@@ -118,7 +121,9 @@ struct QTNewMoviePropertyElement {
     QTPropertyValuePtr propValueAddress;
     OSStatus propStatus;
 };
+#endif
 
+#if !__LP64__
 struct SampleReferenceRecord {
     long dataOffset;
     long dataSize;
@@ -126,9 +131,11 @@ struct SampleReferenceRecord {
     long numberOfSamples;
     short sampleFlags;
 };
+#endif
 
 typedef SampleReferenceRecord *SampleReferencePtr;
 
+#if !__LP64__
 struct SampleReference64Record {
     wide dataOffset;
     unsigned long dataSize;
@@ -136,9 +143,11 @@ struct SampleReference64Record {
     unsigned long numberOfSamples;
     short sampleFlags;
 };
+#endif
 
 typedef SampleReference64Record *SampleReference64Ptr;
 
+#if !__LP64__
 struct QTEventRecord {
     long version;
     OSType eventType;
@@ -149,25 +158,32 @@ struct QTEventRecord {
     long param2;
     long param3;
 };
+#endif
 
 typedef QTEventRecord *QTEventRecordPtr;
 
+#if !__LP64__
 struct ModifierTrackGraphicsModeRecord {
     long graphicsMode;
     RGBColor opColor;
 };
+#endif
 
+#if !__LP64__
 struct QTAtomSpec {
     QTAtomContainer container;
     QTAtom atom;
 };
+#endif
 
 typedef QTAtomSpec *QTAtomSpecPtr;
 
+#if !__LP64__
 struct QTErrorReplacementRecord {
     long numEntries;
     StringPtr replacementString[1];
 };
+#endif
 
 typedef QTErrorReplacementRecord *QTErrorReplacementPtr;
 

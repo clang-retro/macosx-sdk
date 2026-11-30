@@ -28,7 +28,7 @@
       value: 2
 - typedef:
     name: ThreadID
-    type: UInt32
+    type: unsigned long
 - enum:
     values:
     - name: kNoThreadID

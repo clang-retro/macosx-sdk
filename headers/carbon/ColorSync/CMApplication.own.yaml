@@ -77,7 +77,7 @@
     name: CMMInfo
     size: 888
     members:
-    - {name: dataSize, type: UInt32}
+    - {name: dataSize, type: UInt32, lp64: unsigned long}
     - {name: CMMType, type: OSType}
     - {name: CMMMfr, type: OSType}
     - {name: CMMVersion, type: UInt32}

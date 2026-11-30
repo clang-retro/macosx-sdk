@@ -136,20 +136,76 @@ enum {
 
 struct ATSFontMetrics {
     UInt32 version;
+#if __LP64__
+    CGFloat ascent;
+#else
     Float32 ascent;
+#endif
+#if __LP64__
+    CGFloat descent;
+#else
     Float32 descent;
+#endif
+#if __LP64__
+    CGFloat leading;
+#else
     Float32 leading;
+#endif
+#if __LP64__
+    CGFloat avgAdvanceWidth;
+#else
     Float32 avgAdvanceWidth;
+#endif
+#if __LP64__
+    CGFloat maxAdvanceWidth;
+#else
     Float32 maxAdvanceWidth;
+#endif
+#if __LP64__
+    CGFloat minLeftSideBearing;
+#else
     Float32 minLeftSideBearing;
+#endif
+#if __LP64__
+    CGFloat minRightSideBearing;
+#else
     Float32 minRightSideBearing;
+#endif
+#if __LP64__
+    CGFloat stemWidth;
+#else
     Float32 stemWidth;
+#endif
+#if __LP64__
+    CGFloat stemHeight;
+#else
     Float32 stemHeight;
+#endif
+#if __LP64__
+    CGFloat capHeight;
+#else
     Float32 capHeight;
+#endif
+#if __LP64__
+    CGFloat xHeight;
+#else
     Float32 xHeight;
+#endif
+#if __LP64__
+    CGFloat italicAngle;
+#else
     Float32 italicAngle;
+#endif
+#if __LP64__
+    CGFloat underlinePosition;
+#else
     Float32 underlinePosition;
+#endif
+#if __LP64__
+    CGFloat underlineThickness;
+#else
     Float32 underlineThickness;
+#endif
 };
 
 enum {
@@ -173,7 +229,11 @@ enum {
 struct ATSUCurvePath {
     UInt32 vectors;
     UInt32 controlBits[1];
+#if __LP64__
+    CGPoint vector[1];
+#else
     Float32Point vector[1];
+#endif
 };
 
 struct ATSUCurvePaths {
@@ -182,18 +242,46 @@ struct ATSUCurvePaths {
 };
 
 struct ATSGlyphIdealMetrics {
+#if __LP64__
+    CGPoint advance;
+#else
     Float32Point advance;
+#endif
+#if __LP64__
+    CGPoint sideBearing;
+#else
     Float32Point sideBearing;
+#endif
+#if __LP64__
+    CGPoint otherSideBearing;
+#else
     Float32Point otherSideBearing;
+#endif
 };
 
 struct ATSGlyphScreenMetrics {
+#if __LP64__
+    CGPoint deviceAdvance;
+#else
     Float32Point deviceAdvance;
+#endif
+#if __LP64__
+    CGPoint topLeft;
+#else
     Float32Point topLeft;
+#endif
     UInt32 height;
     UInt32 width;
+#if __LP64__
+    CGPoint sideBearing;
+#else
     Float32Point sideBearing;
+#endif
+#if __LP64__
+    CGPoint otherSideBearing;
+#else
     Float32Point otherSideBearing;
+#endif
 };
 
 typedef ATSGlyphRef GlyphID;

@@ -472,8 +472,16 @@ struct FamRec {
 struct WidthTable {
     Fixed tabData[256];
     Handle tabFont;
+#if __LP64__
+    long sExtra;
+#else
     SInt32 sExtra;
+#endif
+#if __LP64__
+    long style;
+#else
     SInt32 style;
+#endif
     SInt16 fID;
     SInt16 fSize;
     SInt16 face;

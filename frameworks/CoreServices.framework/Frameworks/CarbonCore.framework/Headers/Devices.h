@@ -49,6 +49,7 @@ struct umacdriver {
 
 typedef umacdriver *umacdriverptr;
 
+#if !__LP64__
 struct ramdriver {
     SInt16 drvrFlags;
     SInt16 drvrDelay;
@@ -61,6 +62,7 @@ struct ramdriver {
     SInt16 drvrClose;
     char drvrName;
 };
+#endif
 
 typedef ramdriver *ramdriverptr;
 
@@ -74,6 +76,7 @@ typedef enum {
     Close,
 } DriverRoutineType;
 
+#if !__LP64__
 struct DCtlEntry {
     umacdriverptr dCtlDriver;
     SInt16 dCtlFlags;
@@ -87,6 +90,7 @@ struct DCtlEntry {
     SInt16 dCtlEMask;
     SInt16 dCtlMenu;
 };
+#endif
 
 enum {
     asyncTrpBit = 1 << 10,
@@ -112,6 +116,7 @@ enum {
 
 extern DCtlHandle GetDCtlEntry(SInt16 rn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct DRVRHeader {
     SInt16 drvrFlags;
     SInt16 drvrDelay;
@@ -124,6 +129,7 @@ struct DRVRHeader {
     SInt16 drvrClose;
     Str255 drvrName;
 };
+#endif
 
 typedef DRVRHeader *DRVRHeaderPtr;
 

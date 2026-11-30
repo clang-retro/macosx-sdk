@@ -37,9 +37,21 @@ struct TMTask {
     QElemPtr qLink;
     SInt16 qType;
     TimerUPP tmAddr;
+#if __LP64__
+    long tmCount;
+#else
     SInt32 tmCount;
+#endif
+#if __LP64__
+    long tmWakeUp;
+#else
     SInt32 tmWakeUp;
+#endif
+#if __LP64__
+    long tmReserved;
+#else
     SInt32 tmReserved;
+#endif
 };
 
 extern void InsTime(QElemPtr taskp) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;

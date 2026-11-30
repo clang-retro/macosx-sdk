@@ -38,6 +38,7 @@
     - name: data
       type: void*
 - struct:
+    lp64_align: natural
     name: KCAttributeList
     size: 8
     members:

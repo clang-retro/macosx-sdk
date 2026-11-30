@@ -31,6 +31,12 @@ import yaml
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARBON = os.path.join(HERE, "headers", "carbon")
 RELEASES = ["10.0", "10.1", "10.2", "10.3", "10.4", "10.5"]
+# The frameworks whose structs have the natural alignment in the 64-bit
+# headers of 10.6. The structs of the other frameworks have an
+# alignment of 2 bytes there.
+LP64_NATURAL = {"ColorSync"}
+# The sizes of the structs in the 64-bit (x86_64) SDK of Mac OS X 10.6.
+LP64_SIZES = os.path.join(HERE, "headers", "carbon-lp64-sizes.txt")
 
 # The umbrella framework of each sub-framework.
 UMBRELLA = {
@@ -307,7 +313,8 @@ class Header:
     def need_members(self, members):
         """Add the names that the struct MEMBERS use to the required names."""
         for m in members:
-            self.required |= words(m.get("type", "")) | words(m.get("common", ""))
+            self.required |= (words(m.get("type", "")) | words(m.get("common", ""))
+                              | words(m.get("lp64", "")))
             self.need_members(m.get("struct") or [])
             self.need_members(m.get("union") or [])
 
@@ -342,6 +349,68 @@ class Generator:
         # Groups of struct members that several structs share.
         self.commons = {v["name"]: v["members"] for h in self.headers
                         for kind, v in h.items if kind == "common"}
+        # The framework of the header that header() writes.
+        self.framework = None
+        # The size of each struct in the 64-bit SDK of 10.6, or "-" if
+        # that SDK does not have the struct.
+        self.lp64 = {}
+        with open(LP64_SIZES) as f:
+            for line in f:
+                p = line.split("#")[0].split()
+                if len(p) == 2:
+                    self.lp64[p[0]] = p[1]
+        self.keep_lp64_parts()
+
+    def keep_lp64_parts(self):
+        """Keep the members of the structs that a 64-bit struct holds.
+
+        The 64-bit SDK can give a part of a struct with no type name (an
+        anonymous union, for example). Then our named type of that part
+        must keep its members in the 64-bit headers.
+        """
+        structs = {v["name"]: v for h in self.headers for kind, v in h.items
+                   if kind in ("struct", "union") and v.get("members")}
+        typedefs = {v["name"]: v["type"] for h in self.headers for kind, v in h.items
+                    if kind == "typedef"}
+
+        def held(t, seen=()):
+            """Return the type names that the type T holds by value, through typedefs."""
+            if "*" in t:
+                return set()
+            out = set()
+            for w in words(t):
+                out.add(w)
+                if w in typedefs and w not in seen:
+                    out |= held(typedefs[w], seen + (w,))
+            return out
+
+        def parts(members):
+            """Return the names of the types that MEMBERS hold by value."""
+            out = set()
+            for m in members:
+                if m.get("common"):
+                    out |= parts(self.commons[m["common"]])
+                out |= parts(m.get("struct") or []) | parts(m.get("union") or [])
+                for t in (m.get("type", ""), m.get("lp64", "")):
+                    out |= held(t)
+            return out
+
+        # C does not permit an array type of an incomplete struct.
+        for t in typedefs.values():
+            if "[" in t:
+                for n in held(t):
+                    if self.lp64.get(n) == "-":
+                        self.lp64[n] = "?"
+        changed = True
+        while changed:
+            changed = False
+            for name, v in structs.items():
+                if self.lp64.get(name, "-") == "-":
+                    continue
+                for n in parts(v["members"]):
+                    if self.lp64.get(n) == "-":
+                        self.lp64[n] = "?"
+                        changed = True
 
     def deps(self, h):
         """Return the other headers that the header H needs, sorted by name."""
@@ -351,10 +420,25 @@ class Generator:
     # -- items ---------------------------------------------------------
 
     def members(self, members, out, indent="    "):
-        """Write the struct MEMBERS to OUT."""
+        """Write the struct MEMBERS to OUT.
+
+        A member with the key "lp64" has that type in the 64-bit
+        headers. A member with the key "if" is in the struct only if
+        that C condition is true.
+        """
         for m in members:
             sub = m.get("struct") or m.get("union")
-            if m.get("common"):
+            if m.get("if"):
+                out.append("#if %s" % m["if"])
+                self.members([{k: v for k, v in m.items() if k != "if"}], out, indent)
+                out.append("#endif")
+            elif m.get("lp64"):
+                out.append("#if __LP64__")
+                out.append("%s%s;" % (indent, decl(m["lp64"], m["name"])))
+                out.append("#else")
+                self.members([{k: v for k, v in m.items() if k != "lp64"}], out, indent)
+                out.append("#endif")
+            elif m.get("common"):
                 self.members(self.commons[m["common"]], out, indent)
             elif sub:
                 out.append("%s%s {" % (indent, "struct" if m.get("struct") else "union"))
@@ -425,13 +509,26 @@ class Generator:
             if v.get("members") is None:
                 return
             power = v.get("align") == "power"
+            # The 64-bit headers of 10.6 do not have all structs ("-"),
+            # and some of their structs have the natural alignment.
+            lp64 = self.lp64.get(v["name"])
+            natural = (v.get("lp64_align") == "natural"
+                       or self.framework in LP64_NATURAL)
+            if lp64 == "-":
+                out.append("#if !__LP64__")
             if power:
                 out.append("#pragma options align=power")
+            if natural:
+                out += ["#if __LP64__", "#pragma pack(push)", "#pragma pack()", "#endif"]
             out.append("%s %s {" % (kind, v["name"]))
             self.members(v["members"], out)
             out.append("};")
+            if natural:
+                out += ["#if __LP64__", "#pragma pack(pop)", "#endif"]
             if power:
                 out.append("#pragma options align=reset")
+            if lp64 == "-":
+                out.append("#endif")
         elif kind == "funptr":
             self.funptr(v, out)
         elif kind == "function":
@@ -468,6 +565,8 @@ class Generator:
 
     def header(self, h):
         """Return the text of the header H."""
+        # item() writes the structs of this framework.
+        self.framework = h.framework
         out = [license_text(h.framework, h.name, h.imported), "#ifndef %s" % guard(h.name),
                "#define %s" % guard(h.name), ""]
         if h.framework == "CarbonCore":
@@ -605,7 +704,7 @@ class Generator:
             def walk(ms):
                 """Add the names that the members MS need to OUT."""
                 for m in ms:
-                    t = m.get("type", "")
+                    t = m.get("type", "") + " " + m.get("lp64", "")
                     # A pointer to a struct needs only its typedef, which
                     # is first; the full type is for members by value.
                     if "*" in t:
@@ -688,17 +787,22 @@ class Generator:
         out = ["/*", " * SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception", " *",
                " * Made by tools/gen-carbon.py. It checks that the structs of the Carbon",
                " * headers have the size that the definitions give, which is the size",
-               " * of the classic Mac OS structs (mac68k alignment).", " */",
+               " * of the classic Mac OS structs (mac68k alignment). In 64-bit code it",
+               " * checks the sizes of the 64-bit SDK of Mac OS X 10.6",
+               " * (headers/carbon-lp64-sizes.txt).", " */",
                "#include <Carbon/Carbon.h>", "#include <QuickTime/QuickTime.h>", "",
                "#define CHECK(type, size) \\",
                "    typedef char check_##type[sizeof(type) == (size) ? 1 : -1]", ""]
         for h in self.headers:
-            checks = ["CHECK(%s, %d);" % (v["name"], v["size"]) for kind, v in h.items
-                      if kind in ("struct", "union") and v.get("size") and v.get("members")]
+            structs = [v for kind, v in h.items if kind in ("struct", "union") and v.get("members")]
+            checks = ["CHECK(%s, %d);" % (v["name"], v["size"]) for v in structs if v.get("size")]
+            checks64 = ["CHECK(%s, %s);" % (v["name"], self.lp64[v["name"]]) for v in structs
+                        if self.lp64.get(v["name"], "-") not in ("-", "?")]
             # A release that does not have the framework does not include
             # the header. Then the test does not check its structs.
-            if checks:
-                out += ["#ifdef %s" % guard(h.name)] + checks + ["#endif"]
+            if checks or checks64:
+                out += ["#ifdef %s" % guard(h.name), "#if __LP64__"] + checks64
+                out += ["#else"] + checks + ["#endif", "#endif"]
         out += ["", "int main(void) { return 0; }", ""]
         return "\n".join(out)
 

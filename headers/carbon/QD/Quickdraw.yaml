@@ -603,6 +603,7 @@
       type: uint16_t
     - name: matchData
       type: int32_t
+      lp64: long
     size: 10
 - function:
     name: CopyBits

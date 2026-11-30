@@ -201,6 +201,7 @@ extern OSStatus HMHideTag(void) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 
 extern OSStatus HMHideTagWithOptions(OptionBits inOptions) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if !__LP64__
 struct HMMessageRecord {
     SInt16 hmmHelpType;
     union {
@@ -213,6 +214,7 @@ struct HMMessageRecord {
         SInt16 hmmSTRRes;
     } u;
 };
+#endif
 
 typedef HMMessageRecord *HMMessageRecPtr;
 

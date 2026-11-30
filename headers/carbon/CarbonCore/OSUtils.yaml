@@ -380,6 +380,7 @@
       type: int8_t
     - name: gmtDelta
       type: int32_t
+      lp64: long
 - struct:
     name: MachineLocation
     size: 12
@@ -405,8 +406,10 @@
       type: DeferredTaskUPP
     - name: dtParam
       type: int32_t
+      lp64: long
     - name: dtReserved
       type: int32_t
+      lp64: long
 - typedef:
     name: DeferredTaskPtr
     type: DeferredTask*

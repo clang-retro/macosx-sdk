@@ -61,13 +61,21 @@ extern void CSSetComponentsThreadMode(CSComponentsThreadMode mode) AVAILABLE_MAC
 extern CSComponentsThreadMode CSGetComponentsThreadMode(void) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
 struct ComponentRecord {
+#if __LP64__
+    long data[1];
+#else
     SInt32 data[1];
+#endif
 };
 
 typedef ComponentRecord *Component;
 
 struct ComponentInstanceRecord {
+#if __LP64__
+    long data[1];
+#else
     SInt32 data[1];
+#endif
 };
 
 typedef ComponentInstanceRecord *ComponentInstance;
@@ -156,7 +164,14 @@ struct ComponentParameters {
     UInt8 flags;
     UInt8 paramSize;
     SInt16 what;
+#if __LP64__
+    UInt32 padding;
+#endif
+#if __LP64__
+    long params[1];
+#else
     SInt32 params[1];
+#endif
 };
 
 typedef ComponentResult (*ComponentRoutineProcPtr)(ComponentParameters *cp, Handle componentStorage);

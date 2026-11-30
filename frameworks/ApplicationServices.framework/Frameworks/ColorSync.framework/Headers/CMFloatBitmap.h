@@ -31,6 +31,10 @@ enum {
     kCMFloatBitmapFlagsRangeClipped = 4,
 };
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMFloatBitmap {
     unsigned long version;
     float *buffers[16];
@@ -41,6 +45,9 @@ struct CMFloatBitmap {
     OSType space;
     CMFloatBitmapFlags flags;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 extern const float kCMIlluminantD50[3] AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 

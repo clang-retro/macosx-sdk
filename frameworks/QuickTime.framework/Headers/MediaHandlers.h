@@ -29,6 +29,7 @@ typedef struct LevelMeterInfo LevelMeterInfo;
 typedef struct MediaEQSpectrumBandsRecord MediaEQSpectrumBandsRecord;
 typedef struct GetMovieCompleteParams GetMovieCompleteParams;
 
+#if !__LP64__
 struct QTCustomActionTargetRecord {
     Movie movie;
     DoMCActionUPP doMCActionCallbackProc;
@@ -40,21 +41,26 @@ struct QTCustomActionTargetRecord {
     long reserved1;
     long reserved2;
 };
+#endif
 
 typedef QTCustomActionTargetRecord *QTCustomActionTargetPtr;
 
+#if !__LP64__
 struct LevelMeterInfo {
     short numChannels;
     UInt8 leftMeter;
     UInt8 rightMeter;
 };
+#endif
 
 typedef LevelMeterInfo *LevelMeterInfoPtr;
 
+#if !__LP64__
 struct MediaEQSpectrumBandsRecord {
     short count;
     UnsignedFixedPtr frequency;
 };
+#endif
 
 typedef MediaEQSpectrumBandsRecord *MediaEQSpectrumBandsRecordPtr;
 

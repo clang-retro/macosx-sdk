@@ -96,7 +96,7 @@
 - struct:
     name: SRCallBackStruct
     members:
-    - {name: what, type: long}
+    - {name: what, type: long, lp64: SInt32}
     - {name: message, type: long}
     - {name: instance, type: SRRecognizer}
     - {name: status, type: OSErr}

@@ -69,6 +69,7 @@ typedef Handle AtomicInstrument;
 
 typedef Ptr AtomicInstrumentPtr;
 
+#if !__LP64__
 struct ToneDescription {
     OSType synthesizerType;
     Str31 synthesizerName;
@@ -76,18 +77,23 @@ struct ToneDescription {
     long instrumentNumber;
     long gmNumber;
 };
+#endif
 
+#if !__LP64__
 struct NoteRequestInfo {
     UInt8 flags;
     UInt8 midiChannelAssignment;
     BigEndianShort polyphony;
     BigEndianFixed typicalPolyphony;
 };
+#endif
 
+#if !__LP64__
 struct NoteRequest {
     NoteRequestInfo info;
     ToneDescription tone;
 };
+#endif
 
 enum {
     kNoteRequestNoGM = 1,
@@ -95,6 +101,7 @@ enum {
     kNoteRequestSynthMustMatch = 4,
 };
 
+#if !__LP64__
 struct SynthesizerConnections {
     OSType clientID;
     OSType inputPortID;
@@ -105,7 +112,9 @@ struct SynthesizerConnections {
     long reserved1;
     long reserved2;
 };
+#endif
 
+#if !__LP64__
 struct SynthesizerDescription {
     OSType synthesizerType;
     Str31 name;
@@ -125,6 +134,7 @@ struct SynthesizerDescription {
     unsigned long gmInstruments[4];
     unsigned long gmDrums[4];
 };
+#endif
 
 enum {
     kSynthesizerDynamicVoice = 1,
@@ -144,6 +154,7 @@ enum {
     kSynthesizerSoundLocalization = 65536,
 };
 
+#if !__LP64__
 struct KnobDescription {
     Str63 name;
     long lowValue;
@@ -152,54 +163,68 @@ struct KnobDescription {
     long flags;
     long knobID;
 };
+#endif
 
+#if !__LP64__
 struct InstrumentAboutInfo {
     PicHandle smallPict;
     PicHandle largePict;
     Handle text;
     StScrpHandle styleText;
 };
+#endif
 
+#if !__LP64__
 struct InstrumentInfoRecord {
     long instrumentNumber;
     long flags;
     long toneNameIndex;
     long itxtNameAtomID;
 };
+#endif
 
 typedef InstrumentInfoRecord *InstrumentInfoRecordPtr;
 
+#if !__LP64__
 struct InstrumentInfoList {
     long recordCount;
     Handle toneNames;
     QTAtomContainer itxtNames;
     InstrumentInfoRecord info[1];
 };
+#endif
 
 typedef InstrumentInfoList *InstrumentInfoListPtr;
 
 typedef InstrumentInfoListPtr *InstrumentInfoListHandle;
 
+#if !__LP64__
 struct MusicMIDIPacket {
     unsigned short length;
     unsigned long reserved;
     UInt8 data[249];
 };
+#endif
 
+#if !__LP64__
 struct QTMIDIPort {
     SynthesizerConnections portConnections;
     Str63 portName;
 };
+#endif
 
+#if !__LP64__
 struct QTMIDIPortList {
     short portCount;
     QTMIDIPort port[1];
 };
+#endif
 
 typedef QTMIDIPortList *QTMIDIPortListPtr;
 
 typedef QTMIDIPortListPtr *QTMIDIPortListHandle;
 
+#if !__LP64__
 struct TuneStatus {
     unsigned long *tune;
     unsigned long *tunePtr;
@@ -209,6 +234,7 @@ struct TuneStatus {
     TimeValue queueTime;
     long reserved[3];
 };
+#endif
 
 typedef ComponentResult (*MusicMIDISendProcPtr)(ComponentInstance ci, long refCon, MusicMIDIPacket *mmp);
 typedef MusicMIDISendProcPtr MusicMIDISendUPP;

@@ -48,6 +48,7 @@ extern TSMTEPostUpdateUPP NewTSMTEPostUpdateUPP(TSMTEPostUpdateProcPtr userRouti
 extern void DisposeTSMTEPostUpdateUPP(TSMTEPostUpdateUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void InvokeTSMTEPostUpdateUPP(TEHandle textH, long fixLen, long inputAreaStart, long inputAreaEnd, long pinStart, long pinEnd, long refCon, TSMTEPostUpdateUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct TSMTERec {
     TEHandle textH;
     TSMTEPreUpdateUPP preUpdateProc;
@@ -55,6 +56,7 @@ struct TSMTERec {
     long updateFlag;
     long refCon;
 };
+#endif
 
 typedef TSMTERec *TSMTERecPtr;
 

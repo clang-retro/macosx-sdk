@@ -17,6 +17,7 @@
       type: OSType
     - name: elementSize
       type: Size
+      lp64: SInt32
     - name: elementData
       type: UInt8[1]
 - struct:
@@ -27,6 +28,7 @@
       type: OSType
     - name: resourceSize
       type: Size
+      lp64: SInt32
     - name: elements
       type: IconFamilyElement[1]
 - typedef:

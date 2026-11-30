@@ -192,15 +192,31 @@ struct TERec {
     SInt16 active;
     ProcPtr wordBreak;
     ProcPtr clikLoop;
+#if __LP64__
+    long clickTime;
+#else
     SInt32 clickTime;
+#endif
     SInt16 clickLoc;
+#if __LP64__
+    long caretTime;
+#else
     SInt32 caretTime;
+#endif
     SInt16 caretState;
     SInt16 just;
     SInt16 teLength;
     Handle hText;
+#if __LP64__
+    int recalBack;
+#else
     SInt16 recalBack;
+#endif
+#if __LP64__
+    int recalLines;
+#else
     SInt16 recalLines;
+#endif
     SInt16 clikStuff;
     SInt16 crOnly;
     SInt16 txFont;
@@ -212,7 +228,7 @@ struct TERec {
     ProcPtr highHook;
     ProcPtr caretHook;
     SInt16 nLines;
-    SInt16 lineStarts[1];
+    SInt16 lineStarts[16001];
 };
 
 struct StyleRun {
@@ -267,7 +283,7 @@ struct ScrpSTElement {
     RGBColor scrpColor;
 };
 
-typedef ScrpSTElement ScrpSTTable[1];
+typedef ScrpSTElement ScrpSTTable[1601];
 
 struct StScrpRec {
     SInt16 scrpNStyles;
@@ -278,10 +294,12 @@ typedef StScrpRec *StScrpPtr;
 
 typedef StScrpPtr *StScrpHandle;
 
+#if !__LP64__
 struct NullSTRec {
     SInt32 TEReserved;
     StScrpHandle nullScrap;
 };
+#endif
 
 typedef NullSTRec *NullSTPtr;
 
@@ -292,9 +310,13 @@ struct TEStyleRec {
     SInt16 nStyles;
     STHandle styleTab;
     LHHandle lhTab;
+#if __LP64__
+    long teRefCon;
+#else
     SInt32 teRefCon;
+#endif
     NullSTHandle nullStyle;
-    StyleRun runs[1];
+    StyleRun runs[8001];
 };
 
 typedef TEStyleRec *TEStylePtr;

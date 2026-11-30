@@ -138,7 +138,11 @@ typedef unsigned short SRSpeedSetting;
 typedef unsigned short SRRejectionLevel;
 
 struct SRCallBackStruct {
+#if __LP64__
+    SInt32 what;
+#else
     long what;
+#endif
     long message;
     SRRecognizer instance;
     OSErr status;

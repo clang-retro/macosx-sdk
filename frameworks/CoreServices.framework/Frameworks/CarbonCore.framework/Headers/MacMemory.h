@@ -53,6 +53,7 @@ extern GrowZoneUPP NewGrowZoneUPP(GrowZoneProcPtr userRoutine) AVAILABLE_MAC_OS_
 extern void DisposeGrowZoneUPP(GrowZoneUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern SInt32 InvokeGrowZoneUPP(Size, GrowZoneUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct Zone {
     Ptr bkLim;
     Ptr purgePtr;
@@ -73,6 +74,7 @@ struct Zone {
     block_header_t *allocPtr;
     SInt16 heapData;
 };
+#endif
 
 typedef Zone *THz;
 
@@ -188,10 +190,12 @@ extern void BlockMoveUncached(const void *srcPtr, void *destPtr, Size byteCount)
 
 extern void BlockMoveDataUncached(const void *srcPtr, void *destPtr, Size byteCount) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct MemoryBlock {
     void *address;
     UInt32 count;
 };
+#endif
 
 typedef MemoryBlock *MemoryBlockPtr;
 
@@ -199,10 +203,12 @@ enum {
     defaultPhysicalEntryCount = 8,
 };
 
+#if !__LP64__
 struct LogicalToPhysicalTable {
     MemoryBlock logical;
     MemoryBlock physical[8];
 };
+#endif
 
 extern OSErr MakeMemoryResident(void *address, UInt32 count) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
