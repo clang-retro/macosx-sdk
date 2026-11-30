@@ -38,6 +38,7 @@ extern vFloat vfabf(vFloat x);
 extern vFloat vfloorf(vFloat x) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern vFloat vfmodf(vFloat x, vFloat y);
 extern vFloat vintf(vFloat x) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern vFloat vlog10f(vFloat x) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern vFloat vlog1pf(vFloat x);
 extern vFloat vlogbf(vFloat x);
 extern vFloat vlogf(vFloat x);

@@ -88,6 +88,13 @@ FLAGS = {
     "Tk": ["-DMAC_OSX_TK", "-IFW/Tcl.framework/Headers", "-IFW/Tk.framework/Headers"],
 }
 
+# Extra compiler flags for a framework on one architecture. The vector
+# interfaces of vecLib and vImage need AltiVec on PowerPC.
+ARCH_FLAGS = {
+    ("Accelerate", "ppc"): ["-maltivec"],
+    ("vecLib", "ppc"): ["-maltivec"],
+}
+
 UMBRELLAS = {
     "AppKit": ["AppKit.h", "psops.h"],
     "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h"],
@@ -258,6 +265,8 @@ def main():
             else:
                 includes = lib_includes(name)
             flags = [f.replace("FW", fwroot) for f in FLAGS.get(name, [])] if kind == "framework" else []
+            if kind == "framework":
+                flags += ARCH_FLAGS.get((name, args.arch), [])
             idents, iclasses, ok = declared(args.clang, tmp, includes, args.release, args.arch, flags)
             if kind == "lib" and name == "libSystem":
                 # The C library has no umbrella header: read every header.

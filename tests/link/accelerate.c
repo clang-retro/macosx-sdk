@@ -7,10 +7,17 @@
 #include <stddef.h>
 #include <vecLib/vecLib.h>
 
+/* The BLAS calls this function when an argument is not correct. */
+static void param_error(const char *func, const char *param, const int *pos, const int *value)
+{
+	(void)func; (void)param; (void)pos; (void)value;
+}
+
 /* Return 0 when every call gives the expected result. */
 int main(void)
 {
 	float a[4] = {1, 2, 3, 4}, b[4] = {1, 0, 0, 1}, c[4] = {0, 0, 0, 0};
+	SetBLASParamErrorProc(param_error);
 	cblas_sgemm(CblasRowMajor, CblasNoTrans, CblasNoTrans, 2, 2, 2, 1, a, 2, b, 2, 0, c, 2);
 	if (cblas_sdot(4, a, 1, b, 1) != 5)
 		return 1;
@@ -64,6 +71,25 @@ int main(void)
 		vDSP_meanv(x, 1, &y[0], 2);
 		if (y[1] != 3)
 			return 4;
+		/* The ATLAS extensions and the signed sum of squares. */
+		catlas_sset(2, 3, x, 1);
+		vDSP_svs(x, 1, &y[0], 2);
+		if (y[0] != 18)
+			return 9;
+	}
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+	{
+		/* The DFT setups and the vForce functions of 10.5. */
+		float ir[16] = {1}, ii[16] = {0}, or_[16], oi[16], y[2], x[2] = {-1, 2};
+		int n = 2;
+		vDSP_DFT_Setup dft = vDSP_DFT_CreateSetup(NULL, 16);
+		if (dft != NULL) {
+			vDSP_DFT_zop(dft, ir, ii, 1, or_, oi, 1, vDSP_DFT_FORWARD);
+			vDSP_DFT_DestroySetup(dft);
+		}
+		vvcopysignf(y, x, x, &n);
+		vvfmodf(y, x, x, &n);
 	}
 #endif
 #if defined(__VEC__) || defined(__SSE2__)

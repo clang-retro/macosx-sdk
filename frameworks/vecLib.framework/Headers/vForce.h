@@ -97,6 +97,25 @@ void vvcosisin(__double_complex_t *z, const double *y, const int *n) VF_AVAIL;
 
 #undef VF_AVAIL
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#define VF_AVAIL AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER
+/* The float functions of 10.5. y[i] = f(x[i]), except as noted. */
+void vvexpm1f(float *y, const float *x, const int *n) VF_AVAIL;
+void vvlog1pf(float *y, const float *x, const int *n) VF_AVAIL;
+void vvlogbf(float *y, const float *x, const int *n) VF_AVAIL;
+/* y[i] = fabsf(x[i]). The name is vvfabf in 10.5. */
+void vvfabf(float *y, const float *x, const int *n) VF_AVAIL;
+/* z[i] = copysignf(y[i], x[i]). */
+void vvcopysignf(float *z, const float *y, const float *x, const int *n) VF_AVAIL;
+/* z[i] = fmodf(y[i], x[i]). */
+void vvfmodf(float *z, const float *y, const float *x, const int *n) VF_AVAIL;
+/* z[i] = remainderf(y[i], x[i]). */
+void vvremainderf(float *z, const float *y, const float *x, const int *n) VF_AVAIL;
+/* z[i] = nextafterf(y[i], x[i]). */
+void vvnextafterf(float *z, const float *y, const float *x, const int *n) VF_AVAIL;
+#undef VF_AVAIL
+#endif
+
 #ifdef __cplusplus
 }
 #endif
