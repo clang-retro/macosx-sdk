@@ -55,6 +55,13 @@ with `tests/qemu-run.sh`.
 - `tests/measure/probes.c` compares some struct sizes and constants.
   It calls system functions on a buffer with marker bytes, and finds
   the number of bytes that each call writes.
+- `tests/measure/probes105.c` (10.5 only) makes the system give each
+  value. It talks to fake SOCKS, HTTP and FTP servers on the loopback
+  interface, registers Bonjour services, and calls functions with bad
+  data. It also finds the fields of `struct utmpx` and
+  `struct lastlogx` by their values. It runs as root, because it
+  writes a login record. Link it with `-framework CoreFoundation
+  -framework CoreServices -framework QuickLook -framework Security`.
 
 Make and run them for 10.4 (do the same for 10.5):
 
@@ -73,12 +80,26 @@ Results on 2026-11-30, in QEMU, after the fixes:
 | Release | Classes | Probes |
 |---------|---------|--------|
 | 10.4 | All 553 classes have the size of the system. | All agree, except `struct statfs` (see below). |
-| 10.5 | All 686 classes have the size of the system. | All agree, except `struct statfs` and `struct lastlogx` (see below). |
+| 10.5 | All 686 classes have the size of the system. | All agree, except `struct statfs` (see below). |
 
 The `struct statfs` probe finds 255 bytes for a 272-byte structure: the
-system does not write the reserved words at the end. `getlastlogx` gave
-no record on the runner, so the size of `struct lastlogx` is not
-checked.
+system does not write the reserved words at the end.
+
+`probes105.c` found that the 10.5 `struct utmpx` (628 bytes) and
+`struct lastlogx` (296 bytes) were wrong. The headers now have the
+measured layouts. It confirmed these values:
+
+- The CFNetwork error codes 110 to 113, 120, 122 to 124, 200, 302,
+  304, -72001, -72003, -72004 and -72007, and the SOCKS sub-domains
+  and their codes.
+- `kCFStreamErrorHTTPAuthenticationTypeUnsupported` (-1000) and
+  `errSecureDownloadInvalidTicket` (-20052).
+- The CFBundle architecture constants, `CFFileDescriptorContext`, the
+  Quick Look generator UUIDs, and the copyfile and removefile flags.
+
+The system did not give the other CFNetwork codes in these tests. They
+continue the same sequences. The system ignores `COPYFILE_MOVE`. Its
+value comes from the Darwin `copyfile.h`.
 
 ## macOS 11 link tests
 
