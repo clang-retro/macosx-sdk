@@ -8,6 +8,9 @@
 @class ISyncChange;
 @class ISyncClient;
 @class ISyncRecordSnapshot;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class ISyncRecordReference;
+#endif
 
 @interface ISyncSession : NSObject
 /* Start a session. */
@@ -42,4 +45,10 @@
 - (void)finishSyncing;
 
 - (ISyncRecordSnapshot *)snapshotOfRecordsInTruth;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* Record references (Mac OS X 10.5 and later). */
+- (ISyncRecordReference *)recordReferenceForRecordWithIdentifier:(NSString *)recordId AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (NSString *)recordIdentifierForReference:(ISyncRecordReference *)reference isModified:(BOOL *)isModified AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 @end

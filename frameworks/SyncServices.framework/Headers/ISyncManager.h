@@ -20,4 +20,8 @@
 - (void)addRequestMode:(NSString *)mode;
 - (void)removeRequestMode:(NSString *)mode;
 - (NSArray *)requestModes;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* Tell the sync engine that the client has changes to sync (Mac OS X 10.5 and later). */
+- (void)clientWithIdentifier:(NSString *)clientId needsSyncing:(BOOL)flag AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 @end

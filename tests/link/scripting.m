@@ -45,9 +45,18 @@ int main(void)
 	(void)[manager isEnabled];
 	(void)[ISyncChange changeWithType:ISyncChangeTypeDelete recordIdentifier:@"x" changes:nil];
 	(void)ISyncRecordEntityNameKey;
+	(void)[[manager clientWithIdentifier:@"x"] displayName];
+	(void)[ISyncFilter filterMatchingAllFilters:[NSArray array]];
+	(void)ISyncSessionRunLoopMode;
+	(void)ISyncChangePropertyValueKey;
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
 	(void)[AMWorkflow class];
 	(void)[[IMAVManager sharedAVManager] state];
+	(void)[ISyncSessionDriver sessionDriverWithDataSource:nil];
+	(void)[ISyncRecordReference class];
+	(void)ISyncErrorDomain;
+	(void)ISyncSessionDriverChangeAccepted;
+	(void)ISyncSessionClientAlreadySyncingError;
 #endif
 	[connection release];
 	[script release];

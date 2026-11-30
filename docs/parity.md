@@ -96,6 +96,8 @@ Objective-C classes. These rules apply to all patterns:
 | Message | all classes except `NSMailDelivery` | class | Internal classes of Mail. |
 | Quartz | `^GF`, `^QC` but not `QCView`, `QCRenderer`, `QCPatchController`, `QCComposition...` and `QCPlugIn...` | class | Internal graph and patch classes of Quartz Composer. |
 | Quartz | `^GF`, `^QC(Quaternion\|Matrix\|Vector\|Utils\|Visualizer...)_`, `^QCMD5` | C | Internal graph and math functions of Quartz Composer. |
+| SyncServices | `^ISync(Entity\|Attribute\|Relationship\|EnumValue)_`, `^ISD`, `^ISync(Plan\|Job\|Conflict\|Schema...)`, the description file keys, `^sqlite` and others | C | Apple schema names, the keys of the schema and client description files, and the internals of the sync engine, the conflict resolver and its SQLite store. No public header declares them. |
+| SyncServices | `^ISD`, `^ISyncConcrete`, `GraphNode$` and others | class | Internal classes of the sync engine. |
 | XgridFoundation | `^XGMessage` | C | Names of the private Xgrid wire protocol. |
 | QuickTime | `^Media(ST\|CC)[A-Z]`, `^SH[A-Z][a-z]`, `^Quack[A-Z]` | C | Internal sample table, chunk cache, stream handler and text edit layers of QuickTime. |
 | Accelerate, vecLib | alias | C | Other spellings of a declared BLAS, LAPACK or vForce name, for Fortran programs: `DGESV`, `DGESV_` and `dgesv` for `dgesv_`, and `vvsqrtf_` for `vvsqrtf`. A name is an alias when no header declares it, and when it is the same as a declared name in lower case without trailing underscores. |
@@ -147,7 +149,6 @@ private groups.
 | AppKit | 546 | `NSAccessibility...` 28, `NSSpeech...` 10, `NSColor...` classes 9, `NSToolbar...` classes 9, `NSFont...` 8, `NSRuler...` 8 | Many are private notification and key names. |
 | Carbon | 533 | `New/Dispose/Invoke...UPP` 72, `DrawTheme...` 22, `TSMGet...` 8, `GetTheme...` 7, `OSAInstall...` 7 | The 10.5 Text Input Sources (`TIS...`) and `HIWindow...` names are public. |
 | CoreServices | 516 | `New/Dispose/Invoke...UPP` 27, `kMDItem...` 23, `CFNet...` 13, `kCFStream...` 11, `LMGet...` 10 | `LMGet...` and `LMSet...` are public (`LowMem.h`). |
-| SyncServices | 408 | `ISync...` 352 | The header declares only a part of the public classes and constants. |
 | libSystem | 579 | `xdr...` 89, `ni...` 70, `notify...` 21, `malloc...` 13 | `xdr` (`rpc/xdr.h`), NetInfo (`netinfo/ni.h`) and `notify.h` are public. |
 | Security | 217 | `SecCms...` 95, `SecKeychain...` 41, `SecCertificate...` 21 | `SecCms` is public in 10.5 (`SecCmsBase.h` and others). |
 | IOBluetooth | 186 | `IOBluetooth...` 120, `OBEXFile...` 32, `IOBluetooth...` classes 20 | Public C functions and classes of `IOBluetoothUserLib.h` and of the 10.5 OBEX file transfer. |
@@ -283,7 +284,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Security.framework | yes | 1073 | 856 | 79% | 0 | 79% |
 | SecurityFoundation.framework | no | 16 | 0 | 0% | 0 | 0% |
 | SecurityInterface.framework | no | 22 | 0 | 0% | 0 | 0% |
-| SyncServices.framework | yes | 440 | 32 | 7% | 0 | 7% |
+| SyncServices.framework | yes | 440 | 32 | 7% | 408 | 100% |
 | SystemConfiguration.framework | yes | 486 | 393 | 80% | 0 | 80% |
 | Tcl.framework | yes | 970 | 501 | 51% | 441 | 94% |
 | Tk.framework | yes | 924 | 376 | 40% | 520 | 93% |
@@ -321,5 +322,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 31283 | 55% | 13701 | 74% |
+| **All** | | 55919 | 31283 | 55% | 14109 | 74% |
 <!-- parity table end -->
