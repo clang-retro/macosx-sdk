@@ -57,6 +57,8 @@ UMBRELLA = {
     "Ink": "Carbon",
     "SecurityHI": "Carbon",
     "Help": "Carbon",
+    # A framework that is not in an umbrella framework.
+    "QuickTime": None,
 }
 
 # The frameworks that moved from ApplicationServices to Core Services in
@@ -447,6 +449,10 @@ class Generator:
             out += ["#include <CarbonCore/%s.h>" % b for b in DARWIN["CarbonCore"][:3]]
         elif UMBRELLA[h.framework] == "CoreServices":
             out.append("#include <CarbonCore/CarbonCore.h>")
+        elif UMBRELLA[h.framework] is None:
+            # QuickTime uses the types of Carbon.
+            out += ["#include <CoreServices/CoreServices.h>",
+                    "#include <ApplicationServices/ApplicationServices.h>"]
         elif h.framework in MOVED:
             # A framework that moved to Core Services in 10.5 (AE,
             # LaunchServices) includes CarbonCore.h when it is a sibling
@@ -465,8 +471,18 @@ class Generator:
         guarded = set()
         for d in self.deps(h):
             if (UMBRELLA[d.framework] == UMBRELLA[h.framework]
+                    and (UMBRELLA[d.framework] or d.framework == h.framework)
                     and (d.framework in MOVED) == (h.framework in MOVED)):
                 out.append(d.include())
+            elif UMBRELLA[h.framework] is None and UMBRELLA[d.framework] in (
+                    "CoreServices", "ApplicationServices"):
+                # The header already includes these umbrella headers.
+                continue
+            elif UMBRELLA[h.framework] is None:
+                umb = UMBRELLA[d.framework] or d.framework
+                if umb not in guarded:
+                    guarded.add(umb)
+                    out.append("#include <%s/%s.h>" % (umb, umb))
             elif (d.framework == "CarbonCore" if h.framework in MOVED else
                   UMBRELLA[d.framework] == "CoreServices" and d.framework not in MOVED):
                 # The header already includes the umbrella header of Core
@@ -605,8 +621,11 @@ class Generator:
             byfw[h.framework].append(h)
         n = 0
         for fw, hs in byfw.items():
-            hdir = os.path.join(root, "%s.framework" % UMBRELLA[fw], "Frameworks",
-                                "%s.framework" % fw, "Headers")
+            if UMBRELLA[fw] is None:
+                hdir = os.path.join(root, "%s.framework" % fw, "Headers")
+            else:
+                hdir = os.path.join(root, "%s.framework" % UMBRELLA[fw], "Frameworks",
+                                    "%s.framework" % fw, "Headers")
             os.makedirs(hdir, exist_ok=True)
             # Remove the headers of an earlier run, so that a header that
             # left the definitions also leaves the folder.
@@ -633,7 +652,7 @@ class Generator:
                " * Made by tools/gen-carbon.py. It checks that the structs of the Carbon",
                " * headers have the size that the definitions give, which is the size",
                " * of the classic Mac OS structs (mac68k alignment).", " */",
-               "#include <Carbon/Carbon.h>", "",
+               "#include <Carbon/Carbon.h>", "#include <QuickTime/QuickTime.h>", "",
                "#define CHECK(type, size) \\",
                "    typedef char check_##type[sizeof(type) == (size) ? 1 : -1]", ""]
         for h in self.headers:

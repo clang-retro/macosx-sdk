@@ -65,6 +65,10 @@ ApplicationServices for ATS, ColorSync, QD, AE, LaunchServices,
 HIServices, PrintCore, SpeechSynthesis, LangAnalysis and FindByContent, and Carbon for HIToolbox,
 CarbonSound, OpenScripting, Print, NavigationServices, HTMLRendering,
 SpeechRecognition, Ink, CommonPanels, SecurityHI and Help.
+QuickTime is not in an umbrella framework: its headers go into
+`frameworks/QuickTime.framework/Headers`. `tools/import-carbon-defs.py`
+puts the items of `defs/QuickTime.yaml` into five headers by their
+place in the file (its `SECTIONS` table).
 `tools/install-headers.py` runs it as its last step. For each header,
 the script does these steps:
 

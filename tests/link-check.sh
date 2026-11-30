@@ -42,7 +42,7 @@ for release in "$@"; do
     build "$arch" "$release" carbon "$here/link/carbon.c" -framework CoreServices
     build "$arch" "$release" appservices "$here/link/appservices.c" -framework ApplicationServices \
       -framework CoreFoundation
-    build "$arch" "$release" carbonsizes "$here/link/carbonsizes.c" -framework Carbon
+    build "$arch" "$release" carbonsizes "$here/link/carbonsizes.c" -framework Carbon -framework QuickTime
     build "$arch" "$release" carbonui "$here/link/carbonui.c" -framework Carbon \
       -framework CoreFoundation
     build "$arch" "$release" psops "$here/link/psops.c" -framework AppKit
@@ -51,6 +51,7 @@ for release in "$@"; do
     build "$arch" "$release" coreaudio "$here/link/coreaudio.c" -framework CoreAudio
     build "$arch" "$release" audiounit "$here/link/audiounit.c" -framework AudioUnit -framework CoreServices
     build "$arch" "$release" audiotoolbox "$here/link/audiotoolbox.c" -framework AudioToolbox -framework CoreServices
+    build "$arch" "$release" quicktime "$here/link/quicktime.c" -framework QuickTime -framework Carbon
     case $release in
     10.0|10.1) ;;
     *) build "$arch" "$release" sasl "$here/link/sasl.c" -lsasl2

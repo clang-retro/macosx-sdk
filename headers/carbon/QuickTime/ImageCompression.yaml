@@ -1,0 +1,1843 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/QuickTime.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- struct:
+    name: MovieRecord
+    members:
+    - name: data
+      type: LONGINT[1]
+    size: 4
+- typedef:
+    name: Movie
+    type: MovieRecord*
+- typedef:
+    name: QTAtom
+    type: LONGINT
+- typedef:
+    name: QTAtomType
+    type: LONGINT
+- typedef:
+    name: QTAtomID
+    type: LONGINT
+- typedef:
+    name: QTAtomContainer
+    type: Handle
+- struct:
+    name: MatrixRecord
+    members:
+    - name: matrix
+      type: Fixed[3][3]
+- typedef:
+    name: MatrixRecordPtr
+    type: MatrixRecord*
+- typedef:
+    name: CompressorComponent
+    type: Component
+- typedef:
+    name: DecompressorComponent
+    type: Component
+- typedef:
+    name: CodecComponent
+    type: Component
+- typedef:
+    name: CodecType
+    type: OSType
+- typedef:
+    name: CodecFlags
+    type: uint16_t
+- typedef:
+    name: CodecQ
+    type: uint32_t
+- funptr:
+    name: DataProcPtr
+    return: OSErr
+    args:
+    - name: null
+      type: Ptr*
+    - name: null
+      type: int32_t
+    - name: null
+      type: int32_t
+- funptr:
+    name: FlushProcPtr
+    return: OSErr
+    args:
+    - name: null
+      type: Ptr
+    - name: null
+      type: int32_t
+    - name: null
+      type: int32_t
+- funptr:
+    name: CompletionProcPtr
+    return: void
+    args:
+    - name: null
+      type: OSErr
+    - name: null
+      type: INTEGER
+    - name: null
+      type: int32_t
+- funptr:
+    name: ProgressProcPtr
+    return: OSErr
+    args:
+    - name: null
+      type: INTEGER
+    - name: null
+      type: Fixed
+    - name: null
+      type: int32_t
+- funptr:
+    name: StdPixProcPtr
+    return: void
+    args:
+    - name: null
+      type: PixMap*
+    - name: null
+      type: Rect*
+    - name: null
+      type: MatrixRecord*
+    - name: null
+      type: INTEGER
+    - name: null
+      type: RgnHandle
+    - name: null
+      type: PixMap*
+    - name: null
+      type: Rect*
+    - name: null
+      type: INTEGER
+- typedef:
+    name: ImageSequence
+    type: int32_t
+- struct:
+    name: ProgressProcRecord
+    members:
+    - name: progressProc
+      type: ProgressProcPtr
+    - name: progressRefCon
+      type: int32_t
+- typedef:
+    name: ProgressProcRecordPtr
+    type: ProgressProcRecord*
+- struct:
+    name: CompletionProcRecord
+    members:
+    - name: completionProc
+      type: CompletionProcPtr
+    - name: completionRefCon
+      type: int32_t
+- typedef:
+    name: CompletionProcRecordPtr
+    type: CompletionProcRecord*
+- struct:
+    name: DataProcRecord
+    members:
+    - name: dataProc
+      type: DataProcPtr
+    - name: dataRefCon
+      type: int32_t
+- typedef:
+    name: DataProcRecordPtr
+    type: DataProcRecord*
+- struct:
+    name: FlushProcRecord
+    members:
+    - name: flushProc
+      type: FlushProcPtr
+    - name: flushRefCon
+      type: int32_t
+- typedef:
+    name: FlushProcRecordPtr
+    type: FlushProcRecord*
+- funptr:
+    name: AlignmentProcPtr
+    return: void
+    args:
+    - name: null
+      type: Rect*
+    - name: null
+      type: int32_t
+- struct:
+    name: AlignmentProcRecord
+    members:
+    - name: alignmentProc
+      type: AlignmentProcPtr
+    - name: alignmentRefCon
+      type: int32_t
+- typedef:
+    name: AlignmentProcRecordPtr
+    type: AlignmentProcRecord*
+- struct:
+    name: DataRateParams
+    members:
+    - name: dataRate
+      type: int32_t
+    - name: dataOverrun
+      type: int32_t
+    - name: frameDuration
+      type: int32_t
+    - name: keyFrameRate
+      type: int32_t
+    - name: minSpatialQuality
+      type: CodecQ
+    - name: minTemporalQuality
+      type: CodecQ
+- typedef:
+    name: DataRateParamsPtr
+    type: DataRateParams*
+- struct:
+    name: ImageDescription
+    members:
+    - name: idSize
+      type: int32_t
+    - name: cType
+      type: CodecType
+    - name: resvd1
+      type: int32_t
+    - name: resvd2
+      type: INTEGER
+    - name: dataRefIndex
+      type: INTEGER
+    - name: version
+      type: INTEGER
+    - name: revisionLevel
+      type: INTEGER
+    - name: vendor
+      type: int32_t
+    - name: temporalQuality
+      type: CodecQ
+    - name: spatialQuality
+      type: CodecQ
+    - name: width
+      type: INTEGER
+    - name: height
+      type: INTEGER
+    - name: hRes
+      type: Fixed
+    - name: vRes
+      type: Fixed
+    - name: dataSize
+      type: int32_t
+    - name: frameCount
+      type: INTEGER
+    - name: name
+      type: char[32]
+    - name: depth
+      type: INTEGER
+    - name: clutID
+      type: INTEGER
+- typedef:
+    name: ImageDescriptionPtr
+    type: ImageDescription*
+- typedef:
+    name: ImageDescriptionHandle
+    type: ImageDescription**
+- struct:
+    name: CodecInfo
+    members:
+    - name: typeName
+      type: char[32]
+    - name: version
+      type: INTEGER
+    - name: revisionLevel
+      type: INTEGER
+    - name: vendor
+      type: int32_t
+    - name: decompressFlags
+      type: int32_t
+    - name: compressFlags
+      type: int32_t
+    - name: formatFlags
+      type: int32_t
+    - name: compressionAccuracy
+      type: uint8_t
+    - name: decompressionAccuracy
+      type: uint8_t
+    - name: compressionSpeed
+      type: uint16_t
+    - name: decompressionSpeed
+      type: uint16_t
+    - name: compressionLevel
+      type: uint8_t
+    - name: resvd
+      type: char
+    - name: minimumHeight
+      type: INTEGER
+    - name: minimumWidth
+      type: INTEGER
+    - name: decompressPipelineLatency
+      type: INTEGER
+    - name: compressPipelineLatency
+      type: INTEGER
+    - name: privateData
+      type: int32_t
+- struct:
+    name: CodecNameSpec
+    members:
+    - name: codec
+      type: CodecComponent
+    - name: cType
+      type: CodecType
+    - name: typeName
+      type: char[32]
+    - name: name
+      type: Handle
+- struct:
+    name: CodecNameSpecList
+    members:
+    - name: count
+      type: INTEGER
+    - name: list
+      type: CodecNameSpec[1]
+- typedef:
+    name: CodecNameSpecListPtr
+    type: CodecNameSpecList*
+- function:
+    name: CodecManagerVersion
+    return: OSErr
+    args:
+    - name: version
+      type: int32_t*
+- function:
+    name: GetCodecNameList
+    return: OSErr
+    args:
+    - name: list
+      type: CodecNameSpecListPtr*
+    - name: showAll
+      type: INTEGER
+- function:
+    name: DisposeCodecNameList
+    return: OSErr
+    args:
+    - name: list
+      type: CodecNameSpecListPtr
+- function:
+    name: GetCodecInfo
+    return: OSErr
+    args:
+    - name: info
+      type: CodecInfo*
+    - name: cType
+      type: CodecType
+    - name: codec
+      type: CodecComponent
+- function:
+    name: GetMaxCompressionSize
+    return: OSErr
+    args:
+    - name: src
+      type: PixMapHandle
+    - name: srcRect
+      type: const Rect*
+    - name: colorDepth
+      type: INTEGER
+    - name: quality
+      type: CodecQ
+    - name: cType
+      type: CodecType
+    - name: codec
+      type: CompressorComponent
+    - name: size
+      type: int32_t*
+- function:
+    name: GetCompressionTime
+    return: OSErr
+    args:
+    - name: src
+      type: PixMapHandle
+    - name: srcRect
+      type: const Rect*
+    - name: colorDepth
+      type: INTEGER
+    - name: cType
+      type: CodecType
+    - name: codec
+      type: CompressorComponent
+    - name: spatialQuality
+      type: CodecQ*
+    - name: temporalQuality
+      type: CodecQ*
+    - name: compressTime
+      type: uint32_t*
+- function:
+    name: CompressImage
+    return: OSErr
+    args:
+    - name: src
+      type: PixMapHandle
+    - name: srcRect
+      type: const Rect*
+    - name: quality
+      type: CodecQ
+    - name: cType
+      type: CodecType
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: data
+      type: Ptr
+- function:
+    name: FCompressImage
+    return: OSErr
+    args:
+    - name: src
+      type: PixMapHandle
+    - name: srcRect
+      type: const Rect*
+    - name: colorDepth
+      type: INTEGER
+    - name: quality
+      type: CodecQ
+    - name: cType
+      type: CodecType
+    - name: codec
+      type: CompressorComponent
+    - name: clut
+      type: CTabHandle
+    - name: flags
+      type: CodecFlags
+    - name: bufferSize
+      type: int32_t
+    - name: flushProc
+      type: FlushProcRecordPtr
+    - name: progressProc
+      type: ProgressProcRecordPtr
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: data
+      type: Ptr
+- function:
+    name: DecompressImage
+    return: OSErr
+    args:
+    - name: data
+      type: Ptr
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: dst
+      type: PixMapHandle
+    - name: srcRect
+      type: const Rect*
+    - name: dstRect
+      type: const Rect*
+    - name: mode
+      type: INTEGER
+    - name: mask
+      type: RgnHandle
+- function:
+    name: FDecompressImage
+    return: OSErr
+    args:
+    - name: data
+      type: Ptr
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: dst
+      type: PixMapHandle
+    - name: srcRect
+      type: const Rect*
+    - name: matrix
+      type: MatrixRecordPtr
+    - name: mode
+      type: INTEGER
+    - name: mask
+      type: RgnHandle
+    - name: matte
+      type: PixMapHandle
+    - name: matteRect
+      type: const Rect*
+    - name: accuracy
+      type: CodecQ
+    - name: codec
+      type: DecompressorComponent
+    - name: bufferSize
+      type: int32_t
+    - name: dataProc
+      type: DataProcRecordPtr
+    - name: progressProc
+      type: ProgressProcRecordPtr
+- function:
+    name: CompressSequenceBegin
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence*
+    - name: src
+      type: PixMapHandle
+    - name: prev
+      type: PixMapHandle
+    - name: srcRect
+      type: const Rect*
+    - name: prevRect
+      type: const Rect*
+    - name: colorDepth
+      type: INTEGER
+    - name: cType
+      type: CodecType
+    - name: codec
+      type: CompressorComponent
+    - name: spatialQuality
+      type: CodecQ
+    - name: temporalQuality
+      type: CodecQ
+    - name: keyFrameRate
+      type: int32_t
+    - name: clut
+      type: CTabHandle
+    - name: flags
+      type: CodecFlags
+    - name: desc
+      type: ImageDescriptionHandle
+- function:
+    name: CompressSequenceFrame
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: src
+      type: PixMapHandle
+    - name: srcRect
+      type: const Rect*
+    - name: flags
+      type: CodecFlags
+    - name: data
+      type: Ptr
+    - name: dataSize
+      type: int32_t*
+    - name: similarity
+      type: uint8_t*
+    - name: asyncCompletionProc
+      type: CompletionProcRecordPtr
+- function:
+    name: DecompressSequenceBegin
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence*
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: port
+      type: CGrafPtr
+    - name: gdh
+      type: GDHandle
+    - name: srcRect
+      type: const Rect*
+    - name: matrix
+      type: MatrixRecordPtr
+    - name: mode
+      type: INTEGER
+    - name: mask
+      type: RgnHandle
+    - name: flags
+      type: CodecFlags
+    - name: accuracy
+      type: CodecQ
+    - name: codec
+      type: DecompressorComponent
+- function:
+    name: DecompressSequenceFrame
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: data
+      type: Ptr
+    - name: inFlags
+      type: CodecFlags
+    - name: outFlags
+      type: CodecFlags*
+    - name: asyncCompletionProc
+      type: CompletionProcRecordPtr
+- function:
+    name: SetDSequenceMatrix
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: matrix
+      type: MatrixRecordPtr
+- function:
+    name: SetDSequenceMatte
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: matte
+      type: PixMapHandle
+    - name: matteRect
+      type: const Rect*
+- function:
+    name: SetDSequenceMask
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: mask
+      type: RgnHandle
+- function:
+    name: SetDSequenceTransferMode
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: mode
+      type: INTEGER
+    - name: opColor
+      type: const RGBColor*
+- function:
+    name: SetDSequenceDataProc
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: dataProc
+      type: DataProcRecordPtr
+    - name: bufferSize
+      type: int32_t
+- function:
+    name: SetDSequenceAccuracy
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: accuracy
+      type: CodecQ
+- function:
+    name: SetDSequenceSrcRect
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: srcRect
+      type: const Rect*
+- function:
+    name: GetDSequenceImageBuffer
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: gworld
+      type: GWorldPtr*
+- function:
+    name: GetDSequenceScreenBuffer
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: gworld
+      type: GWorldPtr*
+- function:
+    name: SetCSequenceQuality
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: spatialQuality
+      type: CodecQ
+    - name: temporalQuality
+      type: CodecQ
+- function:
+    name: SetCSequencePrev
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: prev
+      type: PixMapHandle
+    - name: prevRect
+      type: const Rect*
+- function:
+    name: SetCSequenceFlushProc
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: flushProc
+      type: FlushProcRecordPtr
+    - name: bufferSize
+      type: int32_t
+- function:
+    name: SetCSequenceKeyFrameRate
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: keyframerate
+      type: int32_t
+- function:
+    name: GetCSequenceKeyFrameRate
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: keyframerate
+      type: int32_t*
+- function:
+    name: GetCSequencePrevBuffer
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: gworld
+      type: GWorldPtr*
+- function:
+    name: CDSequenceBusy
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+- function:
+    name: CDSequenceEnd
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+- function:
+    name: GetCompressedImageSize
+    return: OSErr
+    args:
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: data
+      type: Ptr
+    - name: bufferSize
+      type: int32_t
+    - name: dataProc
+      type: DataProcRecordPtr
+    - name: dataSize
+      type: int32_t*
+- function:
+    name: GetSimilarity
+    return: OSErr
+    args:
+    - name: src
+      type: PixMapHandle
+    - name: srcRect
+      type: const Rect*
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: data
+      type: Ptr
+    - name: similarity
+      type: Fixed*
+- function:
+    name: GetImageDescriptionCTable
+    return: OSErr
+    args:
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: ctable
+      type: CTabHandle*
+- function:
+    name: SetImageDescriptionCTable
+    return: OSErr
+    args:
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: ctable
+      type: CTabHandle
+- function:
+    name: GetImageDescriptionExtension
+    return: OSErr
+    args:
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: extension
+      type: Handle*
+    - name: idType
+      type: int32_t
+    - name: index
+      type: int32_t
+- function:
+    name: RemoveImageDescriptionExtension
+    return: OSErr
+    args:
+    - name: desc
+      type: ImageDescription**
+    - name: type
+      type: int32_t
+    - name: index
+      type: int32_t
+- function:
+    name: CountImageDescriptionExtensionType
+    return: OSErr
+    args:
+    - name: desc
+      type: ImageDescription**
+    - name: type
+      type: int32_t
+    - name: count
+      type: int32_t*
+- function:
+    name: GetNextImageDescriptionExtensionType
+    return: OSErr
+    args:
+    - name: desc
+      type: ImageDescription**
+    - name: type
+      type: int32_t*
+- function:
+    name: FindCodec
+    return: OSErr
+    args:
+    - name: cType
+      type: CodecType
+    - name: specCodec
+      type: CodecComponent
+    - name: compressor
+      type: CompressorComponent*
+    - name: decompressor
+      type: DecompressorComponent*
+- function:
+    name: CompressPicture
+    return: OSErr
+    args:
+    - name: srcPicture
+      type: PicHandle
+    - name: dstPicture
+      type: PicHandle
+    - name: quality
+      type: CodecQ
+    - name: cType
+      type: CodecType
+- function:
+    name: FCompressPicture
+    return: OSErr
+    args:
+    - name: srcPicture
+      type: PicHandle
+    - name: dstPicture
+      type: PicHandle
+    - name: colorDepth
+      type: INTEGER
+    - name: clut
+      type: CTabHandle
+    - name: quality
+      type: CodecQ
+    - name: doDither
+      type: INTEGER
+    - name: compressAgain
+      type: INTEGER
+    - name: progressProc
+      type: ProgressProcRecordPtr
+    - name: cType
+      type: CodecType
+    - name: codec
+      type: CompressorComponent
+- function:
+    name: CompressPictureFile
+    return: OSErr
+    args:
+    - name: srcRefNum
+      type: INTEGER
+    - name: dstRefNum
+      type: INTEGER
+    - name: quality
+      type: CodecQ
+    - name: cType
+      type: CodecType
+- function:
+    name: FCompressPictureFile
+    return: OSErr
+    args:
+    - name: srcRefNum
+      type: INTEGER
+    - name: dstRefNum
+      type: INTEGER
+    - name: colorDepth
+      type: INTEGER
+    - name: clut
+      type: CTabHandle
+    - name: quality
+      type: CodecQ
+    - name: doDither
+      type: INTEGER
+    - name: compressAgain
+      type: INTEGER
+    - name: progressProc
+      type: ProgressProcRecordPtr
+    - name: cType
+      type: CodecType
+    - name: codec
+      type: CompressorComponent
+- function:
+    name: GetPictureFileHeader
+    return: OSErr
+    args:
+    - name: refNum
+      type: INTEGER
+    - name: frame
+      type: Rect*
+    - name: header
+      type: OpenCPicParams*
+- function:
+    name: DrawPictureFile
+    return: OSErr
+    args:
+    - name: refNum
+      type: INTEGER
+    - name: frame
+      type: const Rect*
+    - name: progressProc
+      type: ProgressProcRecordPtr
+- function:
+    name: DrawTrimmedPicture
+    return: OSErr
+    args:
+    - name: srcPicture
+      type: PicHandle
+    - name: frame
+      type: const Rect*
+    - name: trimMask
+      type: RgnHandle
+    - name: doDither
+      type: INTEGER
+    - name: progressProc
+      type: ProgressProcRecordPtr
+- function:
+    name: DrawTrimmedPictureFile
+    return: OSErr
+    args:
+    - name: srcRefnum
+      type: INTEGER
+    - name: frame
+      type: const Rect*
+    - name: trimMask
+      type: RgnHandle
+    - name: doDither
+      type: INTEGER
+    - name: progressProc
+      type: ProgressProcRecordPtr
+- function:
+    name: MakeThumbnailFromPicture
+    return: OSErr
+    args:
+    - name: picture
+      type: PicHandle
+    - name: colorDepth
+      type: INTEGER
+    - name: thumbnail
+      type: PicHandle
+    - name: progressProc
+      type: ProgressProcRecordPtr
+- function:
+    name: MakeThumbnailFromPictureFile
+    return: OSErr
+    args:
+    - name: refNum
+      type: INTEGER
+    - name: colorDepth
+      type: INTEGER
+    - name: thumbnail
+      type: PicHandle
+    - name: progressProc
+      type: ProgressProcRecordPtr
+- function:
+    name: MakeThumbnailFromPixMap
+    return: OSErr
+    args:
+    - name: src
+      type: PixMapHandle
+    - name: srcRect
+      type: const Rect*
+    - name: colorDepth
+      type: INTEGER
+    - name: thumbnail
+      type: PicHandle
+    - name: progressProc
+      type: ProgressProcRecordPtr
+- function:
+    name: TrimImage
+    return: OSErr
+    args:
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: inData
+      type: Ptr
+    - name: inBufferSize
+      type: int32_t
+    - name: dataProc
+      type: DataProcRecordPtr
+    - name: outData
+      type: Ptr
+    - name: outBufferSize
+      type: int32_t
+    - name: flushProc
+      type: FlushProcRecordPtr
+    - name: trimRect
+      type: Rect*
+    - name: progressProc
+      type: ProgressProcRecordPtr
+- function:
+    name: ConvertImage
+    return: OSErr
+    args:
+    - name: srcDD
+      type: ImageDescriptionHandle
+    - name: srcData
+      type: Ptr
+    - name: colorDepth
+      type: INTEGER
+    - name: clut
+      type: CTabHandle
+    - name: accuracy
+      type: CodecQ
+    - name: quality
+      type: CodecQ
+    - name: cType
+      type: CodecType
+    - name: codec
+      type: CodecComponent
+    - name: dstDD
+      type: ImageDescriptionHandle
+    - name: dstData
+      type: Ptr
+- function:
+    name: GetCompressedPixMapInfo
+    return: OSErr
+    args:
+    - name: pix
+      type: PixMapPtr
+    - name: desc
+      type: ImageDescriptionHandle*
+    - name: data
+      type: Ptr*
+    - name: bufferSize
+      type: int32_t*
+    - name: dataProc
+      type: DataProcRecord*
+    - name: progressProc
+      type: ProgressProcRecord*
+- function:
+    name: SetCompressedPixMapInfo
+    return: OSErr
+    args:
+    - name: pix
+      type: PixMapPtr
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: data
+      type: Ptr
+    - name: bufferSize
+      type: int32_t
+    - name: dataProc
+      type: DataProcRecordPtr
+    - name: progressProc
+      type: ProgressProcRecordPtr
+- function:
+    name: StdPix
+    return: void
+    args:
+    - name: src
+      type: PixMapPtr
+    - name: srcRect
+      type: const Rect*
+    - name: matrix
+      type: MatrixRecordPtr
+    - name: mode
+      type: INTEGER
+    - name: mask
+      type: RgnHandle
+    - name: matte
+      type: PixMapPtr
+    - name: matteRect
+      type: const Rect*
+    - name: flags
+      type: INTEGER
+- function:
+    name: TransformRgn
+    return: OSErr
+    args:
+    - name: mp
+      type: MatrixRecordPtr
+    - name: r
+      type: RgnHandle
+- function:
+    name: MakeFilePreview
+    return: OSErr
+    args:
+    - name: resRefNum
+      type: INTEGER
+    - name: progress
+      type: ProgressProcRecordPtr
+- function:
+    name: AddFilePreview
+    return: OSErr
+    args:
+    - name: resRefNum
+      type: INTEGER
+    - name: previewType
+      type: OSType
+    - name: previewData
+      type: Handle
+- enum:
+    values:
+    - name: sfpItemPreviewAreaUser
+      value: 11
+    - name: sfpItemPreviewStaticText
+      value: 12
+    - name: sfpItemPreviewDividerUser
+      value: 13
+    - name: sfpItemCreatePreviewButton
+      value: 14
+    - name: sfpItemShowPreviewButton
+      value: 15
+- function:
+    name: AlignScreenRect
+    return: void
+    args:
+    - name: rp
+      type: Rect*
+    - name: alignmentProc
+      type: AlignmentProcRecordPtr
+- function:
+    name: AlignWindow
+    return: void
+    args:
+    - name: wp
+      type: WindowPtr
+    - name: front
+      type: Boolean
+    - name: alignmentRect
+      type: const Rect*
+    - name: alignmentProc
+      type: AlignmentProcRecordPtr
+- function:
+    name: DragAlignedWindow
+    return: void
+    args:
+    - name: wp
+      type: WindowPtr
+    - name: startPt
+      type: Point
+    - name: boundsRect
+      type: Rect*
+    - name: alignmentRect
+      type: Rect*
+    - name: alignmentProc
+      type: AlignmentProcRecordPtr
+- function:
+    name: DragAlignedGrayRgn
+    return: int32_t
+    args:
+    - name: theRgn
+      type: RgnHandle
+    - name: startPt
+      type: Point
+    - name: boundsRect
+      type: Rect*
+    - name: slopRect
+      type: Rect*
+    - name: axis
+      type: INTEGER
+    - name: actionProc
+      type: ProcPtr
+    - name: alignmentRect
+      type: Rect*
+    - name: alignmentProc
+      type: AlignmentProcRecordPtr
+- function:
+    name: SetCSequenceDataRateParams
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: params
+      type: DataRateParamsPtr
+- function:
+    name: SetCSequenceFrameNumber
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: frameNumber
+      type: int32_t
+- function:
+    name: NewImageGWorld
+    return: QDErr
+    args:
+    - name: gworld
+      type: GWorldPtr*
+    - name: idh
+      type: ImageDescription**
+    - name: flags
+      type: GWorldFlags
+- function:
+    name: GetCSequenceDataRateParams
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: params
+      type: DataRateParamsPtr
+- function:
+    name: GetCSequenceFrameNumber
+    return: OSErr
+    args:
+    - name: seqID
+      type: ImageSequence
+    - name: frameNumber
+      type: int32_t*
+- function:
+    name: GetBestDeviceRect
+    return: OSErr
+    args:
+    - name: gdh
+      type: GDHandle*
+    - name: rp
+      type: Rect*
+- enum:
+    values:
+    - name: identityMatrixType
+      value: 0
+    - name: translateMatrixType
+      value: 1
+    - name: scaleMatrixType
+      value: 2
+    - name: scaleTranslateMatrixType
+      value: 3
+    - name: linearMatrixType
+      value: 4
+    - name: linearTranslateMatrixType
+      value: 5
+    - name: perspectiveMatrixType
+      value: 6
+- typedef:
+    name: MatrixFlags
+    type: uint16_t
+- function:
+    name: GetMatrixType
+    return: INTEGER
+    args:
+    - name: m
+      type: MatrixRecord*
+- function:
+    name: CopyMatrix
+    return: void
+    args:
+    - name: m1
+      type: MatrixRecord*
+    - name: m2
+      type: MatrixRecord*
+- function:
+    name: EqualMatrix
+    return: Boolean
+    args:
+    - name: m1
+      type: const MatrixRecord*
+    - name: m2
+      type: const MatrixRecord*
+- function:
+    name: SetIdentityMatrix
+    return: void
+    args:
+    - name: matrix
+      type: MatrixRecord*
+- function:
+    name: TranslateMatrix
+    return: void
+    args:
+    - name: m
+      type: MatrixRecord*
+    - name: deltaH
+      type: Fixed
+    - name: deltaV
+      type: Fixed
+- function:
+    name: RotateMatrix
+    return: void
+    args:
+    - name: m
+      type: MatrixRecord*
+    - name: degrees
+      type: Fixed
+    - name: aboutX
+      type: Fixed
+    - name: aboutY
+      type: Fixed
+- function:
+    name: ScaleMatrix
+    return: void
+    args:
+    - name: m
+      type: MatrixRecord*
+    - name: scaleX
+      type: Fixed
+    - name: scaleY
+      type: Fixed
+    - name: aboutX
+      type: Fixed
+    - name: aboutY
+      type: Fixed
+- function:
+    name: SkewMatrix
+    return: void
+    args:
+    - name: m
+      type: MatrixRecord*
+    - name: skewX
+      type: Fixed
+    - name: skewY
+      type: Fixed
+    - name: aboutX
+      type: Fixed
+    - name: aboutY
+      type: Fixed
+- function:
+    name: TransformFixedPoints
+    return: OSErr
+    args:
+    - name: m
+      type: MatrixRecord*
+    - name: fpt
+      type: FixedPoint*
+    - name: count
+      type: int32_t
+- function:
+    name: TransformPoints
+    return: OSErr
+    args:
+    - name: mp
+      type: MatrixRecord*
+    - name: pt1
+      type: Point*
+    - name: count
+      type: int32_t
+- function:
+    name: TransformFixedRect
+    return: Boolean
+    args:
+    - name: m
+      type: MatrixRecord*
+    - name: fr
+      type: FixedRect*
+    - name: fpp
+      type: FixedPoint*
+- function:
+    name: TransformRect
+    return: Boolean
+    args:
+    - name: m
+      type: MatrixRecord*
+    - name: r
+      type: Rect*
+    - name: fpp
+      type: FixedPoint*
+- function:
+    name: InverseMatrix
+    return: Boolean
+    args:
+    - name: m
+      type: MatrixRecord*
+    - name: im
+      type: MatrixRecord*
+- function:
+    name: ConcatMatrix
+    return: void
+    args:
+    - name: a
+      type: MatrixRecord*
+    - name: b
+      type: MatrixRecord*
+- function:
+    name: RectMatrix
+    return: void
+    args:
+    - name: matrix
+      type: MatrixRecord*
+    - name: srcRect
+      type: Rect*
+    - name: dstRect
+      type: Rect*
+- function:
+    name: MapMatrix
+    return: void
+    args:
+    - name: matrix
+      type: MatrixRecord*
+    - name: fromRect
+      type: Rect*
+    - name: toRect
+      type: Rect*
+- enum:
+    values:
+    - name: gestaltCompressionMgr
+      value: '''icmp'''
+    - name: codecInfoDoes1
+      value: 1
+    - name: codecInfoDoes2
+      value: 2
+    - name: codecInfoDoes4
+      value: 4
+    - name: codecInfoDoes8
+      value: 8
+    - name: codecInfoDoes16
+      value: 16
+    - name: codecInfoDoes32
+      value: 32
+    - name: codecInfoDoesDither
+      value: 64
+    - name: codecInfoDoesStretch
+      value: 128
+    - name: codecInfoDoesShrink
+      value: 256
+    - name: codecInfoDoesMask
+      value: 512
+    - name: codecInfoDoesTemporal
+      value: 1024
+    - name: codecInfoDoesDouble
+      value: 2048
+    - name: codecInfoDoesQuad
+      value: 4096
+    - name: codecInfoDoesHalf
+      value: 8192
+    - name: codecInfoDoesQuarter
+      value: 16384
+    - name: codecInfoDoesRotate
+      value: 32768
+    - name: codecInfoDoesHorizFlip
+      value: 65536
+    - name: codecInfoDoesVertFlip
+      value: 131072
+    - name: codecInfoDoesSkew
+      value: 262144
+    - name: codecInfoDoesBlend
+      value: 524288
+    - name: codecInfoDoesWarp
+      value: 1048576
+    - name: codecInfoDoesRecompress
+      value: 2097152
+    - name: codecInfoDoesSpool
+      value: 4194304
+    - name: codecInfoDoesRateConstrain
+      value: 8388608
+    - name: codecInfoDepth1
+      value: 1
+    - name: codecInfoDepth2
+      value: 2
+    - name: codecInfoDepth4
+      value: 4
+    - name: codecInfoDepth8
+      value: 8
+    - name: codecInfoDepth16
+      value: 16
+    - name: codecInfoDepth32
+      value: 32
+    - name: codecInfoDepth24
+      value: 64
+    - name: codecInfoDepth33
+      value: 128
+    - name: codecInfoDepth34
+      value: 256
+    - name: codecInfoDepth36
+      value: 512
+    - name: codecInfoDepth40
+      value: 1024
+    - name: codecInfoStoresClut
+      value: 2048
+    - name: codecInfoDoesLossless
+      value: 4096
+    - name: codecInfoSequenceSensitive
+      value: 8192
+    - name: codecFlagUseImageBuffer
+      value: 1
+    - name: codecFlagUseScreenBuffer
+      value: 2
+    - name: codecFlagUpdatePrevious
+      value: 4
+    - name: codecFlagNoScreenUpdate
+      value: 8
+    - name: codecFlagWasCompressed
+      value: 16
+    - name: codecFlagDontOffscreen
+      value: 32
+    - name: codecFlagUpdatePreviousComp
+      value: 64
+    - name: codecFlagForceKeyFrame
+      value: 128
+    - name: codecFlagOnlyScreenUpdate
+      value: 256
+    - name: codecFlagLiveGrab
+      value: 512
+    - name: codecFlagDontUseNewImageBuffer
+      value: 1024
+    - name: codecFlagInterlaceUpdate
+      value: 2048
+    - name: codecFlagUsedNewImageBuffer
+      value: 16384
+    - name: codecFlagUsedImageBuffer
+      value: 32768
+    - name: codecMinimumDataSize
+      value: 32768
+    - name: compressorComponentType
+      value: '''imco'''
+    - name: decompressorComponentType
+      value: '''imdc'''
+    - name: codecLosslessQuality
+      value: 1024
+    - name: codecMaxQuality
+      value: 1023
+    - name: codecMinQuality
+      value: 0
+    - name: codecLowQuality
+      value: 256
+    - name: codecNormalQuality
+      value: 512
+    - name: codecHighQuality
+      value: 768
+    - name: codecCompletionSource
+      value: 1
+    - name: codecCompletionDest
+      value: 2
+    - name: codecProgressOpen
+      value: 0
+    - name: codecProgressUpdatePercent
+      value: 1
+    - name: codecProgressClose
+      value: 2
+    - name: defaultDither
+      value: 0
+    - name: forceDither
+      value: 1
+    - name: suppressDither
+      value: 2
+    - name: gestaltQuickTime
+      value: '''qtim'''
+    - name: MovieFileType
+      value: '''MooV'''
+    - name: MediaHandlerType
+      value: '''mhlr'''
+    - name: DataHandlerType
+      value: '''dhlr'''
+    - name: VideoMediaType
+      value: '''vide'''
+    - name: SoundMediaType
+      value: '''soun'''
+    - name: TextMediaType
+      value: '''text'''
+    - name: GenericMediaType
+      value: '''gnrc'''
+    - name: DoTheRightThing
+      value: 0
+    - name: MovieControllerComponentType
+      value: '''play'''
+    - name: sgClipType
+      value: '''clip'''
+    - name: sgMatrixType
+      value: '''mtrx'''
+    - name: videoDigitizerComponentType
+      value: '''vdig'''
+    - name: ntscIn
+      value: 0
+    - name: palIn
+      value: 1
+    - name: secamIn
+      value: 2
+    - name: compositeIn
+      value: 0
+    - name: sVideoIn
+      value: 1
+    - name: rgbComponentIn
+      value: 2
+    - name: vdPlayThruOff
+      value: 0
+    - name: vdPlayThruOn
+      value: 1
+    - name: vdDigitizerBW
+      value: 0
+    - name: vdDigitizerRGB
+      value: 1
+    - name: vdBroadcastMode
+      value: 0
+    - name: vdVTRMode
+      value: 1
+    - name: vdUseAnyField
+      value: 0
+    - name: vdUseOddField
+      value: 1
+    - name: vdUseEvenField
+      value: 2
+    - name: vdTypeBasic
+      value: 0
+    - name: vdTypeAlpha
+      value: 1
+    - name: vdTypeMask
+      value: 2
+    - name: vdTypeKey
+      value: 3
+    - name: noMoreKeyColors
+      value: -2205
+    - name: badDepth
+      value: -2207
+    - name: noDMA
+      value: -2208
+    - name: badCallOrder
+      value: -2209
+    - name: digiInDoesNTSC
+      value: 1
+    - name: digiInDoesPAL
+      value: 2
+    - name: digiInDoesSECAM
+      value: 4
+    - name: digiInDoesGenLock
+      value: 128
+    - name: digiInDoesComposite
+      value: 256
+    - name: digiInDoesSVideo
+      value: 512
+    - name: digiInDoesComponent
+      value: 1024
+    - name: digiInVTR_Broadcast
+      value: 2048
+    - name: digiInDoesColor
+      value: 4096
+    - name: digiInDoesBW
+      value: 8192
+    - name: digiInSignalLock
+      value: -2147483648
+    - name: digiOutDoes1
+      value: 1
+    - name: digiOutDoes2
+      value: 2
+    - name: digiOutDoes4
+      value: 4
+    - name: digiOutDoes8
+      value: 8
+    - name: digiOutDoes16
+      value: 16
+    - name: digiOutDoes32
+      value: 32
+    - name: digiOutDoesDither
+      value: 64
+    - name: digiOutDoesStretch
+      value: 128
+    - name: digiOutDoesShrink
+      value: 256
+    - name: digiOutDoesMask
+      value: 512
+    - name: digiOutDoesDouble
+      value: 2048
+    - name: digiOutDoesQuad
+      value: 4096
+    - name: digiOutDoesQuarter
+      value: 8192
+    - name: digiOutDoesSixteenth
+      value: 16384
+    - name: digiOutDoesRotate
+      value: 32768
+    - name: digiOutDoesHorizFlip
+      value: 65536
+    - name: digiOutDoesVertFlip
+      value: 131072
+    - name: digiOutDoesSkew
+      value: 262144
+    - name: digiOutDoesBlend
+      value: 524288
+    - name: digiOutDoesWarp
+      value: 1048576
+    - name: digiOutDoesHW_DMA
+      value: 2097152
+    - name: digiOutDoesHWPlayThru
+      value: 4194304
+    - name: digiOutDoesILUT
+      value: 8388608
+    - name: digiOutDoesKeyColor
+      value: 16777216
+    - name: digiOutDoesAsyncGrabs
+      value: 33554432
+    - name: digiOutDoesUnreadableScreenBits
+      value: 67108864
+    - name: digiOutDoesCompress
+      value: 134217728
+    - name: digiOutDoesCompressOnly
+      value: 268435456
+    - name: digiOutDoesPlayThruDuringCompress
+      value: 536870912
+    - name: StandardCompressionType
+      value: '''scdi'''
+    - name: StandardCompressionSubType
+      value: '''imag'''
+    - name: scListEveryCodec
+      value: 2
+    - name: scAllowZeroFrameRate
+      value: 4
+    - name: scAllowZeroKeyFrameRate
+      value: 8
+    - name: scShowBestDepth
+      value: 16
+    - name: scUseMovableModal
+      value: 32
+    - name: scPreferCropping
+      value: 1
+    - name: scPreferScaling
+      value: 2
+    - name: scPreferScalingAndCropping
+      value: 3
+    - name: scTestImageWidth
+      value: 80
+    - name: scTestImageHeight
+      value: 80
+    - name: scOKItem
+      value: 1
+    - name: scCancelItem
+      value: 2
+    - name: scCustomItem
+      value: 3
+    - name: scUserCancelled
+      value: 1
+    - name: scPositionRect
+      value: 2
+    - name: scPositionDialog
+      value: 3
+    - name: scSetTestImagePictHandle
+      value: 4
+    - name: scSetTestImagePictFile
+      value: 5
+    - name: scSetTestImagePixMap
+      value: 6
+    - name: scGetBestDeviceRect
+      value: 7
+    - name: scRequestImageSettings
+      value: 10
+    - name: scCompressImage
+      value: 11
+    - name: scCompressPicture
+      value: 12
+    - name: scCompressPictureFile
+      value: 13
+    - name: scRequestSequenceSettings
+      value: 14
+    - name: scCompressSequenceBegin
+      value: 15
+    - name: scCompressSequenceFrame
+      value: 16
+    - name: scCompressSequenceEnd
+      value: 17
+    - name: scDefaultPictFileSettings
+      value: 19
+    - name: scDefaultPixMapSettings
+      value: 20
+    - name: scGetInfo
+      value: 21
+    - name: scSetInfo
+      value: 22
+    - name: scNewGWorld
+      value: 23
+    - name: scSpatialSettingsType
+      value: 1936749676
+    - name: scTemporalSettingsType
+      value: 1953526380
+    - name: scDataRateSettingsType
+      value: 1685217652
+    - name: scColorTableType
+      value: 1668052340
+    - name: scProgressProcType
+      value: 1886547815
+    - name: scExtendedProcsType
+      value: 2020635235
+    - name: scPreferenceFlagsType
+      value: 1886545254
+    - name: scSettingsStateType
+      value: 1936946273
+    - name: scSequenceIDType
+      value: 1936028021
+    - name: scWindowPositionType
+      value: 2003723383
+    - name: scCodecFlagsType
+      value: 1667656807
+    - name: scGetCompression
+      value: 1
+    - name: scShowMotionSettings
+      value: 1
+    - name: scSettingsChangedItem
+      value: -1
+    - name: MovieImportType
+      value: '''eat '''
+    - name: MovieExportType
+      value: '''spit'''
+    - name: ShowFilePreviewComponentType
+      value: '''pnot'''
+    - name: codecGetCodecInfo
+      value: 0
+    - name: codecGetCompressionTime
+      value: 1
+    - name: codecGetMaxCompressionSize
+      value: 2
+    - name: codecPreCompress
+      value: 3
+    - name: codecBandCompress
+      value: 4
+    - name: codecPreDecompress
+      value: 5
+    - name: codecBandDecompress
+      value: 6
+    - name: codecCDSequenceBusy
+      value: 7
+    - name: codecGetCompressedImageSize
+      value: 8
+    - name: codecGetSimilarity
+      value: 9
+    - name: codecTrimImage
+      value: 10
+    - name: codecCanScale
+      value: 1
+    - name: codecCanMask
+      value: 2
+    - name: codecCanMatte
+      value: 4
+    - name: codecCanTransform
+      value: 8
+    - name: codecCanTransferMode
+      value: 16
+    - name: codecCanCopyPrev
+      value: 32
+    - name: codecCanSpool
+      value: 64
+    - name: codecCanClipVertical
+      value: 128
+    - name: codecCanClipRectangular
+      value: 256
+    - name: codecCanRemapColor
+      value: 512
+    - name: codecCanFastDither
+      value: 1024
+    - name: codecCanSrcExtract
+      value: 2048
+    - name: codecCanCopyPrevComp
+      value: 4096
+    - name: codecCanAsync
+      value: 8192
+    - name: codecCanMakeMask
+      value: 16384
+    - name: codecCanShift
+      value: 32768
+    - name: codecConditionFirstBand
+      value: 1
+    - name: codecConditionLastBand
+      value: 2
+    - name: codecConditionFirstFrame
+      value: 4
+    - name: codecConditionNewDepth
+      value: 8
+    - name: codecConditionNewTransform
+      value: 16
+    - name: codecConditionNewSrcRect
+      value: 32
+    - name: codecConditionNewMask
+      value: 64
+    - name: codecConditionNewMatte
+      value: 128
+    - name: codecConditionNewTransferMode
+      value: 256
+    - name: codecConditionNewClut
+      value: 512
+    - name: codecConditionNewAccuracy
+      value: 1024
+    - name: codecConditionNewDestination
+      value: 2048
+    - name: codecConditionCodecChangedMask
+      value: -2147483648

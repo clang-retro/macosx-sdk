@@ -96,6 +96,25 @@ LAYOUT = {
     "TextServices": {"HIToolbox": "TextServices"},
     "Navigation": {"NavigationServices": "Navigation"},
     "URLAccess": {"SecurityHI": "URLAccess"},
+    "QuickTime": {"QuickTime": "ImageCompression"},
+}
+
+# The definition files whose items go into more than one header of their
+# framework. The items follow the order of Inside Macintosh. The name of
+# each item that starts a section is in the list (an enum without a name
+# has the name of its first value). The items of a section go into its
+# header. The items before the first section go into the header of LAYOUT.
+SECTIONS = {
+    "QuickTime": [
+        ("EnterMovies", "Movies"),
+        ("MatrixRecord", "ImageCompression"),
+        ("TrackRecord", "Movies"),
+        ("ClockNewCallBack", "QuickTimeComponents"),
+        ("SeqGrabComponent", "QuickTimeComponents"),
+        ("handlerHasSpatial", "MediaHandlers"),
+        ("CodecCapabilities", "ImageCodec"),
+        ("gestaltCompressionMgr", "ImageCompression"),
+    ],
 }
 
 # The keys of a function or a callback that Mac OS X uses.
@@ -183,11 +202,19 @@ def clean_function(v):
     return out
 
 
-def import_file(path, layout, exports, skip, rev):
-    """Return the items of the definition file PATH, by framework."""
+def import_file(path, layout, exports, skip, sections=()):
+    """Return the items of the definition file PATH.
+
+    The keys of the result are pairs of a framework and a header. A
+    function goes to the first framework of LAYOUT that exports it. The
+    other items go to the first framework of LAYOUT. SECTIONS (see
+    SECTIONS) can change the header of the items.
+    """
     with open(path) as f:
         data = yaml.safe_load(f) or []
     first = next(iter(layout))
+    starts = dict(sections)
+    section = None
     out = collections.defaultdict(list)
     for item in data:
         if not isinstance(item, dict) or classic_only(item):
@@ -196,13 +223,17 @@ def import_file(path, layout, exports, skip, rev):
         if kind in CLASSIC or kind == "not" or not isinstance(v, dict):
             continue
         name = v.get("name")
+        key = name
+        if kind == "enum" and not name and v.get("values"):
+            key = v["values"][0].get("name")
+        section = starts.get(key, section)
         if kind == "function":
             for n in dict.fromkeys([name] + list(v.get("variants") or [])):
                 fws = [fw for fw in layout if fw in exports.get(n, ())]
                 if fws:
                     f2 = clean_function(v)
                     f2["name"] = n
-                    out[fws[0]].append({"function": f2})
+                    out[fws[0], section or layout[fws[0]]].append({"function": f2})
             continue
         if name in skip:
             continue
@@ -215,7 +246,7 @@ def import_file(path, layout, exports, skip, rev):
             if not v["values"]:
                 continue
         v = {k: x for k, x in v.items() if k != "comment"}
-        out[first].append({kind: strip_comments(v)})
+        out[first, section or layout[first]].append({kind: strip_comments(v)})
     return out
 
 
@@ -242,16 +273,16 @@ def main():
         if not layout:
             continue
         items = import_file(os.path.join(macsdk, "defs", defs + ".yaml"), layout,
-                            exports, skip, rev)
-        for fw, header in layout.items():
+                            exports, skip, SECTIONS.get(defs, ()))
+        for (fw, header), part in items.items():
             dest = os.path.join(CARBON, fw, header + ".yaml")
-            if os.path.exists(dest) or not items.get(fw):
+            if os.path.exists(dest):
                 continue
             os.makedirs(os.path.dirname(dest), exist_ok=True)
             with open(dest, "w") as f:
                 f.write(NOTICE % (defs, rev))
-                yaml.safe_dump(items[fw], f, sort_keys=False, width=100)
-            print("%s: %d items" % (os.path.relpath(dest, HERE), len(items[fw])))
+                yaml.safe_dump(part, f, sort_keys=False, width=100)
+            print("%s: %d items" % (os.path.relpath(dest, HERE), len(part)))
             # The next definition files do not declare these names again.
             skip |= defined_names()
 

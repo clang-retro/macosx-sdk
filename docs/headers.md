@@ -823,6 +823,32 @@ it. The SDK does not have `AudioFileComponent.h` (the interface of audio
 file plug-ins) or `CAFFile.h`. The headers do not declare the render
 notification functions of the version 1 Audio Unit interface.
 
+## QuickTime
+
+`frameworks/QuickTime.framework/Headers` holds the QuickTime headers.
+`tools/gen-carbon.py` makes them from `headers/carbon/QuickTime`, as it
+makes the Carbon headers (see [carbon.md](carbon.md)). The definitions
+come from `defs/QuickTime.yaml` of clang-retro/mac-sdk, which was
+written from Inside Macintosh: QuickTime and Inside Macintosh: QuickTime
+Components.
+
+| Header | Contents |
+| --- | --- |
+| `QuickTime.h` | The umbrella header. |
+| `ImageCompression.h` | The Image Compression Manager, matrices and the codec types. |
+| `Movies.h` | The Movie Toolbox, time bases, callbacks and the movie controller. |
+| `QuickTimeComponents.h` | Clock components, the sequence grabber, video digitizers, the standard compression dialog, movie import and export, and preview components. |
+| `MediaHandlers.h` | The media handler component interface. |
+| `ImageCodec.h` | The codec capabilities and the compress and decompress parameters. |
+
+The headers include `CoreServices.h` and `ApplicationServices.h`. They
+include `Carbon.h` if they use a name of the Carbon frameworks. Each
+function has the availability of the first release that exports it.
+The headers have the interface of QuickTime 2 only. They do not yet
+have the functions that QuickTime 3 to 7 added (graphics importers and
+exporters, data handlers, sprites, wired actions, QuickTime VR, music,
+streaming and others).
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

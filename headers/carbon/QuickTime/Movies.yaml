@@ -1,0 +1,3330 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/QuickTime.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- function:
+    name: EnterMovies
+    return: OSErr
+- function:
+    name: ExitMovies
+- function:
+    name: MoviesTask
+    args:
+    - name: movie
+      type: Movie
+    - name: maxmillisecs
+      type: LONGINT
+- function:
+    name: PrerollMovie
+    return: OSErr
+    args:
+    - name: movie
+      type: Movie
+    - name: time
+      type: TimeValue
+    - name: rate
+      type: Fixed
+- function:
+    name: SetMovieActive
+    args:
+    - name: movie
+      type: Movie
+    - name: active
+      type: Boolean
+- function:
+    name: StartMovie
+    args:
+    - name: movie
+      type: Movie
+- function:
+    name: StopMovie
+    args:
+    - name: movie
+      type: Movie
+- function:
+    name: GoToBeginningOfMovie
+    args:
+    - name: movie
+      type: Movie
+- function:
+    name: SetMovieGWorld
+    args:
+    - name: movie
+      type: Movie
+    - name: cgrafp
+      type: CGrafPtr
+    - name: gdh
+      type: GDHandle
+- function:
+    name: UpdateMovie
+    return: OSErr
+    args:
+    - name: movie
+      type: Movie
+- function:
+    name: DisposeMovie
+    args:
+    - name: movie
+      type: Movie
+- function:
+    name: GetMovieVolume
+    return: INTEGER
+    args:
+    - name: movie
+      type: Movie
+- function:
+    name: CloseMovieFile
+    return: OSErr
+    args:
+    - name: refnum
+      type: INTEGER
+- function:
+    name: IsMovieDone
+    return: Boolean
+    args:
+    - name: movie
+      type: Movie
+- function:
+    name: NewMovieFromFile
+    return: OSErr
+    args:
+    - name: moviep
+      type: Movie*
+    - name: refnum
+      type: INTEGER
+    - name: residp
+      type: INTEGER*
+    - name: resnamep
+      type: StringPtr
+    - name: flags
+      type: INTEGER
+    - name: datarefwaschangedp
+      type: Boolean*
+- function:
+    name: GetMoviePreferredRate
+    return: Fixed
+    args:
+    - name: movie
+      type: Movie
+- function:
+    name: GetMovieBox
+    args:
+    - name: movie
+      type: Movie
+    - name: boxp
+      type: Rect*
+- function:
+    name: SetMovieBox
+    args:
+    - name: movie
+      type: Movie
+    - name: boxp
+      type: const Rect*
+- function:
+    name: NewMovieController
+    return: ComponentInstance
+    args:
+    - name: movie
+      type: Movie
+    - name: mrectp
+      type: const Rect*
+    - name: flags
+      type: LONGINT
+- function:
+    name: DisposeMovieController
+    args:
+    - name: cntrller
+      type: ComponentInstance
+- function:
+    name: OpenMovieFile
+    return: OSErr
+    args:
+    - name: filespecp
+      type: const FSSpec*
+    - name: refnump
+      type: INTEGER*
+    - name: perm
+      type: uint8_t
+- struct:
+    name: TrackRecord
+    members:
+    - name: data
+      type: int32_t[1]
+- typedef:
+    name: Track
+    type: TrackRecord*
+- struct:
+    name: MediaRecord
+    members:
+    - name: data
+      type: int32_t[1]
+- typedef:
+    name: Media
+    type: MediaRecord*
+- struct:
+    name: UserDataRecord
+    members:
+    - name: data
+      type: int32_t[1]
+- typedef:
+    name: UserData
+    type: UserDataRecord*
+- struct:
+    name: TrackEditStateRecord
+    members:
+    - name: data
+      type: int32_t[1]
+- typedef:
+    name: TrackEditState
+    type: TrackEditStateRecord*
+- struct:
+    name: MovieEditStateRecord
+    members:
+    - name: data
+      type: int32_t[1]
+- typedef:
+    name: MovieEditState
+    type: MovieEditStateRecord*
+- struct:
+    name: SampleDescription
+    members:
+    - name: descSize
+      type: int32_t
+    - name: dataFormat
+      type: int32_t
+    - name: resvd1
+      type: int32_t
+    - name: resvd2
+      type: INTEGER
+    - name: dataRefIndex
+      type: INTEGER
+- typedef:
+    name: SampleDescriptionPtr
+    type: SampleDescription*
+- typedef:
+    name: SampleDescriptionHandle
+    type: SampleDescription**
+- struct:
+    name: SoundDescription
+    members:
+    - name: descSize
+      type: int32_t
+    - name: dataFormat
+      type: int32_t
+    - name: resvd1
+      type: int32_t
+    - name: resvd2
+      type: INTEGER
+    - name: dataRefIndex
+      type: INTEGER
+    - name: version
+      type: INTEGER
+    - name: revlevel
+      type: INTEGER
+    - name: vendor
+      type: int32_t
+    - name: numChannels
+      type: INTEGER
+    - name: sampleSize
+      type: INTEGER
+    - name: compressionID
+      type: INTEGER
+    - name: packetSize
+      type: INTEGER
+    - name: sampleRate
+      type: Fixed
+- typedef:
+    name: SoundDescriptionPtr
+    type: SoundDescription*
+- typedef:
+    name: SoundDescriptionHandle
+    type: SoundDescription**
+- struct:
+    name: TextDescription
+    members:
+    - name: size
+      type: int32_t
+    - name: type
+      type: int32_t
+    - name: resvd1
+      type: int32_t
+    - name: resvd2
+      type: int32_t
+    - name: displayFlags
+      type: int32_t
+    - name: textJustification
+      type: int32_t
+    - name: bgColor
+      type: RGBColor
+    - name: defaultTextBox
+      type: Rect
+    - name: defaultStyle
+      type: ScrpSTElement
+- typedef:
+    name: TextDescriptionPtr
+    type: TextDescription*
+- typedef:
+    name: TextDescriptionHandle
+    type: TextDescription**
+- enum:
+    values:
+    - name: dfDontDisplay
+      value: 1
+    - name: dfDontAutoScale
+      value: 2
+    - name: dfClipToTextBox
+      value: 4
+    - name: dfUseMovieBGColor
+      value: 8
+    - name: dfShrinkTextBoxToFit
+      value: 16
+    - name: dfScrollIn
+      value: 32
+    - name: dfScrollOut
+      value: 64
+    - name: dfHorizScroll
+      value: 128
+    - name: dfReverseScroll
+      value: 256
+- enum:
+    values:
+    - name: movieProgressOpen
+      value: 0
+    - name: movieProgressUpdatePercent
+      value: 1
+    - name: movieProgressClose
+      value: 2
+- enum:
+    values:
+    - name: progressOpFlatten
+      value: 1
+    - name: progressOpInsertTrackSegment
+      value: 2
+    - name: progressOpInsertMovieSegment
+      value: 3
+    - name: progressOpPaste
+      value: 4
+    - name: progressOpAddMovieSelection
+      value: 5
+    - name: progressOpCopy
+      value: 6
+    - name: progressOpCut
+      value: 7
+    - name: progressOpLoadMovieIntoRam
+      value: 8
+    - name: progressOpLoadTrackIntoRam
+      value: 9
+    - name: progressOpLoadMediaIntoRam
+      value: 10
+    - name: progressOpImportMovie
+      value: 11
+    - name: progressOpExportMovie
+      value: 12
+- enum:
+    values:
+    - name: mediaQualityDraft
+      value: 0
+    - name: mediaQualityNormal
+      value: 64
+    - name: mediaQualityBetter
+      value: 128
+    - name: mediaQualityBest
+      value: 192
+- funptr:
+    name: MovieRgnCoverProcPtr
+    return: OSErr
+    args:
+    - name: null
+      type: Movie
+    - name: null
+      type: RgnHandle
+    - name: null
+      type: int32_t
+- typedef:
+    name: MovieRgnCoverProc
+    type: MovieRgnCoverProcPtr
+- funptr:
+    name: MovieProgressProcPtr
+    return: OSErr
+    args:
+    - name: null
+      type: Movie
+    - name: null
+      type: INTEGER
+    - name: null
+      type: INTEGER
+    - name: null
+      type: Fixed
+    - name: null
+      type: int32_t
+- typedef:
+    name: MediaHandler
+    type: ComponentInstance
+- typedef:
+    name: DataHandler
+    type: ComponentInstance
+- typedef:
+    name: MediaHandlerComponent
+    type: Component
+- typedef:
+    name: DataHandlerComponent
+    type: Component
+- typedef:
+    name: HandlerError
+    type: ComponentResult
+- struct:
+    name: Int64
+    members:
+    - name: hi
+      type: int32_t
+    - name: lo
+      type: int32_t
+- enum:
+    values:
+    - name: loopTimeBase
+      value: 1
+    - name: palindromeLoopTimeBase
+      value: 2
+- typedef:
+    name: TimeBaseFlags
+    type: uint32_t
+- struct:
+    name: CallBackRecord
+    members:
+    - name: data
+      type: int32_t[1]
+- typedef:
+    name: QTCallBack
+    type: CallBackRecord*
+- enum:
+    values:
+    - name: triggerTimeFwd
+      value: 1
+    - name: triggerTimeBwd
+      value: 2
+    - name: triggerTimeEither
+      value: 3
+    - name: triggerRateLT
+      value: 4
+    - name: triggerRateGT
+      value: 8
+    - name: triggerRateEqual
+      value: 16
+    - name: triggerRateLTE
+      value: 20
+    - name: triggerRateGTE
+      value: 24
+    - name: triggerRateNotEqual
+      value: 28
+    - name: triggerRateChange
+      value: 0
+    - name: triggerAtStart
+      value: 1
+    - name: triggerAtStop
+      value: 2
+- typedef:
+    name: QTCallBackFlags
+    type: uint16_t
+- enum:
+    values:
+    - name: timeBaseBeforeStartTime
+      value: 1
+    - name: timeBaseAfterStopTime
+      value: 2
+- typedef:
+    name: TimeBaseStatus
+    type: uint32_t
+- enum:
+    values:
+    - name: callBackAtTime
+      value: 1
+    - name: callBackAtRate
+      value: 2
+    - name: callBackAtTimeJump
+      value: 3
+    - name: callBackAtExtremes
+      value: 4
+    - name: callBackAtInterrupt
+      value: 32768
+- typedef:
+    name: QTCallBackType
+    type: uint16_t
+- funptr:
+    name: QTCallBackProcPtr
+    return: void
+    args:
+    - name: null
+      type: QTCallBack
+    - name: null
+      type: int32_t
+- typedef:
+    name: QTCallBackProc
+    type: QTCallBackProcPtr
+- enum:
+    values:
+    - name: qtcbNeedsRateChanges
+      value: 1
+    - name: qtcbNeedsTimeChanges
+      value: 2
+    - name: qtcbNeedsStartStopChanges
+      value: 4
+- struct:
+    name: QTCallBackHeader
+    members:
+    - name: callBackFlags
+      type: int32_t
+    - name: reserved1
+      type: int32_t
+    - name: qtPrivate
+      type: char[40]
+- enum:
+    values:
+    - name: keepInRam
+      value: 1
+    - name: unkeepInRam
+      value: 2
+    - name: flushFromRam
+      value: 4
+    - name: loadForwardTrackEdits
+      value: 8
+    - name: loadBackwardTrackEdits
+      value: 16
+- funptr:
+    name: MoviePreviewCallOutProcPtr
+    return: Boolean
+    args:
+    - name: null
+      type: int32_t
+- typedef:
+    name: MoviePreviewCallOutProc
+    type: MoviePreviewCallOutProcPtr
+- enum:
+    values:
+    - name: newMovieActive
+      value: 1
+    - name: newMovieDontResolveDataRefs
+      value: 2
+    - name: newMovieDontAskUnresolvedDataRefs
+      value: 4
+    - name: newMovieDontAutoAlternates
+      value: 8
+- enum:
+    values:
+    - name: trackUsageInMovie
+      value: 2
+    - name: trackUsageInPreview
+      value: 4
+    - name: trackUsageInPoster
+      value: 8
+- enum:
+    values:
+    - name: mediaSampleNotSync
+      value: 1
+    - name: mediaSampleShadowSync
+      value: 2
+- enum:
+    values:
+    - name: pasteInParallel
+      value: 1
+- enum:
+    values:
+    - name: nextTimeMediaSample
+      value: 1
+    - name: nextTimeMediaEdit
+      value: 2
+    - name: nextTimeTrackEdit
+      value: 4
+    - name: nextTimeSyncSample
+      value: 8
+    - name: nextTimeEdgeOK
+      value: 16384
+    - name: nextTimeIgnoreActiveSegment
+      value: 32768
+- typedef:
+    name: nextTimeFlagsEnum
+    type: uint16_t
+- enum:
+    values:
+    - name: createMovieFileDeleteCurFile
+      value: -2147483648
+    - name: createMovieFileDontCreateMovie
+      value: 1073741824
+    - name: createMovieFileDontOpenFile
+      value: 536870912
+- typedef:
+    name: createMovieFileFlagsEnum
+    type: uint32_t
+- enum:
+    values:
+    - name: flattenAddMovieToDataFork
+      value: 1
+    - name: flattenActiveTracksOnly
+      value: 4
+    - name: flattenDontInterleaveFlatten
+      value: 8
+- typedef:
+    name: movieFlattenFlagsEnum
+    type: uint32_t
+- enum:
+    values:
+    - name: movieInDataForkResID
+      value: -1
+- enum:
+    values:
+    - name: mcTopLeftMovie
+      value: 1
+    - name: mcScaleMovieToFit
+      value: 2
+    - name: mcWithBadge
+      value: 4
+    - name: mcNotVisible
+      value: 8
+    - name: mcWithFrame
+      value: 16
+- enum:
+    values:
+    - name: movieScrapDontZeroScrap
+      value: 1
+    - name: movieScrapOnlyPutMovie
+      value: 2
+- enum:
+    values:
+    - name: dataRefSelfReference
+      value: 1
+    - name: dataRefWasNotResolved
+      value: 2
+- typedef:
+    name: dataRefAttributesFlags
+    type: uint32_t
+- enum:
+    values:
+    - name: hintsScrubMode
+      value: 1
+    - name: hintsAllowInterlace
+      value: 64
+- typedef:
+    name: playHintsEnum
+    type: uint32_t
+- enum:
+    values:
+    - name: mediaHandlerFlagGenericClient
+      value: 1
+- typedef:
+    name: mediaHandlerFlagsEnum
+    type: uint32_t
+- funptr:
+    name: ErrorProcPtr
+    return: void
+    args:
+    - name: null
+      type: OSErr
+    - name: null
+      type: int32_t
+- function:
+    name: GetMoviesError
+    return: OSErr
+- function:
+    name: ClearMoviesStickyError
+    return: void
+- function:
+    name: GetMoviesStickyError
+    return: OSErr
+- function:
+    name: SetMoviesErrorProc
+    return: void
+    args:
+    - name: errProc
+      type: ErrorProcPtr
+    - name: refcon
+      type: int32_t
+- function:
+    name: LoadMovieIntoRam
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: time
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+    - name: flags
+      type: int32_t
+- function:
+    name: LoadTrackIntoRam
+    return: OSErr
+    args:
+    - name: theTrack
+      type: Track
+    - name: time
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+    - name: flags
+      type: int32_t
+- function:
+    name: LoadMediaIntoRam
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: time
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+    - name: flags
+      type: int32_t
+- function:
+    name: GetMovieActive
+    return: Boolean
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GoToEndOfMovie
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GetMoviePreviewMode
+    return: Boolean
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: SetMoviePreviewMode
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: usePreview
+      type: Boolean
+- function:
+    name: ShowMoviePoster
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: PlayMoviePreview
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: callOutProc
+      type: MoviePreviewCallOutProc
+    - name: refcon
+      type: int32_t
+- function:
+    name: GetMovieTimeBase
+    return: TimeBase
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: SetMovieMasterTimeBase
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: tb
+      type: TimeBase
+    - name: slaveZero
+      type: const TimeRecord*
+- function:
+    name: SetMovieMasterClock
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: clockMeister
+      type: Component
+    - name: slaveZero
+      type: const TimeRecord*
+- function:
+    name: GetMovieGWorld
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: port
+      type: CGrafPtr*
+    - name: gdh
+      type: GDHandle*
+- function:
+    name: GetMoviePict
+    return: PicHandle
+    args:
+    - name: theMovie
+      type: Movie
+    - name: time
+      type: TimeValue
+- function:
+    name: GetTrackPict
+    return: PicHandle
+    args:
+    - name: theTrack
+      type: Track
+    - name: time
+      type: TimeValue
+- function:
+    name: GetMoviePosterPict
+    return: PicHandle
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GetMovieDisplayClipRgn
+    return: RgnHandle
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: SetMovieDisplayClipRgn
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: theClip
+      type: RgnHandle
+- function:
+    name: GetMovieClipRgn
+    return: RgnHandle
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: SetMovieClipRgn
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: theClip
+      type: RgnHandle
+- function:
+    name: GetTrackClipRgn
+    return: RgnHandle
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: SetTrackClipRgn
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: theClip
+      type: RgnHandle
+- function:
+    name: GetMovieDisplayBoundsRgn
+    return: RgnHandle
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GetTrackDisplayBoundsRgn
+    return: RgnHandle
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: GetMovieBoundsRgn
+    return: RgnHandle
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GetTrackMovieBoundsRgn
+    return: RgnHandle
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: GetTrackBoundsRgn
+    return: RgnHandle
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: GetTrackMatte
+    return: PixMapHandle
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: SetTrackMatte
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: theMatte
+      type: PixMapHandle
+- function:
+    name: DisposeMatte
+    return: void
+    args:
+    - name: theMatte
+      type: PixMapHandle
+- function:
+    name: NewMovie
+    return: Movie
+    args:
+    - name: newMovieFlags
+      type: int32_t
+- function:
+    name: PutMovieIntoHandle
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: publicMovie
+      type: Handle
+- function:
+    name: PutMovieIntoDataFork
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: fRefNum
+      type: INTEGER
+    - name: offset
+      type: int32_t
+    - name: maxSize
+      type: int32_t
+- function:
+    name: GetMovieCreationTime
+    return: uint32_t
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GetMovieModificationTime
+    return: uint32_t
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GetMovieTimeScale
+    return: TimeScale
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: SetMovieTimeScale
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: timeScale
+      type: TimeScale
+- function:
+    name: GetMovieDuration
+    return: TimeValue
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GetMovieRate
+    return: Fixed
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: SetMovieRate
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: rate
+      type: Fixed
+- function:
+    name: SetMoviePreferredRate
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: rate
+      type: Fixed
+- function:
+    name: GetMoviePreferredVolume
+    return: INTEGER
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: SetMoviePreferredVolume
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: volume
+      type: INTEGER
+- function:
+    name: SetMovieVolume
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: volume
+      type: INTEGER
+- function:
+    name: GetMovieMatrix
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: matrix
+      type: MatrixRecord*
+- function:
+    name: SetMovieMatrix
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: matrix
+      type: const MatrixRecord*
+- function:
+    name: GetMoviePreviewTime
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: previewTime
+      type: TimeValue*
+    - name: previewDuration
+      type: TimeValue*
+- function:
+    name: SetMoviePreviewTime
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: previewTime
+      type: TimeValue
+    - name: previewDuration
+      type: TimeValue
+- function:
+    name: GetMoviePosterTime
+    return: TimeValue
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: SetMoviePosterTime
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: posterTime
+      type: TimeValue
+- function:
+    name: GetMovieSelection
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: selectionTime
+      type: TimeValue*
+    - name: selectionDuration
+      type: TimeValue*
+- function:
+    name: SetMovieSelection
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: selectionTime
+      type: TimeValue
+    - name: selectionDuration
+      type: TimeValue
+- function:
+    name: SetMovieActiveSegment
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: startTime
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+- function:
+    name: GetMovieActiveSegment
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: startTime
+      type: TimeValue*
+    - name: duration
+      type: TimeValue*
+- function:
+    name: GetMovieTime
+    return: TimeValue
+    args:
+    - name: theMovie
+      type: Movie
+    - name: currentTime
+      type: TimeRecord*
+- function:
+    name: SetMovieTime
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: newtime
+      type: const TimeRecord*
+- function:
+    name: SetMovieTimeValue
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: newtime
+      type: TimeValue
+- function:
+    name: GetMovieUserData
+    return: UserData
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GetMovieTrackCount
+    return: int32_t
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GetMovieTrack
+    return: Track
+    args:
+    - name: theMovie
+      type: Movie
+    - name: trackID
+      type: int32_t
+- function:
+    name: GetMovieIndTrack
+    return: Track
+    args:
+    - name: theMovie
+      type: Movie
+    - name: index
+      type: int32_t
+- function:
+    name: GetTrackID
+    return: int32_t
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: GetTrackMovie
+    return: Movie
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: NewMovieTrack
+    return: Track
+    args:
+    - name: theMovie
+      type: Movie
+    - name: width
+      type: Fixed
+    - name: height
+      type: Fixed
+    - name: trackVolume
+      type: INTEGER
+- function:
+    name: DisposeMovieTrack
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: GetTrackCreationTime
+    return: uint32_t
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: GetTrackModificationTime
+    return: uint32_t
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: GetTrackEnabled
+    return: Boolean
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: SetTrackEnabled
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: isEnabled
+      type: Boolean
+- function:
+    name: GetTrackUsage
+    return: int32_t
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: SetTrackUsage
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: usage
+      type: int32_t
+- function:
+    name: GetTrackDuration
+    return: TimeValue
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: GetTrackOffset
+    return: TimeValue
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: SetTrackOffset
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: movieOffsetTime
+      type: TimeValue
+- function:
+    name: GetTrackLayer
+    return: INTEGER
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: SetTrackLayer
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: layer
+      type: INTEGER
+- function:
+    name: GetTrackAlternate
+    return: Track
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: SetTrackAlternate
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: alternateT
+      type: Track
+- function:
+    name: SetAutoTrackAlternatesEnabled
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: enable
+      type: Boolean
+- function:
+    name: SelectMovieAlternates
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: GetTrackVolume
+    return: INTEGER
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: SetTrackVolume
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: volume
+      type: INTEGER
+- function:
+    name: GetTrackMatrix
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: matrix
+      type: MatrixRecord*
+- function:
+    name: SetTrackMatrix
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: matrix
+      type: const MatrixRecord*
+- function:
+    name: GetTrackDimensions
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: width
+      type: Fixed*
+    - name: height
+      type: Fixed*
+- function:
+    name: SetTrackDimensions
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: width
+      type: Fixed
+    - name: height
+      type: Fixed
+- function:
+    name: GetTrackUserData
+    return: UserData
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: NewTrackMedia
+    return: Media
+    args:
+    - name: theTrack
+      type: Track
+    - name: mediaType
+      type: OSType
+    - name: timeScale
+      type: TimeScale
+    - name: dataRef
+      type: Handle
+    - name: dataRefType
+      type: OSType
+- function:
+    name: DisposeTrackMedia
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: GetTrackMedia
+    return: Media
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: GetMediaTrack
+    return: Track
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: GetMediaCreationTime
+    return: uint32_t
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: GetMediaModificationTime
+    return: uint32_t
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: GetMediaTimeScale
+    return: TimeScale
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: SetMediaTimeScale
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+    - name: timeScale
+      type: TimeScale
+- function:
+    name: GetMediaDuration
+    return: TimeValue
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: GetMediaLanguage
+    return: INTEGER
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: SetMediaLanguage
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+    - name: language
+      type: INTEGER
+- function:
+    name: GetMediaQuality
+    return: INTEGER
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: SetMediaQuality
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+    - name: quality
+      type: INTEGER
+- function:
+    name: GetMediaHandlerDescription
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+    - name: mediaType
+      type: OSType*
+    - name: creatorName
+      type: uint8_t*
+    - name: creatorManufacturer
+      type: OSType*
+- function:
+    name: GetMediaUserData
+    return: UserData
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: GetMediaHandler
+    return: MediaHandler
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: SetMediaHandler
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: mH
+      type: MediaHandlerComponent
+- function:
+    name: BeginMediaEdits
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: EndMediaEdits
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: GetMediaDataHandlerDescription
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+    - name: index
+      type: INTEGER
+    - name: dhType
+      type: OSType*
+    - name: creatorName
+      type: uint8_t*
+    - name: creatorManufacturer
+      type: OSType*
+- function:
+    name: GetMediaDataHandler
+    return: DataHandler
+    args:
+    - name: theMedia
+      type: Media
+    - name: index
+      type: INTEGER
+- function:
+    name: SetMediaDataHandler
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: index
+      type: INTEGER
+    - name: dataHandler
+      type: DataHandlerComponent
+- function:
+    name: GetMediaSampleDescriptionCount
+    return: int32_t
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: GetMediaSampleDescription
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+    - name: index
+      type: int32_t
+    - name: descH
+      type: SampleDescriptionHandle
+- function:
+    name: SetMediaSampleDescription
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: index
+      type: int32_t
+    - name: descH
+      type: SampleDescriptionHandle
+- function:
+    name: GetMediaSampleCount
+    return: int32_t
+    args:
+    - name: theMedia
+      type: Media
+- function:
+    name: SampleNumToMediaTime
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+    - name: logicalSampleNum
+      type: int32_t
+    - name: sampleTime
+      type: TimeValue*
+    - name: sampleDuration
+      type: TimeValue*
+- function:
+    name: MediaTimeToSampleNum
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+    - name: time
+      type: TimeValue
+    - name: sampleNum
+      type: int32_t*
+    - name: sampleTime
+      type: TimeValue*
+    - name: sampleDuration
+      type: TimeValue*
+- function:
+    name: AddMediaSample
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: dataIn
+      type: Handle
+    - name: inOffset
+      type: int32_t
+    - name: size
+      type: uint32_t
+    - name: durationPerSample
+      type: TimeValue
+    - name: sampleDescriptionH
+      type: SampleDescriptionHandle
+    - name: numberOfSamples
+      type: int32_t
+    - name: sampleFlags
+      type: INTEGER
+    - name: sampleTime
+      type: TimeValue*
+- function:
+    name: AddMediaSampleReference
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: dataOffset
+      type: int32_t
+    - name: size
+      type: uint32_t
+    - name: durationPerSample
+      type: TimeValue
+    - name: sampleDescriptionH
+      type: SampleDescriptionHandle
+    - name: numberOfSamples
+      type: int32_t
+    - name: sampleFlags
+      type: INTEGER
+    - name: sampleTime
+      type: TimeValue*
+- function:
+    name: GetMediaSample
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: dataOut
+      type: Handle
+    - name: maxSizeToGrow
+      type: int32_t
+    - name: size
+      type: int32_t*
+    - name: time
+      type: TimeValue
+    - name: sampleTime
+      type: TimeValue*
+    - name: durationPerSample
+      type: TimeValue*
+    - name: sampleDescriptionH
+      type: SampleDescriptionHandle
+    - name: sampleDescriptionIndex
+      type: int32_t*
+    - name: maxNumberOfSamples
+      type: int32_t
+    - name: numberOfSamples
+      type: int32_t*
+    - name: sampleFlags
+      type: INTEGER*
+- function:
+    name: GetMediaSampleReference
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: dataOffset
+      type: int32_t*
+    - name: size
+      type: int32_t*
+    - name: time
+      type: TimeValue
+    - name: sampleTime
+      type: TimeValue*
+    - name: durationPerSample
+      type: TimeValue*
+    - name: sampleDescriptionH
+      type: SampleDescriptionHandle
+    - name: sampleDescriptionIndex
+      type: int32_t*
+    - name: maxNumberOfSamples
+      type: int32_t
+    - name: numberOfSamples
+      type: int32_t*
+    - name: sampleFlags
+      type: INTEGER*
+- function:
+    name: SetMediaShadowSync
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: frameDiffSampleNum
+      type: int32_t
+    - name: syncSampleNum
+      type: int32_t
+- function:
+    name: GetMediaShadowSync
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: frameDiffSampleNum
+      type: int32_t
+    - name: syncSampleNum
+      type: int32_t*
+- function:
+    name: InsertMediaIntoTrack
+    return: OSErr
+    args:
+    - name: theTrack
+      type: Track
+    - name: trackStart
+      type: TimeValue
+    - name: mediaTime
+      type: TimeValue
+    - name: mediaDuration
+      type: TimeValue
+    - name: mediaRate
+      type: Fixed
+- function:
+    name: InsertTrackSegment
+    return: OSErr
+    args:
+    - name: srcTrack
+      type: Track
+    - name: dstTrack
+      type: Track
+    - name: srcIn
+      type: TimeValue
+    - name: srcDuration
+      type: TimeValue
+    - name: dstIn
+      type: TimeValue
+- function:
+    name: InsertMovieSegment
+    return: OSErr
+    args:
+    - name: srcMovie
+      type: Movie
+    - name: dstMovie
+      type: Movie
+    - name: srcIn
+      type: TimeValue
+    - name: srcDuration
+      type: TimeValue
+    - name: dstIn
+      type: TimeValue
+- function:
+    name: InsertEmptyTrackSegment
+    return: OSErr
+    args:
+    - name: dstTrack
+      type: Track
+    - name: dstIn
+      type: TimeValue
+    - name: dstDuration
+      type: TimeValue
+- function:
+    name: InsertEmptyMovieSegment
+    return: OSErr
+    args:
+    - name: dstMovie
+      type: Movie
+    - name: dstIn
+      type: TimeValue
+    - name: dstDuration
+      type: TimeValue
+- function:
+    name: DeleteTrackSegment
+    return: OSErr
+    args:
+    - name: theTrack
+      type: Track
+    - name: in
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+- function:
+    name: DeleteMovieSegment
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: in
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+- function:
+    name: ScaleTrackSegment
+    return: OSErr
+    args:
+    - name: theTrack
+      type: Track
+    - name: in
+      type: TimeValue
+    - name: oldDuration
+      type: TimeValue
+    - name: newDuration
+      type: TimeValue
+- function:
+    name: ScaleMovieSegment
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: in
+      type: TimeValue
+    - name: oldDuration
+      type: TimeValue
+    - name: newDuration
+      type: TimeValue
+- function:
+    name: CutMovieSelection
+    return: Movie
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: CopyMovieSelection
+    return: Movie
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: PasteMovieSelection
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: src
+      type: Movie
+- function:
+    name: AddMovieSelection
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: src
+      type: Movie
+- function:
+    name: ClearMovieSelection
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: PasteHandleIntoMovie
+    return: OSErr
+    args:
+    - name: h
+      type: Handle
+    - name: handleType
+      type: OSType
+    - name: theMovie
+      type: Movie
+    - name: flags
+      type: int32_t
+    - name: userComp
+      type: ComponentInstance
+- function:
+    name: PutMovieIntoTypedHandle
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: targetTrack
+      type: Track
+    - name: handleType
+      type: OSType
+    - name: publicMovie
+      type: Handle
+    - name: start
+      type: TimeValue
+    - name: dur
+      type: TimeValue
+    - name: flags
+      type: int32_t
+    - name: userComp
+      type: ComponentInstance
+- function:
+    name: IsScrapMovie
+    return: Component
+    args:
+    - name: targetTrack
+      type: Track
+- function:
+    name: CopyTrackSettings
+    return: OSErr
+    args:
+    - name: srcTrack
+      type: Track
+    - name: dstTrack
+      type: Track
+- function:
+    name: CopyMovieSettings
+    return: OSErr
+    args:
+    - name: srcMovie
+      type: Movie
+    - name: dstMovie
+      type: Movie
+- function:
+    name: NewMovieEditState
+    return: MovieEditState
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: UseMovieEditState
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: toState
+      type: MovieEditState
+- function:
+    name: DisposeMovieEditState
+    return: OSErr
+    args:
+    - name: state
+      type: MovieEditState
+- function:
+    name: NewTrackEditState
+    return: TrackEditState
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: UseTrackEditState
+    return: OSErr
+    args:
+    - name: theTrack
+      type: Track
+    - name: state
+      type: TrackEditState
+- function:
+    name: DisposeTrackEditState
+    return: OSErr
+    args:
+    - name: state
+      type: TrackEditState
+- function:
+    name: ConvertFileToMovieFile
+    return: OSErr
+    args:
+    - name: inputFile
+      type: const FSSpec*
+    - name: outputFile
+      type: const FSSpec*
+    - name: creator
+      type: OSType
+    - name: scriptTag
+      type: ScriptCode
+    - name: resID
+      type: INTEGER*
+    - name: flags
+      type: int32_t
+    - name: userComp
+      type: ComponentInstance
+    - name: proc
+      type: MovieProgressProcPtr
+    - name: refcon
+      type: int32_t
+- function:
+    name: ConvertMovieToFile
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: onlyTrack
+      type: Track
+    - name: outputFile
+      type: const FSSpec*
+    - name: fileType
+      type: OSType
+    - name: creator
+      type: OSType
+    - name: scriptTag
+      type: ScriptCode
+    - name: resID
+      type: INTEGER*
+    - name: flags
+      type: int32_t
+    - name: userComp
+      type: ComponentInstance
+- function:
+    name: TrackTimeToMediaTime
+    return: TimeValue
+    args:
+    - name: value
+      type: TimeValue
+    - name: theTrack
+      type: Track
+- function:
+    name: GetTrackEditRate
+    return: Fixed
+    args:
+    - name: theTrack
+      type: Track
+    - name: atTime
+      type: TimeValue
+- function:
+    name: GetMovieDataSize
+    return: int32_t
+    args:
+    - name: theMovie
+      type: Movie
+    - name: startTime
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+- function:
+    name: GetTrackDataSize
+    return: int32_t
+    args:
+    - name: theTrack
+      type: Track
+    - name: startTime
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+- function:
+    name: GetMediaDataSize
+    return: int32_t
+    args:
+    - name: theMedia
+      type: Media
+    - name: startTime
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+- function:
+    name: PtInMovie
+    return: Boolean
+    args:
+    - name: theMovie
+      type: Movie
+    - name: pt
+      type: Point
+- function:
+    name: PtInTrack
+    return: Boolean
+    args:
+    - name: theTrack
+      type: Track
+    - name: pt
+      type: Point
+- function:
+    name: SetMovieLanguage
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: language
+      type: int32_t
+- function:
+    name: GetUserData
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData
+    - name: data
+      type: Handle
+    - name: udType
+      type: OSType
+    - name: index
+      type: int32_t
+- function:
+    name: AddUserData
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData
+    - name: data
+      type: Handle
+    - name: udType
+      type: OSType
+- function:
+    name: RemoveUserData
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData
+    - name: udType
+      type: OSType
+    - name: index
+      type: int32_t
+- function:
+    name: CountUserDataType
+    return: INTEGER
+    args:
+    - name: theUserData
+      type: UserData
+    - name: udType
+      type: OSType
+- function:
+    name: GetNextUserDataType
+    return: int32_t
+    args:
+    - name: theUserData
+      type: UserData
+    - name: udType
+      type: OSType
+- function:
+    name: GetUserDataItem
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData
+    - name: data
+      type: void*
+    - name: size
+      type: int32_t
+    - name: udType
+      type: OSType
+    - name: index
+      type: int32_t
+- function:
+    name: SetUserDataItem
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData
+    - name: data
+      type: void*
+    - name: size
+      type: int32_t
+    - name: udType
+      type: OSType
+    - name: index
+      type: int32_t
+- function:
+    name: AddUserDataText
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData
+    - name: data
+      type: Handle
+    - name: udType
+      type: OSType
+    - name: index
+      type: int32_t
+    - name: itlRegionTag
+      type: INTEGER
+- function:
+    name: GetUserDataText
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData
+    - name: data
+      type: Handle
+    - name: udType
+      type: OSType
+    - name: index
+      type: int32_t
+    - name: itlRegionTag
+      type: INTEGER
+- function:
+    name: RemoveUserDataText
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData
+    - name: udType
+      type: OSType
+    - name: index
+      type: int32_t
+    - name: itlRegionTag
+      type: INTEGER
+- function:
+    name: NewUserData
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData*
+- function:
+    name: DisposeUserData
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData
+- function:
+    name: NewUserDataFromHandle
+    return: OSErr
+    args:
+    - name: h
+      type: Handle
+    - name: theUserData
+      type: UserData*
+- function:
+    name: PutUserDataIntoHandle
+    return: OSErr
+    args:
+    - name: theUserData
+      type: UserData
+    - name: h
+      type: Handle
+- function:
+    name: GetMediaNextInterestingTime
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+    - name: interestingTimeFlags
+      type: INTEGER
+    - name: time
+      type: TimeValue
+    - name: rate
+      type: Fixed
+    - name: interestingTime
+      type: TimeValue*
+    - name: interestingDuration
+      type: TimeValue*
+- function:
+    name: GetTrackNextInterestingTime
+    return: void
+    args:
+    - name: theTrack
+      type: Track
+    - name: interestingTimeFlags
+      type: INTEGER
+    - name: time
+      type: TimeValue
+    - name: rate
+      type: Fixed
+    - name: interestingTime
+      type: TimeValue*
+    - name: interestingDuration
+      type: TimeValue*
+- function:
+    name: GetMovieNextInterestingTime
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: interestingTimeFlags
+      type: INTEGER
+    - name: numMediaTypes
+      type: INTEGER
+    - name: whichMediaTypes
+      type: const OSType*
+    - name: time
+      type: TimeValue
+    - name: rate
+      type: Fixed
+    - name: interestingTime
+      type: TimeValue*
+    - name: interestingDuration
+      type: TimeValue*
+- function:
+    name: CreateMovieFile
+    return: OSErr
+    args:
+    - name: fileSpec
+      type: const FSSpec*
+    - name: creator
+      type: OSType
+    - name: scriptTag
+      type: ScriptCode
+    - name: createMovieFileFlags
+      type: int32_t
+    - name: resRefNum
+      type: INTEGER*
+    - name: newMovie
+      type: Movie*
+- function:
+    name: DeleteMovieFile
+    return: OSErr
+    args:
+    - name: fileSpec
+      type: const FSSpec*
+- function:
+    name: NewMovieFromHandle
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie*
+    - name: h
+      type: Handle
+    - name: newMovieFlags
+      type: INTEGER
+    - name: dataRefWasChanged
+      type: Boolean*
+- function:
+    name: NewMovieFromDataFork
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie*
+    - name: fRefNum
+      type: INTEGER
+    - name: fileOffset
+      type: int32_t
+    - name: newMovieFlags
+      type: INTEGER
+    - name: dataRefWasChanged
+      type: Boolean*
+- function:
+    name: AddMovieResource
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: resRefNum
+      type: INTEGER
+    - name: resId
+      type: INTEGER*
+    - name: resName
+      type: const StringPtr
+- function:
+    name: UpdateMovieResource
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: resRefNum
+      type: INTEGER
+    - name: resId
+      type: INTEGER
+    - name: resName
+      type: const StringPtr
+- function:
+    name: RemoveMovieResource
+    return: OSErr
+    args:
+    - name: resRefNum
+      type: INTEGER
+    - name: resId
+      type: INTEGER
+- function:
+    name: HasMovieChanged
+    return: Boolean
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: ClearMovieChanged
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+- function:
+    name: FlattenMovie
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: movieFlattenFlags
+      type: int32_t
+    - name: theFile
+      type: const FSSpec*
+    - name: creator
+      type: OSType
+    - name: scriptTag
+      type: ScriptCode
+    - name: createMovieFileFlags
+      type: int32_t
+    - name: resId
+      type: INTEGER*
+    - name: resName
+      type: const StringPtr
+- function:
+    name: FlattenMovieData
+    return: Movie
+    args:
+    - name: theMovie
+      type: Movie
+    - name: movieFlattenFlags
+      type: int32_t
+    - name: theFile
+      type: const FSSpec*
+    - name: creator
+      type: OSType
+    - name: scriptTag
+      type: ScriptCode
+    - name: createMovieFileFlags
+      type: int32_t
+- function:
+    name: SetMovieProgressProc
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: p
+      type: MovieProgressProcPtr
+    - name: refcon
+      type: int32_t
+- enum:
+    values:
+    - name: txtProcDefaultDisplay
+      value: 0
+    - name: txtProcDontDisplay
+      value: 1
+    - name: txtProcDoDisplay
+      value: 2
+- funptr:
+    name: TextMediaProcPtr
+    return: OSErr
+    args:
+    - name: null
+      type: Handle
+    - name: null
+      type: Movie
+    - name: null
+      type: INTEGER*
+    - name: null
+      type: int32_t
+- enum:
+    values:
+    - name: findTextEdgeOK
+      value: 1
+    - name: findTextCaseSensitive
+      value: 2
+    - name: findTextReverseSearch
+      value: 4
+    - name: findTextWrapAround
+      value: 8
+- function:
+    name: GetPosterBox
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: boxRect
+      type: Rect*
+- function:
+    name: SetPosterBox
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: boxRect
+      type: const Rect*
+- function:
+    name: GetMovieSegmentDisplayBoundsRgn
+    return: RgnHandle
+    args:
+    - name: theMovie
+      type: Movie
+    - name: time
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+- function:
+    name: GetTrackSegmentDisplayBoundsRgn
+    return: RgnHandle
+    args:
+    - name: theTrack
+      type: Track
+    - name: time
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+- function:
+    name: SetMovieCoverProcs
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: uncoverProc
+      type: MovieRgnCoverProc
+    - name: coverProc
+      type: MovieRgnCoverProc
+    - name: refcon
+      type: int32_t
+- function:
+    name: GetTrackStatus
+    return: ComponentResult
+    args:
+    - name: theTrack
+      type: Track
+- function:
+    name: GetMovieStatus
+    return: ComponentResult
+    args:
+    - name: theMovie
+      type: Movie
+    - name: firstProblemTrack
+      type: Track*
+- function:
+    name: PutMovieOnScrap
+    return: OSErr
+    args:
+    - name: theMovie
+      type: Movie
+    - name: movieScrapFlags
+      type: int32_t
+- function:
+    name: NewMovieFromScrap
+    return: Movie
+    args:
+    - name: newMovieFlags
+      type: int32_t
+- function:
+    name: GetMediaDataRef
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: index
+      type: INTEGER
+    - name: dataRef
+      type: Handle*
+    - name: dataRefType
+      type: OSType*
+    - name: dataRefAttributes
+      type: int32_t*
+- function:
+    name: SetMediaDataRef
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: index
+      type: INTEGER
+    - name: dataRef
+      type: Handle
+    - name: dataRefType
+      type: OSType
+- function:
+    name: AddMediaDataRef
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: index
+      type: INTEGER*
+    - name: dataRef
+      type: Handle
+    - name: dataRefType
+      type: OSType
+- function:
+    name: GetMediaDataRefCount
+    return: OSErr
+    args:
+    - name: theMedia
+      type: Media
+    - name: count
+      type: INTEGER*
+- function:
+    name: SetMoviePlayHints
+    return: void
+    args:
+    - name: theMovie
+      type: Movie
+    - name: flags
+      type: int32_t
+    - name: flagsMask
+      type: int32_t
+- function:
+    name: SetMediaPlayHints
+    return: void
+    args:
+    - name: theMedia
+      type: Media
+    - name: flags
+      type: int32_t
+    - name: flagsMask
+      type: int32_t
+- typedef:
+    name: MovieController
+    type: ComponentInstance
+- enum:
+    values:
+    - name: mcActionIdle
+      value: 1
+    - name: mcActionDraw
+      value: 2
+    - name: mcActionActivate
+      value: 3
+    - name: mcActionDeactivate
+      value: 4
+    - name: mcActionMouseDown
+      value: 5
+    - name: mcActionKey
+      value: 6
+    - name: mcActionPlay
+      value: 8
+    - name: mcActionGoToTime
+      value: 12
+    - name: mcActionSetVolume
+      value: 14
+    - name: mcActionGetVolume
+      value: 15
+    - name: mcActionStep
+      value: 18
+    - name: mcActionSetLooping
+      value: 21
+    - name: mcActionGetLooping
+      value: 22
+    - name: mcActionSetLoopIsPalindrome
+      value: 23
+    - name: mcActionGetLoopIsPalindrome
+      value: 24
+    - name: mcActionSetGrowBoxBounds
+      value: 25
+    - name: mcActionControllerSizeChanged
+      value: 26
+    - name: mcActionSetSelectionBegin
+      value: 29
+    - name: mcActionSetSelectionDuration
+      value: 30
+    - name: mcActionSetKeysEnabled
+      value: 32
+    - name: mcActionGetKeysEnabled
+      value: 33
+    - name: mcActionSetPlaySelection
+      value: 34
+    - name: mcActionGetPlaySelection
+      value: 35
+    - name: mcActionSetUseBadge
+      value: 36
+    - name: mcActionGetUseBadge
+      value: 37
+    - name: mcActionSetFlags
+      value: 38
+    - name: mcActionGetFlags
+      value: 39
+    - name: mcActionSetPlayEveryFrame
+      value: 40
+    - name: mcActionGetPlayEveryFrame
+      value: 41
+    - name: mcActionGetPlayRate
+      value: 42
+    - name: mcActionShowBalloon
+      value: 43
+    - name: mcActionBadgeClick
+      value: 44
+    - name: mcActionMovieClick
+      value: 45
+    - name: mcActionSuspend
+      value: 46
+    - name: mcActionResume
+      value: 47
+- typedef:
+    name: mcAction
+    type: INTEGER
+- enum:
+    values:
+    - name: mcFlagSuppressMovieFrame
+      value: 1
+    - name: mcFlagSuppressStepButtons
+      value: 2
+    - name: mcFlagSuppressSpeakerButton
+      value: 4
+    - name: mcFlagsUseWindowPalette
+      value: 8
+- enum:
+    values:
+    - name: mcPositionDontInvalidate
+      value: 32
+- typedef:
+    name: mcFlags
+    type: uint32_t
+- funptr:
+    name: MCActionFilterProcPtr
+    return: Boolean
+    args:
+    - name: null
+      type: MovieController
+    - name: null
+      type: INTEGER*
+    - name: null
+      type: void*
+- typedef:
+    name: MCActionFilter
+    type: MCActionFilterProcPtr
+- enum:
+    values:
+    - name: mcInfoUndoAvailable
+      value: 1
+    - name: mcInfoCutAvailable
+      value: 2
+    - name: mcInfoCopyAvailable
+      value: 4
+    - name: mcInfoPasteAvailable
+      value: 8
+    - name: mcInfoClearAvailable
+      value: 16
+    - name: mcInfoHasSound
+      value: 32
+    - name: mcInfoIsPlaying
+      value: 64
+    - name: mcInfoIsLooping
+      value: 128
+    - name: mcInfoIsInPalindrome
+      value: 256
+    - name: mcInfoEditingEnabled
+      value: 512
+- enum:
+    values:
+    - name: mcMenuUndo
+      value: 1
+    - name: mcMenuCut
+      value: 3
+    - name: mcMenuCopy
+      value: 4
+    - name: mcMenuPaste
+      value: 5
+    - name: mcMenuClear
+      value: 6
+- function:
+    name: MCSetMovie
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: theMovie
+      type: Movie
+    - name: movieWindow
+      type: WindowPtr
+    - name: where
+      type: Point
+- function:
+    name: MCIsPlayerEvent
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: e
+      type: const EventRecord*
+- function:
+    name: MCDoAction
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: action
+      type: INTEGER
+    - name: params
+      type: void*
+- function:
+    name: MCSetControllerAttached
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: attach
+      type: Boolean
+- function:
+    name: MCIsControllerAttached
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+- function:
+    name: MCSetControllerPort
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: gp
+      type: CGrafPtr
+- function:
+    name: MCGetControllerPort
+    return: CGrafPtr
+    args:
+    - name: mc
+      type: MovieController
+- function:
+    name: MCSetVisible
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: visible
+      type: Boolean
+- function:
+    name: MCGetVisible
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+- function:
+    name: MCGetControllerBoundsRect
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: bounds
+      type: Rect*
+- function:
+    name: MCSetControllerBoundsRect
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: bounds
+      type: const Rect*
+- function:
+    name: MCGetControllerBoundsRgn
+    return: RgnHandle
+    args:
+    - name: mc
+      type: MovieController
+- function:
+    name: MCGetWindowRgn
+    return: RgnHandle
+    args:
+    - name: mc
+      type: MovieController
+    - name: w
+      type: WindowPtr
+- function:
+    name: MCMovieChanged
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: theMovie
+      type: Movie
+- function:
+    name: MCSetDuration
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: duration
+      type: TimeValue
+- function:
+    name: MCGetCurrentTime
+    return: TimeValue
+    args:
+    - name: mc
+      type: MovieController
+    - name: scale
+      type: TimeScale*
+- function:
+    name: MCNewAttachedController
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: theMovie
+      type: Movie
+    - name: w
+      type: WindowPtr
+    - name: where
+      type: Point
+- function:
+    name: MCDraw
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: w
+      type: WindowPtr
+- function:
+    name: MCActivate
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: w
+      type: WindowPtr
+    - name: activate
+      type: Boolean
+- function:
+    name: MCIdle
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+- function:
+    name: MCKey
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: key
+      type: char
+    - name: modifiers
+      type: int32_t
+- function:
+    name: MCClick
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: w
+      type: WindowPtr
+    - name: where
+      type: Point
+    - name: when
+      type: int32_t
+    - name: modifiers
+      type: int32_t
+- function:
+    name: MCEnableEditing
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: enabled
+      type: Boolean
+- function:
+    name: MCIsEditingEnabled
+    return: int32_t
+    args:
+    - name: mc
+      type: MovieController
+- function:
+    name: MCCopy
+    return: Movie
+    args:
+    - name: mc
+      type: MovieController
+- function:
+    name: MCCut
+    return: Movie
+    args:
+    - name: mc
+      type: MovieController
+- function:
+    name: MCPaste
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: srcMovie
+      type: Movie
+- function:
+    name: MCClear
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+- function:
+    name: MCUndo
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+- function:
+    name: MCPositionController
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: movieRect
+      type: const Rect*
+    - name: controllerRect
+      type: const Rect*
+    - name: someFlags
+      type: int32_t
+- function:
+    name: MCGetControllerInfo
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: someFlags
+      type: int32_t*
+- function:
+    name: MCSetClip
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: theClip
+      type: RgnHandle
+    - name: movieClip
+      type: RgnHandle
+- function:
+    name: MCGetClip
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: theClip
+      type: RgnHandle*
+    - name: movieClip
+      type: RgnHandle*
+- function:
+    name: MCDrawBadge
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: movieRgn
+      type: RgnHandle
+    - name: badgeRgn
+      type: RgnHandle*
+- function:
+    name: MCSetUpEditMenu
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: modifiers
+      type: int32_t
+    - name: mh
+      type: MenuHandle
+- function:
+    name: MCGetMenuString
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: modifiers
+      type: int32_t
+    - name: item
+      type: INTEGER
+    - name: aString
+      type: uint8_t*
+- funptr:
+    name: MCActionFilterWithRefConProcPtr
+    return: Boolean
+    args:
+    - name: null
+      type: MovieController
+    - name: null
+      type: INTEGER
+    - name: null
+      type: void*
+    - name: null
+      type: int32_t
+- typedef:
+    name: MCActionFilterWithRefCon
+    type: MCActionFilterWithRefConProcPtr
+- function:
+    name: MCSetActionFilterWithRefCon
+    return: ComponentResult
+    args:
+    - name: mc
+      type: MovieController
+    - name: filter
+      type: MCActionFilterWithRefCon
+    - name: refCon
+      type: int32_t
+- enum:
+    values:
+    - name: kMCSetMovieSelect
+      value: 2
+    - name: kMCRemoveMovieSelect
+      value: 6
+    - name: kMCIsPlayerEventSelect
+      value: 7
+    - name: kMCSetActionFilterSelect
+      value: 8
+    - name: kMCDoActionSelect
+      value: 9
+    - name: kMCSetControllerAttachedSelect
+      value: 10
+    - name: kMCIsControllerAttachedSelect
+      value: 11
+    - name: kMCSetControllerPortSelect
+      value: 12
+    - name: kMCGetControllerPortSelect
+      value: 13
+    - name: kMCSetVisibleSelect
+      value: 14
+    - name: kMCGetVisibleSelect
+      value: 15
+    - name: kMCGetControllerBoundsRectSelect
+      value: 16
+    - name: kMCSetControllerBoundsRectSelect
+      value: 17
+    - name: kMCGetControllerBoundsRgnSelect
+      value: 18
+    - name: kMCGetWindowRgnSelect
+      value: 19
+    - name: kMCMovieChangedSelect
+      value: 20
+    - name: kMCSetDurationSelect
+      value: 21
+    - name: kMCGetCurrentTimeSelect
+      value: 22
+    - name: kMCNewAttachedControllerSelect
+      value: 23
+    - name: kMCDrawSelect
+      value: 24
+    - name: kMCActivateSelect
+      value: 25
+    - name: kMCIdleSelect
+      value: 26
+    - name: kMCKeySelect
+      value: 27
+    - name: kMCClickSelect
+      value: 28
+    - name: kMCEnableEditingSelect
+      value: 29
+    - name: kMCIsEditingEnabledSelect
+      value: 30
+    - name: kMCCopySelect
+      value: 31
+    - name: kMCCutSelect
+      value: 32
+    - name: kMCPasteSelect
+      value: 33
+    - name: kMCClearSelect
+      value: 34
+    - name: kMCUndoSelect
+      value: 35
+    - name: kMCPositionControllerSelect
+      value: 36
+    - name: kMCGetControllerInfoSelect
+      value: 37
+    - name: kMCSetClipSelect
+      value: 40
+    - name: kMCGetClipSelect
+      value: 41
+    - name: kMCDrawBadgeSelect
+      value: 42
+    - name: kMCSetUpEditMenuSelect
+      value: 43
+    - name: kMCGetMenuStringSelect
+      value: 44
+    - name: kMCSetActionFilterWithRefConSelect
+      value: 45
+- function:
+    name: NewTimeBase
+    return: TimeBase
+- function:
+    name: DisposeTimeBase
+    return: void
+    args:
+    - name: tb
+      type: TimeBase
+- function:
+    name: GetTimeBaseTime
+    return: TimeValue
+    args:
+    - name: tb
+      type: TimeBase
+    - name: s
+      type: TimeScale
+    - name: tr
+      type: TimeRecord*
+- function:
+    name: SetTimeBaseTime
+    return: void
+    args:
+    - name: tb
+      type: TimeBase
+    - name: tr
+      type: const TimeRecord*
+- function:
+    name: SetTimeBaseValue
+    return: void
+    args:
+    - name: tb
+      type: TimeBase
+    - name: t
+      type: TimeValue
+    - name: s
+      type: TimeScale
+- function:
+    name: GetTimeBaseRate
+    return: Fixed
+    args:
+    - name: tb
+      type: TimeBase
+- function:
+    name: SetTimeBaseRate
+    return: void
+    args:
+    - name: tb
+      type: TimeBase
+    - name: r
+      type: Fixed
+- function:
+    name: GetTimeBaseStartTime
+    return: TimeValue
+    args:
+    - name: tb
+      type: TimeBase
+    - name: s
+      type: TimeScale
+    - name: tr
+      type: TimeRecord*
+- function:
+    name: SetTimeBaseStartTime
+    return: void
+    args:
+    - name: tb
+      type: TimeBase
+    - name: tr
+      type: const TimeRecord*
+- function:
+    name: GetTimeBaseStopTime
+    return: TimeValue
+    args:
+    - name: tb
+      type: TimeBase
+    - name: s
+      type: TimeScale
+    - name: tr
+      type: TimeRecord*
+- function:
+    name: SetTimeBaseStopTime
+    return: void
+    args:
+    - name: tb
+      type: TimeBase
+    - name: tr
+      type: const TimeRecord*
+- function:
+    name: GetTimeBaseFlags
+    return: int32_t
+    args:
+    - name: tb
+      type: TimeBase
+- function:
+    name: SetTimeBaseFlags
+    return: void
+    args:
+    - name: tb
+      type: TimeBase
+    - name: timeBaseFlags
+      type: int32_t
+- function:
+    name: SetTimeBaseMasterTimeBase
+    return: void
+    args:
+    - name: slave
+      type: TimeBase
+    - name: master
+      type: TimeBase
+    - name: slaveZero
+      type: const TimeRecord*
+- function:
+    name: GetTimeBaseMasterTimeBase
+    return: TimeBase
+    args:
+    - name: tb
+      type: TimeBase
+- function:
+    name: SetTimeBaseMasterClock
+    return: void
+    args:
+    - name: slave
+      type: TimeBase
+    - name: clockMeister
+      type: Component
+    - name: slaveZero
+      type: const TimeRecord*
+- function:
+    name: GetTimeBaseMasterClock
+    return: ComponentInstance
+    args:
+    - name: tb
+      type: TimeBase
+- function:
+    name: ConvertTime
+    return: void
+    args:
+    - name: inout
+      type: TimeRecord*
+    - name: newBase
+      type: TimeBase
+- function:
+    name: ConvertTimeScale
+    return: void
+    args:
+    - name: inout
+      type: TimeRecord*
+    - name: newScale
+      type: TimeScale
+- function:
+    name: AddTime
+    return: void
+    args:
+    - name: dst
+      type: TimeRecord*
+    - name: src
+      type: const TimeRecord*
+- function:
+    name: SubtractTime
+    return: void
+    args:
+    - name: dst
+      type: TimeRecord*
+    - name: src
+      type: const TimeRecord*
+- function:
+    name: GetTimeBaseStatus
+    return: int32_t
+    args:
+    - name: tb
+      type: TimeBase
+    - name: unpinnedTime
+      type: TimeRecord*
+- function:
+    name: SetTimeBaseZero
+    return: void
+    args:
+    - name: tb
+      type: TimeBase
+    - name: zero
+      type: TimeRecord*
+- function:
+    name: GetTimeBaseEffectiveRate
+    return: Fixed
+    args:
+    - name: tb
+      type: TimeBase
+- function:
+    name: NewCallBack
+    return: QTCallBack
+    args:
+    - name: tb
+      type: TimeBase
+    - name: cbType
+      type: INTEGER
+- function:
+    name: DisposeCallBack
+    return: void
+    args:
+    - name: cb
+      type: QTCallBack
+- function:
+    name: GetCallBackType
+    return: INTEGER
+    args:
+    - name: cb
+      type: QTCallBack
+- function:
+    name: GetCallBackTimeBase
+    return: TimeBase
+    args:
+    - name: cb
+      type: QTCallBack
+- function:
+    name: CallMeWhen
+    return: OSErr
+    args:
+    - name: cb
+      type: QTCallBack
+    - name: callBackProc
+      type: QTCallBackProc
+    - name: refcon
+      type: int32_t
+    - name: param1
+      type: int32_t
+    - name: param2
+      type: int32_t
+    - name: param3
+      type: int32_t
+- function:
+    name: CancelCallBack
+    return: void
+    args:
+    - name: cb
+      type: QTCallBack
+- function:
+    name: AddCallBackToTimeBase
+    return: OSErr
+    args:
+    - name: cb
+      type: QTCallBack
+- function:
+    name: RemoveCallBackFromTimeBase
+    return: OSErr
+    args:
+    - name: cb
+      type: QTCallBack
+- function:
+    name: GetFirstCallBack
+    return: QTCallBack
+    args:
+    - name: tb
+      type: TimeBase
+- function:
+    name: GetNextCallBack
+    return: QTCallBack
+    args:
+    - name: cb
+      type: QTCallBack
+- function:
+    name: ExecuteCallBack
+    return: void
+    args:
+    - name: cb
+      type: QTCallBack
+- enum:
+    values:
+    - name: TrackEnable
+      value: 1
+    - name: TrackInMovie
+      value: 2
+    - name: TrackInPreview
+      value: 4
+    - name: TrackInPoster
+      value: 8
+- enum:
+    values:
+    - name: kClockRateIsLinear
+      value: 1
+    - name: kClockImplementsCallBacks
+      value: 2

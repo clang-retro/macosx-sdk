@@ -1,0 +1,3350 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/QuickTime.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- function:
+    name: ClockNewCallBack
+    return: QTCallBack
+    args:
+    - name: aClock
+      type: ComponentInstance
+    - name: tb
+      type: TimeBase
+    - name: callBackType
+      type: INTEGER
+- function:
+    name: ClockDisposeCallBack
+    return: ComponentResult
+    args:
+    - name: aClock
+      type: ComponentInstance
+    - name: cb
+      type: QTCallBack
+- function:
+    name: ClockCallMeWhen
+    return: ComponentResult
+    args:
+    - name: aClock
+      type: ComponentInstance
+    - name: cb
+      type: QTCallBack
+    - name: param1
+      type: int32_t
+    - name: param2
+      type: int32_t
+    - name: param3
+      type: int32_t
+- function:
+    name: ClockCancelCallBack
+    return: ComponentResult
+    args:
+    - name: aClock
+      type: ComponentInstance
+    - name: cb
+      type: QTCallBack
+- function:
+    name: ClockRateChanged
+    return: ComponentResult
+    args:
+    - name: aClock
+      type: ComponentInstance
+    - name: cb
+      type: QTCallBack
+- function:
+    name: ClockTimeChanged
+    return: ComponentResult
+    args:
+    - name: aClock
+      type: ComponentInstance
+    - name: cb
+      type: QTCallBack
+- function:
+    name: ClockSetTimeBase
+    return: ComponentResult
+    args:
+    - name: clock
+      type: ComponentInstance
+    - name: tb
+      type: TimeBase
+- function:
+    name: ClockStartStopChanged
+    return: ComponentResult
+    args:
+    - name: aClock
+      type: ComponentInstance
+    - name: cb
+      type: QTCallBack
+    - name: startChanged
+      type: Boolean
+    - name: stopChanged
+      type: Boolean
+- enum:
+    values:
+    - name: kClockGetTimeSelect
+      value: 1
+    - name: kClockNewCallBackSelect
+      value: 2
+    - name: kClockDisposeCallBackSelect
+      value: 3
+    - name: kClockCallMeWhenSelect
+      value: 4
+    - name: kClockCancelCallBackSelect
+      value: 5
+    - name: kClockRateChangedSelect
+      value: 6
+    - name: kClockTimeChangedSelect
+      value: 7
+    - name: kClockSetTimeBaseSelect
+      value: 8
+    - name: kClockStartStopChangedSelect
+      value: 9
+    - name: kClockGetRateSelect
+      value: 10
+- typedef:
+    name: SeqGrabComponent
+    type: ComponentInstance
+- typedef:
+    name: SGChannel
+    type: ComponentInstance
+- enum:
+    values:
+    - name: seqGrabToDisk
+      value: 1
+    - name: seqGrabToMemory
+      value: 2
+    - name: seqGrabDontUseTempMemory
+      value: 4
+    - name: seqGrabAppendToFile
+      value: 8
+    - name: seqGrabDontAddMovieResource
+      value: 16
+    - name: seqGrabDontMakeMovie
+      value: 32
+- typedef:
+    name: SeqGrabDataOutputEnum
+    type: uint32_t
+- enum:
+    values:
+    - name: seqGrabRecord
+      value: 1
+    - name: seqGrabPreview
+      value: 2
+    - name: seqGrabPlayDuringRecord
+      value: 4
+- typedef:
+    name: SeqGrabUsageEnum
+    type: uint32_t
+- enum:
+    values:
+    - name: seqGrabHasBounds
+      value: 1
+    - name: seqGrabHasVolume
+      value: 2
+    - name: seqGrabHasDiscreteSamples
+      value: 4
+- typedef:
+    name: SeqGrabChannelInfoEnum
+    type: uint32_t
+- struct:
+    name: seqGrabFrameInfo
+    members:
+    - name: frameOffset
+      type: int32_t
+    - name: frameTime
+      type: int32_t
+    - name: frameSize
+      type: int32_t
+    - name: frameChannel
+      type: SGChannel
+    - name: frameRefCon
+      type: int32_t
+- enum:
+    values:
+    - name: grabPictOffScreen
+      value: 1
+    - name: grabPictIgnoreClip
+      value: 2
+- funptr:
+    name: SGDataProcPtr
+    return: OSErr
+    args:
+    - name: null
+      type: SGChannel
+    - name: null
+      type: Ptr
+    - name: null
+      type: int32_t
+    - name: null
+      type: int32_t*
+    - name: null
+      type: int32_t
+    - name: null
+      type: TimeValue
+    - name: null
+      type: INTEGER
+    - name: null
+      type: int32_t
+- typedef:
+    name: SGDataProc
+    type: SGDataProcPtr
+- struct:
+    name: SGDeviceName
+    members:
+    - name: name
+      type: Str63
+    - name: icon
+      type: Handle
+    - name: flags
+      type: int32_t
+    - name: refCon
+      type: int32_t
+    - name: reserved
+      type: int32_t
+- struct:
+    name: SGDeviceListRecord
+    members:
+    - name: count
+      type: INTEGER
+    - name: selectedIndex
+      type: INTEGER
+    - name: reserved
+      type: int32_t
+    - name: entry
+      type: SGDeviceName[1]
+- typedef:
+    name: SGDeviceListPtr
+    type: struct SGDeviceListRecord*
+- typedef:
+    name: SGDeviceList
+    type: struct SGDeviceListRecord**
+- enum:
+    values:
+    - name: seqGrabWriteAppend
+      value: 0
+    - name: seqGrabWriteReserve
+      value: 1
+    - name: seqGrabWriteFill
+      value: 2
+- enum:
+    values:
+    - name: seqGrabUnpause
+      value: 0
+    - name: seqGrabPause
+      value: 1
+    - name: seqGrabPauseForMenu
+      value: 3
+- enum:
+    values:
+    - name: channelFlagDontOpenResFile
+      value: 2
+    - name: channelFlagHasDependency
+      value: 4
+- funptr:
+    name: SGModalFilterProcPtr
+    return: Boolean
+    args:
+    - name: null
+      type: DialogPtr
+    - name: null
+      type: EventRecord*
+    - name: null
+      type: INTEGER*
+    - name: null
+      type: int32_t
+- function:
+    name: SGInitialize
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+- function:
+    name: SGSetDataOutput
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: movieFile
+      type: FSSpec*
+    - name: whereFlags
+      type: int32_t
+- function:
+    name: SGGetDataOutput
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: movieFile
+      type: FSSpec*
+    - name: whereFlags
+      type: int32_t*
+- function:
+    name: SGSetGWorld
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: gp
+      type: CGrafPtr
+    - name: gd
+      type: GDHandle
+- function:
+    name: SGGetGWorld
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: gp
+      type: CGrafPtr*
+    - name: gd
+      type: GDHandle*
+- function:
+    name: SGNewChannel
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: channelType
+      type: OSType
+    - name: ref
+      type: SGChannel*
+- function:
+    name: SGDisposeChannel
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+- function:
+    name: SGStartPreview
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+- function:
+    name: SGStartRecord
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+- function:
+    name: SGIdle
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+- function:
+    name: SGStop
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+- function:
+    name: SGPause
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: pause
+      type: Byte
+- function:
+    name: SGPrepare
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: prepareForPreview
+      type: Boolean
+    - name: prepareForRecord
+      type: Boolean
+- function:
+    name: SGRelease
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+- function:
+    name: SGGetMovie
+    return: Movie
+    args:
+    - name: s
+      type: SeqGrabComponent
+- function:
+    name: SGSetMaximumRecordTime
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: ticks
+      type: uint32_t
+- function:
+    name: SGGetMaximumRecordTime
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: ticks
+      type: uint32_t*
+- function:
+    name: SGGetStorageSpaceRemaining
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: bytes
+      type: uint32_t*
+- function:
+    name: SGGetTimeRemaining
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: ticksLeft
+      type: int32_t*
+- function:
+    name: SGGrabPict
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: p
+      type: PicHandle*
+    - name: bounds
+      type: const Rect*
+    - name: offscreenDepth
+      type: INTEGER
+    - name: grabPictFlags
+      type: int32_t
+- function:
+    name: SGGetLastMovieResID
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: resID
+      type: INTEGER*
+- function:
+    name: SGSetFlags
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: sgFlags
+      type: int32_t
+- function:
+    name: SGGetFlags
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: sgFlags
+      type: int32_t*
+- function:
+    name: SGSetDataProc
+    return: ComponentResult
+    args:
+    - name: sg
+      type: SeqGrabComponent
+    - name: proc
+      type: SGDataProc
+    - name: refCon
+      type: int32_t
+- function:
+    name: SGNewChannelFromComponent
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: newChannel
+      type: SGChannel*
+    - name: sgChannelComponent
+      type: Component
+- function:
+    name: SGDisposeDeviceList
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: list
+      type: SGDeviceList
+- function:
+    name: SGAppendDeviceListToMenu
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: list
+      type: SGDeviceList
+    - name: mh
+      type: MenuHandle
+- function:
+    name: SGSetSettings
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: ud
+      type: UserData
+    - name: flags
+      type: int32_t
+- function:
+    name: SGGetSettings
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: ud
+      type: UserData*
+    - name: flags
+      type: int32_t
+- function:
+    name: SGGetIndChannel
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: index
+      type: INTEGER
+    - name: ref
+      type: SGChannel*
+    - name: chanType
+      type: OSType*
+- function:
+    name: SGUpdate
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: updateRgn
+      type: RgnHandle
+- function:
+    name: SGGetPause
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: paused
+      type: Byte*
+- function:
+    name: SGSettingsDialog
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: numPanels
+      type: INTEGER
+    - name: panelList
+      type: Component*
+    - name: flags
+      type: int32_t
+    - name: proc
+      type: SGModalFilterProcPtr
+    - name: procRefNum
+      type: int32_t
+- function:
+    name: SGGetAlignmentProc
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: alignmentProc
+      type: AlignmentProcRecordPtr
+- function:
+    name: SGSetChannelSettings
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: ud
+      type: UserData
+    - name: flags
+      type: int32_t
+- function:
+    name: SGGetChannelSettings
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: ud
+      type: UserData*
+    - name: flags
+      type: int32_t
+- function:
+    name: SGWriteMovieData
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: p
+      type: Ptr
+    - name: len
+      type: int32_t
+    - name: offset
+      type: int32_t*
+- function:
+    name: SGAddFrameReference
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: frameInfo
+      type: seqGrabFrameInfo*
+- function:
+    name: SGGetNextFrameReference
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: frameInfo
+      type: seqGrabFrameInfo*
+    - name: frameDuration
+      type: TimeValue*
+    - name: frameNumber
+      type: int32_t*
+- function:
+    name: SGGetTimeBase
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: tb
+      type: TimeBase*
+- function:
+    name: SGSortDeviceList
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: list
+      type: SGDeviceList
+- function:
+    name: SGAddMovieData
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: p
+      type: Ptr
+    - name: len
+      type: int32_t
+    - name: offset
+      type: int32_t*
+    - name: chRefCon
+      type: int32_t
+    - name: time
+      type: TimeValue
+    - name: writeType
+      type: INTEGER
+- function:
+    name: SGChangedSource
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+- function:
+    name: SGSetChannelUsage
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: usage
+      type: int32_t
+- function:
+    name: SGGetChannelUsage
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: usage
+      type: int32_t*
+- function:
+    name: SGSetChannelBounds
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bounds
+      type: const Rect*
+- function:
+    name: SGGetChannelBounds
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bounds
+      type: Rect*
+- function:
+    name: SGSetChannelVolume
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: volume
+      type: INTEGER
+- function:
+    name: SGGetChannelVolume
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: volume
+      type: INTEGER*
+- function:
+    name: SGGetChannelInfo
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: channelInfo
+      type: int32_t*
+- function:
+    name: SGSetChannelPlayFlags
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: playFlags
+      type: int32_t
+- function:
+    name: SGGetChannelPlayFlags
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: playFlags
+      type: int32_t*
+- function:
+    name: SGSetChannelMaxFrames
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: frameCount
+      type: int32_t
+- function:
+    name: SGGetChannelMaxFrames
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: frameCount
+      type: int32_t*
+- function:
+    name: SGSetChannelRefCon
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: refCon
+      type: int32_t
+- function:
+    name: SGSetChannelClip
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: theClip
+      type: RgnHandle
+- function:
+    name: SGGetChannelClip
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: theClip
+      type: RgnHandle*
+- function:
+    name: SGGetChannelSampleDescription
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: sampleDesc
+      type: Handle
+- function:
+    name: SGGetChannelDeviceList
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: selectionFlags
+      type: int32_t
+    - name: list
+      type: SGDeviceList*
+- function:
+    name: SGSetChannelDevice
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: name
+      type: StringPtr
+- function:
+    name: SGSetChannelMatrix
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: m
+      type: const MatrixRecord*
+- function:
+    name: SGGetChannelMatrix
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: m
+      type: MatrixRecord*
+- function:
+    name: SGGetChannelTimeScale
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: scale
+      type: TimeScale*
+- function:
+    name: SGInitChannel
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: owner
+      type: SeqGrabComponent
+- function:
+    name: SGWriteSamples
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: m
+      type: Movie
+    - name: theFile
+      type: AliasHandle
+- function:
+    name: SGGetDataRate
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bytesPerSecond
+      type: int32_t*
+- function:
+    name: SGAlignChannelRect
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: r
+      type: Rect*
+- function:
+    name: SGPanelCanRun
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+- function:
+    name: SGPanelInstall
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: d
+      type: DialogPtr
+    - name: itemOffset
+      type: INTEGER
+- function:
+    name: SGPanelEvent
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: d
+      type: DialogPtr
+    - name: itemOffset
+      type: INTEGER
+    - name: theEvent
+      type: EventRecord*
+    - name: itemHit
+      type: INTEGER*
+    - name: handled
+      type: Boolean*
+- function:
+    name: SGPanelItem
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: d
+      type: DialogPtr
+    - name: itemOffset
+      type: INTEGER
+    - name: itemNum
+      type: INTEGER
+- function:
+    name: SGPanelRemove
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: d
+      type: DialogPtr
+    - name: itemOffset
+      type: INTEGER
+- function:
+    name: SGPanelSetGrabber
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: sg
+      type: SeqGrabComponent
+- function:
+    name: SGPanelSetResFile
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: resRef
+      type: INTEGER
+- function:
+    name: SGPanelGetSettings
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: ud
+      type: UserData*
+    - name: flags
+      type: int32_t
+- function:
+    name: SGPanelSetSettings
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: c
+      type: SGChannel
+    - name: ud
+      type: UserData
+    - name: flags
+      type: int32_t
+- function:
+    name: SGPanelValidateInput
+    return: ComponentResult
+    args:
+    - name: s
+      type: SeqGrabComponent
+    - name: ok
+      type: Boolean*
+- struct:
+    name: SGCompressInfo
+    members:
+    - name: buffer
+      type: Ptr
+    - name: bufferSize
+      type: uint32_t
+    - name: similarity
+      type: uint8_t
+    - name: reserved
+      type: uint8_t
+- funptr:
+    name: GrabProcPtr
+    return: ComponentResult
+    args:
+    - name: null
+      type: SGChannel
+    - name: null
+      type: INTEGER
+    - name: null
+      type: int32_t
+- typedef:
+    name: GrabProc
+    type: GrabProcPtr
+- funptr:
+    name: GrabCompleteProcPtr
+    return: ComponentResult
+    args:
+    - name: null
+      type: SGChannel
+    - name: null
+      type: INTEGER
+    - name: null
+      type: Boolean*
+    - name: null
+      type: int32_t
+- typedef:
+    name: GrabCompleteProc
+    type: GrabCompleteProcPtr
+- funptr:
+    name: DisplayProcPtr
+    return: ComponentResult
+    args:
+    - name: null
+      type: SGChannel
+    - name: null
+      type: INTEGER
+    - name: null
+      type: MatrixRecord*
+    - name: null
+      type: RgnHandle
+    - name: null
+      type: int32_t
+- typedef:
+    name: DisplayProc
+    type: DisplayProcPtr
+- funptr:
+    name: CompressProcPtr
+    return: ComponentResult
+    args:
+    - name: null
+      type: SGChannel
+    - name: null
+      type: INTEGER
+    - name: null
+      type: int32_t
+- typedef:
+    name: CompressProc
+    type: CompressProcPtr
+- funptr:
+    name: CompressCompleteProcPtr
+    return: ComponentResult
+    args:
+    - name: null
+      type: SGChannel
+    - name: null
+      type: INTEGER
+    - name: null
+      type: Boolean*
+    - name: null
+      type: SGCompressInfo*
+    - name: null
+      type: int32_t
+- typedef:
+    name: CompressCompleteProc
+    type: CompressCompleteProcPtr
+- funptr:
+    name: AddFrameProcPtr
+    return: ComponentResult
+    args:
+    - name: null
+      type: SGChannel
+    - name: null
+      type: INTEGER
+    - name: null
+      type: TimeValue
+    - name: null
+      type: TimeScale
+    - name: null
+      type: const SGCompressInfo*
+    - name: null
+      type: int32_t
+- typedef:
+    name: AddFrameProc
+    type: AddFrameProcPtr
+- funptr:
+    name: TransferFrameProcPtr
+    return: ComponentResult
+    args:
+    - name: null
+      type: SGChannel
+    - name: null
+      type: INTEGER
+    - name: null
+      type: MatrixRecord*
+    - name: null
+      type: RgnHandle
+    - name: null
+      type: int32_t
+- typedef:
+    name: TransferFrameProc
+    type: TransferFrameProcPtr
+- funptr:
+    name: GrabCompressCompleteProcPtr
+    return: ComponentResult
+    args:
+    - name: null
+      type: SGChannel
+    - name: null
+      type: Boolean*
+    - name: null
+      type: SGCompressInfo*
+    - name: null
+      type: TimeRecord*
+    - name: null
+      type: int32_t
+- typedef:
+    name: GrabCompressCompleteProc
+    type: GrabCompressCompleteProcPtr
+- funptr:
+    name: DisplayCompressProcPtr
+    return: ComponentResult
+    args:
+    - name: null
+      type: SGChannel
+    - name: null
+      type: Ptr
+    - name: null
+      type: ImageDescriptionHandle
+    - name: null
+      type: MatrixRecord*
+    - name: null
+      type: RgnHandle
+    - name: null
+      type: int32_t
+- typedef:
+    name: DisplayCompressProc
+    type: DisplayCompressProcPtr
+- struct:
+    name: VideoBottles
+    members:
+    - name: procCount
+      type: INTEGER
+    - name: grabProc
+      type: GrabProc
+    - name: grabCompleteProc
+      type: GrabCompleteProc
+    - name: displayProc
+      type: DisplayProc
+    - name: compressProc
+      type: CompressProc
+    - name: compressCompleteProc
+      type: CompressCompleteProc
+    - name: addFrameProc
+      type: AddFrameProc
+    - name: transferFrameProc
+      type: TransferFrameProc
+    - name: grabCompressCompleteProc
+      type: GrabCompressCompleteProc
+    - name: displayCompressProc
+      type: DisplayCompressProc
+- function:
+    name: SGGetSrcVideoBounds
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: r
+      type: Rect*
+- function:
+    name: SGSetVideoRect
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: r
+      type: Rect*
+- function:
+    name: SGGetVideoRect
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: r
+      type: Rect*
+- function:
+    name: SGGetVideoCompressorType
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: compressorType
+      type: OSType*
+- function:
+    name: SGSetVideoCompressorType
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: compressorType
+      type: OSType
+- function:
+    name: SGSetVideoCompressor
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: depth
+      type: INTEGER
+    - name: compressor
+      type: CompressorComponent
+    - name: spatialQuality
+      type: CodecQ
+    - name: temporalQuality
+      type: CodecQ
+    - name: keyFrameRate
+      type: int32_t
+- function:
+    name: SGGetVideoCompressor
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: depth
+      type: INTEGER*
+    - name: compressor
+      type: CompressorComponent*
+    - name: spatialQuality
+      type: CodecQ*
+    - name: temporalQuality
+      type: CodecQ*
+    - name: keyFrameRate
+      type: int32_t*
+- function:
+    name: SGGetVideoDigitizerComponent
+    return: ComponentInstance
+    args:
+    - name: c
+      type: SGChannel
+- function:
+    name: SGSetVideoDigitizerComponent
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: vdig
+      type: ComponentInstance
+- function:
+    name: SGVideoDigitizerChanged
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+- function:
+    name: SGSetVideoBottlenecks
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: vb
+      type: VideoBottles*
+- function:
+    name: SGGetVideoBottlenecks
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: vb
+      type: VideoBottles*
+- function:
+    name: SGGrabFrame
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bufferNum
+      type: INTEGER
+- function:
+    name: SGGrabFrameComplete
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bufferNum
+      type: INTEGER
+    - name: done
+      type: Boolean*
+- function:
+    name: SGDisplayFrame
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bufferNum
+      type: INTEGER
+    - name: mp
+      type: MatrixRecord*
+    - name: clipRgn
+      type: RgnHandle
+- function:
+    name: SGCompressFrame
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bufferNum
+      type: INTEGER
+- function:
+    name: SGCompressFrameComplete
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bufferNum
+      type: INTEGER
+    - name: done
+      type: Boolean*
+    - name: ci
+      type: SGCompressInfo*
+- function:
+    name: SGAddFrame
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bufferNum
+      type: INTEGER
+    - name: atTime
+      type: TimeValue
+    - name: scale
+      type: TimeScale
+    - name: ci
+      type: const SGCompressInfo*
+- function:
+    name: SGTransferFrameForCompress
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bufferNum
+      type: INTEGER
+    - name: mp
+      type: MatrixRecord*
+    - name: clipRgn
+      type: RgnHandle
+- function:
+    name: SGSetCompressBuffer
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: depth
+      type: INTEGER
+    - name: compressSize
+      type: const Rect*
+- function:
+    name: SGGetCompressBuffer
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: depth
+      type: INTEGER*
+    - name: compressSize
+      type: Rect*
+- function:
+    name: SGGetBufferInfo
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: bufferNum
+      type: INTEGER
+    - name: bufferPM
+      type: PixMapHandle*
+    - name: bufferRect
+      type: Rect*
+    - name: compressBuffer
+      type: GWorldPtr*
+    - name: compressBufferRect
+      type: Rect*
+- function:
+    name: SGSetUseScreenBuffer
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: useScreenBuffer
+      type: Boolean
+- function:
+    name: SGGetUseScreenBuffer
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: useScreenBuffer
+      type: Boolean*
+- function:
+    name: SGGrabCompressComplete
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: done
+      type: Boolean*
+    - name: ci
+      type: SGCompressInfo*
+    - name: tr
+      type: TimeRecord*
+- function:
+    name: SGDisplayCompress
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: dataPtr
+      type: Ptr
+    - name: desc
+      type: ImageDescriptionHandle
+    - name: mp
+      type: MatrixRecord*
+    - name: clipRgn
+      type: RgnHandle
+- function:
+    name: SGSetFrameRate
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: frameRate
+      type: Fixed
+- function:
+    name: SGGetFrameRate
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: frameRate
+      type: Fixed*
+- function:
+    name: SGSetSoundInputDriver
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: driverName
+      type: const uint8_t*
+- function:
+    name: SGGetSoundInputDriver
+    return: int32_t
+    args:
+    - name: c
+      type: SGChannel
+- function:
+    name: SGSoundInputDriverChanged
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+- function:
+    name: SGSetSoundRecordChunkSize
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: seconds
+      type: int32_t
+- function:
+    name: SGGetSoundRecordChunkSize
+    return: int32_t
+    args:
+    - name: c
+      type: SGChannel
+- function:
+    name: SGSetSoundInputRate
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: rate
+      type: Fixed
+- function:
+    name: SGGetSoundInputRate
+    return: Fixed
+    args:
+    - name: c
+      type: SGChannel
+- function:
+    name: SGSetSoundInputParameters
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: sampleSize
+      type: INTEGER
+    - name: numChannels
+      type: INTEGER
+    - name: compressionType
+      type: OSType
+- function:
+    name: SGGetSoundInputParameters
+    return: ComponentResult
+    args:
+    - name: c
+      type: SGChannel
+    - name: sampleSize
+      type: INTEGER*
+    - name: numChannels
+      type: INTEGER*
+    - name: compressionType
+      type: OSType*
+- enum:
+    values:
+    - name: kSGInitializeSelect
+      value: 1
+    - name: kSGSetDataOutputSelect
+      value: 2
+    - name: kSGGetDataOutputSelect
+      value: 3
+    - name: kSGSetGWorldSelect
+      value: 4
+    - name: kSGGetGWorldSelect
+      value: 5
+    - name: kSGNewChannelSelect
+      value: 6
+    - name: kSGDisposeChannelSelect
+      value: 7
+    - name: kSGStartPreviewSelect
+      value: 16
+    - name: kSGStartRecordSelect
+      value: 17
+    - name: kSGIdleSelect
+      value: 18
+    - name: kSGStopSelect
+      value: 19
+    - name: kSGPauseSelect
+      value: 20
+    - name: kSGPrepareSelect
+      value: 21
+    - name: kSGReleaseSelect
+      value: 22
+    - name: kSGGetMovieSelect
+      value: 23
+    - name: kSGSetMaximumRecordTimeSelect
+      value: 24
+    - name: kSGGetMaximumRecordTimeSelect
+      value: 25
+    - name: kSGGetStorageSpaceRemainingSelect
+      value: 26
+    - name: kSGGetTimeRemainingSelect
+      value: 27
+    - name: kSGGrabPictSelect
+      value: 28
+    - name: kSGGetLastMovieResIDSelect
+      value: 29
+    - name: kSGSetFlagsSelect
+      value: 30
+    - name: kSGGetFlagsSelect
+      value: 31
+    - name: kSGSetDataProcSelect
+      value: 32
+    - name: kSGNewChannelFromComponentSelect
+      value: 33
+    - name: kSGDisposeDeviceListSelect
+      value: 34
+    - name: kSGAppendDeviceListToMenuSelect
+      value: 35
+    - name: kSGSetSettingsSelect
+      value: 36
+    - name: kSGGetSettingsSelect
+      value: 37
+    - name: kSGGetIndChannelSelect
+      value: 38
+    - name: kSGUpdateSelect
+      value: 39
+    - name: kSGGetPauseSelect
+      value: 40
+    - name: kSGSettingsDialogSelect
+      value: 41
+    - name: kSGGetAlignmentProcSelect
+      value: 42
+    - name: kSGSetChannelSettingsSelect
+      value: 43
+    - name: kSGGetChannelSettingsSelect
+      value: 44
+    - name: kSGWriteMovieDataSelect
+      value: 256
+    - name: kSGAddFrameReferenceSelect
+      value: 257
+    - name: kSGGetNextFrameReferenceSelect
+      value: 258
+    - name: kSGGetTimeBaseSelect
+      value: 259
+    - name: kSGSortDeviceListSelect
+      value: 260
+    - name: kSGAddMovieDataSelect
+      value: 261
+    - name: kSGChangedSourceSelect
+      value: 262
+    - name: kSGCSetChannelUsageSelect
+      value: 128
+    - name: kSGCGetChannelUsageSelect
+      value: 129
+    - name: kSGCSetChannelBoundsSelect
+      value: 130
+    - name: kSGCGetChannelBoundsSelect
+      value: 131
+    - name: kSGCSetChannelVolumeSelect
+      value: 132
+    - name: kSGCGetChannelVolumeSelect
+      value: 133
+    - name: kSGCGetChannelInfoSelect
+      value: 134
+    - name: kSGCSetChannelPlayFlagsSelect
+      value: 135
+    - name: kSGCGetChannelPlayFlagsSelect
+      value: 136
+    - name: kSGCSetChannelMaxFramesSelect
+      value: 137
+    - name: kSGCGetChannelMaxFramesSelect
+      value: 138
+    - name: kSGCSetChannelRefConSelect
+      value: 139
+    - name: kSGCSetChannelClipSelect
+      value: 140
+    - name: kSGCGetChannelClipSelect
+      value: 141
+    - name: kSGCGetChannelSampleDescriptionSelect
+      value: 142
+    - name: kSGCGetChannelDeviceListSelect
+      value: 143
+    - name: kSGCSetChannelDeviceSelect
+      value: 144
+    - name: kSGCSetChannelMatrixSelect
+      value: 145
+    - name: kSGCGetChannelMatrixSelect
+      value: 146
+    - name: kSGCGetChannelTimeScaleSelect
+      value: 147
+    - name: kSGCInitChannelSelect
+      value: 384
+    - name: kSGCWriteSamplesSelect
+      value: 385
+    - name: kSGCGetDataRateSelect
+      value: 386
+    - name: kSGCAlignChannelRectSelect
+      value: 387
+    - name: kSGCPanelGetDitlSelect
+      value: 512
+    - name: kSGCPanelCanRunSelect
+      value: 514
+    - name: kSGCPanelInstallSelect
+      value: 515
+    - name: kSGCPanelEventSelect
+      value: 516
+    - name: kSGCPanelItemSelect
+      value: 517
+    - name: kSGCPanelRemoveSelect
+      value: 518
+    - name: kSGCPanelSetGrabberSelect
+      value: 519
+    - name: kSGCPanelSetResFileSelect
+      value: 520
+    - name: kSGCPanelGetSettingsSelect
+      value: 521
+    - name: kSGCPanelSetSettingsSelect
+      value: 522
+    - name: kSGCPanelValidateInputSelect
+      value: 523
+    - name: kSGCGetSrcVideoBoundsSelect
+      value: 256
+    - name: kSGCSetVideoRectSelect
+      value: 257
+    - name: kSGCGetVideoRectSelect
+      value: 258
+    - name: kSGCGetVideoCompressorTypeSelect
+      value: 259
+    - name: kSGCSetVideoCompressorTypeSelect
+      value: 260
+    - name: kSGCSetVideoCompressorSelect
+      value: 261
+    - name: kSGCGetVideoCompressorSelect
+      value: 262
+    - name: kSGCGetVideoDigitizerComponentSelect
+      value: 263
+    - name: kSGCSetVideoDigitizerComponentSelect
+      value: 264
+    - name: kSGCVideoDigitizerChangedSelect
+      value: 265
+    - name: kSGCSetVideoBottlenecksSelect
+      value: 266
+    - name: kSGCGetVideoBottlenecksSelect
+      value: 267
+    - name: kSGCGrabFrameSelect
+      value: 268
+    - name: kSGCGrabFrameCompleteSelect
+      value: 269
+    - name: kSGCDisplayFrameSelect
+      value: 270
+    - name: kSGCCompressFrameSelect
+      value: 271
+    - name: kSGCCompressFrameCompleteSelect
+      value: 272
+    - name: kSGCAddFrameSelect
+      value: 273
+    - name: kSGCTransferFrameForCompressSelect
+      value: 274
+    - name: kSGCSetCompressBufferSelect
+      value: 275
+    - name: kSGCGetCompressBufferSelect
+      value: 276
+    - name: kSGCGetBufferInfoSelect
+      value: 277
+    - name: kSGCSetUseScreenBufferSelect
+      value: 278
+    - name: kSGCGetUseScreenBufferSelect
+      value: 279
+    - name: kSGCGrabCompressCompleteSelect
+      value: 280
+    - name: kSGCDisplayCompressSelect
+      value: 281
+    - name: kSGCSetFrameRateSelect
+      value: 282
+    - name: kSGCGetFrameRateSelect
+      value: 283
+    - name: kSGCSetSoundInputDriverSelect
+      value: 256
+    - name: kSGCGetSoundInputDriverSelect
+      value: 257
+    - name: kSGCSoundInputDriverChangedSelect
+      value: 258
+    - name: kSGCSetSoundRecordChunkSizeSelect
+      value: 259
+    - name: kSGCGetSoundRecordChunkSizeSelect
+      value: 260
+    - name: kSGCSetSoundInputRateSelect
+      value: 261
+    - name: kSGCGetSoundInputRateSelect
+      value: 262
+    - name: kSGCSetSoundInputParametersSelect
+      value: 263
+    - name: kSGCGetSoundInputParametersSelect
+      value: 264
+- typedef:
+    name: VideoDigitizerComponent
+    type: ComponentInstance
+- typedef:
+    name: VideoDigitizerError
+    type: ComponentResult
+- struct:
+    name: DigitizerInfo
+    members:
+    - name: vdigType
+      type: INTEGER
+    - name: inputCapabilityFlags
+      type: int32_t
+    - name: outputCapabilityFlags
+      type: int32_t
+    - name: inputCurrentFlags
+      type: int32_t
+    - name: outputCurrentFlags
+      type: int32_t
+    - name: slot
+      type: INTEGER
+    - name: gdh
+      type: GDHandle
+    - name: maskgdh
+      type: GDHandle
+    - name: minDestHeight
+      type: INTEGER
+    - name: minDestWidth
+      type: INTEGER
+    - name: maxDestHeight
+      type: INTEGER
+    - name: maxDestWidth
+      type: INTEGER
+    - name: blendLevels
+      type: INTEGER
+    - name: reserved
+      type: int32_t
+- struct:
+    name: VdigBufferRec
+    members:
+    - name: dest
+      type: PixMapHandle
+    - name: location
+      type: Point
+    - name: reserved
+      type: int32_t
+- struct:
+    name: VdigBufferRecList
+    members:
+    - name: count
+      type: INTEGER
+    - name: matrix
+      type: MatrixRecordPtr
+    - name: mask
+      type: RgnHandle
+    - name: list
+      type: VdigBufferRec[1]
+- typedef:
+    name: VdigBufferRecListPtr
+    type: VdigBufferRecList*
+- typedef:
+    name: VdigBufferRecListHandle
+    type: VdigBufferRecList**
+- funptr:
+    name: VdigIntProcPtr
+    return: void
+    args:
+    - name: null
+      type: int32_t
+    - name: null
+      type: int32_t
+- typedef:
+    name: VdigIntProc
+    type: VdigIntProcPtr
+- struct:
+    name: VDCompressionList
+    members:
+    - name: codec
+      type: CodecComponent
+    - name: cType
+      type: CodecType
+    - name: typeName
+      type: Str63
+    - name: name
+      type: Str63
+    - name: formatFlags
+      type: int32_t
+    - name: compressFlags
+      type: int32_t
+    - name: reserved
+      type: int32_t
+- typedef:
+    name: VDCompressionListPtr
+    type: struct VDCompressionList*
+- typedef:
+    name: VDCompressionListHandle
+    type: struct VDCompressionList**
+- enum:
+    values:
+    - name: dmaDepth1
+      value: 1
+    - name: dmaDepth2
+      value: 2
+    - name: dmaDepth4
+      value: 4
+    - name: dmaDepth8
+      value: 8
+    - name: dmaDepth16
+      value: 16
+    - name: dmaDepth32
+      value: 32
+    - name: dmaDepth2Gray
+      value: 64
+    - name: dmaDepth4Gray
+      value: 128
+    - name: dmaDepth8Gray
+      value: 256
+- function:
+    name: VDGetMaxSrcRect
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: inputStd
+      type: INTEGER
+    - name: maxSrcRect
+      type: Rect*
+- function:
+    name: VDGetActiveSrcRect
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: inputStd
+      type: INTEGER
+    - name: activeSrcRect
+      type: Rect*
+- function:
+    name: VDSetDigitizerRect
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: digitizerRect
+      type: Rect*
+- function:
+    name: VDGetDigitizerRect
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: digitizerRect
+      type: Rect*
+- function:
+    name: VDGetVBlankRect
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: inputStd
+      type: INTEGER
+    - name: vBlankRect
+      type: Rect*
+- function:
+    name: VDGetMaskPixMap
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: maskPixMap
+      type: PixMapHandle
+- function:
+    name: VDGetPlayThruDestination
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: dest
+      type: PixMapHandle*
+    - name: destRect
+      type: Rect*
+    - name: m
+      type: MatrixRecord*
+    - name: mask
+      type: RgnHandle*
+- function:
+    name: VDUseThisCLUT
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: colorTableHandle
+      type: CTabHandle
+- function:
+    name: VDSetInputGammaValue
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: channel1
+      type: Fixed
+    - name: channel2
+      type: Fixed
+    - name: channel3
+      type: Fixed
+- function:
+    name: VDGetInputGammaValue
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: channel1
+      type: Fixed*
+    - name: channel2
+      type: Fixed*
+    - name: channel3
+      type: Fixed*
+- function:
+    name: VDSetBrightness
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: brightness
+      type: uint16_t*
+- function:
+    name: VDGetBrightness
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: brightness
+      type: uint16_t*
+- function:
+    name: VDSetContrast
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: contrast
+      type: uint16_t*
+- function:
+    name: VDSetHue
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: hue
+      type: uint16_t*
+- function:
+    name: VDSetSharpness
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: sharpness
+      type: uint16_t*
+- function:
+    name: VDSetSaturation
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: saturation
+      type: uint16_t*
+- function:
+    name: VDGetContrast
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: contrast
+      type: uint16_t*
+- function:
+    name: VDGetHue
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: hue
+      type: uint16_t*
+- function:
+    name: VDGetSharpness
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: sharpness
+      type: uint16_t*
+- function:
+    name: VDGetSaturation
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: saturation
+      type: uint16_t*
+- function:
+    name: VDGrabOneFrame
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+- function:
+    name: VDGetMaxAuxBuffer
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: pm
+      type: PixMapHandle*
+    - name: r
+      type: Rect*
+- function:
+    name: VDGetDigitizerInfo
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: info
+      type: DigitizerInfo*
+- function:
+    name: VDGetCurrentFlags
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: inputCurrentFlag
+      type: int32_t*
+    - name: outputCurrentFlag
+      type: int32_t*
+- function:
+    name: VDSetKeyColor
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: index
+      type: int32_t
+- function:
+    name: VDGetKeyColor
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: index
+      type: int32_t*
+- function:
+    name: VDAddKeyColor
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: index
+      type: int32_t*
+- function:
+    name: VDGetNextKeyColor
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: index
+      type: int32_t
+- function:
+    name: VDSetKeyColorRange
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: minRGB
+      type: RGBColor*
+    - name: maxRGB
+      type: RGBColor*
+- function:
+    name: VDGetKeyColorRange
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: minRGB
+      type: RGBColor*
+    - name: maxRGB
+      type: RGBColor*
+- function:
+    name: VDSetDigitizerUserInterrupt
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: flags
+      type: int32_t
+    - name: userInterruptProc
+      type: VdigIntProc
+    - name: refcon
+      type: int32_t
+- function:
+    name: VDSetInputColorSpaceMode
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: colorSpaceMode
+      type: INTEGER
+- function:
+    name: VDGetInputColorSpaceMode
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: colorSpaceMode
+      type: INTEGER*
+- function:
+    name: VDSetClipState
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: clipEnable
+      type: INTEGER
+- function:
+    name: VDGetClipState
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: clipEnable
+      type: INTEGER*
+- function:
+    name: VDSetClipRgn
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: clipRegion
+      type: RgnHandle
+- function:
+    name: VDClearClipRgn
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: clipRegion
+      type: RgnHandle
+- function:
+    name: VDGetCLUTInUse
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: colorTableHandle
+      type: CTabHandle*
+- function:
+    name: VDSetPLLFilterType
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: pllType
+      type: INTEGER
+- function:
+    name: VDGetPLLFilterType
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: pllType
+      type: INTEGER*
+- function:
+    name: VDGetMaskandValue
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: blendLevel
+      type: uint16_t
+    - name: mask
+      type: int32_t*
+    - name: value
+      type: int32_t*
+- function:
+    name: VDSetMasterBlendLevel
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: blendLevel
+      type: uint16_t*
+- function:
+    name: VDSetPlayThruDestination
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: dest
+      type: PixMapHandle
+    - name: destRect
+      type: Rect*
+    - name: m
+      type: MatrixRecord*
+    - name: mask
+      type: RgnHandle
+- function:
+    name: VDSetPlayThruOnOff
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: state
+      type: INTEGER
+- function:
+    name: VDSetFieldPreference
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: fieldFlag
+      type: INTEGER
+- function:
+    name: VDGetFieldPreference
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: fieldFlag
+      type: INTEGER*
+- function:
+    name: VDPreflightDestination
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: digitizerRect
+      type: Rect*
+    - name: dest
+      type: PixMap**
+    - name: destRect
+      type: Rect*
+    - name: m
+      type: MatrixRecord*
+- function:
+    name: VDPreflightGlobalRect
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: theWindow
+      type: GrafPtr
+    - name: globalRect
+      type: Rect*
+- function:
+    name: VDSetPlayThruGlobalRect
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: theWindow
+      type: GrafPtr
+    - name: globalRect
+      type: Rect*
+- function:
+    name: VDSetInputGammaRecord
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: inputGammaPtr
+      type: VDGamRecPtr
+- function:
+    name: VDGetInputGammaRecord
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: inputGammaPtr
+      type: VDGamRecPtr*
+- function:
+    name: VDSetBlackLevelValue
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: blackLevel
+      type: uint16_t*
+- function:
+    name: VDGetBlackLevelValue
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: blackLevel
+      type: uint16_t*
+- function:
+    name: VDSetWhiteLevelValue
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: whiteLevel
+      type: uint16_t*
+- function:
+    name: VDGetWhiteLevelValue
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: whiteLevel
+      type: uint16_t*
+- function:
+    name: VDGetVideoDefaults
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: blackLevel
+      type: uint16_t*
+    - name: whiteLevel
+      type: uint16_t*
+    - name: brightness
+      type: uint16_t*
+    - name: hue
+      type: uint16_t*
+    - name: saturation
+      type: uint16_t*
+    - name: contrast
+      type: uint16_t*
+    - name: sharpness
+      type: uint16_t*
+- function:
+    name: VDGetNumberOfInputs
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: inputs
+      type: INTEGER*
+- function:
+    name: VDGetInputFormat
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: input
+      type: INTEGER
+    - name: format
+      type: INTEGER*
+- function:
+    name: VDSetInput
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: input
+      type: INTEGER
+- function:
+    name: VDGetInput
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: input
+      type: INTEGER*
+- function:
+    name: VDSetInputStandard
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: inputStandard
+      type: INTEGER
+- function:
+    name: VDSetupBuffers
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: bufferList
+      type: VdigBufferRecListHandle
+- function:
+    name: VDGrabOneFrameAsync
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: buffer
+      type: INTEGER
+- function:
+    name: VDDone
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: buffer
+      type: INTEGER
+- function:
+    name: VDSetCompression
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: compressType
+      type: OSType
+    - name: depth
+      type: INTEGER
+    - name: bounds
+      type: Rect*
+    - name: spatialQuality
+      type: CodecQ
+    - name: temporalQuality
+      type: CodecQ
+    - name: keyFrameRate
+      type: int32_t
+- function:
+    name: VDCompressOneFrameAsync
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+- function:
+    name: VDCompressDone
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: done
+      type: Boolean*
+    - name: theData
+      type: Ptr*
+    - name: dataSize
+      type: int32_t*
+    - name: similarity
+      type: uint8_t*
+    - name: t
+      type: TimeRecord*
+- function:
+    name: VDReleaseCompressBuffer
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: bufferAddr
+      type: Ptr
+- function:
+    name: VDGetImageDescription
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: desc
+      type: ImageDescriptionHandle
+- function:
+    name: VDResetCompressSequence
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+- function:
+    name: VDSetCompressionOnOff
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: state
+      type: Boolean
+- function:
+    name: VDGetCompressionTypes
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: h
+      type: VDCompressionListHandle
+- function:
+    name: VDSetTimeBase
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: t
+      type: TimeBase
+- function:
+    name: VDSetFrameRate
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: framesPerSecond
+      type: Fixed
+- function:
+    name: VDGetDataRate
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: milliSecPerFrame
+      type: int32_t*
+    - name: framesPerSecond
+      type: Fixed*
+    - name: bytesPerSecond
+      type: int32_t*
+- function:
+    name: VDGetSoundInputDriver
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: soundDriverName
+      type: uint8_t*
+- function:
+    name: VDGetDMADepths
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: depthArray
+      type: int32_t*
+    - name: preferredDepth
+      type: int32_t*
+- function:
+    name: VDGetPreferredTimeScale
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+    - name: preferred
+      type: TimeScale*
+- function:
+    name: VDReleaseAsyncBuffers
+    return: VideoDigitizerError
+    args:
+    - name: ci
+      type: VideoDigitizerComponent
+- enum:
+    values:
+    - name: kSelectVDGetMaxSrcRect
+      value: 1
+    - name: kSelectVDGetActiveSrcRect
+      value: 2
+    - name: kSelectVDSetDigitizerRect
+      value: 3
+    - name: kSelectVDGetDigitizerRect
+      value: 4
+    - name: kSelectVDGetVBlankRect
+      value: 5
+    - name: kSelectVDGetMaskPixMap
+      value: 6
+    - name: kSelectVDGetPlayThruDestination
+      value: 8
+    - name: kSelectVDUseThisCLUT
+      value: 9
+    - name: kSelectVDSetInputGammaValue
+      value: 10
+    - name: kSelectVDGetInputGammaValue
+      value: 11
+    - name: kSelectVDSetBrightness
+      value: 12
+    - name: kSelectVDGetBrightness
+      value: 13
+    - name: kSelectVDSetContrast
+      value: 14
+    - name: kSelectVDSetHue
+      value: 15
+    - name: kSelectVDSetSharpness
+      value: 16
+    - name: kSelectVDSetSaturation
+      value: 17
+    - name: kSelectVDGetContrast
+      value: 18
+    - name: kSelectVDGetHue
+      value: 19
+    - name: kSelectVDGetSharpness
+      value: 20
+    - name: kSelectVDGetSaturation
+      value: 21
+    - name: kSelectVDGrabOneFrame
+      value: 22
+    - name: kSelectVDGetMaxAuxBuffer
+      value: 23
+    - name: kSelectVDGetDigitizerInfo
+      value: 25
+    - name: kSelectVDGetCurrentFlags
+      value: 26
+    - name: kSelectVDSetKeyColor
+      value: 27
+    - name: kSelectVDGetKeyColor
+      value: 28
+    - name: kSelectVDAddKeyColor
+      value: 29
+    - name: kSelectVDGetNextKeyColor
+      value: 30
+    - name: kSelectVDSetKeyColorRange
+      value: 31
+    - name: kSelectVDGetKeyColorRange
+      value: 32
+    - name: kSelectVDSetDigitizerUserInterrupt
+      value: 33
+    - name: kSelectVDSetInputColorSpaceMode
+      value: 34
+    - name: kSelectVDGetInputColorSpaceMode
+      value: 35
+    - name: kSelectVDSetClipState
+      value: 36
+    - name: kSelectVDGetClipState
+      value: 37
+    - name: kSelectVDSetClipRgn
+      value: 38
+    - name: kSelectVDClearClipRgn
+      value: 39
+    - name: kSelectVDGetCLUTInUse
+      value: 40
+    - name: kSelectVDSetPLLFilterType
+      value: 41
+    - name: kSelectVDGetPLLFilterType
+      value: 42
+    - name: kSelectVDGetMaskandValue
+      value: 43
+    - name: kSelectVDSetMasterBlendLevel
+      value: 44
+    - name: kSelectVDSetPlayThruDestination
+      value: 45
+    - name: kSelectVDSetPlayThruOnOff
+      value: 46
+    - name: kSelectVDSetFieldPreference
+      value: 47
+    - name: kSelectVDGetFieldPreference
+      value: 48
+    - name: kSelectVDPreflightDestination
+      value: 50
+    - name: kSelectVDPreflightGlobalRect
+      value: 51
+    - name: kSelectVDSetPlayThruGlobalRect
+      value: 52
+    - name: kSelectVDSetInputGammaRecord
+      value: 53
+    - name: kSelectVDGetInputGammaRecord
+      value: 54
+    - name: kSelectVDSetBlackLevelValue
+      value: 55
+    - name: kSelectVDGetBlackLevelValue
+      value: 56
+    - name: kSelectVDSetWhiteLevelValue
+      value: 57
+    - name: kSelectVDGetWhiteLevelValue
+      value: 58
+    - name: kSelectVDGetVideoDefaults
+      value: 59
+    - name: kSelectVDGetNumberOfInputs
+      value: 60
+    - name: kSelectVDGetInputFormat
+      value: 61
+    - name: kSelectVDSetInput
+      value: 62
+    - name: kSelectVDGetInput
+      value: 63
+    - name: kSelectVDSetInputStandard
+      value: 64
+    - name: kSelectVDSetupBuffers
+      value: 65
+    - name: kSelectVDGrabOneFrameAsync
+      value: 66
+    - name: kSelectVDDone
+      value: 67
+    - name: kSelectVDSetCompression
+      value: 68
+    - name: kSelectVDCompressOneFrameAsync
+      value: 69
+    - name: kSelectVDCompressDone
+      value: 70
+    - name: kSelectVDReleaseCompressBuffer
+      value: 71
+    - name: kSelectVDGetImageDescription
+      value: 72
+    - name: kSelectVDResetCompressSequence
+      value: 73
+    - name: kSelectVDSetCompressionOnOff
+      value: 74
+    - name: kSelectVDGetCompressionTypes
+      value: 75
+    - name: kSelectVDSetTimeBase
+      value: 76
+    - name: kSelectVDSetFrameRate
+      value: 77
+    - name: kSelectVDGetDataRate
+      value: 78
+    - name: kSelectVDGetSoundInputDriver
+      value: 79
+    - name: kSelectVDGetDMADepths
+      value: 80
+    - name: kSelectVDGetPreferredTimeScale
+      value: 81
+    - name: kSelectVDReleaseAsyncBuffers
+      value: 82
+- funptr:
+    name: SCModalFilterProcPtr
+    return: Boolean
+    args:
+    - name: null
+      type: DialogPtr
+    - name: null
+      type: EventRecord*
+    - name: null
+      type: INTEGER*
+    - name: null
+      type: int32_t
+- funptr:
+    name: SCModalHookProcPtr
+    return: INTEGER
+    args:
+    - name: null
+      type: DialogPtr
+    - name: null
+      type: INTEGER
+    - name: null
+      type: void*
+    - name: null
+      type: int32_t
+- struct:
+    name: SCSpatialSettings
+    members:
+    - name: codecType
+      type: CodecType
+    - name: codec
+      type: CodecComponent
+    - name: depth
+      type: INTEGER
+    - name: spatialQuality
+      type: CodecQ
+- struct:
+    name: SCTemporalSettings
+    members:
+    - name: temporalQuality
+      type: CodecQ
+    - name: frameRate
+      type: Fixed
+    - name: keyFrameRate
+      type: int32_t
+- struct:
+    name: SCDataRateSettings
+    members:
+    - name: dataRate
+      type: int32_t
+    - name: frameDuration
+      type: int32_t
+    - name: minSpatialQuality
+      type: CodecQ
+    - name: minTemporalQuality
+      type: CodecQ
+- struct:
+    name: SCExtendedProcs
+    members:
+    - name: filterProc
+      type: SCModalFilterProcPtr
+    - name: hookProc
+      type: SCModalHookProcPtr
+    - name: refcon
+      type: int32_t
+    - name: customName
+      type: Str31
+- function:
+    name: SCPositionRect
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: rp
+      type: Rect*
+    - name: where
+      type: Point*
+- function:
+    name: SCPositionDialog
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: id
+      type: INTEGER
+    - name: where
+      type: Point*
+- function:
+    name: SCSetTestImagePictHandle
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: testPict
+      type: PicHandle
+    - name: testRect
+      type: Rect*
+    - name: testFlags
+      type: INTEGER
+- function:
+    name: SCSetTestImagePictFile
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: testFileRef
+      type: INTEGER
+    - name: testRect
+      type: Rect*
+    - name: testFlags
+      type: INTEGER
+- function:
+    name: SCSetTestImagePixMap
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: testPixMap
+      type: PixMapHandle
+    - name: testRect
+      type: Rect*
+    - name: testFlags
+      type: INTEGER
+- function:
+    name: SCGetBestDeviceRect
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: r
+      type: Rect*
+- function:
+    name: SCRequestImageSettings
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+- function:
+    name: SCCompressImage
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: src
+      type: PixMapHandle
+    - name: srcRect
+      type: Rect*
+    - name: desc
+      type: ImageDescriptionHandle*
+    - name: data
+      type: Handle*
+- function:
+    name: SCCompressPicture
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: srcPicture
+      type: PicHandle
+    - name: dstPicture
+      type: PicHandle
+- function:
+    name: SCCompressPictureFile
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: srcRefNum
+      type: INTEGER
+    - name: dstRefNum
+      type: INTEGER
+- function:
+    name: SCRequestSequenceSettings
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+- function:
+    name: SCCompressSequenceBegin
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: src
+      type: PixMapHandle
+    - name: srcRect
+      type: Rect*
+    - name: desc
+      type: ImageDescriptionHandle*
+- function:
+    name: SCCompressSequenceFrame
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: src
+      type: PixMapHandle
+    - name: srcRect
+      type: Rect*
+    - name: data
+      type: Handle*
+    - name: dataSize
+      type: int32_t*
+    - name: notSyncFlag
+      type: INTEGER*
+- function:
+    name: SCCompressSequenceEnd
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+- function:
+    name: SCDefaultPictHandleSettings
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: srcPicture
+      type: PicHandle
+    - name: motion
+      type: INTEGER
+- function:
+    name: SCDefaultPictFileSettings
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: srcRef
+      type: INTEGER
+    - name: motion
+      type: INTEGER
+- function:
+    name: SCDefaultPixMapSettings
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: src
+      type: PixMapHandle
+    - name: motion
+      type: INTEGER
+- function:
+    name: SCGetInfo
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: type
+      type: OSType
+    - name: info
+      type: void*
+- function:
+    name: SCSetInfo
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: type
+      type: OSType
+    - name: info
+      type: void*
+- function:
+    name: SCNewGWorld
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: gwp
+      type: GWorldPtr*
+    - name: rp
+      type: Rect*
+    - name: flags
+      type: GWorldFlags
+- struct:
+    name: SCParams
+    members:
+    - name: flags
+      type: int32_t
+    - name: theCodecType
+      type: CodecType
+    - name: theCodec
+      type: CodecComponent
+    - name: spatialQuality
+      type: CodecQ
+    - name: temporalQuality
+      type: CodecQ
+    - name: depth
+      type: INTEGER
+    - name: frameRate
+      type: Fixed
+    - name: keyFrameRate
+      type: int32_t
+    - name: reserved1
+      type: int32_t
+    - name: reserved2
+      type: int32_t
+- typedef:
+    name: MovieImportComponent
+    type: ComponentInstance
+- typedef:
+    name: MovieExportComponent
+    type: ComponentInstance
+- enum:
+    values:
+    - name: canMovieImportHandles
+      value: 1
+    - name: canMovieImportFiles
+      value: 2
+    - name: hasMovieImportUserInterface
+      value: 4
+    - name: canMovieExportHandles
+      value: 8
+    - name: canMovieExportFiles
+      value: 16
+    - name: hasMovieExportUserInterface
+      value: 32
+    - name: dontAutoFileMovieImport
+      value: 64
+- enum:
+    values:
+    - name: kMovieImportHandleSelect
+      value: 1
+    - name: kMovieImportFileSelect
+      value: 2
+    - name: kMovieImportSetSampleDescriptionSelect
+      value: 4
+    - name: kMovieImportSetMediaFileSelect
+      value: 5
+    - name: kMovieImportSetDimensionsSelect
+      value: 6
+    - name: kMovieImportSetChunkSizeSelect
+      value: 7
+    - name: kMovieImportSetProgressProcSelect
+      value: 8
+    - name: kMovieImportSetAuxiliaryDataSelect
+      value: 9
+    - name: kMovieImportSetFromScrapSelect
+      value: 10
+    - name: kMovieImportDoUserDialogSelect
+      value: 11
+    - name: kMovieImportSetDurationSelect
+      value: 12
+    - name: kMovieExportToHandleSelect
+      value: 128
+    - name: kMovieExportToFileSelect
+      value: 129
+    - name: kMovieExportDoUserDialogSelect
+      value: 130
+    - name: kMovieExportGetAuxiliaryDataSelect
+      value: 131
+    - name: kMovieExportSetProgressProcSelect
+      value: 132
+- enum:
+    values:
+    - name: movieImportCreateTrack
+      value: 1
+    - name: movieImportInParallel
+      value: 2
+    - name: movieImportMustUseTrack
+      value: 4
+- enum:
+    values:
+    - name: movieImportResultUsedMultipleTracks
+      value: 8
+- function:
+    name: MovieImportHandle
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: dataH
+      type: Handle
+    - name: theMovie
+      type: Movie
+    - name: targetTrack
+      type: Track
+    - name: usedTrack
+      type: Track*
+    - name: atTime
+      type: TimeValue
+    - name: addedDuration
+      type: TimeValue*
+    - name: inFlags
+      type: int32_t
+    - name: outFlags
+      type: int32_t*
+- function:
+    name: MovieImportFile
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: theFile
+      type: const FSSpec*
+    - name: theMovie
+      type: Movie
+    - name: targetTrack
+      type: Track
+    - name: usedTrack
+      type: Track*
+    - name: atTime
+      type: TimeValue
+    - name: addedDuration
+      type: TimeValue*
+    - name: inFlags
+      type: int32_t
+    - name: outFlags
+      type: int32_t*
+- function:
+    name: MovieImportSetSampleDuration
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: duration
+      type: TimeValue
+    - name: scale
+      type: TimeScale
+- function:
+    name: MovieImportSetSampleDescription
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: desc
+      type: SampleDescriptionHandle
+    - name: mediaType
+      type: OSType
+- function:
+    name: MovieImportSetMediaFile
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: alias
+      type: AliasHandle
+- function:
+    name: MovieImportSetDimensions
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: width
+      type: Fixed
+    - name: height
+      type: Fixed
+- function:
+    name: MovieImportSetChunkSize
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: chunkSize
+      type: int32_t
+- function:
+    name: MovieImportSetProgressProc
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: proc
+      type: MovieProgressProcPtr
+    - name: refcon
+      type: int32_t
+- function:
+    name: MovieImportSetAuxiliaryData
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: data
+      type: Handle
+    - name: handleType
+      type: OSType
+- function:
+    name: MovieImportSetFromScrap
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: fromScrap
+      type: Boolean
+- function:
+    name: MovieImportDoUserDialog
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: theFile
+      type: const FSSpec*
+    - name: theData
+      type: Handle
+    - name: canceled
+      type: Boolean*
+- function:
+    name: MovieImportSetDuration
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieImportComponent
+    - name: duration
+      type: TimeValue
+- function:
+    name: MovieExportToHandle
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieExportComponent
+    - name: dataH
+      type: Handle
+    - name: theMovie
+      type: Movie
+    - name: onlyThisTrack
+      type: Track
+    - name: startTime
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+- function:
+    name: MovieExportToFile
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieExportComponent
+    - name: theFile
+      type: const FSSpec*
+    - name: theMovie
+      type: Movie
+    - name: onlyThisTrack
+      type: Track
+    - name: startTime
+      type: TimeValue
+    - name: duration
+      type: TimeValue
+- function:
+    name: MovieExportDoUserDialog
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieExportComponent
+    - name: theFile
+      type: const FSSpec*
+    - name: theData
+      type: Handle
+    - name: canceled
+      type: Boolean*
+- function:
+    name: MovieExportGetAuxiliaryData
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieExportComponent
+    - name: dataH
+      type: Handle
+    - name: handleType
+      type: OSType*
+- function:
+    name: MovieExportSetProgressProc
+    return: ComponentResult
+    args:
+    - name: ci
+      type: MovieExportComponent
+    - name: proc
+      type: MovieProgressProcPtr
+    - name: refcon
+      type: int32_t
+- typedef:
+    name: pnotComponent
+    type: ComponentInstance
+- enum:
+    values:
+    - name: pnotComponentWantsEvents
+      value: 1
+    - name: pnotComponentNeedsNoCache
+      value: 2
+- enum:
+    values:
+    - name: kPreviewShowDataSelector
+      value: 1
+    - name: kPreviewMakePreviewSelector
+      value: 2
+    - name: kPreviewMakePreviewReferenceSelector
+      value: 3
+    - name: kPreviewEventSelector
+      value: 4
+- function:
+    name: PreviewShowData
+    return: ComponentResult
+    args:
+    - name: p
+      type: pnotComponent
+    - name: dataType
+      type: OSType
+    - name: data
+      type: Handle
+    - name: inHere
+      type: const Rect*
+- function:
+    name: PreviewMakePreview
+    return: ComponentResult
+    args:
+    - name: p
+      type: pnotComponent
+    - name: previewType
+      type: OSType*
+    - name: previewResult
+      type: Handle*
+    - name: sourceFile
+      type: const FSSpec*
+    - name: progress
+      type: ProgressProcRecordPtr
+- function:
+    name: PreviewMakePreviewReference
+    return: ComponentResult
+    args:
+    - name: p
+      type: pnotComponent
+    - name: previewType
+      type: OSType*
+    - name: resID
+      type: INTEGER*
+    - name: sourceFile
+      type: const FSSpec*
+- function:
+    name: PreviewEvent
+    return: ComponentResult
+    args:
+    - name: p
+      type: pnotComponent
+    - name: e
+      type: EventRecord*
+    - name: handledEvent
+      type: Boolean*

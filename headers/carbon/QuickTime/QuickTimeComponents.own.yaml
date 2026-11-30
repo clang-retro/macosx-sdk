@@ -1,0 +1,14 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# The QuickTime Components definitions that the import does not give.
+# Written for clang-retro from Inside Macintosh: QuickTime Components.
+
+# The gamma table of a video digitizer (the Display Manager VDGammaRecord).
+- struct:
+    name: VDGammaRecord
+    members:
+    - name: csGTable
+      type: Ptr
+    size: 4
+- typedef:
+    name: VDGamRecPtr
+    type: VDGammaRecord*
