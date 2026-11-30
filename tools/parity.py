@@ -116,6 +116,10 @@ UMBRELLAS = {
               "hidsystem/event_status_driver.h", "IOCFSerialize.h", "IOCFUnserialize.h",
               "iokitmig.h", "i2c/IOI2CInterface.h"],
     "DirectoryService": ["DirectoryService.h"],
+    "Security": ["Security.h", "AuthSession.h", "AuthorizationPlugin.h", "SecAsn1Coder.h",
+                 "asn1Templates.h", "X509Templates.h", "certExtensionTemplates.h",
+                 "csrTemplates.h", "keyTemplates.h", "nameTemplates.h", "ocspTemplates.h",
+                 "osKeyTemplates.h"],
     "JavaVM": ["jni.h"],
 }
 

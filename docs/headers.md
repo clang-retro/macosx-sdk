@@ -63,6 +63,19 @@ The changes are these:
 A changed file starts with a notice that gives the change and its date.
 The Apple Public Source License tells us to do this.
 
+The headers of Libinfo are the `PUBLIC_HEADERS` of its subprojects:
+`netdb.h`, `aliasdb.h`, `bootparams.h`, `printerdb.h`, `ifaddrs.h`,
+`membership.h`, `ntsid.h`, `dns_sd.h`, the `rpc/` and `rpcsvc/`
+headers, `DNSServiceDiscovery/DNSServiceDiscovery.h` and the resolver
+compatibility headers. The NetInfo headers (`netinfo/ni.h`) and
+`netdb_async.h` are private headers of Libinfo-222.4.12, thus they are
+not in the SDK. Include `<rpc/rpc.h>` before `<rpcsvc/yp_prot.h>`.
+
+The patch `rpcsvc-yp_prot.h.patch` changes the `typedef` of `bool` in
+`rpcsvc/yp_prot.h`. The `typedef` is only for C without `<stdbool.h>`.
+Without the change, C++ and a C file that includes `<stdbool.h>` do
+not compile.
+
 ## Headers for 10.0 to 10.3
 
 All sysroots have the headers of 10.4. They declare some functions that
@@ -103,7 +116,14 @@ project installs in the public Headers folder of the framework (the
 copy phases of the Xcode project, `PUBLIC_HEADERS` of a ProjectBuilder
 project, or `INSTALL_MI_LIST` of xnu). For Security, they are
 `Security.h` of libsecurity_keychain, the headers that it includes,
-`AuthorizationPlugin.h`, `eisl.h` and `SecAsn1Coder.h`.
+`AuthorizationPlugin.h`, `AuthSession.h`, `eisl.h`, `SecAsn1Coder.h`
+and the ASN.1 template headers of libsecurity_asn1 (`asn1Templates.h`,
+`X509Templates.h`, `certExtensionTemplates.h`, `csrTemplates.h`,
+`keyTemplates.h`, `nameTemplates.h`, `ocspTemplates.h` and
+`osKeyTemplates.h`). `Security.h` does not include `AuthSession.h`,
+`SecAsn1Coder.h` and the template headers. Include them directly. The
+other headers of the Security projects (`SecCms*.h`, `SecManifest.h`,
+the `*Priv.h` headers) are private. They are not in the SDK.
 
 A patch in `headers/patches/frameworks/` changes one framework header:
 `AUTH_TYPE_FIX_` of `Security/SecKeychain.h` shifts an unsigned value.

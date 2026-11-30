@@ -144,7 +144,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QuickTime.framework | yes | 4457 | 2342 | 52% |
 | ScreenSaver.framework | no | 31 | 0 | 0% |
 | Scripting.framework | no | 2 | 0 | 0% |
-| Security.framework | yes | 1073 | 691 | 64% |
+| Security.framework | yes | 1073 | 856 | 79% |
 | SecurityFoundation.framework | no | 16 | 0 | 0% |
 | SecurityInterface.framework | no | 22 | 0 | 0% |
 | SyncServices.framework | no | 440 | 0 | 0% |
@@ -179,11 +179,11 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libsasl2 | yes | 60 | 44 | 73% |
 | libsqlite3 | yes | 469 | 94 | 20% |
 | libssl | yes | 326 | 195 | 59% |
-| libSystem | yes | 2753 | 2122 | 77% |
+| libSystem | yes | 2753 | 2174 | 78% |
 | libtcl8 | no | 795 | 0 | 0% |
 | libtidy | yes | 312 | 291 | 93% |
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 30094 | 53% |
+| **All** | | 55919 | 30311 | 54% |
 <!-- parity table end -->
