@@ -85,6 +85,8 @@ jobs:
         run: LLVM_SRC=$PWD/llvm BIN=$RUNNER_TEMP/tc/bin WORK=$RUNNER_TEMP/builtins sh dos-sdk/scripts/build-builtins-macosx.sh
       - name: Link the test programs
         run: SYSROOTS=$PWD/sysroots CLANG=$RUNNER_TEMP/tc/bin/clang sh tests/link-check.sh
+      - name: Compile the kernel extension test
+        run: SYSROOTS=$PWD/sysroots CLANG=$RUNNER_TEMP/tc/bin/clang sh tests/kext-check.sh
       # Write the parity table (tools/parity.py) to the summary of the run.
       - name: Measure parity with the 10.4u SDK
         run: CLANG=$RUNNER_TEMP/tc/bin/clang python3 tools/parity.py >> "$GITHUB_STEP_SUMMARY"

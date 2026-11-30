@@ -1,0 +1,11 @@
+--- a/Kernel.framework/Headers/net/kpi_interfacefilter.h
++++ b/Kernel.framework/Headers/net/kpi_interfacefilter.h
+@@ -192,3 +192,8 @@
+  */
+ void iflt_detach(interface_filter_t filter_ref);
+ 
++/*
++ * clang-retro macosx-sdk added this #endif on 2026-11-30. The file of
++ * xnu-792.25.20 does not close the #ifndef __KPI_INTERFACEFILTER__ block.
++ */
++#endif /* __KPI_INTERFACEFILTER__ */

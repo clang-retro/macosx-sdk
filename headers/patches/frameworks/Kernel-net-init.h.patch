@@ -1,0 +1,11 @@
+--- a/Kernel.framework/Headers/net/init.h
++++ b/Kernel.framework/Headers/net/init.h
+@@ -56,3 +56,8 @@
+ errno_t	net_init_add(net_init_func_ptr	init_func);
+ 
+ 
++/*
++ * clang-retro macosx-sdk added this #endif on 2026-11-30. The file of
++ * xnu-792.25.20 does not close the #ifndef _NET_INIT_H_ block.
++ */
++#endif /* _NET_INIT_H_ */

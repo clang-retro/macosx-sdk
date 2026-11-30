@@ -8,6 +8,16 @@ Intel. It does not run them. CI runs it on each change.
 
     SYSROOTS=sysroots tests/link-check.sh
 
+## Kernel extension test
+
+`tests/kext-check.sh` compiles the kernel extension of `tests/kext`
+against the Kernel.framework headers of the 10.4 sysroot, for PowerPC
+and Intel, and links its objects with `ld -r`. The extension has a C
+start routine, an `IOService` subclass and a file that includes the
+headers of the IOKit families. The script does not load the extension.
+
+    SYSROOTS=sysroots tests/kext-check.sh
+
 ## Tests in QEMU
 
 `tests/qemu-run.sh RELEASE IMAGE DIR` runs `DIR/run.sh` on Mac OS X for

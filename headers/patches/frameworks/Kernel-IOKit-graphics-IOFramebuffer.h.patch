@@ -1,0 +1,15 @@
+--- a/Kernel.framework/Headers/IOKit/graphics/IOFramebuffer.h
++++ b/Kernel.framework/Headers/IOKit/graphics/IOFramebuffer.h
+@@ -326,7 +326,11 @@
+     static void initialize();
+ 
+     virtual bool requestTerminate( IOService * provider, IOOptionBits options );
+-    virtual IOService * IOFramebuffer::probe( IOService * provider, SInt32 * score );
++    /*
++     * clang-retro macosx-sdk removed the extra qualification
++     * IOFramebuffer:: of this member on 2026-11-30. Clang does not accept it.
++     */
++    virtual IOService * probe( IOService * provider, SInt32 * score );
+     virtual bool start( IOService * provider );
+     virtual void stop( IOService * provider );
+     virtual void free();

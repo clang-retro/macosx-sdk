@@ -41,6 +41,7 @@ for MIG.
 |------|----------|
 | `headers/sources` | The Darwin projects and their tags. |
 | `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc`, `xnu`, `carboncore` or `carbonconfig`). |
+| `headers/kernel.manifest` | The Kernel.framework headers, in the same format as `headers/frameworks.manifest` (see [Kernel.framework](#kernelframework)). |
 | `headers/mig.list` | The Mach interface headers to make with MIG, the `.defs` file of each, and optional C preprocessor flags. A destination that starts with `../frameworks/` is a framework header. |
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
 | `headers/own-frameworks/` | Framework headers that we wrote. The script copies them into `frameworks/`. A header here replaces a Darwin header of the same name. |
@@ -55,6 +56,8 @@ The changes are these:
 - `xnu`: the kernel-only and private blocks are removed with
   `tools/unifdef.py`, as the xnu build does. The script removes only
   blocks with simple conditions, as the `unifdef` of Darwin did.
+- `xnukernel`, `xnuversion` and `ionetkernel`: the changes for the
+  Kernel.framework headers (see [Kernel.framework](#kernelframework)).
 - `carbonconfig`: in `TargetConditionals.h`, the values
   `@CONFIG_EMBEDDED@`, `@CONFIG_IPHONE@` and `@CONFIG_IPHONE_SIMULATOR@`
   become `0`, as the CarbonHeaders build does for Mac OS X. Without this
@@ -169,6 +172,107 @@ headers of these three frameworks from the published documentation
 
 The other headers of CarbonCore and OSServices are made from
 definition files. See [The Carbon headers](carbon.md).
+
+## Kernel.framework
+
+Kernel.framework has the headers for kernel extensions (kexts). It has
+no library, thus `build-sysroot.sh` makes its folder
+(`Versions/A/Headers` and the `Headers` link). The headers come from
+xnu-792.25.20, the kernel of Mac OS X 10.4.11. Thus only the 10.4
+sysroot has Kernel.framework. The kernel of 10.5 (xnu-1228) has other
+kernel programming interfaces, and its source is not in
+`headers/sources`.
+
+`headers/kernel.manifest` lists the headers. They come from these
+sources:
+
+- xnu: the files of `INSTALL_KF_MI_LIST` and `INSTALL_KF_MD_LIST`
+  (default: `EXPORT_MI_LIST` and `EXPORT_MD_LIST`) in each folder that
+  the `installhdrs` pass of xnu visits (`INSTINC_SUBDIRS` and the
+  `_PPC` and `_I386` lists). These are the `sys`, `net`, `netinet`,
+  `netinet6`, `netat`, `nfs`, `vfs`, `hfs`, `ufs`, `miscfs`, `mach`,
+  `mach_debug`, `kern`, `vm`, `ipc`, `device`, `default_pager`,
+  `UserNotification`, `IOKit`, `libkern`, `libkern/c++`, `libsa`,
+  `pexpert`, `architecture`, `mach-o`, `machine`, `ppc` and `i386`
+  headers, and `stdarg.h`, `stdbool.h`, `stdint.h` and `string.h`.
+  The change `xnukernel` removes the blocks of `MACH_KERNEL_PRIVATE`,
+  `BSD_KERNEL_PRIVATE` and the other private macros, `KERNEL_PRIVATE`
+  and `PRIVATE`, and keeps the blocks of `KERNEL`, as
+  `KINCFRAME_UNIFDEF` of `makedefs/MakeInc.def` does. The xnu build does
+  not install a file that has only comments after this change (for
+  example `kern/lock.h`), thus the manifest does not list these files.
+- `libkern/version.h` is made from `version.h.template`. The change
+  `xnuversion` puts in the version 8.11.1 of `config/MasterVersion`, as
+  `config/newvers.pl` does.
+- MIG makes the kernel MIG headers from the `.defs` files of xnu with
+  the defines of the xnu build (`-DKERNEL -DKERNEL_PRIVATE
+  -DXNU_KERNEL_PRIVATE -DPRIVATE`): the user headers `mach/clock.h`,
+  `mach/task.h`, `mach/vm_map.h`, `mach/upl.h` and the others of
+  `MIG_UUHDRS`, the server headers `mach/exc_server.h`,
+  `mach/notify_server.h` and the others of `MIG_USHDRS`, and
+  `default_pager/default_pager_object.h` (see `headers/mig.list`).
+- The IOKit families: the headers of the copy phases of each Xcode or
+  Project Builder project that go to `Kernel.framework/Headers`. These
+  are `IOKit/usb` (IOUSBFamily), `IOKit/storage` (IOStorageFamily,
+  IOCDStorageFamily and IODVDStorageFamily), `IOKit/scsi`
+  (IOSCSIArchitectureModelFamily), `IOKit/network` (IONetworkingFamily),
+  `IOKit/serial` (IOSerialFamily), `IOKit/graphics`, `IOKit/i2c` and
+  `IOKit/ndrvsupport` (IOGraphics), `IOKit/hid`, `IOKit/hidevent` and
+  `IOKit/hidsystem` (IOHIDFamily), `IOKit/audio` (IOAudioFamily) and
+  `IOKit/firewire` (IOFireWireFamily). The IONetworkingFamily build
+  makes its headers with a shell script. The change `ionetkernel` does
+  the same: it removes the `__MBUF_TRANSITION` blocks and replaces
+  `__MBUF_PROTO` with `mbuf_t`.
+
+The patches `headers/patches/frameworks/Kernel-*.patch` correct
+errors of the source files that clang does not accept or warns about:
+
+- `sys/kpi_socketfilter.h`, `net/init.h`, `net/kpi_interfacefilter.h`,
+  `net/kpi_protocol.h` and `netat/aurp.h` do not close their first
+  `#if` block. The patches add the `#endif`.
+- `sys/kpi_socket.h`, `net/if_ether.h`, `netinet/in_arp.h`,
+  `IOKit/IOKitDebug.h`, `IOKit/hidsystem/IOHIKeyboardMapper.h` and
+  `IOKit/usb/IOUSBCompositeDriver.h` have a name after `#endif`. The
+  patch puts the name in a comment.
+- `IOKit/IODMACommand.h` (`walkAll`) and `IOKit/graphics/IOFramebuffer.h`
+  (`probe`) declare a member with an extra qualification. The patches
+  remove it.
+- `IOKit/storage/IOCDTypes.h` and `IOKit/audio/IOAudioStream.h` have a
+  `typedef` without a name. The patches remove the `typedef`.
+
+To compile a kernel extension, give the headers with `-I` and use the
+flags of a kext:
+
+    K=sysroots/macosx10.4/System/Library/Frameworks/Kernel.framework/Headers
+    clang --target=powerpc-apple-macosx10.4 -std=gnu99 -DKERNEL -nostdinc \
+      -fno-builtin -fno-common -mkernel -I$K -c start.c
+    clang -x c++ --target=powerpc-apple-macosx10.4 -std=gnu++98 -DKERNEL \
+      -nostdinc -fno-builtin -fno-common -mkernel -fapple-kext -fno-rtti \
+      -fno-exceptions -I$K -c driver.cpp
+
+Clang does not accept `-mkernel` and `-fapple-kext` for C++ on i386.
+Compile C++ for i386 without them. `tests/kext-check.sh` compiles the
+kext of `tests/kext` in this way (see [Tests](tests.md)).
+
+Know these limits:
+
+- Many BSD headers (for example `sys/socket.h` and `netinet/in.h`) do
+  not include the headers that give their types, as in xnu. Include
+  `sys/types.h` and `sys/param.h` first.
+- Some headers include a file that the xnu build does not put in
+  Kernel.framework (for example `sys/ucontext.h` includes
+  `machine/ucontext.h`, and `sys/termios.h` includes
+  `sys/ttydefaults.h`). Do not use these headers.
+- With `-Wall`, clang warns about the C++ headers of xnu and the
+  families: overloaded virtual functions, `struct` and `class` tags of
+  one class, access declarations and the `apple_kext_compatibility`
+  attribute. Use `-Wno-overloaded-virtual -Wno-mismatched-tags
+  -Wno-deprecated -Wno-unknown-attributes`.
+- On PowerPC, `OSMetaClassBase` has the `apple_kext_compatibility`
+  attribute of GCC. It gives the vtable layout of GCC 2.95 that the
+  PowerPC kernel of 10.4 uses for kexts. Clang ignores the attribute.
+  Thus make sure that the vtables of a C++ kext for PowerPC agree with
+  the kernel before you load it.
 
 ## The headers of the /usr/lib libraries
 
