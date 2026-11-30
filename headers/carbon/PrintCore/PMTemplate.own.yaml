@@ -1,0 +1,89 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The ticket templates of the
+# printing system: each entry of a template gives the value type, the
+# default value and the constraint of one ticket key. Printer modules
+# and other printing system plug-ins use them to validate tickets.
+- include: CoreFoundation/CoreFoundation.h
+- include: stdio.h
+# The value type of a template entry.
+- typedef: {name: PMValueType, type: UInt16}
+- enum:
+    values:
+    - {name: kPMValueUndefined, value: 0}
+    - {name: kPMValueBoolean, value: 1}
+    - {name: kPMValueData, value: 2}
+    - {name: kPMValueString, value: 3}
+    - {name: kPMValueSInt32, value: 4}
+    - {name: kPMValueSInt32Range, value: 5}
+    - {name: kPMValueDouble, value: 6}
+    - {name: kPMValueDoubleRange, value: 7}
+    - {name: kPMValuePMRect, value: 8}
+    - {name: kPMValueDate, value: 9}
+    - {name: kPMValueArray, value: 10}
+    - {name: kPMValueDict, value: 11}
+    - {name: kPMValueTicket, value: 12}
+# The constraint type of a template entry.
+- typedef: {name: PMConstraintType, type: UInt16}
+- enum:
+    values:
+    - {name: kPMConstraintUndefined, value: 0}
+    - {name: kPMConstraintRange, value: 1}
+    - {name: kPMConstraintList, value: 2}
+    - {name: kPMConstraintPrivate, value: 3}
+# Making, deleting, saving and loading templates.
+- proto: OSStatus PMTemplateCreate(PMTemplateRef *newTemplate)
+- proto: OSStatus PMTemplateDelete(PMTemplateRef *oldTemplate)
+- proto: OSStatus PMTemplateMergeTemplates(PMTemplateRef sourceTemplate, PMTemplateRef destTemplate)
+- proto: OSStatus PMTemplateIsLocked(PMTemplateRef srcTemplate, Boolean *isLocked)
+- proto: OSStatus PMTemplateCreateXML(PMTemplateRef srcTemplate, CFDataRef *xmlData)
+- proto: OSStatus PMTemplateLoadFromXML(CFDataRef srcData, PMTemplateRef *destTemplate)
+- proto: OSStatus PMTemplateWriteXML(PMTemplateRef srcTemplate, FILE *xmlFile)
+# The entries.
+- proto: OSStatus PMTemplateMakeEntry(PMTemplateRef pmTemplate, CFStringRef key, PMValueType valueType, PMConstraintType constraintType)
+- proto: OSStatus PMTemplateRemoveEntry(PMTemplateRef pmTemplate, CFStringRef key)
+- proto: OSStatus PMTemplateGetValueType(PMTemplateRef pmTemplate, CFStringRef key, PMValueType *valueType)
+- proto: OSStatus PMTemplateGetConstraintType(PMTemplateRef pmTemplate, CFStringRef key, PMConstraintType *constraintType)
+- proto: OSStatus PMTemplateValidateItem(PMTemplateRef pmTemplate, CFStringRef key, CFTypeRef item, Boolean *validationResults)
+# The default values.
+- proto: OSStatus PMTemplateSetCFDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, CFTypeRef defaultValue)
+- proto: OSStatus PMTemplateSetSInt32DefaultValue(PMTemplateRef pmTemplate, CFStringRef key, SInt32 defaultValue)
+- proto: OSStatus PMTemplateSetBooleanDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, Boolean defaultValue)
+- proto: OSStatus PMTemplateSetDoubleDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, double defaultValue)
+- proto: OSStatus PMTemplateSetPMRectDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, PMRect *defaultValue)
+- proto: OSStatus PMTemplateSetCFDataDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, CFDataRef defaultValue)
+- proto: OSStatus PMTemplateSetPMTicketDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, PMTicketRef defaultTicket)
+- proto: OSStatus PMTemplateSetSInt32RangeDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, SInt32 min, SInt32 max)
+- proto: OSStatus PMTemplateSetDoubleRangeDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, double min, double max)
+- proto: OSStatus PMTemplateGetCFDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, CFTypeRef *defaultValue)
+- proto: OSStatus PMTemplateGetSInt32DefaultValue(PMTemplateRef pmTemplate, CFStringRef key, SInt32 *defaultValue)
+- proto: OSStatus PMTemplateGetBooleanDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, Boolean *defaultValue)
+- proto: OSStatus PMTemplateGetDoubleDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, double *defaultValue)
+- proto: OSStatus PMTemplateGetPMRectDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, PMRect *defaultValue)
+- proto: OSStatus PMTemplateGetCFDataDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, CFDataRef *defaultValue)
+- proto: OSStatus PMTemplateGetPMTicketDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, PMTicketRef *defaultTicket)
+- proto: OSStatus PMTemplateGetSInt32RangeDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, SInt32 *min, SInt32 *max)
+- proto: OSStatus PMTemplateGetDoubleRangeDefaultValue(PMTemplateRef pmTemplate, CFStringRef key, double *min, double *max)
+# The constraints. A range constraint gives the permitted minimum and
+# maximum; a ranges constraint gives the permitted range of the minimum
+# and of the maximum of a range value.
+- proto: OSStatus PMTemplateSetCFArrayConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, CFArrayRef constraintValue)
+- proto: OSStatus PMTemplateSetCFRangeConstraint(PMTemplateRef pmTemplate, CFStringRef key, CFTypeRef min, CFTypeRef max)
+- proto: OSStatus PMTemplateSetSInt32RangeConstraint(PMTemplateRef pmTemplate, CFStringRef key, SInt32 min, SInt32 max)
+- proto: OSStatus PMTemplateSetSInt32RangesConstraint(PMTemplateRef pmTemplate, CFStringRef key, SInt32 minForMin, SInt32 maxForMin, SInt32 minForMax, SInt32 maxForMax)
+- proto: OSStatus PMTemplateSetDoubleRangeConstraint(PMTemplateRef pmTemplate, CFStringRef key, double min, double max)
+- proto: OSStatus PMTemplateSetDoubleRangesConstraint(PMTemplateRef pmTemplate, CFStringRef key, double minForMin, double maxForMin, double minForMax, double maxForMax)
+- proto: OSStatus PMTemplateSetSInt32ListConstraint(PMTemplateRef pmTemplate, CFStringRef key, int listSize, SInt32 *sint32List)
+- proto: OSStatus PMTemplateSetDoubleListConstraint(PMTemplateRef pmTemplate, CFStringRef key, int listSize, double *doubleList)
+- proto: OSStatus PMTemplateSetPMRectListConstraint(PMTemplateRef pmTemplate, CFStringRef key, int listSize, PMRect *rectList)
+- proto: OSStatus PMTemplateSetPMTicketListConstraint(PMTemplateRef pmTemplate, CFStringRef key, PMTicketRef listTicket)
+- proto: OSStatus PMTemplateGetCFArrayConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, CFArrayRef *constraintValue)
+- proto: OSStatus PMTemplateGetCFRangeConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, CFTypeRef *min, CFTypeRef *max)
+- proto: OSStatus PMTemplateGetSInt32RangeConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, SInt32 *min, SInt32 *max)
+- proto: OSStatus PMTemplateGetSInt32RangesConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, SInt32 *minForMin, SInt32 *maxForMin, SInt32 *minForMax, SInt32 *maxForMax)
+- proto: OSStatus PMTemplateGetDoubleRangeConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, double *min, double *max)
+- proto: OSStatus PMTemplateGetDoubleRangesConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, double *minForMin, double *maxForMin, double *minForMax, double *maxForMax)
+- proto: OSStatus PMTemplateGetSInt32ListConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, int *listSize, SInt32 *sint32List)
+- proto: OSStatus PMTemplateGetDoubleListConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, int *listSize, double *doubleList)
+- proto: OSStatus PMTemplateGetPMRectListConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, int *listSize, PMRect *rectList)
+- proto: OSStatus PMTemplateGetListTicketConstraintValue(PMTemplateRef pmTemplate, CFStringRef key, PMTicketRef *listTicket)

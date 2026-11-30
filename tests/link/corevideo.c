@@ -23,6 +23,7 @@ int main(void)
 	CVPixelBufferUnlockBaseAddress(buffer, 0);
 	CVBufferSetAttachment(buffer, kCVImageBufferFieldCountKey, kCFBooleanTrue,
 	                      kCVAttachmentMode_ShouldPropagate);
+	(void)CVImageBufferIsFlipped(buffer);
 	CVPixelBufferRelease(buffer);
 	(void)CVPixelBufferPoolCreate(kCFAllocatorDefault, NULL, NULL, &pool);
 	if (CVGetHostClockFrequency() <= 0)

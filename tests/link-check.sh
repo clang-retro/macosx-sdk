@@ -71,6 +71,10 @@ for release in "$@"; do
          -framework Foundation -lobjc ;;
     esac
     case $release in
+    10.5) build "$arch" "$release" coretext "$here/link/coretext.c" -framework ApplicationServices \
+         -framework CoreFoundation ;;
+    esac
+    case $release in
     10.4|10.5)
       build "$arch" "$release" coredata "$here/link/coredata.m" -framework CoreData -framework Foundation -lobjc
       build "$arch" "$release" quartz "$here/link/quartz.m" -framework Quartz -framework AppKit \

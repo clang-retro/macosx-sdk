@@ -145,20 +145,20 @@ private groups.
 | Framework | Missing | Largest groups | Notes |
 | --- | ---: | --- | --- |
 | QuickTime | 1717 | `Media...` 234, `QTSCond...` 67, `QTSSourcer...` 45, `QTList...` 44, other `New/Dispose/Invoke...UPP` | Most `Media...` names are the internal media layer. `QTSSourcer` and `QTList` are possibly public; their prototypes are not known. `QTSCond` is possibly private. |
-| ApplicationServices | 1495 | `CGContext...` 129, `CTFont...` 81, `CGFont...` 79, `kCTFont...` 64, `CGImage...` 53, `PMTemplate...` 50 | CoreText is private on 10.4 but public on 10.5; it needs headers for 10.5 only. Many `CGContext`, `CGFont` and `CGImage` names are private (for example `CGContextGetDelegate`); compare with the 10.4 and 10.5 documentation. |
+| ApplicationServices | 1444 | `CGContext...` 129, `CTFont...` 81, `CGFont...` 79, `kCTFont...` 64, `CGImage...` 53 | The 10.5 CoreText headers are installed for 10.5 only; the CoreText names that are left are not public in 10.5. The `CGContext`, `CGFont` and `CGImage` names that are left are not in the 10.0 to 10.5 documentation and are probably private. |
 | AppKit | 546 | `NSAccessibility...` 28, `NSSpeech...` 10, `NSColor...` classes 9, `NSToolbar...` classes 9, `NSFont...` 8, `NSRuler...` 8 | Many are private notification and key names. |
 | Carbon | 497 | `DrawTheme...WithContext` and other Appearance names 31, `TSM...`, the private `TIS...` names, some UPPs (`EventLoopObserver`, `TXN...`) | Probably private: no published prototype is known. |
 | CoreServices | 475 | `ExceptionHandler` and `NSL...Notify` UPPs, `CFNetDiagnostic...`, private `kCFStream...` properties | `ExceptionHandler` needs a full `MachineExceptions.h`; the rest is probably private. |
 | libSystem | 408 | `xdr__lu_...` 31, private `notify...` 12, `malloc_zones` and other malloc globals 12, `CC_..._Transform` 3 | Probably all private (lookupd internals, `notify_private.h`, malloc debug globals). |
 | Security | 119 | `SecKeychain...` 41, `SecCertificate...` 21 | On 10.4 these are in the `*Priv.h` headers of libsecurity_keychain; the 10.5 public names are declared for 10.5. |
-| IOBluetooth | 186 | `IOBluetooth...` 120, `OBEXFile...` 32, `IOBluetooth...` classes 20 | Public C functions and classes of `IOBluetoothUserLib.h` and of the 10.5 OBEX file transfer. |
+| IOBluetooth | 181 | `IOBluetooth...` C functions, `OBEXFileTransferServices...` 32, `IOBluetooth...` classes 20 | The `IOBluetooth...` names and classes that are left are probably private. No public C header for `OBEXFileTransferServices...` is known; the Objective-C class is declared. |
 | Foundation | 182 | `NSError...` 4, `NSHash...` 4, `NSURLConnection...` classes 4 | Small groups; many private. |
 | CoreFoundation | 181 | `CFPasteboard...` 24, `kCFStream...` 19, `CFWeak...` 17 | `CFPasteboard` and `CFWeak` are private. |
 | AddressBook | 178 | `ABInitial...` 11, `ABBuilt...` 10, `ABPeople...` 6 | Mostly private. |
 | DiscRecording | 173 | `DRXMLNode...` 94, `DiscRec...` 53 | Probably private (XML and internal layers). |
 | OpenGL | 138 | 3Dlabs GLSL compiler internals (`InitCPP`, `PushScope`, `str...`) | Probably all private. |
-| QuartzCore | 115 | `kCIContext...` 13, `kCIFormat...` 13, `CVImage...` 12, `kCIKernel...` 11 | Some `kCIFormat` and `CVImageBuffer` names are public. |
-| QTKit | 100 | `QTMovie...` 34, `QTObject...` 10, `QTTrack...` 7 | `QTMovie` attribute and notification constants are public. |
+| QuartzCore | 114 | `kCIContext...` 13, `kCIFormat...` 13, `kCIKernel...` 11 | Probably private or public only after 10.5. `kCISamplerColorSpace` is possibly public. |
+| QTKit | 100 | `QTMovie...` 34, `QTObject...` 10, `QTTrack...` 7 | The public QTKit names are declared; the rest are not in the public headers. |
 | IOKit | 77 | `IOAccel...` 21, `IOPM...` 12, `IOPS...` 3 | `IOAccel` is in the Kernel headers (`IOAccelSurfaceConnect.h`); public status is not sure. |
 | WebKit | 61 | `Web...` classes 55 | Most are private WebKit classes; some (for example `WebDashboardRegion`) are private API. |
 
@@ -234,7 +234,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AppleShareClient.framework | no | 14 | 0 | 0% | 0 | 0% |
 | AppleShareClientCore.framework | no | 44 | 0 | 0% | 0 | 0% |
 | AppleTalk.framework | no | 104 | 0 | 0% | 0 | 0% |
-| ApplicationServices.framework | yes | 7247 | 2774 | 38% | 2978 | 64% |
+| ApplicationServices.framework | yes | 7247 | 2825 | 38% | 2978 | 66% |
 | AudioToolbox.framework | yes | 259 | 195 | 75% | 0 | 75% |
 | AudioUnit.framework | yes | 35 | 30 | 85% | 0 | 85% |
 | Automator.framework | yes | 83 | 3 | 3% | 0 | 3% |
@@ -262,7 +262,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | ICADevices.framework | no | 176 | 0 | 0% | 29 | 0% |
 | InstallerPlugins.framework | no | 9 | 0 | 0% | 0 | 0% |
 | InstantMessage.framework | yes | 150 | 23 | 15% | 0 | 15% |
-| IOBluetooth.framework | yes | 1056 | 259 | 24% | 611 | 58% |
+| IOBluetooth.framework | yes | 1056 | 264 | 25% | 611 | 59% |
 | IOBluetoothUI.framework | yes | 29 | 14 | 48% | 0 | 48% |
 | IOKit.framework | yes | 601 | 306 | 50% | 218 | 79% |
 | JavaEmbedding.framework | no | 26 | 0 | 0% | 0 | 0% |
@@ -277,7 +277,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Python.framework | no | 909 | 0 | 0% | 0 | 0% |
 | QTKit.framework | yes | 355 | 169 | 47% | 86 | 62% |
 | Quartz.framework | yes | 353 | 64 | 18% | 254 | 64% |
-| QuartzCore.framework | yes | 531 | 243 | 45% | 173 | 67% |
+| QuartzCore.framework | yes | 531 | 244 | 45% | 173 | 68% |
 | QuickTime.framework | yes | 4457 | 2529 | 56% | 211 | 59% |
 | ScreenSaver.framework | yes | 31 | 3 | 9% | 0 | 9% |
 | Scripting.framework | no | 2 | 0 | 0% | 0 | 0% |
@@ -322,5 +322,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 31791 | 56% | 14109 | 76% |
+| **All** | | 55919 | 31848 | 56% | 14109 | 76% |
 <!-- parity table end -->
