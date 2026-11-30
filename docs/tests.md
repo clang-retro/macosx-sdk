@@ -68,12 +68,14 @@ Make and run them for 10.4 (do the same for 10.5):
 
 The programs print only numbers, names and type codes.
 
-Results on 2026-11-30, in QEMU:
+Results on 2026-11-30, in QEMU, after the fixes:
 
 | Release | Classes | Probes |
 |---------|---------|--------|
-| 10.4 | All 553 classes have the size of the system. | All agree. |
-| 10.5 | All 686 classes have the size of the system. | All agree. `getlastlogx` gave no record, so the size of `struct lastlogx` is not checked. |
+| 10.4 | All 553 classes have the size of the system. | All agree, except `struct statfs` (see below). |
+| 10.5 | All 686 classes have the size of the system. | All agree, except `struct statfs` and `struct lastlogx` (see below). |
 
 The `struct statfs` probe finds 255 bytes for a 272-byte structure: the
-system does not write the reserved words at the end.
+system does not write the reserved words at the end. `getlastlogx` gave
+no record on the runner, so the size of `struct lastlogx` is not
+checked.
