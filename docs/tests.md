@@ -3,8 +3,15 @@
 ## Link tests
 
 `tests/link-check.sh` compiles and links the programs of `tests/link`
-against the sysroot of each release, for PowerPC and (10.4 and 10.5)
-Intel. It does not run them. CI runs it on each change.
+against the sysroot of each release, for PowerPC (10.0 to 10.5), 32-bit
+Intel (10.4 to 10.6) and 64-bit Intel (10.6). It does not run them. CI
+runs it on each change.
+
+Some programs use only APIs that are not in the x86_64 libraries of
+10.6 (Display PostScript, the QuickTime C API and `NSMailDelivery`), or
+check the 32-bit structure sizes (`carbonsizes.c`). The script does not
+build them for x86_64 (`X86_64_SKIP`). The other programs put the calls
+of 32-bit-only APIs in `#if !__LP64__`.
 
     SYSROOTS=sysroots tests/link-check.sh
 

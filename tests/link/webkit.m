@@ -33,7 +33,10 @@ int main(void)
 		return 1;
 	(void)[WebHistory optionalSharedHistory];
 	(void)[[WebBackForwardList alloc] init];
+#if !__LP64__
+	/* Carbon WebKit is not in the x86_64 library of Mac OS X 10.6. */
 	WebInitForCarbon();
+#endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
 	{
 		DOMDocument *doc = [[view mainFrame] DOMDocument];

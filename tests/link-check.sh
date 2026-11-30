@@ -20,18 +20,18 @@ OUT=${OUT:-$PWD/build/link-check}
 mkdir -p "$OUT"
 fails=0
 
-# The 64-bit headers are not complete yet. For x86_64, only the programs
-# of this list are built. The others are reported as "todo".
-X86_64_READY="hello libsystem corefoundation glut coremidi coreaudio sasl pcsc ldap opengl resolv vimage"
+# These programs use only APIs that are not on x86_64 (Display
+# PostScript, the QuickTime C API, NSMailDelivery), or check the 32-bit
+# structure sizes. They are not built for x86_64.
+X86_64_SKIP="carbonsizes psops quicktime message"
 
 # build ARCH RELEASE NAME SOURCE FLAGS...: compile and link one program.
 build() {
   arch=$1 release=$2 name=$3 src=$4
   shift 4
   if [ "$arch" = x86_64 ]; then
-    case " $X86_64_READY " in
-    *" $name "*) ;;
-    *) echo "todo $name $arch $release"; return 0 ;;
+    case " $X86_64_SKIP " in
+    *" $name "*) return 0 ;;
     esac
   fi
   if "$CLANG" --target="$arch-apple-macosx$release" -isysroot "$SYSROOTS/macosx$release" \
@@ -73,7 +73,7 @@ for release in "$@"; do
     build "$arch" "$release" agl "$here/link/agl.c" -framework AGL -framework OpenGL
     build "$arch" "$release" imagecapture "$here/link/imagecapture.c" -framework Carbon
     build "$arch" "$release" coremidiserver "$here/link/coremidiserver.c" -framework CoreMIDIServer \
-      -framework CoreFoundation
+      -framework CoreMIDI -framework CoreFoundation
     build "$arch" "$release" iokit "$here/link/iokit.c" -framework IOKit -framework CoreFoundation
     build "$arch" "$release" screensaver "$here/link/screensaver.m" -framework ScreenSaver \
       -framework ExceptionHandling -framework AppKit -framework Foundation -lobjc

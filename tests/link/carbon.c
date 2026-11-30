@@ -7,6 +7,7 @@
  */
 #include <CoreServices/CoreServices.h>
 
+#if !__LP64__
 /* Do nothing; the program only needs a completion routine to make a UPP. */
 static void completion(ParmBlkPtr pb)
 {
@@ -24,6 +25,7 @@ static void *volatile linked[] = {
 	(void *)InstallExceptionHandler, (void *)NSLOpenNavigationAPI,
 	(void *)NSLPrepareRequest, (void *)NSLStartServicesLookup,
 };
+#endif
 
 /* Return 0 when every call gives the expected result. */
 int main(void)
@@ -36,7 +38,9 @@ int main(void)
 	SInt32 order = 0;
 	UniChar a[] = { 'a', 'b' }, b[] = { 'A', 'B' };
 	Nanoseconds ns;
+#if !__LP64__
 	IOCompletionUPP upp;
+#endif
 
 	if (Gestalt(gestaltSystemVersion, &response) != noErr)
 		return 1;
@@ -52,11 +56,15 @@ int main(void)
 	                     a, 2, b, 2, &equal, &order);
 	ns = AbsoluteToNanoseconds(UpTime());
 	(void)ns;
+#if !__LP64__
+	/* The File Manager UPPs and NSL are not in the x86_64 libraries of
+	 * Mac OS X 10.6. */
 	upp = NewIOCompletionUPP(completion);
 	DisposeIOCompletionUPP(upp);
 	DisposeNSLClientNotifyUPP(NewNSLClientNotifyUPP(notify));
 	(void)NSLLibraryVersion();
 	(void)linked;
+#endif
 	(void)sizeof(ExceptionInformation);
 	return S64Compare(S64Add(S64Set(1), S64Set(2)), S64Set(3)) == 0 && equal ? 0 : 5;
 }

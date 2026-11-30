@@ -27,8 +27,14 @@ int main(void)
 
 	if (IOMasterPort(MACH_PORT_NULL, &master) != KERN_SUCCESS)
 		return 0;
+#if !__LP64__
+	/* The MIG routines are not in the x86_64 library of Mac OS X 10.6. */
 	(void)io_object_get_class(master, name);
 	(void)io_service_get_matching_services(master, "<dict/>", &iter);
+#else
+	(void)name;
+	(void)iter;
+#endif
 	events = NXOpenEventStatus();
 	if (events) {
 		(void)NXKeyRepeatInterval(events);

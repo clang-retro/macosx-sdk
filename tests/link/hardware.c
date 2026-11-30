@@ -16,17 +16,23 @@
 /* Return 0. The calls are made only when argc is large. */
 int main(int argc, char **argv)
 {
-	at_nvestr_t zone;
-	DSpContextReference context;
-
 	(void)argv;
 	if (argc < 100)
 		return 0;
-	zip_getmyzone(NULL, &zone);
-	atp_close(-1);
-	DSpStartup();
-	DSpGetFirstContext(0, &context);
-	DSpShutdown();
+#if !__LP64__
+	/* AppleTalk and DrawSprocket are not in the x86_64 libraries of
+	 * Mac OS X 10.6. */
+	{
+		at_nvestr_t zone;
+		DSpContextReference context;
+
+		zip_getmyzone(NULL, &zone);
+		atp_close(-1);
+		DSpStartup();
+		DSpGetFirstContext(0, &context);
+		DSpShutdown();
+	}
+#endif
 #ifdef HAVE_FF
 	FFIsForceFeedback(0);
 	FFReleaseDevice(NULL);

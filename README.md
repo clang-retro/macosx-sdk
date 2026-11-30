@@ -6,7 +6,7 @@
 A redistributable SDK for Mac OS X 10.0 to 10.6, for clang from
 [clang-retro/llvm](https://github.com/clang-retro/llvm). It targets
 PowerPC on 10.0 to 10.5, 32-bit Intel on 10.4 to 10.6, and 64-bit Intel
-on 10.6 (64-bit headers are not complete yet).
+on 10.6.
 
 All of its files can be passed on freely. It has:
 
