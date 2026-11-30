@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). Exclude an item from the Time
+# Machine backups (Mac OS X 10.5).
+- include: CoreFoundation/CoreFoundation.h
+- proto: OSStatus CSBackupSetItemExcluded(CFURLRef item, Boolean exclude, Boolean excludeByPath)
+- proto: Boolean CSBackupIsItemExcluded(CFURLRef item, Boolean *excludeByPath)

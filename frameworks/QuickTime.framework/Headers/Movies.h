@@ -1352,6 +1352,123 @@ extern ComponentResult Media3DGetCameraRange(MediaHandler mh, void *tQ3CameraRan
 
 extern ComponentResult Media3DGetViewObject(MediaHandler mh, void *tq3viewObject) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern QTAudioContextRef QTAudioContextRetain(QTAudioContextRef audioContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void QTAudioContextRelease(QTAudioContextRef audioContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTAudioContextCreateForAudioDevice(CFAllocatorRef allocator, CFStringRef audioDeviceUID, CFDictionaryRef options, QTAudioContextRef *newAudioContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+enum {
+    kQTMetaDataItemUninitialized = 0,
+};
+
+enum {
+    kQTMetaDataStorageFormatWildcard = 0,
+    kQTMetaDataStorageFormatQuickTime = 'mdta',
+    kQTMetaDataStorageFormatiTunes = 'itms',
+};
+
+enum {
+    kQTMetaDataKeyFormatWildcard = 0,
+    kQTMetaDataKeyFormatQuickTime = 'mdta',
+    kQTMetaDataKeyFormatiTunesLongForm = 'itlk',
+    kQTMetaDataKeyFormatiTunesShortForm = 'itsk',
+    kQTMetaDataKeyFormatCommon = 'comn',
+};
+
+enum {
+    kQTMetaDataCommonKeyAuthor = 'auth',
+    kQTMetaDataCommonKeyComment = 'cmmt',
+    kQTMetaDataCommonKeyCopyright = 'cprt',
+    kQTMetaDataCommonKeyDisplayName = 'name',
+    kQTMetaDataCommonKeyInformation = 'info',
+    kQTMetaDataCommonKeyKeywords = 'keyw',
+    kQTMetaDataCommonKeyDescription = 'desc',
+    kQTMetaDataCommonKeyFormat = 'frmt',
+    kQTMetaDataCommonKeyContentIdentifier = 'cnid',
+    kQTMetaDataCommonKeyAlbum = 'albm',
+    kQTMetaDataCommonKeyArtist = 'arts',
+    kQTMetaDataCommonKeyArtwork = 'artw',
+    kQTMetaDataCommonKeyChapterName = 'chap',
+    kQTMetaDataCommonKeyComposer = 'comp',
+    kQTMetaDataCommonKeyDirector = 'dtor',
+    kQTMetaDataCommonKeyProducer = 'prod',
+    kQTMetaDataCommonKeyPublisher = 'publ',
+    kQTMetaDataCommonKeySoftware = 'soft',
+};
+
+enum {
+    kQTMetaDataTypeBinary = 0,
+    kQTMetaDataTypeUTF8 = 1,
+    kQTMetaDataTypeUTF16BE = 2,
+    kQTMetaDataTypeMacEncodedText = 3,
+    kQTMetaDataTypeSignedIntegerBE = 21,
+    kQTMetaDataTypeUnsignedIntegerBE = 22,
+    kQTMetaDataTypeFloat32BE = 23,
+    kQTMetaDataTypeFloat64BE = 24,
+};
+
+enum {
+    kPropertyClass_MetaData = 'meta',
+    kQTMetaDataPropertyID_StorageFormats = 'fmts',
+    kQTMetaDataPropertyID_OwnerType = 'ownt',
+    kQTMetaDataPropertyID_Owner = 'ownr',
+};
+
+enum {
+    kPropertyClass_MetaDataItem = 'mdit',
+    kQTMetaDataItemPropertyID_Value = 'valu',
+    kQTMetaDataItemPropertyID_DataType = 'dtyp',
+    kQTMetaDataItemPropertyID_StorageFormat = 'sfmt',
+    kQTMetaDataItemPropertyID_Key = 'key ',
+    kQTMetaDataItemPropertyID_KeyFormat = 'keyf',
+    kQTMetaDataItemPropertyID_Locale = 'loc ',
+};
+
+extern QTMetaDataRef QTMetaDataRetain(QTMetaDataRef inMetaData) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void QTMetaDataRelease(QTMetaDataRef inMetaData) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataCreateFromBuffer(const UInt8 *inBufferPtr, ByteCount inBufferSize, QTMetaDataRef *outMetaData) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus QTMetaDataGetBytes(QTMetaDataRef inMetaData, ByteCount inBufferSize, UInt8 *inBufferPtr, ByteCount *outBufferSizeNeeded) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus QTMetaDataGetPropertyInfo(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataGetProperty(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataSetProperty(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataAddItem(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTMetaDataKeyFormat inKeyFormat, const UInt8 *inKeyPtr, ByteCount inKeySize, const UInt8 *inValuePtr, ByteCount inValueSize, UInt32 inDataType, QTMetaDataItem *outItem) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataSetItem(QTMetaDataRef inMetaData, QTMetaDataItem inItem, UInt8 *inValuePtr, ByteCount inValueSize, UInt32 inDataType) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataGetNextItem(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTMetaDataItem inCurrentItem, QTMetaDataKeyFormat inKeyFormat, const UInt8 *inKeyPtr, ByteCount inKeySize, QTMetaDataItem *outNextItem) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataRemoveItem(QTMetaDataRef inMetaData, QTMetaDataItem inItem) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataRemoveItemsWithKey(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTMetaDataKeyFormat inKeyFormat, const UInt8 *inKeyPtr, ByteCount inKeySize) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataGetItemValue(QTMetaDataRef inMetaData, QTMetaDataItem inItem, UInt8 *outValuePtr, ByteCount inValueSize, ByteCount *outActualSize) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataGetItemCountWithKey(QTMetaDataRef inMetaData, QTMetaDataStorageFormat inMetaDataFormat, QTMetaDataKeyFormat inKeyFormat, const UInt8 *inKeyPtr, ByteCount inKeySize, ItemCount *outCount) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataGetItemPropertyInfo(QTMetaDataRef inMetaData, QTMetaDataItem inItem, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataGetItemProperty(QTMetaDataRef inMetaData, QTMetaDataItem inItem, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTMetaDataSetItemProperty(QTMetaDataRef inMetaData, QTMetaDataItem inItem, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr GenerateMovieApertureModeDimensions(Movie movie) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSErr GenerateTrackApertureModeDimensions(Track track) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSErr RemoveMovieApertureModeDimensions(Movie movie) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSErr RemoveTrackApertureModeDimensions(Track track) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSErr SetTrackApertureModeDimensionsUsingSampleDescription(Track track, SampleDescriptionHandle sampleDesc) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 extern OSErr EnterMovies(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern void ExitMovies(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;

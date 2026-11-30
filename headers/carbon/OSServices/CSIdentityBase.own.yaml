@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The error domain and the error
+# codes of the Identity Services of Mac OS X 10.5.
+- include: CoreFoundation/CoreFoundation.h
+- variable: const CFStringRef kCSIdentityErrorDomain
+- enum:
+    values:
+    - {name: kCSIdentityUnknownAuthorityErr, value: -1}
+    - {name: kCSIdentityAuthorityNotAccessibleErr, value: -2}
+    - {name: kCSIdentityPermissionErr, value: -3}
+    - {name: kCSIdentityDeletedErr, value: -4}
+    - {name: kCSIdentityInvalidFullNameErr, value: -5}
+    - {name: kCSIdentityDuplicateFullNameErr, value: -6}
+    - {name: kCSIdentityInvalidPosixNameErr, value: -7}
+    - {name: kCSIdentityDuplicatePosixNameErr, value: -8}

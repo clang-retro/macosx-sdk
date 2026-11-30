@@ -122,6 +122,26 @@ extern OSStatus PMPrintDialogMain(PMPrintSettings printSettings, PMPageFormat co
 
 extern OSStatus PMPageSetupDialogMain(PMPageFormat pageFormat, Boolean *accepted, PMPageSetupDialogInitUPP myInitProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+typedef OptionBits PMPrintDialogOptionFlags;
+
+enum {
+    kPMHideInlineItems = 0,
+    kPMShowDefaultInlineItems = 1 << 15,
+    kPMShowInlineCopies = 1 << 0,
+    kPMShowInlinePageRange = 1 << 1,
+    kPMShowInlinePageRangeWithSelection = 1 << 6,
+    kPMShowInlinePaperSize = 1 << 2,
+    kPMShowInlineOrientation = 1 << 3,
+    kPMShowInlineScale = 1 << 7,
+    kPMShowPageAttributesPDE = 1 << 8,
+};
+
+extern OSStatus PMShowPrintDialogWithOptions(PMPrintSession printSession, PMPrintSettings printSettings, PMPageFormat pageFormat, PMPrintDialogOptionFlags printDialogOptions, Boolean *accepted) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus PMShowPrintDialogWithOptionsAsSheet(PMPrintSession printSession, PMPrintSettings printSettings, PMPageFormat pageFormat, PMPrintDialogOptionFlags printDialogOptions, WindowRef documentWindow, PMSheetDoneUPP sheetDoneProc) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus PMShowPageSetupDialogAsSheet(PMPrintSession printSession, PMPageFormat pageFormat, WindowRef documentWindow, PMSheetDoneUPP sheetDoneProc) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

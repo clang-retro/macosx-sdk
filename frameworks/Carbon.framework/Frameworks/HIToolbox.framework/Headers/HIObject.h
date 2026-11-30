@@ -102,6 +102,20 @@ extern CFStringRef HICopyAccessibilityActionDescription(CFStringRef inAction) AV
 
 extern OSStatus HIObjectOverrideAccessibilityContainment(HIObjectRef inHIObject, AXUIElementRef inDesiredParent, AXUIElementRef inDesiredWindow, AXUIElementRef inDesiredTopLevelUIElement) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+typedef CFStringRef HIDelegatePosition;
+
+extern const CFStringRef kHIDelegateBeforeKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kHIDelegateAfterKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIObjectAddDelegate(HIObjectRef inObject, HIObjectRef inDelegate, HIDelegatePosition inPosition) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIObjectRemoveDelegate(HIObjectRef inObject, HIObjectRef inDelegate, HIDelegatePosition inPosition) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIObjectCopyDelegates(HIObjectRef inObject, HIDelegatePosition inPosition, CFArrayRef *outDelegates) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern HIObjectRef HIObjectFromEventTarget(EventTargetRef inTarget) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

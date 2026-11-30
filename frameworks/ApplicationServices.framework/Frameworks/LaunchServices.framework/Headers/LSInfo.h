@@ -251,6 +251,10 @@ extern const CFStringRef kLSDefaultLocalizedValueKey AVAILABLE_MAC_OS_X_VERSION_
 
 extern const CFStringRef kLSNotificationDatabaseSeedingComplete AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+extern OSStatus LSSetItemAttribute(const FSRef *inItem, LSRolesMask inRoles, CFStringRef inAttributeName, CFTypeRef inValue) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kLSItemQuarantineProperties AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

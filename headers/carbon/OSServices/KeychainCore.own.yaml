@@ -52,3 +52,5 @@
 - proto: "OSStatus kcfindinternetpassword(const char *serverName, const char *securityDomain, const char *accountName, UInt16 port, OSType protocol, OSType authType, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item)"
 - proto: "OSStatus kcfindinternetpasswordwithpath(const char *serverName, const char *securityDomain, const char *accountName, const char *path, UInt16 port, OSType protocol, OSType authType, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item)"
 - proto: "OSStatus kcfindgenericpassword(const char *serviceName, const char *accountName, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item)"
+# Mac OS X 10.5: the keychain reference of a keychain file.
+- proto: "OSStatus KCMakeKCRefFromFSRef(FSRef *inKeychainFSRef, KCRef *outKeychain)"

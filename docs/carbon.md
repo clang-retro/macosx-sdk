@@ -59,7 +59,15 @@ The files that we write can also use these short forms:
 
 An item can also have the key `if: CONDITION`. Then the header writes
 the item between `#if CONDITION` and `#endif`. `MachineExceptions.h`
-uses it for the types of each processor (`TARGET_CPU_PPC`).
+uses it for the types of each processor (`TARGET_CPU_PPC`). A short
+form can have it too: `{proto: "...", if: CONDITION}`. The items of
+10.5 that use `CFErrorRef` or `CTFontRef` use
+`MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`, because these types are only in
+the 10.5 headers.
+
+If a forward header (see below) has the name of a header of another
+framework, its include guard gets the name of its framework. Thus
+`OSServices/IconsCore.h` does not hide `LaunchServices/IconsCore.h`.
 
 ## How the headers are made
 
@@ -124,9 +132,15 @@ The script also writes:
 ## Coverage
 
 The headers declare the documented interface of CarbonCore (with the
-AVL trees, the folder notifications and FSEvents of 10.5) and most of
+AVL trees, the folder notifications, FSEvents, the backup exclusions
+and the File Manager calls of 10.5) and most of
 OSServices (with the Web Services Core, the system sounds, the Keychain
-callbacks and the Open Transport functions that take a client context). In ApplicationServices, they declare QuickDraw, the Font
+callbacks, the Open Transport functions that take a client context and
+the Identity Services of 10.5). Launch Services has the shared file
+lists and the quarantine keys of 10.5, and `IconsCore.h`: the Icon
+Services functions that do not use QuickDraw. LaunchServices exports
+them from 10.5, HIServices (or HIToolbox) before. `Icons.h` of
+HIServices has the others. In ApplicationServices, they declare QuickDraw, the Font
 Manager, FontSync, the ATS font interface, ColorSync (with the profile search and the float bitmaps of
 10.4), the Carbon Printing Manager
 (PrintCore), the Apple Event Manager (with the Object Support Library,

@@ -27,3 +27,5 @@
 - proto: OSErr AEResumeTheCurrentEvent(const AppleEvent *theAppleEvent, const AppleEvent *reply, AEEventHandlerUPP dispatcher, long handlerRefcon)
 - proto: OSErr AEGetTheCurrentEvent(AppleEvent *theAppleEvent)
 - proto: OSErr AESetTheCurrentEvent(const AppleEvent *theAppleEvent)
+# Mac OS X 10.5: dispatch the Apple event of a Carbon event.
+- proto: OSStatus AEProcessEvent(EventRef inEvent)

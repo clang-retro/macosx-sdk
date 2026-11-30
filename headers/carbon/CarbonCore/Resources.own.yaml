@@ -15,3 +15,6 @@
 - proto: OSErr GetTopResourceFile(SInt16 *refNum)
 - proto: OSErr GetNextResourceFile(SInt16 curRefNum, SInt16 *nextRefNum)
 - proto: OSErr FSCreateResourceFork(const FSRef *ref, UniCharCount forkNameLength, const UniChar *forkName, UInt32 flags)
+# Mac OS X 10.5: open a resource file that stays open in all contexts.
+- typedef: {name: ResFileRefNum, type: SInt16}
+- proto: OSErr FSOpenOrphanResFile(const FSRef *ref, SignedByte permission, ResFileRefNum *refNum)

@@ -284,8 +284,6 @@ CHECK(NSLDialogOptions, 1030);
 #endif
 #ifdef __ICONS__
 CHECK(CIcon, 84);
-CHECK(IconFamilyElement, 10);
-CHECK(IconFamilyResource, 18);
 #endif
 #ifdef __INTERNETCONFIG__
 CHECK(ICFontRecord, 260);
@@ -394,6 +392,10 @@ CHECK(InkPoint, 44);
 #ifdef __LANGUAGEANALYSIS__
 CHECK(LAMorphemeRec, 20);
 CHECK(LAMorphemesArray, 32);
+#endif
+#ifdef __ICONSCORE__
+CHECK(IconFamilyElement, 10);
+CHECK(IconFamilyResource, 18);
 #endif
 #ifdef __LSINFO__
 CHECK(LSItemInfoRecord, 24);

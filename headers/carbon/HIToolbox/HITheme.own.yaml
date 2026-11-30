@@ -371,3 +371,6 @@
     - {name: kHIThemeFocusRingBelow, value: 2}
 - proto: OSStatus HIThemeBeginFocus(CGContextRef inContext, HIThemeFocus inRing, void *inReserved)
 - proto: OSStatus HIThemeEndFocus(CGContextRef inContext)
+# Mac OS X 10.5: the Core Text font type of a theme font.
+- include: ApplicationServices/ApplicationServices.h
+- {proto: "CTFontUIFontType HIThemeGetUIFontType(ThemeFontID inFontID)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && defined(CTFONT_H_)"}

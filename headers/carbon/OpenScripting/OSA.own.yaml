@@ -120,3 +120,8 @@
 - proto: OSAError OSAStoreFile(ComponentInstance scriptingComponent, OSAID scriptID, DescType desiredType, SInt32 modeFlags, const FSRef *scriptFile)
 - proto: OSAError OSALoadExecuteFile(ComponentInstance scriptingComponent, const FSRef *scriptFile, OSAID contextID, SInt32 modeFlags, OSAID *resultingScriptValueID)
 - proto: OSAError OSADoScriptFile(ComponentInstance scriptingComponent, const FSRef *scriptFile, OSAID contextID, DescType desiredType, SInt32 modeFlags, AEDesc *resultingText)
+# Mac OS X 10.5: the scripting definition of a URL, and the source and
+# display text as attributed strings.
+- proto: OSAError OSACopyScriptingDefinitionFromURL(CFURLRef url, SInt32 modeFlags, CFDataRef *sdef)
+- proto: OSAError OSACopySourceString(ComponentInstance scriptingComponent, OSAID scriptID, SInt32 modeFlags, CFAttributedStringRef *result)
+- proto: OSAError OSACopyDisplayString(ComponentInstance scriptingComponent, OSAID scriptID, SInt32 modeFlags, CFAttributedStringRef *result)

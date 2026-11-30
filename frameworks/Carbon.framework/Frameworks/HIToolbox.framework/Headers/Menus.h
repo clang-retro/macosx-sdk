@@ -25,6 +25,7 @@
 #else
 #include <ApplicationServices/ApplicationServices.h>
 #endif
+#include <ApplicationServices/ApplicationServices.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -366,6 +367,20 @@ extern OSStatus UpdateStandardFontMenu(MenuRef menu, ItemCount *outHierMenuCount
 extern OSStatus GetFontFamilyFromMenuSelection(MenuRef menu, MenuItemIndex item, FMFontFamily *outFontFamily, FMFontStyle *outStyle) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSStatus CopyServicesMenuCommandKeys(CFArrayRef *outCommandKeyArray) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && defined(CTFONT_H_)
+extern OSStatus HIMenuSetFont(MenuRef inMenu, MenuItemIndex inItem, CTFontRef inFont) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && defined(CTFONT_H_)
+extern CTFontRef HIMenuCopyFont(MenuRef inMenu, MenuItemIndex inItem) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+extern OSStatus HIMenuSetAttributedItemText(MenuRef inMenu, MenuItemIndex inItem, CFAttributedStringRef inText) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern CFAttributedStringRef HIMenuCopyAttributedItemText(MenuRef inMenu, MenuItemIndex inItem) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern CFArrayRef HIMenuCopyParents(MenuRef inMenu) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 enum {
     noMark = 0,

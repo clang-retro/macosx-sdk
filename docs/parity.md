@@ -67,10 +67,17 @@ Objective-C classes. These rules apply to all patterns:
 | ApplicationServices | `^Core(Dock\|Dockling\|Drag\|Scrap\|Appearance\|Cursor\|Menu\|Pasteboard\|Imaging)[A-Z]` | C | Private interfaces of HIServices. The public Drag, Scrap and Pasteboard Managers do not use the `Core` prefix. |
 | ApplicationServices | `^AXTextMarker`, `^QD(Platform\|Debug)[A-Z]` | C | Private text markers of the accessibility interface, and the platform and debug layers of QuickDraw. |
 | ApplicationServices | `^(CPL\|PJC\|CPX)[A-Z]` | C | Private interfaces of PrintCore (printer list, job control) and of the process manager. |
+| ApplicationServices | `^CG(ApplicationProperty\|BitmapContextDelegate\|ColorCodeFragment\|LogContext\|Preferences\|LayerKit)[A-Z]`, `^kCG(PDFDocument\|PSDSC)[A-Z]` and about 90 other names of 10.5 | C | Private CoreGraphics names of 10.5: PDF document internals, shading and pattern delegates, color code fragments, event serialization, preferences and logging. |
+| ApplicationServices | 26 `CTFont...`, `CTLine...`, `CTTypesetter...` and `kCT...` names of 10.5 (`CTFontCreateForCharacters`, `kCTFontQuickdrawStyleKey`), the class `CTGlyphStorageInterface` | C, class | Private Core Text names of 10.5. The CoreText headers declare the public names. |
+| ApplicationServices | `^PMQuartzFilter` and 41 other `PM...` and helper names of 10.5 (`PMPrinterIsTioga`, `PMSessionSetDocumentTags`, `service_enable`) | C | Private Quartz filter, printer, session and ticket names of PrintCore (10.5). |
+| ApplicationServices | 11 `ATS...` font auto-activation names, `^kATSAutoActivationConfirm`, 3 `kATSValidation...` options and 11 speech, Mach message and accessibility names | C | Private names of ATS, SpeechSynthesis and HIServices (10.5). |
 | ApplicationServices, CoreServices | `^ae[A-Z]` | C | Internal functions of the Apple Event Manager. The public names start with `AE`. |
 | Carbon | `^Ink[A-Z]`, but not the names of `Ink.h` (`InkText...`, `InkStrokeGet...`, `InkUserWritingMode` and 7 others) | C | Internal functions of the Ink handwriting service. |
 | Carbon | `^(BigDict\|LLLang\|DLList\|CharSL)[A-Z]`, `CharLegalUse`, `StrokeSort`, `gInk` and 20 other names | C | Internal functions of the Ink handwriting recognizer. |
 | Carbon | `^(SFS\|IBX\|IBCarbon\|TXNLL\|NSLX\|PMDNSSD)[A-Z]`, `^HIPerfTest`, `^CCP_` | C | Private speech feedback, nib coder, MLTE low level, NSL dialog, printer browsing, performance test and Carbon/Cocoa panel layers. |
+| Carbon | `^PM(Command\|Compatibility\|Manufacturer\|Model\|Serial)(Abbrv2?)?String$`, `^PMPrepareAppKit`, `^USB(GetDeviceID\|GetDeviceInfo2?\|IteratePrinters)$` and 22 other names | C | Internal printer browser, printer setup and AppKit bridge functions of the Print framework (10.5). |
+| Carbon | 33 printer browser and plug-in classes (`PMBrowserPlugin`, `PPDManager`, `TiogaModule`, `DNSSDBrowser`) | class | Objective-C classes of the printer browser and printer setup plug-ins of the Print framework (10.5). |
+| Carbon | `^HI(LevelIndicator\|Drag\|MenuItemView)[A-Z]`, `HIViewDrawNSImage`, `HIView...ImageContent`, `GetPixMapList...` and 18 other names | C | Private level indicator, drag tracking, menu item view, image content, Cocoa bridge and keyboard functions of HIToolbox (10.5). |
 | CoreServices | `^IA[A-Z]` | C | Internal index engine of SearchKit (`IAIndex`, `IAStorage`, `IABTree`). The public names start with `SK`. |
 | CoreServices | `^CS(Store\|Mem\|Ref)[A-Z]` | C | Internal storage, memory and reference layers of CarbonCore and LaunchServices. `CSIdentity` and `CSBackup` are public and are not in the pattern. |
 | CoreServices | `^(sb\|sc\|mds\|ndr)[A-Z]`, `^Store[A-Z]`, `^MD(Plist\|Store\|Lineage\|Backup)[A-Z]` | C | Internal Metadata (Spotlight) store and server interfaces. |
@@ -78,6 +85,16 @@ Objective-C classes. These rules apply to all patterns:
 | CoreServices | `^UCToken`, `^Umap[A-Z]`, `^Intl[A-Z]`, but not `IntlScript` and `IntlTokenize` | C | Internal tokenizer, Unicode mapping and international resource layers. |
 | CoreServices | `^(SEC_\|SECOID_\|SECITEM_\|PORT_\|PR_\|PL_\|NSS_\|CERT_)` | C | Internal ASN.1 and certificate code from NSS. |
 | CoreServices | `^(NWNode\|NWBrowser\|NSLX\|DTDB\|AIAT\|CCFM_\|FSReservation\|DCSDictionary\|DCSRecord)`, `_VDI$` | C | Private network browser, NSL, desktop database, allocator, CFM, file reservation and dictionary layers. |
+| CoreServices | `^(CFURL(Request\|Response\|Connection\|Credential\|Cache\|Protocol\|Download\|ProtectionSpace\|AuthChallenge)\|CFCachedURLResponse\|CFHTTPCookie\|CFHTTPConnection\|CFNScheduling\|Ntlm)[A-Z]`, `^kCFURL(Connection\|Credential\|Response)[A-Z]`, 7 `kCFStreamProperty...` names and 7 other names | C | Private URL loading, cookie, cache, credential and download layers of CFNetwork. Foundation uses them; they are public only in later releases. |
+| CoreServices | `^kNW(Node\|Browser)[A-Z]` | C | Constants of the private network browser. |
+| CoreServices | `^kCSBackup`, `^k(Backups?\|Snapshot)[A-Z]` and 3 other names | C | Keys and notifications of the Time Machine backup daemon. `BackupCore.h` declares only `CSBackupSetItemExcluded` and `CSBackupIsItemExcluded`. |
+| CoreServices | `^kMD(Indexing\|Config\|S[A-Z])`, 11 `kMDQuery...` keys, `^MDItem(Set\|Remove)Attribute` and 8 other names | C | Private indexing, configuration, server and attribute setter names of Metadata (Spotlight). |
+| CoreServices | `^DCS[A-Z]`, but not `DCSCopyTextDefinition` and `DCSGetTermRangeInString`, `^k?IDX[A-Z]` and 2 other names | C | Private dictionary panel and dictionary index (IDX) functions of DictionaryServices. |
+| CoreServices | `^CSIdentityStore`, `CSIdentityCreateUser`, `CSIdentityCreateGroup`, `CSIdentityGetVariant` and 7 other names | C | Private identity store layer of the Identity Services. The public functions use `CSIdentityAuthorityRef`. |
+| CoreServices | 22 `kLSSharedFileList...` names (file sharing, Dock, sidebar settings, item flags), `LSSharedFileListInsertItemAlias` and 3 other names | C | Private lists and alias calls of the shared file lists. |
+| CoreServices | 11 private `kLS...` attributes, 12 `kUTType...` device and folder types, `UTTypeCopyParentIdentifiers` and 4 other names | C | Private item attributes, device and folder types and type tree calls of Launch Services. |
+| CoreServices | `^kFS(FileManagerVolumeProperty\|VolumeProperty\|VolumeRefNum\|Is...Volume\|ReservationPidArray)`, `^FS(Path)?(Copy\|Move)Object(Async\|Sync)WithCallbacks$`, `^FS(Path)?(Copy\|Set\|Remove)ExtendedAttribute` | C | Private volume property, extended attribute and callback copy calls of the File Manager. |
+| CoreServices | `^kIS(Icon\|ARGB\|CGImageRef)` and 25 other names of 10.5 (`GetIconRefFromUTI`, `DebugGestalt`, `SKIndexFlushCache`, `UCCompileuchr`) | C | Private icon image, debug, script, keyboard layout and SearchKit cache functions of 10.5. |
 | AppKit | `^NS(Nav\|Theme\|ToolTip\|AppleMenu\|Download\|Accessibility)`, `Binder$`, nib templates (`NSWindowTemplate` and 4 others), `^NS(ColorPicker\|FontPanel\|RuleEditor\|SavePanel\|StatusBar)[A-Z]` | class | Private classes of AppKit: the Navigation (open and save) panels, window frames, tool tips, bindings, nib templates and the parts of public views. The capital letter after the prefix keeps the public classes `NSColorPicker`, `NSFontPanel`, `NSRuleEditor`, `NSSavePanel` and `NSStatusBar`. |
 | AppKit | `^NS(Nav\|FBE\|AppleMenu\|Download\|DrawTruth)[A-Z]`, `^NSAFM\w*Handle$`, `^NSAccessibilityRaise\w*Exception$` but not `NSAccessibilityRaiseBadArgumentException`, `^kTheme[A-Z]`, `^NX\w*Rect$` | C | Private names of AppKit: Navigation panels, file browser engine, Apple menu, downloads, theme metrics, accessibility errors and old NeXT rectangle functions. |
 | Foundation | `^NS(KeyValue\|Concrete\|Placeholder)`, `PredicateOperator$`, `^NSScript\w*Description$` but not `NSScriptClassDescription` and `NSScriptCommandDescription` | class | Private classes of Foundation: key-value coding helpers, class-cluster members, predicate operators and scripting descriptions. |
@@ -193,6 +210,9 @@ Objective-C classes. These rules apply to all patterns:
 | QuickTime | `_priv$` | C | Private variants of other QuickTime functions. Only QuickTime, because Kerberos has the public `krb5_mk_priv`. |
 | QuickTime | `^Media(...)$`: 145 `Media...` names such as `MediaAddSample`, `MediaGetSample`, `MediaSetDataHandler`, `MediaMoviesTask` | C | Internal media layer of the Movie Toolbox: the calls between a movie, its media and the media handler. `MediaHandlers.h` declares the public `Media...` calls and `Movies.h` declares `MediaDecodeTimeToSampleNum` and the other public ones. |
 | QuickTime | `^QTS(Cond\|Mod\|SM\|Log\|Network\|Timer)[A-Z]`, `^QTList[A-Z]`, `^QTSSourcer` but not the 8 public sourcer calls | C | Internal conductor, stream module, log, network, timer and sourcer layers of QuickTime Streaming, and the internal QTList XML lists. |
+| QuickTime | `^(AudioContext\|ChannelLayoutAccumulator\|QTSecurityPolicy\|QTMovieStatus\|QTMovieExportSession\|QTUIPanel\|Private\|VisualCompositorVU)[A-Z]`, `^kQT(ClosedCaption\|Subtitle)[A-Z]` and about 50 other names of 10.5 | C | Private layers of QuickTime 7.2 and 7.3: audio contexts, security policy, movie status, export sessions, subtitles, closed captions and profiles. |
+| QuickTime | `^QTAudioContext` but not the 4 public calls, `^QTVisualContext...` and `^kQTVisualContext...` names that `Movies.h` does not declare, `^QTVisualGraph[A-Z]`, the entry calls of `QTSampleTable` and 3 other names | C | Private parts of the audio context, visual context and sample table interfaces of QuickTime 7. |
+| QuickTime | `^(AudioEngine\|ChannelGuide\|CGFileCache\|CGSubscription\|PluginHelper\|MIMEPrefsUpdater\|QTHashTable\|QTWorkContext\|QTImageQueue\|QTDRMPrivAPI\|QTDebugKeys...)[A-Z]` (26 prefixes) | C | Internal audio engine, channel guide, browser plug-in helper, file cache, hash table, work context, image queue, DRM and debug layers of QuickTime. |
 | QuickTime | `New/Dispose/Invoke...UPP` families of internal callbacks (`QTAllocator...`, `QTHash...`, `QTSStreamModule`, `SHSendData` and others), `NewHandleSystemSafe` and 7 other names | C | Callbacks of internal QuickTime layers (allocators, hash tables, data stash, profiles, DRM, stream modules) and internal memory functions. |
 | Carbon | `^DrawTheme\w+WithContext$`, `CreateThemeDrawingContextForPort` and 13 other Appearance names, the `EventLoopObserver`, `ThemeTabTitleDrawWithContext` and 4 `TXN...` UPP families | C | Private Appearance Manager calls with a theme drawing context, and private callbacks of the Carbon event loop and MLTE. |
 | Carbon | `^TSM` input source, dead key and input mode names, `^TIS(CreateCompressed\|GetAppleKeyLayout\|InputMethodDataFileReader\|WriteKeyLayout)`, 13 `kTIS...` keys | C | Private layers of the Text Services Manager and of Text Input Sources. `TextServices.h` and `TextInputSources.h` declare the public names. |
@@ -265,7 +285,7 @@ private groups.
 | --- | ---: | --- | --- |
 | QuickTime | 1215 | `Media...AudioContext`/`VisualContext` 10, `QTSStatusH...` 16, `QTAudioContext...` 8, many small groups | No published prototypes are known for most of them; some are possibly private. |
 | ApplicationServices | 1166 | `kATSValidationRule...` 10, `kCTFontTable...` 8, `CGPatternGet...` 8, `PMPrinterSet...` 6, many small groups | The CoreText names are public only on 10.5 (declared for 10.5). The rest are probably private or later API. |
-| Carbon | 376 | `MChannel...` 7, `ICASharedMemory...` 4, `SetKeyboardEventKey...` 3, `HITheme...` text functions | `HIThemeGetTextColorForThemeBrush`, `HIThemeSetTextStroke` and `HIThemeGetUIFontType` have no known prototype. |
+| Carbon | 376 | `MChannel...` 7, `ICASharedMemory...` 4, `SetKeyboardEventKey...` 3, `HITheme...` text functions | `HIThemeGetTextColorForThemeBrush` and `HIThemeSetTextStroke` have no known prototype. |
 | CoreServices | 408 | `kCFStreamProperty...` 4, `OTSet...`/`OTInit...` 8, `CFHTTPConnection...` 4, `kWSAuth...` 3 | Mostly private CFNetwork and Open Transport names. |
 | libSystem | 408 | `xdr__lu_...` 31, private `notify...` 12, `malloc_zones` and other malloc globals 12, `CC_..._Transform` 3 | Probably all private (lookupd internals, `notify_private.h`, malloc debug globals). |
 | Security | 108 | `SecKeychain...` and `SecCertificate...` of the 10.4 `*Priv.h` headers | Private on 10.4; the names that 10.5 makes public are declared for 10.5. |
@@ -344,11 +364,11 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AppleShareClient.framework | no | 14 | 0 | 0% | 0 | 0% |
 | AppleShareClientCore.framework | no | 44 | 0 | 0% | 0 | 0% |
 | AppleTalk.framework | no | 104 | 0 | 0% | 0 | 0% |
-| ApplicationServices.framework | yes | 7247 | 2825 | 38% | 3256 | 70% |
+| ApplicationServices.framework | yes | 7247 | 2825 | 38% | 3258 | 70% |
 | AudioToolbox.framework | yes | 259 | 218 | 84% | 41 | 100% |
 | AudioUnit.framework | yes | 35 | 30 | 85% | 0 | 85% |
 | Automator.framework | yes | 83 | 3 | 3% | 80 | 100% |
-| Carbon.framework | yes | 3516 | 2642 | 75% | 498 | 87% |
+| Carbon.framework | yes | 3516 | 2642 | 75% | 500 | 87% |
 | Cocoa.framework | yes | 2 | 0 | 0% | 0 | 0% |
 | CoreAudio.framework | yes | 54 | 40 | 74% | 0 | 74% |
 | CoreAudioKit.framework | no | 1 | 0 | 0% | 0 | 0% |
@@ -356,7 +376,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreFoundation.framework | yes | 1046 | 866 | 82% | 180 | 100% |
 | CoreMIDI.framework | yes | 127 | 113 | 88% | 0 | 88% |
 | CoreMIDIServer.framework | yes | 128 | 124 | 96% | 0 | 96% |
-| CoreServices.framework | yes | 3064 | 2117 | 69% | 539 | 83% |
+| CoreServices.framework | yes | 3064 | 2119 | 69% | 607 | 86% |
 | DirectoryService.framework | yes | 95 | 95 | 100% | 0 | 100% |
 | DiscRecording.framework | yes | 867 | 694 | 80% | 173 | 100% |
 | DiscRecordingUI.framework | yes | 28 | 25 | 89% | 0 | 89% |
@@ -388,7 +408,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QTKit.framework | yes | 355 | 169 | 47% | 181 | 97% |
 | Quartz.framework | yes | 353 | 64 | 18% | 288 | 98% |
 | QuartzCore.framework | yes | 531 | 244 | 45% | 285 | 99% |
-| QuickTime.framework | yes | 4457 | 2535 | 56% | 707 | 67% |
+| QuickTime.framework | yes | 4457 | 2553 | 57% | 1091 | 75% |
 | ScreenSaver.framework | yes | 31 | 3 | 9% | 28 | 100% |
 | Scripting.framework | no | 2 | 0 | 0% | 0 | 0% |
 | Security.framework | yes | 1073 | 954 | 88% | 108 | 98% |
@@ -432,5 +452,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 32048 | 57% | 17772 | 84% |
+| **All** | | 55919 | 32068 | 57% | 18228 | 85% |
 <!-- parity table end -->

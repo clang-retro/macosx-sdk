@@ -156,3 +156,7 @@
 - variable: const CFStringRef kLSItemRoleHandlerFSRef
 - variable: const CFStringRef kLSDefaultLocalizedValueKey
 - variable: const CFStringRef kLSNotificationDatabaseSeedingComplete
+# Mac OS X 10.5: set an attribute of an item, and the quarantine
+# properties (LSQuarantine.h has their keys).
+- proto: OSStatus LSSetItemAttribute(const FSRef *inItem, LSRolesMask inRoles, CFStringRef inAttributeName, CFTypeRef inValue)
+- variable: const CFStringRef kLSItemQuarantineProperties

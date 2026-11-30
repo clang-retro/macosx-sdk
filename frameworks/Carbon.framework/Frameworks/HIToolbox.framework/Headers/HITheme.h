@@ -21,6 +21,7 @@
 #include <HIToolbox/Appearance.h>
 #include <HIToolbox/Controls.h>
 #include <HIToolbox/MacWindows.h>
+#include <ApplicationServices/ApplicationServices.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -520,6 +521,10 @@ enum {
 extern OSStatus HIThemeBeginFocus(CGContextRef inContext, HIThemeFocus inRing, void *inReserved) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 extern OSStatus HIThemeEndFocus(CGContextRef inContext) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && defined(CTFONT_H_)
+extern CTFontUIFontType HIThemeGetUIFontType(ThemeFontID inFontID) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 
 #pragma options align=reset
 

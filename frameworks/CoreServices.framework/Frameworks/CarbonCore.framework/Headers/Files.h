@@ -20,6 +20,11 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <sys/types.h>
 #include <sys/acl.h>
+#if !defined(__has_include) || __has_include(<DiskArbitration/DADisk.h>)
+#include <DiskArbitration/DADisk.h>
+#else
+typedef struct __DADisk *DADiskRef;
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -282,6 +287,61 @@ typedef UInt32 FSCatalogInfoBitmap;
 extern OSErr FSCreateFileAndOpenForkUnicode(const FSRef *parentRef, UniCharCount nameLength, const UniChar *name, FSCatalogInfoBitmap whichInfo, const FSCatalogInfo *catalogInfo, UniCharCount forkNameLength, const UniChar *forkName, SInt8 permissions, SInt16 *forkRefNum, FSRef *newRef) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 extern Boolean FSIsFSRefValid(const FSRef *ref) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus FSMoveObjectToTrashSync(const FSRef *source, FSRef *target, OptionBits options) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSMoveObjectToTrashAsync(FSFileOperationRef fileOp, const FSRef *source, OptionBits flags) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSPathMoveObjectToTrashSync(const char *sourcePath, char **targetPath, OptionBits options) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSPathMoveObjectToTrashAsync(FSFileOperationRef fileOp, const char *sourcePath, OptionBits flags) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+enum {
+    kFSReplaceObjectDefaultOptions = 0,
+    kFSReplaceObjectReplaceMetadata = 1,
+    kFSReplaceObjectSaveOriginalAsABackup = 2,
+    kFSReplaceObjectReplacePermissionInfo = 4,
+    kFSReplaceObjectPreservePermissionInfo = 8,
+    kFSReplaceObjectDoNotCheckObjectWriteAccess = 16,
+};
+
+extern OSStatus FSReplaceObject(const FSRef *originalObject, const FSRef *replacementObject, CFStringRef newName, CFStringRef temporaryName, const FSRef *temporaryDirectory, OptionBits flags, FSRef *resultObject) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSPathReplaceObject(const char *originalObjectPath, const char *replacementObjectPath, CFStringRef newName, CFStringRef temporaryName, const char *temporaryDirectoryPath, OptionBits flags) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSGetTemporaryDirectoryForReplaceObject(const FSRef *originalObject, FSRef *temporaryDirectory, OptionBits flags) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSPathGetTemporaryDirectoryForReplaceObject(const char *originalObjectPath, char *temporaryDirectoryPath, UInt32 maxPathSize, OptionBits flags) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSErr FSUnlinkObject(const FSRef *ref) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+typedef FSRefParam *FSRefParamPtr;
+
+extern OSErr PBUnlinkObjectSync(FSRefParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern void PBUnlinkObjectAsync(FSRefParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+typedef FSRef *FSRefPtr;
+
+extern OSErr FSResolveNodeID(FSVolumeRefNum volume, UInt32 nodeID, FSRefPtr newRef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSErr PBFSResolveNodeIDSync(FSRefParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern void PBFSResolveNodeIDAsync(FSRefParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSFlushVolume(FSVolumeRefNum vRefNum) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSGetVolumeParms(FSVolumeRefNum volume, GetVolParmsInfoBuffer *buffer, ByteCount bufferSize) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSGetVolumeMountInfoSize(FSVolumeRefNum volume, ByteCount *size) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSGetVolumeMountInfo(FSVolumeRefNum volume, BytePtr buffer, ByteCount bufferSize, ByteCount *actualSize) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus FSVolumeMount(BytePtr buffer, FSVolumeRefNum *mountedVolume) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus FSCopyDADiskForVolume(FSVolumeRefNum vRefNum, DADiskRef *disk) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus FSGetVolumeForDADisk(DADiskRef disk, FSVolumeRefNum *vRefNum) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 enum {
     fOnDesk = 1,
@@ -1093,8 +1153,6 @@ struct FSRef {
     UInt8 hidden[80];
 };
 
-typedef FSRef *FSRefPtr;
-
 struct UTCDateTime {
     UInt16 highSeconds;
     UInt32 lowSeconds;
@@ -1216,8 +1274,6 @@ struct FSRefParam {
     TextEncoding textEncodingHint;
     HFSUniStr255 *outName;
 };
-
-typedef FSRefParam *FSRefParamPtr;
 
 typedef struct OpaqueFSIterator *FSIterator;
 

@@ -29,6 +29,11 @@
 #include <HIToolbox/Drag.h>
 #include <HIToolbox/MacHelp.h>
 #include <HIToolbox/Menus.h>
+#if !defined(__has_include) || __has_include(<LaunchServices/LaunchServices.h>)
+#include <LaunchServices/LaunchServices.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
 #include <QD/QD.h>
 #else

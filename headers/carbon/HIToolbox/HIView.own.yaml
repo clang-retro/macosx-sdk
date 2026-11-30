@@ -284,3 +284,10 @@
 - proto: OSStatus HISegmentedViewCopySegmentImage(HIViewRef inSegmentedView, UInt32 inSegmentIndexOneBased, HIViewImageContentInfo *ioImage)
 - proto: OSStatus HIMenuGetContentView(MenuRef inMenu, ThemeMenuType inMenuType, HIViewRef *outView)
 - proto: MenuRef HIMenuViewGetMenu(HIViewRef inView)
+# Mac OS X 10.5: the IDs of the standard views of a window frame.
+- variable: const HIViewID kHIViewWindowCloseBoxID
+- variable: const HIViewID kHIViewWindowCollapseBoxID
+- variable: const HIViewID kHIViewWindowZoomBoxID
+- variable: const HIViewID kHIViewWindowToolbarButtonID
+- variable: const HIViewID kHIViewWindowTitleID
+- variable: const HIViewID kHIViewWindowToolbarID

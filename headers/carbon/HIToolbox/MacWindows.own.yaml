@@ -345,3 +345,8 @@
 - proto: OSStatus SetWindowToolbar(WindowRef inWindow, HIToolbarRef inToolbar)
 - proto: OSStatus ShowHideWindowToolbar(WindowRef inWindow, Boolean inShow, Boolean inAnimate)
 - proto: Boolean IsWindowToolbarVisible(WindowRef inWindow)
+# Mac OS X 10.5: the height of the bottom bar of a textured window, and
+# the mouse position in a coordinate space.
+- {proto: "OSStatus HIWindowSetBottomBarHeight(WindowRef inWindow, CGFloat inHeight)", if: &v105 "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "OSStatus HIWindowGetBottomBarHeight(WindowRef inWindow, CGFloat *outHeight)", if: *v105}
+- proto: HIPoint *HIGetMousePosition(HICoordinateSpace inSpace, void *inObject, HIPoint *outPoint)

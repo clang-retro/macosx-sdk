@@ -12,6 +12,7 @@
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
 #include <HIToolbox/Controls.h>
+#include <HIToolbox/HIView.h>
 #include <HIToolbox/Lists.h>
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
 #include <QD/QD.h>
@@ -210,6 +211,10 @@ typedef EditUnicodePostUpdateProcPtr EditUnicodePostUpdateUPP;
 extern EditUnicodePostUpdateUPP NewEditUnicodePostUpdateUPP(EditUnicodePostUpdateProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void DisposeEditUnicodePostUpdateUPP(EditUnicodePostUpdateUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void InvokeEditUnicodePostUpdateUPP(UniCharArrayHandle uniText, UniCharCount uniTextLength, UniCharArrayOffset iStartOffset, UniCharArrayOffset iEndOffset, void *refcon, EditUnicodePostUpdateUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus HIDisclosureTriangleSetDisplaysTitle(HIViewRef inDisclosureTriangle, Boolean inDisplaysTitle) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern Boolean HIDisclosureTriangleGetDisplaysTitle(HIViewRef inDisclosureTriangle) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 #pragma options align=reset
 
