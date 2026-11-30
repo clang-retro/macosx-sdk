@@ -229,3 +229,37 @@
 - proto: "ComponentResult RTPRssmReleasePacketList(RTPReassembler rtpr, RTPRssmPacket *inPacketListHead)"
 - proto: "ComponentResult RTPRssmIncrChunkRefCount(RTPReassembler rtpr, SHChunkRecord *inChunk)"
 - proto: "ComponentResult RTPRssmDecrChunkRefCount(RTPReassembler rtpr, SHChunkRecord *inChunk)"
+
+# -- Settings panels ---------------------------------------------------
+
+- typedef: {name: QTSPanelFilterParams, type: struct QTSPanelFilterParams}
+- callback: "Boolean QTSPanelFilterProcPtr(QTSPanelFilterParams *inParams, void *inRefCon)"
+
+# -- Statistics helpers ------------------------------------------------
+
+- typedef: {name: QTSStatHelper, type: struct QTSStatHelperRecord*}
+- typedef: {name: QTSStatHelperNextParams, type: struct QTSStatHelperNextParams}
+- proto: "OSErr QTSNewStatHelper(QTSPresentation inPresentation, QTSStream inStream, OSType inStatType, SInt32 inFlags, QTSStatHelper *outStatHelper)"
+- proto: "OSErr QTSDisposeStatHelper(QTSStatHelper inStatHelper)"
+- proto: "OSErr QTSStatHelperGetStats(QTSStatHelper inStatHelper)"
+- proto: "OSErr QTSStatHelperResetIter(QTSStatHelper inStatHelper)"
+- proto: "Boolean QTSStatHelperNext(QTSStatHelper inStatHelper, QTSStatHelperNextParams *ioParams)"
+- proto: "UInt32 QTSStatHelperGetNumStats(QTSStatHelper inStatHelper)"
+
+# -- Streaming preferences ---------------------------------------------
+
+- typedef: {name: QTSTransportPref, type: struct QTSTransportPref}
+- typedef: {name: QTSProxyPref, type: struct QTSProxyPref}
+- typedef: {name: QTSNoProxyPref, type: struct QTSNoProxyPref}
+- typedef: {name: QTSInstantOnPref, type: struct QTSInstantOnPref}
+- proto: "OSErr QTSPrefsAddProxySetting(OSType proxyType, SInt32 portNum, UInt32 flags, ConstStr255Param serverNameStr, ConstStr255Param userNameStr)"
+- proto: "OSErr QTSPrefsFindProxyByType(OSType proxyType, UInt32 flags, UInt32 flagsMask, QTSProxyPref **proxyHndl, SInt16 *count)"
+- proto: "OSErr QTSPrefsAddConnectionSetting(OSType protocol, SInt32 portID, UInt32 flags, UInt32 seed, Fixed weight)"
+- proto: "OSErr QTSPrefsFindConnectionByType(OSType protocol, UInt32 flags, UInt32 flagsMask, QTSTransportPref **connectionHndl, SInt16 *count)"
+- proto: "OSErr QTSPrefsGetActiveConnection(OSType protocol, QTSTransportPref *connectInfo)"
+- proto: "OSErr QTSPrefsGetNoProxyURLs(QTSNoProxyPref **noProxyHndl)"
+- proto: "OSErr QTSPrefsSetNoProxyURLs(char *urls, UInt32 flags, UInt32 seed)"
+- proto: "OSErr QTSPrefsAddProxyUserInfo(OSType proxyType, SInt32 flags, SInt32 flagsMask, StringPtr username, StringPtr password)"
+- proto: "OSErr QTSPrefsFindProxyUserInfoByType(OSType proxyType, SInt32 flags, SInt32 flagsMask, StringPtr username, StringPtr password)"
+- proto: "OSErr QTSPrefsGetInstantOnSettings(QTSInstantOnPref *outPref, SInt32 inFlags)"
+- proto: "OSErr QTSPrefsSetInstantOnSettings(QTSInstantOnPref *inPref, SInt32 inFlags)"

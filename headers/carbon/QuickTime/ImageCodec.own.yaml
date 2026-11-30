@@ -22,3 +22,111 @@
 - proto: "ComponentResult ImageTranscoderConvert(ImageTranscoderComponent itc, void *srcData, long srcDataSize, void **dstData, long *dstDataSize)"
 - proto: "ComponentResult ImageTranscoderDisposeData(ImageTranscoderComponent itc, void *dstData)"
 - proto: "ComponentResult ImageTranscoderEndSequence(ImageTranscoderComponent itc)"
+
+# -- Base codecs, sub codecs and effects -------------------------------
+
+# The parameter blocks whose layout we do not know are incomplete types:
+# a program can use only pointers to them.
+- typedef: {name: ImageSubCodecDecompressCapabilities, type: struct ImageSubCodecDecompressCapabilities}
+- typedef: {name: ImageSubCodecDecompressRecord, type: struct ImageSubCodecDecompressRecord}
+- typedef: {name: EffectSource, type: struct EffectSource}
+- typedef: {name: EffectSourcePtr, type: EffectSource*}
+- typedef: {name: EffectsFrameParams, type: struct EffectsFrameParams}
+- typedef: {name: EffectsFrameParamsPtr, type: EffectsFrameParams*}
+- typedef: {name: CDSequenceDataSource, type: struct CDSequenceDataSource}
+- typedef: {name: CDSequenceDataSourcePtr, type: CDSequenceDataSource*}
+- typedef: {name: QTParameterValidationOptions, type: long}
+- typedef: {name: SMPTEWipeType, type: unsigned long}
+- typedef: {name: SMPTEFlags, type: unsigned long}
+- typedef: {name: SMPTEFrameReference, type: long}
+
+- callback: "void ImageCodecTimeTriggerProcPtr(void *refcon)"
+- callback: "void ImageCodecDrawBandCompleteProcPtr(void *refcon, ComponentResult drawBandResult, UInt32 drawBandCompleteFlags)"
+- callback: "ComponentResult ImageCodecMPDrawBandProcPtr(void *refcon, ImageSubCodecDecompressRecord *drp)"
+
+# -- The calls of an image codec component -----------------------------
+
+- proto: "ComponentResult ImageCodecGetCodecInfo(ComponentInstance ci, CodecInfo *info)"
+- proto: "ComponentResult ImageCodecGetCompressionTime(ComponentInstance ci, PixMapHandle src, const Rect *srcRect, short depth, CodecQ *spatialQuality, CodecQ *temporalQuality, unsigned long *time)"
+- proto: "ComponentResult ImageCodecGetMaxCompressionSize(ComponentInstance ci, PixMapHandle src, const Rect *srcRect, short depth, CodecQ quality, long *size)"
+- proto: "ComponentResult ImageCodecPreCompress(ComponentInstance ci, CodecCompressParams *params)"
+- proto: "ComponentResult ImageCodecBandCompress(ComponentInstance ci, CodecCompressParams *params)"
+- proto: "ComponentResult ImageCodecPreDecompress(ComponentInstance ci, CodecDecompressParams *params)"
+- proto: "ComponentResult ImageCodecBandDecompress(ComponentInstance ci, CodecDecompressParams *params)"
+- proto: "ComponentResult ImageCodecBusy(ComponentInstance ci, ImageSequence seq)"
+- proto: "ComponentResult ImageCodecGetCompressedImageSize(ComponentInstance ci, ImageDescriptionHandle desc, Ptr data, long bufferSize, ICMDataProcRecordPtr dataProc, long *dataSize)"
+- proto: "ComponentResult ImageCodecGetSimilarity(ComponentInstance ci, PixMapHandle src, const Rect *srcRect, ImageDescriptionHandle desc, Ptr data, Fixed *similarity)"
+- proto: "ComponentResult ImageCodecTrimImage(ComponentInstance ci, ImageDescriptionHandle Desc, Ptr inData, long inBufferSize, ICMDataProcRecordPtr dataProc, Ptr outData, long outBufferSize, ICMFlushProcRecordPtr flushProc, Rect *trimRect, ICMProgressProcRecordPtr progressProc)"
+- proto: "ComponentResult ImageCodecRequestSettings(ComponentInstance ci, Handle settings, Rect *rp, ModalFilterUPP filterProc)"
+- proto: "ComponentResult ImageCodecGetSettings(ComponentInstance ci, Handle settings)"
+- proto: "ComponentResult ImageCodecSetSettings(ComponentInstance ci, Handle settings)"
+- proto: "ComponentResult ImageCodecFlush(ComponentInstance ci)"
+- proto: "ComponentResult ImageCodecSetTimeCode(ComponentInstance ci, void *timeCodeFormat, void *timeCodeTime)"
+- proto: "ComponentResult ImageCodecIsImageDescriptionEquivalent(ComponentInstance ci, ImageDescriptionHandle newDesc, Boolean *equivalent)"
+- proto: "ComponentResult ImageCodecNewMemory(ComponentInstance ci, Ptr *data, Size dataSize, long dataUse, ICMMemoryDisposedUPP memoryGoneProc, void *refCon)"
+- proto: "ComponentResult ImageCodecDisposeMemory(ComponentInstance ci, Ptr data)"
+- proto: "ComponentResult ImageCodecHitTestData(ComponentInstance ci, ImageDescriptionHandle desc, void *data, Size dataSize, Point where, Boolean *hit)"
+- proto: "ComponentResult ImageCodecNewImageBufferMemory(ComponentInstance ci, CodecDecompressParams *params, long flags, ICMMemoryDisposedUPP memoryGoneProc, void *refCon)"
+- proto: "ComponentResult ImageCodecExtractAndCombineFields(ComponentInstance ci, long fieldFlags, void *data1, long dataSize1, ImageDescriptionHandle desc1, void *data2, long dataSize2, ImageDescriptionHandle desc2, void *outputData, long *outDataSize, ImageDescriptionHandle descOut)"
+- proto: "ComponentResult ImageCodecGetMaxCompressionSizeWithSources(ComponentInstance ci, PixMapHandle src, const Rect *srcRect, short depth, CodecQ quality, CDSequenceDataSourcePtr sourceData, long *size)"
+- proto: "ComponentResult ImageCodecSetTimeBase(ComponentInstance ci, void *base)"
+- proto: "ComponentResult ImageCodecSourceChanged(ComponentInstance ci, UInt32 majorSourceChangeSeed, UInt32 minorSourceChangeSeed, CDSequenceDataSourcePtr sourceData, long *flagsOut)"
+- proto: "ComponentResult ImageCodecFlushFrame(ComponentInstance ci, UInt32 flags)"
+- proto: "ComponentResult ImageCodecGetSettingsAsText(ComponentInstance ci, Handle *text)"
+- proto: "ComponentResult ImageCodecGetParameterListHandle(ComponentInstance ci, Handle *parameterDescriptionHandle)"
+- proto: "ComponentResult ImageCodecGetParameterList(ComponentInstance ci, QTAtomContainer *parameterDescription)"
+- proto: "ComponentResult ImageCodecCreateStandardParameterDialog(ComponentInstance ci, QTAtomContainer parameterDescription, QTAtomContainer parameters, QTParameterDialogOptions dialogOptions, DialogPtr existingDialog, short existingUserItem, QTParameterDialog *createdDialog)"
+- proto: "ComponentResult ImageCodecIsStandardParameterDialogEvent(ComponentInstance ci, EventRecord *pEvent, QTParameterDialog createdDialog)"
+- proto: "ComponentResult ImageCodecDismissStandardParameterDialog(ComponentInstance ci, QTParameterDialog createdDialog)"
+- proto: "ComponentResult ImageCodecStandardParameterDialogDoAction(ComponentInstance ci, QTParameterDialog createdDialog, long action, void *params)"
+- proto: "ComponentResult ImageCodecNewImageGWorld(ComponentInstance ci, CodecDecompressParams *params, GWorldPtr *newGW, long flags)"
+- proto: "ComponentResult ImageCodecDisposeImageGWorld(ComponentInstance ci, GWorldPtr theGW)"
+- proto: "ComponentResult ImageCodecHitTestDataWithFlags(ComponentInstance ci, ImageDescriptionHandle desc, void *data, Size dataSize, Point where, long *hit, long hitFlags)"
+- proto: "ComponentResult ImageCodecValidateParameters(ComponentInstance ci, QTAtomContainer parameters, QTParameterValidationOptions validationFlags, StringPtr errorString)"
+- proto: "ComponentResult ImageCodecGetBaseMPWorkFunction(ComponentInstance ci, ComponentMPWorkFunctionUPP *workFunction, void **refCon, ImageCodecMPDrawBandUPP drawProc, void *drawProcRefCon)"
+- proto: "ComponentResult ImageCodecLockBits(ComponentInstance ci, CGrafPtr port)"
+- proto: "ComponentResult ImageCodecUnlockBits(ComponentInstance ci, CGrafPtr port)"
+- proto: "ComponentResult ImageCodecRequestGammaLevel(ComponentInstance ci, Fixed srcGammaLevel, Fixed dstGammaLevel, long *codecCanMatch)"
+- proto: "ComponentResult ImageCodecGetSourceDataGammaLevel(ComponentInstance ci, Fixed *sourceDataGammaLevel)"
+- proto: "ComponentResult ImageCodecGetDecompressLatency(ComponentInstance ci, TimeRecord *latency)"
+- proto: "ComponentResult ImageCodecMergeFloatingImageOntoWindow(ComponentInstance ci, UInt32 flags)"
+- proto: "ComponentResult ImageCodecRemoveFloatingImage(ComponentInstance ci, UInt32 flags)"
+- proto: "ComponentResult ImageCodecGetDITLForSize(ComponentInstance ci, Handle *ditl, Point *requestedSize)"
+- proto: "ComponentResult ImageCodecDITLInstall(ComponentInstance ci, DialogRef d, short itemOffset)"
+- proto: "ComponentResult ImageCodecDITLEvent(ComponentInstance ci, DialogRef d, short itemOffset, const EventRecord *theEvent, short *itemHit, Boolean *handled)"
+- proto: "ComponentResult ImageCodecDITLItem(ComponentInstance ci, DialogRef d, short itemOffset, short itemNum)"
+- proto: "ComponentResult ImageCodecDITLRemove(ComponentInstance ci, DialogRef d, short itemOffset)"
+- proto: "ComponentResult ImageCodecDITLValidateInput(ComponentInstance ci, Boolean *ok)"
+- proto: "ComponentResult ImageCodecGetPreferredChunkSizeAndAlignment(ComponentInstance ci, ImageDescriptionHandle desc, Fixed frameRate, UInt32 dataRate, long *bytesPerChunk, long *alignment)"
+
+# The compressor calls of the compression sessions (QuickTime 7).
+- proto: "ComponentResult ImageCodecPrepareToCompressFrames(ComponentInstance ci, ICMCompressorSessionRef session, ICMCompressionSessionOptionsRef compressionSessionOptions, ImageDescriptionHandle imageDescription, void *reserved, CFDictionaryRef *compressorPixelBufferAttributesOut)"
+- proto: "ComponentResult ImageCodecEncodeFrame(ComponentInstance ci, ICMCompressorSourceFrameRef sourceFrame, UInt32 flags)"
+- proto: "ComponentResult ImageCodecCompleteFrame(ComponentInstance ci, ICMCompressorSourceFrameRef sourceFrame, UInt32 flags)"
+- proto: "ComponentResult ImageCodecBeginPass(ComponentInstance ci, ICMCompressionPassModeFlags passModeFlags, UInt32 flags, ICMMultiPassStorageRef multiPassStorage)"
+- proto: "ComponentResult ImageCodecEndPass(ComponentInstance ci)"
+- proto: "ComponentResult ImageCodecProcessBetweenPasses(ComponentInstance ci, ICMMultiPassStorageRef multiPassStorage, Boolean *interpassProcessingDoneOut, ICMCompressionPassModeFlags *requestedNextPassModeFlagsOut)"
+
+# The calls that the base image decompressor makes to a sub codec.
+- proto: "ComponentResult ImageCodecPreflight(ComponentInstance ci, CodecDecompressParams *params)"
+- proto: "ComponentResult ImageCodecInitialize(ComponentInstance ci, ImageSubCodecDecompressCapabilities *cap)"
+- proto: "ComponentResult ImageCodecBeginBand(ComponentInstance ci, CodecDecompressParams *params, ImageSubCodecDecompressRecord *drp, long flags)"
+- proto: "ComponentResult ImageCodecDrawBand(ComponentInstance ci, ImageSubCodecDecompressRecord *drp)"
+- proto: "ComponentResult ImageCodecEndBand(ComponentInstance ci, ImageSubCodecDecompressRecord *drp, OSErr result, long flags)"
+- proto: "ComponentResult ImageCodecQueueStarting(ComponentInstance ci)"
+- proto: "ComponentResult ImageCodecQueueStopping(ComponentInstance ci)"
+- proto: "ComponentResult ImageCodecDroppingFrame(ComponentInstance ci, const ImageSubCodecDecompressRecord *drp)"
+- proto: "ComponentResult ImageCodecScheduleFrame(ComponentInstance ci, const ImageSubCodecDecompressRecord *drp, ImageCodecTimeTriggerUPP triggerProc, void *triggerProcRefCon)"
+- proto: "ComponentResult ImageCodecCancelTrigger(ComponentInstance ci)"
+- proto: "ComponentResult ImageCodecDecodeBand(ComponentInstance ci, ImageSubCodecDecompressRecord *drp, unsigned long flags)"
+
+# The calls of an effect component.
+- proto: "ComponentResult ImageCodecEffectSetup(ComponentInstance effect, EffectsFrameParamsPtr p)"
+- proto: "ComponentResult ImageCodecEffectBegin(ComponentInstance effect, CodecDecompressParams *decompressParams, EffectsFrameParamsPtr p)"
+- proto: "ComponentResult ImageCodecEffectRenderFrame(ComponentInstance effect, EffectsFrameParamsPtr p)"
+- proto: "ComponentResult ImageCodecEffectConvertEffectSourceToFormat(ComponentInstance effect, EffectSourcePtr sourceToConvert, ImageDescriptionHandle requestedDesc)"
+- proto: "ComponentResult ImageCodecEffectCancel(ComponentInstance effect, EffectsFrameParamsPtr p)"
+- proto: "ComponentResult ImageCodecEffectGetSpeed(ComponentInstance effect, QTAtomContainer parameters, Fixed *pFPS)"
+- proto: "ComponentResult ImageCodecEffectPrepareSMPTEFrame(ComponentInstance effect, PixMapPtr destPixMap, SMPTEFrameReference *returnValue)"
+- proto: "ComponentResult ImageCodecEffectDisposeSMPTEFrame(ComponentInstance effect, SMPTEFrameReference frameRef)"
+- proto: "ComponentResult ImageCodecEffectRenderSMPTEFrame(ComponentInstance effect, PixMapPtr destPixMap, SMPTEFrameReference frameRef, Fixed effectPercentageEven, Fixed effectPercentageOdd, Rect *pSourceRect, MatrixRecord *matrixP, SMPTEWipeType effectNumber, long xRepeat, long yRepeat, SMPTEFlags flags, Fixed penWidth, long strokeValue)"

@@ -144,7 +144,7 @@ private groups.
 
 | Framework | Missing | Largest groups | Notes |
 | --- | ---: | --- | --- |
-| QuickTime | 1879 | `New/Dispose/Invoke...UPP` 153, `ImageCodec...` 95, `QTSample...` 74, `QTSCond...` 67, `QTSSourcer...` 45, `QTList...` 44 | The UPP functions and the component calls (`ImageCodec`, `Media`, `DataCodec`) are public. `QTSCond` is possibly private. |
+| QuickTime | 1717 | `Media...` 234, `QTSCond...` 67, `QTSSourcer...` 45, `QTList...` 44, other `New/Dispose/Invoke...UPP` | Most `Media...` names are the internal media layer. `QTSSourcer` and `QTList` are possibly public; their prototypes are not known. `QTSCond` is possibly private. |
 | ApplicationServices | 1495 | `CGContext...` 129, `CTFont...` 81, `CGFont...` 79, `kCTFont...` 64, `CGImage...` 53, `PMTemplate...` 50 | CoreText is private on 10.4 but public on 10.5; it needs headers for 10.5 only. Many `CGContext`, `CGFont` and `CGImage` names are private (for example `CGContextGetDelegate`); compare with the 10.4 and 10.5 documentation. |
 | AppKit | 546 | `NSAccessibility...` 28, `NSSpeech...` 10, `NSColor...` classes 9, `NSToolbar...` classes 9, `NSFont...` 8, `NSRuler...` 8 | Many are private notification and key names. |
 | Carbon | 533 | `New/Dispose/Invoke...UPP` 72, `DrawTheme...` 22, `TSMGet...` 8, `GetTheme...` 7, `OSAInstall...` 7 | The 10.5 Text Input Sources (`TIS...`) and `HIWindow...` names are public. |
@@ -278,7 +278,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QTKit.framework | yes | 355 | 169 | 47% | 86 | 62% |
 | Quartz.framework | yes | 353 | 64 | 18% | 254 | 64% |
 | QuartzCore.framework | yes | 531 | 243 | 45% | 173 | 67% |
-| QuickTime.framework | yes | 4457 | 2367 | 53% | 211 | 55% |
+| QuickTime.framework | yes | 4457 | 2529 | 56% | 211 | 59% |
 | ScreenSaver.framework | yes | 31 | 3 | 9% | 0 | 9% |
 | Scripting.framework | no | 2 | 0 | 0% | 0 | 0% |
 | Security.framework | yes | 1073 | 856 | 79% | 0 | 79% |
@@ -322,5 +322,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 31283 | 55% | 14109 | 74% |
+| **All** | | 55919 | 31445 | 56% | 14109 | 75% |
 <!-- parity table end -->
