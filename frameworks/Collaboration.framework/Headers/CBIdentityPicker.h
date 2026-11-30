@@ -6,7 +6,9 @@
  */
 #import <AppKit/AppKit.h>
 
-@interface CBIdentityPicker : NSObject
+@interface CBIdentityPicker : NSObject {
+	void *_retro_CBIdentityPicker_reserved[2];
+}
 - (NSString *)title;
 - (void)setTitle:(NSString *)title;
 - (BOOL)allowsMultipleSelection;

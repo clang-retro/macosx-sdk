@@ -20,7 +20,9 @@ enum {
 };
 
 /* A file or a folder. */
-@interface DRFSObject : NSObject
+@interface DRFSObject : NSObject {
+	void *_retro_DRFSObject_reserved[1];
+}
 - (BOOL)isVirtual;
 - (NSString *)sourcePath;
 - (DRFolder *)parent;

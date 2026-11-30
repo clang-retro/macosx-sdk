@@ -8,7 +8,9 @@
 #import <AddressBook/ABTypedefs.h>
 
 /* A list of labeled values that cannot be changed. */
-@interface ABMultiValue : NSObject <NSCopying, NSMutableCopying>
+@interface ABMultiValue : NSObject <NSCopying, NSMutableCopying> {
+	void *_retro_ABMultiValue_reserved[4];
+}
 - (NSUInteger)count;
 - (id)valueAtIndex:(NSUInteger)index;
 - (NSString *)labelAtIndex:(NSUInteger)index;

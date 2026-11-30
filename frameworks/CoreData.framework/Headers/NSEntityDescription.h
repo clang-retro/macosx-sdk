@@ -13,7 +13,7 @@
 @interface NSEntityDescription : NSObject <NSCoding, NSCopying>
 {
 @private
-	void *_retro_NSEntityDescription_reserved[24];
+	void *_retro_NSEntityDescription_reserved[20];
 }
 + (NSEntityDescription *)entityForName:(NSString *)entityName inManagedObjectContext:(NSManagedObjectContext *)context;
 + (id)insertNewObjectForEntityForName:(NSString *)entityName inManagedObjectContext:(NSManagedObjectContext *)context;

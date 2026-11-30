@@ -15,6 +15,7 @@ extern NSString * const CalAlarmActionSound;
 {
 @private
 	id _reserved[8];
+	void *_retro_CalAlarm_reserved[1];
 }
 + (id)alarm;
 - (NSString *)action;

@@ -11,7 +11,7 @@
 @interface NSManagedObjectModel : NSObject <NSCoding, NSCopying>
 {
 @private
-	void *_retro_NSManagedObjectModel_reserved[10];
+	void *_retro_NSManagedObjectModel_reserved[8];
 }
 + (NSManagedObjectModel *)mergedModelFromBundles:(NSArray *)bundles;
 + (NSManagedObjectModel *)modelByMergingModels:(NSArray *)models;

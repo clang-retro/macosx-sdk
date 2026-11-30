@@ -10,12 +10,12 @@
 #include <Security/SecIdentity.h>
 
 /*
- * The instance size of this class is not known: do not make subclasses
- * with instance variables.
+ * The reserved words give the instance size of the class on Mac OS X
+ * 10.4 and 10.5 (measured).
  */
 @interface SFChooseIdentityPanel : NSPanel {
 @private
-	void *_retro_SFChooseIdentityPanel_reserved[16];
+	void *_retro_SFChooseIdentityPanel_reserved[14];
 }
 + (SFChooseIdentityPanel *)sharedChooseIdentityPanel;
 - (int)runModalForIdentities:(NSArray *)identities message:(NSString *)message;

@@ -46,7 +46,7 @@ typedef enum {
 /* A reference to one or more objects of a container. */
 @interface NSScriptObjectSpecifier : NSObject <NSCoding> {
 @private
-	void *_retro_reserved[8];
+	void *_retro_NSScriptObjectSpecifier_reserved[7];
 }
 + (NSScriptObjectSpecifier *)objectSpecifierWithDescriptor:(NSAppleEventDescriptor *)descriptor AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (id)initWithContainerSpecifier:(NSScriptObjectSpecifier *)container key:(NSString *)property;
@@ -105,7 +105,7 @@ typedef enum {
 /* An insertion position relative to an object. */
 @interface NSPositionalSpecifier : NSObject {
 @private
-	void *_retro_reserved[6];
+	void *_retro_NSPositionalSpecifier_reserved[5];
 }
 - (id)initWithPosition:(NSInsertionPosition)position objectSpecifier:(NSScriptObjectSpecifier *)specifier;
 - (NSInsertionPosition)position AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;

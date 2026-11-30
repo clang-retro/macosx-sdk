@@ -14,11 +14,11 @@ QTKIT_EXTERN NSString *const QTMovieViewControllerVisibleBinding;
 QTKIT_EXTERN NSString *const QTMovieViewPreservesAspectRatioBinding;
 QTKIT_EXTERN NSString *const QTMovieViewFillColorBinding;
 
-/* A movie view. The size of the instance variables was not measured on
- * a real system: do not make subclasses with instance variables. */
+/* A movie view. The reserved words give the instance size of the class
+ * on Mac OS X 10.4 and 10.5 (measured). */
 @interface QTMovieView : NSView <NSUserInterfaceValidations> {
 @private
-	void *_retro_QTMovieView_reserved[8];
+	void *_retro_QTMovieView_reserved[9];
 }
 - (QTMovie *)movie;
 - (void)setMovie:(QTMovie *)movie;

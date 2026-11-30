@@ -9,8 +9,8 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 
-/* The size of the instance variables of the classes here was not
- * measured on a real system: do not make subclasses. */
+/* The reserved words of the classes here give the instance sizes of
+ * the classes on Mac OS X 10.5 (measured). */
 /* The notifications and attributes of a device. */
 QTKIT_EXTERN NSString *const QTCaptureDeviceWasConnectedNotification AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 QTKIT_EXTERN NSString *const QTCaptureDeviceWasDisconnectedNotification AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
@@ -33,7 +33,7 @@ QTKIT_EXTERN NSString *const QTCaptureDeviceSuspendedAttribute AVAILABLE_MAC_OS_
 /* A capture device. */
 @interface QTCaptureDevice : NSObject <NSCoding> {
 @private
-	void *_retro_QTCaptureDevice_reserved[1];
+	void *_retro_QTCaptureDevice_reserved[4];
 }
 + (NSArray *)inputDevices;
 + (NSArray *)inputDevicesWithMediaType:(NSString *)mediaType;

@@ -15,7 +15,7 @@ enum {
 @interface NSFetchRequestExpression : NSExpression
 {
 @private
-	void *_retro_NSFetchRequestExpression_reserved[4];
+	void *_retro_NSFetchRequestExpression_reserved[7];
 }
 + (NSExpression *)expressionForFetch:(NSExpression *)fetch context:(NSExpression *)context countOnly:(BOOL)countFlag;
 - (NSExpression *)requestExpression;

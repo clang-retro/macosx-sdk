@@ -8,15 +8,7 @@
 
 @interface AMBundleAction : AMAction <NSCoding, NSCopying>
 {
-@private
-	IBOutlet NSView *_view;
-	NSBundle *_bundle;
-	NSArray *_topLevelObjects;
-	NSMutableDictionary *_parameters;
-	id _bundleReserved;
-	id _bundleReserved2;
-	id _bundleReserved3;
-	id _bundleReserved4;
+	void *_retro_AMBundleAction_reserved[7];
 }
 - (void)awakeFromBundle;
 - (BOOL)hasView;

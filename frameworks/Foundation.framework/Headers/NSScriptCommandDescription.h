@@ -12,7 +12,7 @@
    its result. */
 @interface NSScriptCommandDescription : NSObject <NSCoding> {
 @private
-	void *_retro_reserved[9];
+	void *_retro_NSScriptCommandDescription_reserved[8];
 }
 - (id)initWithSuiteName:(NSString *)suiteName commandName:(NSString *)commandName dictionary:(NSDictionary *)commandDeclaration AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (NSString *)suiteName;

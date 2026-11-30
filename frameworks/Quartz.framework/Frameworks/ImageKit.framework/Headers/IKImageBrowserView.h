@@ -59,11 +59,7 @@ typedef enum {
 
 @interface IKImageBrowserView : NSView
 {
-@private
-	id _dataSource;
-	id _dataSourceProxy;
-	id _delegate;
-	void *_reserved[16];
+	void *_retro_IKImageBrowserView_reserved[6];
 }
 - (id)initWithFrame:(NSRect)frame;
 

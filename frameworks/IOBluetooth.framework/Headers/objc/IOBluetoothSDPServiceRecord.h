@@ -12,7 +12,9 @@
 @class IOBluetoothDevice, IOBluetoothSDPDataElement;
 
 /* An SDP service record. */
-@interface IOBluetoothSDPServiceRecord : NSObject <NSCoding>
+@interface IOBluetoothSDPServiceRecord : NSObject <NSCoding> {
+	void *_retro_IOBluetoothSDPServiceRecord_reserved[3];
+}
 + (IOBluetoothSDPServiceRecord *)withServiceDictionary:(NSDictionary *)serviceDict device:(IOBluetoothDevice *)device;
 - (id)initWithServiceDictionary:(NSDictionary *)serviceDict device:(IOBluetoothDevice *)device;
 + (IOBluetoothSDPServiceRecord *)withSDPServiceRecordRef:(IOBluetoothSDPServiceRecordRef)sdpServiceRecordRef;

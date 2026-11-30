@@ -11,7 +11,7 @@
 /* A document with a managed object context. */
 @interface NSPersistentDocument : NSDocument {
 @private
-	void *_retro_NSPersistentDocument_reserved[3];
+	void *_retro_NSPersistentDocument_reserved[7];
 }
 - (NSManagedObjectContext *)managedObjectContext;
 - (void)setManagedObjectContext:(NSManagedObjectContext *)managedObjectContext;

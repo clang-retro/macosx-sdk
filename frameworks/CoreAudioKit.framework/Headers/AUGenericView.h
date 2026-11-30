@@ -2,8 +2,8 @@
  * AUGenericView.h: a Cocoa view that shows the parameters of an audio
  * unit with standard controls.
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
- * Written from the published Core Audio Kit documentation. The instance
- * variables are not in this header, so do not make subclasses of it.
+ * Written from the published Core Audio Kit documentation. The class
+ * has the instance size of the class on Mac OS X (measured).
  */
 #import <Cocoa/Cocoa.h>
 #include <AudioUnit/AudioUnit.h>
@@ -14,7 +14,9 @@ enum {
     AUViewParametersDisplayFlag = 1 << 2
 };
 
-@interface AUGenericView : NSView
+@interface AUGenericView : NSView {
+	void *_retro_AUGenericView_reserved[32];
+}
 - (AUGenericView *)initWithAudioUnit:(AudioUnit)inAudioUnit;
 - (AUGenericView *)initWithAudioUnit:(AudioUnit)inAudioUnit
                         displayFlags:(UInt32)inFlags;

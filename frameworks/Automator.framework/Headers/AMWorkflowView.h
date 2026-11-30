@@ -13,6 +13,7 @@
 @private
 	id _signpost;
 	id _reserved[4];
+	void *_retro_AMWorkflowView_reserved[12];
 }
 - (BOOL)isEditable;
 - (void)setEditable:(BOOL)flag;

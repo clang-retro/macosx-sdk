@@ -17,6 +17,7 @@
 	AMWorkflowView *_workflowView;
 	id _delegate;
 	id _reserved[4];
+	void *_retro_AMWorkflowController_reserved[6];
 }
 - (AMWorkflow *)workflow;
 - (void)setWorkflow:(AMWorkflow *)workflow;

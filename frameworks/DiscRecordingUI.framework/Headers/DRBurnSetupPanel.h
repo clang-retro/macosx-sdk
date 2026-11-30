@@ -10,7 +10,9 @@
 extern NSString *const DRBurnSetupPanelDefaultButtonDefaultTitle;
 
 /* The burn setup panel. */
-@interface DRBurnSetupPanel : DRSetupPanel
+@interface DRBurnSetupPanel : DRSetupPanel {
+	void *_retro_DRBurnSetupPanel_reserved[13];
+}
 + (DRBurnSetupPanel *)setupPanel;
 - (void)setDefaultButtonTitle:(NSString *)title;
 - (void)setCanSelectTestBurn:(BOOL)flag;

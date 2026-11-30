@@ -14,8 +14,7 @@ extern NSString * const QCCompositionPickerPanelDidSelectCompositionNotification
 /* A view that shows compositions to select from. */
 @interface QCCompositionPickerView : NSView
 {
-@private
-	void *_reserved[8];
+	void *_retro_QCCompositionPickerView_reserved[1];
 }
 - (void)setCompositionsFromRepositoryWithProtocol:(NSString *)protocol andAttributes:(NSDictionary *)attributes;
 - (NSArray *)compositions;
@@ -55,8 +54,7 @@ extern NSString * const QCCompositionPickerPanelDidSelectCompositionNotification
 /* A panel with a composition picker view. */
 @interface QCCompositionPickerPanel : NSPanel
 {
-@private
-	void *_reserved[4];
+	void *_retro_QCCompositionPickerPanel_reserved[1];
 }
 + (QCCompositionPickerPanel *)sharedCompositionPickerPanel;
 - (QCComposition *)selectedComposition;
@@ -66,8 +64,7 @@ extern NSString * const QCCompositionPickerPanelDidSelectCompositionNotification
 /* A view that shows the inputs of a composition renderer. */
 @interface QCCompositionParameterView : NSView
 {
-@private
-	void *_reserved[8];
+	void *_retro_QCCompositionParameterView_reserved[1];
 }
 - (void)setCompositionRenderer:(id <QCCompositionRenderer>)renderer;
 - (id <QCCompositionRenderer>)compositionRenderer;

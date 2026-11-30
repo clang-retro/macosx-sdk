@@ -10,7 +10,9 @@
 
 /* A burn. The layout is a DRTrack, an array of tracks (one session) or
    an array of arrays of tracks (several sessions). */
-@interface DRBurn : NSObject
+@interface DRBurn : NSObject {
+	void *_retro_DRBurn_reserved[1];
+}
 + (DRBurn *)burnForDevice:(DRDevice *)device;
 - (id)initWithDevice:(DRDevice *)device;
 - (void)writeLayout:(id)layout;

@@ -10,7 +10,9 @@
 
 /* An L2CAP channel. The delegate gets the messages of
    IOBluetoothL2CAPChannelDelegate. */
-@interface IOBluetoothL2CAPChannel : IOBluetoothObject
+@interface IOBluetoothL2CAPChannel : IOBluetoothObject {
+	void *_retro_IOBluetoothL2CAPChannel_reserved[13];
+}
 + (IOBluetoothUserNotification *)registerForChannelOpenNotifications:(id)object selector:(SEL)selector;
 + (IOBluetoothUserNotification *)registerForChannelOpenNotifications:(id)object selector:(SEL)selector
                                                               withPSM:(BluetoothL2CAPPSM)psm

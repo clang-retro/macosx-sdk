@@ -16,14 +16,7 @@ enum {
 /* Records operations in groups, and undoes and redoes the groups. */
 @interface NSUndoManager : NSObject {
 @private
-	id _retro_undoStack;
-	id _retro_redoStack;
-	NSArray *_retro_runLoopModes;
-	NSInteger _retro_disabled;
-	id _retro_proxy;
-	void *_retro_target;
-	void *_retro_reserved[3];
-	NSUInteger _retro_flags;
+	void *_retro_NSUndoManager_reserved[9];
 }
 - (void)beginUndoGrouping;
 - (void)endUndoGrouping;

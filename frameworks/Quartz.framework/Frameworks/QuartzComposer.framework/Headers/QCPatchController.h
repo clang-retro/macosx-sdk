@@ -9,5 +9,6 @@
 {
 @private
 	void *_QCPatchControllerPrivate[4];
+	void *_retro_QCPatchController_reserved[1];
 }
 @end

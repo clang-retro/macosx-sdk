@@ -11,7 +11,9 @@
 @class NSArray, NSData, NSNumber, NSString, IOBluetoothSDPUUID;
 
 /* An SDP data element. */
-@interface IOBluetoothSDPDataElement : NSObject <NSCoding>
+@interface IOBluetoothSDPDataElement : NSObject <NSCoding> {
+	void *_retro_IOBluetoothSDPDataElement_reserved[4];
+}
 + (IOBluetoothSDPDataElement *)withElementValue:(NSObject *)element;
 + (IOBluetoothSDPDataElement *)withType:(BluetoothSDPDataElementTypeDescriptor)type
                          sizeDescriptor:(BluetoothSDPDataElementSizeDescriptor)newSizeDescriptor

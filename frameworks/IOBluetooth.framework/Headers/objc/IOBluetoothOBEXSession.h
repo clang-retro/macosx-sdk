@@ -10,7 +10,9 @@
 @class IOBluetoothDevice, IOBluetoothRFCOMMChannel, IOBluetoothSDPServiceRecord;
 
 /* An OBEX session with a Bluetooth transport. */
-@interface IOBluetoothOBEXSession : OBEXSession
+@interface IOBluetoothOBEXSession : OBEXSession {
+	void *_retro_IOBluetoothOBEXSession_reserved[13];
+}
 + (IOBluetoothOBEXSession *)withSDPServiceRecord:(IOBluetoothSDPServiceRecord *)inSDPServiceRecord;
 + (IOBluetoothOBEXSession *)withDevice:(IOBluetoothDevice *)inDevice
                              channelID:(BluetoothRFCOMMChannelID)inRFCOMMChannelID;

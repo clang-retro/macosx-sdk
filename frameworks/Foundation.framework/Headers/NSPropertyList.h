@@ -23,7 +23,9 @@ typedef enum {
 } NSPropertyListFormat;
 
 /* Changes property lists to and from data. */
-@interface NSPropertyListSerialization : NSObject
+@interface NSPropertyListSerialization : NSObject {
+	void *_retro_NSPropertyListSerialization_reserved[6];
+}
 + (BOOL)propertyList:(id)plist isValidForFormat:(NSPropertyListFormat)format;
 + (NSData *)dataFromPropertyList:(id)plist format:(NSPropertyListFormat)format errorDescription:(NSString **)errorString;
 + (id)propertyListFromData:(NSData *)data mutabilityOption:(NSPropertyListMutabilityOptions)opt format:(NSPropertyListFormat *)format errorDescription:(NSString **)errorString;

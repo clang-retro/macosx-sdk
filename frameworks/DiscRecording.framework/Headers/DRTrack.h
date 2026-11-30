@@ -9,7 +9,9 @@
 @class DRBurn, DRFolder, DRMSF;
 
 /* A track. The producer gets the messages of DRTrackDataProduction. */
-@interface DRTrack : NSObject
+@interface DRTrack : NSObject {
+	void *_retro_DRTrack_reserved[1];
+}
 - (id)initWithProducer:(id)producer;
 - (NSDictionary *)properties;
 - (void)setProperties:(NSDictionary *)properties;

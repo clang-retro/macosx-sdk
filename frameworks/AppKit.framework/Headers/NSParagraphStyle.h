@@ -29,7 +29,7 @@ typedef enum _NSLineBreakMode {
 /* A tab stop: a location and an alignment. */
 @interface NSTextTab : NSObject <NSCopying, NSCoding> {
 @private
-	void *_retro_NSTextTab_reserved[4];
+	void *_retro_NSTextTab_reserved[3];
 }
 - (id)initWithTextAlignment:(NSTextAlignment)alignment location:(float)loc options:(NSDictionary *)options AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 - (NSTextAlignment)alignment AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;

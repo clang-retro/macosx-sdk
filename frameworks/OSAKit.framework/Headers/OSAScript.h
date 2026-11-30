@@ -36,6 +36,7 @@ typedef enum {
 {
 @private
 	OSAScriptPrivate *_private;
+	void *_retro_OSAScript_reserved[6];
 }
 - (id)initWithSource:(NSString *)source;
 - (id)initWithSource:(NSString *)source language:(OSALanguage *)language;

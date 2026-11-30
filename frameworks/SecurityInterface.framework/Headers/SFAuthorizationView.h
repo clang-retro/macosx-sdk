@@ -18,12 +18,12 @@ typedef enum {
 } SFAuthorizationViewState;
 
 /*
- * The instance size of this class is not known: do not make subclasses
- * with instance variables.
+ * The reserved words give the instance size of the class on Mac OS X
+ * 10.4 and 10.5 (measured).
  */
 @interface SFAuthorizationView : NSView {
 @private
-	void *_retro_SFAuthorizationView_reserved[16];
+	void *_retro_SFAuthorizationView_reserved[11];
 }
 - (void)setString:(AuthorizationString)authorizationString;
 - (void)setAuthorizationRights:(const AuthorizationRights *)authorizationRights;

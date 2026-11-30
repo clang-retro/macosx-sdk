@@ -11,7 +11,9 @@
 
 /* A device inquiry. The delegate gets the messages of
    IOBluetoothDeviceInquiryDelegate. */
-@interface IOBluetoothDeviceInquiry : NSObject
+@interface IOBluetoothDeviceInquiry : NSObject {
+	void *_retro_IOBluetoothDeviceInquiry_reserved[16];
+}
 + (IOBluetoothDeviceInquiry *)inquiryWithDelegate:(id)delegate;
 - (id)initWithDelegate:(id)delegate;
 - (id)delegate;

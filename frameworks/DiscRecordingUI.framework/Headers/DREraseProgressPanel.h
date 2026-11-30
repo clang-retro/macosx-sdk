@@ -12,7 +12,9 @@ extern NSString *const DREraseProgressPanelWillBeginNotification;
 extern NSString *const DREraseProgressPanelDidFinishNotification;
 
 /* The erase progress panel. */
-@interface DREraseProgressPanel : NSPanel
+@interface DREraseProgressPanel : NSPanel {
+	void *_retro_DREraseProgressPanel_reserved[8];
+}
 + (DREraseProgressPanel *)progressPanel;
 - (void)beginProgressSheetForErase:(DRErase *)erase modalForWindow:(NSWindow *)docWindow;
 - (void)beginProgressPanelForErase:(DRErase *)erase;

@@ -15,11 +15,11 @@ QTKIT_EXTERN NSString *const QTDataReferenceTypePointer;
 QTKIT_EXTERN NSString *const QTDataReferenceTypeResource;
 QTKIT_EXTERN NSString *const QTDataReferenceTypeURL;
 
-/* A data reference. The size of the instance variables was not
- * measured on a real system: do not make subclasses. */
+/* A data reference. The reserved words give the instance
+ * size of the class on Mac OS X (measured). */
 @interface QTDataReference : NSObject <NSCoding> {
 @private
-	void *_retro_QTDataReference_reserved[4];
+	void *_retro_QTDataReference_reserved[10];
 }
 + (id)dataReferenceWithDataRef:(Handle)dataRef type:(NSString *)type;
 + (id)dataReferenceWithDataRefData:(NSData *)dataRefData type:(NSString *)type;

@@ -21,7 +21,7 @@ typedef NSUInteger NSEntityMappingType;
 @interface NSEntityMapping : NSObject
 {
 @private
-	void *_retro_NSEntityMapping_reserved[16];
+	void *_retro_NSEntityMapping_reserved[15];
 }
 - (NSString *)name;
 - (void)setName:(NSString *)name;

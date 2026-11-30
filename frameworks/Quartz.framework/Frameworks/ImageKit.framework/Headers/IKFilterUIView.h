@@ -13,6 +13,7 @@
 	CIFilter *_filter;
 	NSObjectController *_objectController;
 	void *_reserved[4];
+	void *_retro_IKFilterUIView_reserved[2];
 }
 + (id)viewWithFrame:(NSRect)frameRect filter:(CIFilter *)inFilter;
 - (id)initWithFrame:(NSRect)frameRect filter:(CIFilter *)inFilter;

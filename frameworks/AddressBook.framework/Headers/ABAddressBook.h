@@ -12,7 +12,9 @@
 @class ABSearchElement;
 
 /* The database of people and groups. */
-@interface ABAddressBook : NSObject
+@interface ABAddressBook : NSObject {
+	void *_retro_ABAddressBook_reserved[13];
+}
 /* Return the address book of the user. */
 + (ABAddressBook *)sharedAddressBook;
 - (NSArray *)recordsMatchingSearchElement:(ABSearchElement *)search;

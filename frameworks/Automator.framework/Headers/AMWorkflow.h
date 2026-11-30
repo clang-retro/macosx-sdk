@@ -13,6 +13,7 @@
 @private
 	id _signpost;
 	id _reserved;
+	void *_retro_AMWorkflow_reserved[18];
 }
 + (id)runWorkflowAtURL:(NSURL *)fileURL withInput:(id)input error:(NSError **)error;
 - (id)initWithContentsOfURL:(NSURL *)fileURL error:(NSError **)outError;

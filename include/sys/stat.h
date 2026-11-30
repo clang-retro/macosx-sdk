@@ -378,8 +378,11 @@ int	umaskx_np(filesec_t);
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 #ifndef _POSIX_C_SOURCE
 /*
- * The stat structure with 64-bit inode numbers of Mac OS X 10.5.
+ * The stat structure with 64-bit inode numbers of Mac OS X 10.5. The
+ * 64-bit members have 4-byte alignment: the structure is 108 bytes on
+ * PowerPC (measured on Mac OS X 10.5).
  */
+#pragma pack(4)
 struct stat64 {
 	dev_t		st_dev;		/* ID of device containing file */
 	mode_t		st_mode;	/* Mode of file */
@@ -400,6 +403,7 @@ struct stat64 {
 	__int32_t	st_lspare;	/* RESERVED */
 	__int64_t	st_qspare[2];	/* RESERVED */
 };
+#pragma pack()
 
 int	lchmod(const char *, mode_t);
 int	fstat64(int, struct stat64 *);
