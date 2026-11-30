@@ -38,6 +38,13 @@ __BEGIN_DECLS
 
 #include <IOKit/hid/IOHIDKeys.h>
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: it includes
+ * the headers of the HID Manager of Mac OS X 10.5 (IOHIDManager.h and
+ * the headers that it includes), as the Mac OS X 10.5 IOHIDLib.h does.
+ */
+#include <IOKit/hid/IOHIDManager.h>
+
 struct IOHIDEventStruct
 {
     IOHIDElementType	type;

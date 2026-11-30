@@ -65,6 +65,7 @@ IOKit.framework/Headers/hidsystem/IOHIDParameter.h	IOHIDFamily-185.38/IOHIDSyste
 IOKit.framework/Headers/hidsystem/IOHIDShared.h	IOHIDFamily-185.38/IOHIDSystem/IOKit/hidsystem/IOHIDShared.h	copy
 IOKit.framework/Headers/hidsystem/IOHIDTypes.h	IOHIDFamily-185.38/IOHIDSystem/IOKit/hidsystem/IOHIDTypes.h	copy
 IOKit.framework/Headers/hidsystem/IOLLEvent.h	IOHIDFamily-185.38/IOHIDSystem/IOKit/hidsystem/IOLLEvent.h	copy
+IOKit.framework/Headers/hidsystem/event_status_driver.h	IOKitUser-184/hidsystem.subproj/event_status_driver.h	copy
 IOKit.framework/Headers/hidsystem/ev_keymap.h	IOHIDFamily-185.38/IOHIDSystem/IOKit/hidsystem/ev_keymap.h	copy
 IOKit.framework/Headers/i2c/IOI2CInterface.h	IOGraphics-193.2.2/IOGraphicsFamily/IOKit/i2c/IOI2CInterface.h	copy
 IOKit.framework/Headers/i386/IOSharedLockImp.h	xnu-792.25.20/iokit/IOKit/i386/IOSharedLockImp.h	copy

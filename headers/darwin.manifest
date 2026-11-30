@@ -85,6 +85,7 @@ dev/ppc/EventShmemLock.h	xnu-792.25.20/iokit/include/bsddev/ppc/EventShmemLock.h
 dev/ppc/event.h	xnu-792.25.20/iokit/include/bsddev/ppc/event.h	copy
 dev/ppc/evio.h	xnu-792.25.20/iokit/include/bsddev/i386/evio.h	copy
 dev/ppc/evsio.h	xnu-792.25.20/iokit/include/bsddev/i386/evsio.h	copy
+drivers/event_status_driver.h	xnu-792.25.20/iokit/include/drivers/event_status_driver.h	copy
 device/device_port.h	xnu-792.25.20/osfmk/device/device_port.h	copy
 device/device_types.h	xnu-792.25.20/osfmk/device/device_types.h	copy
 dirent.h	Libc-391.5.22/include/dirent.h	copy

@@ -47,6 +47,16 @@
 
 #include <IOKit/OSMessageNotification.h>
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: it adds
+ * IOObjectCopyClass, IOObjectCopySuperclassForClass and
+ * IOObjectCopyBundleIdentifierForClass (Mac OS X 10.4), and
+ * IOConnectMapMemory64, IOConnectUnmapMemory64 and the IOConnectCall
+ * functions (Mac OS X 10.5). IOKit of these releases exports them and
+ * the SDKs of these releases declare them.
+ */
+#include <AvailabilityMacros.h>
+
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -244,6 +254,28 @@ IOObjectIsEqualTo(
 int
 IOObjectGetRetainCount(
 	io_object_t	object );
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_4
+
+/* Return the class name of an IOKit object, as a CFString. */
+CFStringRef
+IOObjectCopyClass(
+	io_object_t	object )
+AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+/* Return the name of the superclass of the class CLASSNAME. */
+CFStringRef
+IOObjectCopySuperclassForClass(
+	CFStringRef	classname )
+AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+/* Return the bundle identifier of the kext that defines the class CLASSNAME. */
+CFStringRef
+IOObjectCopyBundleIdentifierForClass(
+	CFStringRef	classname )
+AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#endif /* MAC_OS_X_VERSION_10_4 */
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
@@ -558,6 +590,112 @@ IOConnectUnmapMemory(
 	unsigned int	memoryType,
 	task_port_t	intoTask,
 	vm_address_t	atAddress );
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_5
+
+/* Like IOConnectMapMemory, with 64-bit addresses and sizes. */
+kern_return_t
+IOConnectMapMemory64(
+	io_connect_t		connect,
+	uint32_t		memoryType,
+	task_port_t		intoTask,
+	mach_vm_address_t *	atAddress,
+	mach_vm_size_t *	ofSize,
+	IOOptionBits		options )
+AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Like IOConnectUnmapMemory, with a 64-bit address. */
+kern_return_t
+IOConnectUnmapMemory64(
+	io_connect_t		connect,
+	uint32_t		memoryType,
+	task_port_t		fromTask,
+	mach_vm_address_t	atAddress )
+AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Call the method SELECTOR of a user client with scalar and structure
+   arguments. */
+kern_return_t
+IOConnectCallMethod(
+	mach_port_t	connection,
+	uint32_t	selector,
+	const uint64_t *input,
+	uint32_t	inputCnt,
+	const void *	inputStruct,
+	size_t		inputStructCnt,
+	uint64_t *	output,
+	uint32_t *	outputCnt,
+	void *		outputStruct,
+	size_t *	outputStructCnt )
+AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Like IOConnectCallMethod; the result comes to WAKE_PORT. */
+kern_return_t
+IOConnectCallAsyncMethod(
+	mach_port_t	connection,
+	uint32_t	selector,
+	mach_port_t	wake_port,
+	uint64_t *	reference,
+	uint32_t	referenceCnt,
+	const uint64_t *input,
+	uint32_t	inputCnt,
+	const void *	inputStruct,
+	size_t		inputStructCnt,
+	uint64_t *	output,
+	uint32_t *	outputCnt,
+	void *		outputStruct,
+	size_t *	outputStructCnt )
+AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Call a user client method with structure arguments only. */
+kern_return_t
+IOConnectCallStructMethod(
+	mach_port_t	connection,
+	uint32_t	selector,
+	const void *	inputStruct,
+	size_t		inputStructCnt,
+	void *		outputStruct,
+	size_t *	outputStructCnt )
+AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+kern_return_t
+IOConnectCallAsyncStructMethod(
+	mach_port_t	connection,
+	uint32_t	selector,
+	mach_port_t	wake_port,
+	uint64_t *	reference,
+	uint32_t	referenceCnt,
+	const void *	inputStruct,
+	size_t		inputStructCnt,
+	void *		outputStruct,
+	size_t *	outputStructCnt )
+AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Call a user client method with scalar arguments only. */
+kern_return_t
+IOConnectCallScalarMethod(
+	mach_port_t	connection,
+	uint32_t	selector,
+	const uint64_t *input,
+	uint32_t	inputCnt,
+	uint64_t *	output,
+	uint32_t *	outputCnt )
+AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+kern_return_t
+IOConnectCallAsyncScalarMethod(
+	mach_port_t	connection,
+	uint32_t	selector,
+	mach_port_t	wake_port,
+	uint64_t *	reference,
+	uint32_t	referenceCnt,
+	const uint64_t *input,
+	uint32_t	inputCnt,
+	uint64_t *	output,
+	uint32_t *	outputCnt )
+AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+#endif /* MAC_OS_X_VERSION_10_5 */
 
 /*! @function IOConnectSetCFProperties
     @abstract Set CF container based properties on a connection.

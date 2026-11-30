@@ -9,14 +9,14 @@ include/ of this repository.
 
 The script does these steps:
   1. It installs the headers of headers/darwin.manifest from SRC.
-  2. It runs MIG for the headers of headers/mig.list. MIG is
-     build/migcom (tools/build-migcom.sh) or $MIGCOM.
-  3. It installs the CoreFoundation headers of CF into
+  2. It installs the CoreFoundation headers of CF into
      OUT/../frameworks/CoreFoundation.framework/Headers.
-  4. It installs the framework headers of headers/frameworks.manifest
+  3. It installs the framework headers of headers/frameworks.manifest
      into OUT/../frameworks. It first removes the Headers folders that
      the manifest names, so that a header that leaves the manifest
      also leaves the repository.
+  4. It runs MIG for the headers of headers/mig.list. MIG is
+     build/migcom (tools/build-migcom.sh) or $MIGCOM.
   5. It copies the headers of this project (headers/own) into OUT, and
      the framework headers of this project (headers/own-frameworks)
      into OUT/../frameworks. A framework header of this project
@@ -136,16 +136,22 @@ def install_manifest(src, out):
 
 
 def run_mig(src, out):
-    """Make the Mach interface headers of headers/mig.list into OUT."""
+    """Make the Mach interface headers of headers/mig.list into OUT.
+
+    A destination that starts with "../frameworks/" is a framework header.
+    An optional fourth column gives more C preprocessor flags.
+    """
     rows = read_table(os.path.join(ROOT, "headers", "mig.list"))
     xnu = os.path.join(src, "xnu-792.25.20", "osfmk")
     with tempfile.TemporaryDirectory() as tmp:
-        for dest, defs, arch in rows:
+        for row in rows:
+            dest, defs, arch = row[:3]
+            flags = row[3].split() if len(row) > 3 else []
             defs_path = os.path.join(src, defs)
             target = {"ppc": "powerpc", "i386": "i386", "-": "powerpc"}[arch]
             cpp = subprocess.run(
                 [CLANG, "--target=%s-apple-darwin8" % target, "-E", "-x", "c",
-                 "-D__MACH30__", "-I", os.path.dirname(defs_path), "-I", xnu,
+                 "-D__MACH30__"] + flags + ["-I", os.path.dirname(defs_path), "-I", xnu,
                  defs_path], check=True, capture_output=True).stdout
             header = os.path.join(tmp, "out.h")
             subprocess.run([MIGCOM, "-header", header, "-user", "/dev/null",
@@ -254,9 +260,10 @@ def main():
         sys.exit(__doc__)
     src, out = sys.argv[1], sys.argv[2]
     n = install_manifest(src, out)
-    m = run_mig(src, out)
     c = install_cf(src, out)
     f = install_frameworks(src, out)
+    # After install_frameworks, which removes the framework Headers folders.
+    m = run_mig(src, out)
     o = install_own(out) + install_own_frameworks(out)
     p = apply_patches(out)
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"

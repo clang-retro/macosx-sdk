@@ -112,7 +112,9 @@ UMBRELLAS = {
               "pwr_mgt/IOPMLib.h", "ps/IOPowerSources.h", "ps/IOPSKeys.h",
               "graphics/IOGraphicsLib.h", "kext/KextManager.h",
               "network/IONetworkLib.h", "firewire/IOFireWireLib.h",
-              "scsi/SCSITaskLib.h", "audio/IOAudioLib.h", "hidsystem/IOHIDLib.h"],
+              "scsi/SCSITaskLib.h", "audio/IOAudioLib.h", "hidsystem/IOHIDLib.h",
+              "hidsystem/event_status_driver.h", "IOCFSerialize.h", "IOCFUnserialize.h",
+              "iokitmig.h", "i2c/IOI2CInterface.h"],
     "DirectoryService": ["DirectoryService.h"],
     "JavaVM": ["jni.h"],
 }
