@@ -92,7 +92,7 @@ UMBRELLAS = {
     "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h"],
     "GLUT": ["glut.h"],
     "AGL": ["agl.h", "aglRenderers.h"],
-    "Kerberos": ["Kerberos.h"],
+    "Kerberos": ["Kerberos.h", "gssapi.h", "gssapi_krb5.h", "krb.h", "KClient.h"],
     "Python": ["Python.h"],
     "Tcl": ["tcl.h"],
     "Tk": ["tk.h"],
