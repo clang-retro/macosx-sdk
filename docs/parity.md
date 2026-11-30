@@ -76,7 +76,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreMIDIServer | Written | To do |
 | AGL, ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
 | QuickTime, QTKit | mac-sdk definitions, written | QuickTime 2 interface and the QuickTime 7 Movie Toolbox done; the rest of QuickTime 3 to 7 and QTKit to do |
-| QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | To do |
+| QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | Core Video done; Core Image, Quartz and CoreData to do |
 | Accelerate, vecLib, vImage | Written (BLAS from the CBLAS standard); LAPACK made from CLAPACK | Yes (the other exports are Fortran aliases and private names) |
 | WebKit | WebKit open source (BSD) | To do |
 | The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | To do |
@@ -139,7 +139,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Python.framework | no | 909 | 0 | 0% |
 | QTKit.framework | no | 355 | 0 | 0% |
 | Quartz.framework | no | 353 | 0 | 0% |
-| QuartzCore.framework | no | 531 | 0 | 0% |
+| QuartzCore.framework | yes | 531 | 168 | 31% |
 | QuickTime.framework | yes | 4457 | 1160 | 26% |
 | ScreenSaver.framework | no | 31 | 0 | 0% |
 | Scripting.framework | no | 2 | 0 | 0% |
@@ -184,5 +184,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 25979 | 46% |
+| **All** | | 55919 | 26147 | 46% |
 <!-- parity table end -->

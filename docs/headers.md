@@ -823,6 +823,30 @@ it. The SDK does not have `AudioFileComponent.h` (the interface of audio
 file plug-ins) or `CAFFile.h`. The headers do not declare the render
 notification functions of the version 1 Audio Unit interface.
 
+## Core Video (QuartzCore)
+
+`frameworks/QuartzCore.framework/Headers` holds the Core Video headers
+of Mac OS X 10.4. They were written for this SDK from the published Core
+Video documentation.
+
+| Header | Contents |
+| --- | --- |
+| `QuartzCore.h` | The umbrella header. It includes `CoreVideo.h`. |
+| `CoreVideo.h` | The umbrella header of Core Video. |
+| `CVBase.h`, `CVReturn.h` | Times, time stamps, option flags and the result codes. |
+| `CVHostTime.h` | The host clock. |
+| `CVBuffer.h`, `CVImageBuffer.h` | Buffers, image buffers and their attachments. |
+| `CVPixelBuffer.h`, `CVPixelBufferPool.h` | Pixel buffers, the pixel formats and pools of pixel buffers. |
+| `CVPixelFormatDescription.h` | The descriptions of the pixel formats. |
+| `CVOpenGLBuffer.h`, `CVOpenGLBufferPool.h` | OpenGL pixel buffers and their pools. |
+| `CVOpenGLTexture.h`, `CVOpenGLTextureCache.h` | OpenGL textures and texture caches. |
+| `CVDisplayLink.h` | Display links. |
+
+In Mac OS X 10.5, Core Video is a framework of its own. Each header of
+`frameworks/CoreVideo.framework/Headers` includes the header of the
+same name in QuartzCore, so that `<CoreVideo/CoreVideo.h>` works for
+10.5. The Core Image headers of QuartzCore are not there yet.
+
 ## QuickTime
 
 `frameworks/QuickTime.framework/Headers` holds the QuickTime headers.

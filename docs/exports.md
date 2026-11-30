@@ -68,7 +68,10 @@ the block says so.
   `libgcc_s.1.dylib`, from GCC 4.0.1 on Intel 10.4). The script adds them. Some symbols moved to another library in 10.5 (for
   example from Foundation to CoreFoundation). The 10.5 library that had
   the symbol on 10.4 marks it with `$ld$add$os10.4$`, so the 10.4 library
-  keeps it. Some libraries moved or got a new name in 10.5 (AE and
+  keeps it. Core Video moved from QuartzCore to a framework of its own in
+10.5, and 10.5 does not mark its symbols. `MOVED_IN_10_5` in the script
+names the 10.5 library of these symbols, so QuartzCore of 10.4 keeps
+them. Some libraries moved or got a new name in 10.5 (AE and
   LaunchServices moved from ApplicationServices to CoreServices, and
   `libcurl.3` became `libcurl.4`). When the install name of a 10.4
   library is not in 10.5, the script uses the 10.5 library with the same

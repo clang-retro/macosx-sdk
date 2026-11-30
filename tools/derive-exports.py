@@ -60,6 +60,16 @@ INTEL_ONLY_10_4 = {
     ],
 }
 
+# The libraries of 10.4 whose symbols moved to another library in 10.5
+# without a "$ld$add$os10.4$" mark. Core Video was in QuartzCore on 10.4
+# and is a framework of its own on 10.5. A symbol of the 10.4 library
+# that the 10.5 library does not have, but that the new library has,
+# stays in the 10.4 library.
+MOVED_IN_10_5 = {
+    "/System/Library/Frameworks/QuartzCore.framework/Versions/A/QuartzCore":
+        "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo",
+}
+
 # The prefix of the 10.5 symbols that tell the linker that a symbol was in
 # a library on 10.4.
 ADD_10_4 = "$ld$add$os10.4$"
@@ -126,6 +136,11 @@ def intersect(base_path, other_path, out_path):
             elif s.startswith(ADD_10_4) and s[len(ADD_10_4):] in b.symbols:
                 moved = s[len(ADD_10_4):]
                 lib.symbols[moved] = b.symbols[moved]
+        moved_to = other.get(MOVED_IN_10_5.get(name))
+        if moved_to is not None:
+            for s, kind in moved_to.symbols.items():
+                if s in b.symbols and s not in lib.symbols:
+                    lib.symbols[s] = b.symbols[s]
         for s in INTEL_ONLY_10_4.get(name, []):
             if s in o.symbols:
                 lib.symbols[s] = o.symbols[s]

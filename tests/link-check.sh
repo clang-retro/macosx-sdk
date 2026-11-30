@@ -60,6 +60,10 @@ for release in "$@"; do
        build "$arch" "$release" kerberos "$here/link/kerberos.c" -framework Kerberos ;;
     esac
     case $release in
+    10.4|10.5) build "$arch" "$release" corevideo "$here/link/corevideo.c" -framework QuartzCore \
+         -framework CoreFoundation -framework ApplicationServices ;;
+    esac
+    case $release in
     10.0|10.1|10.2) ;;
     *) build "$arch" "$release" resolv "$here/link/resolv.c" -lresolv
        build "$arch" "$release" accelerate "$here/link/accelerate.c" -framework Accelerate
