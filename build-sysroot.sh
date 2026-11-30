@@ -4,7 +4,7 @@
 #
 #   build-sysroot.sh [RELEASE...]
 #
-# RELEASE is 10.0 to 10.5 (default: all). The sysroot of a release goes
+# RELEASE is 10.0 to 10.6 (default: all). The sysroot of a release goes
 # to OUT/macosx<RELEASE> (OUT default: ./sysroots). Give it to clang with
 # -isysroot.
 #
@@ -15,7 +15,7 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$PWD/sysroots}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6
 for release in "$@"; do
   root=$OUT/macosx$release
   rm -rf "$root"

@@ -3,15 +3,17 @@
 [![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
 [![target: Mac OS X](https://clang-retro.github.io/assets/brand/badges/macosx.svg)](https://github.com/clang-retro/macosx-sdk)
 
-A redistributable SDK for 32-bit Mac OS X 10.0 to 10.5, for clang from
+A redistributable SDK for Mac OS X 10.0 to 10.6, for clang from
 [clang-retro/llvm](https://github.com/clang-retro/llvm). It targets
-PowerPC on all releases and Intel on 10.4 and 10.5.
+PowerPC on 10.0 to 10.5, 32-bit Intel on 10.4 to 10.6, and 64-bit Intel
+on 10.6 (64-bit headers are not complete yet).
 
 All of its files can be passed on freely. It has:
 
 - stub libraries, made from lists of the names and versions of the
   interfaces of each release (`exports/`),
-- start files (`crt1.o`, `dylib1.o`, `bundle1.o`) that we wrote,
+- start files (`crt1.o`, `crt1.10.5.o`, `crt1.10.6.o`, `dylib1.o`,
+  `bundle1.o`) that we wrote,
 - the C library, kernel, Mach, Objective-C and CoreFoundation headers
   from the Darwin open source projects,
 - Foundation, AppKit, ApplicationServices, Carbon, OpenGL and GLUT headers that

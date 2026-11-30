@@ -1,13 +1,15 @@
 /*
- * Start code and dynamic linker glue for 32-bit Intel Mac OS X (10.4 and
- * 10.5). The macros are the same as in ppc.S.
+ * Start code and dynamic linker glue for 32-bit Intel Mac OS X (10.4 to
+ * 10.6). The macros are the same as in ppc.S. CRT1_106 makes
+ * crt1.10.6.o: the start code and the program variables only, because
+ * the dynamic linker of 10.6 binds the symbols without glue.
  *
  * dyld_stub_binding_helper: on entry, the stack holds the address of the
  * lazy pointer. The helper pushes the address of the Mach-O header of the
  * image and jumps to the lazy binding entry point of dyld.
  */
 
-#if defined(CRT1) || defined(CRT1_105)
+#if defined(CRT1) || defined(CRT1_105) || defined(CRT1_106)
 #define MH_HEADER __mh_execute_header
 #elif defined(DYLIB)
 #define MH_HEADER __mh_dylib_header
@@ -15,7 +17,7 @@
 #define MH_HEADER __mh_bundle_header
 #endif
 
-#if defined(CRT1) || defined(CRT1_105)
+#if defined(CRT1) || defined(CRT1_105) || defined(CRT1_106)
 /*
  * start: the entry point of the program. The kernel starts the program
  * with %esp pointing to argc, followed by the argv pointers, a null, the
@@ -37,7 +39,7 @@ start:
 	shll	$2,%ebx
 	addl	%ecx,%ebx	/* envp */
 	movl	%ebx,8(%esp)
-#if defined(CRT1_105)
+#if defined(CRT1_105) || defined(CRT1_106)
 1:	movl	(%ebx),%eax	/* find apple: the word after the null of envp */
 	addl	$4,%ebx
 	testl	%eax,%eax
@@ -52,6 +54,7 @@ start:
 	hlt
 #endif
 
+#if !defined(CRT1_106)
 	.text
 	.private_extern dyld_stub_binding_helper
 	.align	2
@@ -77,8 +80,9 @@ L_lookup_base:
 	.align	2
 dyld__mach_header:
 	.long	MH_HEADER
+#endif
 
-#if defined(CRT1) || defined(CRT1_105)
+#if defined(CRT1) || defined(CRT1_105) || defined(CRT1_106)
 	.globl	_NXArgc
 	.globl	_NXArgv
 	.globl	_environ
@@ -101,6 +105,19 @@ L_empty:
 	.asciz	""
 #endif
 
+#if defined(CRT1_106)
+/*
+ * The dynamic linker of 10.6 finds the program variables in this
+ * section and sets them before the initializers of libSystem run.
+ */
+	.section __DATA,__program_vars,regular
+	.align	2
+	.long	__mh_execute_header
+	.long	_NXArgc
+	.long	_NXArgv
+	.long	_environ
+	.long	___progname
+#else
 	.section __DATA,__dyld,regular
 	.align	2
 dyld_lazy_symbol_binding_entry_point:
@@ -113,4 +130,5 @@ dyld_func_lookup_pointer:
 	.long	_NXArgv
 	.long	_environ
 	.long	___progname
+#endif
 #endif

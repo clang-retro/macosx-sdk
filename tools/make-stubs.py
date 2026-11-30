@@ -14,9 +14,9 @@ code of the library: each function is one word of zeros. The static
 linker can link programs against a stub. A program does not load a
 stub: at run time it loads the library of the system.
 
-Needs clang (CLANG, default "clang") and the PowerPC Mac OS X tools
-of cctools (LD, default "powerpc-apple-darwin8-ld"; LIPO, default
-"powerpc-apple-darwin8-lipo").
+Needs clang (CLANG, default "clang") and the Mac OS X tools of cctools
+with PowerPC and Intel support (LD, default "powerpc-apple-darwin8-ld";
+LIPO, default "powerpc-apple-darwin8-lipo").
 """
 
 import argparse
@@ -37,7 +37,7 @@ LIPO = os.environ.get("LIPO", "powerpc-apple-darwin8-lipo")
 
 # The oldest release that this ld64 links for. Stubs of older releases
 # are linked for it, then get the version of their release.
-LD_MIN = {"ppc": "10.4", "i386": "10.4"}
+LD_MIN = {"ppc": "10.4", "i386": "10.4", "x86_64": "10.5"}
 
 LC_VERSION_MIN_MACOSX = 0x24
 
@@ -47,8 +47,13 @@ def quote(sym):
     return '"%s"' % sym
 
 
-def assembly(lib):
-    """Return the assembly source of the stub of the exports.Library LIB."""
+def assembly(lib, arch):
+    """Return the assembly source of the stub of the exports.Library LIB.
+
+    ARCH selects the size of the data words (8 bytes for 64-bit).
+    """
+    wide = arch in ("x86_64", "ppc64")
+    word = "\t.quad 0" if wide else "\t.long 0"
     out = ["\t.text", "\t.align 2", "Lstub_text:", "\t.long 0"]
     groups = {"T": [], "D": [], "A": [], "W": []}
     for sym, kind in sorted(lib.symbols.items()):
@@ -61,9 +66,9 @@ def assembly(lib):
             out += ["\t.globl %s" % quote(sym), "\t.weak_definition %s" % quote(sym),
                     "%s:" % quote(sym), "\t.long 0"]
     if groups["D"]:
-        out += ["\t.data", "\t.align 2"]
+        out += ["\t.data", "\t.align 3" if wide else "\t.align 2"]
         for sym in groups["D"]:
-            out += ["\t.globl %s" % quote(sym), "%s:" % quote(sym), "\t.long 0"]
+            out += ["\t.globl %s" % quote(sym), "%s:" % quote(sym), word]
     for sym in groups["A"]:
         if sym.startswith(".objc_class_name_"):
             # ld64 ignores absolute .objc_class_name_ symbols in object
@@ -84,9 +89,10 @@ def set_version_min(path, release):
     """Set the minimum OS version in the stub at PATH to RELEASE."""
     with open(path, "r+b") as f:
         buf = bytearray(f.read())
-        e = ">" if buf[:4] == b"\xfe\xed\xfa\xce" else "<"
+        e = ">" if buf[:3] == b"\xfe\xed\xfa" else "<"
         ncmds = struct.unpack_from(e + "I", buf, 16)[0]
-        off = 28
+        wide = struct.unpack_from(e + "I", buf, 0)[0] == 0xFEEDFACF
+        off = 32 if wide else 28
         for _ in range(ncmds):
             cmd, size = struct.unpack_from(e + "II", buf, off)
             if cmd == LC_VERSION_MIN_MACOSX:
@@ -121,7 +127,7 @@ def build_one(lib, arch, release, archroot, tmp):
     """Assemble and link the stub of LIB for ARCH into ARCHROOT."""
     base = os.path.join(tmp, lib.install_name.strip("/").replace("/", "_"))
     with open(base + ".s", "w") as f:
-        f.write(assembly(lib))
+        f.write(assembly(lib, arch))
     target = "%s-apple-macosx%s" % ("powerpc" if arch == "ppc" else arch, LD_MIN[arch])
     subprocess.run([CLANG, "-target", target, "-c", base + ".s", "-o", base + ".o"], check=True)
     out = archroot + lib.install_name
