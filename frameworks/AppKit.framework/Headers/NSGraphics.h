@@ -142,3 +142,6 @@ APPKIT_EXTERN void NSCountWindows(int *count);
 APPKIT_EXTERN void NSWindowList(int size, int list[]);
 APPKIT_EXTERN void NSCountWindowsForContext(int context, int *count);
 APPKIT_EXTERN void NSWindowListForContext(int context, int size, int list[]);
+
+/* Get the memory that the window server uses for a context. */
+APPKIT_EXTERN int NSGetWindowServerMemory(int context, int *virtualMemory, int *windowBackingMemory, NSString **windowDumpString);

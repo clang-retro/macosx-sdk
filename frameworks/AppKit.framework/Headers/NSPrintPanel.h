@@ -6,7 +6,7 @@
 #import <AppKit/NSPanel.h>
 #import <AppKit/AppKitDefines.h>
 
-@class NSPrintInfo, NSSet, NSView, NSViewController, NSWindow;
+@class NSArray, NSPrintInfo, NSSet, NSView, NSViewController, NSWindow;
 
 /* The keys of the job style hints (10.2 and later). */
 APPKIT_EXTERN NSString *NSPrintPhotoJobStyleHint;
@@ -25,6 +25,19 @@ enum {
 	NSPrintPanelShowsPreview = 0x20000
 };
 typedef int NSPrintPanelOptions;
+
+/* The keys of the summary items of a print panel accessory (10.5 and
+   later). */
+APPKIT_EXTERN NSString *const NSPrintPanelAccessorySummaryItemNameKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+APPKIT_EXTERN NSString *const NSPrintPanelAccessorySummaryItemDescriptionKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* A view controller that adds controls to the print panel (10.5 and
+   later). */
+@protocol NSPrintPanelAccessorizing
+- (NSArray *)localizedSummaryItems;
+@optional
+- (NSSet *)keyPathsForValuesAffectingPreview;
+@end
 
 #endif
 
@@ -51,6 +64,9 @@ typedef int NSPrintPanelOptions;
 - (NSPrintPanelOptions)options AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (int)runModalWithPrintInfo:(NSPrintInfo *)printInfo AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (NSPrintInfo *)printInfo AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (void)addAccessoryController:(NSViewController *)accessoryController AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (void)removeAccessoryController:(NSViewController *)accessoryController AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (NSArray *)accessoryControllers AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #else
 - (void)setAccessoryView:(NSView *)aView;
 - (NSView *)accessoryView;

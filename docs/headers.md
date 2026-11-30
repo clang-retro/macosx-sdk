@@ -376,6 +376,14 @@ draws with QuickDraw. `NSInputServer.h` has the server side of an
 input method. `NSColorPicker` and the `NSColorPicking.h` protocols make
 a color picker for `NSColorPanel`. `NSSpeechSynthesizer` and
 `NSSpeechRecognizer` (10.3) speak text and recognize spoken commands.
+`NSPersistentDocument` (10.4) is a document that keeps its data with
+Core Data. `NSMenuView`, `NSSimpleHorizontalTypesetter` and the nib
+connectors (`NSNibConnector`, `NSNibOutletConnector`,
+`NSNibControlConnector`) are the older classes that a program of 10.0
+to 10.4 can use. `NSInterfaceStyle.h` has the interface style
+functions. Do not subclass `NSMenuView`, `NSSimpleHorizontalTypesetter`
+or `NSPersistentDocument`: their instance sizes were not examined on a
+real Mac.
 
 `NSAccessibility.h` (10.2) has the accessibility methods of the user
 interface elements, the helper functions, and the names of the

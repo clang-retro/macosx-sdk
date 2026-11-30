@@ -93,3 +93,22 @@ APPKIT_EXTERN NSString *NSViewAnimationFadeOutEffect;
 - (NSArray *)viewAnimations;
 - (void)setViewAnimations:(NSArray *)viewAnimations;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSDictionary;
+
+/* An object with properties that an animator proxy animates (10.5 and
+   later). */
+@protocol NSAnimatablePropertyContainer
+- (id)animator;
+- (NSDictionary *)animations;
+- (void)setAnimations:(NSDictionary *)dict;
+- (id)animationForKey:(NSString *)key;
++ (id)defaultAnimationForKey:(NSString *)key;
+@end
+
+/* The keys of the animations that run when a view or window is shown
+   or hidden (10.5 and later). */
+APPKIT_EXTERN NSString *NSAnimationTriggerOrderIn AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+APPKIT_EXTERN NSString *NSAnimationTriggerOrderOut AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif

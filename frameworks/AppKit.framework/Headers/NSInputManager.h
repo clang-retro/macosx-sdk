@@ -27,6 +27,12 @@
 - (NSArray *)validAttributesForMarkedText;
 @end
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The attribute of marked text that gives the range to replace (10.5
+   and later). */
+APPKIT_EXTERN NSString *NSTextInputReplacementRangeAttributeName AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 /* The input method of the application. */
 @interface NSInputManager : NSObject <NSTextInput> {
 @private

@@ -58,6 +58,7 @@ SIZE(NSMatrix, 176);
 SIZE(NSTabView, 148);
 SIZE(NSFontManager, 52);
 SIZE(NSFontDescriptor, 28);
+SIZE(NSNibConnector, 16);
 SIZE(NSTextStorage, 28);
 SIZE(NSTextContainer, 28);
 SIZE(NSGlyphInfo, 8);
@@ -481,6 +482,22 @@ int main(void) {
     (void)NSGraphicsContextPDFFormat;
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
     (void)NSApplicationLoad();
+#endif
+    /* The notifications of views and windows, the old print keys, the
+       interface style and the old classes. */
+    if (NSViewFrameDidChangeNotification == nil || NSWindowDidExposeNotification == nil || NSPrintFormName == nil) fails++;
+    (void)NSInterfaceStyleForKey(NSInterfaceStyleDefault, view);
+    (void)[NSMenuView menuBarHeight];
+    (void)[NSSimpleHorizontalTypesetter class];
+    (void)[NSNibControlConnector class];
+    (void)[NSPersistentDocument class];
+    (void)NSHelpAnchorErrorKey;
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+    (void)[NSImage imageNamed:NSImageNameInfo];
+    (void)NSAnimationTriggerOrderIn;
+    (void)NSGrammarRange;
+    (void)NSURLProtectionSpaceHTTP;
+    (void)NSFullScreenModeAllScreens;
 #endif
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }
