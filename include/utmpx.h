@@ -88,6 +88,29 @@
  * entries using routines described in getutxent(3).
  */
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: Mac OS X 10.5
+ * has a different struct utmpx. The 10.5 layout was measured on a real
+ * system (tests/measure/probes105.c): 628 bytes, with ut_line at 260,
+ * ut_type at 296, ut_tv at 300 and ut_host at 308.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#undef _UTX_USERSIZE
+#define _UTX_USERSIZE	256
+#define ut_xtime ut_tv.tv_sec
+
+struct utmpx {
+	char ut_user[_UTX_USERSIZE];	/* login name */
+	char ut_id[_UTX_IDSIZE];	/* id */
+	char ut_line[_UTX_LINESIZE];	/* tty name */
+	pid_t ut_pid;			/* process id creating the entry */
+	short ut_type;			/* type of this entry */
+	struct timeval ut_tv;		/* time entry was created */
+	char ut_host[_UTX_HOSTSIZE];	/* host name */
+	uint32_t ut_pad[16];		/* reserved for future use */
+};
+#else
 #define ut_user ut_name
 #define ut_xtime ut_tv.tv_sec
 
@@ -107,6 +130,7 @@ struct utmpx {
 	struct timeval ut_tv;		/* time entry was created */
 	uint32_t ut_pad[10];		/* reserved for future use */
 };
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
 
 #if defined(_NETBSD_SOURCE)
 struct lastlogx {
@@ -147,16 +171,15 @@ int utmpxname __P((const char *));
 
 /*
  * clang-retro macosx-sdk changed this file on 2026-11-30: the wtmpx and
- * lastlogx functions of Mac OS X 10.5 were added.
+ * lastlogx functions of Mac OS X 10.5 were added. The 10.5 struct
+ * lastlogx has no address field (296 bytes, measured).
  */
-#include <AvailabilityMacros.h>
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 #if !defined(_POSIX_C_SOURCE) && !defined(_NETBSD_SOURCE)
 struct lastlogx {
 	struct timeval ll_tv;		/* time entry was created */
 	char ll_line[_UTX_LINESIZE];	/* tty name */
 	char ll_host[_UTX_HOSTSIZE];	/* host name */
-	struct sockaddr_storage ll_ss;	/* address where entry was made from */
 };
 
 void	endutxent_wtmp(void);
