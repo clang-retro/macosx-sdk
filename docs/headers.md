@@ -1107,20 +1107,24 @@ published QuickTime API reference.
 - `Movies.h` has the movie storage functions, the movie, track and
   process properties, the audio and visual contexts, the audio
   extraction, the idle manager, atom containers, data references,
-  sprites, tweens, the movie controller additions, `HIMovieView` and
+  sprites, tweens, the sample tables of QuickTime 7, the movie
+  controller additions, `HIMovieView` and
   the effects functions.
 - `ImageCompression.h` has the compression and decompression sessions
   of QuickTime 7, encoded frames, multipass storage, the image sequence
   functions of QuickTime 3 to 6 and the codec types. It includes
   `<QuartzCore/CoreVideo.h>` if the release has it. For 10.0 to 10.3 it
   declares the opaque Core Video types only.
-- `ImageCodec.h` has the compressor side of the compression sessions
-  and the image transcoders.
+- `ImageCodec.h` has the compressor side of the compression sessions,
+  the image transcoders, the image codec component calls (base codecs,
+  sub codecs, compressors and effects) and their callbacks. The sub
+  codec and effect parameter blocks are incomplete types.
 - `QuickTimeComponents.h` has graphics importers and exporters, data
   handlers, clocks, movie import and export, text export, the XML
   parser, the timecode media handler, tween and video output
   components, and the additions to the sequence grabber, video
-  digitizers and the standard compression component.
+  digitizers (with the video bottleneck callbacks), the standard
+  compression component and the data codec components.
 - `QuickTimeVR.h` has all of the QuickTime VR Manager. It comes from
   `QuickTimeVR.own.yaml` only.
 - `MediaHandlers.h` adds the media handler calls of QuickTime 3 to 7
@@ -1129,7 +1133,9 @@ published QuickTime API reference.
   `QuickTimeMusic.own.yaml` and `QuickTimeStreaming.own.yaml` only.
   The streaming parameter blocks (`QTSStreamBuffer`, `QTSMediaParams`
   and the others) are incomplete types: a program can use pointers to
-  them, but not their fields.
+  them, but not their fields. `QuickTimeStreaming.h` also has the
+  statistics helpers, the streaming preferences and the settings panel
+  filter callback.
 
 The headers do not yet have the stream handler internals, the
 Instrument and MusicExport calls and the private interfaces. `XMLDoc` is an

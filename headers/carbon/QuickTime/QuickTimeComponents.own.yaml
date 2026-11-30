@@ -612,3 +612,29 @@
 - proto: "ComponentResult SCGetCompressionExtended(ComponentInstance ci, SCParams *params, Point where, SCModalFilterProcPtr filterProc, SCModalHookProcPtr hookProc, long refcon, StringPtr customName)"
 - proto: "ComponentResult SCCopyCompressionSessionOptions(ComponentInstance ci, ICMCompressionSessionOptionsRef *outOptions)"
 - proto: "ComponentResult SCAudioInvokeLegacyCodecOptionsDialog(ComponentInstance ci)"
+
+# -- The video bottlenecks of the sequence grabber ---------------------
+
+- callback: "ComponentResult SGGrabBottleProcPtr(SGChannel c, short bufferNum, long refCon)"
+- callback: "ComponentResult SGGrabCompleteBottleProcPtr(SGChannel c, short bufferNum, Boolean *done, long refCon)"
+- callback: "ComponentResult SGDisplayBottleProcPtr(SGChannel c, short bufferNum, MatrixRecord *mp, RgnHandle clipRgn, long refCon)"
+- callback: "ComponentResult SGCompressBottleProcPtr(SGChannel c, short bufferNum, long refCon)"
+- callback: "ComponentResult SGCompressCompleteBottleProcPtr(SGChannel c, short bufferNum, Boolean *done, SGCompressInfo *ci, long refCon)"
+- callback: "ComponentResult SGAddFrameBottleProcPtr(SGChannel c, short bufferNum, TimeValue atTime, TimeScale scale, const SGCompressInfo *ci, long refCon)"
+- callback: "ComponentResult SGTransferFrameBottleProcPtr(SGChannel c, short bufferNum, MatrixRecord *mp, RgnHandle clipRgn, long refCon)"
+- callback: "ComponentResult SGGrabCompressCompleteBottleProcPtr(SGChannel c, UInt8 *queuedFrameCount, SGCompressInfo *ci, TimeRecord *t, long refCon)"
+- callback: "ComponentResult SGDisplayCompressBottleProcPtr(SGChannel c, Ptr dataPtr, ImageDescriptionHandle desc, MatrixRecord *mp, RgnHandle clipRgn, long refCon)"
+
+# -- Data codec components ---------------------------------------------
+
+- typedef: {name: DataCodecComponent, type: ComponentInstance}
+- enum:
+    values:
+    - {name: kDataCodecType, value: "'dcod'"}
+- proto: "ComponentResult DataCodecDecompress(DataCodecComponent dc, void *srcData, UInt32 srcSize, void *dstData, UInt32 dstBufferSize)"
+- proto: "ComponentResult DataCodecGetCompressBufferSize(DataCodecComponent dc, UInt32 srcSize, UInt32 *dstSize)"
+- proto: "ComponentResult DataCodecCompress(DataCodecComponent dc, void *srcData, UInt32 srcSize, void *dstData, UInt32 dstBufferSize, UInt32 *actualDstSize, UInt32 *decompressSlop)"
+- proto: "ComponentResult DataCodecBeginInterruptSafe(DataCodecComponent dc, unsigned long maxSrcSize)"
+- proto: "ComponentResult DataCodecEndInterruptSafe(DataCodecComponent dc)"
+- proto: "ComponentResult DataCodecDecompressPartial(DataCodecComponent dc, void **next_in, unsigned long *avail_in, unsigned long *total_in, void **next_out, unsigned long *avail_out, unsigned long *total_out, Boolean *didFinish)"
+- proto: "ComponentResult DataCodecCompressPartial(DataCodecComponent dc, void **next_in, unsigned long *avail_in, unsigned long *total_in, void **next_out, unsigned long *avail_out, unsigned long *total_out, Boolean tryToFinish, Boolean *didFinish)"

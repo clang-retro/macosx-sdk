@@ -731,6 +731,48 @@ extern OSErr AddSampleTableEntriesToMedia(Media theMedia, QTSampleTableRef sampl
 
 extern OSErr CopyMediaMutableSampleTable(Media theMedia, TimeValue64 startDecodeTime, TimeValue64 *sampleStartDecodeTime, SInt64 maxNumberOfSamples, TimeValue64 maxDecodeDuration, QTMutableSampleTableRef *outSampleTable) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+extern OSStatus QTSampleTableCreateMutable(CFAllocatorRef allocator, TimeScale timescale, void *hints, QTMutableSampleTableRef *newSampleTable) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern QTSampleTableRef QTSampleTableRetain(QTSampleTableRef sampleTable) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void QTSampleTableRelease(QTSampleTableRef sampleTable) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSampleTableCreateMutableCopy(CFAllocatorRef allocator, QTSampleTableRef sampleTable, void *hints, QTMutableSampleTableRef *newSampleTable) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern CFTypeID QTSampleTableGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSampleTableSetTimeScale(QTMutableSampleTableRef sampleTable, TimeScale newTimeScale) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeScale QTSampleTableGetTimeScale(QTSampleTableRef sampleTable) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSampleTableGetPropertyInfo(QTSampleTableRef sampleTable, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSampleTableGetProperty(QTSampleTableRef sampleTable, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSampleTableSetProperty(QTSampleTableRef sampleTable, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern SInt64 QTSampleTableGetNumberOfSamples(QTSampleTableRef sampleTable) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSampleTableAddSampleDescription(QTMutableSampleTableRef sampleTable, SampleDescriptionHandle sampleDescriptionH, long mediaSampleDescriptionIndex, QTSampleDescriptionID *sampleDescriptionIDOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSampleTableCopySampleDescription(QTSampleTableRef sampleTable, QTSampleDescriptionID sampleDescriptionID, long *mediaSampleDescriptionIndexOut, SampleDescriptionHandle *sampleDescriptionHOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSampleTableAddSampleReferences(QTMutableSampleTableRef sampleTable, SInt64 dataOffset, ByteCount dataSize, TimeValue64 decodeDuration, TimeValue64 displayOffset, SInt64 numberOfSamples, MediaSampleFlags sampleFlags, QTSampleDescriptionID sampleDescriptionID, SInt64 *newSampleNumOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern SInt64 QTSampleTableGetDataOffset(QTSampleTableRef sampleTable, SInt64 sampleNum) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ByteCount QTSampleTableGetDataSizePerSample(QTSampleTableRef sampleTable, SInt64 sampleNum) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 QTSampleTableGetDecodeDuration(QTSampleTableRef sampleTable, SInt64 sampleNum) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 QTSampleTableGetDisplayOffset(QTSampleTableRef sampleTable, SInt64 sampleNum) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern QTSampleDescriptionID QTSampleTableGetSampleDescriptionID(QTSampleTableRef sampleTable, SInt64 sampleNum) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern MediaSampleFlags QTSampleTableGetSampleFlags(QTSampleTableRef sampleTable, SInt64 sampleNum) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSampleTableReplaceRange(QTMutableSampleTableRef sampleTable, SInt64 startSampleNum, SInt64 numberOfSamples, QTSampleTableRef sourceSampleTable, SInt64 sourceStartSampleNum, SInt64 sourceNumberOfSamples) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 extern TimeValue64 GetMediaDecodeDuration(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 extern TimeValue64 GetMediaAdvanceDecodeTime(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;

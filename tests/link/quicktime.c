@@ -4,7 +4,9 @@
  * controller, the sequence grabber and the standard compression
  * component, the media handler calls, the note allocator and the tune
  * player of QuickTime Music, and the stream buffers of QuickTime
- * Streaming, so that the program links against the stubs of the
+ * Streaming, the image codec, data codec and video bottleneck calls, the
+ * statistics helpers and preferences of QuickTime Streaming and the
+ * sample tables of QuickTime 7, so that the program links against the stubs of the
  * QuickTime framework. The functions of 10.4 (the movie properties and
  * the audio controls of QuickTime 7) are only for a deployment target
  * of 10.4 or later, so that the program links for each release.
@@ -113,6 +115,32 @@ int main(void)
 
 		(void)vr;
 	}
+	{
+		CodecInfo info;
+		UInt32 dstSize = 0;
+		SGGrabBottleUPP grab = NewSGGrabBottleUPP(NULL);
+		ImageCodecTimeTriggerUPP trigger = NewImageCodecTimeTriggerUPP(NULL);
+
+		(void)ImageCodecGetCodecInfo(NULL, &info);
+		(void)ImageCodecFlush(NULL);
+		(void)ImageCodecEffectCancel(NULL, NULL);
+		(void)DataCodecGetCompressBufferSize(NULL, 16, &dstSize);
+		DisposeSGGrabBottleUPP(grab);
+		DisposeImageCodecTimeTriggerUPP(trigger);
+		(void)QTSStatHelperGetNumStats(NULL);
+		(void)QTSPrefsGetActiveConnection('rtsp', NULL);
+	}
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
+	{
+		QTMutableSampleTableRef table = NULL;
+
+		if (QTSampleTableCreateMutable(kCFAllocatorDefault, 600, NULL, &table) == noErr) {
+			(void)QTSampleTableGetNumberOfSamples(table);
+			QTSampleTableRelease(table);
+		}
+		(void)ImageCodecEndPass(NULL);
+	}
+#endif
 	DisposeHandle((Handle)desc);
 	DisposeMovie(movie);
 	ExitMovies();

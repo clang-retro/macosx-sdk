@@ -423,6 +423,60 @@ extern ComponentResult RTPRssmIncrChunkRefCount(RTPReassembler rtpr, SHChunkReco
 
 extern ComponentResult RTPRssmDecrChunkRefCount(RTPReassembler rtpr, SHChunkRecord *inChunk) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+typedef struct QTSPanelFilterParams QTSPanelFilterParams;
+
+typedef Boolean (*QTSPanelFilterProcPtr)(QTSPanelFilterParams *inParams, void *inRefCon);
+typedef QTSPanelFilterProcPtr QTSPanelFilterUPP;
+extern QTSPanelFilterUPP NewQTSPanelFilterUPP(QTSPanelFilterProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+extern void DisposeQTSPanelFilterUPP(QTSPanelFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+extern Boolean InvokeQTSPanelFilterUPP(QTSPanelFilterParams *inParams, void *inRefCon, QTSPanelFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+typedef struct QTSStatHelperRecord *QTSStatHelper;
+
+typedef struct QTSStatHelperNextParams QTSStatHelperNextParams;
+
+extern OSErr QTSNewStatHelper(QTSPresentation inPresentation, QTSStream inStream, OSType inStatType, SInt32 inFlags, QTSStatHelper *outStatHelper) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSDisposeStatHelper(QTSStatHelper inStatHelper) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSStatHelperGetStats(QTSStatHelper inStatHelper) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSStatHelperResetIter(QTSStatHelper inStatHelper) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean QTSStatHelperNext(QTSStatHelper inStatHelper, QTSStatHelperNextParams *ioParams) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern UInt32 QTSStatHelperGetNumStats(QTSStatHelper inStatHelper) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef struct QTSTransportPref QTSTransportPref;
+
+typedef struct QTSProxyPref QTSProxyPref;
+
+typedef struct QTSNoProxyPref QTSNoProxyPref;
+
+typedef struct QTSInstantOnPref QTSInstantOnPref;
+
+extern OSErr QTSPrefsAddProxySetting(OSType proxyType, SInt32 portNum, UInt32 flags, ConstStr255Param serverNameStr, ConstStr255Param userNameStr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPrefsFindProxyByType(OSType proxyType, UInt32 flags, UInt32 flagsMask, QTSProxyPref **proxyHndl, SInt16 *count) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPrefsAddConnectionSetting(OSType protocol, SInt32 portID, UInt32 flags, UInt32 seed, Fixed weight) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPrefsFindConnectionByType(OSType protocol, UInt32 flags, UInt32 flagsMask, QTSTransportPref **connectionHndl, SInt16 *count) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPrefsGetActiveConnection(OSType protocol, QTSTransportPref *connectInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPrefsGetNoProxyURLs(QTSNoProxyPref **noProxyHndl) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPrefsSetNoProxyURLs(char *urls, UInt32 flags, UInt32 seed) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPrefsAddProxyUserInfo(OSType proxyType, SInt32 flags, SInt32 flagsMask, StringPtr username, StringPtr password) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern OSErr QTSPrefsFindProxyUserInfoByType(OSType proxyType, SInt32 flags, SInt32 flagsMask, StringPtr username, StringPtr password) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern OSErr QTSPrefsGetInstantOnSettings(QTSInstantOnPref *outPref, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTSPrefsSetInstantOnSettings(QTSInstantOnPref *inPref, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus
