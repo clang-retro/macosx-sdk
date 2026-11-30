@@ -49,7 +49,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | --- | --- | --- |
 | C library, kernel, Mach, Objective-C | Darwin | Done |
 | CoreFoundation | Darwin (CF-368.28), written | Done |
-| Foundation, AppKit, Cocoa | Written | Part: most AppKit classes, sizes checked on 10.4 and 10.5 |
+| Foundation, AppKit, Cocoa | Written | Part: most AppKit classes and the Display PostScript functions, sizes checked on 10.4 and 10.5 |
 | CoreGraphics, HIServices | Written | Part |
 | OpenGL, GLUT | Khronos registry, written | Done for the exported calls |
 | IOKit | Darwin (IOKitUser, IOKit families) | Done |
@@ -90,7 +90,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Accelerate.framework | yes | 7075 | 2354 | 33% |
 | AddressBook.framework | no | 363 | 0 | 0% |
 | AGL.framework | no | 71 | 0 | 0% |
-| AppKit.framework | yes | 2477 | 934 | 37% |
+| AppKit.framework | yes | 2477 | 1434 | 57% |
 | AppKitScripting.framework | no | 2 | 0 | 0% |
 | AppleScriptKit.framework | no | 120 | 0 | 0% |
 | AppleShareClient.framework | no | 14 | 0 | 0% |
@@ -184,5 +184,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 24319 | 43% |
+| **All** | | 55919 | 24819 | 44% |
 <!-- parity table end -->

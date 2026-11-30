@@ -343,6 +343,18 @@ methods and names), `NSController`, `NSObjectController`,
 `NSDictionaryController` (10.5) and `NSTreeNode` (10.5). `NSNib` loads
 a nib file more than one time.
 
+`psops.h` declares the 463 Display PostScript operator functions
+(`PSmoveto`, `PSsetgray`, `PSwindow` and the others), and
+`dpsOpenStep.h` the `DPSContext` type, the DPS exception names and the
+DPS client functions. They were written from the PostScript Language
+Reference and the Display PostScript client library documentation. An
+operand of an operator is an argument (`float` for a number, `int` for
+an integer or a boolean, a C string for a name or a string), and a
+result is a pointer argument. Mac OS X has no Display PostScript
+server, so these functions are only for old programs. `AppKit.h` does
+not include `psops.h`. `NSFont.h` has the `NSAFM` keys of the font
+metrics.
+
 `NSOpenGL.h` has `NSOpenGLPixelFormat`, `NSOpenGLContext` and
 `NSOpenGLPixelBuffer`. `NSOpenGLView` draws with them. The other image
 representations are `NSCachedImageRep`, `NSCustomImageRep`,

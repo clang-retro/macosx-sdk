@@ -39,6 +39,26 @@ typedef enum {
 
 APPKIT_EXTERN const float *NSFontIdentityMatrix;
 
+/* The keys of the global values of the Adobe Font Metrics (AFM) file of
+ * a font. */
+APPKIT_EXTERN NSString *NSAFMFamilyName;
+APPKIT_EXTERN NSString *NSAFMFontName;
+APPKIT_EXTERN NSString *NSAFMFormatVersion;
+APPKIT_EXTERN NSString *NSAFMFullName;
+APPKIT_EXTERN NSString *NSAFMNotice;
+APPKIT_EXTERN NSString *NSAFMVersion;
+APPKIT_EXTERN NSString *NSAFMWeight;
+APPKIT_EXTERN NSString *NSAFMEncodingScheme;
+APPKIT_EXTERN NSString *NSAFMCharacterSet;
+APPKIT_EXTERN NSString *NSAFMCapHeight;
+APPKIT_EXTERN NSString *NSAFMXHeight;
+APPKIT_EXTERN NSString *NSAFMAscender;
+APPKIT_EXTERN NSString *NSAFMDescender;
+APPKIT_EXTERN NSString *NSAFMUnderlinePosition;
+APPKIT_EXTERN NSString *NSAFMUnderlineThickness;
+APPKIT_EXTERN NSString *NSAFMItalicAngle;
+APPKIT_EXTERN NSString *NSAFMMappingScheme;
+
 /* A font of a family, a face and a size. */
 @interface NSFont : NSObject <NSCopying, NSCoding> {
 @private
