@@ -10,3 +10,8 @@
 #import <SyncServices/ISyncManager.h>
 #import <SyncServices/ISyncRecordSnapshot.h>
 #import <SyncServices/ISyncSession.h>
+#import <SyncServices/ISyncRecordReference.h>
+#import <SyncServices/ISyncSessionDriver.h>
+#import <SyncServices/ISyncConflictPropertyType.h>
+#import <SyncServices/ISyncUIHelper.h>
+#import <SyncServices/SyncServicesErrors.h>

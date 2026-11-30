@@ -309,6 +309,22 @@ PRIVATE = [
      "internal graph and patch classes of Quartz Composer"),
     (("Quartz",), "c", r"^GF|^QC(Quaternion|Matrix|Vector|Utils|Visualizer\w*)_|^QCMD5",
      "internal graph and math functions of Quartz Composer"),
+    (("SyncServices",), "c",
+     r"^ISync(Entity|Attribute|Relationship|EnumValue)_|^ISD[A-Z]"
+     r"|^ISync(Plan|Job|Airbag|TruthPusher|Conflict|Schema|DataType|CoreData)"
+     r"|^ISyncEntity\w*Key$|^ISyncEntityRelationship|^ISyncDataClass\w*Key$"
+     r"|^ISyncClient\w*Key$|^ISyncClientNeverFormatsRelationships$"
+     r"|^ISyncExcludeFromDataChangeAlertKey$|^ISync(Added|Changed|Deleted|Resolved)ConflictsKey$"
+     r"|^ISyncServerUnavailableAnotherComputer|^ISyncDataWrapperErrorDomain$"
+     r"|^sqlite|^getColumnDescriptionWithSql|^recordId\w*InRelationship"
+     r"|^tuplesByExcludingDeletedTuples|^k(SSUID|SyncMenu|ConflictResolver|UUIDExpected)"
+     r"|^SyncServicesVersion",
+     "schema names, description file keys and internals of the sync engine, "
+     "the conflict resolver and its SQLite store"),
+    (("SyncServices",), "class",
+     r"^ISD[A-Z]|^ISyncConcrete|^ISync(ConjunctionFilter|FileLocker|Plan"
+     r"|InstrumentedSession|SimplyIgnoreLocalsFilter|RecordView)|GraphNode$|^IDMapping$",
+     "internal classes of the sync engine"),
     (("XgridFoundation",), "c", r"^XGMessage",
      "names of the private Xgrid wire protocol"),
     (("QuickTime",), "c", r"^Media(ST|CC)[A-Z]|^SH[A-Z][a-z]|^Quack[A-Z]",
