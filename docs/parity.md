@@ -55,9 +55,49 @@ Objective-C classes. These rules apply to all patterns:
 | All | `^_` | class | A leading underscore marks a private class. |
 | All | `^NSCF` | class | Toll-free bridged CoreFoundation classes (`NSCFString`). Programs use the public `NS` classes. |
 | All | `Private$` | class | Classes that hold the private state of a public class (`OSAScriptPrivate`). |
+| All | `^\w+__(F\|C?\d\|Q\d\|t\d)` | C | C++ functions and methods with GCC 2 name mangling (`Init__10TUAMHandler`, `IsVolume__FRC6FSSpec`). They are not C names and no C header can declare them. |
+| All | `(IVars\|Ivars\|Internal\|Auxiliary\|PrivateData\|Vars)$` | class | Classes that hold the private state of a public class (`NSWindowAuxiliary`, `QTMovieViewInternal`, `PDFViewPrivateVars`). |
 | ApplicationServices | `^CGS[A-Z]` | C | Private interface of the window server (CoreGraphics Services). The capital letter after `CGS` keeps public names such as `CGShadingCreateAxial` and `CGSizeZero`. |
 | ApplicationServices | `^CPS[A-Z]` | C | Private interface of the process manager (CoreProcesses). |
 | ApplicationServices | `^(FO\|LLC\|OFA)[A-Z]` | C | Private font object, line layout and font access layers of ATS. |
+| ApplicationServices | `^CG(GState\|GStack\|ContextDelegate\|ColorTransform\|FontCache\|Clip\|Coverage\|PDFRState\|PDFGState\|X...)` and about 60 other internal object names | C | Internal objects of CoreGraphics: graphics state, clip stack, coverage, render state, font cache, color transforms, glyph cache, the PDF parser objects and the window server glue (`CGX`). The public CG object names (`CGContext`, `CGPDFDocument`, `CGPDFPage` and others) are not in the list. |
+| ApplicationServices | `^kCG(S\|X)[A-Z]`, `^kCG(ContextFilter\|ColorTransform\|CFilter)[A-Z]` | C | Constants of the window server and of the internal CoreGraphics filters. |
+| ApplicationServices | `^(shape\|aa\|aal\|path\|hh\|heap\|decode)_`, `^cgls[A-Z]`, `^g\w+AGPtr$` | C | Internal rasterizer, font decoder, OpenGL surface and glyph rasterizer code of CoreGraphics and ATS. |
+| ApplicationServices | `^kFO[A-Z]`, `^(ATSFNS\|GC\|AG)[A-Z]` | C | Private font object keys, font name services, glyph cache and attribute group layers of ATS. |
+| ApplicationServices | `^Core(Dock\|Dockling\|Drag\|Scrap\|Appearance\|Cursor\|Menu\|Pasteboard\|Imaging)[A-Z]` | C | Private interfaces of HIServices. The public Drag, Scrap and Pasteboard Managers do not use the `Core` prefix. |
+| ApplicationServices | `^AXTextMarker`, `^QD(Platform\|Debug)[A-Z]` | C | Private text markers of the accessibility interface, and the platform and debug layers of QuickDraw. |
+| ApplicationServices | `^(CPL\|PJC\|CPX)[A-Z]` | C | Private interfaces of PrintCore (printer list, job control) and of the process manager. |
+| ApplicationServices, CoreServices | `^ae[A-Z]` | C | Internal functions of the Apple Event Manager. The public names start with `AE`. |
+| Carbon | `^Ink[A-Z]`, but not the names of `Ink.h` (`InkText...`, `InkStrokeGet...`, `InkUserWritingMode` and 7 others) | C | Internal functions of the Ink handwriting service. |
+| Carbon | `^(BigDict\|LLLang\|DLList\|CharSL)[A-Z]`, `CharLegalUse`, `StrokeSort`, `gInk` and 20 other names | C | Internal functions of the Ink handwriting recognizer. |
+| Carbon | `^(SFS\|IBX\|IBCarbon\|TXNLL\|NSLX\|PMDNSSD)[A-Z]`, `^HIPerfTest`, `^CCP_` | C | Private speech feedback, nib coder, MLTE low level, NSL dialog, printer browsing, performance test and Carbon/Cocoa panel layers. |
+| CoreServices | `^IA[A-Z]` | C | Internal index engine of SearchKit (`IAIndex`, `IAStorage`, `IABTree`). The public names start with `SK`. |
+| CoreServices | `^CS(Store\|Mem\|Ref)[A-Z]` | C | Internal storage, memory and reference layers of CarbonCore and LaunchServices. `CSIdentity` and `CSBackup` are public and are not in the pattern. |
+| CoreServices | `^(sb\|sc\|mds\|ndr)[A-Z]`, `^Store[A-Z]`, `^MD(Plist\|Store\|Lineage\|Backup)[A-Z]` | C | Internal Metadata (Spotlight) store and server interfaces. |
+| CoreServices | `^TS[A-Z][a-z]`, `^RM[A-Z]` | C | Internal thread layer of CarbonCore and internal layer of the Resource Manager. |
+| CoreServices | `^UCToken`, `^Umap[A-Z]`, `^Intl[A-Z]`, but not `IntlScript` and `IntlTokenize` | C | Internal tokenizer, Unicode mapping and international resource layers. |
+| CoreServices | `^(SEC_\|SECOID_\|SECITEM_\|PORT_\|PR_\|PL_\|NSS_\|CERT_)` | C | Internal ASN.1 and certificate code from NSS. |
+| CoreServices | `^(NWNode\|NWBrowser\|NSLX\|DTDB\|AIAT\|CCFM_\|FSReservation\|DCSDictionary\|DCSRecord)`, `_VDI$` | C | Private network browser, NSL, desktop database, allocator, CFM, file reservation and dictionary layers. |
+| AppKit | `^NS(Nav\|Theme\|ToolTip\|AppleMenu\|Download\|Accessibility)`, `Binder$`, nib templates (`NSWindowTemplate` and 4 others), `^NS(ColorPicker\|FontPanel\|RuleEditor\|SavePanel\|StatusBar)[A-Z]` | class | Private classes of AppKit: the Navigation (open and save) panels, window frames, tool tips, bindings, nib templates and the parts of public views. The capital letter after the prefix keeps the public classes `NSColorPicker`, `NSFontPanel`, `NSRuleEditor`, `NSSavePanel` and `NSStatusBar`. |
+| AppKit | `^NS(Nav\|FBE\|AppleMenu\|Download\|DrawTruth)[A-Z]`, `^NSAFM\w*Handle$`, `^NSAccessibilityRaise\w*Exception$` but not `NSAccessibilityRaiseBadArgumentException`, `^kTheme[A-Z]`, `^NX\w*Rect$` | C | Private names of AppKit: Navigation panels, file browser engine, Apple menu, downloads, theme metrics, accessibility errors and old NeXT rectangle functions. |
+| Foundation | `^NS(KeyValue\|Concrete\|Placeholder)`, `PredicateOperator$`, `^NSScript\w*Description$` but not `NSScriptClassDescription` and `NSScriptCommandDescription` | class | Private classes of Foundation: key-value coding helpers, class-cluster members, predicate operators and scripting descriptions. |
+| Foundation | `^NS(LRUFileList\|URLLog\|URLReport\|URLDownload)` | C | Private file cache, log and download names of the URL loading system. |
+| IOBluetooth | names that do not start with `IOBluetooth`, `OBEX`, `Bluetooth` or `k` | C | Internal functions of IOBluetooth: a copy of MoreFiles, the notification library and the device manager. |
+| IOBluetooth | `^BluetoothHCI[A-Z]`, `^IOBluetooth(Preference\|CSRLib\|NotificationLib)` | C | Private HCI, preference, CSR chip and notification layers. |
+| IOBluetooth | classes that do not start with `IOBluetooth` or `OBEX`, `^IOBluetoothConcrete`, `IOBluetoothNS...UserNotification`, `...CSupportObject` | class | Private classes of IOBluetooth. |
+| IOKit | `^k?KXKext`, `^(kload\|kld\|dgraph\|patharray\|kextmanager\|fat_iterator\|macho\|loader\|BCD\|io_pm\|io_hideventsystem\|iohideventsystem)_`, `^(PATH\|VERS)_`, `^G_prelink`, `load_module` and 9 other names | C | Private kernel extension manager, kext loader and linker (kext_tools), and MIG interfaces of IOKit. The public `KextManager...` functions are not in the patterns. |
+| OpenGL | `^(PP\|Sh\|GLC\|GLG_)[A-Z]`, `^(glvm\|glg\|gls\|glp\|glc)[A-Z]`, `^(rtc_\|vReg\|yy\|bezierPatch\|genericTess)`, `^glu\w+(CTX\|CFM)$` | C | Internal shader compilers, code generators, GLU tessellator and the GLU glue for CGL contexts and CFM callers. |
+| QuartzCore | `^CA(Render\|ImageQueue\|ImageProvider\|View)[A-Z]`, `^(LK\|QSI)[A-Z]` | C | Internal render tree and image queue layers of Core Animation. |
+| QuartzCore | `^CI[A-Z]` but not the 11 public Core Image classes, `^(LK\|QSI\|CAJS)` | class | Filter implementation classes of Core Image (`CIGaussianBlur`). Programs get filters with `+[CIFilter filterWithName:]`. |
+| QTKit | `^QTHostTime`, `^NS(Data\|Object)DataHandler`, `^MP3ImporterPatch_` | C | Internal host time queue and data handler components of QTKit. |
+| WebKit | `^wk[A-Z]`, `^(kjs\|KJS)` | C | Internal WebCore (WebKitSystemInterface) and JavaScriptCore functions. |
+| WebKit | `^WebCore`, `^DOMSVG` | class | Internal WebCore bridge classes, and the SVG DOM classes that are not in the public headers. |
+| Message | all names except the 4 constants of `NSMailDelivery.h` | C | The public interface of Message.framework is `NSMailDelivery.h` only. The other names are internals of Mail. |
+| Message | all classes except `NSMailDelivery` | class | Internal classes of Mail. |
+| Quartz | `^GF`, `^QC` but not `QCView`, `QCRenderer`, `QCPatchController`, `QCComposition...` and `QCPlugIn...` | class | Internal graph and patch classes of Quartz Composer. |
+| Quartz | `^GF`, `^QC(Quaternion\|Matrix\|Vector\|Utils\|Visualizer...)_`, `^QCMD5` | C | Internal graph and math functions of Quartz Composer. |
+| XgridFoundation | `^XGMessage` | C | Names of the private Xgrid wire protocol. |
+| QuickTime | `^Media(ST\|CC)[A-Z]`, `^SH[A-Z][a-z]`, `^Quack[A-Z]` | C | Internal sample table, chunk cache, stream handler and text edit layers of QuickTime. |
 | Accelerate, vecLib | alias | C | Other spellings of a declared BLAS, LAPACK or vForce name, for Fortran programs: `DGESV`, `DGESV_` and `dgesv` for `dgesv_`, and `vvsqrtf_` for `vvsqrtf`. A name is an alias when no header declares it, and when it is the same as a declared name in lower case without trailing underscores. |
 | QuickTime | `^(WF\|Warhol\|QTVU\|Dbg)[A-Z]` | C | Private file, alias, visual unit and debug layers of QuickTime. |
 | QuickTime | `_priv$` | C | Private variants of other QuickTime functions. Only QuickTime, because Kerberos has the public `krb5_mk_priv`. |
@@ -90,6 +130,36 @@ Thus the sysroots of these releases have no Tcl headers.
 The script measures Tcl with `MAC_OSX_TCL` and Tk with `MAC_OSX_TCL`
 and `MAC_OSX_TK`, as the Tcl and Tk builds for Mac OS X do. For Tk, it
 also includes `tkIntXlibDecls.h` and `tkMacOSX.h`.
+
+## Public gaps
+
+This list shows, for each framework, the largest groups of exported
+names that no header declares and that `PRIVATE` does not remove
+(`--missing`, 10.4 PowerPC). Use it to select the next header work.
+Some groups still contain private names (see the notes). Examine each
+group before you write a header, and add a `PRIVATE` pattern for the
+private groups.
+
+| Framework | Missing | Largest groups | Notes |
+| --- | ---: | --- | --- |
+| QuickTime | 1879 | `New/Dispose/Invoke...UPP` 153, `ImageCodec...` 95, `QTSample...` 74, `QTSCond...` 67, `QTSSourcer...` 45, `QTList...` 44 | The UPP functions and the component calls (`ImageCodec`, `Media`, `DataCodec`) are public. `QTSCond` is possibly private. |
+| ApplicationServices | 1495 | `CGContext...` 129, `CTFont...` 81, `CGFont...` 79, `kCTFont...` 64, `CGImage...` 53, `PMTemplate...` 50 | CoreText is private on 10.4 but public on 10.5; it needs headers for 10.5 only. Many `CGContext`, `CGFont` and `CGImage` names are private (for example `CGContextGetDelegate`); compare with the 10.4 and 10.5 documentation. |
+| AppKit | 546 | `NSAccessibility...` 28, `NSSpeech...` 10, `NSColor...` classes 9, `NSToolbar...` classes 9, `NSFont...` 8, `NSRuler...` 8 | Many are private notification and key names. |
+| Carbon | 533 | `New/Dispose/Invoke...UPP` 72, `DrawTheme...` 22, `TSMGet...` 8, `GetTheme...` 7, `OSAInstall...` 7 | The 10.5 Text Input Sources (`TIS...`) and `HIWindow...` names are public. |
+| CoreServices | 516 | `New/Dispose/Invoke...UPP` 27, `kMDItem...` 23, `CFNet...` 13, `kCFStream...` 11, `LMGet...` 10 | `LMGet...` and `LMSet...` are public (`LowMem.h`). |
+| SyncServices | 408 | `ISync...` 352 | The header declares only a part of the public classes and constants. |
+| libSystem | 579 | `xdr...` 89, `ni...` 70, `notify...` 21, `malloc...` 13 | `xdr` (`rpc/xdr.h`), NetInfo (`netinfo/ni.h`) and `notify.h` are public. |
+| Security | 217 | `SecCms...` 95, `SecKeychain...` 41, `SecCertificate...` 21 | `SecCms` is public in 10.5 (`SecCmsBase.h` and others). |
+| IOBluetooth | 186 | `IOBluetooth...` 120, `OBEXFile...` 32, `IOBluetooth...` classes 20 | Public C functions and classes of `IOBluetoothUserLib.h` and of the 10.5 OBEX file transfer. |
+| Foundation | 182 | `NSError...` 4, `NSHash...` 4, `NSURLConnection...` classes 4 | Small groups; many private. |
+| CoreFoundation | 181 | `CFPasteboard...` 24, `kCFStream...` 19, `CFWeak...` 17 | `CFPasteboard` and `CFWeak` are private. |
+| AddressBook | 178 | `ABInitial...` 11, `ABBuilt...` 10, `ABPeople...` 6 | Mostly private. |
+| DiscRecording | 173 | `DRXMLNode...` 94, `DiscRec...` 53 | Probably private (XML and internal layers). |
+| OpenGL | 138 | 3Dlabs GLSL compiler internals (`InitCPP`, `PushScope`, `str...`) | Probably all private. |
+| QuartzCore | 115 | `kCIContext...` 13, `kCIFormat...` 13, `CVImage...` 12, `kCIKernel...` 11 | Some `kCIFormat` and `CVImageBuffer` names are public. |
+| QTKit | 100 | `QTMovie...` 34, `QTObject...` 10, `QTTrack...` 7 | `QTMovie` attribute and notification constants are public. |
+| IOKit | 77 | `IOAccel...` 21, `IOPM...` 12, `IOPS...` 3 | `IOAccel` is in the Kernel headers (`IOAccelSurfaceConnect.h`); public status is not sure. |
+| WebKit | 61 | `Web...` classes 55 | Most are private WebKit classes; some (for example `WebDashboardRegion`) are private API. |
 
 ## Where the headers come from
 
@@ -157,17 +227,17 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Accelerate.framework | yes | 7075 | 2566 | 36% | 4500 | 99% |
 | AddressBook.framework | yes | 363 | 185 | 50% | 0 | 50% |
 | AGL.framework | yes | 71 | 42 | 59% | 0 | 59% |
-| AppKit.framework | yes | 2477 | 1475 | 59% | 126 | 62% |
+| AppKit.framework | yes | 2477 | 1475 | 59% | 456 | 72% |
 | AppKitScripting.framework | no | 2 | 0 | 0% | 0 | 0% |
 | AppleScriptKit.framework | yes | 120 | 2 | 1% | 0 | 1% |
 | AppleShareClient.framework | no | 14 | 0 | 0% | 0 | 0% |
 | AppleShareClientCore.framework | no | 44 | 0 | 0% | 0 | 0% |
 | AppleTalk.framework | no | 104 | 0 | 0% | 0 | 0% |
-| ApplicationServices.framework | yes | 7247 | 2774 | 38% | 1155 | 45% |
+| ApplicationServices.framework | yes | 7247 | 2774 | 38% | 2978 | 64% |
 | AudioToolbox.framework | yes | 259 | 195 | 75% | 0 | 75% |
 | AudioUnit.framework | yes | 35 | 30 | 85% | 0 | 85% |
 | Automator.framework | yes | 83 | 3 | 3% | 0 | 3% |
-| Carbon.framework | yes | 3516 | 2606 | 74% | 0 | 74% |
+| Carbon.framework | yes | 3516 | 2606 | 74% | 377 | 83% |
 | Cocoa.framework | yes | 2 | 0 | 0% | 0 | 0% |
 | CoreAudio.framework | yes | 54 | 40 | 74% | 0 | 74% |
 | CoreAudioKit.framework | no | 1 | 0 | 0% | 0 | 0% |
@@ -175,7 +245,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreFoundation.framework | yes | 1046 | 865 | 82% | 0 | 82% |
 | CoreMIDI.framework | yes | 127 | 113 | 88% | 0 | 88% |
 | CoreMIDIServer.framework | yes | 128 | 124 | 96% | 0 | 96% |
-| CoreServices.framework | yes | 3064 | 2033 | 66% | 0 | 66% |
+| CoreServices.framework | yes | 3064 | 2033 | 66% | 515 | 79% |
 | DirectoryService.framework | yes | 95 | 95 | 100% | 0 | 100% |
 | DiscRecording.framework | yes | 867 | 694 | 80% | 0 | 80% |
 | DiscRecordingUI.framework | yes | 28 | 25 | 89% | 0 | 89% |
@@ -185,29 +255,29 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | DVDPlayback.framework | yes | 200 | 113 | 56% | 0 | 56% |
 | ExceptionHandling.framework | yes | 5 | 5 | 100% | 0 | 100% |
 | ForceFeedback.framework | no | 20 | 0 | 0% | 0 | 0% |
-| Foundation.framework | yes | 984 | 581 | 59% | 76 | 63% |
+| Foundation.framework | yes | 984 | 581 | 59% | 221 | 76% |
 | FWAUserLib.framework | no | 83 | 0 | 0% | 0 | 0% |
 | GLUT.framework | yes | 189 | 126 | 66% | 0 | 66% |
 | ICADevices.framework | no | 176 | 0 | 0% | 29 | 0% |
 | InstallerPlugins.framework | no | 9 | 0 | 0% | 0 | 0% |
 | InstantMessage.framework | yes | 150 | 23 | 15% | 0 | 15% |
-| IOBluetooth.framework | yes | 1056 | 259 | 24% | 0 | 24% |
+| IOBluetooth.framework | yes | 1056 | 259 | 24% | 611 | 58% |
 | IOBluetoothUI.framework | yes | 29 | 14 | 48% | 0 | 48% |
-| IOKit.framework | yes | 601 | 306 | 50% | 0 | 50% |
+| IOKit.framework | yes | 601 | 306 | 50% | 218 | 79% |
 | JavaEmbedding.framework | no | 26 | 0 | 0% | 0 | 0% |
 | Kerberos.framework | yes | 588 | 513 | 87% | 0 | 87% |
 | LDAP.framework | yes | 217 | 217 | 100% | 0 | 100% |
-| Message.framework | yes | 406 | 6 | 1% | 9 | 1% |
+| Message.framework | yes | 406 | 6 | 1% | 400 | 100% |
 | OpenAL.framework | yes | 77 | 75 | 97% | 0 | 97% |
-| OpenGL.framework | yes | 1471 | 963 | 65% | 0 | 65% |
+| OpenGL.framework | yes | 1471 | 963 | 65% | 370 | 87% |
 | OSAKit.framework | yes | 111 | 14 | 12% | 7 | 13% |
 | PCSC.framework | yes | 149 | 60 | 40% | 0 | 40% |
 | PreferencePanes.framework | yes | 86 | 3 | 3% | 1 | 3% |
 | Python.framework | no | 909 | 0 | 0% | 0 | 0% |
-| QTKit.framework | yes | 355 | 169 | 47% | 0 | 47% |
-| Quartz.framework | yes | 353 | 64 | 18% | 0 | 18% |
-| QuartzCore.framework | yes | 531 | 243 | 45% | 0 | 45% |
-| QuickTime.framework | yes | 4457 | 2367 | 53% | 57 | 53% |
+| QTKit.framework | yes | 355 | 169 | 47% | 86 | 62% |
+| Quartz.framework | yes | 353 | 64 | 18% | 254 | 64% |
+| QuartzCore.framework | yes | 531 | 243 | 45% | 173 | 67% |
+| QuickTime.framework | yes | 4457 | 2367 | 53% | 211 | 55% |
 | ScreenSaver.framework | yes | 31 | 3 | 9% | 0 | 9% |
 | Scripting.framework | no | 2 | 0 | 0% | 0 | 0% |
 | Security.framework | yes | 1073 | 856 | 79% | 0 | 79% |
@@ -219,8 +289,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Tk.framework | yes | 924 | 376 | 40% | 520 | 93% |
 | TWAIN.framework | no | 1 | 0 | 0% | 0 | 0% |
 | vecLib.framework | yes | 1 | 0 | 0% | 0 | 0% |
-| WebKit.framework | yes | 238 | 131 | 55% | 1 | 55% |
-| XgridFoundation.framework | yes | 248 | 49 | 19% | 0 | 19% |
+| WebKit.framework | yes | 238 | 131 | 55% | 46 | 68% |
+| XgridFoundation.framework | yes | 248 | 49 | 19% | 180 | 72% |
 | libbsm | yes | 97 | 90 | 92% | 0 | 92% |
 | libbz2 | yes | 35 | 24 | 68% | 0 | 68% |
 | libcharset | yes | 3 | 2 | 66% | 0 | 66% |
@@ -251,5 +321,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 31283 | 55% | 8029 | 65% |
+| **All** | | 55919 | 31283 | 55% | 13701 | 74% |
 <!-- parity table end -->
