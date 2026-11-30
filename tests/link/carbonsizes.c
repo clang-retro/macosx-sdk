@@ -500,6 +500,16 @@ CHECK(MatchRec, 10);
 #ifdef __IMAGECOMPRESSION__
 CHECK(MovieRecord, 4);
 #endif
+#ifdef __MOVIES__
+CHECK(QTUUID, 16);
+CHECK(QTNewMoviePropertyElement, 20);
+CHECK(SampleReferenceRecord, 18);
+CHECK(SampleReference64Record, 22);
+CHECK(QTEventRecord, 32);
+CHECK(ModifierTrackGraphicsModeRecord, 10);
+CHECK(QTAtomSpec, 8);
+CHECK(QTErrorReplacementRecord, 8);
+#endif
 #ifdef __QUICKTIMECOMPONENTS__
 CHECK(VDGammaRecord, 4);
 #endif

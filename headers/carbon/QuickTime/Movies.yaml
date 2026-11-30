@@ -373,13 +373,6 @@
 - typedef:
     name: HandlerError
     type: ComponentResult
-- struct:
-    name: Int64
-    members:
-    - name: hi
-      type: int32_t
-    - name: lo
-      type: int32_t
 - enum:
     values:
     - name: loopTimeBase

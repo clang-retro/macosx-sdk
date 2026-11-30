@@ -23,6 +23,16 @@ extern "C" {
 
 #pragma options align=mac68k
 
+typedef struct QTUUID QTUUID;
+typedef struct QTNewMoviePropertyElement QTNewMoviePropertyElement;
+typedef struct SampleReferenceRecord SampleReferenceRecord;
+typedef struct SampleReference64Record SampleReference64Record;
+typedef struct QTEventRecord QTEventRecord;
+typedef struct ModifierTrackGraphicsModeRecord ModifierTrackGraphicsModeRecord;
+typedef struct QTAtomSpec QTAtomSpec;
+typedef struct QTErrorReplacementRecord QTErrorReplacementRecord;
+typedef struct QTBandwidthUsageRecord QTBandwidthUsageRecord;
+typedef struct QTScheduledBandwidthUsageRecord QTScheduledBandwidthUsageRecord;
 typedef struct TrackRecord TrackRecord;
 typedef struct MediaRecord MediaRecord;
 typedef struct UserDataRecord UserDataRecord;
@@ -31,9 +41,1200 @@ typedef struct MovieEditStateRecord MovieEditStateRecord;
 typedef struct SampleDescription SampleDescription;
 typedef struct SoundDescription SoundDescription;
 typedef struct TextDescription TextDescription;
-typedef struct Int64 Int64;
 typedef struct CallBackRecord CallBackRecord;
 typedef struct QTCallBackHeader QTCallBackHeader;
+
+typedef SInt64 TimeValue64;
+
+typedef OSType QTPropertyClass;
+
+typedef OSType QTPropertyID;
+
+typedef OSType QTPropertyValueType;
+
+typedef void *QTPropertyValuePtr;
+
+typedef const void *ConstQTPropertyValuePtr;
+
+typedef struct OpaqueQTVisualContext *QTVisualContextRef;
+
+typedef struct OpaqueQTAudioContext *QTAudioContextRef;
+
+typedef struct MovieAudioExtractionRefRecord *MovieAudioExtractionRef;
+
+typedef struct QTRestrictionSetRecord *QTRestrictionSet;
+
+typedef struct IdleManagerRecord *IdleManager;
+
+typedef struct SpriteWorldRecord *SpriteWorld;
+
+typedef struct SpriteRecord *Sprite;
+
+typedef struct QTTweenerRecord *QTTweener;
+
+typedef struct OpaqueQTMetaDataRef *QTMetaDataRef;
+
+typedef UInt64 QTMetaDataItem;
+
+typedef OSType QTMetaDataStorageFormat;
+
+typedef OSType QTMetaDataKeyFormat;
+
+typedef OSType QTMetaDataPropertyClass;
+
+typedef struct QTBandwidthUsageRecord *QTBandwidthReference;
+
+typedef struct QTScheduledBandwidthUsageRecord *QTScheduledBandwidthReference;
+
+typedef SInt32 QTParameterDialog;
+
+typedef UInt32 MediaSampleFlags;
+
+typedef UInt32 QTSampleDescriptionID;
+
+typedef struct OpaqueQTSampleTable *QTMutableSampleTableRef;
+
+typedef const struct OpaqueQTSampleTable *QTSampleTableRef;
+
+typedef UInt32 SpriteWorldFlags;
+
+typedef UInt32 SpriteHitTestFlags;
+
+typedef SInt16 SpriteImageIndex;
+
+typedef UInt32 SpritePropertyID;
+
+typedef Float32 QTFloatSingle;
+
+typedef Float64 QTFloatDouble;
+
+struct QTUUID {
+    UInt32 data1;
+    UInt16 data2;
+    UInt16 data3;
+    UInt8 data4[8];
+};
+
+typedef QTUUID QTMediaContextID;
+
+struct QTNewMoviePropertyElement {
+    QTPropertyClass propClass;
+    QTPropertyID propID;
+    ByteCount propValueSize;
+    QTPropertyValuePtr propValueAddress;
+    OSStatus propStatus;
+};
+
+struct SampleReferenceRecord {
+    long dataOffset;
+    long dataSize;
+    TimeValue durationPerSample;
+    long numberOfSamples;
+    short sampleFlags;
+};
+
+typedef SampleReferenceRecord *SampleReferencePtr;
+
+struct SampleReference64Record {
+    wide dataOffset;
+    unsigned long dataSize;
+    TimeValue durationPerSample;
+    unsigned long numberOfSamples;
+    short sampleFlags;
+};
+
+typedef SampleReference64Record *SampleReference64Ptr;
+
+struct QTEventRecord {
+    long version;
+    OSType eventType;
+    Point where;
+    long flags;
+    long payloadRefcon;
+    long param1;
+    long param2;
+    long param3;
+};
+
+typedef QTEventRecord *QTEventRecordPtr;
+
+struct ModifierTrackGraphicsModeRecord {
+    long graphicsMode;
+    RGBColor opColor;
+};
+
+struct QTAtomSpec {
+    QTAtomContainer container;
+    QTAtom atom;
+};
+
+typedef QTAtomSpec *QTAtomSpecPtr;
+
+struct QTErrorReplacementRecord {
+    long numEntries;
+    StringPtr replacementString[1];
+};
+
+typedef QTErrorReplacementRecord *QTErrorReplacementPtr;
+
+struct QTBandwidthUsageRecord {
+    long reserved;
+};
+
+struct QTScheduledBandwidthUsageRecord {
+    long reserved;
+};
+
+typedef void (*MoviesErrorProcPtr)(OSErr theErr, long refcon);
+typedef MoviesErrorProcPtr MoviesErrorUPP;
+extern MoviesErrorUPP NewMoviesErrorUPP(MoviesErrorProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeMoviesErrorUPP(MoviesErrorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeMoviesErrorUPP(OSErr theErr, long refcon, MoviesErrorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*MovieDrawingCompleteProcPtr)(Movie theMovie, long refCon);
+typedef MovieDrawingCompleteProcPtr MovieDrawingCompleteUPP;
+extern MovieDrawingCompleteUPP NewMovieDrawingCompleteUPP(MovieDrawingCompleteProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeMovieDrawingCompleteUPP(MovieDrawingCompleteUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeMovieDrawingCompleteUPP(Movie theMovie, long refCon, MovieDrawingCompleteUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef TrackRecord *Track;
+
+typedef OSErr (*TrackTransferProcPtr)(Track t, long refCon);
+typedef TrackTransferProcPtr TrackTransferUPP;
+extern TrackTransferUPP NewTrackTransferUPP(TrackTransferProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeTrackTransferUPP(TrackTransferUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeTrackTransferUPP(Track t, long refCon, TrackTransferUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*GetMovieProcPtr)(long offset, long size, void *dataPtr, void *refCon);
+typedef GetMovieProcPtr GetMovieUPP;
+extern GetMovieUPP NewGetMovieUPP(GetMovieProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeGetMovieUPP(GetMovieUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeGetMovieUPP(long offset, long size, void *dataPtr, void *refCon, GetMovieUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef void (*MoviePrePrerollCompleteProcPtr)(Movie theMovie, OSErr prerollErr, void *refcon);
+typedef MoviePrePrerollCompleteProcPtr MoviePrePrerollCompleteUPP;
+extern MoviePrePrerollCompleteUPP NewMoviePrePrerollCompleteUPP(MoviePrePrerollCompleteProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeMoviePrePrerollCompleteUPP(MoviePrePrerollCompleteUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeMoviePrePrerollCompleteUPP(Movie theMovie, OSErr prerollErr, void *refcon, MoviePrePrerollCompleteUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*MovieExecuteWiredActionsProcPtr)(Movie theMovie, void *refcon, long flags, QTAtomContainer wiredActions);
+typedef MovieExecuteWiredActionsProcPtr MovieExecuteWiredActionsUPP;
+extern MovieExecuteWiredActionsUPP NewMovieExecuteWiredActionsUPP(MovieExecuteWiredActionsProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeMovieExecuteWiredActionsUPP(MovieExecuteWiredActionsUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeMovieExecuteWiredActionsUPP(Movie theMovie, void *refcon, long flags, QTAtomContainer wiredActions, MovieExecuteWiredActionsUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*ActionsProcPtr)(void *refcon, Track targetTrack, long targetRefCon, QTEventRecordPtr theEvent);
+typedef ActionsProcPtr ActionsUPP;
+extern ActionsUPP NewActionsUPP(ActionsProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeActionsUPP(ActionsUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeActionsUPP(void *refcon, Track targetTrack, long targetRefCon, QTEventRecordPtr theEvent, ActionsUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*DoMCActionProcPtr)(void *refcon, short action, void *params, Boolean *handled);
+typedef DoMCActionProcPtr DoMCActionUPP;
+extern DoMCActionUPP NewDoMCActionUPP(DoMCActionProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeDoMCActionUPP(DoMCActionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeDoMCActionUPP(void *refcon, short action, void *params, Boolean *handled, DoMCActionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ComponentInstance MovieController;
+
+typedef Boolean (*MCActionNotificationProcPtr)(MovieController mc, short action, void *params, UInt32 inFlags, UInt32 *outFlags, void *refCon);
+typedef MCActionNotificationProcPtr MCActionNotificationUPP;
+extern MCActionNotificationUPP NewMCActionNotificationUPP(MCActionNotificationProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+extern void DisposeMCActionNotificationUPP(MCActionNotificationUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+extern Boolean InvokeMCActionNotificationUPP(MovieController mc, short action, void *params, UInt32 inFlags, UInt32 *outFlags, void *refCon, MCActionNotificationUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef void (*QTSyncTaskProcPtr)(void *task);
+typedef QTSyncTaskProcPtr QTSyncTaskUPP;
+extern QTSyncTaskUPP NewQTSyncTaskUPP(QTSyncTaskProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeQTSyncTaskUPP(QTSyncTaskUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeQTSyncTaskUPP(void *task, QTSyncTaskUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*QTBandwidthNotificationProcPtr)(long flags, void *reserved, void *refcon);
+typedef QTBandwidthNotificationProcPtr QTBandwidthNotificationUPP;
+extern QTBandwidthNotificationUPP NewQTBandwidthNotificationUPP(QTBandwidthNotificationProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeQTBandwidthNotificationUPP(QTBandwidthNotificationUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeQTBandwidthNotificationUPP(long flags, void *reserved, void *refcon, QTBandwidthNotificationUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef Boolean (*QTEffectListFilterProcPtr)(Component effect, long effectMinSource, long effectMaxSource, OSType majorClass, OSType minorClass, void *refcon);
+typedef QTEffectListFilterProcPtr QTEffectListFilterUPP;
+extern QTEffectListFilterUPP NewQTEffectListFilterUPP(QTEffectListFilterProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern void DisposeQTEffectListFilterUPP(QTEffectListFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern Boolean InvokeQTEffectListFilterUPP(Component effect, long effectMinSource, long effectMaxSource, OSType majorClass, OSType minorClass, void *refcon, QTEffectListFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef void (*QTNextTaskNeededSoonerCallbackProcPtr)(TimeValue duration, unsigned long flags, void *refcon);
+typedef QTNextTaskNeededSoonerCallbackProcPtr QTNextTaskNeededSoonerCallbackUPP;
+extern QTNextTaskNeededSoonerCallbackUPP NewQTNextTaskNeededSoonerCallbackUPP(QTNextTaskNeededSoonerCallbackProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+extern void DisposeQTNextTaskNeededSoonerCallbackUPP(QTNextTaskNeededSoonerCallbackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+extern void InvokeQTNextTaskNeededSoonerCallbackUPP(TimeValue duration, unsigned long flags, void *refcon, QTNextTaskNeededSoonerCallbackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef void (*QTMoviePropertyListenerProcPtr)(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, void *inUserData);
+typedef QTMoviePropertyListenerProcPtr QTMoviePropertyListenerUPP;
+extern QTMoviePropertyListenerUPP NewQTMoviePropertyListenerUPP(QTMoviePropertyListenerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern void DisposeQTMoviePropertyListenerUPP(QTMoviePropertyListenerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern void InvokeQTMoviePropertyListenerUPP(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, void *inUserData, QTMoviePropertyListenerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef void (*QTTrackPropertyListenerProcPtr)(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, void *inUserData);
+typedef QTTrackPropertyListenerProcPtr QTTrackPropertyListenerUPP;
+extern QTTrackPropertyListenerUPP NewQTTrackPropertyListenerUPP(QTTrackPropertyListenerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+extern void DisposeQTTrackPropertyListenerUPP(QTTrackPropertyListenerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+extern void InvokeQTTrackPropertyListenerUPP(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, void *inUserData, QTTrackPropertyListenerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+typedef void (*QTProcessPropertyListenerProcPtr)(QTPropertyClass inPropClass, QTPropertyID inPropID, void *inUserData);
+typedef QTProcessPropertyListenerProcPtr QTProcessPropertyListenerUPP;
+extern QTProcessPropertyListenerUPP NewQTProcessPropertyListenerUPP(QTProcessPropertyListenerProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern void DisposeQTProcessPropertyListenerUPP(QTProcessPropertyListenerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern void InvokeQTProcessPropertyListenerUPP(QTPropertyClass inPropClass, QTPropertyID inPropID, void *inUserData, QTProcessPropertyListenerUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef OSErr (*QTMissingSoftwareCallbackProcPtr)(OSErr err, long flags, void *refCon);
+typedef QTMissingSoftwareCallbackProcPtr QTMissingSoftwareCallbackUPP;
+extern QTMissingSoftwareCallbackUPP NewQTMissingSoftwareCallbackUPP(QTMissingSoftwareCallbackProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+extern void DisposeQTMissingSoftwareCallbackUPP(QTMissingSoftwareCallbackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+extern OSErr InvokeQTMissingSoftwareCallbackUPP(OSErr err, long flags, void *refCon, QTMissingSoftwareCallbackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+typedef void (*QTMessageDispatchProcPtr)(QTAtomContainer message, void *refcon);
+typedef QTMessageDispatchProcPtr QTMessageDispatchUPP;
+extern QTMessageDispatchUPP NewQTMessageDispatchUPP(QTMessageDispatchProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern void DisposeQTMessageDispatchUPP(QTMessageDispatchUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+extern void InvokeQTMessageDispatchUPP(QTAtomContainer message, void *refcon, QTMessageDispatchUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef OSErr (*UseThisTrackForTimeTableProcPtr)(Movie theMovie, Track candidateTrack, OSType *mediaType, void *refcon, Boolean *useThisTrack);
+typedef UseThisTrackForTimeTableProcPtr UseThisTrackForTimeTableUPP;
+extern UseThisTrackForTimeTableUPP NewUseThisTrackForTimeTableUPP(UseThisTrackForTimeTableProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeUseThisTrackForTimeTableUPP(UseThisTrackForTimeTableUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeUseThisTrackForTimeTableUPP(Movie theMovie, Track candidateTrack, OSType *mediaType, void *refcon, Boolean *useThisTrack, UseThisTrackForTimeTableUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*QTFlattenCallBackProcPtr)(long flags, void *refcon);
+typedef QTFlattenCallBackProcPtr QTFlattenCallBackUPP;
+extern QTFlattenCallBackUPP NewQTFlattenCallBackUPP(QTFlattenCallBackProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+extern void DisposeQTFlattenCallBackUPP(QTFlattenCallBackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+extern OSErr InvokeQTFlattenCallBackUPP(long flags, void *refcon, QTFlattenCallBackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr EnterMoviesOnThread(UInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr ExitMoviesOnThread(void) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr AttachMovieToCurrentThread(Movie m) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr DetachMovieFromCurrentThread(Movie m) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr GetMovieThreadAttachState(Movie m, Boolean *outAttachedToCurrentThread, Boolean *outAttachedToAnyThread) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr AttachTimeBaseToCurrentThread(TimeBase tb) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr DetachTimeBaseFromCurrentThread(TimeBase tb) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr GetTimeBaseThreadAttachState(TimeBase inTimeBase, Boolean *outAttachedToCurrentThread, Boolean *outAttachedToAnyThread) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr PrePrerollMovie(Movie m, TimeValue time, Fixed Rate, MoviePrePrerollCompleteUPP proc, void *refcon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr AbortPrePrerollMovie(Movie m, OSErr err) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr PreflightMovie(Movie m, long flags, MatrixRecord *matrix) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long GetMovieLoadState(Movie theMovie) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMaxLoadedTimeInMovie(Movie theMovie, TimeValue *time) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTMovieNeedsTimeTable(Movie theMovie, Boolean *needsTimeTable) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetDataRefMaxFileOffset(Movie movieH, OSType dataRefType, Handle dataRef, long *offset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr TaskMovie(Movie theMovie, long maxMilliSecToUse) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr InvalidateMovieRegion(Movie theMovie, RgnHandle invalidRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMovieDrawingCompleteProc(Movie theMovie, long flags, MovieDrawingCompleteUPP proc, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*MovieRgnCoverProcPtr)(Movie, RgnHandle, SInt32);
+typedef MovieRgnCoverProcPtr MovieRgnCoverUPP;
+extern MovieRgnCoverUPP NewMovieRgnCoverUPP(MovieRgnCoverProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeMovieRgnCoverUPP(MovieRgnCoverUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeMovieRgnCoverUPP(Movie, RgnHandle, SInt32, MovieRgnCoverUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void GetMovieCoverProcs(Movie theMovie, MovieRgnCoverUPP *uncoverProc, MovieRgnCoverUPP *coverProc, long *refcon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*MovieProgressProcPtr)(Movie, SInt16, SInt16, Fixed, SInt32);
+typedef MovieProgressProcPtr MovieProgressUPP;
+extern MovieProgressUPP NewMovieProgressUPP(MovieProgressProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeMovieProgressUPP(MovieProgressUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeMovieProgressUPP(Movie, SInt16, SInt16, Fixed, SInt32, MovieProgressUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void GetMovieProgressProc(Movie theMovie, MovieProgressUPP *p, long *refcon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CTabHandle GetMovieColorTable(Movie theMovie, CTabHandle *ctab) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMovieColorTable(Movie theMovie, CTabHandle ctab) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void SetMovieCompositeBufferFlags(Movie theMovie, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void GetMovieCompositeBufferFlags(Movie theMovie, long *flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMovieVideoOutput(Movie theMovie, ComponentInstance vout) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMovieNaturalBoundsRect(Movie theMovie, Rect *naturalBounds) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed GetMovieEffectiveRate(Movie theMovie) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern short GetMovieMaxBitDepth(Movie theMovie) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long GetMovieSeed(Movie theMovie) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Track GetMovieIndTrackType(Movie theMovie, long index, OSType trackType, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMovieDefaultDataRef(Movie theMovie, Handle *dataRef, OSType *dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMovieDefaultDataRef(Movie theMovie, Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMovieAnchorDataRef(Movie theMovie, Handle *dataRef, OSType *dataRefType, long *outFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMovieAnchorDataRef(Movie theMovie, Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMovieParentTrack(Movie theMovie, Track parentTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMovieParentTrack(Movie theMovie, Track *parentTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMovieRateChangeConstraints(Movie theMovie, TimeRecord *minimumDelay, TimeRecord *maximumDelay) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern QTAtomContainer GetMovieQTList(Movie theMovie) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMoviePropertyAtom(Movie theMovie, QTAtomContainer *propertyAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMoviePropertyAtom(Movie theMovie, QTAtomContainer propertyAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMovieIdleManager(Movie theMovie, IdleManager *idleMgr) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr SetMovieUseTrackForTimeTableCallBack(Movie theMovie, UseThisTrackForTimeTableUPP proc, void *refcon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr AddMovieExecuteWiredActionsProc(Movie theMovie, MovieExecuteWiredActionsUPP proc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr RemoveMovieExecuteWiredActionsProc(Movie theMovie, MovieExecuteWiredActionsUPP proc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr MovieExecuteWiredActions(Movie theMovie, long flags, QTAtomContainer actions) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMovieMovieControllerAssociationForIdleManager(Movie theMovie, MovieController mc) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr ChooseMovieClock(Movie m, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMovieBufferGWorld(Movie m, GWorldPtr gw) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMovieDataSize64(Movie theMovie, TimeValue startTime, TimeValue duration, wide *dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetTrackDataSize64(Track theTrack, TimeValue startTime, TimeValue duration, wide *dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef MediaRecord *Media;
+
+extern OSErr GetMediaDataSize64(Media theMedia, TimeValue startTime, TimeValue duration, wide *dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMediaDataSizeTime64(Media theMedia, TimeValue64 startDisplayTime, TimeValue64 displayDuration, SInt64 *dataSize) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr NewMovieFromDataFork64(Movie *theMovie, long fRefNum, const wide *fileOffset, short newMovieFlags, Boolean *dataRefWasChanged) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr NewMovieFromUserProc(Movie *m, short flags, Boolean *dataRefWasChanged, GetMovieUPP getProc, void *refCon, Handle defaultDataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr NewMovieFromDataRef(Movie *m, short flags, short *id, Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr NewMovieForDataRefFromHandle(Movie *theMovie, Handle h, short newMovieFlags, Boolean *dataRefWasChanged, Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef ComponentInstance DataHandler;
+
+extern OSErr NewMovieFromStorageOffset(DataHandler dh, Movie *theMovie, const wide *fileOffset, short newMovieFlags, Boolean *dataRefWasChanged) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr NewMovieFromStorage(DataHandler dh, Movie *theMovie, short *resId, StringPtr resName, short newMovieFlags, Boolean *dataRefWasChanged) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus NewMovieFromProperties(ItemCount inputPropertyCount, QTNewMoviePropertyElement *inputProperties, ItemCount outputPropertyCount, QTNewMoviePropertyElement *outputProperties, Movie *theMovie) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr PutMovieIntoDataFork64(Movie theMovie, long fRefNum, const wide *offset, unsigned long maxSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr PutMovieForDataRefIntoHandle(Movie theMovie, Handle dataRef, OSType dataRefType, Handle publicMovie) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr CreateMovieStorage(Handle dataRef, OSType dataRefType, OSType creator, ScriptCode scriptTag, long createMovieFileFlags, DataHandler *outDataHandler, Movie *newmovie) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr OpenMovieStorage(Handle dataRef, OSType dataRefType, long flags, DataHandler *outDataHandler) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr CloseMovieStorage(DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr DeleteMovieStorage(Handle dataRef, OSType dataRefType) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr AddMovieToStorage(Movie theMovie, DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr UpdateMovieInStorage(Movie theMovie, DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr PutMovieIntoStorage(Movie theMovie, DataHandler dh, const wide *offset, unsigned long maxSize) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr RemoveMovieFromStorage(DataHandler dh) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr CreateShortcutMovieFile(const FSSpec *fileSpec, OSType creator, ScriptCode scriptTag, long createMovieFileFlags, Handle targetDataRef, OSType targetDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CreateMovieFileUnicode(const FSRef *parentRef, UniCharCount nameLength, const UniChar *name, OSType creator, ScriptCode scriptTag, long createMovieFileFlags, short *resRefNum, Movie *newmovie) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr OpenMovieFileUnicode(const FSRef *fileRef, short *resRefNum, SInt8 permission) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr DeleteMovieFileUnicode(const FSRef *fileRef) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr CanQuickTimeOpenFile(FSSpecPtr fileSpec, OSType fileType, OSType fileNameExtension, Boolean *outCanOpenWithGraphicsImporter, Boolean *outCanOpenAsMovie, Boolean *outPreferGraphicsImporter, UInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CanQuickTimeOpenDataRef(Handle dataRef, OSType dataRefType, Boolean *outCanOpenWithGraphicsImporter, Boolean *outCanOpenAsMovie, Boolean *outPreferGraphicsImporter, UInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMovieImporterForDataRef(OSType dataRefType, Handle dataRef, long flags, Component *importer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ConvertMovieToDataRef(Movie theMovie, Track onlyTrack, Handle dataRef, OSType dataRefType, OSType fileType, OSType creator, long flags, ComponentInstance userComp) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr ConvertDataRefToMovieDataRef(Handle inputDataRef, OSType inputDataRefType, Handle movieDataRef, OSType movieDataRefType, OSType creator, long flags, ComponentInstance userComp, MovieProgressUPP proc, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern Movie FlattenMovieDataToDataRef(Movie theMovie, long movieFlattenFlags, Handle dataRef, OSType dataRefType, OSType creator, ScriptCode scriptTag, long createMovieFileFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr FlattenMovieDataWithProc(Movie theMovie, long movieFlattenFlags, const FSSpec *theFile, OSType creator, ScriptCode scriptTag, long createMovieFileFlags, QTFlattenCallBackUPP proc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr ShowMovieInformation(Movie theMovie, ModalFilterUPP filterProc, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetMovieRestrictions(Movie theMovie, QTRestrictionSet *outRestrictionSet, UInt32 *outSeed) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTRestrictionsGetInfo(QTRestrictionSet inRestrictionSet, long *outRestrictionClassCount, long *outSeed) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTRestrictionsGetIndClass(QTRestrictionSet inRestrictionSet, long inIndex, OSType *outClass) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTRestrictionsGetItem(QTRestrictionSet inRestrictionSet, OSType inRestrictionClass, UInt32 *outRestrictions) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTGetSupportedRestrictions(OSType inRestrictionClass, UInt32 *outRestrictionIDs) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTCreateUUID(QTUUID *outUUID, long creationFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern Boolean QTEqualUUIDs(const QTUUID *uuid1, const QTUUID *uuid2) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTGetMoviePropertyInfo(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetMovieProperty(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTSetMovieProperty(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTAddMoviePropertyListener(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, QTMoviePropertyListenerUPP inListenerProc, void *inUserData) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTRemoveMoviePropertyListener(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, QTMoviePropertyListenerUPP inListenerProc, void *inUserData) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetTrackPropertyInfo(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr QTGetTrackProperty(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr QTSetTrackProperty(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr QTAddTrackPropertyListener(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, QTTrackPropertyListenerUPP inListenerProc, void *inUserData) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr QTRemoveTrackPropertyListener(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, QTTrackPropertyListenerUPP inListenerProc, void *inUserData) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr QTGetProcessPropertyInfo(QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetProcessProperty(QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTSetProcessProperty(QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTAddProcessPropertyListener(QTPropertyClass inPropClass, QTPropertyID inPropID, QTProcessPropertyListenerUPP inListenerProc, void *inUserData) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTRemoveProcessPropertyListener(QTPropertyClass inPropClass, QTPropertyID inPropID, QTProcessPropertyListenerUPP inListenerProc, void *inUserData) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus SetMovieVisualContext(Movie movie, QTVisualContextRef visualContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieVisualContext(Movie movie, QTVisualContextRef *visualContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetMovieAudioContext(Movie movie, QTAudioContextRef audioContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieAudioContext(Movie movie, QTAudioContextRef *audioContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetMovieAudioGain(Movie m, Float32 gain, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieAudioGain(Movie m, Float32 *gain, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetTrackAudioGain(Track t, Float32 gain, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetTrackAudioGain(Track t, Float32 *gain, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetMovieAudioBalance(Movie m, Float32 leftRight, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieAudioBalance(Movie m, Float32 *leftRight, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetMovieAudioFade(Movie m, Float32 frontBack, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieAudioFade(Movie m, Float32 *frontBack, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetMovieAudioMute(Movie m, Boolean muted, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieAudioMute(Movie m, Boolean *muted, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetTrackAudioMute(Track t, Boolean muted, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetTrackAudioMute(Track t, Boolean *muted, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetMovieAudioVolumeMeteringEnabled(Movie m, FourCharCode whatMixToMeter, Boolean enabled) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieAudioVolumeMeteringEnabled(Movie m, FourCharCode whatMixToMeter, Boolean *enabled) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieAudioVolumeLevels(Movie m, FourCharCode whatMixToMeter, void *pAveragePowerLevels, void *pPeakHoldLevels) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetTrackAudioVolumeMeteringEnabled(Track t, Boolean enabled) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetTrackAudioVolumeMeteringEnabled(Track t, Boolean *enabled) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetTrackAudioVolumeLevels(Track t, void *pAveragePowerLevels, void *pPeakHoldLevels) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetMovieAudioFrequencyMeteringNumBands(Movie m, FourCharCode whatMixToMeter, UInt32 *ioNumBands) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieAudioFrequencyMeteringNumBands(Movie m, FourCharCode whatMixToMeter, UInt32 *outNumBands) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieAudioFrequencyMeteringBandFrequencies(Movie m, FourCharCode whatMixToMeter, UInt32 numBands, Float32 *outBandFrequencies) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieAudioFrequencyLevels(Movie m, FourCharCode whatMixToMeter, void *pAveragePowerLevels) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus MovieAudioExtractionBegin(Movie m, UInt32 flags, MovieAudioExtractionRef *outSession) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus MovieAudioExtractionEnd(MovieAudioExtractionRef session) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus MovieAudioExtractionGetPropertyInfo(MovieAudioExtractionRef session, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus MovieAudioExtractionGetProperty(MovieAudioExtractionRef session, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus MovieAudioExtractionSetProperty(MovieAudioExtractionRef session, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus MovieAudioExtractionFillBuffer(MovieAudioExtractionRef session, UInt32 *ioNumFrames, void *ioData, UInt32 *outFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetTrackSoundLocalizationSettings(Track theTrack, Handle *settings) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus SetTrackSoundLocalizationSettings(Track theTrack, Handle settings) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus SetMovieVisualBrightness(Movie movie, Float32 brightness, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieVisualBrightness(Movie movie, Float32 *brightness, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetMovieVisualContrast(Movie movie, Float32 contrast, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieVisualContrast(Movie movie, Float32 *contrast, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetMovieVisualHue(Movie movie, Float32 hue, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieVisualHue(Movie movie, Float32 *hue, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus SetMovieVisualSaturation(Movie movie, Float32 saturation, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus GetMovieVisualSaturation(Movie movie, Float32 *saturation, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTCopyMovieMetaData(Movie inMovie, QTMetaDataRef *outMetaData) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTCopyTrackMetaData(Track inTrack, QTMetaDataRef *outMetaData) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTCopyMediaMetaData(Media inMedia, QTMetaDataRef *outMetaData) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr QTGetMovieErrorList(Movie theMovie, QTAtomContainer *errorList) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTClearMovieErrorList(Movie theMovie) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTAddMovieError(Movie movieH, Component c, long errorCode, QTErrorReplacementPtr stringReplacements) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTAddMovieErrorWithFlags(Movie movieH, Component c, long errorCode, QTErrorReplacementPtr stringReplacements, long flags) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTCountMovieErrorsOfType(Movie movieH, long errorType, long *count) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr AddEmptyTrackToMovie(Track srcTrack, Movie dstMovie, Handle dataRef, OSType dataRefType, Track *dstTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr AddClonedTrackToMovie(Track srcTrack, Movie dstMovie, long flags, Track *dstTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr AddTrackReference(Track theTrack, Track refTrack, OSType refType, long *addedIndex) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr DeleteTrackReference(Track theTrack, OSType refType, long index) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetTrackReference(Track theTrack, Track refTrack, OSType refType, long index) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Track GetTrackReference(Track theTrack, OSType refType, long index) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSType GetNextTrackReferenceType(Track theTrack, OSType refType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long GetTrackReferenceCount(Track theTrack, OSType refType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetTrackLoadSettings(Track theTrack, TimeValue *preloadTime, TimeValue *preloadDuration, long *preloadFlags, long *defaultHints) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void SetTrackLoadSettings(Track theTrack, TimeValue preloadTime, TimeValue preloadDuration, long preloadFlags, long defaultHints) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetTrackGWorld(Track theTrack, CGrafPtr port, GDHandle gdh, TrackTransferUPP proc, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern RgnHandle GetTrackDisplayRgn(Track theTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void GetTrackDisplayMatrix(Track theTrack, MatrixRecord *matrix) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long GetTrackSeed(Track theTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean GetOriginalTrackEnabled(Track theTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Track GetNextTrackForCompositing(Movie theMovie, Track theTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Track GetPrevTrackForCompositing(Movie theMovie, Track theTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void TrackCompositingChanged(Track theTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean TrackIsActive(Track theTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetTrackID(Track theTrack, long trackID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetTrackIndReferenced(Track theTrack, OSType refType, long index, Track *referencingTrack, long *referencingIndex) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetTrackActiveSegment(Track theTrack, TimeValue *startTime, TimeValue *duration) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetTrackPrecompositeFlags(Track theTrack, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetTrackPrecompositeFlagsWithMask(Track theTrack, long flags, long flagsMask) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetTrackEditCount(Track theTrack, long *editCount) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetTrackEditIndex(Track theTrack, TimeValue trackTime, long *editIndex) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetTrackEditInfo(Track theTrack, long editIndex, TimeValue *trackStartTime, TimeValue *editDuration, TimeValue *mediaTime, Fixed *editRate) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed GetTrackEditRate64(Track theTrack, TimeValue64 atTime) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 TrackTimeToMediaDisplayTime(TimeValue64 value, Track theTrack) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr MakeTrackTimeTable(Track trackH, long **offsets, TimeValue startTime, TimeValue endTime, TimeValue timeIncrement, short firstDataRefIndex, short lastDataRefIndex, long *retdataRefSkew) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr MakeMediaTimeTable(Media theMedia, long **offsets, TimeValue startTime, TimeValue endTime, TimeValue timeIncrement, short firstDataRefIndex, short lastDataRefIndex, long *retdataRefSkew) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long GetMediaSeed(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long GetMediaPlayHints(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMediaDuration(Media theMedia, TimeValue64 duration) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMediaPreferredChunkSize(Media theMedia, long *maxChunkSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMediaPreferredChunkSize(Media theMedia, long maxChunkSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMediaInputMap(Media theMedia, QTAtomContainer *inputMap) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMediaInputMap(Media theMedia, QTAtomContainer inputMap) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMediaPropertyAtom(Media theMedia, QTAtomContainer *propertyAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMediaPropertyAtom(Media theMedia, QTAtomContainer propertyAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMediaDataRefAttributes(Media theMedia, short index, long dataRefAttributes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetMediaDefaultDataRefIndex(Media theMedia, short index) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMediaSyncSampleCount(Media theMedia, long *syncCount) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMediaSampleReferences(Media theMedia, TimeValue time, TimeValue *sampleTime, SampleReferencePtr sampleRefs, long maxNumberOfSamples, long *numberOfSamples) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetMediaSampleReferences64(Media theMedia, TimeValue time, TimeValue *sampleTime, SampleReference64Ptr sampleRefs, long maxNumberOfSamples, long *numberOfSamples) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef SampleDescription **SampleDescriptionHandle;
+
+extern OSErr AddMediaSampleReferences(Media theMedia, SampleDescriptionHandle sampleDescriptionH, long numberOfSamples, SampleReferencePtr sampleRefs, TimeValue *sampleTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr AddMediaSampleReferences64(Media theMedia, SampleDescriptionHandle sampleDescriptionH, long numberOfSamples, SampleReference64Ptr sampleRefs, TimeValue *sampleTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr AddMediaSample2(Media theMedia, const UInt8 *dataIn, ByteCount size, TimeValue64 decodeDurationPerSample, TimeValue64 displayOffset, SampleDescriptionHandle sampleDescriptionH, ItemCount numberOfSamples, MediaSampleFlags sampleFlags, TimeValue64 *sampleDecodeTimeOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr GetMediaSample2(Media theMedia, UInt8 *dataOut, ByteCount maxDataSize, ByteCount *size, TimeValue64 decodeTime, TimeValue64 *sampleDecodeTime, TimeValue64 *decodeDuration, TimeValue64 *displayOffset, SampleDescriptionHandle sampleDescriptionH, ItemCount *sampleDescriptionIndex, ItemCount maxNumberOfSamples, ItemCount *numberOfSamples, MediaSampleFlags *sampleFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr AddSampleTableToMedia(Media theMedia, QTSampleTableRef sampleTable, SInt64 startSampleNum, SInt64 numberOfSamples, TimeValue64 *sampleDecodeTimeOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr AddSampleTableEntriesToMedia(Media theMedia, QTSampleTableRef sampleTable, SInt64 startSampleNum, SInt64 numberOfSamples, TimeValue64 *sampleDecodeTimeOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr CopyMediaMutableSampleTable(Media theMedia, TimeValue64 startDecodeTime, TimeValue64 *sampleStartDecodeTime, SInt64 maxNumberOfSamples, TimeValue64 maxDecodeDuration, QTMutableSampleTableRef *outSampleTable) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 GetMediaDecodeDuration(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 GetMediaAdvanceDecodeTime(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 GetMediaDisplayDuration(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 GetMediaDisplayStartTime(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern TimeValue64 GetMediaDisplayEndTime(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr ExtendMediaDecodeDurationToDisplayEndTime(Media theMedia, Boolean *mediaChanged) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr AdjustMediaDisplayEndTimeToDecodeDuration(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void GetMediaNextInterestingDecodeTime(Media theMedia, short interestingTimeFlags, TimeValue64 decodeTime, Fixed rate, TimeValue64 *interestingDecodeTime, TimeValue64 *interestingDecodeDuration) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void GetMediaNextInterestingDisplayTime(Media theMedia, short interestingTimeFlags, TimeValue64 displayTime, Fixed rate, TimeValue64 *interestingDisplayTime, TimeValue64 *interestingDisplayDuration) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void SampleNumToMediaDecodeTime(Media theMedia, SInt64 logicalSampleNum, TimeValue64 *sampleDecodeTime, TimeValue64 *sampleDecodeDuration) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void SampleNumToMediaDisplayTime(Media theMedia, SInt64 logicalSampleNum, TimeValue64 *sampleDisplayTime, TimeValue64 *sampleDisplayDuration) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr GetMediaBoundaryTimes(Media theMedia, TimeValue *mediaStartTime, TimeValue *mediaEndTime) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr SetMediaBoundaryTimes(Media theMedia, TimeValue mediaStartTime, TimeValue mediaEndTime) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr GetDataHandler(Handle dataRef, OSType dataHandlerSubType, long flags, Component *dataHandler) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr OpenADataHandler(Handle dataRef, OSType dataHandlerSubType, Handle anchorDataRef, OSType anchorDataRefType, TimeBase tb, long flags, ComponentInstance *dh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void BumpTrackSeed(Track theTrack) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void BumpMediaSeed(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetMediaSampleSizes(Media theMedia, long startSampleNum, long numberOfSamples, long *sampleSizes) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+typedef SoundDescription **SoundDescriptionHandle;
+
+extern OSErr AddSoundDescriptionExtension(SoundDescriptionHandle desc, Handle extension, OSType idType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetSoundDescriptionExtension(SoundDescriptionHandle desc, Handle *extension, OSType idType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr RemoveSoundDescriptionExtension(SoundDescriptionHandle desc, OSType idType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CopyMovieUserData(Movie srcMovie, Movie dstMovie, OSType copyRule) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr CopyTrackUserData(Track srcTrack, Track dstTrack, OSType copyRule) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr CopyMediaUserData(Media srcMedia, Media dstMedia, OSType copyRule) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef UserDataRecord *UserData;
+
+extern OSErr CopyUserData(UserData srcUserData, UserData dstUserData, OSType copyRule) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr PutUserData(UserData theUserData, void *data, OSType udType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetUserDataAtom(UserData theUserData, QTAtomContainer *userDataAtomContainer, OSType udType, long index) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr PutUserDataAtom(UserData theUserData, QTAtomContainer userDataAtomContainer, OSType udType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void ConvertTimeToClockTime(TimeRecord *time) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void SetTimeBaseOffsetTimeBase(TimeBase tb, TimeBase offsettb, const TimeRecord *offset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern TimeBase GetTimeBaseMasterOffsetTimeBase(TimeBase tb) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void SetTimeBasePrerollRate(TimeBase tb, Fixed rate) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed GetTimeBasePrerollRate(TimeBase tb) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef UInt32 TimeBaseStatus;
+
+extern OSErr GetTimeBaseRateChangeStatus(TimeBase tb, TimeScale scale, Fixed *rateChangedTo, TimeBaseStatus *flags, TimeRecord *rateChangeTimeBaseTime, TimeRecord *rateChangeClockTime, TimeRecord *currentClockTime) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern void ConvertTimeAtRate1(TimeRecord *theTime, TimeBase newBase) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QueueSyncTask(void *task) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr DequeueSyncTask(void *qElem) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QueueSyncTaskOnTimeBaseThread(TimeBase tb, void *task) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr DequeueSyncTaskFromTimeBaseThread(TimeBase tb, void *qElem) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern TimeBase QTGetWallClockTimeBase(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus QTTimeBaseGetPropertyInfo(TimeBase inTimeBase, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTTimeBaseGetProperty(TimeBase inTimeBase, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTTimeBaseSetProperty(TimeBase inTimeBase, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr QTGetTimeUntilNextTask(long *duration, long scale) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTInstallNextTaskNeededSoonerCallback(QTNextTaskNeededSoonerCallbackUPP callbackProc, TimeScale scale, unsigned long flags, void *refcon) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTUninstallNextTaskNeededSoonerCallback(QTNextTaskNeededSoonerCallbackUPP callbackProc, void *refcon) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern IdleManager QTIdleManagerOpen(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTIdleManagerClose(IdleManager im) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTIdleManagerGetNextIdleTime(IdleManager im, TimeRecord *nextIdle) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTIdleManagerSetNextIdleTime(IdleManager im, TimeRecord *nextIdle) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTIdleManagerSetNextIdleTimeNever(IdleManager im) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTIdleManagerSetNextIdleTimeNow(IdleManager im) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTIdleManagerSetNextIdleTimeDelta(IdleManager im, TimeValue duration, TimeScale scale) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTIdleManagerSetParent(IdleManager im, IdleManager parent) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTIdleManagerNeedsAnIdle(IdleManager im, Boolean *needsOne) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTBandwidthRequest(long priority, QTBandwidthReference *bwRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTBandwidthRequestForTimeBase(TimeBase tb, long priority, QTBandwidthNotificationUPP callback, void *refcon, QTBandwidthReference *bwRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTBandwidthRelease(QTBandwidthReference bwRef, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTNewAtomContainer(QTAtomContainer *atomData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTDisposeAtomContainer(QTAtomContainer atomData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern QTAtomType QTGetNextChildType(QTAtomContainer container, QTAtom parentAtom, QTAtomType currentChildType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern short QTCountChildrenOfType(QTAtomContainer container, QTAtom parentAtom, QTAtomType childType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTNextChildAnyType(QTAtomContainer container, QTAtom parentAtom, QTAtom currentChild, QTAtom *nextChild) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern QTAtom QTFindChildByIndex(QTAtomContainer container, QTAtom parentAtom, QTAtomType atomType, short index, QTAtomID *id) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern QTAtom QTFindChildByID(QTAtomContainer container, QTAtom parentAtom, QTAtomType atomType, QTAtomID id, short *index) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSetAtomData(QTAtomContainer container, QTAtom atom, long dataSize, void *atomData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTCopyAtomDataToHandle(QTAtomContainer container, QTAtom atom, Handle targetHandle) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTCopyAtomDataToPtr(QTAtomContainer container, QTAtom atom, Boolean sizeOrLessOK, long size, void *targetPtr, long *actualSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetAtomTypeAndID(QTAtomContainer container, QTAtom atom, QTAtomType *atomType, QTAtomID *id) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTCopyAtom(QTAtomContainer container, QTAtom atom, QTAtomContainer *targetContainer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTLockContainer(QTAtomContainer container) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetAtomDataPtr(QTAtomContainer container, QTAtom atom, long *dataSize, Ptr *atomData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTUnlockContainer(QTAtomContainer container) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTInsertChild(QTAtomContainer container, QTAtom parentAtom, QTAtomType atomType, QTAtomID id, short index, long dataSize, void *data, QTAtom *newAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTInsertChildren(QTAtomContainer container, QTAtom parentAtom, QTAtomContainer childrenContainer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTRemoveAtom(QTAtomContainer container, QTAtom atom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTRemoveChildren(QTAtomContainer container, QTAtom atom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTReplaceAtom(QTAtomContainer targetContainer, QTAtom targetAtom, QTAtomContainer replacementContainer, QTAtom replacementAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSwapAtoms(QTAtomContainer container, QTAtom atom1, QTAtom atom2) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSetAtomID(QTAtomContainer container, QTAtom atom, QTAtomID newID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern QTAtom QTGetAtomParent(QTAtomContainer container, QTAtom childAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTNewAlias(const FSRef *fileRef, AliasHandle *alias, Boolean minimal) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromFSRef(const FSRef *fileRef, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromFSRefCFString(const FSRef *directoryRef, CFStringRef fileName, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromFSRefUnicode(const FSRef *directoryRef, const UniChar *fileName, UniCharCount fileNameLength, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromFSSpec(const FSSpec *fsspec, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceWithDirectory(Handle inDataRef, OSType inDataRefType, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceWithDirectoryCFString(Handle inDataRef, OSType inDataRefType, CFStringRef targetName, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceWithDirectoryUnicode(Handle inDataRef, OSType inDataRefType, const UniChar *targetName, UniCharCount targetNameLength, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromFullPath(const char *fullPath, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+typedef UInt32 QTPathStyle;
+
+extern OSErr QTNewDataReferenceFromFullPathCFString(CFStringRef filePath, QTPathStyle pathStyle, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromFullPathUnicode(const UniChar *filePath, UniCharCount filePathLength, QTPathStyle pathStyle, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromRelativePath(Handle anchorDataRef, OSType anchorDataRefType, const char *relativePath, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromRelativePathCFString(Handle anchorDataRef, OSType anchorDataRefType, CFStringRef relativePath, QTPathStyle pathStyle, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromRelativePathUnicode(Handle anchorDataRef, OSType anchorDataRefType, const UniChar *relativePath, UniCharCount relativePathLength, QTPathStyle pathStyle, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromURL(const char *url, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromURLCFString(CFStringRef url, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromURLUnicode(const UniChar *url, UniCharCount urlLength, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTNewDataReferenceFromCFURL(CFURLRef url, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataReferenceDirectoryDataReference(Handle dataRef, OSType dataRefType, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataReferenceTargetName(Handle dataRef, OSType dataRefType, StringPtr name) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataReferenceTargetNameCFString(Handle dataRef, OSType dataRefType, CFAllocatorRef allocator, CFStringRef *outTargetName) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataReferenceTargetNameUnicode(Handle dataRef, OSType dataRefType, UniChar *outTargetName, UniCharCount outTargetNameBufferLength, UniCharCount *outTargetNameLength) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataReferenceFullPath(Handle dataRef, OSType dataRefType, char *outFullPath, UInt32 outFullPathBufferLength, UInt32 *outFullPathLength) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataReferenceFullPathCFString(Handle dataRef, OSType dataRefType, QTPathStyle style, CFStringRef *outPath) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataReferenceFullPathUnicode(Handle dataRef, OSType dataRefType, QTPathStyle style, UniChar *outFullPath, UniCharCount outFullPathBufferLength, UniCharCount *outFullPathLength) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataHandlerDirectoryDataReference(DataHandler dh, UInt32 flags, Handle *outDataRef, OSType *outDataRefType) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataHandlerTargetName(DataHandler dh, StringPtr name) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataHandlerTargetNameCFString(DataHandler dh, CFStringRef *fileName) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataHandlerTargetNameUnicode(DataHandler dh, UniChar *outTargetName, UniCharCount outTargetNameBufferLength, UniCharCount *outTargetNameLength) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataHandlerFullPath(DataHandler dh, char *outFullPath, UInt32 outFullPathBufferLength, UInt32 *outFullPathLength) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataHandlerFullPathCFString(DataHandler dh, QTPathStyle style, CFStringRef *outPath) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetDataHandlerFullPathUnicode(DataHandler dh, QTPathStyle style, UniChar *outFullPath, UniCharCount outFullPathBufferLength, UniCharCount *outFullPathLength) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr NewSpriteWorld(SpriteWorld *newSpriteWorld, GWorldPtr destination, GWorldPtr spriteLayer, RGBColor *backgroundColor, GWorldPtr background) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void DisposeSpriteWorld(SpriteWorld theSpriteWorld) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetSpriteWorldClip(SpriteWorld theSpriteWorld, RgnHandle clipRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetSpriteWorldMatrix(SpriteWorld theSpriteWorld, const MatrixRecord *matrix) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetSpriteWorldGraphicsMode(SpriteWorld theSpriteWorld, long mode, const RGBColor *opColor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SpriteWorldIdle(SpriteWorld theSpriteWorld, long flagsIn, long *flagsOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr InvalidateSpriteWorld(SpriteWorld theSpriteWorld, Rect *invalidArea) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SpriteWorldHitTest(SpriteWorld theSpriteWorld, long flags, Point loc, Sprite *spriteHit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SpriteHitTest(Sprite theSprite, long flags, Point loc, Boolean *wasHit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void DisposeAllSprites(SpriteWorld theSpriteWorld) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetSpriteWorldFlags(SpriteWorld spriteWorld, long flags, long flagsMask) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr NewSprite(Sprite *newSprite, SpriteWorld itsSpriteWorld, ImageDescriptionHandle idh, Ptr imageDataPtr, MatrixRecord *matrix, Boolean visible, short layer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void DisposeSprite(Sprite theSprite) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void InvalidateSprite(Sprite theSprite) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetSpriteProperty(Sprite theSprite, long propertyType, void *propertyValue) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetSpriteProperty(Sprite theSprite, long propertyType, void *propertyValue) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef Boolean (*MCActionFilterProcPtr)(MovieController, SInt16*, void*);
+typedef MCActionFilterProcPtr MCActionFilterUPP;
+extern MCActionFilterUPP NewMCActionFilterUPP(MCActionFilterProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeMCActionFilterUPP(MCActionFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern Boolean InvokeMCActionFilterUPP(MovieController, SInt16*, void*, MCActionFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCSetActionFilter(MovieController mc, MCActionFilterUPP blob) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCAdjustCursor(MovieController mc, WindowRef w, Point where, long modifiers) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef unsigned long MCInterfaceElement;
+
+extern ComponentResult MCGetInterfaceElement(MovieController mc, MCInterfaceElement whichElement, void *element) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCAddMovieSegment(MovieController mc, Movie srcMovie, Boolean scaled) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCTrimMovieSegment(MovieController mc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCSetIdleManager(MovieController mc, IdleManager im) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult MCSetControllerCapabilities(MovieController mc, long flags, long flagsMask) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult MCGetDoActionsProc(MovieController mc, DoMCActionUPP *doMCActionProc, long *doMCActionRefCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCPtInController(MovieController mc, Point thePt, Boolean *inController) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCInvalidate(MovieController mc, WindowRef w, RgnHandle invalidRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCSetBadgePict(MovieController mc, PicHandle badge) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCDrawControllerWithCGContext(MovieController mc, CGContextRef ctx, CGRect bounds, Boolean resetCT) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult MCSetControllerNeedsDisplayCallback(MovieController mc, void *proc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult MCSetViewTranslationCallback(MovieController mc, void *proc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult MCTranslatePointInView(MovieController mc, Point *inOutPoint, UInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult MCHandleEvent(MovieController mc, EventRef inEvent) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult MCRemoveAllMovies(MovieController mc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCRemoveAMovie(MovieController mc, Movie m) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MCRemoveMovie(MovieController mc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long MCCountMovies(MovieController mc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Movie MCGetIndMovie(MovieController mc, short index) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern MovieController MCNewControllerFromFile(FSSpec *fileSpec, WindowRef w, const Rect *movieRect, long someFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CreateMovieControl(WindowRef theWindow, Rect *localRect, Movie theMovie, UInt32 options, ControlRef *returnedControl) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus HIMovieViewCreate(Movie inMovie, OptionBits inAttributes, HIViewRef *outMovieView) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Movie HIMovieViewGetMovie(HIViewRef inView) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus HIMovieViewSetMovie(HIViewRef inView, Movie inMovie) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OptionBits HIMovieViewGetAttributes(HIViewRef inView) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus HIMovieViewChangeAttributes(HIViewRef inView, OptionBits inAttributesToSet, OptionBits inAttributesToClear) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern MovieController HIMovieViewGetMovieController(HIViewRef inView) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern HISize HIMovieViewGetControllerBarSize(HIViewRef inView) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus HIMovieViewPlay(HIViewRef movieView) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus HIMovieViewPause(HIViewRef movieView) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr BeginFullScreen(Ptr *restoreState, GDHandle whichGD, short *desiredWidth, short *desiredHeight, WindowRef *newWindow, RGBColor *eraseColor, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr EndFullScreen(Ptr fullState, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetEffectsList(QTAtomContainer *returnedList, long minSources, long maxSources, long getOptions) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetEffectsListExtended(QTAtomContainer *returnedList, long minSources, long maxSources, long getOptions, OSType majorClass, OSType minorClass, QTEffectListFilterUPP filterProc, void *filterRefCon) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef long QTParameterDialogOptions;
+
+extern OSErr QTCreateStandardParameterDialog(QTAtomContainer effectDesc, QTAtomContainer parameters, QTParameterDialogOptions dialogOptions, QTParameterDialog *createdDialog) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTIsStandardParameterDialogEvent(EventRecord *pEvent, QTParameterDialog createdDialog) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTDismissStandardParameterDialog(QTParameterDialog createdDialog) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTStandardParameterDialogDoAction(QTParameterDialog createdDialog, long action, void *params) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetEffectSpeed(QTAtomContainer parameters, Fixed *pFPS) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr MakeImageDescriptionForEffect(OSType effectType, ImageDescriptionHandle *idh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetMIMETypeInfo(const char *mimeStringStart, short mimeStringLength, OSType infoSelector, void *infoDataPtr, long *infoDataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTRegisterAccessKey(Str255 accessKeyType, long flags, Handle accessKey) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTUnregisterAccessKey(Str255 accessKeyType, long flags, Handle accessKey) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetAccessKeys(Str255 accessKeyType, long flags, QTAtomContainer *keys) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTTextToNativeText(Handle theText, long encoding, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTRequestLicensedTechnology(OSType licensee, OSType technology, OSType featureFlags, void *token, long tokenLength, OSType *outFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTReleaseLicensedTechnology(OSType licensee, OSType technology, OSType featureFlags, void *token, long tokenLength, OSType *outFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTGetPixMapPtrRowBytes(PixMapPtr pm, long *rowBytes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long QTGetPixMapHandleRowBytes(PixMapHandle pm) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSetPixMapPtrRowBytes(PixMapPtr pm, long rowBytes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSetPixMapHandleRowBytes(PixMapHandle pm, long rowBytes) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed QTGetPixMapPtrGammaLevel(PixMapPtr pm) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSetPixMapPtrGammaLevel(PixMapPtr pm, Fixed gammaLevel) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed QTGetPixMapHandleGammaLevel(PixMapHandle pm) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSetPixMapHandleGammaLevel(PixMapHandle pm, Fixed gammaLevel) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed QTGetPixMapPtrRequestedGammaLevel(PixMapPtr pm) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSetPixMapPtrRequestedGammaLevel(PixMapPtr pm, Fixed requestedGammaLevel) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed QTGetPixMapHandleRequestedGammaLevel(PixMapHandle pm) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSetPixMapHandleRequestedGammaLevel(PixMapHandle pm, Fixed requestedGammaLevel) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetFileNameExtension(ConstStrFileNameParam fileName, OSType fileType, OSType *extension) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GetQuickTimePreference(OSType preferenceType, QTAtomContainer *preferenceAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetQuickTimePreference(OSType preferenceType, QTAtomContainer preferenceAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetComponentPropertyInfo(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTGetComponentProperty(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTSetComponentProperty(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTAddComponentPropertyListener(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inDispatchProc, void *inUserData) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSErr QTRemoveComponentPropertyListener(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inDispatchProc, void *inUserData) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus QTComponentPropertyListenerCollectionCreate(CFAllocatorRef outAllocator, const QTComponentPropertyListenerFilterUPP inFilterProcUPP, const void *inFilterProcRefCon, QTComponentPropertyListenersRef *outCollection) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus QTComponentPropertyListenerCollectionAddListener(QTComponentPropertyListenersRef inCollection, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inListenerProc, const void *inListenerProcRefCon) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus QTComponentPropertyListenerCollectionRemoveListener(QTComponentPropertyListenersRef inCollection, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inListenerProc, const void *inListenerProcRefCon) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus QTComponentPropertyListenerCollectionNotifyListeners(QTComponentPropertyListenersRef inCollection, ComponentInstance inNotifier, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, const void *inFilterProcRefCon, UInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern Boolean QTComponentPropertyListenerCollectionIsEmpty(QTComponentPropertyListenersRef inCollection) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern Boolean QTComponentPropertyListenerCollectionHasListenersForProperty(QTComponentPropertyListenersRef inCollection, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+enum {
+    kQTNativeDefaultPathStyle = -1,
+    kQTPOSIXPathStyle = 0,
+    kQTHFSPathStyle = 1,
+    kQTWindowsPathStyle = 2,
+};
+
+enum {
+    kParentAtomIsContainer = 0,
+};
+
+enum {
+    kQTPropertyClass_Movie = 'mvie',
+    kQTPropertyClass_MovieInstantiation = 'mins',
+    kQTPropertyClass_DataLocation = 'dloc',
+    kQTPropertyClass_Context = 'ctxt',
+    kQTPropertyClass_Track = 'trak',
+    kQTPropertyClass_Audio = 'audi',
+    kQTPropertyClass_Visual = 'visu',
+    kQTPropertyClass_NewMovieProperty = 'mprp',
+    kQTPropertyClass_MovieAudioExtraction_Audio = 'xaud',
+    kQTPropertyClass_MovieAudioExtraction_Movie = 'xmov',
+};
+
+enum {
+    kQTMoviePropertyID_TimeScale = 'time',
+    kQTMoviePropertyID_Duration = 'dura',
+    kQTTrackPropertyID_MediaType = 'mtyp',
+};
+
+enum {
+    kQTDataLocationPropertyID_DataReference = 'dref',
+    kQTDataLocationPropertyID_CFStringNativePath = 'cfnp',
+    kQTDataLocationPropertyID_CFStringPosixPath = 'cfpp',
+    kQTDataLocationPropertyID_CFStringHFSPath = 'cfhp',
+    kQTDataLocationPropertyID_CFStringWindowsPath = 'cfwp',
+    kQTDataLocationPropertyID_CFURL = 'cfur',
+    kQTDataLocationPropertyID_QTDataHandler = 'qtdh',
+    kQTDataLocationPropertyID_Scrap = 'scrp',
+    kQTDataLocationPropertyID_LegacyMovieResourceHandle = 'rezh',
+    kQTDataLocationPropertyID_MovieUserProc = 'uspr',
+    kQTDataLocationPropertyID_ResourceFork = 'rfrk',
+    kQTDataLocationPropertyID_DataFork = 'dfrk',
+};
+
+enum {
+    kQTMovieInstantiationPropertyID_DontResolveDataRefs = 'rdrn',
+    kQTMovieInstantiationPropertyID_DontAskUnresolvedDataRefs = 'aurn',
+    kQTMovieInstantiationPropertyID_DontAutoAlternates = 'aaln',
+    kQTMovieInstantiationPropertyID_DontUpdateForeBackPointers = 'fbpn',
+    kQTMovieInstantiationPropertyID_AsyncOK = 'asok',
+    kQTMovieInstantiationPropertyID_IdleImportOK = 'imok',
+    kQTMovieInstantiationPropertyID_DontAutoUpdateClock = 'aucl',
+    kQTMovieInstantiationPropertyID_ResultDataLocationChanged = 'dlch',
+};
+
+enum {
+    kQTNewMoviePropertyID_DefaultDataRef = 'ddrf',
+    kQTNewMoviePropertyID_Active = 'actv',
+    kQTNewMoviePropertyID_DontInteractWithUser = 'intn',
+};
+
+enum {
+    kQTContextPropertyID_AudioContext = 'audi',
+    kQTContextPropertyID_VisualContext = 'visu',
+};
+
+enum {
+    kQTAudioPropertyID_Gain = 'gain',
+    kQTAudioPropertyID_Mute = 'mute',
+    kQTAudioPropertyID_Balance = 'bala',
+};
 
 extern OSErr EnterMovies(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -81,19 +1282,13 @@ struct TrackRecord {
     SInt32 data[1];
 };
 
-typedef TrackRecord *Track;
-
 struct MediaRecord {
     SInt32 data[1];
 };
 
-typedef MediaRecord *Media;
-
 struct UserDataRecord {
     SInt32 data[1];
 };
-
-typedef UserDataRecord *UserData;
 
 struct TrackEditStateRecord {
     SInt32 data[1];
@@ -117,8 +1312,6 @@ struct SampleDescription {
 
 typedef SampleDescription *SampleDescriptionPtr;
 
-typedef SampleDescription **SampleDescriptionHandle;
-
 struct SoundDescription {
     SInt32 descSize;
     SInt32 dataFormat;
@@ -136,8 +1329,6 @@ struct SoundDescription {
 };
 
 typedef SoundDescription *SoundDescriptionPtr;
-
-typedef SoundDescription **SoundDescriptionHandle;
 
 struct TextDescription {
     SInt32 size;
@@ -195,34 +1386,15 @@ enum {
     mediaQualityBest = 192,
 };
 
-typedef OSErr (*MovieRgnCoverProcPtr)(Movie, RgnHandle, SInt32);
-typedef MovieRgnCoverProcPtr MovieRgnCoverUPP;
-extern MovieRgnCoverUPP NewMovieRgnCoverUPP(MovieRgnCoverProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void DisposeMovieRgnCoverUPP(MovieRgnCoverUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern OSErr InvokeMovieRgnCoverUPP(Movie, RgnHandle, SInt32, MovieRgnCoverUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
 typedef MovieRgnCoverProcPtr MovieRgnCoverProc;
 
-typedef OSErr (*MovieProgressProcPtr)(Movie, SInt16, SInt16, Fixed, SInt32);
-typedef MovieProgressProcPtr MovieProgressUPP;
-extern MovieProgressUPP NewMovieProgressUPP(MovieProgressProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void DisposeMovieProgressUPP(MovieProgressUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern OSErr InvokeMovieProgressUPP(Movie, SInt16, SInt16, Fixed, SInt32, MovieProgressUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
 typedef ComponentInstance MediaHandler;
-
-typedef ComponentInstance DataHandler;
 
 typedef Component MediaHandlerComponent;
 
 typedef Component DataHandlerComponent;
 
 typedef ComponentResult HandlerError;
-
-struct Int64 {
-    SInt32 hi;
-    SInt32 lo;
-};
 
 enum {
     loopTimeBase = 1,
@@ -258,8 +1430,6 @@ enum {
     timeBaseBeforeStartTime = 1,
     timeBaseAfterStopTime = 2,
 };
-
-typedef UInt32 TimeBaseStatus;
 
 enum {
     callBackAtTime = 1,
@@ -823,8 +1993,6 @@ extern void SetMoviePlayHints(Movie theMovie, SInt32 flags, SInt32 flagsMask) AV
 
 extern void SetMediaPlayHints(Media theMedia, SInt32 flags, SInt32 flagsMask) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-typedef ComponentInstance MovieController;
-
 enum {
     mcActionIdle = 1,
     mcActionDraw = 2,
@@ -877,12 +2045,6 @@ enum {
 };
 
 typedef UInt32 mcFlags;
-
-typedef Boolean (*MCActionFilterProcPtr)(MovieController, SInt16*, void*);
-typedef MCActionFilterProcPtr MCActionFilterUPP;
-extern MCActionFilterUPP NewMCActionFilterUPP(MCActionFilterProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void DisposeMCActionFilterUPP(MCActionFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern Boolean InvokeMCActionFilterUPP(MovieController, SInt16*, void*, MCActionFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 typedef MCActionFilterProcPtr MCActionFilter;
 

@@ -1,0 +1,688 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# The Movie Toolbox definitions of QuickTime 3 to 7 that the import does
+# not give. Written for clang-retro from the published QuickTime API
+# reference.
+
+# -- Types -------------------------------------------------------------
+
+- typedef: {name: TimeValue64, type: SInt64}
+- typedef: {name: QTPropertyClass, type: OSType}
+- typedef: {name: QTPropertyID, type: OSType}
+- typedef: {name: QTPropertyValueType, type: OSType}
+- typedef: {name: QTPropertyValuePtr, type: void*}
+- typedef: {name: ConstQTPropertyValuePtr, type: const void*}
+- typedef: {name: QTVisualContextRef, type: struct OpaqueQTVisualContext*}
+- typedef: {name: QTAudioContextRef, type: struct OpaqueQTAudioContext*}
+- typedef: {name: MovieAudioExtractionRef, type: struct MovieAudioExtractionRefRecord*}
+- typedef: {name: QTRestrictionSet, type: struct QTRestrictionSetRecord*}
+- typedef: {name: IdleManager, type: struct IdleManagerRecord*}
+- typedef: {name: SpriteWorld, type: struct SpriteWorldRecord*}
+- typedef: {name: Sprite, type: struct SpriteRecord*}
+- typedef: {name: QTTweener, type: struct QTTweenerRecord*}
+- typedef: {name: QTMetaDataRef, type: struct OpaqueQTMetaDataRef*}
+- typedef: {name: QTMetaDataItem, type: UInt64}
+- typedef: {name: QTMetaDataStorageFormat, type: OSType}
+- typedef: {name: QTMetaDataKeyFormat, type: OSType}
+- typedef: {name: QTMetaDataPropertyClass, type: OSType}
+- typedef: {name: QTBandwidthReference, type: struct QTBandwidthUsageRecord*}
+- typedef: {name: QTScheduledBandwidthReference, type: struct QTScheduledBandwidthUsageRecord*}
+- typedef: {name: QTParameterDialog, type: SInt32}
+- typedef: {name: MediaSampleFlags, type: UInt32}
+- typedef: {name: QTSampleDescriptionID, type: UInt32}
+- typedef: {name: QTMutableSampleTableRef, type: struct OpaqueQTSampleTable*}
+- typedef: {name: QTSampleTableRef, type: const struct OpaqueQTSampleTable*}
+- typedef: {name: SpriteWorldFlags, type: UInt32}
+- typedef: {name: SpriteHitTestFlags, type: UInt32}
+- typedef: {name: SpriteImageIndex, type: SInt16}
+- typedef: {name: SpritePropertyID, type: UInt32}
+- typedef: {name: QTFloatSingle, type: Float32}
+- typedef: {name: QTFloatDouble, type: Float64}
+
+# A 128-bit universally unique identifier.
+- struct:
+    name: QTUUID
+    members:
+    - {name: data1, type: UInt32}
+    - {name: data2, type: UInt16}
+    - {name: data3, type: UInt16}
+    - {name: data4, type: "UInt8[8]"}
+    size: 16
+- typedef: {name: QTMediaContextID, type: QTUUID}
+
+# One property of NewMovieFromProperties.
+- struct:
+    name: QTNewMoviePropertyElement
+    members:
+    - {name: propClass, type: QTPropertyClass}
+    - {name: propID, type: QTPropertyID}
+    - {name: propValueSize, type: ByteCount}
+    - {name: propValueAddress, type: QTPropertyValuePtr}
+    - {name: propStatus, type: OSStatus}
+    size: 20
+
+# A time range of a movie, for the composition functions.
+- struct:
+    name: SampleReferenceRecord
+    members:
+    - {name: dataOffset, type: long}
+    - {name: dataSize, type: long}
+    - {name: durationPerSample, type: TimeValue}
+    - {name: numberOfSamples, type: long}
+    - {name: sampleFlags, type: short}
+    size: 18
+- typedef: {name: SampleReferencePtr, type: SampleReferenceRecord*}
+- struct:
+    name: SampleReference64Record
+    members:
+    - {name: dataOffset, type: wide}
+    - {name: dataSize, type: unsigned long}
+    - {name: durationPerSample, type: TimeValue}
+    - {name: numberOfSamples, type: unsigned long}
+    - {name: sampleFlags, type: short}
+    size: 22
+- typedef: {name: SampleReference64Ptr, type: SampleReference64Record*}
+
+# An event that a wired action receives.
+- struct:
+    name: QTEventRecord
+    members:
+    - {name: version, type: long}
+    - {name: eventType, type: OSType}
+    - {name: where, type: Point}
+    - {name: flags, type: long}
+    - {name: payloadRefcon, type: long}
+    - {name: param1, type: long}
+    - {name: param2, type: long}
+    - {name: param3, type: long}
+    size: 32
+- typedef: {name: QTEventRecordPtr, type: QTEventRecord*}
+
+# The alpha and the color of a sprite world.
+- struct:
+    name: ModifierTrackGraphicsModeRecord
+    members:
+    - {name: graphicsMode, type: long}
+    - {name: opColor, type: RGBColor}
+    size: 10
+
+- struct:
+    name: QTAtomSpec
+    members:
+    - {name: container, type: QTAtomContainer}
+    - {name: atom, type: QTAtom}
+    size: 8
+- typedef: {name: QTAtomSpecPtr, type: QTAtomSpec*}
+
+# The errors that QTGetMovieErrorList and QTAddMovieError keep.
+- struct:
+    name: QTErrorReplacementRecord
+    members:
+    - {name: numEntries, type: long}
+    - {name: replacementString, type: "StringPtr[1]"}
+    size: 8
+- typedef: {name: QTErrorReplacementPtr, type: QTErrorReplacementRecord*}
+
+- struct:
+    name: QTBandwidthUsageRecord
+    members:
+    - {name: reserved, type: long}
+- struct:
+    name: QTScheduledBandwidthUsageRecord
+    members:
+    - {name: reserved, type: long}
+
+# -- Callbacks ---------------------------------------------------------
+
+- callback: "void MoviesErrorProcPtr(OSErr theErr, long refcon)"
+- callback: "OSErr MovieDrawingCompleteProcPtr(Movie theMovie, long refCon)"
+- callback: "OSErr TrackTransferProcPtr(Track t, long refCon)"
+- callback: "OSErr GetMovieProcPtr(long offset, long size, void *dataPtr, void *refCon)"
+- callback: "void MoviePrePrerollCompleteProcPtr(Movie theMovie, OSErr prerollErr, void *refcon)"
+- callback: "OSErr MovieExecuteWiredActionsProcPtr(Movie theMovie, void *refcon, long flags, QTAtomContainer wiredActions)"
+- callback: "OSErr ActionsProcPtr(void *refcon, Track targetTrack, long targetRefCon, QTEventRecordPtr theEvent)"
+- callback: "OSErr DoMCActionProcPtr(void *refcon, short action, void *params, Boolean *handled)"
+- callback: "Boolean MCActionNotificationProcPtr(MovieController mc, short action, void *params, UInt32 inFlags, UInt32 *outFlags, void *refCon)"
+- callback: "void QTSyncTaskProcPtr(void *task)"
+- callback: "OSErr QTBandwidthNotificationProcPtr(long flags, void *reserved, void *refcon)"
+- callback: "Boolean QTEffectListFilterProcPtr(Component effect, long effectMinSource, long effectMaxSource, OSType majorClass, OSType minorClass, void *refcon)"
+- callback: "void QTNextTaskNeededSoonerCallbackProcPtr(TimeValue duration, unsigned long flags, void *refcon)"
+- callback: "void QTMoviePropertyListenerProcPtr(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, void *inUserData)"
+- callback: "void QTTrackPropertyListenerProcPtr(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, void *inUserData)"
+- callback: "void QTProcessPropertyListenerProcPtr(QTPropertyClass inPropClass, QTPropertyID inPropID, void *inUserData)"
+- callback: "OSErr QTMissingSoftwareCallbackProcPtr(OSErr err, long flags, void *refCon)"
+- callback: "void QTMessageDispatchProcPtr(QTAtomContainer message, void *refcon)"
+- callback: "OSErr UseThisTrackForTimeTableProcPtr(Movie theMovie, Track candidateTrack, OSType *mediaType, void *refcon, Boolean *useThisTrack)"
+- callback: "OSErr QTFlattenCallBackProcPtr(long flags, void *refcon)"
+
+# -- Movie Toolbox: movies -------------------------------------------
+
+- proto: "OSErr EnterMoviesOnThread(UInt32 inFlags)"
+- proto: "OSErr ExitMoviesOnThread(void)"
+- proto: "OSErr AttachMovieToCurrentThread(Movie m)"
+- proto: "OSErr DetachMovieFromCurrentThread(Movie m)"
+- proto: "OSErr GetMovieThreadAttachState(Movie m, Boolean *outAttachedToCurrentThread, Boolean *outAttachedToAnyThread)"
+- proto: "OSErr AttachTimeBaseToCurrentThread(TimeBase tb)"
+- proto: "OSErr DetachTimeBaseFromCurrentThread(TimeBase tb)"
+- proto: "OSErr GetTimeBaseThreadAttachState(TimeBase inTimeBase, Boolean *outAttachedToCurrentThread, Boolean *outAttachedToAnyThread)"
+- proto: "OSErr PrePrerollMovie(Movie m, TimeValue time, Fixed Rate, MoviePrePrerollCompleteUPP proc, void *refcon)"
+- proto: "OSErr AbortPrePrerollMovie(Movie m, OSErr err)"
+- proto: "OSErr PreflightMovie(Movie m, long flags, MatrixRecord *matrix)"
+- proto: "long GetMovieLoadState(Movie theMovie)"
+- proto: "OSErr GetMaxLoadedTimeInMovie(Movie theMovie, TimeValue *time)"
+- proto: "OSErr QTMovieNeedsTimeTable(Movie theMovie, Boolean *needsTimeTable)"
+- proto: "OSErr QTGetDataRefMaxFileOffset(Movie movieH, OSType dataRefType, Handle dataRef, long *offset)"
+- proto: "OSErr TaskMovie(Movie theMovie, long maxMilliSecToUse)"
+- proto: "OSErr InvalidateMovieRegion(Movie theMovie, RgnHandle invalidRgn)"
+- proto: "OSErr SetMovieDrawingCompleteProc(Movie theMovie, long flags, MovieDrawingCompleteUPP proc, long refCon)"
+- proto: "void GetMovieCoverProcs(Movie theMovie, MovieRgnCoverUPP *uncoverProc, MovieRgnCoverUPP *coverProc, long *refcon)"
+- proto: "void GetMovieProgressProc(Movie theMovie, MovieProgressUPP *p, long *refcon)"
+- proto: "CTabHandle GetMovieColorTable(Movie theMovie, CTabHandle *ctab)"
+- proto: "OSErr SetMovieColorTable(Movie theMovie, CTabHandle ctab)"
+- proto: "void SetMovieCompositeBufferFlags(Movie theMovie, long flags)"
+- proto: "void GetMovieCompositeBufferFlags(Movie theMovie, long *flags)"
+- proto: "OSErr SetMovieVideoOutput(Movie theMovie, ComponentInstance vout)"
+- proto: "OSErr GetMovieNaturalBoundsRect(Movie theMovie, Rect *naturalBounds)"
+- proto: "Fixed GetMovieEffectiveRate(Movie theMovie)"
+- proto: "short GetMovieMaxBitDepth(Movie theMovie)"
+- proto: "long GetMovieSeed(Movie theMovie)"
+- proto: "Track GetMovieIndTrackType(Movie theMovie, long index, OSType trackType, long flags)"
+- proto: "OSErr GetMovieDefaultDataRef(Movie theMovie, Handle *dataRef, OSType *dataRefType)"
+- proto: "OSErr SetMovieDefaultDataRef(Movie theMovie, Handle dataRef, OSType dataRefType)"
+- proto: "OSErr GetMovieAnchorDataRef(Movie theMovie, Handle *dataRef, OSType *dataRefType, long *outFlags)"
+- proto: "OSErr SetMovieAnchorDataRef(Movie theMovie, Handle dataRef, OSType dataRefType)"
+- proto: "OSErr SetMovieParentTrack(Movie theMovie, Track parentTrack)"
+- proto: "OSErr GetMovieParentTrack(Movie theMovie, Track *parentTrack)"
+- proto: "OSErr GetMovieRateChangeConstraints(Movie theMovie, TimeRecord *minimumDelay, TimeRecord *maximumDelay)"
+- proto: "QTAtomContainer GetMovieQTList(Movie theMovie)"
+- proto: "OSErr GetMoviePropertyAtom(Movie theMovie, QTAtomContainer *propertyAtom)"
+- proto: "OSErr SetMoviePropertyAtom(Movie theMovie, QTAtomContainer propertyAtom)"
+- proto: "OSErr GetMovieIdleManager(Movie theMovie, IdleManager *idleMgr)"
+- proto: "OSErr SetMovieUseTrackForTimeTableCallBack(Movie theMovie, UseThisTrackForTimeTableUPP proc, void *refcon)"
+- proto: "OSErr AddMovieExecuteWiredActionsProc(Movie theMovie, MovieExecuteWiredActionsUPP proc, void *refCon)"
+- proto: "OSErr RemoveMovieExecuteWiredActionsProc(Movie theMovie, MovieExecuteWiredActionsUPP proc, void *refCon)"
+- proto: "OSErr MovieExecuteWiredActions(Movie theMovie, long flags, QTAtomContainer actions)"
+- proto: "OSErr SetMovieMovieControllerAssociationForIdleManager(Movie theMovie, MovieController mc)"
+- proto: "OSErr ChooseMovieClock(Movie m, long flags)"
+- proto: "OSErr SetMovieBufferGWorld(Movie m, GWorldPtr gw)"
+- proto: "OSErr GetMovieDataSize64(Movie theMovie, TimeValue startTime, TimeValue duration, wide *dataSize)"
+- proto: "OSErr GetTrackDataSize64(Track theTrack, TimeValue startTime, TimeValue duration, wide *dataSize)"
+- proto: "OSErr GetMediaDataSize64(Media theMedia, TimeValue startTime, TimeValue duration, wide *dataSize)"
+- proto: "OSErr GetMediaDataSizeTime64(Media theMedia, TimeValue64 startDisplayTime, TimeValue64 displayDuration, SInt64 *dataSize)"
+
+# Making movies.
+- proto: "OSErr NewMovieFromDataFork64(Movie *theMovie, long fRefNum, const wide *fileOffset, short newMovieFlags, Boolean *dataRefWasChanged)"
+- proto: "OSErr NewMovieFromUserProc(Movie *m, short flags, Boolean *dataRefWasChanged, GetMovieUPP getProc, void *refCon, Handle defaultDataRef, OSType dataRefType)"
+- proto: "OSErr NewMovieFromDataRef(Movie *m, short flags, short *id, Handle dataRef, OSType dataRefType)"
+- proto: "OSErr NewMovieForDataRefFromHandle(Movie *theMovie, Handle h, short newMovieFlags, Boolean *dataRefWasChanged, Handle dataRef, OSType dataRefType)"
+- proto: "OSErr NewMovieFromStorageOffset(DataHandler dh, Movie *theMovie, const wide *fileOffset, short newMovieFlags, Boolean *dataRefWasChanged)"
+- proto: "OSErr NewMovieFromStorage(DataHandler dh, Movie *theMovie, short *resId, StringPtr resName, short newMovieFlags, Boolean *dataRefWasChanged)"
+- proto: "OSStatus NewMovieFromProperties(ItemCount inputPropertyCount, QTNewMoviePropertyElement *inputProperties, ItemCount outputPropertyCount, QTNewMoviePropertyElement *outputProperties, Movie *theMovie)"
+- proto: "OSErr PutMovieIntoDataFork64(Movie theMovie, long fRefNum, const wide *offset, unsigned long maxSize)"
+- proto: "OSErr PutMovieForDataRefIntoHandle(Movie theMovie, Handle dataRef, OSType dataRefType, Handle publicMovie)"
+- proto: "OSErr CreateMovieStorage(Handle dataRef, OSType dataRefType, OSType creator, ScriptCode scriptTag, long createMovieFileFlags, DataHandler *outDataHandler, Movie *newmovie)"
+- proto: "OSErr OpenMovieStorage(Handle dataRef, OSType dataRefType, long flags, DataHandler *outDataHandler)"
+- proto: "OSErr CloseMovieStorage(DataHandler dh)"
+- proto: "OSErr DeleteMovieStorage(Handle dataRef, OSType dataRefType)"
+- proto: "OSErr AddMovieToStorage(Movie theMovie, DataHandler dh)"
+- proto: "OSErr UpdateMovieInStorage(Movie theMovie, DataHandler dh)"
+- proto: "OSErr PutMovieIntoStorage(Movie theMovie, DataHandler dh, const wide *offset, unsigned long maxSize)"
+- proto: "OSErr RemoveMovieFromStorage(DataHandler dh)"
+- proto: "OSErr CreateShortcutMovieFile(const FSSpec *fileSpec, OSType creator, ScriptCode scriptTag, long createMovieFileFlags, Handle targetDataRef, OSType targetDataRefType)"
+- proto: "OSErr CreateMovieFileUnicode(const FSRef *parentRef, UniCharCount nameLength, const UniChar *name, OSType creator, ScriptCode scriptTag, long createMovieFileFlags, short *resRefNum, Movie *newmovie)"
+- proto: "OSErr OpenMovieFileUnicode(const FSRef *fileRef, short *resRefNum, SInt8 permission)"
+- proto: "OSErr DeleteMovieFileUnicode(const FSRef *fileRef)"
+- proto: "OSErr CanQuickTimeOpenFile(FSSpecPtr fileSpec, OSType fileType, OSType fileNameExtension, Boolean *outCanOpenWithGraphicsImporter, Boolean *outCanOpenAsMovie, Boolean *outPreferGraphicsImporter, UInt32 inFlags)"
+- proto: "OSErr CanQuickTimeOpenDataRef(Handle dataRef, OSType dataRefType, Boolean *outCanOpenWithGraphicsImporter, Boolean *outCanOpenAsMovie, Boolean *outPreferGraphicsImporter, UInt32 inFlags)"
+- proto: "OSErr GetMovieImporterForDataRef(OSType dataRefType, Handle dataRef, long flags, Component *importer)"
+- proto: "OSErr ConvertMovieToDataRef(Movie theMovie, Track onlyTrack, Handle dataRef, OSType dataRefType, OSType fileType, OSType creator, long flags, ComponentInstance userComp)"
+- proto: "OSErr ConvertDataRefToMovieDataRef(Handle inputDataRef, OSType inputDataRefType, Handle movieDataRef, OSType movieDataRefType, OSType creator, long flags, ComponentInstance userComp, MovieProgressUPP proc, long refCon)"
+- proto: "Movie FlattenMovieDataToDataRef(Movie theMovie, long movieFlattenFlags, Handle dataRef, OSType dataRefType, OSType creator, ScriptCode scriptTag, long createMovieFileFlags)"
+- proto: "OSErr FlattenMovieDataWithProc(Movie theMovie, long movieFlattenFlags, const FSSpec *theFile, OSType creator, ScriptCode scriptTag, long createMovieFileFlags, QTFlattenCallBackUPP proc, void *refCon)"
+- proto: "OSErr ShowMovieInformation(Movie theMovie, ModalFilterUPP filterProc, long refCon)"
+- proto: "OSErr QTGetMovieRestrictions(Movie theMovie, QTRestrictionSet *outRestrictionSet, UInt32 *outSeed)"
+- proto: "OSErr QTRestrictionsGetInfo(QTRestrictionSet inRestrictionSet, long *outRestrictionClassCount, long *outSeed)"
+- proto: "OSErr QTRestrictionsGetIndClass(QTRestrictionSet inRestrictionSet, long inIndex, OSType *outClass)"
+- proto: "OSErr QTRestrictionsGetItem(QTRestrictionSet inRestrictionSet, OSType inRestrictionClass, UInt32 *outRestrictions)"
+- proto: "OSErr QTGetSupportedRestrictions(OSType inRestrictionClass, UInt32 *outRestrictionIDs)"
+- proto: "OSErr QTCreateUUID(QTUUID *outUUID, long creationFlags)"
+- proto: "Boolean QTEqualUUIDs(const QTUUID *uuid1, const QTUUID *uuid2)"
+
+# Movie, track and process properties (QuickTime 7).
+- proto: "OSErr QTGetMoviePropertyInfo(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSErr QTGetMovieProperty(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSErr QTSetMovieProperty(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress)"
+- proto: "OSErr QTAddMoviePropertyListener(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, QTMoviePropertyListenerUPP inListenerProc, void *inUserData)"
+- proto: "OSErr QTRemoveMoviePropertyListener(Movie inMovie, QTPropertyClass inPropClass, QTPropertyID inPropID, QTMoviePropertyListenerUPP inListenerProc, void *inUserData)"
+- proto: "OSErr QTGetTrackPropertyInfo(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSErr QTGetTrackProperty(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSErr QTSetTrackProperty(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress)"
+- proto: "OSErr QTAddTrackPropertyListener(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, QTTrackPropertyListenerUPP inListenerProc, void *inUserData)"
+- proto: "OSErr QTRemoveTrackPropertyListener(Track inTrack, QTPropertyClass inPropClass, QTPropertyID inPropID, QTTrackPropertyListenerUPP inListenerProc, void *inUserData)"
+- proto: "OSErr QTGetProcessPropertyInfo(QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSErr QTGetProcessProperty(QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSErr QTSetProcessProperty(QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress)"
+- proto: "OSErr QTAddProcessPropertyListener(QTPropertyClass inPropClass, QTPropertyID inPropID, QTProcessPropertyListenerUPP inListenerProc, void *inUserData)"
+- proto: "OSErr QTRemoveProcessPropertyListener(QTPropertyClass inPropClass, QTPropertyID inPropID, QTProcessPropertyListenerUPP inListenerProc, void *inUserData)"
+
+# Audio and visual contexts, audio extraction and the movie audio
+# controls (QuickTime 7).
+- proto: "OSStatus SetMovieVisualContext(Movie movie, QTVisualContextRef visualContext)"
+- proto: "OSStatus GetMovieVisualContext(Movie movie, QTVisualContextRef *visualContext)"
+- proto: "OSStatus SetMovieAudioContext(Movie movie, QTAudioContextRef audioContext)"
+- proto: "OSStatus GetMovieAudioContext(Movie movie, QTAudioContextRef *audioContext)"
+- proto: "OSStatus SetMovieAudioGain(Movie m, Float32 gain, UInt32 flags)"
+- proto: "OSStatus GetMovieAudioGain(Movie m, Float32 *gain, UInt32 flags)"
+- proto: "OSStatus SetTrackAudioGain(Track t, Float32 gain, UInt32 flags)"
+- proto: "OSStatus GetTrackAudioGain(Track t, Float32 *gain, UInt32 flags)"
+- proto: "OSStatus SetMovieAudioBalance(Movie m, Float32 leftRight, UInt32 flags)"
+- proto: "OSStatus GetMovieAudioBalance(Movie m, Float32 *leftRight, UInt32 flags)"
+- proto: "OSStatus SetMovieAudioFade(Movie m, Float32 frontBack, UInt32 flags)"
+- proto: "OSStatus GetMovieAudioFade(Movie m, Float32 *frontBack, UInt32 flags)"
+- proto: "OSStatus SetMovieAudioMute(Movie m, Boolean muted, UInt32 flags)"
+- proto: "OSStatus GetMovieAudioMute(Movie m, Boolean *muted, UInt32 flags)"
+- proto: "OSStatus SetTrackAudioMute(Track t, Boolean muted, UInt32 flags)"
+- proto: "OSStatus GetTrackAudioMute(Track t, Boolean *muted, UInt32 flags)"
+- proto: "OSStatus SetMovieAudioVolumeMeteringEnabled(Movie m, FourCharCode whatMixToMeter, Boolean enabled)"
+- proto: "OSStatus GetMovieAudioVolumeMeteringEnabled(Movie m, FourCharCode whatMixToMeter, Boolean *enabled)"
+- proto: "OSStatus GetMovieAudioVolumeLevels(Movie m, FourCharCode whatMixToMeter, void *pAveragePowerLevels, void *pPeakHoldLevels)"
+- proto: "OSStatus SetTrackAudioVolumeMeteringEnabled(Track t, Boolean enabled)"
+- proto: "OSStatus GetTrackAudioVolumeMeteringEnabled(Track t, Boolean *enabled)"
+- proto: "OSStatus GetTrackAudioVolumeLevels(Track t, void *pAveragePowerLevels, void *pPeakHoldLevels)"
+- proto: "OSStatus SetMovieAudioFrequencyMeteringNumBands(Movie m, FourCharCode whatMixToMeter, UInt32 *ioNumBands)"
+- proto: "OSStatus GetMovieAudioFrequencyMeteringNumBands(Movie m, FourCharCode whatMixToMeter, UInt32 *outNumBands)"
+- proto: "OSStatus GetMovieAudioFrequencyMeteringBandFrequencies(Movie m, FourCharCode whatMixToMeter, UInt32 numBands, Float32 *outBandFrequencies)"
+- proto: "OSStatus GetMovieAudioFrequencyLevels(Movie m, FourCharCode whatMixToMeter, void *pAveragePowerLevels)"
+- proto: "OSStatus MovieAudioExtractionBegin(Movie m, UInt32 flags, MovieAudioExtractionRef *outSession)"
+- proto: "OSStatus MovieAudioExtractionEnd(MovieAudioExtractionRef session)"
+- proto: "OSStatus MovieAudioExtractionGetPropertyInfo(MovieAudioExtractionRef session, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSStatus MovieAudioExtractionGetProperty(MovieAudioExtractionRef session, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus MovieAudioExtractionSetProperty(MovieAudioExtractionRef session, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress)"
+- proto: "OSStatus MovieAudioExtractionFillBuffer(MovieAudioExtractionRef session, UInt32 *ioNumFrames, void *ioData, UInt32 *outFlags)"
+- proto: "OSStatus GetTrackSoundLocalizationSettings(Track theTrack, Handle *settings)"
+- proto: "OSStatus SetTrackSoundLocalizationSettings(Track theTrack, Handle settings)"
+- proto: "OSStatus SetMovieVisualBrightness(Movie movie, Float32 brightness, UInt32 flags)"
+- proto: "OSStatus GetMovieVisualBrightness(Movie movie, Float32 *brightness, UInt32 flags)"
+- proto: "OSStatus SetMovieVisualContrast(Movie movie, Float32 contrast, UInt32 flags)"
+- proto: "OSStatus GetMovieVisualContrast(Movie movie, Float32 *contrast, UInt32 flags)"
+- proto: "OSStatus SetMovieVisualHue(Movie movie, Float32 hue, UInt32 flags)"
+- proto: "OSStatus GetMovieVisualHue(Movie movie, Float32 *hue, UInt32 flags)"
+- proto: "OSStatus SetMovieVisualSaturation(Movie movie, Float32 saturation, UInt32 flags)"
+- proto: "OSStatus GetMovieVisualSaturation(Movie movie, Float32 *saturation, UInt32 flags)"
+
+# Metadata (QuickTime 7).
+- proto: "OSStatus QTCopyMovieMetaData(Movie inMovie, QTMetaDataRef *outMetaData)"
+- proto: "OSStatus QTCopyTrackMetaData(Track inTrack, QTMetaDataRef *outMetaData)"
+- proto: "OSStatus QTCopyMediaMetaData(Media inMedia, QTMetaDataRef *outMetaData)"
+
+# Errors of a movie.
+- proto: "OSErr QTGetMovieErrorList(Movie theMovie, QTAtomContainer *errorList)"
+- proto: "OSErr QTClearMovieErrorList(Movie theMovie)"
+- proto: "OSErr QTAddMovieError(Movie movieH, Component c, long errorCode, QTErrorReplacementPtr stringReplacements)"
+- proto: "OSErr QTAddMovieErrorWithFlags(Movie movieH, Component c, long errorCode, QTErrorReplacementPtr stringReplacements, long flags)"
+- proto: "OSErr QTCountMovieErrorsOfType(Movie movieH, long errorType, long *count)"
+
+# -- Tracks and media --------------------------------------------------
+
+- proto: "OSErr AddEmptyTrackToMovie(Track srcTrack, Movie dstMovie, Handle dataRef, OSType dataRefType, Track *dstTrack)"
+- proto: "OSErr AddClonedTrackToMovie(Track srcTrack, Movie dstMovie, long flags, Track *dstTrack)"
+- proto: "OSErr AddTrackReference(Track theTrack, Track refTrack, OSType refType, long *addedIndex)"
+- proto: "OSErr DeleteTrackReference(Track theTrack, OSType refType, long index)"
+- proto: "OSErr SetTrackReference(Track theTrack, Track refTrack, OSType refType, long index)"
+- proto: "Track GetTrackReference(Track theTrack, OSType refType, long index)"
+- proto: "OSType GetNextTrackReferenceType(Track theTrack, OSType refType)"
+- proto: "long GetTrackReferenceCount(Track theTrack, OSType refType)"
+- proto: "OSErr GetTrackLoadSettings(Track theTrack, TimeValue *preloadTime, TimeValue *preloadDuration, long *preloadFlags, long *defaultHints)"
+- proto: "void SetTrackLoadSettings(Track theTrack, TimeValue preloadTime, TimeValue preloadDuration, long preloadFlags, long defaultHints)"
+- proto: "OSErr SetTrackGWorld(Track theTrack, CGrafPtr port, GDHandle gdh, TrackTransferUPP proc, long refCon)"
+- proto: "RgnHandle GetTrackDisplayRgn(Track theTrack)"
+- proto: "void GetTrackDisplayMatrix(Track theTrack, MatrixRecord *matrix)"
+- proto: "long GetTrackSeed(Track theTrack)"
+- proto: "Boolean GetOriginalTrackEnabled(Track theTrack)"
+- proto: "Track GetNextTrackForCompositing(Movie theMovie, Track theTrack)"
+- proto: "Track GetPrevTrackForCompositing(Movie theMovie, Track theTrack)"
+- proto: "void TrackCompositingChanged(Track theTrack)"
+- proto: "Boolean TrackIsActive(Track theTrack)"
+- proto: "OSErr SetTrackID(Track theTrack, long trackID)"
+- proto: "OSErr GetTrackIndReferenced(Track theTrack, OSType refType, long index, Track *referencingTrack, long *referencingIndex)"
+- proto: "OSErr GetTrackActiveSegment(Track theTrack, TimeValue *startTime, TimeValue *duration)"
+- proto: "OSErr SetTrackPrecompositeFlags(Track theTrack, long flags)"
+- proto: "OSErr SetTrackPrecompositeFlagsWithMask(Track theTrack, long flags, long flagsMask)"
+- proto: "OSErr GetTrackEditCount(Track theTrack, long *editCount)"
+- proto: "OSErr GetTrackEditIndex(Track theTrack, TimeValue trackTime, long *editIndex)"
+- proto: "OSErr GetTrackEditInfo(Track theTrack, long editIndex, TimeValue *trackStartTime, TimeValue *editDuration, TimeValue *mediaTime, Fixed *editRate)"
+- proto: "Fixed GetTrackEditRate64(Track theTrack, TimeValue64 atTime)"
+- proto: "TimeValue64 TrackTimeToMediaDisplayTime(TimeValue64 value, Track theTrack)"
+- proto: "OSErr MakeTrackTimeTable(Track trackH, long **offsets, TimeValue startTime, TimeValue endTime, TimeValue timeIncrement, short firstDataRefIndex, short lastDataRefIndex, long *retdataRefSkew)"
+- proto: "OSErr MakeMediaTimeTable(Media theMedia, long **offsets, TimeValue startTime, TimeValue endTime, TimeValue timeIncrement, short firstDataRefIndex, short lastDataRefIndex, long *retdataRefSkew)"
+- proto: "long GetMediaSeed(Media theMedia)"
+- proto: "long GetMediaPlayHints(Media theMedia)"
+- proto: "OSErr SetMediaDuration(Media theMedia, TimeValue64 duration)"
+- proto: "OSErr GetMediaPreferredChunkSize(Media theMedia, long *maxChunkSize)"
+- proto: "OSErr SetMediaPreferredChunkSize(Media theMedia, long maxChunkSize)"
+- proto: "OSErr GetMediaInputMap(Media theMedia, QTAtomContainer *inputMap)"
+- proto: "OSErr SetMediaInputMap(Media theMedia, QTAtomContainer inputMap)"
+- proto: "OSErr GetMediaPropertyAtom(Media theMedia, QTAtomContainer *propertyAtom)"
+- proto: "OSErr SetMediaPropertyAtom(Media theMedia, QTAtomContainer propertyAtom)"
+- proto: "OSErr SetMediaDataRefAttributes(Media theMedia, short index, long dataRefAttributes)"
+- proto: "OSErr SetMediaDefaultDataRefIndex(Media theMedia, short index)"
+- proto: "OSErr GetMediaSyncSampleCount(Media theMedia, long *syncCount)"
+- proto: "OSErr GetMediaSampleReferences(Media theMedia, TimeValue time, TimeValue *sampleTime, SampleReferencePtr sampleRefs, long maxNumberOfSamples, long *numberOfSamples)"
+- proto: "OSErr GetMediaSampleReferences64(Media theMedia, TimeValue time, TimeValue *sampleTime, SampleReference64Ptr sampleRefs, long maxNumberOfSamples, long *numberOfSamples)"
+- proto: "OSErr AddMediaSampleReferences(Media theMedia, SampleDescriptionHandle sampleDescriptionH, long numberOfSamples, SampleReferencePtr sampleRefs, TimeValue *sampleTime)"
+- proto: "OSErr AddMediaSampleReferences64(Media theMedia, SampleDescriptionHandle sampleDescriptionH, long numberOfSamples, SampleReference64Ptr sampleRefs, TimeValue *sampleTime)"
+- proto: "OSErr AddMediaSample2(Media theMedia, const UInt8 *dataIn, ByteCount size, TimeValue64 decodeDurationPerSample, TimeValue64 displayOffset, SampleDescriptionHandle sampleDescriptionH, ItemCount numberOfSamples, MediaSampleFlags sampleFlags, TimeValue64 *sampleDecodeTimeOut)"
+- proto: "OSErr GetMediaSample2(Media theMedia, UInt8 *dataOut, ByteCount maxDataSize, ByteCount *size, TimeValue64 decodeTime, TimeValue64 *sampleDecodeTime, TimeValue64 *decodeDuration, TimeValue64 *displayOffset, SampleDescriptionHandle sampleDescriptionH, ItemCount *sampleDescriptionIndex, ItemCount maxNumberOfSamples, ItemCount *numberOfSamples, MediaSampleFlags *sampleFlags)"
+- proto: "OSErr AddSampleTableToMedia(Media theMedia, QTSampleTableRef sampleTable, SInt64 startSampleNum, SInt64 numberOfSamples, TimeValue64 *sampleDecodeTimeOut)"
+- proto: "OSErr AddSampleTableEntriesToMedia(Media theMedia, QTSampleTableRef sampleTable, SInt64 startSampleNum, SInt64 numberOfSamples, TimeValue64 *sampleDecodeTimeOut)"
+- proto: "OSErr CopyMediaMutableSampleTable(Media theMedia, TimeValue64 startDecodeTime, TimeValue64 *sampleStartDecodeTime, SInt64 maxNumberOfSamples, TimeValue64 maxDecodeDuration, QTMutableSampleTableRef *outSampleTable)"
+- proto: "TimeValue64 GetMediaDecodeDuration(Media theMedia)"
+- proto: "TimeValue64 GetMediaAdvanceDecodeTime(Media theMedia)"
+- proto: "TimeValue64 GetMediaDisplayDuration(Media theMedia)"
+- proto: "TimeValue64 GetMediaDisplayStartTime(Media theMedia)"
+- proto: "TimeValue64 GetMediaDisplayEndTime(Media theMedia)"
+- proto: "OSErr ExtendMediaDecodeDurationToDisplayEndTime(Media theMedia, Boolean *mediaChanged)"
+- proto: "OSErr AdjustMediaDisplayEndTimeToDecodeDuration(Media theMedia)"
+- proto: "void GetMediaNextInterestingDecodeTime(Media theMedia, short interestingTimeFlags, TimeValue64 decodeTime, Fixed rate, TimeValue64 *interestingDecodeTime, TimeValue64 *interestingDecodeDuration)"
+- proto: "void GetMediaNextInterestingDisplayTime(Media theMedia, short interestingTimeFlags, TimeValue64 displayTime, Fixed rate, TimeValue64 *interestingDisplayTime, TimeValue64 *interestingDisplayDuration)"
+- proto: "void SampleNumToMediaDecodeTime(Media theMedia, SInt64 logicalSampleNum, TimeValue64 *sampleDecodeTime, TimeValue64 *sampleDecodeDuration)"
+- proto: "void SampleNumToMediaDisplayTime(Media theMedia, SInt64 logicalSampleNum, TimeValue64 *sampleDisplayTime, TimeValue64 *sampleDisplayDuration)"
+- proto: "OSErr GetMediaBoundaryTimes(Media theMedia, TimeValue *mediaStartTime, TimeValue *mediaEndTime)"
+- proto: "OSErr SetMediaBoundaryTimes(Media theMedia, TimeValue mediaStartTime, TimeValue mediaEndTime)"
+- proto: "OSErr GetDataHandler(Handle dataRef, OSType dataHandlerSubType, long flags, Component *dataHandler)"
+- proto: "OSErr OpenADataHandler(Handle dataRef, OSType dataHandlerSubType, Handle anchorDataRef, OSType anchorDataRefType, TimeBase tb, long flags, ComponentInstance *dh)"
+- proto: "void BumpTrackSeed(Track theTrack)"
+- proto: "void BumpMediaSeed(Media theMedia)"
+- proto: "OSErr QTGetMediaSampleSizes(Media theMedia, long startSampleNum, long numberOfSamples, long *sampleSizes)"
+
+# Sound and image descriptions.
+- proto: "OSErr AddSoundDescriptionExtension(SoundDescriptionHandle desc, Handle extension, OSType idType)"
+- proto: "OSErr GetSoundDescriptionExtension(SoundDescriptionHandle desc, Handle *extension, OSType idType)"
+- proto: "OSErr RemoveSoundDescriptionExtension(SoundDescriptionHandle desc, OSType idType)"
+
+# -- User data ---------------------------------------------------------
+
+- proto: "OSErr CopyMovieUserData(Movie srcMovie, Movie dstMovie, OSType copyRule)"
+- proto: "OSErr CopyTrackUserData(Track srcTrack, Track dstTrack, OSType copyRule)"
+- proto: "OSErr CopyMediaUserData(Media srcMedia, Media dstMedia, OSType copyRule)"
+- proto: "OSErr CopyUserData(UserData srcUserData, UserData dstUserData, OSType copyRule)"
+- proto: "OSErr PutUserData(UserData theUserData, void *data, OSType udType)"
+- proto: "OSErr GetUserDataAtom(UserData theUserData, QTAtomContainer *userDataAtomContainer, OSType udType, long index)"
+- proto: "OSErr PutUserDataAtom(UserData theUserData, QTAtomContainer userDataAtomContainer, OSType udType)"
+
+# -- Time bases and callbacks -----------------------------------------
+
+- proto: "void ConvertTimeToClockTime(TimeRecord *time)"
+- proto: "void SetTimeBaseOffsetTimeBase(TimeBase tb, TimeBase offsettb, const TimeRecord *offset)"
+- proto: "TimeBase GetTimeBaseMasterOffsetTimeBase(TimeBase tb)"
+- proto: "void SetTimeBasePrerollRate(TimeBase tb, Fixed rate)"
+- proto: "Fixed GetTimeBasePrerollRate(TimeBase tb)"
+- proto: "OSErr GetTimeBaseRateChangeStatus(TimeBase tb, TimeScale scale, Fixed *rateChangedTo, TimeBaseStatus *flags, TimeRecord *rateChangeTimeBaseTime, TimeRecord *rateChangeClockTime, TimeRecord *currentClockTime)"
+- proto: "void ConvertTimeAtRate1(TimeRecord *theTime, TimeBase newBase)"
+- proto: "OSErr QueueSyncTask(void *task)"
+- proto: "OSErr DequeueSyncTask(void *qElem)"
+- proto: "OSErr QueueSyncTaskOnTimeBaseThread(TimeBase tb, void *task)"
+- proto: "OSErr DequeueSyncTaskFromTimeBaseThread(TimeBase tb, void *qElem)"
+- proto: "TimeBase QTGetWallClockTimeBase(void)"
+- proto: "OSStatus QTTimeBaseGetPropertyInfo(TimeBase inTimeBase, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSStatus QTTimeBaseGetProperty(TimeBase inTimeBase, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus QTTimeBaseSetProperty(TimeBase inTimeBase, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress)"
+
+# -- Tasks and the idle manager ---------------------------------------
+
+- proto: "OSErr QTGetTimeUntilNextTask(long *duration, long scale)"
+- proto: "OSErr QTInstallNextTaskNeededSoonerCallback(QTNextTaskNeededSoonerCallbackUPP callbackProc, TimeScale scale, unsigned long flags, void *refcon)"
+- proto: "OSErr QTUninstallNextTaskNeededSoonerCallback(QTNextTaskNeededSoonerCallbackUPP callbackProc, void *refcon)"
+- proto: "IdleManager QTIdleManagerOpen(void)"
+- proto: "OSErr QTIdleManagerClose(IdleManager im)"
+- proto: "OSErr QTIdleManagerGetNextIdleTime(IdleManager im, TimeRecord *nextIdle)"
+- proto: "OSErr QTIdleManagerSetNextIdleTime(IdleManager im, TimeRecord *nextIdle)"
+- proto: "OSErr QTIdleManagerSetNextIdleTimeNever(IdleManager im)"
+- proto: "OSErr QTIdleManagerSetNextIdleTimeNow(IdleManager im)"
+- proto: "OSErr QTIdleManagerSetNextIdleTimeDelta(IdleManager im, TimeValue duration, TimeScale scale)"
+- proto: "OSErr QTIdleManagerSetParent(IdleManager im, IdleManager parent)"
+- proto: "OSErr QTIdleManagerNeedsAnIdle(IdleManager im, Boolean *needsOne)"
+
+# -- Bandwidth management ----------------------------------------------
+
+- proto: "OSErr QTBandwidthRequest(long priority, QTBandwidthReference *bwRef)"
+- proto: "OSErr QTBandwidthRequestForTimeBase(TimeBase tb, long priority, QTBandwidthNotificationUPP callback, void *refcon, QTBandwidthReference *bwRef)"
+- proto: "OSErr QTBandwidthRelease(QTBandwidthReference bwRef, long flags)"
+
+# -- Atom containers ---------------------------------------------------
+
+- proto: "OSErr QTNewAtomContainer(QTAtomContainer *atomData)"
+- proto: "OSErr QTDisposeAtomContainer(QTAtomContainer atomData)"
+- proto: "QTAtomType QTGetNextChildType(QTAtomContainer container, QTAtom parentAtom, QTAtomType currentChildType)"
+- proto: "short QTCountChildrenOfType(QTAtomContainer container, QTAtom parentAtom, QTAtomType childType)"
+- proto: "OSErr QTNextChildAnyType(QTAtomContainer container, QTAtom parentAtom, QTAtom currentChild, QTAtom *nextChild)"
+- proto: "QTAtom QTFindChildByIndex(QTAtomContainer container, QTAtom parentAtom, QTAtomType atomType, short index, QTAtomID *id)"
+- proto: "QTAtom QTFindChildByID(QTAtomContainer container, QTAtom parentAtom, QTAtomType atomType, QTAtomID id, short *index)"
+- proto: "OSErr QTSetAtomData(QTAtomContainer container, QTAtom atom, long dataSize, void *atomData)"
+- proto: "OSErr QTCopyAtomDataToHandle(QTAtomContainer container, QTAtom atom, Handle targetHandle)"
+- proto: "OSErr QTCopyAtomDataToPtr(QTAtomContainer container, QTAtom atom, Boolean sizeOrLessOK, long size, void *targetPtr, long *actualSize)"
+- proto: "OSErr QTGetAtomTypeAndID(QTAtomContainer container, QTAtom atom, QTAtomType *atomType, QTAtomID *id)"
+- proto: "OSErr QTCopyAtom(QTAtomContainer container, QTAtom atom, QTAtomContainer *targetContainer)"
+- proto: "OSErr QTLockContainer(QTAtomContainer container)"
+- proto: "OSErr QTGetAtomDataPtr(QTAtomContainer container, QTAtom atom, long *dataSize, Ptr *atomData)"
+- proto: "OSErr QTUnlockContainer(QTAtomContainer container)"
+- proto: "OSErr QTInsertChild(QTAtomContainer container, QTAtom parentAtom, QTAtomType atomType, QTAtomID id, short index, long dataSize, void *data, QTAtom *newAtom)"
+- proto: "OSErr QTInsertChildren(QTAtomContainer container, QTAtom parentAtom, QTAtomContainer childrenContainer)"
+- proto: "OSErr QTRemoveAtom(QTAtomContainer container, QTAtom atom)"
+- proto: "OSErr QTRemoveChildren(QTAtomContainer container, QTAtom atom)"
+- proto: "OSErr QTReplaceAtom(QTAtomContainer targetContainer, QTAtom targetAtom, QTAtomContainer replacementContainer, QTAtom replacementAtom)"
+- proto: "OSErr QTSwapAtoms(QTAtomContainer container, QTAtom atom1, QTAtom atom2)"
+- proto: "OSErr QTSetAtomID(QTAtomContainer container, QTAtom atom, QTAtomID newID)"
+- proto: "QTAtom QTGetAtomParent(QTAtomContainer container, QTAtom childAtom)"
+
+# -- Data references ---------------------------------------------------
+
+- proto: "OSErr QTNewAlias(const FSRef *fileRef, AliasHandle *alias, Boolean minimal)"
+- proto: "OSErr QTNewDataReferenceFromFSRef(const FSRef *fileRef, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromFSRefCFString(const FSRef *directoryRef, CFStringRef fileName, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromFSRefUnicode(const FSRef *directoryRef, const UniChar *fileName, UniCharCount fileNameLength, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromFSSpec(const FSSpec *fsspec, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceWithDirectory(Handle inDataRef, OSType inDataRefType, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceWithDirectoryCFString(Handle inDataRef, OSType inDataRefType, CFStringRef targetName, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceWithDirectoryUnicode(Handle inDataRef, OSType inDataRefType, const UniChar *targetName, UniCharCount targetNameLength, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromFullPath(const char *fullPath, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromFullPathCFString(CFStringRef filePath, QTPathStyle pathStyle, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromFullPathUnicode(const UniChar *filePath, UniCharCount filePathLength, QTPathStyle pathStyle, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromRelativePath(Handle anchorDataRef, OSType anchorDataRefType, const char *relativePath, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromRelativePathCFString(Handle anchorDataRef, OSType anchorDataRefType, CFStringRef relativePath, QTPathStyle pathStyle, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromRelativePathUnicode(Handle anchorDataRef, OSType anchorDataRefType, const UniChar *relativePath, UniCharCount relativePathLength, QTPathStyle pathStyle, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromURL(const char *url, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromURLCFString(CFStringRef url, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromURLUnicode(const UniChar *url, UniCharCount urlLength, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTNewDataReferenceFromCFURL(CFURLRef url, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTGetDataReferenceDirectoryDataReference(Handle dataRef, OSType dataRefType, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTGetDataReferenceTargetName(Handle dataRef, OSType dataRefType, StringPtr name)"
+- proto: "OSErr QTGetDataReferenceTargetNameCFString(Handle dataRef, OSType dataRefType, CFAllocatorRef allocator, CFStringRef *outTargetName)"
+- proto: "OSErr QTGetDataReferenceTargetNameUnicode(Handle dataRef, OSType dataRefType, UniChar *outTargetName, UniCharCount outTargetNameBufferLength, UniCharCount *outTargetNameLength)"
+- proto: "OSErr QTGetDataReferenceFullPath(Handle dataRef, OSType dataRefType, char *outFullPath, UInt32 outFullPathBufferLength, UInt32 *outFullPathLength)"
+- proto: "OSErr QTGetDataReferenceFullPathCFString(Handle dataRef, OSType dataRefType, QTPathStyle style, CFStringRef *outPath)"
+- proto: "OSErr QTGetDataReferenceFullPathUnicode(Handle dataRef, OSType dataRefType, QTPathStyle style, UniChar *outFullPath, UniCharCount outFullPathBufferLength, UniCharCount *outFullPathLength)"
+- proto: "OSErr QTGetDataHandlerDirectoryDataReference(DataHandler dh, UInt32 flags, Handle *outDataRef, OSType *outDataRefType)"
+- proto: "OSErr QTGetDataHandlerTargetName(DataHandler dh, StringPtr name)"
+- proto: "OSErr QTGetDataHandlerTargetNameCFString(DataHandler dh, CFStringRef *fileName)"
+- proto: "OSErr QTGetDataHandlerTargetNameUnicode(DataHandler dh, UniChar *outTargetName, UniCharCount outTargetNameBufferLength, UniCharCount *outTargetNameLength)"
+- proto: "OSErr QTGetDataHandlerFullPath(DataHandler dh, char *outFullPath, UInt32 outFullPathBufferLength, UInt32 *outFullPathLength)"
+- proto: "OSErr QTGetDataHandlerFullPathCFString(DataHandler dh, QTPathStyle style, CFStringRef *outPath)"
+- proto: "OSErr QTGetDataHandlerFullPathUnicode(DataHandler dh, QTPathStyle style, UniChar *outFullPath, UniCharCount outFullPathBufferLength, UniCharCount *outFullPathLength)"
+
+# -- Sprites -----------------------------------------------------------
+
+- proto: "OSErr NewSpriteWorld(SpriteWorld *newSpriteWorld, GWorldPtr destination, GWorldPtr spriteLayer, RGBColor *backgroundColor, GWorldPtr background)"
+- proto: "void DisposeSpriteWorld(SpriteWorld theSpriteWorld)"
+- proto: "OSErr SetSpriteWorldClip(SpriteWorld theSpriteWorld, RgnHandle clipRgn)"
+- proto: "OSErr SetSpriteWorldMatrix(SpriteWorld theSpriteWorld, const MatrixRecord *matrix)"
+- proto: "OSErr SetSpriteWorldGraphicsMode(SpriteWorld theSpriteWorld, long mode, const RGBColor *opColor)"
+- proto: "OSErr SpriteWorldIdle(SpriteWorld theSpriteWorld, long flagsIn, long *flagsOut)"
+- proto: "OSErr InvalidateSpriteWorld(SpriteWorld theSpriteWorld, Rect *invalidArea)"
+- proto: "OSErr SpriteWorldHitTest(SpriteWorld theSpriteWorld, long flags, Point loc, Sprite *spriteHit)"
+- proto: "OSErr SpriteHitTest(Sprite theSprite, long flags, Point loc, Boolean *wasHit)"
+- proto: "void DisposeAllSprites(SpriteWorld theSpriteWorld)"
+- proto: "OSErr SetSpriteWorldFlags(SpriteWorld spriteWorld, long flags, long flagsMask)"
+- proto: "OSErr NewSprite(Sprite *newSprite, SpriteWorld itsSpriteWorld, ImageDescriptionHandle idh, Ptr imageDataPtr, MatrixRecord *matrix, Boolean visible, short layer)"
+- proto: "void DisposeSprite(Sprite theSprite)"
+- proto: "void InvalidateSprite(Sprite theSprite)"
+- proto: "OSErr SetSpriteProperty(Sprite theSprite, long propertyType, void *propertyValue)"
+- proto: "OSErr GetSpriteProperty(Sprite theSprite, long propertyType, void *propertyValue)"
+
+# -- Movie controller (QuickTime 3 to 7) --------------------------------
+
+- proto: "ComponentResult MCSetActionFilter(MovieController mc, MCActionFilterUPP blob)"
+- proto: "ComponentResult MCAdjustCursor(MovieController mc, WindowRef w, Point where, long modifiers)"
+- proto: "ComponentResult MCGetInterfaceElement(MovieController mc, MCInterfaceElement whichElement, void *element)"
+- proto: "ComponentResult MCAddMovieSegment(MovieController mc, Movie srcMovie, Boolean scaled)"
+- proto: "ComponentResult MCTrimMovieSegment(MovieController mc)"
+- proto: "ComponentResult MCSetIdleManager(MovieController mc, IdleManager im)"
+- proto: "ComponentResult MCSetControllerCapabilities(MovieController mc, long flags, long flagsMask)"
+- proto: "ComponentResult MCGetDoActionsProc(MovieController mc, DoMCActionUPP *doMCActionProc, long *doMCActionRefCon)"
+- proto: "ComponentResult MCPtInController(MovieController mc, Point thePt, Boolean *inController)"
+- proto: "ComponentResult MCInvalidate(MovieController mc, WindowRef w, RgnHandle invalidRgn)"
+- proto: "ComponentResult MCSetBadgePict(MovieController mc, PicHandle badge)"
+- proto: "ComponentResult MCDrawControllerWithCGContext(MovieController mc, CGContextRef ctx, CGRect bounds, Boolean resetCT)"
+- proto: "ComponentResult MCSetControllerNeedsDisplayCallback(MovieController mc, void *proc, void *refCon)"
+- proto: "ComponentResult MCSetViewTranslationCallback(MovieController mc, void *proc, void *refCon)"
+- proto: "ComponentResult MCTranslatePointInView(MovieController mc, Point *inOutPoint, UInt32 inFlags)"
+- proto: "ComponentResult MCHandleEvent(MovieController mc, EventRef inEvent)"
+- proto: "ComponentResult MCRemoveAllMovies(MovieController mc)"
+- proto: "ComponentResult MCRemoveAMovie(MovieController mc, Movie m)"
+- proto: "ComponentResult MCRemoveMovie(MovieController mc)"
+- proto: "long MCCountMovies(MovieController mc)"
+- proto: "Movie MCGetIndMovie(MovieController mc, short index)"
+- proto: "MovieController MCNewControllerFromFile(FSSpec *fileSpec, WindowRef w, const Rect *movieRect, long someFlags)"
+- proto: "OSErr CreateMovieControl(WindowRef theWindow, Rect *localRect, Movie theMovie, UInt32 options, ControlRef *returnedControl)"
+
+# The HIMovieView of QuickTime 7.
+- proto: "OSStatus HIMovieViewCreate(Movie inMovie, OptionBits inAttributes, HIViewRef *outMovieView)"
+- proto: "Movie HIMovieViewGetMovie(HIViewRef inView)"
+- proto: "OSStatus HIMovieViewSetMovie(HIViewRef inView, Movie inMovie)"
+- proto: "OptionBits HIMovieViewGetAttributes(HIViewRef inView)"
+- proto: "OSStatus HIMovieViewChangeAttributes(HIViewRef inView, OptionBits inAttributesToSet, OptionBits inAttributesToClear)"
+- proto: "MovieController HIMovieViewGetMovieController(HIViewRef inView)"
+- proto: "HISize HIMovieViewGetControllerBarSize(HIViewRef inView)"
+- proto: "OSStatus HIMovieViewPlay(HIViewRef movieView)"
+- proto: "OSStatus HIMovieViewPause(HIViewRef movieView)"
+
+# -- Full screen, effects, cursors and other services ------------------
+
+- proto: "OSErr BeginFullScreen(Ptr *restoreState, GDHandle whichGD, short *desiredWidth, short *desiredHeight, WindowRef *newWindow, RGBColor *eraseColor, long flags)"
+- proto: "OSErr EndFullScreen(Ptr fullState, long flags)"
+- proto: "OSErr QTGetEffectsList(QTAtomContainer *returnedList, long minSources, long maxSources, long getOptions)"
+- proto: "OSErr QTGetEffectsListExtended(QTAtomContainer *returnedList, long minSources, long maxSources, long getOptions, OSType majorClass, OSType minorClass, QTEffectListFilterUPP filterProc, void *filterRefCon)"
+- proto: "OSErr QTCreateStandardParameterDialog(QTAtomContainer effectDesc, QTAtomContainer parameters, QTParameterDialogOptions dialogOptions, QTParameterDialog *createdDialog)"
+- proto: "OSErr QTIsStandardParameterDialogEvent(EventRecord *pEvent, QTParameterDialog createdDialog)"
+- proto: "OSErr QTDismissStandardParameterDialog(QTParameterDialog createdDialog)"
+- proto: "OSErr QTStandardParameterDialogDoAction(QTParameterDialog createdDialog, long action, void *params)"
+- proto: "OSErr QTGetEffectSpeed(QTAtomContainer parameters, Fixed *pFPS)"
+- proto: "OSErr MakeImageDescriptionForEffect(OSType effectType, ImageDescriptionHandle *idh)"
+- proto: "OSErr QTGetMIMETypeInfo(const char *mimeStringStart, short mimeStringLength, OSType infoSelector, void *infoDataPtr, long *infoDataSize)"
+- proto: "OSErr QTRegisterAccessKey(Str255 accessKeyType, long flags, Handle accessKey)"
+- proto: "OSErr QTUnregisterAccessKey(Str255 accessKeyType, long flags, Handle accessKey)"
+- proto: "OSErr QTGetAccessKeys(Str255 accessKeyType, long flags, QTAtomContainer *keys)"
+- proto: "OSErr QTTextToNativeText(Handle theText, long encoding, long flags)"
+- proto: "OSErr QTRequestLicensedTechnology(OSType licensee, OSType technology, OSType featureFlags, void *token, long tokenLength, OSType *outFlags)"
+- proto: "OSErr QTReleaseLicensedTechnology(OSType licensee, OSType technology, OSType featureFlags, void *token, long tokenLength, OSType *outFlags)"
+- proto: "OSErr QTGetPixMapPtrRowBytes(PixMapPtr pm, long *rowBytes)"
+- proto: "long QTGetPixMapHandleRowBytes(PixMapHandle pm)"
+- proto: "OSErr QTSetPixMapPtrRowBytes(PixMapPtr pm, long rowBytes)"
+- proto: "OSErr QTSetPixMapHandleRowBytes(PixMapHandle pm, long rowBytes)"
+- proto: "Fixed QTGetPixMapPtrGammaLevel(PixMapPtr pm)"
+- proto: "OSErr QTSetPixMapPtrGammaLevel(PixMapPtr pm, Fixed gammaLevel)"
+- proto: "Fixed QTGetPixMapHandleGammaLevel(PixMapHandle pm)"
+- proto: "OSErr QTSetPixMapHandleGammaLevel(PixMapHandle pm, Fixed gammaLevel)"
+- proto: "Fixed QTGetPixMapPtrRequestedGammaLevel(PixMapPtr pm)"
+- proto: "OSErr QTSetPixMapPtrRequestedGammaLevel(PixMapPtr pm, Fixed requestedGammaLevel)"
+- proto: "Fixed QTGetPixMapHandleRequestedGammaLevel(PixMapHandle pm)"
+- proto: "OSErr QTSetPixMapHandleRequestedGammaLevel(PixMapHandle pm, Fixed requestedGammaLevel)"
+- proto: "OSErr QTGetFileNameExtension(ConstStrFileNameParam fileName, OSType fileType, OSType *extension)"
+- proto: "OSErr GetQuickTimePreference(OSType preferenceType, QTAtomContainer *preferenceAtom)"
+- proto: "OSErr SetQuickTimePreference(OSType preferenceType, QTAtomContainer preferenceAtom)"
+- proto: "OSErr QTGetComponentPropertyInfo(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ComponentValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSErr QTGetComponentProperty(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ComponentValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSErr QTSetComponentProperty(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, ByteCount inPropValueSize, ConstComponentValuePtr inPropValueAddress)"
+- proto: "OSErr QTAddComponentPropertyListener(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inDispatchProc, void *inUserData)"
+- proto: "OSErr QTRemoveComponentPropertyListener(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inDispatchProc, void *inUserData)"
+- proto: "OSStatus QTComponentPropertyListenerCollectionCreate(CFAllocatorRef outAllocator, const QTComponentPropertyListenerFilterUPP inFilterProcUPP, const void *inFilterProcRefCon, QTComponentPropertyListenersRef *outCollection)"
+- proto: "OSStatus QTComponentPropertyListenerCollectionAddListener(QTComponentPropertyListenersRef inCollection, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inListenerProc, const void *inListenerProcRefCon)"
+- proto: "OSStatus QTComponentPropertyListenerCollectionRemoveListener(QTComponentPropertyListenersRef inCollection, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inListenerProc, const void *inListenerProcRefCon)"
+- proto: "OSStatus QTComponentPropertyListenerCollectionNotifyListeners(QTComponentPropertyListenersRef inCollection, ComponentInstance inNotifier, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, const void *inFilterProcRefCon, UInt32 inFlags)"
+- proto: "Boolean QTComponentPropertyListenerCollectionIsEmpty(QTComponentPropertyListenersRef inCollection)"
+- proto: "Boolean QTComponentPropertyListenerCollectionHasListenersForProperty(QTComponentPropertyListenersRef inCollection, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID)"
+
+# -- Other types -------------------------------------------------------
+
+- typedef: {name: QTPathStyle, type: UInt32}
+- typedef: {name: QTParameterDialogOptions, type: long}
+- typedef: {name: MCInterfaceElement, type: unsigned long}
+- enum:
+    values:
+    - {name: kQTNativeDefaultPathStyle, value: "-1"}
+    - {name: kQTPOSIXPathStyle, value: "0"}
+    - {name: kQTHFSPathStyle, value: "1"}
+    - {name: kQTWindowsPathStyle, value: "2"}
+
+# -- Constants ---------------------------------------------------------
+
+# The parent atom of the top-level atoms of an atom container.
+- enum:
+    values:
+    - {name: kParentAtomIsContainer, value: "0"}
+
+# The property classes and the properties of QuickTime 7.
+- enum:
+    values:
+    - {name: kQTPropertyClass_Movie, value: "'mvie'"}
+    - {name: kQTPropertyClass_MovieInstantiation, value: "'mins'"}
+    - {name: kQTPropertyClass_DataLocation, value: "'dloc'"}
+    - {name: kQTPropertyClass_Context, value: "'ctxt'"}
+    - {name: kQTPropertyClass_Track, value: "'trak'"}
+    - {name: kQTPropertyClass_Audio, value: "'audi'"}
+    - {name: kQTPropertyClass_Visual, value: "'visu'"}
+    - {name: kQTPropertyClass_NewMovieProperty, value: "'mprp'"}
+    - {name: kQTPropertyClass_MovieAudioExtraction_Audio, value: "'xaud'"}
+    - {name: kQTPropertyClass_MovieAudioExtraction_Movie, value: "'xmov'"}
+- enum:
+    values:
+    - {name: kQTMoviePropertyID_TimeScale, value: "'time'"}
+    - {name: kQTMoviePropertyID_Duration, value: "'dura'"}
+    - {name: kQTTrackPropertyID_MediaType, value: "'mtyp'"}
+- enum:
+    values:
+    - {name: kQTDataLocationPropertyID_DataReference, value: "'dref'"}
+    - {name: kQTDataLocationPropertyID_CFStringNativePath, value: "'cfnp'"}
+    - {name: kQTDataLocationPropertyID_CFStringPosixPath, value: "'cfpp'"}
+    - {name: kQTDataLocationPropertyID_CFStringHFSPath, value: "'cfhp'"}
+    - {name: kQTDataLocationPropertyID_CFStringWindowsPath, value: "'cfwp'"}
+    - {name: kQTDataLocationPropertyID_CFURL, value: "'cfur'"}
+    - {name: kQTDataLocationPropertyID_QTDataHandler, value: "'qtdh'"}
+    - {name: kQTDataLocationPropertyID_Scrap, value: "'scrp'"}
+    - {name: kQTDataLocationPropertyID_LegacyMovieResourceHandle, value: "'rezh'"}
+    - {name: kQTDataLocationPropertyID_MovieUserProc, value: "'uspr'"}
+    - {name: kQTDataLocationPropertyID_ResourceFork, value: "'rfrk'"}
+    - {name: kQTDataLocationPropertyID_DataFork, value: "'dfrk'"}
+- enum:
+    values:
+    - {name: kQTMovieInstantiationPropertyID_DontResolveDataRefs, value: "'rdrn'"}
+    - {name: kQTMovieInstantiationPropertyID_DontAskUnresolvedDataRefs, value: "'aurn'"}
+    - {name: kQTMovieInstantiationPropertyID_DontAutoAlternates, value: "'aaln'"}
+    - {name: kQTMovieInstantiationPropertyID_DontUpdateForeBackPointers, value: "'fbpn'"}
+    - {name: kQTMovieInstantiationPropertyID_AsyncOK, value: "'asok'"}
+    - {name: kQTMovieInstantiationPropertyID_IdleImportOK, value: "'imok'"}
+    - {name: kQTMovieInstantiationPropertyID_DontAutoUpdateClock, value: "'aucl'"}
+    - {name: kQTMovieInstantiationPropertyID_ResultDataLocationChanged, value: "'dlch'"}
+- enum:
+    values:
+    - {name: kQTNewMoviePropertyID_DefaultDataRef, value: "'ddrf'"}
+    - {name: kQTNewMoviePropertyID_Active, value: "'actv'"}
+    - {name: kQTNewMoviePropertyID_DontInteractWithUser, value: "'intn'"}
+- enum:
+    values:
+    - {name: kQTContextPropertyID_AudioContext, value: "'audi'"}
+    - {name: kQTContextPropertyID_VisualContext, value: "'visu'"}
+- enum:
+    values:
+    - {name: kQTAudioPropertyID_Gain, value: "'gain'"}
+    - {name: kQTAudioPropertyID_Mute, value: "'mute'"}
+    - {name: kQTAudioPropertyID_Balance, value: "'bala'"}

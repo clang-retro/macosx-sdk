@@ -74,3 +74,13 @@
 - define: {name: bestSpeedCodec, value: "((CodecComponent)-1)"}
 - define: {name: bestFidelityCodec, value: "((CodecComponent)-2)"}
 - define: {name: bestCompressionCodec, value: "((CodecComponent)-3)"}
+
+# The component properties of QuickTime 6.4 and later.
+- typedef: {name: ComponentPropertyClass, type: OSType}
+- typedef: {name: ComponentPropertyID, type: OSType}
+- typedef: {name: ComponentValueType, type: OSType}
+- typedef: {name: ComponentValuePtr, type: void*}
+- typedef: {name: ConstComponentValuePtr, type: const void*}
+- typedef: {name: QTComponentPropertyListenersRef, type: struct OpaqueQTComponentPropertyListenerCollection*}
+- callback: "void QTComponentPropertyListenerProcPtr(ComponentInstance inComponent, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, void *inUserData)"
+- callback: "Boolean QTComponentPropertyListenerFilterProcPtr(QTComponentPropertyListenersRef inCollection, const void *inFilterProcRefCon, ComponentInstance inNotifier, ComponentPropertyClass inPropClass, ComponentPropertyID inPropID, QTComponentPropertyListenerUPP inListenerCallbackProc, const void *inListenerProcRefCon)"

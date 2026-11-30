@@ -844,10 +844,17 @@ Components.
 The headers include `CoreServices.h` and `ApplicationServices.h`. They
 include `Carbon.h` if they use a name of the Carbon frameworks. Each
 function has the availability of the first release that exports it.
-The headers have the interface of QuickTime 2 only. They do not yet
-have the functions that QuickTime 3 to 7 added (graphics importers and
-exporters, data handlers, sprites, wired actions, QuickTime VR, music,
-streaming and others).
+
+The files that end in `.own.yaml` add the interface of QuickTime 3 to 7
+that the import does not give. They were written for this SDK from the
+published QuickTime API reference. `Movies.h` has the movie storage
+functions, the movie, track and process properties, the audio and
+visual context functions, the audio extraction, the idle manager, atom
+containers, data references, sprites, the movie controller additions,
+`HIMovieView` and the effects functions. The headers do not yet have
+the Image Compression Manager sessions of QuickTime 7, graphics
+importers and exporters, data handlers, music, QuickTime VR, streaming
+and the other component interfaces.
 
 ## AvailabilityMacros
 

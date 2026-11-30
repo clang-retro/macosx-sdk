@@ -3,8 +3,9 @@
  * of the Movie Toolbox, the Image Compression Manager, the movie
  * controller, the sequence grabber and the standard compression
  * component, so that the program links against the stubs of the
- * QuickTime framework. It uses only functions of Mac OS X 10.0, so that
- * it links for each release.
+ * QuickTime framework. The functions of 10.4 (the movie properties and
+ * the audio controls of QuickTime 7) are only for a deployment target
+ * of 10.4 or later, so that the program links for each release.
  */
 #include <Carbon/Carbon.h>
 #include <QuickTime/QuickTime.h>
@@ -18,6 +19,9 @@ int main(void)
 	MatrixRecord m;
 	ImageDescriptionHandle desc;
 	long size = 0;
+	QTAtomContainer atoms;
+	QTAtom atom;
+	SInt32 value = 1;
 	Rect r = {0, 0, 120, 160};
 
 	if (EnterMovies() != noErr)
@@ -39,6 +43,26 @@ int main(void)
 	desc = (ImageDescriptionHandle)NewHandleClear(sizeof(ImageDescription));
 	(void)GetMaxCompressionSize(NULL, &r, 32, codecNormalQuality, kJPEGCodecType,
 	                            anyCodec, &size);
+	if (QTNewAtomContainer(&atoms) != noErr)
+		return 5;
+	if (QTInsertChild(atoms, kParentAtomIsContainer, 'test', 1, 0, sizeof value,
+	                  &value, &atom) != noErr)
+		return 6;
+	if (QTCountChildrenOfType(atoms, kParentAtomIsContainer, 'test') != 1)
+		return 7;
+	QTDisposeAtomContainer(atoms);
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
+	{
+		TimeScale scale = 0;
+		ByteCount used = 0;
+
+		if (SetMovieAudioGain(movie, 0.5f, 0) != noErr)
+			return 8;
+		if (QTGetMovieProperty(movie, kQTPropertyClass_Movie, kQTMoviePropertyID_TimeScale,
+		                       sizeof scale, &scale, &used) != noErr || scale != 600)
+			return 9;
+	}
+#endif
 	(void)MCIsPlayerEvent(NULL, NULL);
 	(void)SGInitialize(NULL);
 	DisposeHandle((Handle)desc);
