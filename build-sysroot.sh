@@ -24,6 +24,17 @@ for release in "$@"; do
   sh "$here/crt/build.sh" "$release" "$root"
   mkdir -p "$root/usr"
   cp -R "$here/include" "$root/usr/include"
+  # Kernel.framework has headers only (for kernel extensions). It has no
+  # library, thus make-stubs.py leaves only an empty Versions folder (the
+  # Versions/Current link has no target). Its headers come from
+  # xnu-792.25.20 (Mac OS X 10.4), thus only the 10.4 sysroot gets them.
+  kf=$root/System/Library/Frameworks/Kernel.framework
+  case $release in
+  10.4)
+    mkdir -p "$kf/Versions/A"
+    ln -sfn A "$kf/Versions/Current"
+    ;;
+  esac
   # The headers of each framework go to Versions/Current/Headers, with a
   # Headers link at the top of the framework, as on Mac OS X. The
   # frameworks in an umbrella framework (frameworks/A.framework/

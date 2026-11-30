@@ -1,0 +1,15 @@
+--- a/Kernel.framework/Headers/IOKit/IODMACommand.h
++++ b/Kernel.framework/Headers/IOKit/IODMACommand.h
+@@ -356,7 +356,11 @@
+ 			Segment64     segment,
+ 			void         *segments,
+ 			UInt32        segmentIndex);
+-    IOReturn IODMACommand::walkAll(UInt8 op);
++    /*
++     * clang-retro macosx-sdk removed the extra qualification
++     * IODMACommand:: of this member on 2026-11-30. Clang does not accept it.
++     */
++    IOReturn walkAll(UInt8 op);
+ 
+ private:
+     OSMetaClassDeclareReservedUnused(IODMACommand,  0);

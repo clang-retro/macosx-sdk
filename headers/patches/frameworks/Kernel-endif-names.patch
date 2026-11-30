@@ -1,0 +1,78 @@
+--- a/Kernel.framework/Headers/net/if_ether.h
++++ b/Kernel.framework/Headers/net/if_ether.h
+@@ -51,4 +51,8 @@
+ 
+ __END_DECLS
+ 
+-#endif _NET_IF_ETHER_H
++/*
++ * clang-retro macosx-sdk changed this line on 2026-11-30: the name
++ * after #endif is in a comment now.
++ */
++#endif /* _NET_IF_ETHER_H */
+--- a/Kernel.framework/Headers/netinet/in_arp.h
++++ b/Kernel.framework/Headers/netinet/in_arp.h
+@@ -106,4 +106,8 @@
+  */
+ void	inet_arp_init_ifaddr(ifnet_t interface, ifaddr_t ipaddr);
+ 
+-#endif _NETINET_IN_ARP_H_
++/*
++ * clang-retro macosx-sdk changed this line on 2026-11-30: the name
++ * after #endif is in a comment now.
++ */
++#endif /* _NETINET_IN_ARP_H_ */
+--- a/Kernel.framework/Headers/IOKit/hidsystem/IOHIKeyboardMapper.h
++++ b/Kernel.framework/Headers/IOKit/hidsystem/IOHIKeyboardMapper.h
+@@ -314,7 +314,11 @@
+     OSMetaClassDeclareReservedUnused(IOHIKeyboardMapper, 15);
+ };
+ 
+-#endif _IOHIKEYBOARDMAPPER_H
++/*
++ * clang-retro macosx-sdk changed this line on 2026-11-30: the name
++ * after #endif is in a comment now.
++ */
++#endif /* _IOHIKEYBOARDMAPPER_H */
+ 
+ /*
+  * HISTORICAL NOTE:
+--- a/Kernel.framework/Headers/IOKit/IOKitDebug.h
++++ b/Kernel.framework/Headers/IOKit/IOKitDebug.h
+@@ -51,7 +51,11 @@
+ 			UInt32 value, const char * name );
+ };
+ 
+-#endif	__cplusplus
++/*
++ * clang-retro macosx-sdk changed this line on 2026-11-30: the name
++ * after #endif is in a comment now.
++ */
++#endif /* __cplusplus */
+ 
+ enum {
+ // loggage
+--- a/Kernel.framework/Headers/IOKit/usb/IOUSBCompositeDriver.h
++++ b/Kernel.framework/Headers/IOKit/usb/IOUSBCompositeDriver.h
+@@ -116,4 +116,8 @@
+     OSMetaClassDeclareReservedUnused(IOUSBCompositeDriver, 19);
+ };
+ 
+-#endif _IOKIT_IOUSBCompositeDriver_H
++/*
++ * clang-retro macosx-sdk changed this line on 2026-11-30: the name
++ * after #endif is in a comment now.
++ */
++#endif /* _IOKIT_IOUSBCompositeDriver_H */
+--- a/Kernel.framework/Headers/sys/kpi_socket.h
++++ b/Kernel.framework/Headers/sys/kpi_socket.h
+@@ -346,4 +346,8 @@
+  */
+ errno_t sock_gettype(socket_t so, int *domain, int *type, int *protocol);
+ 
+-#endif __KPI_SOCKET__
++/*
++ * clang-retro macosx-sdk changed this line on 2026-11-30: the name
++ * after #endif is in a comment now.
++ */
++#endif /* __KPI_SOCKET__ */

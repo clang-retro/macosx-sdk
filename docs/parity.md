@@ -147,7 +147,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Accelerate, vecLib, vImage | Written (BLAS from the CBLAS standard); LAPACK made from CLAPACK | Yes (the other exports are Fortran aliases and private names) |
 | WebKit | Written | Done (no npapi or npruntime) |
 | The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | Done |
-| Kernel.framework | Darwin (xnu, IOKit families) | To do |
+| Kernel.framework | Darwin (xnu, IOKit families) | Done for 10.4 (xnu-792.25.20); no 10.5 headers |
 
 ## Coverage of 10.4 (PowerPC)
 

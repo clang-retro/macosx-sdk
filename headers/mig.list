@@ -1,8 +1,9 @@
 # Mach interface headers that MIG makes from Darwin .defs files.
 # Columns: installed path (under usr/include), .defs file
 # (project-tag/path), architecture (ppc, i386 or "-" for all), and
-# optionally more C preprocessor flags. An installed path that starts
-# with ../frameworks/ is a framework header.
+# optionally more C preprocessor flags ("-" for none; -sheader makes the
+# server header) and a transform of tools/install-headers.py. An
+# installed path that starts with ../frameworks/ is a framework header.
 mach/clock.h	Libc-391.5.22/mach/clock.defs	-
 mach/clock_priv.h	Libc-391.5.22/mach/clock_priv.defs	-
 mach/clock_reply.h	Libc-391.5.22/mach/clock_reply.defs	-
@@ -23,3 +24,29 @@ mach/i386/thread_act.h	Libc-391.5.22/mach/thread_act.defs	i386
 servers/bootstrap.h	launchd-106.20/launchd/src/bootstrap.defs	-
 servers/netname.h	Libc-391.5.22/mach/servers/netname.defs	-
 ../frameworks/IOKit.framework/Headers/iokitmig_c.h	IOKitUser-184/iokitmig.defs	-	-DIOKIT
+# The Kernel.framework headers. MIG runs with the defines of the xnu build
+# (DEFINES in makedefs/MakeInc.def), and xnukernel removes the private blocks.
+../frameworks/Kernel.framework/Headers/mach/clock.h	xnu-792.25.20/osfmk/mach/clock.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/clock_priv.h	xnu-792.25.20/osfmk/mach/clock_priv.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/host_priv.h	xnu-792.25.20/osfmk/mach/host_priv.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/host_security.h	xnu-792.25.20/osfmk/mach/host_security.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/ledger.h	xnu-792.25.20/osfmk/mach/ledger.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/lock_set.h	xnu-792.25.20/osfmk/mach/lock_set.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/mach_host.h	xnu-792.25.20/osfmk/mach/mach_host.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/mach_port.h	xnu-792.25.20/osfmk/mach/mach_port.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/mach_vm.h	xnu-792.25.20/osfmk/mach/mach_vm.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/memory_object_control.h	xnu-792.25.20/osfmk/mach/memory_object_control.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/memory_object_name.h	xnu-792.25.20/osfmk/mach/memory_object_name.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/processor.h	xnu-792.25.20/osfmk/mach/processor.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/processor_set.h	xnu-792.25.20/osfmk/mach/processor_set.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/task.h	xnu-792.25.20/osfmk/mach/task.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/thread_act.h	xnu-792.25.20/osfmk/mach/thread_act.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/upl.h	xnu-792.25.20/osfmk/mach/upl.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/vm_map.h	xnu-792.25.20/osfmk/mach/vm_map.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+../frameworks/Kernel.framework/Headers/mach/audit_triggers_server.h	xnu-792.25.20/osfmk/mach/audit_triggers.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1 -sheader	xnukernel
+../frameworks/Kernel.framework/Headers/mach/clock_reply_server.h	xnu-792.25.20/osfmk/mach/clock_reply.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1 -sheader	xnukernel
+../frameworks/Kernel.framework/Headers/mach/exc_server.h	xnu-792.25.20/osfmk/mach/exc.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1 -sheader	xnukernel
+../frameworks/Kernel.framework/Headers/mach/memory_object_server.h	xnu-792.25.20/osfmk/mach/memory_object.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1 -sheader	xnukernel
+../frameworks/Kernel.framework/Headers/mach/memory_object_default_server.h	xnu-792.25.20/osfmk/mach/memory_object_default.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1 -sheader	xnukernel
+../frameworks/Kernel.framework/Headers/mach/notify_server.h	xnu-792.25.20/osfmk/mach/notify.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1 -sheader	xnukernel
+../frameworks/Kernel.framework/Headers/default_pager/default_pager_object.h	xnu-792.25.20/osfmk/default_pager/default_pager_object.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel

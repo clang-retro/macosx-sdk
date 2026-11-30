@@ -1,0 +1,17 @@
+--- a/Kernel.framework/Headers/IOKit/audio/IOAudioStream.h
++++ b/Kernel.framework/Headers/IOKit/audio/IOAudioStream.h
+@@ -35,8 +35,12 @@
+ class IOCommandGate;
+ class IOAudioControl;
+ 
+-typedef struct IOAudioClientBuffer;
+-typedef struct IOAudioStreamFormatDesc;
++/*
++ * clang-retro macosx-sdk removed the typedef without a name of
++ * these two declarations on 2026-11-30. Clang warns about it.
++ */
++struct IOAudioClientBuffer;
++struct IOAudioStreamFormatDesc;
+ 
+ /*!
+  * @class IOAudioStream

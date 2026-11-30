@@ -12,9 +12,10 @@ The script does these steps:
   2. It installs the CoreFoundation headers of CF into
      OUT/../frameworks/CoreFoundation.framework/Headers.
   3. It installs the framework headers of headers/frameworks.manifest
-     into OUT/../frameworks. It first removes the Headers folders that
-     the manifest names, so that a header that leaves the manifest
-     also leaves the repository.
+     and headers/kernel.manifest (Kernel.framework) into
+     OUT/../frameworks. It first removes the Headers folders that the
+     manifests name, so that a header that leaves a manifest also
+     leaves the repository.
   4. It runs MIG for the headers of headers/mig.list. MIG is
      build/migcom (tools/build-migcom.sh) or $MIGCOM.
   5. It copies the headers of this project (headers/own) into OUT, and
@@ -56,6 +57,21 @@ XNU_UNDEFINED = {
     "XNU_KERNEL_PRIVATE", "KERNEL_PRIVATE", "KERNEL", "PRIVATE",
 }
 
+# The macros that the xnu build removes from the Kernel.framework headers,
+# and the macros that it keeps (KINCFRAME_UNIFDEF in makedefs/MakeInc.def).
+XNU_KERNEL_UNDEFINED = XNU_UNDEFINED - {"KERNEL"}
+XNU_KERNEL_DEFINED = {"KERNEL"}
+
+# The version of the kernel of Mac OS X 10.4.11 (config/MasterVersion of
+# xnu-792.25.20 is 8.11.1). config/newvers.pl puts these values into
+# libkern/version.h.template.
+XNU_VERSION = {
+    "KERNEL_VERSION_MAJOR": "8", "KERNEL_VERSION_MINOR": "11",
+    "KERNEL_VERSION_VARIANT": "1", "KERNEL_VERSION_REVISION": "1",
+    "KERNEL_VERSION_STAGE": "VERSION_STAGE_RELEASE",
+    "KERNEL_VERSION_PRERELEASE_LEVEL": "0", "KERNEL_VERSION_LONG": "8.11.1",
+}
+
 
 def strip_libc(text):
     """Remove the //Begin-Libc ... //End-Libc blocks, as Libc's build does."""
@@ -66,13 +82,21 @@ def strip_libc(text):
 # License tells us to mark each changed file with the change and its date.
 CHANGE_DATE = "2026-11-28"
 # The transforms that were changed later, and the date of the change.
-CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29"}
+CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
+                "xnukernel": "2026-11-30", "xnuversion": "2026-11-30",
+                "ionetkernel": "2026-11-30"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
     "xnu": "the kernel-only and private blocks were removed with unifdef, as the xnu build does",
     "carboncore": "the includes of the other CarbonHeaders files name the CarbonCore framework, "
                   "as in the CarbonCore framework of Mac OS X",
+    "xnukernel": "the private blocks were removed and the kernel blocks were kept with unifdef, "
+                 "as the xnu build does for Kernel.framework",
+    "xnuversion": "the ###KERNEL_VERSION_...### values were replaced with the version 8.11.1 "
+                  "and the private blocks were removed, as the xnu build does for Kernel.framework",
+    "ionetkernel": "the __MBUF_TRANSITION blocks were removed with unifdef and __MBUF_PROTO "
+                   "was replaced with mbuf_t, as the IONetworkingFamily build does for Kernel.framework",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -95,10 +119,33 @@ def carbon_config(text):
     return re.sub(r"@CONFIG_(EMBEDDED|IPHONE|IPHONE_SIMULATOR)@", "0", text)
 
 
+def xnu_kernel(text):
+    """Remove the private blocks of an xnu header and keep its kernel blocks."""
+    return unifdef(text, XNU_KERNEL_UNDEFINED, XNU_KERNEL_DEFINED)
+
+
+def xnu_version(text):
+    """Put the kernel version into libkern/version.h.template, as newvers.pl does."""
+    text = re.sub(r"###(KERNEL_VERSION_\w+)###", lambda m: XNU_VERSION[m.group(1)], text)
+    return xnu_kernel(text)
+
+
+def ionet_kernel(text):
+    """Make a Kernel.framework header of IONetworkingFamily.
+
+    The build runs "unifdef -D__MBUF_TRANSITION_STRIP" and then replaces
+    __MBUF_PROTO with mbuf_t.
+    """
+    return unifdef(text, (), {"__MBUF_TRANSITION_STRIP"}).replace("__MBUF_PROTO", "mbuf_t")
+
+
 TRANSFORMS = {
     "copy": lambda t: t,
     "striplibc": strip_libc,
     "xnu": lambda t: unifdef(t, XNU_UNDEFINED),
+    "xnukernel": xnu_kernel,
+    "xnuversion": xnu_version,
+    "ionetkernel": ionet_kernel,
     "carboncore": lambda t: re.sub(r"#include <(ConditionalMacros|MacTypes|MacErrors|Endian)\.h>",
                                    r"#include <CarbonCore/\1.h>", t),
     "carbonconfig": carbon_config,
@@ -139,14 +186,23 @@ def run_mig(src, out):
     """Make the Mach interface headers of headers/mig.list into OUT.
 
     A destination that starts with "../frameworks/" is a framework header.
-    An optional fourth column gives more C preprocessor flags.
+    An optional fourth column gives more C preprocessor flags ("-" for
+    none). The flag -sheader makes the server header in place of the user
+    header; it goes to MIG, not to the preprocessor. An optional fifth
+    column gives a transform (see TRANSFORMS) for the header that MIG
+    makes.
     """
     rows = read_table(os.path.join(ROOT, "headers", "mig.list"))
     xnu = os.path.join(src, "xnu-792.25.20", "osfmk")
     with tempfile.TemporaryDirectory() as tmp:
         for row in rows:
             dest, defs, arch = row[:3]
-            flags = row[3].split() if len(row) > 3 else []
+            flags = row[3].split() if len(row) > 3 and row[3] != "-" else []
+            transform = row[4] if len(row) > 4 else "copy"
+            kind = "-header"
+            if "-sheader" in flags:
+                flags.remove("-sheader")
+                kind = "-sheader"
             defs_path = os.path.join(src, defs)
             target = {"ppc": "powerpc", "i386": "i386", "-": "powerpc"}[arch]
             cpp = subprocess.run(
@@ -154,17 +210,22 @@ def run_mig(src, out):
                  "-D__MACH30__"] + flags + ["-I", os.path.dirname(defs_path), "-I", xnu,
                  defs_path], check=True, capture_output=True).stdout
             header = os.path.join(tmp, "out.h")
-            subprocess.run([MIGCOM, "-header", header, "-user", "/dev/null",
+            other = ["-header", "/dev/null"] if kind == "-sheader" else []
+            subprocess.run([MIGCOM, kind, header] + other + ["-user", "/dev/null",
                             "-server", "/dev/null"], input=cpp, check=True,
                            cwd=tmp)
             with open(header, encoding="latin-1") as f:
-                text = f.read()
+                made = f.read()
+            text = TRANSFORMS[transform](made)
             # The interface definitions are under the Apple Public Source
             # License, and this header is made from them.
+            change = ""
+            if text != made:
+                change = " * Then %s.\n" % NOTICES[transform]
             write(os.path.join(out, dest),
                   "/*\n * Made by MIG from %s of the Darwin sources, which is under\n"
-                  " * the Apple Public Source License (see LICENSES/).\n */\n%s"
-                  % (defs, text))
+                  " * the Apple Public Source License (see LICENSES/).\n%s */\n%s"
+                  % (defs, change, text))
     return len(rows)
 
 
@@ -189,8 +250,14 @@ def install_cf(src, out):
 
 
 def install_frameworks(src, out):
-    """Install the headers of headers/frameworks.manifest into the frameworks folder."""
-    rows = read_table(os.path.join(ROOT, "headers", "frameworks.manifest"))
+    """Install the headers of the framework manifests into the frameworks folder.
+
+    The manifests are headers/frameworks.manifest and
+    headers/kernel.manifest (the Kernel.framework headers).
+    """
+    rows = []
+    for name in ("frameworks.manifest", "kernel.manifest"):
+        rows += read_table(os.path.join(ROOT, "headers", name))
     fwroot = os.path.join(os.path.dirname(out), "frameworks")
     for hdir in sorted({row[0].split("/Headers/")[0] for row in rows}):
         path = os.path.join(fwroot, hdir, "Headers")

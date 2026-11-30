@@ -1,0 +1,12 @@
+--- a/Kernel.framework/Headers/sys/kpi_socketfilter.h
++++ b/Kernel.framework/Headers/sys/kpi_socketfilter.h
+@@ -601,3 +601,9 @@
+  */
+ errno_t	sockopt_copyout(sockopt_t sopt, void *data, size_t length);
+ 
++
++/*
++ * clang-retro macosx-sdk added this #endif on 2026-11-30. The file of
++ * xnu-792.25.20 does not close the #ifndef __KPI_SOCKETFILTER__ block.
++ */
++#endif /* __KPI_SOCKETFILTER__ */

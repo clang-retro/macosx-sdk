@@ -1,0 +1,15 @@
+--- a/Kernel.framework/Headers/IOKit/storage/IOCDTypes.h
++++ b/Kernel.framework/Headers/IOKit/storage/IOCDTypes.h
+@@ -240,7 +240,11 @@
+  * Media Types
+  */
+ 
+-typedef enum
++/*
++ * clang-retro macosx-sdk removed the typedef without a name of
++ * this enum on 2026-11-30. Clang warns about it.
++ */
++enum
+ {
+     kCDMediaTypeUnknown      = 0x0100,
+     kCDMediaTypeROM          = 0x0102, /* CD-ROM */

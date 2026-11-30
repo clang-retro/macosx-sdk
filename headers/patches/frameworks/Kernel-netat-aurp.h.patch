@@ -1,0 +1,11 @@
+--- a/Kernel.framework/Headers/netat/aurp.h
++++ b/Kernel.framework/Headers/netat/aurp.h
+@@ -60,3 +60,8 @@
+ #endif /* __APPLE_API_OBSOLETE */
+ #endif /* _NETAT_AURP_H_ */
+ 
++/*
++ * clang-retro macosx-sdk added this #endif on 2026-11-30. The file of
++ * xnu-792.25.20 does not close the #ifdef AURP_SUPPORT block.
++ */
++#endif /* AURP_SUPPORT */
