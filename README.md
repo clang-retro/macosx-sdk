@@ -1,5 +1,8 @@
 # macosx-sdk
 
+[![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
+[![target: Mac OS X](https://clang-retro.github.io/assets/brand/badges/macosx.svg)](https://github.com/clang-retro/macosx-sdk)
+
 A redistributable SDK for 32-bit Mac OS X 10.0 to 10.5, for clang from
 [clang-retro/llvm](https://github.com/clang-retro/llvm). It targets
 PowerPC on all releases and Intel on 10.4 and 10.5.
