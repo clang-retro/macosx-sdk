@@ -166,6 +166,154 @@ PRIVATE = [
      "private interface of the process manager (CoreProcesses)"),
     (("ApplicationServices",), "c", r"^(FO|LLC|OFA)[A-Z]",
      "private font object, line layout and font access layers of ATS"),
+    (None, "c", r"^[A-Za-z]\w*?[A-Za-z0-9]__(F[A-Za-z]|C?\d|Q\d|t\d)",
+     "C++ functions and methods (GCC 2 name mangling); they are not C names"),
+    (None, "class", r"(IVars|Ivars|Internal|Auxiliary|PrivateData|Vars)$",
+     "classes that hold the private state of a public class"),
+    (("ApplicationServices",), "c",
+     r"^CG(GState|GStack|ContextDelegate|ColorTransform|FontCache|RenderingState|"
+     r"PixelAccess|XCoreImage|CFilter|CMSInterface|CMSUtils|Coverage|Clip|SoftMask|"
+     r"Container|Style|CFArray|CFDictionary|DisplayList|FontIndex|"
+     r"Glyph(Entry|Set|Lock|Bitmap|Get|Compact)|TriangleMesh|Blt|AccessSession|"
+     r"ImagePlugin|FallbackDelegate|NotificationCenter|Digester|Cryptor|Dash|Cache|"
+     r"CMap|FDF|Form|Encoding|BaseEncoding|"
+     r"PDF(RState|GState|RenderingState|TextObject|DrawingContext|Font|TextString|"
+     r"XRef|XObject|SoftMask|Pattern|TextExtractor|Resources|UnicodeVector|"
+     r"EncodingVector|Encoding|CIDSystemInfo|CIDToGlyph|TextLayout|Outline|Group|"
+     r"CMap|ObjectStream|Form|State|Source|Destination|Advances|Base14|Image|TextRun|"
+     r"Get(Unicode|Unichar|Name|Base))|X[A-Z])",
+     "internal objects of CoreGraphics (graphics state, clip, PDF parser, "
+     "font cache, color transforms and others)"),
+    (("ApplicationServices",), "c",
+     r"^kCG(S|X)[A-Z]|^kCG(ContextFilter|ColorTransform|CFilter)[A-Z]",
+     "constants of the window server and of the internal CoreGraphics filters"),
+    (("ApplicationServices",), "c", r"^(shape|aa|aal|path|hh|heap|decode)_",
+     "internal rasterizer and font decoder functions of CoreGraphics"),
+    (("ApplicationServices",), "c", r"^cgls[A-Z]",
+     "internal OpenGL surface layer of CoreGraphics"),
+    (("ApplicationServices",), "c", r"^g\w+AGPtr$",
+     "internal glyph rasterizer tables of ATS"),
+    (("ApplicationServices",), "c", r"^kFO[A-Z]|^(ATSFNS|GC|AG)[A-Z]",
+     "private font object keys, font name services, glyph cache and "
+     "attribute group layers of ATS"),
+    (("ApplicationServices",), "c", r"^Core(Dock|Dockling|Drag|Scrap|Appearance|"
+     r"Cursor|Menu|Pasteboard|Imaging)[A-Z]",
+     "private interfaces of HIServices for the Dock, drag, scrap and appearance"),
+    (("ApplicationServices",), "c", r"^AXTextMarker",
+     "private text marker objects of the accessibility interface"),
+    (("ApplicationServices",), "c", r"^QD(Platform|Debug)[A-Z]",
+     "internal platform and debug layers of QuickDraw"),
+    (("ApplicationServices",), "c", r"^(CPL|PJC|CPX)[A-Z]",
+     "private interfaces of PrintCore (printer list, job control) and of "
+     "the process manager"),
+    (("ApplicationServices", "CoreServices"), "c", r"^ae[A-Z]",
+     "internal functions of the Apple Event Manager; the public names start with AE"),
+    (("Carbon",), "c",
+     r"^Ink(?!Text|StrokeGet|UserWritingMode$|SetApplication(Writing|Recognition)Mode$|"
+     r"SetDrawingMode$|SetPhraseTerminationMode$|IsPhraseInProgress$|"
+     r"AddStrokeToCurrentPhrase$|TerminateCurrentPhrase$)[A-Z]",
+     "internal functions of the Ink handwriting service; Ink.h declares the "
+     "public names"),
+    (("Carbon",), "c",
+     r"^(BigDict|LLLang|DLList|CharSL)[A-Z]|^gI(nk|nkLogFile|TRFailureString)$|"
+     r"^(Char(CompoundPart[12]|GetAvgBoxBHW|Initialize|LegalUse|OfNetNode|ToNetNode)|"
+     r"Lang(Fetch|GetGlobals|Initialize|VerifyUserDictionary)|"
+     r"List(AppendEntry|Create|Destroy|RemoveEntry)|"
+     r"Segment(Create|Destroy|Dot|MinStrokeSize)|"
+     r"Stroke(Averages|Destroy|Duplicate|FindBounds|Sort))$",
+     "internal functions of the Ink handwriting recognizer"),
+    (("Carbon",), "c", r"^(SFS|IBX|IBCarbon|TXNLL|NSLX|PMDNSSD)[A-Z]|^HIPerfTest|^CCP_",
+     "private speech feedback, nib coder, MLTE low level, NSL dialog, "
+     "printer browsing, performance test and Carbon/Cocoa panel layers"),
+    (("CoreServices",), "c", r"^IA[A-Z]",
+     "internal index engine of SearchKit"),
+    (("CoreServices",), "c", r"^CS(Store|Mem|Ref)[A-Z]",
+     "internal storage, memory and reference layers of CarbonCore and "
+     "LaunchServices"),
+    (("CoreServices",), "c", r"^(sb|sc|mds|ndr)[A-Z]|^Store[A-Z]|"
+     r"^MD(Plist|Store|Lineage|Backup)[A-Z]",
+     "internal Metadata (Spotlight) store and server interfaces"),
+    (("CoreServices",), "c", r"^TS[A-Z][a-z]",
+     "internal thread layer of CarbonCore"),
+    (("CoreServices",), "c", r"^RM[A-Z]",
+     "internal layer of the Resource Manager"),
+    (("CoreServices",), "c", r"^UCToken|^Umap[A-Z]|^Intl(?!Script$|Tokenize$)[A-Z]",
+     "internal tokenizer, Unicode mapping and international resource layers"),
+    (("CoreServices",), "c", r"^(SEC_|SECOID_|SECITEM_|PORT_|PR_|PL_|NSS_|CERT_)",
+     "internal ASN.1 and certificate code from NSS"),
+    (("CoreServices",), "c",
+     r"^(NWNode|NWBrowser|NSLX|DTDB|AIAT|CCFM_|FSReservation|DCSDictionary|DCSRecord)|_VDI$",
+     "private network browser, NSL, desktop database, allocator, CFM, "
+     "file reservation and dictionary layers"),
+    (("AppKit",), "class",
+     r"^NS(Nav|Theme|ToolTip|AppleMenu|Download|Accessibility)|Binder$|"
+     r"^NS(Window|View|Menu|TextView|Text)Template$|"
+     r"^NS(ColorPicker|FontPanel|RuleEditor|SavePanel|StatusBar)[A-Z]",
+     "private classes of AppKit: the Navigation (open and save) panels, "
+     "window frames, tool tips, bindings, nib templates and the parts of "
+     "public views"),
+    (("AppKit",), "c",
+     r"^NS(Nav|FBE|AppleMenu|Download|DrawTruth)[A-Z]|^NSAFM\w*Handle$|"
+     r"^NSAccessibilityRaise(?!BadArgument)\w*Exception$|^kTheme[A-Z]|^NX\w*Rect$",
+     "private names of AppKit: Navigation panels, file browser engine, "
+     "Apple menu, downloads, theme metrics, accessibility errors and old "
+     "NeXT rectangle functions"),
+    (("Foundation",), "class",
+     r"^NS(KeyValue|Concrete|Placeholder)|PredicateOperator$|"
+     r"^NSScript(?!ClassDescription$|CommandDescription$)\w*Description$",
+     "private classes of Foundation: key-value coding helpers, concrete "
+     "and placeholder class-cluster members, predicate operators and "
+     "scripting descriptions"),
+    (("Foundation",), "c", r"^NS(LRUFileList|URLLog|URLReport|URLDownload)",
+     "private file cache, logging and download names of the URL loading system"),
+    (("IOBluetooth",), "c", r"^(?!IOBluetooth|OBEX|Bluetooth|k)",
+     "internal functions of IOBluetooth (MoreFiles, notification and "
+     "device manager code); the public names start with IOBluetooth, OBEX "
+     "or Bluetooth"),
+    (("IOBluetooth",), "c", r"^BluetoothHCI[A-Z]|^IOBluetooth(Preference|CSRLib|NotificationLib)",
+     "private HCI, preference, CSR chip and notification layers of IOBluetooth"),
+    (("IOBluetooth",), "class",
+     r"^(?!IOBluetooth|OBEX)|^IOBluetooth(Concrete|NS\w*UserNotification$|\w*CSupportObject$)",
+     "private classes of IOBluetooth; the public classes start with "
+     "IOBluetooth or OBEX"),
+    (("IOKit",), "c",
+     r"^k?KXKext|^(kload|kld|dgraph|patharray|kextmanager|fat_iterator|macho|loader|BCD|"
+     r"io_pm|io_hideventsystem|iohideventsystem)_|^(PATH|VERS)_|^G_prelink|^macho|"
+     r"^load_(dgraph|module|modules|with_arglist)$|"
+     r"^set_(error_log_function|log_function|log_level|module_dependencies|"
+     r"user_approve_function|user_input_function)$",
+     "private kernel extension manager, kext loader and linker, and MIG "
+     "interfaces of IOKit"),
+    (("OpenGL",), "c",
+     r"^(PP|Sh|GLC|GLG_)[A-Z]|^(glvm|glg|gls|glp|glc)[A-Z]|^(rtc_|vReg|yy)|"
+     r"^(bezierPatch|genericTess)|^glu\w+(CTX|CFM)$",
+     "internal shader compilers, code generators and GLU glue of OpenGL"),
+    (("QuartzCore",), "c", r"^CA(Render|ImageQueue|ImageProvider|View)[A-Z]|^(LK|QSI)[A-Z]",
+     "internal render tree and image queue layers of Core Animation"),
+    (("QuartzCore",), "class", r"^CI(?!(Color|Context|Filter|FilterGenerator|FilterShape|Image|"
+     r"ImageAccumulator|Kernel|PlugIn|Sampler|Vector)$)[A-Z]|^(LK|QSI|CAJS)[A-Z_]",
+     "filter implementation classes of Core Image and internal Core "
+     "Animation classes; programs make filters with CIFilter"),
+    (("QTKit",), "c", r"^QTHostTime|^NS(Data|Object)DataHandler|^MP3ImporterPatch_",
+     "internal host time queue and data handler components of QTKit"),
+    (("WebKit",), "c", r"^wk[A-Z]|^(kjs|KJS)",
+     "internal WebCore and JavaScriptCore functions"),
+    (("WebKit",), "class", r"^WebCore|^DOMSVG",
+     "internal WebCore bridge classes and the SVG DOM classes, which are not public"),
+    (("Message",), "c", r"^(?!NS(ASCII|MIME)MailFormat$|NS(SMTP|Sendmail)DeliveryProtocol$)",
+     "internal names of Mail; the public interface is NSMailDelivery.h"),
+    (("Message",), "class", r"^(?!NSMailDelivery$)",
+     "internal classes of Mail; the public interface is NSMailDelivery"),
+    (("Quartz",), "class",
+     r"^GF|^QC(?!View$|Renderer$|PatchController$|Composition|PlugIn)",
+     "internal graph and patch classes of Quartz Composer"),
+    (("Quartz",), "c", r"^GF|^QC(Quaternion|Matrix|Vector|Utils|Visualizer\w*)_|^QCMD5",
+     "internal graph and math functions of Quartz Composer"),
+    (("XgridFoundation",), "c", r"^XGMessage",
+     "names of the private Xgrid wire protocol"),
+    (("QuickTime",), "c", r"^Media(ST|CC)[A-Z]|^SH[A-Z][a-z]|^Quack[A-Z]",
+     "internal sample table, chunk cache, stream handler and text edit "
+     "layers of QuickTime"),
     (("Accelerate", "vecLib"), "c", ALIAS,
      "other spellings (DGESV, DGESV_, dgesv, vvsqrtf_) of a declared "
      "BLAS, LAPACK or vForce name, for Fortran callers"),
