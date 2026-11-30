@@ -765,6 +765,22 @@ SSLGetBufferedReadSize		(SSLContextRef context,
 OSStatus 
 SSLClose					(SSLContextRef		context);
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the functions that
+ * the SecureTransport.h of Mac OS X 10.5 declares and that are not above
+ * were added.
+ * They are visible when MAC_OS_X_VERSION_MAX_ALLOWED is 1050 or more.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+OSStatus SSLCopyTrustedRoots(SSLContextRef context, CFArrayRef *trustedRoots);
+OSStatus SSLCopyPeerCertificates(SSLContextRef context, CFArrayRef *certs);
+OSStatus SSLSetCertificateAuthorities(SSLContextRef context,
+	CFTypeRef certificateOrArray, Boolean replaceExisting);
+OSStatus SSLCopyCertificateAuthorities(SSLContextRef context, CFArrayRef *certificates);
+OSStatus SSLCopyDistinguishedNames(SSLContextRef context, CFArrayRef *names);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

@@ -242,6 +242,21 @@ Patches in `headers/patches/frameworks/` change these framework headers:
   versions add (for example `SecCertificateCopyPublicKey`,
   `SecTrustSetPolicies` and `SecCopyErrorMessageString`), when
   `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more.
+- `SecureTransport.h` gets the SSL functions of 10.5
+  (`SSLCopyPeerCertificates`, `SSLCopyTrustedRoots`,
+  `SSLSetCertificateAuthorities`, `SSLCopyCertificateAuthorities` and
+  `SSLCopyDistinguishedNames`), `oidsalg.h`, `oidscert.h` and
+  `oidsattr.h` get the object identifiers of 10.5, and
+  `certExtensionTemplates.h` gets the templates of the qualified
+  certificate statements, when `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050
+  or more.
+- `Security.h` includes the headers of 10.5 that we wrote
+  (`headers/own-frameworks`): `SecTrustSettings.h`, `CMSDecoder.h`,
+  `CMSEncoder.h` and `SecureDownload.h`. Their declarations are for
+  `MAC_OS_X_VERSION_MAX_ALLOWED` 1050 or more. The code signing
+  (`SecCode`, `SecStaticCode`, `SecRequirement`) and `SecItem` names
+  that 10.5 exports are not declared: their headers are public only
+  from 10.6.
 
 The patch `CFNetwork-additions.patch` adds names of Mac OS X 10.5 to
 the CFNetwork headers of CFNetwork-129 (10.4): `CFNetServiceGetPortNumber`,
@@ -435,7 +450,9 @@ The OpenLDAP recipe does not run configure. It makes `lber_types.h` and
 gives on Mac OS X: the version of `build/version.var`, POSIX threads,
 and no LDAPv2 referrals or Kerberos IV bind (the defaults). As the
 Makefile of the project does, it also copies `ldap.h` and `lber.h` into
-the LDAP framework. In C, include `<stddef.h>` before `ldap_utf8.h`,
+the LDAP framework. It also copies `ldap_schema.h` and `ldap_utf8.h`
+into the framework, because the LDAP framework of 10.5 exports their
+functions. In C, include `<stddef.h>` before `ldap_utf8.h`,
 because it uses `wchar_t` and does not include a header for it.
 
 The Kerberos recipe does what the build phases of the KerberosFramework
@@ -449,7 +466,13 @@ puts the codes of the error tables before `krb5.hin`, `profile.hin` and
 The framework copies name the framework in their includes
 (`<Kerberos/krb5.h>`), as the `MakeFrameworkHeader` step does. The 19
 framework headers are the public headers of the Xcode project; the
-recipe writes them into `frameworks/Kerberos.framework/Headers`.
+recipe writes them into `frameworks/Kerberos.framework/Headers`. Then
+it applies the patches of `headers/patches/kerberos` to them. The
+patches add the names of Kerberos for Macintosh 6.0 (Mac OS X 10.5) to
+`krb5.h` (the extended error messages, the allocated initial
+credentials options, `krb5_cc_new_unique` and the credentials cache
+cursor), `gssapi.h` and `gssapi_krb5.h`, in blocks
+`#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`.
 
 CI runs the script after it builds the sysroots and compares the result
 with `include/`.
@@ -1295,9 +1318,14 @@ that exports it.
 | Automator (10.4 and later) | `Automator.h`, `AM*.h`, `AutomatorErrors.h` | `AMAction`, `AMBundleAction`, `AMAppleScriptAction`, and from 10.5 `AMShellScriptAction`, `AMWorkflow`, `AMWorkflowController` and `AMWorkflowView`. |
 | OSAKit (10.4 and later) | `OSAKit.h`, `OSA*.h` | `OSALanguage`, `OSAScript`, `OSAScriptController` and `OSAScriptView`. |
 | AppleScriptKit (10.2 and later) | `AppleScriptKit.h`, `ASKPluginObject.h` | `ASKInitialize` and `ASKPluginObject` (10.3). |
+| SecurityFoundation (10.3 and later) | `SFAuthorization.h` | `SFAuthorization`, with the `obtainWithRight...` methods of 10.5. |
+| SecurityInterface (10.3 and later) | `SFAuthorizationView.h`, `SFCertificatePanel.h`, `SFCertificateTrustPanel.h`, `SFCertificateView.h`, `SFChooseIdentityPanel.h`, `SFKeychainSavePanel.h`, `SFKeychainSettingsPanel.h`, `SFAuthorizationPluginView.h` | The authorization lock view, the certificate panels and view, the identity chooser, the keychain save and settings panels, and the authorization plug-in view of 10.5. Include each header. |
 
 The headers of IOBluetooth and DiscRecording do not declare the instance
 variables of their classes. Do not subclass these classes.
+The instance sizes of the SecurityInterface classes are not known. Each
+class holds an array `_retro_<class>_reserved` of 16 pointers. Do not
+make subclasses of them with instance variables.
 
 `headers/patches/frameworks` adds the functions of 10.5 to the Darwin
 headers of PCSC (`winscard.h`) and DiskArbitration (`DADisk.h`).

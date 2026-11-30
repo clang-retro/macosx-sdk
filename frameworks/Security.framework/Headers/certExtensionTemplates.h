@@ -198,6 +198,20 @@ typedef struct {
 extern const SecAsn1Template kSecAsn1AccessDescriptionTemplate[];
 extern const SecAsn1Template kSecAsn1AuthorityInfoAccessTemplate[];
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the templates of
+ * the qualified certificate statements (RFC 3739) that the
+ * certExtensionTemplates.h of Mac OS X 10.5 declares were added. The
+ * structures that they encode are not declared here.
+ * They are visible when MAC_OS_X_VERSION_MAX_ALLOWED is 1050 or more.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const SecAsn1Template kSecAsn1SemanticsInformationTemplate[];
+extern const SecAsn1Template kSecAsn1QC_StatementTemplate[];
+extern const SecAsn1Template kSecAsn1QC_StatementsTemplate[];
+#endif
+
 #ifdef	__cplusplus
 }
 #endif

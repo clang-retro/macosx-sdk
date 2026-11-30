@@ -1,0 +1,84 @@
+--- a/Kerberos.framework/Headers/krb5.h
++++ b/Kerberos.framework/Headers/krb5.h
+@@ -2913,6 +2913,81 @@
+ krb5_prompt_type* KRB5_CALLCONV krb5_get_prompt_types
+ 	(krb5_context context);
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the functions
++ * of Kerberos for Macintosh 6.0 (Mac OS X 10.5) that krb5.h declares and
++ * that are not above were added. They are visible when
++ * MAC_OS_X_VERSION_MAX_ALLOWED is 1050 or more.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++#include <stdarg.h>
++
++/* Extended error messages. */
++const char * KRB5_CALLCONV krb5_get_error_message
++	(krb5_context, krb5_error_code);
++void KRB5_CALLCONV krb5_free_error_message
++	(krb5_context, const char *);
++void KRB5_CALLCONV_C krb5_set_error_message
++	(krb5_context, krb5_error_code, const char *, ...)
++	__attribute__((__format__(__printf__, 3, 4)));
++void KRB5_CALLCONV krb5_vset_error_message
++	(krb5_context, krb5_error_code, const char *, va_list)
++	__attribute__((__format__(__printf__, 3, 0)));
++void KRB5_CALLCONV krb5_clear_error_message
++	(krb5_context);
++
++krb5_error_code KRB5_CALLCONV krb5_copy_context
++	(krb5_context, krb5_context *);
++
++/* Allocated initial credentials options and preauthentication data. */
++typedef struct _krb5_gic_opt_pa_data {
++    char *attr;
++    char *value;
++} krb5_gic_opt_pa_data;
++
++krb5_error_code KRB5_CALLCONV krb5_get_init_creds_opt_alloc
++	(krb5_context context, krb5_get_init_creds_opt **opt);
++void KRB5_CALLCONV krb5_get_init_creds_opt_free
++	(krb5_context context, krb5_get_init_creds_opt *opt);
++krb5_error_code KRB5_CALLCONV krb5_get_init_creds_opt_set_pa
++	(krb5_context context, krb5_get_init_creds_opt *opt,
++	 const char *attr, const char *value);
++krb5_error_code KRB5_CALLCONV krb5_get_init_creds_opt_get_pa
++	(krb5_context context, krb5_get_init_creds_opt *opt,
++	 int *num_preauth_data, krb5_gic_opt_pa_data **preauth_data);
++void KRB5_CALLCONV krb5_get_init_creds_opt_free_pa
++	(krb5_context context, int num_preauth_data,
++	 krb5_gic_opt_pa_data *preauth_data);
++krb5_error_code KRB5_CALLCONV krb5_get_init_creds_opt_set_change_password_prompt
++	(krb5_get_init_creds_opt *opt, int prompt);
++
++/* Credentials caches. */
++krb5_error_code KRB5_CALLCONV krb5_cc_new_unique
++	(krb5_context context, const char *type, const char *hint,
++	 krb5_ccache *id);
++krb5_error_code KRB5_CALLCONV krb5_cc_get_flags
++	(krb5_context context, krb5_ccache cache, krb5_flags *flags);
++
++/* A cursor over all credentials caches. */
++typedef struct _krb5_cccol_cursor *krb5_cccol_cursor;
++
++krb5_error_code KRB5_CALLCONV krb5_cccol_cursor_new
++	(krb5_context context, krb5_cccol_cursor *cursor);
++krb5_error_code KRB5_CALLCONV krb5_cccol_cursor_next
++	(krb5_context context, krb5_cccol_cursor cursor, krb5_ccache *ccache);
++krb5_error_code KRB5_CALLCONV krb5_cccol_cursor_free
++	(krb5_context context, krb5_cccol_cursor *cursor);
++
++/* Realms and tickets. */
++krb5_error_code KRB5_CALLCONV krb5_get_fallback_host_realm
++	(krb5_context, krb5_data *, char ***);
++krb5_boolean KRB5_CALLCONV krb5_is_referral_realm
++	(const krb5_data *);
++krb5_error_code KRB5_CALLCONV krb5_server_decrypt_ticket_keytab
++	(krb5_context context, const krb5_keytab kt, krb5_ticket *ticket);
++#endif
++
+ #if TARGET_OS_MAC
+ #    pragma options align=reset
+ #endif

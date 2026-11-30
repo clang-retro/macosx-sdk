@@ -121,6 +121,9 @@ FLAGS = {
     "Tcl": ["-DMAC_OSX_TCL", "-IFW/Tcl.framework/Headers"],
     "Tk": ["-DMAC_OSX_TCL", "-DMAC_OSX_TK", "-IFW/Tcl.framework/Headers",
            "-IFW/Tk.framework/Headers"],
+    # The deprecated calls of krb5.h and KerberosLogin.h are public, but
+    # the headers show them only when the program asks for them.
+    "Kerberos": ["-DKRB5_DEPRECATED=1", "-DKERBEROSLOGIN_DEPRECATED"],
 }
 
 # Extra compiler flags for a framework on one architecture. The vector
@@ -135,12 +138,13 @@ UMBRELLAS = {
     "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h"],
     "GLUT": ["glut.h", "tube.h", "glsmap.h"],
     "AGL": ["agl.h", "aglRenderers.h"],
-    "Kerberos": ["Kerberos.h", "gssapi.h", "gssapi_krb5.h", "krb.h", "KClient.h"],
+    "Kerberos": ["Kerberos.h", "CredentialsCache2.h", "gssapi.h", "gssapi_krb5.h", "krb.h",
+                 "KClient.h"],
     "Python": ["Python.h"],
     "Tcl": ["tcl.h"],
     "Tk": ["tk.h", "tkIntXlibDecls.h", "tkMacOSX.h"],
     "OpenAL": ["al.h", "alc.h", "alut.h"],
-    "LDAP": ["ldap.h", "lber.h"],
+    "LDAP": ["ldap.h", "lber.h", "ldap_schema.h", "ldap_utf8.h"],
     "PCSC": ["winscard.h", "wintypes.h", "musclecard.h"],
     "IOKit": ["IOKitLib.h", "IOCFPlugIn.h", "IOCFBundle.h", "IOCFURLAccess.h",
               "IODataQueueClient.h", "hid/IOHIDLib.h", "usb/IOUSBLib.h",
@@ -159,6 +163,11 @@ UMBRELLAS = {
                  "SecCmsEncoder.h", "SecCmsEncryptedData.h", "SecCmsEnvelopedData.h",
                  "SecCmsMessage.h", "SecCmsRecipientInfo.h", "SecCmsSignedData.h",
                  "SecCmsSignerInfo.h", "SecSMIME.h"],
+    "SecurityFoundation": ["SFAuthorization.h"],
+    "SecurityInterface": ["SFAuthorizationView.h", "SFCertificatePanel.h",
+                          "SFCertificateTrustPanel.h", "SFCertificateView.h",
+                          "SFChooseIdentityPanel.h", "SFKeychainSavePanel.h",
+                          "SFKeychainSettingsPanel.h", "SFAuthorizationPluginView.h"],
     "JavaVM": ["jni.h"],
     "WebKit": ["WebKit.h", "CarbonUtils.h", "HIWebView.h"],
     "AddressBook": ["AddressBook.h", "AddressBookUI.h"],
@@ -1041,6 +1050,131 @@ PRIVATE = [
      r"unserialize)|subdoc_(serialize|unserialize)|swap32|underbar_check)$",
      "internal functions of libxar (the headers of xar/lib, which are not installed) and the "
      "version variables that Xcode makes"),
+    (("Kerberos",), "c",
+     r"^(decomp_ticket|is_coll_proof_cksum|is_keyed_cksum|valid_cksumtype|valid_enctype|"
+     r"krb5_auth_con_(getivector|getpermetypes|set_req_cksumtype|set_safe_cksumtype|"
+     r"setivector|setpermetypes)|krb5_cc_register|krb5_(de|en)crypt_data|krb5_decode_kdc_rep|"
+     r"krb5_free_(ap_rep|authenticator_contents|config_files|cred|cred_enc_part|"
+     r"enc_kdc_rep_part|kdc_rep|ktypes|last_req|pwd_data|pwd_sequences|tickets|tkt_authent)|"
+     r"krb5_gen_replay_name|krb5_generate_(seq_number|subkey)|"
+     r"krb5_get_cred_(from_kdc|from_kdc_renew|from_kdc_validate|via_tkt)|"
+     r"krb5_get_default_(config_files|in_tkt_ktypes)|krb5_get_notification_message|"
+     r"krb5_get_realm_domain|krb5_get_tgs_ktypes|krb5_kdc_rep_decrypt_proc|krb5_make_fulladdr|"
+     r"krb5_net_read|krb5_random_confounder|krb5_rd_req_decoded|krb5_send_tgs|"
+     r"krb5_set_config_files|krb5_set_debugging_time|krb5_set_default_(in_tkt|tgs)_ktypes|"
+     r"krb5_set_time_offsets|krb5_use_natural_time)$",
+     "names that krb5.h and krb.h declare only when KRB5_PRIVATE or KRB_PRIVATE is set "
+     "(the build of Kerberos sets them; programs do not)"),
+    (("Kerberos",), "c",
+     r"^(krb5int_|gssint_|spnego_gss_|generic_gss_|gss_krb5int_|apple_gss_|kg_|asn1|"
+     r"encode_krb5_|decode_krb5_|ccapi_|cci_|kipc_|KLIPC|com_err_thread_|krb5_stdcc|"
+     r"krb5_ser_|krb5_rc_|krb5_ktfile|krb5_os_(?!localaddr$)|mit_|pki[A-Z]|pkinit_|shs[A-Z]|"
+     r"krb5_MD[45](Init|Update|Final)$|krb5_(dk|arcfour|old|raw)_|profile_(add_node|close_file|create|dereference|find|"
+     r"flush_file|free_file|free_node|get_node|get_value$|is_node|lock_global|make_|node_|"
+     r"open_file|parse_file|remove_node|rename_node|ser_|set_relation|unlock_global|"
+     r"update_file|verify_node|write_tree))|^krb5_gss_(?!register_acceptor_identity$|oid_array$)",
+     "internal layers of Kerberos for Macintosh: the krb5int, GSS-API mechanism (krb5_gss, "
+     "kg, gssint, SPNEGO), ASN.1 encoder, CCAPI server and IPC, replay cache, keytab file, "
+     "serializer, crypto, PKINIT and profile parser layers (k5-int.h and the other "
+     "headers of the build)"),
+    (("Kerberos",), "c",
+     r"^krb5_\w+_ops$|^krb5_(max_dgram_size|max_skdc_timeout|skdc_timeout_1|skdc_timeout_shift|"
+     r"overridekeyname|secure_config_files|default_pwd_prompt[12]|enctypes_(list|length)|"
+     r"cksumtypes_(list|length)|derive_key|derive_random|nfold|hmac|encrypt_helper|"
+     r"auth_to_rep|create_secure_file|sync_disk_file|unlock_file|do_preauth|do_preauth_tryagain|"
+     r"obtain_padata|process_padata|preauth_\w+|init_preauth_context|free_preauth_context|"
+     r"clear_preauth_context_use_counts|find_serializer|register_serializer|size_opaque|"
+     r"externalize_(data|opaque)|internalize_opaque|free_(enc_)?sam_\w+|"
+     r"free_predicted_sam_response_contents|free_krbhst|free_pa_enc_ts|free_priv|"
+     r"free_priv_enc_part|free_safe|get_init_creds|libdefault_boolean|locate_kdc|sendto_kdc|"
+     r"try_realm_txt_rr|validate_times|tgtname|cc_retrieve_cred_default|change_set_password|"
+     r"chpw_result_code_string)$",
+     "internal functions, operation tables and variables of the krb5 library (k5-int.h)"),
+    (("Kerberos",), "c",
+     r"^(KP[A-Z]\w*|FSp_\w+|kDefault\w+|kKL\w+|kNoDefaultRealm|kEmptyStringArray|"
+     r"gAddressChangeTime|gAddresses|gCCVersion|gCntrlBlock|gUnusedContext|stdccCredsMatch|"
+     r"copy_cc_cred_union_to_krb5_creds|copy_krb5_creds_to_cc_cred_union|cred_union_release|"
+     r"os_get_default_config_files|des_(FP|IP|SP)_table|des_(3cbc_encrypt|3ecb_encrypt|crypt|"
+     r"fcrypt|debug|generate_random_block|set_key|set_random_generator_seed|"
+     r"set_sequence_number)|make_key_sched|dest_all_tkts|krb_(delete_cred|get_nth_cred|"
+     r"get_num_cred)|des_read_pw_string|krb524_convert_creds_kdc|krb524_init_ets)$",
+     "internals of Kerberos for Macintosh that the headers of the 10.4 SDK do not declare: "
+     "the KerberosPreferences layer, the FSSpec calls, the KerberosLogin defaults, the "
+     "CCAPI glue and the DES and Kerberos 4 internals, and three old names that the headers "
+     "only use in macros (krb524_init_ets, krb524_convert_creds_kdc, read_pw_string)"),
+    (("PCSC",), "c",
+     r"^(SYS_|DYN_|DebugLog|TP[A-Z]|tp[_a-z]|msc[A-Z]|MSG[A-Z])|"
+     r"^(LTPBundleFindValueWithKey|MSCReEstablishConnection|PCSCVersionNumber|"
+     r"PCSCVersionString|SCardUnload|atrToString|debug_msg|debug_xxd|pcscToMSC|"
+     r"stringToBytes)$",
+     "internals of the PC/SC daemon and of the MUSCLE card layer: the system, dynamic "
+     "library, debug log, token bundle and token parser layers (sys_generic.h, "
+     "dyn_generic.h, debuglog.h, tokenfactory.h) and the version symbols of the build"),
+    (("Security",), "c",
+     r"^(AuthorizationBindPrivilegedPort|MDS_(InstallFile|RemoveSubservice)|"
+     r"SSLGet(Certificate|EncryptionCertificate|PeerSecTrust|ResumableSessionInfo)|"
+     r"SSLInternal(ClientRandom|MasterSecret|ServerRandom|_PRF)|"
+     r"SecAccessCreateWithTrustedApplications|SecCertifcateBundleExport|"
+     r"SecCertificate(BundleImport|CopyFieldValues|CopyFirstFieldValue|FindByEmail|"
+     r"FindByIssuerAndSN|FindBySubjectKeyID|FindRequest|GetCommonName|GetEmailAddress|"
+     r"InferLabel|ReleaseFieldValues|ReleaseFirstFieldValue|Request\w+)|"
+     r"SecDigestGetData|SecGenericPasswordCreate|SecPasswordAction|SecInferLabelFromX509Name|"
+     r"SecIdentity(AddPreferenceItem|Compare|CopyFromPreferenceItem|FindPreferenceItem|"
+     r"SearchCreateWithPolicy|UpdatePreferenceItem)|"
+     r"SecKey(Create|GetAlgorithmID|GetStrengthInBits|ImportPair)|"
+     r"SecKeychain(AddDBToKeychainList|AddIToolsPassword|ChangePassword|CopyBlob|CopyLogin|"
+     r"CopySignature|CreateNew|DBIsInKeychainList|ErrFromOSStatus|IsValid|"
+     r"ListCopyKeychainAtIndex|ListGetCount|ListRemoveKeychain|Login|Logout|"
+     r"MakeFromFullPath|OpenWithGuid|RecodeKeychain|RemoveDBFromKeychainList|"
+     r"RemoveFromSearchList|ResetLogin|SearchCreateForCertificateByEmail|"
+     r"SearchCreateForCertificateByIssuerAndSN|SearchCreateForCertificateBySubjectKeyID|"
+     r"SearchCreateFromAttributesExtended)|"
+     r"SecKeychainItem(Add|AddNoUI|CopyAttributesAndEncryptedData|CopyFromPersistentReference|"
+     r"CopyFromRecordIdentifier|CopyRecordIdentifier|CreateFromEncryptedContent|CreateNew|"
+     r"CreatePersistentReference|FindFirst|GetAttribute|GetData|ModifyEncryptedData|"
+     r"SetAttribute|SetData|Update)|SecManifest\w+|SecPolicyCopy(All)?|"
+     r"SecTrustedApplication(IsUpdateCandidate|MakeEquivalent|RemoveEquivalence|"
+     r"UseAlternateSystem|ValidateWithPath)|"
+     r"Session(GetDistinguishedUser|SetDistinguishedUser|SetUserPreferences)|"
+     r"checkpw|checkpw_internal|cssmErrorString)$",
+     "private interfaces of the Security framework of 10.4: the *Priv.h headers of "
+     "libsecurity_keychain, libsecurity_ssl, libsecurity_authorization and "
+     "libsecurity_mds, the certificate request, certificate bundle, password, "
+     "manifest and checkpw interfaces"),
+    (("Security",), "c",
+     r"^(SecCode|SecStaticCode|SecRequirement|SecHost|kSecCode|kSecCFError|kSecGuestAttribute)"
+     r"|^(SecGetRootCode|SecItem(Add|CopyDisplayNames|CopyMatching|Delete|Update))$",
+     "the code signing (libsecurity_codesigning) and SecItem interfaces: Mac OS X 10.5 "
+     "exports them, but their headers are public only from 10.6"),
+    (("Security",), "c",
+     r"^(CMS(De|En)coder(GetCmsMessage|SetDecoder|GetDecoder|SetEncoder|GetEncoder)|"
+     r"SecTrustSettings(EvaluateCert|CopyQualifiedCerts|CopyUnrestrictedRoots|"
+     r"SetTrustSettingsExternal)|SecKeychainItem(CopyAllExtendedAttributes|"
+     r"CopyExtendedAttribute|SetExtendedAttribute)|"
+     r"SecKeychain(SetBatchMode|SetServerMode|CreateWithBlob)|SecPasswordSetInitialAccess|"
+     r"SecTrustSetUserTrustLegacy|SecTrustedApplication(CopyExternalRepresentation|"
+     r"CreateWithExternalRepresentation|CopyRequirement|CreateFromRequirement|"
+     r"CreateApplicationGroup)|SecIdentitySearchCreateWithAttributes|"
+     r"SecCertificate(IsSelfSigned|CopySubjectComponent)|SSL(Get|Set)AllowAnonymousCiphers|"
+     r"SSLGetCipherSizes|SSLInternalSetMasterSecretFunction|SSLInternalSetSessionTicket|"
+     r"SSLSetSessionCacheTimeout)$",
+     "private interfaces of the Security framework of 10.5 (CMSPrivate.h, "
+     "SecTrustSettingsPriv.h, SecKeychainItemExtendedAttributes.h and the other "
+     "*Priv.h headers)"),
+    (("SecurityFoundation",), "c", r".",
+     "internals of SecurityFoundation: the FileVault (SecFileVault), certificate "
+     "authority and certificate assistant layers. The public interface is "
+     "SFAuthorization.h, which has no C names"),
+    (("SecurityFoundation",), "class", r"^(?!SFAuthorization$)",
+     "classes of the certificate assistant and of the sync manager; the public "
+     "class is SFAuthorization"),
+    (("SecurityInterface",), "class",
+     r"^(?!SF(AuthorizationView|AuthorizationPluginView|CertificatePanel|"
+     r"CertificateTrustPanel|CertificateView|ChooseIdentityPanel|KeychainSavePanel|"
+     r"KeychainSettingsPanel)$)",
+     "classes that hold the parts of the public views and panels (the lock button, "
+     "the password assistant, the certificate data and the token plug-in support); "
+     "the public classes are the eight classes of the headers"),
 ]
 
 

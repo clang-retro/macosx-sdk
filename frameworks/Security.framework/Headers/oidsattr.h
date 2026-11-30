@@ -148,4 +148,20 @@ extern const CSSM_OID
 	CSSMOID_PKCS12_secretBag,
 	CSSMOID_PKCS12_safeContentsBag;
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the
+ * personal data attributes (RFC 3739) that the oidsattr.h of Mac OS X
+ * 10.5 declares were added.
+ * They are visible when MAC_OS_X_VERSION_MAX_ALLOWED is 1050 or more.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const CSSM_OID
+	CSSMOID_PDA_DATE_OF_BIRTH,
+	CSSMOID_PDA_PLACE_OF_BIRTH,
+	CSSMOID_PDA_GENDER,
+	CSSMOID_PDA_COUNTRY_CITIZEN,
+	CSSMOID_PDA_COUNTRY_RESIDENCE;
+#endif
+
 #endif	/* _CDSA_OIDSATTR_H_*/

@@ -1,0 +1,39 @@
+--- a/Security.framework/Headers/oidscert.h
++++ b/Security.framework/Headers/oidscert.h
+@@ -176,6 +176,36 @@
+ #define CE_NCT_SMIME_CA		0x0200
+ #define CE_NCT_ObjSignCA	0x0100
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the object
++ * identifiers that the oidscert.h of Mac OS X 10.5 declares and that are
++ * not above were added.
++ * They are visible when MAC_OS_X_VERSION_MAX_ALLOWED is 1050 or more.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++extern const CSSM_OID
++	CSSMOID_APPLE_EKU_RESOURCE_SIGNING,
++	CSSMOID_APPLE_EKU_SYSTEM_IDENTITY,
++	CSSMOID_APPLE_EXTENSION,
++	CSSMOID_APPLE_EXTENSION_CODE_SIGNING,
++	CSSMOID_APPLE_EXTENSION_APPLE_SIGNING,
++	CSSMOID_APPLE_EXTENSION_ADC_DEV_SIGNING,
++	CSSMOID_APPLE_EXTENSION_ADC_APPLE_SIGNING,
++	CSSMOID_ADC_CERT_POLICY,
++	CSSMOID_EKU_IPSec,
++	CSSMOID_KERBv5_PKINIT_KP_CLIENT_AUTH,
++	CSSMOID_KERBv5_PKINIT_KP_KDC,
++	CSSMOID_BiometricInfo,
++	CSSMOID_QC_Statements,
++	CSSMOID_OID_QCS_SYNTAX_V1,
++	CSSMOID_OID_QCS_SYNTAX_V2,
++	CSSMOID_ETSI_QCS_QC_COMPLIANCE,
++	CSSMOID_ETSI_QCS_QC_LIMIT_VALUE,
++	CSSMOID_ETSI_QCS_QC_RETENTION,
++	CSSMOID_ETSI_QCS_QC_SSCD;
++#endif
++
+ #ifdef __cplusplus
+ }
+ #endif
