@@ -165,6 +165,41 @@ MD_EXPORT const CFStringRef kMDItemIsGeneralMIDISequence AVAILABLE_MAC_OS_X_VERS
 MD_EXPORT const CFStringRef kMDItemRecordingYear AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 /* The attributes of Mac OS X 10.5. */
+
+/* The notification that tells that the attributes of an item changed. */
+MD_EXPORT const CFStringRef kMDItemDidChangeNotification AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+/*
+ * Attribute names that Mac OS X 10.4 exports, but that 10.5 does not.
+ * A program that uses them does not start on 10.5. Use the names above
+ * (for example kMDItemDurationSeconds, kMDItemPixelHeight and
+ * kMDItemAudioBitRate) in new programs.
+ */
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1050
+MD_EXPORT const CFStringRef kMDItemAudioByteRate AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemContentChangeDate AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemContentRating AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemContentTypes AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemDuration AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemExposureTime AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemFSNodeType AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemFSNodeTypeFile AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemFSNodeTypeOther AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemFlash AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemFormat AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemFormats AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemGPSLocation AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemHeight AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemID AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemPDFSecurityMethod AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemRelatedTos AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemResolutionHeight AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemResolutionWidth AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemTotalByteRate AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemVideoByteRate AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+MD_EXPORT const CFStringRef kMDItemWidth AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+#endif
+
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 MD_EXPORT const CFStringRef kMDItemAlternateNames AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 MD_EXPORT const CFStringRef kMDItemAltitude AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;

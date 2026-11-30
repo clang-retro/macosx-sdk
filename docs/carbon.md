@@ -143,7 +143,9 @@ Interface Builder nibs, the Apple Event interaction functions and the
 dock tile and system UI mode functions, HIObject, HIArchive,
 HIView (with the scroll, image, combo box, search field and segmented
 views), HIToolbar, HITheme, the Data Browser, MLTE and HITextView,
-the Text Services Manager (with TSMTE), the keyboard layout functions,
+the Text Services Manager (with TSMTE), the Text Input Sources of 10.5
+(`TextInputSources.h`), the debugging functions (`HIToolboxDebugging.h`),
+the keyboard layout functions,
 TypeSelect and the Translation Manager. NavigationServices has the
 classic Navigation Services functions and the dialog functions of 10.1
 and later (`NavCreateGetFileDialog` and the others). CommonPanels has

@@ -276,6 +276,14 @@ extern const CFStringRef kCFStreamPropertyHTTPAttemptPersistentConnection AVAILA
  */
 extern const CFStringRef kCFStreamPropertyHTTPRequestBytesWrittenCount AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+/*
+ * clang-retro macosx-sdk added this property of Mac OS X 10.5 on 2026-11-30.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const CFStringRef kCFStreamPropertyHTTPFinalRequest AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+
 
 /*********************/
 /* Creation routines */

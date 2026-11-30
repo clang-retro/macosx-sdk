@@ -27,6 +27,7 @@
 #include <HIToolbox/HIObject.h>
 #include <HIToolbox/HITheme.h>
 #include <HIToolbox/HIToolbar.h>
+#include <HIToolbox/HIToolboxDebugging.h>
 #include <HIToolbox/HIView.h>
 #include <HIToolbox/IBCarbonRuntime.h>
 #include <HIToolbox/Keyboards.h>
@@ -40,6 +41,7 @@
 #include <HIToolbox/Scrap.h>
 #include <HIToolbox/TSMTE.h>
 #include <HIToolbox/TextEdit.h>
+#include <HIToolbox/TextInputSources.h>
 #include <HIToolbox/TextServices.h>
 #include <HIToolbox/Translation.h>
 #include <HIToolbox/TypeSelect.h>

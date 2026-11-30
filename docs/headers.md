@@ -133,6 +133,13 @@ A patch in `headers/patches/frameworks/` changes one framework header:
 The original macro shifts a signed value past 32 bits on i386, and
 then C++ does not accept the enum values.
 
+The patch `CFNetwork-additions.patch` adds names of Mac OS X 10.5 to
+the CFNetwork headers of CFNetwork-129 (10.4): `CFNetServiceGetPortNumber`,
+`kCFStreamPropertyHTTPFinalRequest`, `kCFStreamErrorDomainWinSock` and
+`kCFStreamPropertySSLPeerTrust`. It also makes `CFNetwork.h` include
+`CFProxySupport.h`, which we wrote (`headers/own-frameworks`). The 10.5
+names are only for `MAC_OS_X_VERSION_MAX_ALLOWED` 10.5 or later.
+
 The IOKit framework has these changes:
 
 - MIG makes `IOKit/iokitmig_c.h` from `iokitmig.defs` of IOKitUser

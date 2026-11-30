@@ -337,6 +337,10 @@
 - callback: OSStatus TXNFindProcPtr(const TXNMatchTextRecord *matchData, TXNDataType iDataType, TXNMatchOptions iMatchOptions, const void *iSearchTextPtr, TextEncoding encoding, TXNOffset absStartOffset, ByteCount searchTextLength, TXNOffset *oStartMatch, TXNOffset *oEndMatch, Boolean *ofound, UInt32 refCon)
 - callback: CFStringRef TXNActionKeyMapperProcPtr(TXNActionKey actionKey, UInt32 commandID)
 - callback: CFStringRef TXNActionNameMapperProcPtr(CFStringRef actionName, UInt32 commandID, void *inUserData)
+# The first names of the UPP functions of TXNActionNameMapperProcPtr.
+- proto: TXNActionNameMapperUPP NewTXNActionNameMapperWithUserDataUPP(TXNActionNameMapperProcPtr userRoutine)
+- proto: void DisposeTXNActionNameMapperWithUserDataUPP(TXNActionNameMapperUPP userUPP)
+- proto: CFStringRef InvokeTXNActionNameMapperWithUserDataUPP(CFStringRef actionName, UInt32 commandID, void *inUserData, TXNActionNameMapperUPP userUPP)
 - callback: void TXNContextualMenuSetupProcPtr(MenuRef iContextualMenu, TXNObject object, void *inUserData)
 - callback: void TXNScrollInfoProcPtr(SInt32 iValue, SInt32 iMaximumValue, TXNScrollBarOrientation iScrollBarOrientation, SInt32 iRefCon)
 - proto: OSStatus TXNNewObject(const FSSpec *iFileSpec, WindowRef iWindow, const Rect *iFrame, TXNFrameOptions iFrameOptions, TXNFrameType iFrameType, TXNFileType iFileType, TXNPermanentTextEncodingType iPermanentEncoding, TXNObject *oTXNObject, TXNFrameID *oTXNFrameID, TXNObjectRefcon iRefCon)

@@ -25,6 +25,7 @@
 #include <HIToolbox/Dialogs.h>
 #include <HIToolbox/Drag.h>
 #include <HIToolbox/Events.h>
+#include <HIToolbox/HIGeometry.h>
 #include <HIToolbox/HIToolbar.h>
 #include <HIToolbox/Menus.h>
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
@@ -42,6 +43,7 @@ extern "C" {
 typedef struct WindowDefSpec WindowDefSpec;
 typedef struct TransitionWindowOptions TransitionWindowOptions;
 typedef struct GetGrowImageRegionRec GetGrowImageRegionRec;
+typedef struct HIContentBorderMetrics HIContentBorderMetrics;
 typedef struct WStateData WStateData;
 
 typedef SInt16 WindowPartCode;
@@ -270,6 +272,83 @@ extern OSStatus HIWindowSetProxyFSRef(WindowRef window, const FSRef *inRef) AVAI
 
 extern Boolean HIWindowIsDocumentModalTarget(WindowRef inWindow, WindowRef *outOwner) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+typedef UInt32 HIWindowBackingLocation;
+
+enum {
+    kHIWindowBackingLocationDefault = 0,
+    kHIWindowBackingLocationVideoMemory = 1,
+    kHIWindowBackingLocationMainMemory = 2,
+};
+
+typedef UInt32 HIWindowSharingType;
+
+enum {
+    kHIWindowSharingNone = 1,
+    kHIWindowSharingReadOnly = 2,
+    kHIWindowSharingReadWrite = 3,
+};
+
+#pragma options align=power
+struct HIContentBorderMetrics {
+    float top;
+    float left;
+    float bottom;
+    float right;
+};
+#pragma options align=reset
+
+extern OSStatus HIWindowCreate(WindowClass inClass, const int *inAttributes, const WindowDefSpec *inDefSpec, HICoordinateSpace inSpace, const HIRect *inBounds, WindowRef *outWindow) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowChangeAttributes(WindowRef inWindow, const int *inAttrToSet, const int *inAttrToClear) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern Boolean HIWindowTestAttribute(WindowRef inWindow, int inAttr) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern Boolean HIWindowIsAttributeAvailable(WindowClass inClass, int inAttr) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+typedef UInt16 WindowRegionCode;
+
+extern OSStatus HIWindowGetBounds(WindowRef inWindow, WindowRegionCode inRegion, HICoordinateSpace inSpace, HIRect *outBounds) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowSetBounds(WindowRef inWindow, WindowRegionCode inRegion, HICoordinateSpace inSpace, const HIRect *inBounds) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowCopyShape(WindowRef inWindow, WindowRegionCode inRegion, HICoordinateSpace inSpace, HIShapeRef *outShape) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowGetAvailablePositioningBounds(CGDirectDisplayID inDisplay, HICoordinateSpace inSpace, HIRect *outAvailableRect) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowCopyAvailablePositioningShape(CGDirectDisplayID inDisplay, HICoordinateSpace inSpace, HIShapeRef *outShape) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowGetGreatestAreaDisplay(WindowRef inWindow, WindowRegionCode inRegion, HICoordinateSpace inSpace, CGDirectDisplayID *outGreatestDisplay, HIRect *outGreatestDisplayRect) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowGetIdealUserState(WindowRef inWindow, HICoordinateSpace inSpace, HIRect *outUserState) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowSetIdealUserState(WindowRef inWindow, HICoordinateSpace inSpace, const HIRect *inUserState) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern Boolean HIWindowIsInStandardState(WindowRef inWindow, const HISize *inIdealSize, HICoordinateSpace inSpace, HIRect *outIdealStandardState) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowFindAtLocation(const HIPoint *inLocation, HICoordinateSpace inSpace, WindowRef inStartWindow, OptionBits inOptions, WindowRef *outWindow, WindowPartCode *outWindowPart, HIPoint *outWindowLocation) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowTrackProxyDrag(WindowRef inWindow, EventRef inEvent, DragRef inDrag) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowGetBackingLocation(WindowRef inWindow, HIWindowBackingLocation *outLocation) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowSetBackingLocation(WindowRef inWindow, HIWindowBackingLocation inLocation) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowGetSharingType(WindowRef inWindow, HIWindowSharingType *outType) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowSetSharingType(WindowRef inWindow, HIWindowSharingType inType) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern CGWindowID HIWindowGetCGWindowID(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern WindowRef HIWindowFromCGWindowID(CGWindowID inWindowID) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowGetContentBorderThickness(WindowRef inWindow, HIContentBorderMetrics *outBorderThickness) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowSetContentBorderThickness(WindowRef inWindow, const HIContentBorderMetrics *inBorderThickness) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern Boolean HIWindowShowsFocus(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIWindowCopyDrawers(WindowRef inWindow, CFArrayRef *outDrawers) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 extern OSStatus SetWindowKind(WindowRef inWindow, SInt16 inWindowKind) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern ItemCount GetWindowRetainCount(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
@@ -311,8 +390,6 @@ extern OSStatus GetWindowResizeLimits(WindowRef inWindow, HISize *outMinLimits, 
 extern OSStatus SetWindowResizeLimits(WindowRef inWindow, const HISize *inMinLimits, const HISize *inMaxLimits) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 extern OSStatus GetWindowStructureWidths(WindowRef inWindow, Rect *outRect) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-typedef UInt16 WindowRegionCode;
 
 extern OSStatus GetWindowGreatestAreaDevice(WindowRef inWindow, WindowRegionCode inRegion, GDHandle *outGreatestDevice, Rect *outGreatestDeviceRect) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
