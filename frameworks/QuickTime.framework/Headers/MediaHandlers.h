@@ -226,6 +226,18 @@ extern ComponentResult MediaGSetIdleManager(MediaHandler mh, IdleManager im) AVA
 
 extern ComponentResult MediaGGetLatency(MediaHandler mh, TimeRecord *latency) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+extern ComponentResult MediaSetGraphicsMode(MediaHandler mh, long mode, const RGBColor *opColor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MediaGetGraphicsMode(MediaHandler mh, long *mode, RGBColor *opColor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MediaSetTrackApertureModeDimensionsUsingSampleDescription(MediaHandler mh, SampleDescriptionHandle sampleDesc) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern ComponentResult MediaGetApertureModeClipRectForSampleDescriptionIndex(MediaHandler mh, long sampleDescIndex, FixedRect *clipFixedRectOut, OSType apertureMode) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern ComponentResult MediaGetApertureModeMatrixForSampleDescriptionIndex(MediaHandler mh, long sampleDescIndex, MatrixRecord *matrixOut, OSType apertureMode) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern ComponentResult MediaGenerateApertureModeDimensions(MediaHandler mh) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 enum {
     handlerHasSpatial = 1,
     handlerCanClip = 2,

@@ -34,6 +34,7 @@
 #include <CarbonCore/LowMem.h>
 #include <CarbonCore/MacLocales.h>
 #include <CarbonCore/MacMemory.h>
+#include <CarbonCore/MachineExceptions.h>
 #include <CarbonCore/Math64.h>
 #include <CarbonCore/MixedMode.h>
 #include <CarbonCore/Multiprocessing.h>

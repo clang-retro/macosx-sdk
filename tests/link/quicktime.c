@@ -139,7 +139,12 @@ int main(void)
 			QTSampleTableRelease(table);
 		}
 		(void)ImageCodecEndPass(NULL);
+		(void)MediaContainsDisplayOffsets(NULL);
+		(void)MediaSetGraphicsMode(NULL, srcCopy, NULL);
 	}
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+	(void)MediaGenerateApertureModeDimensions(NULL);
 #endif
 	DisposeHandle((Handle)desc);
 	DisposeMovie(movie);

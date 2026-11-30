@@ -136,6 +136,14 @@ CHECK(Zone, 54);
 CHECK(MemoryBlock, 8);
 CHECK(LogicalToPhysicalTable, 72);
 #endif
+#ifdef __MACHINEEXCEPTIONS__
+CHECK(MachineInformationPowerPC, 64);
+CHECK(RegisterInformationPowerPC, 256);
+CHECK(FPUInformationPowerPC, 264);
+CHECK(MachineInformationIntel, 44);
+CHECK(RegisterInformationIntel, 32);
+CHECK(FPUInformationIntel, 104);
+#endif
 #ifdef __MIXEDMODE__
 CHECK(RoutineRecord, 20);
 #endif
@@ -406,6 +414,9 @@ CHECK(NavCBRec, 254);
 CHECK(KCCallbackInfo, 36);
 CHECK(KCAttribute, 12);
 CHECK(KCAttributeList, 8);
+#endif
+#ifdef __NSLCORE__
+CHECK(NSLError, 8);
 #endif
 #ifdef __OPENTRANSPORT__
 CHECK(TRegisterRequest, 28);

@@ -41,6 +41,8 @@ int main(void)
 		if (HIWindowGetBounds(NULL, kWindowStructureRgn, kHICoordSpace72DPIGlobal, &bounds) == noErr)
 			fails++;
 		(void)HIWindowGetCGWindowID(NULL);
+		if (HIThemeBeginFocus(NULL, kHIThemeFocusRingOnly, NULL) == noErr)
+			(void)HIThemeEndFocus(NULL);
 		DebugPrintWindowList();
 		proxies = CFNetworkCopyProxiesForURL(NULL, NULL);
 		if (proxies != NULL)

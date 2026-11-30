@@ -57,6 +57,10 @@ The files that we write can also use these short forms:
 | `include: "CoreFoundation/CFString.h"` | An include that the header needs. |
 | `include: {file: F, else: [LINES]}` | An include of a header that some releases do not have. The header writes the C LINES when the release does not have F. |
 
+An item can also have the key `if: CONDITION`. Then the header writes
+the item between `#if CONDITION` and `#endif`. `MachineExceptions.h`
+uses it for the types of each processor (`TARGET_CPU_PPC`).
+
 ## How the headers are made
 
 `tools/gen-carbon.py` makes the headers into

@@ -139,6 +139,17 @@ Objective-C classes. These rules apply to all patterns:
 | Accelerate, vecLib | alias | C | Other spellings of a declared BLAS, LAPACK or vForce name, for Fortran programs: `DGESV`, `DGESV_` and `dgesv` for `dgesv_`, and `vvsqrtf_` for `vvsqrtf`. A name is an alias when no header declares it, and when it is the same as a declared name in lower case without trailing underscores. |
 | QuickTime | `^(WF\|Warhol\|QTVU\|Dbg)[A-Z]` | C | Private file, alias, visual unit and debug layers of QuickTime. |
 | QuickTime | `_priv$` | C | Private variants of other QuickTime functions. Only QuickTime, because Kerberos has the public `krb5_mk_priv`. |
+| QuickTime | `^Media(...)$`: 145 `Media...` names such as `MediaAddSample`, `MediaGetSample`, `MediaSetDataHandler`, `MediaMoviesTask` | C | Internal media layer of the Movie Toolbox: the calls between a movie, its media and the media handler. `MediaHandlers.h` declares the public `Media...` calls and `Movies.h` declares `MediaDecodeTimeToSampleNum` and the other public ones. |
+| QuickTime | `^QTS(Cond\|Mod\|SM\|Log\|Network\|Timer)[A-Z]`, `^QTList[A-Z]`, `^QTSSourcer` but not the 8 public sourcer calls | C | Internal conductor, stream module, log, network, timer and sourcer layers of QuickTime Streaming, and the internal QTList XML lists. |
+| QuickTime | `New/Dispose/Invoke...UPP` families of internal callbacks (`QTAllocator...`, `QTHash...`, `QTSStreamModule`, `SHSendData` and others), `NewHandleSystemSafe` and 7 other names | C | Callbacks of internal QuickTime layers (allocators, hash tables, data stash, profiles, DRM, stream modules) and internal memory functions. |
+| Carbon | `^DrawTheme\w+WithContext$`, `CreateThemeDrawingContextForPort` and 13 other Appearance names, the `EventLoopObserver`, `ThemeTabTitleDrawWithContext` and 4 `TXN...` UPP families | C | Private Appearance Manager calls with a theme drawing context, and private callbacks of the Carbon event loop and MLTE. |
+| Carbon | `^TSM` input source, dead key and input mode names, `^TIS(CreateCompressed\|GetAppleKeyLayout\|InputMethodDataFileReader\|WriteKeyLayout)`, 13 `kTIS...` keys | C | Private layers of the Text Services Manager and of Text Input Sources. `TextServices.h` and `TextInputSources.h` declare the public names. |
+| Carbon | `TXNBeginPrinting`, `TXNBindObjectToWindowRef` and other `TXN...` names | C | Private printing, binding and callback functions of MLTE. |
+| CoreServices | `CFNetDiagnosticCreateBasic`, `CFNetDiagnosticPing` and other `CFNetDiagnostic...` names | C | Private parts of CFNetDiagnostics (`CFNetDiagnosticsPriv.h`). |
+| CoreServices | `^(New\|Dispose\|Invoke)NSLX\w*UPP$`, `IsNSLNeighborhoodURL`, `NSLMergeNeighborhoods` and 5 other names | C | Private callbacks and neighborhood URL functions of the NSL. `NSLCore.h` declares the public names. |
+| ApplicationServices | `^CGContextGet` but not the 9 public getters, 37 `CGContextSet...` names, other `CGContext...` names, `^kCGContext` but not `kCGContextFilter` | C | Private graphics state, text, filter and window capture calls of CGContext. |
+| ApplicationServices | `^CGFont` but not the 30 public names and the `CGFontCache` and `CGFontIndex` layers, `^kCGFontNameKey` | C | Private font database, font key, name table, glyph bitmap and Unicode map calls of CGFont. |
+| ApplicationServices | `CGImage...` names (`CGImageEPSRep...`, `CGImageJPEGRep...`, `CGImageReadSession...` and others), `^kCGImageCopyFileSet`, `^kCGImageSource` but not the 7 public keys, `kCGImageWillDeallocate` | C | Private EPS, JPEG, read session, color matching and RAW decoder names of CGImage and ImageIO. |
 | Tcl, libtcl8 | `^Tcl[A-Za-z]` | C | Internal functions of Tcl (`tclInt.h`, `tclIntDecls.h`, `tclIntPlatDecls.h`). The public names start with `Tcl_`. |
 | Tcl, libtcl8 | `^Tcl_\w+ObjCmd$` | C | Procedures of the built-in Tcl commands (`tclInt.h`). |
 | Tcl, libtcl8 | `^tclp?[A-Z]`, but not `tclStubsPtr` and `tclPlatStubsPtr` | C | Internal variables of Tcl: object types, stub tables and others. |
@@ -180,10 +191,10 @@ private groups.
 
 | Framework | Missing | Largest groups | Notes |
 | --- | ---: | --- | --- |
-| QuickTime | 1717 | `Media...` 234, `QTSCond...` 67, `QTSSourcer...` 45, `QTList...` 44, other `New/Dispose/Invoke...UPP` | Most `Media...` names are the internal media layer. `QTSSourcer` and `QTList` are possibly public; their prototypes are not known. `QTSCond` is possibly private. |
-| ApplicationServices | 1444 | `CGContext...` 129, `CTFont...` 81, `CGFont...` 79, `kCTFont...` 64, `CGImage...` 53 | The 10.5 CoreText headers are installed for 10.5 only; the CoreText names that are left are not public in 10.5. The `CGContext`, `CGFont` and `CGImage` names that are left are not in the 10.0 to 10.5 documentation and are probably private. |
-| Carbon | 497 | `DrawTheme...WithContext` and other Appearance names 31, `TSM...`, the private `TIS...` names, some UPPs (`EventLoopObserver`, `TXN...`) | Probably private: no published prototype is known. |
-| CoreServices | 475 | `ExceptionHandler` and `NSL...Notify` UPPs, `CFNetDiagnostic...`, private `kCFStream...` properties | `ExceptionHandler` needs a full `MachineExceptions.h`; the rest is probably private. |
+| QuickTime | 1215 | `Media...AudioContext`/`VisualContext` 10, `QTSStatusH...` 16, `QTAudioContext...` 8, many small groups | No published prototypes are known for most of them; some are possibly private. |
+| ApplicationServices | 1166 | `kATSValidationRule...` 10, `kCTFontTable...` 8, `CGPatternGet...` 8, `PMPrinterSet...` 6, many small groups | The CoreText names are public only on 10.5 (declared for 10.5). The rest are probably private or later API. |
+| Carbon | 376 | `MChannel...` 7, `ICASharedMemory...` 4, `SetKeyboardEventKey...` 3, `HITheme...` text functions | `HIThemeGetTextColorForThemeBrush`, `HIThemeSetTextStroke` and `HIThemeGetUIFontType` have no known prototype. |
+| CoreServices | 408 | `kCFStreamProperty...` 4, `OTSet...`/`OTInit...` 8, `CFHTTPConnection...` 4, `kWSAuth...` 3 | Mostly private CFNetwork and Open Transport names. |
 | libSystem | 408 | `xdr__lu_...` 31, private `notify...` 12, `malloc_zones` and other malloc globals 12, `CC_..._Transform` 3 | Probably all private (lookupd internals, `notify_private.h`, malloc debug globals). |
 | Security | 119 | `SecKeychain...` 41, `SecCertificate...` 21 | On 10.4 these are in the `*Priv.h` headers of libsecurity_keychain; the 10.5 public names are declared for 10.5. |
 | IOBluetooth | 181 | `IOBluetooth...` C functions, `OBEXFileTransferServices...` 32, `IOBluetooth...` classes 20 | The `IOBluetooth...` names and classes that are left are probably private. No public C header for `OBEXFileTransferServices...` is known; the Objective-C class is declared. |
@@ -268,11 +279,11 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AppleShareClient.framework | no | 14 | 0 | 0% | 0 | 0% |
 | AppleShareClientCore.framework | no | 44 | 0 | 0% | 0 | 0% |
 | AppleTalk.framework | no | 104 | 0 | 0% | 0 | 0% |
-| ApplicationServices.framework | yes | 7247 | 2825 | 38% | 2978 | 66% |
+| ApplicationServices.framework | yes | 7247 | 2825 | 38% | 3256 | 70% |
 | AudioToolbox.framework | yes | 259 | 195 | 75% | 0 | 75% |
 | AudioUnit.framework | yes | 35 | 30 | 85% | 0 | 85% |
 | Automator.framework | yes | 83 | 3 | 3% | 0 | 3% |
-| Carbon.framework | yes | 3516 | 2642 | 75% | 377 | 84% |
+| Carbon.framework | yes | 3516 | 2642 | 75% | 498 | 87% |
 | Cocoa.framework | yes | 2 | 0 | 0% | 0 | 0% |
 | CoreAudio.framework | yes | 54 | 40 | 74% | 0 | 74% |
 | CoreAudioKit.framework | no | 1 | 0 | 0% | 0 | 0% |
@@ -280,7 +291,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreFoundation.framework | yes | 1046 | 865 | 82% | 0 | 82% |
 | CoreMIDI.framework | yes | 127 | 113 | 88% | 0 | 88% |
 | CoreMIDIServer.framework | yes | 128 | 124 | 96% | 0 | 96% |
-| CoreServices.framework | yes | 3064 | 2074 | 67% | 515 | 81% |
+| CoreServices.framework | yes | 3064 | 2117 | 69% | 539 | 83% |
 | DirectoryService.framework | yes | 95 | 95 | 100% | 0 | 100% |
 | DiscRecording.framework | yes | 867 | 694 | 80% | 0 | 80% |
 | DiscRecordingUI.framework | yes | 28 | 25 | 89% | 0 | 89% |
@@ -312,7 +323,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QTKit.framework | yes | 355 | 169 | 47% | 86 | 62% |
 | Quartz.framework | yes | 353 | 64 | 18% | 254 | 64% |
 | QuartzCore.framework | yes | 531 | 244 | 45% | 173 | 68% |
-| QuickTime.framework | yes | 4457 | 2529 | 56% | 211 | 59% |
+| QuickTime.framework | yes | 4457 | 2535 | 56% | 707 | 67% |
 | ScreenSaver.framework | yes | 31 | 3 | 9% | 0 | 9% |
 | Scripting.framework | no | 2 | 0 | 0% | 0 | 0% |
 | Security.framework | yes | 1073 | 954 | 88% | 0 | 88% |
@@ -356,5 +367,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 31850 | 56% | 14833 | 77% |
+| **All** | | 55919 | 31899 | 57% | 15752 | 79% |
 <!-- parity table end -->

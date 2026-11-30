@@ -1,0 +1,141 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# The core of the Network Services Location Manager (NSLCore.h).
+# Written for clang-retro from the published documentation of the NSL
+# Manager. The NSL dialog is in CommonPanels (NSL.h).
+
+- typedef: {name: NSLSearchState, type: UInt32}
+- enum:
+    values:
+    - {name: kNSLSearchStateBufferFull, value: 1}
+    - {name: kNSLSearchStateOnGoing, value: 2}
+    - {name: kNSLSearchStateComplete, value: 3}
+    - {name: kNSLSearchStateStalled, value: 4}
+    - {name: kNSLWaitingForContinue, value: 5}
+
+- typedef: {name: NSLEventCode, type: UInt32}
+- enum:
+    values:
+    - {name: kNSLServicesLookupDataEvent, value: 6}
+    - {name: kNSLNeighborhoodLookupDataEvent, value: 7}
+    - {name: kNSLNewDataEvent, value: 8}
+    - {name: kNSLContinueLookupEvent, value: 9}
+
+- typedef: {name: NSLClientRef, type: UInt32}
+- typedef: {name: NSLRequestRef, type: UInt32}
+- typedef: {name: NSLOneBasedIndex, type: UInt32}
+- typedef: {name: NSLPath, type: char*}
+- typedef: {name: NSLServiceType, type: char*}
+- typedef: {name: NSLServicesList, type: Handle}
+- typedef: {name: NSLNeighborhood, type: unsigned char*}
+
+- struct:
+    name: NSLError
+    align: power
+    members:
+    - {name: theErr, type: OSStatus}
+    - {name: theContext, type: UInt32}
+    size: 8
+- typedef: {name: NSLErrorPtr, type: NSLError*}
+
+- enum:
+    values:
+    - {name: kNSLMinSystemVersion, value: 0x0900}
+    - {name: kNSLMinOTVersion, value: 0x0130}
+    - {name: kNSLDefaultListSize, value: 256}
+    - {name: kNSLURLDelimiter, value: "','"}
+    - {name: kNSLNoContext, value: 0}
+
+- struct:
+    name: NSLClientAsyncInfo
+    align: power
+    members:
+    - {name: clientContextPtr, type: void*}
+    - {name: mgrContextPtr, type: void*}
+    - {name: resultBuffer, type: char*}
+    - {name: bufferLen, type: long}
+    - {name: maxBufferSize, type: long}
+    - {name: startTime, type: UInt32}
+    - {name: intStartTime, type: UInt32}
+    - {name: maxSearchTime, type: UInt32}
+    - {name: alertInterval, type: UInt32}
+    - {name: totalItems, type: UInt32}
+    - {name: alertThreshold, type: UInt32}
+    - {name: searchState, type: NSLSearchState}
+    - {name: searchResult, type: NSLError}
+    - {name: searchDataType, type: NSLEventCode}
+- typedef: {name: NSLClientAsyncInfoPtr, type: NSLClientAsyncInfo*}
+
+- struct:
+    name: NSLPluginAsyncInfo
+    align: power
+    members:
+    - {name: mgrContextPtr, type: void*}
+    - {name: pluginContextPtr, type: void*}
+    - {name: pluginPtr, type: void*}
+    - {name: resultBuffer, type: char*}
+    - {name: bufferLen, type: long}
+    - {name: maxBufferSize, type: long}
+    - {name: maxSearchTime, type: UInt32}
+    - {name: reserved1, type: UInt32}
+    - {name: reserved2, type: UInt32}
+    - {name: reserved3, type: UInt32}
+    - {name: clientRef, type: NSLClientRef}
+    - {name: requestRef, type: NSLRequestRef}
+    - {name: searchState, type: NSLSearchState}
+    - {name: searchResult, type: OSStatus}
+- typedef: {name: NSLPluginAsyncInfoPtr, type: NSLPluginAsyncInfo*}
+
+- callback: "void NSLMgrNotifyProcPtr(NSLPluginAsyncInfo *thePluginAsyncInfo)"
+- callback: "void NSLClientNotifyProcPtr(NSLClientAsyncInfo *theClientAsyncInfo)"
+
+- struct:
+    name: NSLTypedData
+    align: power
+    members:
+    - {name: dataType, type: unsigned long}
+    - {name: lengthOfData, type: unsigned long}
+- typedef: {name: NSLTypedDataPtr, type: NSLTypedData*}
+
+- struct:
+    name: NSLServicesListHeader
+    align: power
+    members:
+    - {name: numServices, type: unsigned long}
+    - {name: logicalLen, type: unsigned long}
+- typedef: {name: NSLServicesListHeaderPtr, type: NSLServicesListHeader*}
+
+# -- Functions ---------------------------------------------------------
+
+- proto: "UInt32 NSLLibraryVersion(void)"
+- proto: "NSLError NSLStandardRegisterURL(NSLPath urlToRegister, NSLNeighborhood neighborhoodToRegisterIn)"
+- proto: "NSLError NSLStandardDeregisterURL(NSLPath urlToDeregister, NSLNeighborhood neighborhoodToDeregisterIn)"
+- proto: "OSStatus NSLHexEncodeText(const char *rawText, UInt16 rawTextLen, char *newTextBuffer, UInt16 *newTextBufferLen, Boolean *textChanged)"
+- proto: "OSStatus NSLHexDecodeText(const char *encodedText, UInt16 encodedTextLen, char *decodedTextBuffer, UInt16 *decodedTextBufferLen, Boolean *textChanged)"
+- proto: "NSLServicesList NSLMakeNewServicesList(const char *initialServiceList)"
+- proto: "NSLError NSLAddServiceToServicesList(NSLServicesList serviceList, NSLServiceType serviceType)"
+- proto: "void NSLDisposeServicesList(NSLServicesList theList)"
+- proto: "NSLNeighborhood NSLMakeNewNeighborhood(const char *name, const char *protocolList)"
+- proto: "NSLError NSLCopyNeighborhood(NSLNeighborhood neighborhood, NSLNeighborhood *copy)"
+- proto: "NSLNeighborhood NSLFreeNeighborhood(NSLNeighborhood neighborhood)"
+- proto: "void NSLGetNameFromNeighborhood(NSLNeighborhood neighborhood, char **name, long *length)"
+- proto: "long NSLGetNeighborhoodLength(NSLNeighborhood neighborhood)"
+- proto: "OSStatus NSLMakeServicesRequestPB(NSLServicesList serviceList, NSLTypedDataPtr *newDataPtr)"
+- proto: "NSLTypedDataPtr NSLFreeTypedDataPtr(NSLTypedDataPtr nslTypeData)"
+- proto: "Boolean NSLGetNextUrl(NSLClientAsyncInfoPtr infoPtr, char **urlPtr, long *urlLength)"
+- proto: "Boolean NSLGetNextNeighborhood(NSLClientAsyncInfoPtr infoPtr, NSLNeighborhood *neighborhood, long *neighborhoodLength)"
+- proto: "OSStatus NSLErrorToString(NSLError theErr, char *errorString, char *solutionString)"
+- proto: "OSStatus NSLOpenNavigationAPI(NSLClientRef *newRef)"
+- proto: "void NSLCloseNavigationAPI(NSLClientRef theClient)"
+- proto: "NSLError NSLPrepareRequest(NSLClientNotifyUPP notifier, void *contextPtr, NSLClientRef theClient, NSLRequestRef *ref, char *bufPtr, unsigned long bufLen, NSLClientAsyncInfoPtr *infoPtr)"
+- proto: "NSLError NSLStartNeighborhoodLookup(NSLRequestRef ref, NSLNeighborhood neighborhood, NSLClientAsyncInfo *asyncInfo)"
+- proto: "NSLError NSLStartServicesLookup(NSLRequestRef ref, NSLNeighborhood neighborhood, NSLTypedDataPtr requestData, NSLClientAsyncInfo *asyncInfo)"
+- proto: "NSLError NSLContinueLookup(NSLClientAsyncInfo *asyncInfo)"
+- proto: "NSLError NSLCancelRequest(NSLRequestRef ref)"
+- proto: "NSLError NSLDeleteRequest(NSLRequestRef ref)"
+- proto: "OSStatus NSLParseServicesRequestPB(NSLTypedDataPtr newDataPtr, char **serviceListPtr, UInt16 *serviceListLen)"
+- proto: "OSStatus NSLParseServiceRegistrationPB(NSLTypedDataPtr newDataPtr, NSLNeighborhood *neighborhoodPtr, UInt16 *neighborhoodLen, char **urlPtr, UInt16 *urlLen)"
+- proto: "OSStatus NSLGetErrorStringsFromResource(OSStatus theErr, const FSSpec *fileSpecPtr, SInt16 errorResID, char *errorString, char *solutionString)"
+- proto: "Boolean NSLServiceIsInServiceList(NSLServicesList serviceList, NSLServiceType svcToFind)"
+- proto: "OSStatus NSLGetServiceFromURL(char *theURL, char **svcString, UInt16 *svcLen)"
+- proto: "OSErr NSLNewThread(ThreadStyle threadStyle, ThreadEntryProcPtr threadEntry, void *threadParam, Size stackSize, ThreadOptions options, void **threadResult, ThreadID *threadMade)"
+- proto: "OSErr NSLDisposeThread(ThreadID threadToDump, void *threadResult, Boolean recycleThread)"

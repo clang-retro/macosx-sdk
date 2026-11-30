@@ -509,6 +509,18 @@ extern OSStatus HIThemeDrawSegment(const HIRect *inBounds, const HIThemeSegmentD
 
 extern OSStatus HIThemeBrushCreateCGColor(ThemeBrush inBrush, CGColorRef *outColor) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+typedef UInt32 HIThemeFocus;
+
+enum {
+    kHIThemeFocusRingOnly = 0,
+    kHIThemeFocusRingAbove = 1,
+    kHIThemeFocusRingBelow = 2,
+};
+
+extern OSStatus HIThemeBeginFocus(CGContextRef inContext, HIThemeFocus inRing, void *inReserved) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIThemeEndFocus(CGContextRef inContext) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

@@ -566,6 +566,132 @@ PRIVATE = [
      "private file, alias, visual unit and debug layers of QuickTime"),
     (("QuickTime",), "c", r"_priv$",
      "private variants of other QuickTime functions"),
+    (("QuickTime",), "c",
+     r"^Media(3D(Get|Set)MasterMatrix|Add(DataRefBlob|Sample\w*)|(Begin|End)Edits|ChangeDataHandler|"
+     r"(Clip|Dimension|GWorld|Matrix|Rate|References|Time|MovieDataRef|MovieTimeScale|"
+     r"MediaTimeScale)Changed|Clone(DataRefContainer|Media)|Compare(DataRefBlob|ForCopy)|"
+     r"Copy(AudioOutputDeviceUID|MutableSampleTable|SettingsFromComponent)|"
+     r"(New|Dispose|Refresh)MediaStateCache|Enable|FindFirstKeySampleTime|FixSampleDescription|"
+     r"G[GS]et(Parent)?(Audio|Visual)Context|"
+     r"Get(AudioContext|CurrentSampleTrackTime|CustomMediaAtom|CustomMediaHeaderType|DataHandler\w*|"
+     r"DataRefBlob\w*|(Decode|Display)?DataSize(64)?|IdleManager|Latency|LoadState|MediaInfoAtom\w*|"
+     r"MediaMatrix|MovieComplete|NextSpatialChange|PlayBackAbility|PlayHints|PreRollTime|"
+     r"PreferredChunkSize|PrivateInfo|PropertyAtom|Sample(?!DataPointer)\w*|ScheduleAheadTime|"
+     r"ShadowSync|SrcSpatialRgn|Status|VisualContext)|"
+     r"Grout|HandlerInit|Is(DataRefOK|TrackOpaque)|LoadIntoRam\w*|MakeMediaTimeTable\w+|"
+     r"Media(DecodeTime|DisplayTime|StateCacheMediaTime|Time)ToSampleNum|MoviesTask|"
+     r"NextInterestingTime(64)?|Obsolete|Performance|PreRoll\w*|Put(CustomMediaAtom|MediaInfoAtom)|"
+     r"Sample(IDToSampleNumber|NumTo(Decode|Display|Media)Time)|"
+     r"Set(ActiveSegment|AudioContext|AudioOutputDeviceUID|CacheMode|ChunkCache|DataCacheMode|"
+     r"DataHandler|DataRefBlob|DataRefBlobAttributes|DataRefContainer|DataScheduleMode|"
+     r"DidDrawCallback|ForceSrcCopyTransferMode|GWorlds|IdleManager|MatteReference|OffScreenBuffer|"
+     r"ParentAudioContext|PlayHints|PreferredChunkSize|PrivateInfo|PropertyAtom|SampleDescription|"
+     r"SampleID|SampleTable|ScheduleMode|ScrubMode|ShadowSync|SoundLocalization|VisualContext|"
+     r"Volume)|ShowSample|SuspendResume|Track(EditedAtTime|InputMapChanged)|Unusued0|UpdateMovie)$",
+     "internal media layer of the Movie Toolbox (the calls between a movie, its "
+     "media and the media handler); MediaHandlers.h declares the public calls"),
+    (("QuickTime",), "c",
+     r"^QTS(Cond|Mod|SM|Log|Network|Timer)[A-Z]|^QTList[A-Z]|"
+     r"^QTSSourcer(?!(Initialize|Idle|SetEnable|GetEnable|SetTimeScale|GetTimeScale|SetInfo|"
+     r"GetInfo)$)[A-Z]",
+     "internal conductor, stream module, log, network, timer and sourcer layers "
+     "of QuickTime Streaming, and the internal QTList XML lists"),
+    (("QuickTime",), "c",
+     r"^(New|Dispose|Invoke)(Blitter|CGNotification|CancelledData|Erase|ExitToShell|ForEachMedia|"
+     r"ForEachTrack|GetAtomLeaf|GetMoreMovieData|PBOpen|PutNeedRoom|PutPatchLong|"
+     r"QTAllDataDoneComplete|QTAllocator\w+|QTDRMPrivAPICallBack|QTDataDoneComplete|"
+     r"QTDataStashValueDispose|QTGenerateHashValue|QTHashKeysAreEqual|QTMemPoolCallBack|"
+     r"QTMovieStatusPropertyListener|QTReleaseKeyAndValue|QTRetainKeyAndValue|"
+     r"QTSDataDispatchFilter|QTSDialogSettings|QTSSourcerDataRelease|QTSStreamModule|"
+     r"QTSTrackHinterProgress|QTUpdate(Movie|Track)ProfileCallback|QTWorkContextDataRelease|"
+     r"SFModalFilter|SHChunkDataRelease|SHNotification|SHSendData|SequenceFilterData|"
+     r"UpdaterAppHandleMenuEvent|YUVPtrs)UPP$|"
+     r"^(New|Dispose)(CursorNotify|QTRestrictions|QuickTimeErrorDialog|RemapTable)$|"
+     r"^New(HandleSystemSafe|TypedHandleClear)$",
+     "callbacks of internal QuickTime layers (allocators, hash tables, data "
+     "stash, profiles, DRM, stream modules) and internal memory functions"),
+    (("Carbon",), "c",
+     r"^DrawTheme\w+WithContext$|^(CreateThemeDrawingContextForPort|DisposeThemeDrawingContext|"
+     r"DrawThemeTruncatedText|GetThemeFontInfo|GetThemeTabDrawRegion(WithDrawInfo)?|"
+     r"GetThemeTabPane(Content|Draw)Region|GetThemeTextLength|GetThemeWindowTitleBaselineOffset|"
+     r"OpenThemeResFile(Mapped)?|SetThemeBackgroundForWindow|SetThemeCursorWithOptions)$|"
+     r"^(New|Dispose|Invoke)(EventLoopObserver|ThemeTabTitleDrawWithContext|"
+     r"TXN(IncomingDataFilter|Invalidation|MouseLocation|Scroll))UPP$",
+     "private Appearance Manager calls with a theme drawing context, and the "
+     "private callbacks of the Carbon event loop and MLTE"),
+    (("Carbon",), "c",
+     r"^TSM(Can|Copy|Create|Current|Default|Deselect|Disable|Enable|"
+     r"Get(Component|DeadKey|Default|InputSource|KeyboardLayout|TextInputGlobal)|InputModePalette|"
+     r"InputSource|Is(EventInside|InkWith|InputSource|TextService)|KeyTranslate|Previous|"
+     r"Process(Ink|Mouse|RawKeyCode|Tablet)|Register(DynamicInputModes|TextServiceInstall)|Reset|"
+     r"Select|Set(CurrentAscii|DeadKey|DefaultAscii|InkWith|KeyboardLayout|TextInputGlobal|"
+     r"TextService)|Should|Unrestrict|Update|Upgrade)|"
+     r"^TIS(CreateCompressed|GetAppleKeyLayout|InputMethodDataFileReader|WriteKeyLayout)|"
+     r"^kTIS(Plist|Property(DataFile|IconFamilyOrURL|InputSourceIsFromSystem|InputSourceIsInvisible|"
+     r"IntendedLanguage|KeyLayout|Locale|RepertoireSetPattern|ScriptCode|USBCountry)|"
+     r"NotifyInstalled)",
+     "private input source, dead key and input mode layers of the Text "
+     "Services Manager and of Text Input Sources"),
+    (("Carbon",), "c",
+     r"^TXN(BeginPrinting|EndPrinting|CountLinesToPrint|PrintPage|BindObjectToWindowRef|"
+     r"UnbindObject|DrawInRectangle|EmptyUndoStack|GetAllLineMetrics|(Get|Set)DataFilter|"
+     r"GetReferencedData|GetTSMDocumentID|PsuedoUnicodeKeyDown|Redraw|"
+     r"Register(Invalidation|MouseLocation|Scroll)Proc|SetHITextViewAdminMode|SetMouseLocation|"
+     r"ShowOffset|TextBox)$",
+     "private printing, binding and callback functions of MLTE"),
+    (("CoreServices",), "c",
+     r"^CFNetDiagnostic(CopyNetworkStatusActively|CreateBasic|NotifyKey|Ping|Protocol[A-Z]\w*|"
+     r"SetProtocol|SetServiceID)$",
+     "private parts of CFNetDiagnostics (CFNetDiagnosticsPriv.h)"),
+    (("CoreServices",), "c",
+     r"^(New|Dispose|Invoke)NSLX\w*UPP$|^(IsNSLNeighborhoodURL|NSLFreeNSLNeighborhoodURL|"
+     r"NSLMakeNewNeighborhood(FromURL|URL)|NSLMergeNeighborhoods|NSL(Install|Remove)Scheduler)$",
+     "private callbacks and neighborhood URL functions of the NSL; NSLCore.h "
+     "declares the public names"),
+    (("ApplicationServices",), "c",
+     r"^CGContextGet(?!(CTM|ClipBoundingBox|InterpolationQuality|PathBoundingBox|PathCurrentPoint|"
+     r"TextMatrix|TextPosition|TypeID|UserSpaceToDeviceSpaceTransform)$)[A-Z]|"
+     r"^CGContextSet(AllowsAcceleration|AllowsDithering|AllowsFontAntialiasing|AlphaIsShape|BaseCTM|"
+     r"BlackGeneration|CTM|CompositeOperation|Delegate|ErrorHandler|FillOverprint|Flush|"
+     r"FocusRingWithColor|FontAntialiasingStyle|FontRenderingMode|FontRenderingStyle|"
+     r"FontSmoothingStyle|HalftonePhase|ImageRenderingIntent|ImageReplacer|"
+     r"InterpolationQualityRange|LineWidthThreshold|OverprintMode|RenderingResolution|"
+     r"ShouldAntialiasFonts|Smoothness|SoftMask|StrokeAdjust|StrokeOverprint|Style|"
+     r"TextGreekingThreshold|TextHorizontalScale|TextLeading|TextRise|TransferFunctions|"
+     r"UndercolorRemoval|WordSpacing)$|"
+     r"^CGContext(AddFilter|AppendPath|BeginPage2|Clear|ClipToTextClipping|"
+     r"Copy(Display|Window)\w*ContentsToRect\w*|CopyTopGState|Create|CreateForContext|"
+     r"CreateWithDelegate|Draw(CachedContextInRect|Coverage|DisplayList|ImageObj|Images|"
+     r"PDFPageInRect|Pattern)|EndPage2|Erase|Filter(ContextDelegate|CreateDictionaryWithURL)|"
+     r"IsEmptyClipBoundingBox|(Link|Unlink)FilterDelegate|MapText|PostError|RemoveFilter|"
+     r"ReplacePathWith(ClipPath|ShapePath)|ReplaceTopGState|Reset(CTM|Clip|State|TopGState)|"
+     r"RestoreToGStateMark|SaveGState2|Show(GlyphRuns|GlyphsWithDeviceAdvances|PositionedGlyphs|"
+     r"TextRuns)|(Start|Stop)Log|TranslateTextMatrix|Wait)$|^kCGContext(?!Filter)[A-Z]",
+     "private graphics state, text, filter and window capture calls of CGContext"),
+    (("ApplicationServices",), "c",
+     r"^CGFont(?!Cache|Index|CanCreatePostScriptSubset$|"
+     r"Copy(FullName|GlyphNameForGlyph|PostScriptName|TableForTag|TableTags|VariationAxes|"
+     r"Variations)$|Create(CopyWithVariations|PostScriptEncoding|PostScriptSubset|WithDataProvider|"
+     r"WithFontName|WithPlatformFont)$|Get(Ascent|CapHeight|Descent|FontBBox|GlyphAdvances|"
+     r"GlyphBBoxes|GlyphWithGlyphName|ItalicAngle|Leading|NumberOfGlyphs|StemV|TypeID|UnitsPerEm|"
+     r"XHeight)$|Release$|Retain$)[A-Z]|^kCGFontNameKey",
+     "private font database, font key, name table, glyph bitmap and unicode map "
+     "calls of CGFont"),
+    (("ApplicationServices",), "c",
+     r"^CGImage(CopyFileWithParameters|CopyWithColorSpace|CreateByExtractingLuminosity|"
+     r"CreateByMatchingTo\w+|CreateByScaling|"
+     r"CreateCopyWith(AlphaInfo|ClipPath|JPEGSource|Parameters|RenderingIntent)|CreateThumb|"
+     r"CreateWith(CoreImage|DCTDataProvider|EPSDataProvider|JPEGDataProvider2|MaskAndMatte|"
+     r"MaskingColor)|DestinationCopyImageFormats|EPSRep\w*|"
+     r"Get(ClipPath|Data|EPSRep|Identifier|JPEGRep|Mask|MaskingColors|Matte|SharedIdentifier)|"
+     r"HasAlpha|IOLoadFunctionPointers|JPEGRep\w*|NotificationCenter|ReadSession\w*|"
+     r"SetSharedIdentifier|Source(CopyTypeExtensions|CreateWithFile|GetImageCacheAtIndex|"
+     r"GetProperties(AtIndex)?|GetTypeWith\w+)|Write\w+)$|^kCGImageCopyFileSet|"
+     r"^kCGImageSource(?!(CreateThumbnailFromImageAlways|CreateThumbnailFromImageIfAbsent|"
+     r"CreateThumbnailWithTransform|ShouldAllowFloat|ShouldCache|ThumbnailMaxPixelSize|"
+     r"TypeIdentifierHint)$)[A-Z]|^kCGImageWillDeallocate$",
+     "private EPS, JPEG, read session, color matching and RAW decoder names of "
+     "CGImage and ImageIO"),
     (("Tcl", "libtcl8"), "c", r"^Tcl[A-Za-z]",
      "internal functions of Tcl (tclInt.h, tclIntDecls.h and "
      "tclIntPlatDecls.h); the public names start with Tcl_"),
