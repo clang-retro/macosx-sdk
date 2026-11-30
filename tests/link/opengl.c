@@ -17,7 +17,7 @@ int main(void)
 	CGLPixelFormatAttribute attribs[] = { kCGLPFAAccelerated, 0 };
 	CGLPixelFormatObj pix = NULL;
 	CGLContextObj ctx = NULL;
-	long npix = 0;
+	GLint npix = 0;
 
 	if (CGLChoosePixelFormat(attribs, &pix, &npix) != kCGLNoError || pix == NULL)
 		return 1;

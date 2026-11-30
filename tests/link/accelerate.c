@@ -24,7 +24,14 @@ int main(void)
 	if (cblas_isamax(4, a, 1) != 3)
 		return 2;
 	{
-		/* vDSP with the names of 10.0. */
+		/* vDSP with the names of 10.0. The x86_64 libraries of Mac OS X
+		 * 10.6 have only the names with the vDSP_ prefix. */
+#if __LP64__
+#define create_fftsetup vDSP_create_fftsetup
+#define fft_zip vDSP_fft_zip
+#define destroy_fftsetup vDSP_destroy_fftsetup
+#define vadd vDSP_vadd
+#endif
 		float re[8] = {1, 0, 0, 0, 0, 0, 0, 0}, im[8] = {0}, sum[4];
 		COMPLEX_SPLIT sig;
 		FFTSetup setup = create_fftsetup(3, FFT_RADIX2);

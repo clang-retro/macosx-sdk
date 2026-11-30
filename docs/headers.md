@@ -1353,6 +1353,33 @@ headers of PCSC (`winscard.h`), DiskArbitration (`DADisk.h`),
 DirectoryService (`DirServicesUtils.h`) and IOKit (`IODataQueueClient.h`
 and `pwr_mgt/IOPMLib.h`).
 
+## The 64-bit headers of 10.6
+
+Mac OS X 10.6 has x86_64 libraries for all frameworks. `build-sysroot.sh`
+runs `tools/lp64-headers.py` on the 10.6 sysroot. The script changes the
+headers for LP64 as follows:
+
+- It uses the LP64 changes of `tools/macos11` (see
+  [macos11.md](macos11.md)). `NSInteger` and `NSUInteger` are `long`
+  types. `CGFloat` is `double`. `CFIndex` is `signed long`. `GLint` and
+  the other OpenGL types are `int` types. The mac68k alignment is
+  `#pragma pack(push, 2)`. Display PostScript and the QuickDraw views of
+  AppKit are not declared.
+- It hides the 32-bit-only APIs. An API is 32-bit only when the i386
+  export file of 10.6 has its symbol, but the x86_64 export file does
+  not have it. The script puts its one-line `extern` declaration in
+  `#if !__LP64__`. Examples are the QuickDraw ports, Navigation
+  Services, `SysBeep` and the QuickTime C API.
+- The UPP functions (`NewXxxUPP`, `DisposeXxxUPP` and `InvokeXxxUPP`)
+  are not in the x86_64 libraries, because a UPP is the procedure
+  pointer itself. On x86_64 they are inline functions.
+- `NSMailDelivery.h` declares nothing on x86_64.
+
+All changes keep the i386 headers the same. The x86_64 structure sizes
+of Carbon are not measured yet. The old vDSP names (`fft_zip`, `vadd`)
+stay declared on x86_64, but the x86_64 library has only the `vDSP_`
+names.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

@@ -8,6 +8,9 @@
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
 
+/* The AVL trees and Open Transport are not in the x86_64 libraries of
+ * Mac OS X 10.6. */
+#if !__LP64__
 /* Compare two items of the AVL tree: the items are SInt32 values. */
 static SInt32 compare(AVLTreePtr tree, const void *i1, const void *i2, AVLNodeType type)
 {
@@ -23,6 +26,7 @@ static UInt32 itemsize(AVLTreePtr tree, const void *item)
 	(void)item;
 	return sizeof(SInt32);
 }
+#endif
 
 /* The exports of 10.4 for Intel have no WebServicesCore framework. */
 #if defined(__i386__) && MAC_OS_X_VERSION_MIN_REQUIRED < 1050
@@ -34,7 +38,9 @@ static UInt32 itemsize(AVLTreePtr tree, const void *item)
 /* Functions that the program does not call, but must link. */
 static void *volatile linked[] = {
 	(void *)SystemSoundPlay, (void *)KCAddCallback, (void *)FNSubscribe,
+#if !__LP64__
 	(void *)OTOpenEndpointInContext,
+#endif
 #if HAVE_WS
 	(void *)WSMethodInvocationInvoke,
 #endif
@@ -43,9 +49,11 @@ static void *volatile linked[] = {
 /* Return 0 when every call gives the expected result. */
 int main(void)
 {
+#if !__LP64__
 	AVLTreePtr tree = NULL;
 	AVLCompareItemsUPP cmp = NewAVLCompareItemsUPP(compare);
 	AVLItemSizeUPP size = NewAVLItemSizeUPP(itemsize);
+#endif
 	SInt32 item = 7;
 	UInt32 count = 0;
 	SInt8 byte = 1;
@@ -55,6 +63,7 @@ int main(void)
 #endif
 
 	(void)linked;
+#if !__LP64__
 	if (AVLInit(0, cmp, size, NULL, NULL, &tree) == noErr) {
 		AVLInsert(tree, &item);
 		AVLCount(tree, &count);
@@ -64,6 +73,11 @@ int main(void)
 	DisposeAVLItemSizeUPP(size);
 	if (OTAtomicAdd8(2, &byte) != 3)
 		return 1;
+#else
+	(void)item;
+	(void)count;
+	(void)byte;
+#endif
 
 #if HAVE_WS
 	url = CFURLCreateWithString(NULL, CFSTR("http://localhost/RPC2"), NULL);

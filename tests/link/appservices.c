@@ -48,15 +48,22 @@ int main(void)
 	DisposeRgn(rgn);
 	if (r.bottom != 20 || r.right != 10)
 		return 2;
+#if !__LP64__
+	/* The QuickDraw ports, the Font Manager, the font sync functions,
+	 * the old ColorSync profile search and matching functions and the
+	 * region bits are not in the x86_64 libraries of Mac OS X 10.6. */
 	port = CreateNewPort();
 	GetPortBounds(port, &r);
 	DisposePort(port);
+#endif
 	(void)LSGetApplicationForInfo(kLSUnknownType, kLSUnknownCreator, CFSTR("txt"),
 	                              kLSRolesAll, &app, NULL);
 	v = SpeechManagerVersion();
 	(void)v;
 	(void)ATSGetGeneration();
+#if !__LP64__
 	(void)FMGetGeneration();
+#endif
 	if (CMGetSystemProfile(&prof) == noErr)
 		CMCloseProfile(prof);
 	if (PMCreateSession(&session) == noErr)
@@ -116,10 +123,12 @@ int main(void)
 		FNSSysInfo info;
 		DragGrayRgnUPP upp = NewDragGrayRgnUPP(NULL);
 		info.iSysInfoVersion = kFNSCurSysInfoVersion;
+#if !__LP64__
 		FNSSysInfoGet(&info);
+#endif
 		DisposeDragGrayRgnUPP(upp);
 	}
-#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1030
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1030 && !__LP64__
 	(void)QDSwapTextFlags(kQDDontChangeFlags);
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
@@ -165,8 +174,13 @@ int main(void)
 		DisposeSpeechDoneUPP(done);
 		search.searchMask = cmMatchAnyProfile;
 		search.filter = NULL;
+#if !__LP64__
 		if (CMNewProfileSearch(&search, NULL, &nfound, &found) == noErr)
 			CMDisposeProfileSearch(found);
+#else
+		(void)found;
+		(void)nfound;
+#endif
 	}
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
 	{
@@ -196,16 +210,24 @@ int main(void)
 		RgnToHandle(rgn2, flat);
 #endif
 		HandleToRgn(flat, rgn2);
+#if !__LP64__
 		bits = QDSaveRegionBits(rgn2);
 		if (bits != NULL) {
 			(void)QDRestoreRegionBits(rgn2, bits);
 			(void)QDDisposeRegionBits(bits);
 		}
+#else
+		(void)bits;
+#endif
 		DisposeHandle(flat);
 		DisposeRgn(rgn2);
+#if !__LP64__
 		if (NCMBeginMatching(NULL, NULL, &match) == noErr)
 			CMEndMatching(match);
 		(void)LMGetQDColors();
+#else
+		(void)match;
+#endif
 		if (PMTicketCreate(kCFAllocatorDefault, kPMPageFormatTicket, &ticket) == noErr) {
 			(void)PMTicketSetSInt32(ticket, CFSTR("test"), CFSTR("key"), 1, kPMUnlocked);
 			(void)PMTicketRelease(ticket);

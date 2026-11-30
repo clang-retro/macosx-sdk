@@ -175,7 +175,9 @@ def link_subframeworks(root):
 OBJC_FRAMEWORKS = ("AppKit", "Foundation", "CoreData", "ScreenSaver")
 
 # Headers that the pass does not change: their types have a fixed size.
-OBJC_SKIP_FILES = ("NSByteOrder.h",)
+# Display PostScript (psops.h and dpsOpenStep.h) is only on 32-bit
+# processors, thus its types do not change.
+OBJC_SKIP_FILES = ("NSByteOrder.h", "psops.h", "dpsOpenStep.h")
 
 # A name that tells that the type is the C type itself: intValue,
 # setIntValue:, numberWithInt:, floatValue, setFloat:forKey: and so on.
@@ -447,10 +449,14 @@ def fix_foundation(root):
         (r"NSUndefinedDateComponent = 0x7fffffff",
          "NSUndefinedDateComponent = NSIntegerMax"),
     ])
+    # CoreGraphics is a subframework of ApplicationServices on Mac OS X
+    # 10.6, thus the include goes through ApplicationServices, as in
+    # Apple's headers. This path is also correct on macOS 11.
     edit(root, "Foundation/NSGeometry.h", [
         (r"^#import <Foundation/NSValue.h>\n",
-         "#import <Foundation/NSValue.h>\n#include <CoreGraphics/CGBase.h>\n"
-         "#include <CoreGraphics/CGGeometry.h>\n"),
+         "#import <Foundation/NSValue.h>\n"
+         "#include <ApplicationServices/../Frameworks/CoreGraphics.framework/Headers/CGBase.h>\n"
+         "#include <ApplicationServices/../Frameworks/CoreGraphics.framework/Headers/CGGeometry.h>\n"),
         (r"^typedef struct _NS(Point|Size|Rect) \{[^{}]*\} NS\1;\n",
          "#if __LP64__ || NS_BUILD_32_LIKE_64\n"
          "/* On LP64 the Foundation type is the CoreGraphics type. */\n"
@@ -573,15 +579,20 @@ def fix_opengl(root):
         edit_in_code(root, name, r"\blong\b", "GLint")
 
 
-def apply(root):
-    """Change the framework headers under ROOT for LP64 (see the module documentation)."""
+def apply(root, top_level_links=True):
+    """Change the framework headers under ROOT for LP64 (see the module documentation).
+
+    When TOP_LEVEL_LINKS is true, the function also makes the top-level
+    links of macOS 11 to the subframeworks in TOP_LEVEL.
+    """
     for path in header_files(root):
         text = read(path)
         new = fix_pragmas(text)
         if new != text:
             write(path, new)
     fix_base_types(root)
-    link_subframeworks(root)
+    if top_level_links:
+        link_subframeworks(root)
     for name in NOT_LP64_HEADERS:
         wrap_not_lp64(root, name)
     for path in objc_header_files(root):

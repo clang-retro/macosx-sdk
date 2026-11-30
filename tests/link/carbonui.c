@@ -66,10 +66,17 @@ int main(void)
 	AppendMenuItemTextWithCFString(menu, CFSTR("Item"), 0, kHICommandOK, NULL);
 	if (CountMenuItems(menu) != 1)
 		return 9;
+	/* The x86_64 libraries of Mac OS X 10.6 do not have the functions in
+	 * "#if !__LP64__" in this program. */
+#if !__LP64__
 	DisposeMenu(menu);
 
 	if (GetCurrentScrap(&scrap) != noErr)
 		return 10;
+#else
+	CFRelease(menu);
+	(void)scrap;
+#endif
 	if (GetThemeMetric(kThemeMetricScrollBarWidth, &metric) != noErr)
 		return 11;
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
@@ -87,8 +94,12 @@ int main(void)
 		CFRelease(toolbar);
 	}
 #endif
+#if !__LP64__
 	if (TXNVersionInformation(&txnFeatures) == 0)
 		return 14;
+#else
+	(void)txnFeatures;
+#endif
 	if (GetDataBrowserItemCount(NULL, kDataBrowserNoItem, false, kDataBrowserItemAnyState,
 	                            &itemCount) == noErr)
 		return 15;
@@ -99,34 +110,48 @@ int main(void)
 
 		if (URLGetURLAccessVersion(&urlVersion) != noErr)
 			return 18;
+#if !__LP64__
 		if (SndSoundManagerVersion().majorRev == 0)
 			return 19;
 		SysBeep(1);
+#endif
 		if (OSADispose(NULL, kOSANullScript) == noErr)
 			events++;
 		if (SRIdle() == noErr)
 			events++;
+#if !__LP64__
 		if (PMSessionEndPage(NULL) == noErr)
 			events++;
 		HRScreenConfigurationChanged();
 		RGB2HSV(&rgb, &hsv);
+#else
+		(void)rgb;
+		(void)hsv;
+#endif
 		if (AHGotoMainTOC(kAHApplicationHelpTOC) == noErr)
 			events++;
 	}
+#if !__LP64__
 	{
 		TypeSelectRecord tsr;
 
 		TypeSelectClear(&tsr);
 	}
+#endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
 	{
 		NavDialogCreationOptions navOptions;
 		CFIndex layouts;
 
+#if !__LP64__
 		if (NavGetDefaultDialogCreationOptions(&navOptions) != noErr)
 			return 16;
 		if (KLGetKeyboardLayoutCount(&layouts) != noErr)
 			return 17;
+#else
+		(void)navOptions;
+		(void)layouts;
+#endif
 		if (FPIsFontPanelVisible())
 			events++;
 	}

@@ -26,8 +26,13 @@ static void *volatile linked[] = {
 #if HAVE_ICONREF
 	(void *)GetIconRef, (void *)ReleaseIconRef, (void *)IsValidIconRef,
 #endif
-	(void *)PlotIconRef, (void *)TickCount,
-#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
+	(void *)TickCount,
+	/* The functions in "#if !__LP64__" are not in the x86_64 libraries
+	 * of Mac OS X 10.6. */
+#if !__LP64__
+	(void *)PlotIconRef,
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040 && !__LP64__
 	(void *)QTMetaDataRetain, (void *)QTMetaDataGetNextItem, (void *)QTAudioContextRelease,
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
@@ -42,9 +47,12 @@ static void *volatile linked[] = {
 	(void *)&kCFErrorDomainCFNetwork, (void *)&kCFHTTPAuthenticationSchemeNTLM,
 	(void *)HIObjectAddDelegate, (void *)&kHIDelegateAfterKey, (void *)AEProcessEvent,
 	(void *)CopyEventCGEvent, (void *)HIMenuCopyFont, (void *)HIThemeGetUIFontType,
-	(void *)&kHIViewWindowCloseBoxID, (void *)HIWindowSetBottomBarHeight,
-	(void *)PMShowPrintDialogWithOptions, (void *)OSACopySourceString,
+	(void *)HIWindowSetBottomBarHeight,
+	(void *)OSACopySourceString,
 	(void *)ASCopySourceAttributes, (void *)&kSpeechWordCallBack,
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050 && !__LP64__
+	(void *)&kHIViewWindowCloseBoxID, (void *)PMShowPrintDialogWithOptions,
 	(void *)GenerateMovieApertureModeDimensions,
 #endif
 };

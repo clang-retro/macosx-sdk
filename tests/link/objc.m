@@ -250,7 +250,11 @@ int main(void) {
   {
     /* The old serialization of property lists. */
     NSData *ser = [NSSerializer serializePropertyList:[NSArray arrayWithObject:@"s"]];
+#ifdef NSINTEGER_DEFINED
+    NSUInteger cursor = 0;
+#else
     unsigned cursor = 0;
+#endif
     id back = [NSDeserializer deserializePropertyListFromData:ser atCursor:&cursor mutableContainers:NO];
     if (ser == nil || [back count] != 1) fails++;
   }

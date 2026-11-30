@@ -105,6 +105,13 @@ for release in "$@"; do
       ln -sf "../../System/Library/Frameworks/$fw.framework/Headers/$h" "$root/usr/include/$h"
     fi
   done
+  # Mac OS X 10.6 and later have x86_64 libraries for all frameworks.
+  # Their headers get the LP64 types (NSInteger is long, CGFloat is
+  # double, and others). The i386 types do not change.
+  case $release in
+  10.[0-5]) ;;
+  *) python3 "$here/tools/lp64-headers.py" "$root" "$release" ;;
+  esac
   # The licenses go with the sysroot.
   lic=$root/usr/share/licenses/macosx-sdk
   mkdir -p "$lic"
