@@ -1,0 +1,82 @@
+# The macOS 11 sysroot
+
+`tools/make-macos11.py` makes a sysroot for 64-bit macOS 11 and later,
+for x86_64 and arm64. Nothing in it comes from Apple's SDKs.
+
+## Making the sysroot
+
+1. Make the 10.5 sysroot:
+
+       ./build-sysroot.sh 10.5
+
+2. Make the macOS 11 sysroot from it:
+
+       python3 tools/make-macos11.py sysroots/macosx10.5 sysroots/macos11
+
+The script needs Python 3 and git. On the first run, it gets the libc++
+headers of LLVM 18.1.8 with a sparse, shallow git clone into
+`build/src/llvmorg-18.1.8`. To use an LLVM tree that you have, set
+`MACOS11_LLVM_SRC` to it.
+
+## Using the sysroot
+
+Use clang 18 or later and ld64.lld. Give the sysroot with `-isysroot`:
+
+    clang++ --target=arm64-apple-macos11 -isysroot sysroots/macos11 \
+      -fuse-ld=lld -std=c++17 hello.cpp -o hello-arm64
+    clang++ --target=x86_64-apple-macos11 -isysroot sysroots/macos11 \
+      -fuse-ld=lld -std=c++17 hello.cpp -o hello-x86_64
+    llvm-lipo -create hello-arm64 hello-x86_64 -output hello
+
+On arm64, lld signs the program ad hoc, as macOS requires.
+
+## Steps of the script
+
+The script does these steps in order. Each step is one module in
+`tools/macos11/`.
+
+1. It copies the headers and links of the 10.5 sysroot. It does not copy
+   the stub libraries.
+2. `darwin.py` changes `usr/include`:
+   - It adds arm64 to the processor headers (`arm/`, `mach/arm/`).
+   - It corrects the LP64 limits and structures.
+   - It adds the symbol names of 64-bit macOS (`$INODE64` on x86_64,
+     `$DARWIN_EXTSN`).
+   - It adds `Availability.h`, the macOS 11 version macros and newer C
+     library functions.
+3. `frameworks.py` changes the framework headers for LP64:
+   - NSInteger, NSUInteger and CGFloat are 64-bit types.
+   - NSRect, NSPoint and NSSize are the CoreGraphics types.
+   - The OpenGL types have their 64-bit sizes (`OpenGL/gltypes.h`).
+   - `#pragma options align=mac68k` becomes `#pragma pack(2)`.
+   - CoreGraphics, CoreText, ImageIO and ColorSync are also top-level
+     frameworks.
+4. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
+   arm64, and installs the libc++ headers in `usr/include/c++/v1`.
+
+## Sources of the stubs
+
+| Source | Contents |
+|--------|----------|
+| `exports/10.5/i386.exports` | The names of 10.5, changed to the 64-bit names |
+| `tools/macos11/stubs/*.txt` | Names that 64-bit macOS 11 has and 10.5 does not (see the README there) |
+| `exports/macos11/*.exports` | libc++ and libc++abi, from the ABI lists of LLVM 18.1.8 |
+| The headers of the sysroot | The `$DARWIN_EXTSN`, `$INODE64` and `$1050` names that they use |
+
+To make `exports/macos11/*.exports` again:
+
+    python3 tools/macos11/stubs.py --libcxx-exports LLVM_SRC
+
+## Limits
+
+- The stubs have all the libraries of 10.5, also ones that macOS 11 does
+  not have. A program that uses such a library links, but does not start.
+- The stubs put each symbol in the library where 10.5 had it.
+- The libc++ stub has all of LLVM 18. Use the availability markup of the
+  headers to keep away from parts that macOS 11 does not have.
+- There are no compiler-rt builtins. Code that uses `@available` does not
+  link.
+- There are no `dispatch/` headers.
+- The Objective-C runtime headers are the old (objc4-274) API.
+- On x86_64, `struct stat` has 64-bit inodes. Define
+  `_DARWIN_NO_64_BIT_INODE` for the old layout.

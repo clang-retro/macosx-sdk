@@ -25,6 +25,7 @@ jobs:
       - name: Shell and Python syntax
         run: |
           for f in build-sysroot.sh crt/build.sh tests/*.sh tools/*.sh; do sh -n "$f"; done
+          python3 -m py_compile tools/macos11/*.py
           python3 -m py_compile tools/*.py
 
   # Make the headers again, build the sysroots and link the test programs.
@@ -87,6 +88,14 @@ jobs:
         run: SYSROOTS=$PWD/sysroots CLANG=$RUNNER_TEMP/tc/bin/clang sh tests/link-check.sh
       - name: Compile the kernel extension test
         run: SYSROOTS=$PWD/sysroots CLANG=$RUNNER_TEMP/tc/bin/clang sh tests/kext-check.sh
+      # The macOS 11 sysroot for x86_64 and arm64 (docs/macos11.md):
+      # make it from the 10.5 sysroot and link C, C++ and Objective-C
+      # programs with clang-18 and ld64.lld-18.
+      - name: Make and check the macOS 11 sysroot
+        run: |
+          sudo apt-get install -y -q lld-18 >/dev/null
+          python3 tools/make-macos11.py sysroots/macosx10.5 sysroots/macos11
+          SYSROOT=$PWD/sysroots/macos11 sh tests/macos11-check.sh
       # Write the parity table (tools/parity.py) to the summary of the run.
       - name: Measure parity with the 10.4u SDK
         run: CLANG=$RUNNER_TEMP/tc/bin/clang python3 tools/parity.py >> "$GITHUB_STEP_SUMMARY"

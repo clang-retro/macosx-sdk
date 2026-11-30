@@ -20,4 +20,7 @@ Programs link against the stubs and run with the libraries of the
 system. `./build-sysroot.sh` makes one sysroot for each release in
 `sysroots/`. Use it with `clang -isysroot sysroots/macosx10.4`.
 
+`tools/make-macos11.py` also makes a sysroot for 64-bit macOS 11 and
+later (x86_64 and arm64) from these files ([docs/macos11.md](docs/macos11.md)).
+
 See [docs/index.md](docs/index.md) for the full documentation.

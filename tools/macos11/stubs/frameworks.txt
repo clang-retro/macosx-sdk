@@ -1,0 +1,40 @@
+# Framework symbols of macOS 11 that 10.5 for i386 does not export.
+
+library /System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation
+current-version 1770.106.0
+# The 64-bit compilers refer to this type for @catch (NSException *).
+objc-eh-type NSException
+___CFConstantStringClassReference
+end
+
+library /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+current-version 1770.106.0
+end
+
+library /System/Library/Frameworks/AppKit.framework/Versions/C/AppKit
+current-version 2022.20.119
+end
+
+library /System/Library/Frameworks/Cocoa.framework/Versions/A/Cocoa
+current-version 23.0.0
+reexport /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation
+end
+
+# Since 10.8 to 10.13, CoreGraphics, CoreText, ImageIO and ColorSync are also
+# top-level frameworks. These stubs let programs use -framework CoreGraphics
+# and the other names. They have the symbols of the 10.5 sub-frameworks.
+library /System/Library/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+copy-of /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/CoreGraphics.framework/Versions/A/CoreGraphics
+end
+
+library /System/Library/Frameworks/CoreText.framework/Versions/A/CoreText
+copy-of /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/CoreText.framework/Versions/A/CoreText
+end
+
+library /System/Library/Frameworks/ImageIO.framework/Versions/A/ImageIO
+copy-of /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ImageIO.framework/Versions/A/ImageIO
+end
+
+library /System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync
+copy-of /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ColorSync.framework/Versions/A/ColorSync
+end
