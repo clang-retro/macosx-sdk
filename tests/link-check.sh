@@ -52,12 +52,29 @@ for release in "$@"; do
     build "$arch" "$release" audiounit "$here/link/audiounit.c" -framework AudioUnit -framework CoreServices
     build "$arch" "$release" audiotoolbox "$here/link/audiotoolbox.c" -framework AudioToolbox -framework CoreServices
     build "$arch" "$release" quicktime "$here/link/quicktime.c" -framework QuickTime -framework Carbon
+    build "$arch" "$release" agl "$here/link/agl.c" -framework AGL -framework OpenGL
+    build "$arch" "$release" imagecapture "$here/link/imagecapture.c" -framework Carbon
+    build "$arch" "$release" coremidiserver "$here/link/coremidiserver.c" -framework CoreMIDIServer \
+      -framework CoreFoundation
+    case $release in
+    10.0) ;;
+    *) build "$arch" "$release" prefpane "$here/link/prefpane.m" -framework PreferencePanes \
+         -framework AppKit -framework Foundation -lobjc ;;
+    esac
     case $release in
     10.0|10.1) ;;
     *) build "$arch" "$release" sasl "$here/link/sasl.c" -lsasl2
        build "$arch" "$release" pcsc "$here/link/pcsc.c" -framework PCSC
        build "$arch" "$release" ldap "$here/link/ldap.c" -framework LDAP
-       build "$arch" "$release" kerberos "$here/link/kerberos.c" -framework Kerberos ;;
+       build "$arch" "$release" kerberos "$here/link/kerberos.c" -framework Kerberos
+       build "$arch" "$release" addressbook "$here/link/addressbook.c" -framework AddressBook \
+         -framework CoreFoundation
+       build "$arch" "$release" addressbook-objc "$here/link/addressbook.m" -framework AddressBook \
+         -framework AppKit -framework Foundation -lobjc ;;
+    esac
+    case $release in
+    10.0|10.1|10.2) ;;
+    *) build "$arch" "$release" dvdplayback "$here/link/dvdplayback.c" -framework DVDPlayback ;;
     esac
     case $release in
     10.4|10.5) build "$arch" "$release" corevideo "$here/link/corevideo.c" -framework QuartzCore \

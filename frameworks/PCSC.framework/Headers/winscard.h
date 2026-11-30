@@ -106,6 +106,30 @@ extern "C"
 
 	long SCardCancel(long hContext);
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: it adds the
+ * functions that the PCSC framework of Mac OS X 10.5 exports and that
+ * pcsc-lite declares. They are visible when MAC_OS_X_VERSION_MAX_ALLOWED
+ * is 1050 or more.
+ */
+#if defined(__APPLE__)
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+	long SCardIsValidContext(long hContext) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+	long SCardControl132(long hCard, unsigned long dwControlCode,
+		const void *pbSendBuffer, unsigned long cbSendLength,
+		void *pbRecvBuffer, unsigned long cbRecvLength,
+		unsigned long *lpBytesReturned) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+	long SCardGetAttrib(long hCard, unsigned long dwAttrId,
+		unsigned char *pbAttr, unsigned long *pcbAttrLen) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+	long SCardSetAttrib(long hCard, unsigned long dwAttrId,
+		const unsigned char *pbAttr, unsigned long cbAttrLen) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+#endif
+
 #ifdef __cplusplus
 }
 #endif

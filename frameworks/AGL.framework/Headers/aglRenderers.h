@@ -1,0 +1,25 @@
+/*
+ * aglRenderers.h: the renderer IDs of AGL (AGL_RENDERER_ID).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
+ * Written from the published AGL documentation.
+ */
+#ifndef _AGLRENDERERS_H
+#define _AGLRENDERERS_H
+
+/* The renderer of Mac OS X that runs on the processor. */
+#define AGL_RENDERER_GENERIC_ID 0x00020200
+/* The renderer that uses no hardware, for testing. */
+#define AGL_RENDERER_APPLE_SW_ID 0x00020600
+#define AGL_RENDERER_ATI_RAGE_128_ID 0x00021000
+#define AGL_RENDERER_ATI_RADEON_ID 0x00021200
+#define AGL_RENDERER_ATI_RAGE_PRO_ID 0x00021400
+#define AGL_RENDERER_ATI_RADEON_8500_ID 0x00021600
+#define AGL_RENDERER_ATI_RADEON_9700_ID 0x00021800
+#define AGL_RENDERER_NVIDIA_GEFORCE_2MX_ID 0x00022000
+#define AGL_RENDERER_NVIDIA_GEFORCE_3_ID 0x00022200
+#define AGL_RENDERER_NVIDIA_GEFORCE_FX_ID 0x00022400
+#define AGL_RENDERER_VT_BLADE_XP2_ID 0x00023000
+#define AGL_RENDERER_INTEL_900_ID 0x00024000
+#define AGL_RENDERER_MESA_3DFX_ID 0x00040000
+
+#endif /* _AGLRENDERERS_H */

@@ -70,7 +70,16 @@ int main(void)
 			CFRelease(cal);
 	}
 #endif
-	if (da) CFRelease(da);
+	if (da) {
+		CFURLRef root = CFURLCreateWithFileSystemPath(kCFAllocatorDefault, CFSTR("/"),
+		                                              kCFURLPOSIXPathStyle, true);
+		DADiskRef disk = root ? DADiskCreateFromVolumePath(kCFAllocatorDefault, da, root) : NULL;
+		if (disk != NULL)
+			CFRelease(disk);
+		if (root != NULL)
+			CFRelease(root);
+		CFRelease(da);
+	}
 	if (store) CFRelease(store);
 	if (host) CFRelease(host);
 	return EndianU32_BtoN(0x01020304) == 0x01020304 ? 0 : 2;

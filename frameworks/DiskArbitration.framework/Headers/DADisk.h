@@ -71,6 +71,14 @@ extern const CFStringRef kDADiskDescriptionDeviceVendorKey;    /* ( CFString    
 extern const CFStringRef kDADiskDescriptionBusNameKey;         /* ( CFString     ) */
 extern const CFStringRef kDADiskDescriptionBusPathKey;         /* ( CFString     ) */
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: it adds
+ * kDADiskDescriptionAppearanceTimeKey and DADiskCreateFromVolumePath.
+ * DiskArbitration of Mac OS X 10.4 and 10.5 exports them; later SDKs
+ * declare them.
+ */
+extern const CFStringRef kDADiskDescriptionAppearanceTimeKey;  /* ( CFNumber     ) */
+
 #ifndef __DISKARBITRATIOND__
 
 /*!
@@ -116,6 +124,10 @@ extern DADiskRef DADiskCreateFromBSDName( CFAllocatorRef allocator, DASessionRef
  */
 
 extern DADiskRef DADiskCreateFromIOMedia( CFAllocatorRef allocator, DASessionRef session, io_service_t media );
+
+/* Create a disk object for the volume that holds the file at PATH. */
+
+extern DADiskRef DADiskCreateFromVolumePath( CFAllocatorRef allocator, DASessionRef session, CFURLRef path );
 
 /*!
  * @function   DADiskGetBSDName
