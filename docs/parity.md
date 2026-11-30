@@ -66,7 +66,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | `/usr/include` libraries (zlib, bzip2, iconv, libxml2, libxslt, OpenSSL, curl, ncurses, libedit, PAM, pcap, SQLite, tidy, iODBC, CUPS, BSM) | Darwin and free projects | Done |
 | SASL, libresolv | Darwin and free projects | Done |
 | CoreServices: CarbonCore, OSServices | mac-sdk definitions, written (`tools/gen-carbon.py`) | Part: CarbonCore done, OSServices part |
-| CoreServices: Metadata, SearchKit, WebServicesCore | Written | To do |
+| CoreServices: Metadata, SearchKit, WebServicesCore, DictionaryServices | Written | Done (no LSSharedFileList or CSIdentity of 10.5) |
 | ApplicationServices (AE, LaunchServices, ATS, ColorSync, QD, PrintCore, SpeechSynthesis, LangAnalysis, FindByContent) | mac-sdk definitions, written | Public interfaces mostly done; PMTemplate and some ticket functions to do |
 | Carbon (HIToolbox, CommonPanels, Help, ImageCapture, Ink, NavigationServices, OpenScripting, Print, SecurityHI, SpeechRecognition, CarbonSound, HTMLRendering) | mac-sdk definitions, written | To do |
 | CoreMIDI | Written | Done (no driver interface) |
@@ -109,7 +109,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreFoundation.framework | yes | 1046 | 865 | 82% |
 | CoreMIDI.framework | yes | 127 | 113 | 88% |
 | CoreMIDIServer.framework | yes | 128 | 124 | 96% |
-| CoreServices.framework | yes | 3064 | 1643 | 53% |
+| CoreServices.framework | yes | 3064 | 2033 | 66% |
 | DirectoryService.framework | yes | 95 | 95 | 100% |
 | DiscRecording.framework | yes | 867 | 694 | 80% |
 | DiscRecordingUI.framework | yes | 28 | 25 | 89% |
@@ -185,5 +185,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 29259 | 52% |
+| **All** | | 55919 | 29649 | 53% |
 <!-- parity table end -->

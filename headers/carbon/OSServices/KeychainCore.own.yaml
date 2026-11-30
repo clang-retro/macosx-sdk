@@ -2,3 +2,53 @@
 # Written for clang-retro/macosx-sdk from the published documentation of
 # the interface (see docs/carbon.md).
 - typedef: {name: AFPServerSignature, type: "UInt8[16]"}
+# The Keychain Manager events and their callbacks.
+- typedef: {name: KCEvent, type: UInt16}
+- enum:
+    values:
+    - {name: kIdleKCEvent, value: 0}
+    - {name: kLockKCEvent, value: 1}
+    - {name: kUnlockKCEvent, value: 2}
+    - {name: kAddKCEvent, value: 3}
+    - {name: kDeleteKCEvent, value: 4}
+    - {name: kUpdateKCEvent, value: 5}
+    - {name: kPasswordChangedKCEvent, value: 6}
+    - {name: kSystemKCEvent, value: 8}
+    - {name: kDefaultChangedKCEvent, value: 9}
+    - {name: kDataAccessKCEvent, value: 10}
+    - {name: kKeychainListChangedKCEvent, value: 11}
+- typedef: {name: KCEventMask, type: UInt16}
+- enum:
+    values:
+    - {name: kIdleKCEventMask, value: 1 << kIdleKCEvent}
+    - {name: kLockKCEventMask, value: 1 << kLockKCEvent}
+    - {name: kUnlockKCEventMask, value: 1 << kUnlockKCEvent}
+    - {name: kAddKCEventMask, value: 1 << kAddKCEvent}
+    - {name: kDeleteKCEventMask, value: 1 << kDeleteKCEvent}
+    - {name: kUpdateKCEventMask, value: 1 << kUpdateKCEvent}
+    - {name: kPasswordChangedKCEventMask, value: 1 << kPasswordChangedKCEvent}
+    - {name: kSystemEventKCEventMask, value: 1 << kSystemKCEvent}
+    - {name: kDefaultChangedKCEventMask, value: 1 << kDefaultChangedKCEvent}
+    - {name: kDataAccessKCEventMask, value: 1 << kDataAccessKCEvent}
+    - {name: kEveryKCEventMask, value: 0xFFFF}
+- struct:
+    name: KCCallbackInfo
+    size: 36
+    members:
+    - {name: version, type: UInt32}
+    - {name: item, type: KCItemRef}
+    - {name: processID, type: "SInt32[2]"}
+    - {name: event, type: "SInt32[4]"}
+    - {name: keychain, type: KCRef}
+- callback: "OSStatus KCCallbackProcPtr(KCEvent keychainEvent, KCCallbackInfo *info, void *userContext)"
+- proto: "OSStatus KCAddCallback(KCCallbackUPP callbackProc, KCEventMask eventMask, void *userContext)"
+- proto: "OSStatus KCRemoveCallback(KCCallbackUPP callbackProc)"
+# The password searches that the imported definitions do not have.
+- proto: "OSStatus KCFindAppleSharePassword(AFPServerSignature *serverSignature, StringPtr serverAddress, StringPtr serverName, StringPtr volumeName, StringPtr accountName, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item)"
+- proto: "OSStatus KCFindInternetPasswordWithPath(StringPtr serverName, StringPtr securityDomain, StringPtr accountName, StringPtr path, UInt16 port, OSType protocol, OSType authType, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item)"
+# The forms with C strings.
+- proto: "OSStatus kcgetkeychainname(KCRef keychain, char *keychainName)"
+- proto: "OSStatus kcfindapplesharepassword(AFPServerSignature *serverSignature, const char *serverAddress, const char *serverName, const char *volumeName, const char *accountName, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item)"
+- proto: "OSStatus kcfindinternetpassword(const char *serverName, const char *securityDomain, const char *accountName, UInt16 port, OSType protocol, OSType authType, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item)"
+- proto: "OSStatus kcfindinternetpasswordwithpath(const char *serverName, const char *securityDomain, const char *accountName, const char *path, UInt16 port, OSType protocol, OSType authType, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item)"
+- proto: "OSStatus kcfindgenericpassword(const char *serviceName, const char *accountName, UInt32 maxLength, void *passwordData, UInt32 *actualLength, KCItemRef *item)"

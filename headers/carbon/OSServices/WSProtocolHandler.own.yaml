@@ -1,0 +1,36 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+#
+# Protocol handlers of the Web Services Core: parse and make XML-RPC and
+# SOAP documents, for a server or a client (10.3 and later).
+- include: CoreFoundation/CoreFoundation.h
+- typedef: {name: WSProtocolHandlerRef, type: struct OpaqueWSProtocolHandlerRef*}
+- proto: "CFTypeID WSProtocolHandlerGetTypeID(void)"
+- proto: "WSProtocolHandlerRef WSProtocolHandlerCreate(CFAllocatorRef allocator, CFStringRef protocol)"
+- proto: "CFDictionaryRef WSProtocolHandlerCopyRequestDictionary(WSProtocolHandlerRef ref, CFDataRef data)"
+- proto: "CFDictionaryRef WSProtocolHandlerCopyReplyDictionary(WSProtocolHandlerRef ref, CFStringRef methodName, CFDataRef data)"
+- proto: "CFDataRef WSProtocolHandlerCopyReplyDocument(WSProtocolHandlerRef ref, CFDictionaryRef methodContext, CFTypeRef resultValue)"
+- proto: "CFDataRef WSProtocolHandlerCopyFaultDocument(WSProtocolHandlerRef ref, CFDictionaryRef methodContext, CFDictionaryRef faultDict)"
+- proto: "CFDataRef WSProtocolHandlerCopyRequestDocument(WSProtocolHandlerRef ref, CFStringRef methodName, CFDictionaryRef methodParams, CFArrayRef methodParamOrder, CFDictionaryRef methodExtras)"
+- proto: "CFTypeRef WSProtocolHandlerCopyProperty(WSProtocolHandlerRef ref, CFStringRef propertyName)"
+- proto: "void WSProtocolHandlerSetProperty(WSProtocolHandlerRef ref, CFStringRef propertyName, CFTypeRef propertyValue)"
+- funptr:
+    name: WSProtocolHandlerSerializationProcPtr
+    callconv: C
+    return: CFStringRef
+    args:
+    - {name: protocol, type: WSProtocolHandlerRef}
+    - {name: obj, type: CFTypeRef}
+    - {name: info, type: void*}
+- proto: "void WSProtocolHandlerSetSerializationOverride(WSProtocolHandlerRef protocol, CFTypeID objType, WSProtocolHandlerSerializationProcPtr serializationProc, WSClientContext* context)"
+- funptr:
+    name: WSProtocolHandlerDeserializationProcPtr
+    callconv: C
+    return: CFTypeRef
+    args:
+    - {name: protocol, type: WSProtocolHandlerRef}
+    - {name: msgRoot, type: CFXMLTreeRef}
+    - {name: deserializeRoot, type: CFXMLTreeRef}
+    - {name: info, type: void*}
+- proto: "void WSProtocolHandlerSetDeserializationOverride(WSProtocolHandlerRef protocol, CFStringRef typeNamespace, CFStringRef typeName, WSProtocolHandlerDeserializationProcPtr deserializationProc, WSClientContext* context)"

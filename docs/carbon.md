@@ -119,15 +119,18 @@ The script also writes:
 
 ## Coverage
 
-The headers declare the documented interface of CarbonCore and most of
-OSServices. In ApplicationServices, they declare QuickDraw, the Font
+The headers declare the documented interface of CarbonCore (with the
+AVL trees, the folder notifications and FSEvents of 10.5) and most of
+OSServices (with the Web Services Core, the system sounds, the Keychain
+callbacks and the Open Transport functions that take a client context). In ApplicationServices, they declare QuickDraw, the Font
 Manager, FontSync, the ATS font interface, ColorSync (with the profile search and the float bitmaps of
 10.4), the Carbon Printing Manager
 (PrintCore), the Apple Event Manager (with the Object Support Library,
 the build and stream functions, the Mach functions and a common part of
 the registry), Launch Services, the Process
 Manager, Icon Services, the Pasteboard Manager, Translation Services,
-the Accessibility API (`AX*`), Universal Access,
+the Accessibility API (`AX*`), Universal Access, HIShape (in HIServices for each release; it moved from
+HIToolbox to HIServices in 10.5),
 the Speech Synthesis Manager (with the callbacks and the Core
 Foundation functions of 10.5), the Language Analysis Manager and the
 Dictionary Manager (LangAnalysis), Find By Content (10.0 to 10.4, PowerPC only) and ATSUI (the `ATSUnicode*.h` headers of
@@ -137,7 +140,7 @@ feature selectors. In Carbon, HIToolbox has Carbon
 Events, the Window, Menu, Control, Dialog and List Managers, TextEdit,
 the Carbon Scrap Manager, the Drag Manager, Appearance, Help Tags,
 Interface Builder nibs, the Apple Event interaction functions and the
-dock tile and system UI mode functions, HIObject, HIArchive, HIShape,
+dock tile and system UI mode functions, HIObject, HIArchive,
 HIView (with the scroll, image, combo box, search field and segmented
 views), HIToolbar, HITheme, the Data Browser, MLTE and HITextView,
 the Text Services Manager (with TSMTE), the keyboard layout functions,

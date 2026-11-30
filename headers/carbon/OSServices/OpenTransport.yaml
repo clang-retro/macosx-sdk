@@ -140,7 +140,6 @@
     args:
     - name: arg
       type: void*
-    callconv: C
 - enum:
     values:
     - name: T_LISTEN

@@ -20,6 +20,10 @@ extern "C" {
 
 #pragma options align=mac68k
 
+typedef struct TRegisterRequest TRegisterRequest;
+typedef struct TRegisterReply TRegisterReply;
+typedef struct TLookupRequest TLookupRequest;
+typedef struct TLookupReply TLookupReply;
 typedef struct TNetbuf TNetbuf;
 typedef struct OTData OTData;
 typedef struct OTAddress OTAddress;
@@ -36,33 +40,178 @@ typedef struct OTLink OTLink;
 typedef struct OTLIFO OTLIFO;
 typedef struct OTList OTList;
 
+typedef long OTTimerTask;
+
+typedef Boolean (*OTListSearchProcPtr)(const void *ref, OTLink *linkToCheck);
+typedef OTListSearchProcPtr OTListSearchUPP;
+extern OTListSearchUPP NewOTListSearchUPP(OTListSearchProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeOTListSearchUPP(OTListSearchUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern Boolean InvokeOTListSearchUPP(const void *ref, OTLink *linkToCheck, OTListSearchUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef struct OpaqueOTClientContextPtr *OTClientContextPtr;
+
+typedef UInt32 OTInitializationFlags;
+
+extern OSStatus InitOpenTransportInContext(OTInitializationFlags flags, OTClientContextPtr *outClientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CloseOpenTransportInContext(OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef UInt8 *OTClientName;
+
+typedef UInt32 OTEventCode;
+
+typedef SInt32 OTResult;
+
+typedef void (*OTNotifyProcPtr)(void *contextPtr, OTEventCode code, OTResult result, void *cookie);
+typedef OTNotifyProcPtr OTNotifyUPP;
+extern OTNotifyUPP NewOTNotifyUPP(OTNotifyProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeOTNotifyUPP(OTNotifyUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeOTNotifyUPP(void *contextPtr, OTEventCode code, OTResult result, void *cookie, OTNotifyUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTRegisterAsClientInContext(OTClientName name, OTNotifyUPP proc, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTUnregisterAsClientInContext(OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef struct OpaqueProviderRef *ProviderRef;
+
+typedef ProviderRef EndpointRef;
+
+typedef struct OpaqueOTConfigurationRef *OTConfigurationRef;
+
+typedef UInt32 OTOpenFlags;
+
+extern EndpointRef OTOpenEndpointInContext(OTConfigurationRef config, OTOpenFlags oflag, TEndpointInfo *info, OSStatus *err, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTAsyncOpenEndpointInContext(OTConfigurationRef config, OTOpenFlags oflag, TEndpointInfo *info, OTNotifyUPP upp, void *contextPtr, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef ProviderRef MapperRef;
+
+extern MapperRef OTOpenMapperInContext(OTConfigurationRef config, OTOpenFlags oflag, OSStatus *err, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTAsyncOpenMapperInContext(OTConfigurationRef config, OTOpenFlags oflag, OTNotifyUPP upp, void *contextPtr, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef UInt32 OTStructType;
+
+extern void * OTAllocInContext(EndpointRef ref, OTStructType structType, UInt32 fields, OSStatus *err, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef UInt32 OTByteCount;
+
+extern void * OTAllocMemInContext(OTByteCount size, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef void (*OTProcessProcPtr)(void *arg);
+typedef OTProcessProcPtr OTProcessUPP;
+extern OTProcessUPP NewOTProcessUPP(OTProcessProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeOTProcessUPP(OTProcessUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeOTProcessUPP(void *arg, OTProcessUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTTimerTask OTCreateTimerTaskInContext(OTProcessUPP upp, void *arg, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 typedef UInt32 OTTimeout;
 
-typedef SInt32 OTSequence;
+extern Boolean OTScheduleTimerTask(OTTimerTask timerTask, OTTimeout milliSeconds) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTCancelTimerTask(OTTimerTask timerTask) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void OTDestroyTimerTask(OTTimerTask timerTask) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long OTCreateDeferredTaskInContext(OTProcessUPP upp, void *arg, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef UInt32 OTFlags;
+
+#pragma options align=power
+struct TNetbuf {
+    OTByteCount maxlen;
+    OTByteCount len;
+    UInt8 *buf;
+};
+#pragma options align=reset
+
+struct TRegisterRequest {
+    TNetbuf name;
+    TNetbuf addr;
+    OTFlags flags;
+};
 
 typedef SInt32 OTNameID;
+
+struct TRegisterReply {
+    TNetbuf addr;
+    OTNameID nameid;
+};
+
+struct TLookupRequest {
+    TNetbuf name;
+    TNetbuf addr;
+    UInt32 maxcnt;
+    OTTimeout timeout;
+    OTFlags flags;
+};
+
+struct TLookupReply {
+    TNetbuf names;
+    UInt32 rspcount;
+};
+
+extern OSStatus OTRegisterName(MapperRef ref, TRegisterRequest *req, TRegisterReply *reply) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTDeleteName(MapperRef ref, TNetbuf *name) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTDeleteNameByID(MapperRef ref, OTNameID nameID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTLookupName(MapperRef ref, TLookupRequest *req, TLookupReply *reply) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void OTEnqueue(void **listHead, void *object, OTByteCount linkOffset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void * OTDequeue(void **listHead, OTByteCount linkOffset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTLink * OTFindLink(OTList *list, OTListSearchUPP proc, const void *ref) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTLink * OTFindAndRemoveLink(OTList *list, OTListSearchUPP proc, const void *ref) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern SInt8 OTAtomicAdd8(SInt32 toAdd, SInt8 *dest) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern SInt16 OTAtomicAdd16(SInt32 toAdd, SInt16 *dest) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTCompareAndSwap8(UInt32 oldValue, UInt32 newValue, UInt8 *dest) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTCompareAndSwap16(UInt32 oldValue, UInt32 newValue, UInt16 *dest) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+enum {
+    kInitOTForApplicationMask = 1,
+    kInitOTForExtensionMask = 2,
+};
+
+#define InitOpenTransport() InitOpenTransportInContext(kInitOTForApplicationMask, NULL)
+
+#define CloseOpenTransport() CloseOpenTransportInContext(NULL)
+
+#define OTOpenEndpoint(config, oflag, info, err) OTOpenEndpointInContext(config, oflag, info, err, NULL)
+
+#define OTAsyncOpenEndpoint(config, oflag, info, proc, contextPtr) OTAsyncOpenEndpointInContext(config, oflag, info, proc, contextPtr, NULL)
+
+#define OTOpenMapper(config, oflag, err) OTOpenMapperInContext(config, oflag, err, NULL)
+
+#define OTAsyncOpenMapper(config, oflag, proc, contextPtr) OTAsyncOpenMapperInContext(config, oflag, proc, contextPtr, NULL)
+
+#define OTAlloc(ref, structType, fields, err) OTAllocInContext(ref, structType, fields, err, NULL)
+
+#define OTAllocMem(s) OTAllocMemInContext(s, NULL)
+
+#define OTCreateTimerTask(proc, arg) OTCreateTimerTaskInContext(proc, arg, NULL)
+
+#define OTCreateDeferredTask(proc, arg) OTCreateDeferredTaskInContext(proc, arg, NULL)
+
+typedef SInt32 OTSequence;
 
 typedef SInt32 OTReason;
 
 typedef UInt32 OTQLen;
 
-typedef UInt8 *OTClientName;
-
 typedef SInt32 OTCommand;
-
-typedef UInt32 OTOpenFlags;
 
 typedef UInt16 OTUnitDataFlags;
 
-typedef UInt32 OTFlags;
-
 typedef UInt8 OTBand;
-
-typedef SInt32 OTResult;
-
-typedef UInt32 OTEventCode;
-
-typedef UInt32 OTByteCount;
 
 typedef UInt32 OTItemCount;
 
@@ -78,8 +227,6 @@ typedef SInt32 OTDataSize;
 
 typedef UInt32 OTServiceType;
 
-typedef UInt32 OTStructType;
-
 typedef UInt32 OTFieldsType;
 
 typedef UInt32 OTXTILevel;
@@ -94,21 +241,9 @@ typedef UInt32 OTPortRef;
 
 typedef UnsignedWide OTTimeStamp;
 
-typedef UInt32 OTInitializationFlags;
-
 typedef long OTDeferredTaskRef;
 
 typedef long OTSystemTaskRef;
-
-typedef struct OpaqueProviderRef *ProviderRef;
-
-typedef ProviderRef EndpointRef;
-
-typedef ProviderRef MapperRef;
-
-typedef struct OpaqueOTConfigurationRef *OTConfigurationRef;
-
-typedef struct OpaqueOTClientContextPtr *OTClientContextPtr;
 
 enum {
     kOTInvalidRef = 0,
@@ -116,14 +251,6 @@ enum {
     kOTInvalidEndpointRef = 0,
     kOTInvalidMapperRef = 0,
 };
-
-typedef void (*OTNotifyProcPtr)(void *contextPtr, OTEventCode code, OTResult result, void *cookie);
-typedef OTNotifyProcPtr OTNotifyUPP;
-extern OTNotifyUPP NewOTNotifyUPP(OTNotifyProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void DisposeOTNotifyUPP(OTNotifyUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void InvokeOTNotifyUPP(void *contextPtr, OTEventCode code, OTResult result, void *cookie, OTNotifyUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-typedef void (*OTProcessUPP)(void *arg);
 
 enum {
     T_LISTEN = 1,
@@ -265,11 +392,6 @@ enum {
 };
 
 enum {
-    kInitOTForApplicationMask = 1,
-    kInitOTForExtensionMask = 2,
-};
-
-enum {
     gestaltOpenTptPresentMask = 1,
     gestaltOpenTptLoadedMask = 2,
     gestaltOpenTptAppleTalkPresentMask = 4,
@@ -284,14 +406,6 @@ enum {
 #define kNetbufDataIsOTData (~(UInt32)1)
 
 #define kOTNetbufDataIsOTData kNetbufDataIsOTData
-
-#pragma options align=power
-struct TNetbuf {
-    OTByteCount maxlen;
-    OTByteCount len;
-    UInt8 *buf;
-};
-#pragma options align=reset
 
 #pragma options align=power
 struct OTData {

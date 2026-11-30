@@ -121,6 +121,10 @@ CarbonCore, OSServices and CFNetwork. Include it, not the headers of a
 framework in CoreServices. Mac OS X 10.0 has no CFNetwork, thus
 `CoreServices.h` includes CFNetwork only if it is there. It also
 includes AE and LaunchServices when they are in Core Services (10.5).
+In the same way, it includes SearchKit (10.3 and later), Metadata
+(10.4 and later) and DictionaryServices (10.5 and later). We wrote the
+headers of these three frameworks from the published documentation
+(`frameworks/CoreServices.framework/Frameworks/*/Headers`).
 
 The other headers of CarbonCore and OSServices are made from
 definition files. See [The Carbon headers](carbon.md).
@@ -581,9 +585,11 @@ Services and ApplicationServices first, as Apple's header does.
   Menu, Control, Dialog and List Managers, TextEdit, the Carbon Scrap
   Manager, the Drag Manager, Appearance, Help Tags, Interface Builder
   nibs (`IBCarbonRuntime.h`) and the Apple Event interaction functions.
-  `HIGeometry.h` gives `HIPoint`, `HISize` and `HIRect`. HIObject,
-  HIShape, HIView, HIToolbar and HITheme are the interfaces of 10.2 and
-  later. `DataBrowser.h` has the Data Browser control. `MacTextEditor.h`
+  `HIGeometry.h` gives the coordinate conversion functions. HIObject,
+  HIView, HIToolbar and HITheme are the interfaces of 10.2 and
+  later. HIShape (with `HIPoint`, `HISize` and `HIRect`) is in
+  `HIServices/HIShape.h` for each release, because it moved from
+  HIToolbox to HIServices in 10.5. The headers of HIToolbox include it. `DataBrowser.h` has the Data Browser control. `MacTextEditor.h`
   has MLTE (the TXN functions) and HITextView.
   `TextServices.h`, `TSMTE.h`, `Keyboards.h`, `TypeSelect.h` and
   `Translation.h` have the Text Services Manager, the keyboard layout

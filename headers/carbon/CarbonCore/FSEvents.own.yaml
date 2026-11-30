@@ -1,0 +1,73 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+#
+# File system events (Mac OS X 10.5): a stream reports the changes in
+# the folder trees that a client watches.
+- include: CoreFoundation/CoreFoundation.h
+- include: sys/types.h
+- typedef: {name: FSEventStreamCreateFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kFSEventStreamCreateFlagNone, value: 0x00000000}
+    - {name: kFSEventStreamCreateFlagUseCFTypes, value: 0x00000001}
+    - {name: kFSEventStreamCreateFlagNoDefer, value: 0x00000002}
+    - {name: kFSEventStreamCreateFlagWatchRoot, value: 0x00000004}
+- typedef: {name: FSEventStreamEventFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kFSEventStreamEventFlagNone, value: 0x00000000}
+    - {name: kFSEventStreamEventFlagMustScanSubDirs, value: 0x00000001}
+    - {name: kFSEventStreamEventFlagUserDropped, value: 0x00000002}
+    - {name: kFSEventStreamEventFlagKernelDropped, value: 0x00000004}
+    - {name: kFSEventStreamEventFlagEventIdsWrapped, value: 0x00000008}
+    - {name: kFSEventStreamEventFlagHistoryDone, value: 0x00000010}
+    - {name: kFSEventStreamEventFlagRootChanged, value: 0x00000020}
+    - {name: kFSEventStreamEventFlagMount, value: 0x00000040}
+    - {name: kFSEventStreamEventFlagUnmount, value: 0x00000080}
+- typedef: {name: FSEventStreamEventId, type: UInt64}
+# The value is too large for an enum.
+- define: {name: kFSEventStreamEventIdSinceNow, value: 0xFFFFFFFFFFFFFFFFULL}
+- typedef: {name: FSEventStreamRef, type: struct __FSEventStream*}
+- typedef: {name: ConstFSEventStreamRef, type: const struct __FSEventStream*}
+- struct:
+    name: FSEventStreamContext
+    size: 20
+    align: power
+    members:
+    - {name: version, type: CFIndex}
+    - {name: info, type: void*}
+    - {name: retain, type: CFAllocatorRetainCallBack}
+    - {name: release, type: CFAllocatorReleaseCallBack}
+    - {name: copyDescription, type: CFAllocatorCopyDescriptionCallBack}
+- funptr:
+    name: FSEventStreamCallback
+    callconv: C
+    return: void
+    args:
+    - {name: streamRef, type: ConstFSEventStreamRef}
+    - {name: clientCallBackInfo, type: void*}
+    - {name: numEvents, type: size_t}
+    - {name: eventPaths, type: void*}
+    - {name: eventFlags, type: "const FSEventStreamEventFlags*"}
+    - {name: eventIds, type: "const FSEventStreamEventId*"}
+- proto: "FSEventStreamRef FSEventStreamCreate(CFAllocatorRef allocator, FSEventStreamCallback callback, FSEventStreamContext *context, CFArrayRef pathsToWatch, FSEventStreamEventId sinceWhen, CFTimeInterval latency, FSEventStreamCreateFlags flags)"
+- proto: "FSEventStreamRef FSEventStreamCreateRelativeToDevice(CFAllocatorRef allocator, FSEventStreamCallback callback, FSEventStreamContext *context, dev_t deviceToWatch, CFArrayRef pathsToWatchRelativeToDevice, FSEventStreamEventId sinceWhen, CFTimeInterval latency, FSEventStreamCreateFlags flags)"
+- proto: "FSEventStreamEventId FSEventStreamGetLatestEventId(ConstFSEventStreamRef streamRef)"
+- proto: "dev_t FSEventStreamGetDeviceBeingWatched(ConstFSEventStreamRef streamRef)"
+- proto: "CFArrayRef FSEventStreamCopyPathsBeingWatched(ConstFSEventStreamRef streamRef)"
+- proto: "FSEventStreamEventId FSEventsGetCurrentEventId(void)"
+- proto: "CFUUIDRef FSEventsCopyUUIDForDevice(dev_t dev)"
+- proto: "FSEventStreamEventId FSEventsGetLastEventIdForDeviceBeforeTime(dev_t dev, CFAbsoluteTime time)"
+- proto: "Boolean FSEventsPurgeEventsForDeviceUpToEventId(dev_t dev, FSEventStreamEventId eventId)"
+- proto: "void FSEventStreamRetain(FSEventStreamRef streamRef)"
+- proto: "void FSEventStreamRelease(FSEventStreamRef streamRef)"
+- proto: "void FSEventStreamScheduleWithRunLoop(FSEventStreamRef streamRef, CFRunLoopRef runLoop, CFStringRef runLoopMode)"
+- proto: "void FSEventStreamUnscheduleFromRunLoop(FSEventStreamRef streamRef, CFRunLoopRef runLoop, CFStringRef runLoopMode)"
+- proto: "void FSEventStreamInvalidate(FSEventStreamRef streamRef)"
+- proto: "Boolean FSEventStreamStart(FSEventStreamRef streamRef)"
+- proto: "FSEventStreamEventId FSEventStreamFlushAsync(FSEventStreamRef streamRef)"
+- proto: "void FSEventStreamFlushSync(FSEventStreamRef streamRef)"
+- proto: "void FSEventStreamStop(FSEventStreamRef streamRef)"
+- proto: "void FSEventStreamShow(ConstFSEventStreamRef streamRef)"
+- proto: "CFStringRef FSEventStreamCopyDescription(ConstFSEventStreamRef streamRef)"

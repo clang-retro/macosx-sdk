@@ -26,7 +26,6 @@
 #include <ApplicationServices/ApplicationServices.h>
 #endif
 #include <HIToolbox/Events.h>
-#include <HIToolbox/HIGeometry.h>
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
 #include <QD/QD.h>
 #else

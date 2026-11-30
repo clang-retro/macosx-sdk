@@ -2,7 +2,7 @@
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  *
  * Made by tools/gen-carbon.py of clang-retro/macosx-sdk from
- * headers/carbon/HIToolbox/HIShape*.yaml. Do not change this file: change the
+ * headers/carbon/HIServices/HIShape*.yaml. Do not change this file: change the
  * definitions and make the headers again.
  */
 
@@ -11,12 +11,8 @@
 
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
-#include <HIToolbox/HIGeometry.h>
-#if !defined(__has_include) || __has_include(<QD/QD.h>)
-#include <QD/QD.h>
-#else
+#include <QD/Quickdraw.h>
 #include <ApplicationServices/ApplicationServices.h>
-#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -24,6 +20,12 @@ extern "C" {
 
 #pragma options align=mac68k
 
+
+typedef CGPoint HIPoint;
+
+typedef CGSize HISize;
+
+typedef CGRect HIRect;
 
 typedef const struct __HIShape *HIShapeRef;
 
@@ -74,6 +76,37 @@ extern OSStatus HIShapeDifference(HIShapeRef inShape1, HIShapeRef inShape2, HIMu
 extern OSStatus HIShapeUnion(HIShapeRef inShape1, HIShapeRef inShape2, HIMutableShapeRef outResult) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 extern OSStatus HIShapeOffset(HIMutableShapeRef inShape, float inDX, float inDY) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern HIShapeRef HIShapeCreateXor(HIShapeRef inShape1, HIShapeRef inShape2) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern HIMutableShapeRef HIShapeCreateMutableWithRect(const HIRect *inRect) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIShapeSetWithShape(HIMutableShapeRef inDestShape, HIShapeRef inSrcShape) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIShapeXor(HIShapeRef inShape1, HIShapeRef inShape2, HIMutableShapeRef outResult) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIShapeInset(HIMutableShapeRef inShape, CGFloat inDX, CGFloat inDY) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus HIShapeUnionWithRect(HIMutableShapeRef inShape, const HIRect *inRect) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+enum {
+    kHIShapeEnumerateInit = 1,
+    kHIShapeEnumerateRect = 2,
+    kHIShapeEnumerateTerminate = 3,
+};
+
+enum {
+    kHIShapeParseFromTop = 0,
+    kHIShapeParseFromBottom = 1 << 0,
+    kHIShapeParseFromLeft = 0,
+    kHIShapeParseFromRight = 1 << 1,
+    kHIShapeParseFromTopLeft = 0,
+    kHIShapeParseFromBottomRight = kHIShapeParseFromBottom | kHIShapeParseFromRight,
+};
+
+typedef OSStatus (*HIShapeEnumerateProcPtr)(int inMessage, HIShapeRef inShape, const CGRect *inRect, void *inRefcon);
+
+extern OSStatus HIShapeEnumerate(HIShapeRef inShape, OptionBits inOptions, HIShapeEnumerateProcPtr inProc, void *inRefcon) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 #pragma options align=reset
 

@@ -1,6 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Written for clang-retro/macosx-sdk from the published documentation of
 # the interface (see docs/carbon.md).
+#
+# HIShape is in HIToolbox from Mac OS X 10.2 to 10.4, and in HIServices
+# from 10.5. The header is in HIServices for each release; the headers of
+# HIToolbox include it.
+- include: ApplicationServices/ApplicationServices.h
+# The geometry types of HIToolbox (HIGeometry.h) and HIServices.
+- typedef: {name: HIPoint, type: CGPoint}
+- typedef: {name: HISize, type: CGSize}
+- typedef: {name: HIRect, type: CGRect}
 - typedef: {name: HIShapeRef, type: const struct __HIShape *}
 - typedef: {name: HIMutableShapeRef, type: struct __HIShape *}
 - proto: CFTypeID HIShapeGetTypeID(void)
@@ -26,3 +35,34 @@
 - proto: OSStatus HIShapeDifference(HIShapeRef inShape1, HIShapeRef inShape2, HIMutableShapeRef outResult)
 - proto: OSStatus HIShapeUnion(HIShapeRef inShape1, HIShapeRef inShape2, HIMutableShapeRef outResult)
 - proto: OSStatus HIShapeOffset(HIMutableShapeRef inShape, float inDX, float inDY)
+# Mac OS X 10.5.
+- proto: HIShapeRef HIShapeCreateXor(HIShapeRef inShape1, HIShapeRef inShape2)
+- proto: HIMutableShapeRef HIShapeCreateMutableWithRect(const HIRect *inRect)
+- proto: OSStatus HIShapeSetWithShape(HIMutableShapeRef inDestShape, HIShapeRef inSrcShape)
+- proto: OSStatus HIShapeXor(HIShapeRef inShape1, HIShapeRef inShape2, HIMutableShapeRef outResult)
+- proto: OSStatus HIShapeInset(HIMutableShapeRef inShape, CGFloat inDX, CGFloat inDY)
+- proto: OSStatus HIShapeUnionWithRect(HIMutableShapeRef inShape, const HIRect *inRect)
+# The messages and the options of HIShapeEnumerate.
+- enum:
+    values:
+    - {name: kHIShapeEnumerateInit, value: 1}
+    - {name: kHIShapeEnumerateRect, value: 2}
+    - {name: kHIShapeEnumerateTerminate, value: 3}
+- enum:
+    values:
+    - {name: kHIShapeParseFromTop, value: 0}
+    - {name: kHIShapeParseFromBottom, value: 1 << 0}
+    - {name: kHIShapeParseFromLeft, value: 0}
+    - {name: kHIShapeParseFromRight, value: 1 << 1}
+    - {name: kHIShapeParseFromTopLeft, value: 0}
+    - {name: kHIShapeParseFromBottomRight, value: kHIShapeParseFromBottom | kHIShapeParseFromRight}
+- funptr:
+    name: HIShapeEnumerateProcPtr
+    callconv: C
+    return: OSStatus
+    args:
+    - {name: inMessage, type: int}
+    - {name: inShape, type: HIShapeRef}
+    - {name: inRect, type: const CGRect*}
+    - {name: inRefcon, type: void*}
+- proto: OSStatus HIShapeEnumerate(HIShapeRef inShape, OptionBits inOptions, HIShapeEnumerateProcPtr inProc, void *inRefcon)

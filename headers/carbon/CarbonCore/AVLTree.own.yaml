@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+#
+# The AVL tree functions: balanced binary trees of items that the
+# client compares.
+- enum:
+    values:
+    - {name: errItemAlreadyInTree, value: -960}
+    - {name: errNotValidTree, value: -961}
+    - {name: errItemNotFoundInTree, value: -962}
+    - {name: errCanNotInsertWhileWalkProcInProgress, value: -963}
+    - {name: errTreeIsLocked, value: -964}
+- typedef: {name: AVLTreePtr, type: struct OpaqueAVLTreeStruct*}
+- enum:
+    values:
+    - {name: kAVLPreOrder, value: 0}
+    - {name: kAVLInOrder, value: 1}
+    - {name: kAVLPostOrder, value: 2}
+- typedef: {name: AVLVisitStage, type: UInt16}
+- enum:
+    values:
+    - {name: kLeftToRight, value: 0}
+    - {name: kRightToLeft, value: 1}
+- typedef: {name: AVLOrder, type: UInt16}
+- enum:
+    values:
+    - {name: kAVLIsTree, value: 0}
+    - {name: kAVLIsLeftBranch, value: 1}
+    - {name: kAVLIsRightBranch, value: 2}
+    - {name: kAVLIsLeaf, value: 3}
+    - {name: kAVLNullNode, value: 4}
+- typedef: {name: AVLNodeType, type: UInt16}
+- callback: "SInt32 AVLCompareItemsProcPtr(AVLTreePtr tree, const void *i1, const void *i2, AVLNodeType nd_typ)"
+- callback: "UInt32 AVLItemSizeProcPtr(AVLTreePtr tree, const void *itemPtr)"
+- callback: "void AVLDisposeItemProcPtr(AVLTreePtr tree, const void *dataP)"
+- callback: "OSErr AVLWalkProcPtr(AVLTreePtr tree, const void *dataP, AVLVisitStage visitStage, AVLNodeType node, UInt32 level, SInt32 balance, void *refCon)"
+- proto: "OSErr AVLInit(UInt32 flags, AVLCompareItemsUPP compareItemsProc, AVLItemSizeUPP sizeItemProc, AVLDisposeItemUPP disposeItemProc, void *refCon, AVLTreePtr *tree)"
+- proto: "OSErr AVLDispose(AVLTreePtr *tree, AVLOrder order)"
+- proto: "OSErr AVLWalk(AVLTreePtr tree, AVLWalkUPP walkProc, AVLOrder order, void *walkRefCon)"
+- proto: "OSErr AVLCount(AVLTreePtr tree, UInt32 *count)"
+- proto: "OSErr AVLGetIndItem(AVLTreePtr tree, UInt32 index, void *dataPtr, UInt32 *itemSize)"
+- proto: "OSErr AVLInsert(AVLTreePtr tree, const void *data)"
+- proto: "OSErr AVLRemove(AVLTreePtr tree, const void *key, void *dataPtr, UInt32 *itemSize)"
+- proto: "OSErr AVLFind(AVLTreePtr tree, const void *key, void *dataPtr, UInt32 *itemSize)"
+- proto: "OSErr AVLGetRefcon(AVLTreePtr tree, void **refCon)"

@@ -84,6 +84,9 @@ CHECK(DriverServiceInfo, 12);
 CHECK(DriverOSService, 16);
 CHECK(DriverDescription, 128);
 #endif
+#ifdef __FSEVENTS__
+CHECK(FSEventStreamContext, 20);
+#endif
 #ifdef __FILES__
 CHECK(FInfo, 16);
 CHECK(FXInfo, 16);
@@ -400,10 +403,15 @@ CHECK(NavDialogOptions, 2048);
 CHECK(NavCBRec, 254);
 #endif
 #ifdef __KEYCHAINCORE__
+CHECK(KCCallbackInfo, 36);
 CHECK(KCAttribute, 12);
 CHECK(KCAttributeList, 8);
 #endif
 #ifdef __OPENTRANSPORT__
+CHECK(TRegisterRequest, 28);
+CHECK(TRegisterReply, 16);
+CHECK(TLookupRequest, 36);
+CHECK(TLookupReply, 16);
 CHECK(TNetbuf, 12);
 CHECK(OTData, 12);
 CHECK(OTAddress, 4);
@@ -446,6 +454,9 @@ CHECK(CDB, 16);
 CHECK(SGRecord, 8);
 CHECK(SCSIHdr, 36);
 CHECK(SCSIExecIOPB, 176);
+#endif
+#ifdef __WSTYPES__
+CHECK(WSClientContext, 20);
 #endif
 #ifdef __PMDEFINITIONS__
 CHECK(PMRect, 32);

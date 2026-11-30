@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+#
+# The Open Transport functions of Carbon that take a client context, and
+# the other functions that the imported definitions do not have.
+- typedef: {name: OTTimerTask, type: long}
+- callback: "Boolean OTListSearchProcPtr(const void *ref, OTLink *linkToCheck)"
+- proto: "OSStatus InitOpenTransportInContext(OTInitializationFlags flags, OTClientContextPtr *outClientContext)"
+- proto: "void CloseOpenTransportInContext(OTClientContextPtr clientContext)"
+- proto: "OSStatus OTRegisterAsClientInContext(OTClientName name, OTNotifyUPP proc, OTClientContextPtr clientContext)"
+- proto: "OSStatus OTUnregisterAsClientInContext(OTClientContextPtr clientContext)"
+- proto: "EndpointRef OTOpenEndpointInContext(OTConfigurationRef config, OTOpenFlags oflag, TEndpointInfo *info, OSStatus *err, OTClientContextPtr clientContext)"
+- proto: "OSStatus OTAsyncOpenEndpointInContext(OTConfigurationRef config, OTOpenFlags oflag, TEndpointInfo *info, OTNotifyUPP upp, void *contextPtr, OTClientContextPtr clientContext)"
+- proto: "MapperRef OTOpenMapperInContext(OTConfigurationRef config, OTOpenFlags oflag, OSStatus *err, OTClientContextPtr clientContext)"
+- proto: "OSStatus OTAsyncOpenMapperInContext(OTConfigurationRef config, OTOpenFlags oflag, OTNotifyUPP upp, void *contextPtr, OTClientContextPtr clientContext)"
+- proto: "void *OTAllocInContext(EndpointRef ref, OTStructType structType, UInt32 fields, OSStatus *err, OTClientContextPtr clientContext)"
+- proto: "void *OTAllocMemInContext(OTByteCount size, OTClientContextPtr clientContext)"
+- proto: "OTTimerTask OTCreateTimerTaskInContext(OTProcessUPP upp, void *arg, OTClientContextPtr clientContext)"
+- proto: "Boolean OTScheduleTimerTask(OTTimerTask timerTask, OTTimeout milliSeconds)"
+- proto: "Boolean OTCancelTimerTask(OTTimerTask timerTask)"
+- proto: "void OTDestroyTimerTask(OTTimerTask timerTask)"
+- proto: "long OTCreateDeferredTaskInContext(OTProcessUPP upp, void *arg, OTClientContextPtr clientContext)"
+# The name registration and lookup requests of a mapper.
+- struct:
+    name: TRegisterRequest
+    size: 28
+    members:
+    - {name: name, type: TNetbuf}
+    - {name: addr, type: TNetbuf}
+    - {name: flags, type: OTFlags}
+- struct:
+    name: TRegisterReply
+    size: 16
+    members:
+    - {name: addr, type: TNetbuf}
+    - {name: nameid, type: OTNameID}
+- struct:
+    name: TLookupRequest
+    size: 36
+    members:
+    - {name: name, type: TNetbuf}
+    - {name: addr, type: TNetbuf}
+    - {name: maxcnt, type: UInt32}
+    - {name: timeout, type: OTTimeout}
+    - {name: flags, type: OTFlags}
+- struct:
+    name: TLookupReply
+    size: 16
+    members:
+    - {name: names, type: TNetbuf}
+    - {name: rspcount, type: UInt32}
+- proto: "OSStatus OTRegisterName(MapperRef ref, TRegisterRequest *req, TRegisterReply *reply)"
+- proto: "OSStatus OTDeleteName(MapperRef ref, TNetbuf *name)"
+- proto: "OSStatus OTDeleteNameByID(MapperRef ref, OTNameID nameID)"
+- proto: "OSStatus OTLookupName(MapperRef ref, TLookupRequest *req, TLookupReply *reply)"
+# Lists and atomic operations.
+- proto: "void OTEnqueue(void **listHead, void *object, OTByteCount linkOffset)"
+- proto: "void *OTDequeue(void **listHead, OTByteCount linkOffset)"
+- proto: "OTLink *OTFindLink(OTList *list, OTListSearchUPP proc, const void *ref)"
+- proto: "OTLink *OTFindAndRemoveLink(OTList *list, OTListSearchUPP proc, const void *ref)"
+- proto: "SInt8 OTAtomicAdd8(SInt32 toAdd, SInt8 *dest)"
+- proto: "SInt16 OTAtomicAdd16(SInt32 toAdd, SInt16 *dest)"
+- proto: "Boolean OTCompareAndSwap8(UInt32 oldValue, UInt32 newValue, UInt8 *dest)"
+- proto: "Boolean OTCompareAndSwap16(UInt32 oldValue, UInt32 newValue, UInt16 *dest)"
+# The classic names call the functions with the client context of the
+# application (NULL).
+- define: {name: InitOpenTransport(), value: "InitOpenTransportInContext(kInitOTForApplicationMask, NULL)"}
+- define: {name: CloseOpenTransport(), value: "CloseOpenTransportInContext(NULL)"}
+- define: {name: "OTOpenEndpoint(config, oflag, info, err)", value: "OTOpenEndpointInContext(config, oflag, info, err, NULL)"}
+- define: {name: "OTAsyncOpenEndpoint(config, oflag, info, proc, contextPtr)", value: "OTAsyncOpenEndpointInContext(config, oflag, info, proc, contextPtr, NULL)"}
+- define: {name: "OTOpenMapper(config, oflag, err)", value: "OTOpenMapperInContext(config, oflag, err, NULL)"}
+- define: {name: "OTAsyncOpenMapper(config, oflag, proc, contextPtr)", value: "OTAsyncOpenMapperInContext(config, oflag, proc, contextPtr, NULL)"}
+- define: {name: "OTAlloc(ref, structType, fields, err)", value: "OTAllocInContext(ref, structType, fields, err, NULL)"}
+- define: {name: "OTAllocMem(s)", value: "OTAllocMemInContext(s, NULL)"}
+- define: {name: "OTCreateTimerTask(proc, arg)", value: "OTCreateTimerTaskInContext(proc, arg, NULL)"}
+- define: {name: "OTCreateDeferredTask(proc, arg)", value: "OTCreateDeferredTaskInContext(proc, arg, NULL)"}

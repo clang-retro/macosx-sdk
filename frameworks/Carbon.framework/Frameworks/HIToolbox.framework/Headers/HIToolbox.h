@@ -25,7 +25,6 @@
 #include <HIToolbox/HIArchive.h>
 #include <HIToolbox/HIGeometry.h>
 #include <HIToolbox/HIObject.h>
-#include <HIToolbox/HIShape.h>
 #include <HIToolbox/HITheme.h>
 #include <HIToolbox/HIToolbar.h>
 #include <HIToolbox/HIView.h>
