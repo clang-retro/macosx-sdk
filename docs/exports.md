@@ -71,7 +71,9 @@ the block says so.
   keeps it. Core Video moved from QuartzCore to a framework of its own in
 10.5, and 10.5 does not mark its symbols. `MOVED_IN_10_5` in the script
 names the 10.5 library of these symbols, so QuartzCore of 10.4 keeps
-them. Some libraries moved or got a new name in 10.5 (AE and
+them. 10.5 put the symbols of DiscRecordingEngine and
+DiscRecordingContent into DiscRecording. `MERGED_IN_10_5` names the
+10.5 library of these frameworks, so that 10.4 keeps them. Some libraries moved or got a new name in 10.5 (AE and
   LaunchServices moved from ApplicationServices to CoreServices, and
   `libcurl.3` became `libcurl.4`). When the install name of a 10.4
   library is not in 10.5, the script uses the 10.5 library with the same

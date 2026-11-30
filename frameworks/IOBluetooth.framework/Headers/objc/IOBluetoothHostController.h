@@ -1,0 +1,23 @@
+/*
+ * IOBluetoothHostController.h: the local Bluetooth host controller
+ * (10.5 and later).
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
+ * Written from the published IOBluetooth documentation.
+ */
+#import <Foundation/NSObject.h>
+#import <Foundation/NSDate.h>
+#import <IOBluetooth/Bluetooth.h>
+
+@class NSString;
+
+/* The local host controller. */
+@interface IOBluetoothHostController : NSObject
++ (IOBluetoothHostController *)defaultController;
+- (id)delegate;
+- (void)setDelegate:(id)delegate;
+- (BluetoothHCIPowerState)powerState;
+- (BluetoothClassOfDevice)classOfDevice;
+- (IOReturn)setClassOfDevice:(BluetoothClassOfDevice)classOfDevice forTimeInterval:(NSTimeInterval)seconds;
+- (NSString *)addressAsString;
+- (NSString *)nameAsString;
+@end

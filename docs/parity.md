@@ -80,7 +80,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | Core Video done; Core Image, Quartz and CoreData to do |
 | Accelerate, vecLib, vImage | Written (BLAS from the CBLAS standard); LAPACK made from CLAPACK | Yes (the other exports are Fortran aliases and private names) |
 | WebKit | WebKit open source (BSD) | To do |
-| The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | AddressBook, DVDPlayback and PreferencePanes done; the others to do |
+| The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | AddressBook, DiscRecording, DVDPlayback, IOBluetooth and PreferencePanes done; the others to do |
 | Kernel.framework | Darwin (xnu, IOKit families) | To do |
 
 ## Coverage of 10.4 (PowerPC)
@@ -111,8 +111,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreMIDIServer.framework | yes | 128 | 124 | 96% |
 | CoreServices.framework | yes | 3064 | 1643 | 53% |
 | DirectoryService.framework | yes | 95 | 95 | 100% |
-| DiscRecording.framework | no | 867 | 0 | 0% |
-| DiscRecordingUI.framework | no | 28 | 0 | 0% |
+| DiscRecording.framework | yes | 867 | 694 | 80% |
+| DiscRecordingUI.framework | yes | 28 | 25 | 89% |
 | DiskArbitration.framework | yes | 131 | 78 | 59% |
 | DrawSprocket.framework | no | 36 | 0 | 0% |
 | DVComponentGlue.framework | no | 25 | 0 | 0% |
@@ -125,8 +125,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | ICADevices.framework | no | 176 | 0 | 0% |
 | InstallerPlugins.framework | no | 9 | 0 | 0% |
 | InstantMessage.framework | no | 150 | 0 | 0% |
-| IOBluetooth.framework | no | 1056 | 0 | 0% |
-| IOBluetoothUI.framework | no | 29 | 0 | 0% |
+| IOBluetooth.framework | yes | 1056 | 259 | 24% |
+| IOBluetoothUI.framework | yes | 29 | 14 | 48% |
 | IOKit.framework | yes | 601 | 205 | 34% |
 | JavaEmbedding.framework | no | 26 | 0 | 0% |
 | Kerberos.framework | yes | 588 | 513 | 87% |
@@ -185,5 +185,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 28267 | 50% |
+| **All** | | 55919 | 29259 | 52% |
 <!-- parity table end -->
