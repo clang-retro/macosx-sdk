@@ -57,6 +57,25 @@ for release in "$@"; do
     build "$arch" "$release" coremidiserver "$here/link/coremidiserver.c" -framework CoreMIDIServer \
       -framework CoreFoundation
     build "$arch" "$release" iokit "$here/link/iokit.c" -framework IOKit -framework CoreFoundation
+    build "$arch" "$release" screensaver "$here/link/screensaver.m" -framework ScreenSaver \
+      -framework ExceptionHandling -framework AppKit -framework Foundation -lobjc
+    build "$arch" "$release" message "$here/link/message.m" -framework Message -framework Foundation -lobjc
+    case $release in
+    10.0|10.1|10.2) ;;
+    *) build "$arch" "$release" webkit "$here/link/webkit.m" -framework WebKit -framework AppKit \
+         -framework Foundation -lobjc
+       build "$arch" "$release" applescriptkit "$here/link/applescriptkit.m" -framework AppleScriptKit \
+         -framework Foundation -lobjc ;;
+    esac
+    case $release in
+    10.4|10.5)
+      build "$arch" "$release" coredata "$here/link/coredata.m" -framework CoreData -framework Foundation -lobjc
+      build "$arch" "$release" quartz "$here/link/quartz.m" -framework Quartz -framework AppKit \
+        -framework Foundation -lobjc
+      build "$arch" "$release" scripting "$here/link/scripting.m" -framework OSAKit -framework Automator \
+        -framework InstantMessage -framework XgridFoundation -framework SyncServices -framework AppKit \
+        -framework Foundation -lobjc ;;
+    esac
     case $release in
     10.0) ;;
     *) build "$arch" "$release" prefpane "$here/link/prefpane.m" -framework PreferencePanes \
