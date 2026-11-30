@@ -21,9 +21,9 @@ mkdir -p "$OUT"
 fails=0
 
 # These programs use only APIs that are not on x86_64 (Display
-# PostScript, the QuickTime C API, NSMailDelivery), or check the 32-bit
-# structure sizes. They are not built for x86_64.
-X86_64_SKIP="carbonsizes psops quicktime message"
+# PostScript, the QuickTime C API, NSMailDelivery). They are not built
+# for x86_64.
+X86_64_SKIP="psops quicktime message"
 
 # build ARCH RELEASE NAME SOURCE FLAGS...: compile and link one program.
 build() {

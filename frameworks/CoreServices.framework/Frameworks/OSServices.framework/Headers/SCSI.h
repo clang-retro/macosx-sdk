@@ -28,11 +28,13 @@ typedef struct SCSIHdr SCSIHdr;
 typedef struct SCSIExecIOPB SCSIExecIOPB;
 typedef struct SIMInitInfo SIMInitInfo;
 
+#if !__LP64__
 struct SCSIInstr {
     SInt16 scOpcode;
     SInt32 scParam1;
     SInt32 scParam2;
 };
+#endif
 
 enum {
     scInc = 1,
@@ -82,24 +84,30 @@ enum {
     scsiDirectionMask = 192,
 };
 
+#if !__LP64__
 struct DeviceIdent {
     UInt8 diReserved;
     UInt8 bus;
     UInt8 targetID;
     UInt8 LUN;
 };
+#endif
 
+#if !__LP64__
 union CDB {
     UInt8 *cdbPtr;
     UInt8 cdbBytes[16];
 };
+#endif
 
 typedef CDB *CDBPtr;
 
+#if !__LP64__
 struct SGRecord {
     Ptr SGAddr;
     UInt32 SGCount;
 };
+#endif
 
 typedef void (*SCSICallbackProcPtr)(void *scsiPB);
 typedef SCSICallbackProcPtr SCSICallbackUPP;
@@ -107,6 +115,7 @@ extern SCSICallbackUPP NewSCSICallbackUPP(SCSICallbackProcPtr userRoutine) AVAIL
 extern void DisposeSCSICallbackUPP(SCSICallbackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void InvokeSCSICallbackUPP(void *scsiPB, SCSICallbackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct SCSIHdr {
     struct SCSIHdr *qLink;
     SInt16 scsiReserved1;
@@ -121,9 +130,11 @@ struct SCSIHdr {
     Ptr scsiXPTprivate;
     SInt32 scsiReserved3;
 };
+#endif
 
 typedef SCSIHdr SCSI_PB;
 
+#if !__LP64__
 struct SCSIExecIOPB {
     struct SCSIHdr *qLink;
     SInt16 scsiReserved1;
@@ -176,6 +187,7 @@ struct SCSIExecIOPB {
     UInt8 XPTprivateFlags;
     UInt8 XPTextras[12];
 };
+#endif
 
 typedef SCSIExecIOPB SCSI_IO;
 

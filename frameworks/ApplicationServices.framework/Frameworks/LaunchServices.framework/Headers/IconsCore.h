@@ -52,13 +52,21 @@ extern OSErr GetIconRefFromComponent(Component inComponent, IconRef *outIconRef)
 
 struct IconFamilyElement {
     OSType elementType;
+#if __LP64__
+    SInt32 elementSize;
+#else
     Size elementSize;
+#endif
     UInt8 elementData[1];
 };
 
 struct IconFamilyResource {
     OSType resourceType;
+#if __LP64__
+    SInt32 resourceSize;
+#else
     Size resourceSize;
+#endif
     IconFamilyElement elements[1];
 };
 

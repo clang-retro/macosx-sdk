@@ -63,14 +63,11 @@
     - {name: cmDeviceModelDescTag, value: "'dmdd'"}
 - struct:
     name: CMDateTimeType
-    size: 12
+    size: 20
     members:
-    - {name: year, type: UInt16}
-    - {name: month, type: UInt16}
-    - {name: dayOfTheMonth, type: UInt16}
-    - {name: hours, type: UInt16}
-    - {name: minutes, type: UInt16}
-    - {name: seconds, type: UInt16}
+    - {name: typeDescriptor, type: OSType}
+    - {name: reserved, type: UInt32}
+    - {name: dateTime, type: CMDateTime}
 - struct:
     name: CMFixedXYZColor
     size: 12
@@ -96,7 +93,7 @@
     - {name: profileClass, type: OSType}
     - {name: dataColorSpace, type: OSType}
     - {name: profileConnectionSpace, type: OSType}
-    - {name: dateTime, type: CMDateTimeType}
+    - {name: dateTime, type: CMDateTime}
     - {name: CS2profileSignature, type: OSType}
     - {name: platform, type: OSType}
     - {name: flags, type: UInt32}
@@ -117,7 +114,7 @@
     - {name: profileClass, type: OSType}
     - {name: dataColorSpace, type: OSType}
     - {name: profileConnectionSpace, type: OSType}
-    - {name: dateTime, type: CMDateTimeType}
+    - {name: dateTime, type: CMDateTime}
     - {name: CS2profileSignature, type: OSType}
     - {name: platform, type: OSType}
     - {name: flags, type: UInt32}

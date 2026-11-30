@@ -91,7 +91,11 @@ enum {
     cmDeviceModelDescTag = 'dmdd',
 };
 
-struct CMDateTimeType {
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
+struct CMDateTime {
     UInt16 year;
     UInt16 month;
     UInt16 dayOfTheMonth;
@@ -99,22 +103,56 @@ struct CMDateTimeType {
     UInt16 minutes;
     UInt16 seconds;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
+struct CMDateTimeType {
+    OSType typeDescriptor;
+    UInt32 reserved;
+    CMDateTime dateTime;
+};
+#if __LP64__
+#pragma pack(pop)
+#endif
+
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMFixedXYZColor {
     Fixed X;
     Fixed Y;
     Fixed Z;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMFixedXYColor {
     Fixed x;
     Fixed y;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 typedef unsigned char CMProfileMD5[16];
 
 typedef CMProfileMD5 *CMProfileMD5Ptr;
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CM2Header {
     UInt32 size;
     OSType CMMType;
@@ -122,7 +160,7 @@ struct CM2Header {
     OSType profileClass;
     OSType dataColorSpace;
     OSType profileConnectionSpace;
-    CMDateTimeType dateTime;
+    CMDateTime dateTime;
     OSType CS2profileSignature;
     OSType platform;
     UInt32 flags;
@@ -134,7 +172,14 @@ struct CM2Header {
     OSType creator;
     char reserved[44];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CM4Header {
     UInt32 size;
     OSType CMMType;
@@ -142,7 +187,7 @@ struct CM4Header {
     OSType profileClass;
     OSType dataColorSpace;
     OSType profileConnectionSpace;
-    CMDateTimeType dateTime;
+    CMDateTime dateTime;
     OSType CS2profileSignature;
     OSType platform;
     UInt32 flags;
@@ -155,15 +200,9 @@ struct CM4Header {
     CMProfileMD5 digest;
     char reserved[28];
 };
-
-struct CMDateTime {
-    UInt16 year;
-    UInt16 month;
-    UInt16 dayOfTheMonth;
-    UInt16 hours;
-    UInt16 minutes;
-    UInt16 seconds;
-};
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 #pragma options align=reset
 

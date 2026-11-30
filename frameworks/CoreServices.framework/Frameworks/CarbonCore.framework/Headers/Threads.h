@@ -41,7 +41,7 @@ enum {
     kPreemptiveThread = 2,
 };
 
-typedef UInt32 ThreadID;
+typedef unsigned long ThreadID;
 
 enum {
     kNoThreadID = 0,

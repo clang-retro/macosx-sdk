@@ -804,24 +804,34 @@ extern ComponentResult XMLParseSetCommentHandler(ComponentInstance aParser, Comm
 
 extern ComponentResult XMLParseSetCDataHandler(ComponentInstance aParser, CDataHandlerUPP cdata) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
+#if !__LP64__
 struct TimeCodeTime {
     UInt8 hours;
     UInt8 minutes;
     UInt8 seconds;
     UInt8 frames;
 };
+#endif
 
+#if !__LP64__
 struct TimeCodeCounter {
     long counter;
 };
+#endif
 
+#if !__LP64__
 union TimeCodeRecord {
     TimeCodeTime t;
     TimeCodeCounter c;
 };
+#endif
 
 struct TimeCodeDef {
+#if __LP64__
+    SInt32 flags;
+#else
     long flags;
+#endif
     TimeScale fTimeScale;
     TimeValue frameDuration;
     UInt8 numFrames;
@@ -843,6 +853,7 @@ typedef TimeCodeDescription *TimeCodeDescriptionPtr;
 
 typedef TimeCodeDescription **TimeCodeDescriptionHandle;
 
+#if !__LP64__
 struct TCTextOptions {
     short txFont;
     short txFace;
@@ -851,6 +862,7 @@ struct TCTextOptions {
     RGBColor foreColor;
     RGBColor backColor;
 };
+#endif
 
 typedef TCTextOptions *TCTextOptionsPtr;
 

@@ -27,8 +27,9 @@
     - {name: kFNSCurSysInfoVersion, value: 1}
 - typedef: {name: FNSFeatureFlags, type: UInt32}
 - struct:
+    align: power
     name: FNSSysInfo
-    size: 26
+    size: 28
     members:
     - {name: iSysInfoVersion, type: FNSObjectVersion}
     - {name: oFeatures, type: FNSFeatureFlags}

@@ -11,7 +11,7 @@
     type: uint16_t
 - typedef:
     name: ProcInfoType
-    type: uint32_t
+    type: unsigned long
 - typedef:
     name: RegisterSelectorType
     type: uint16_t

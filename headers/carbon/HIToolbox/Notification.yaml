@@ -14,6 +14,7 @@
       type: INTEGER
     - name: nmPrivate
       type: LONGINT
+      lp64: long
     - name: nmReserved
       type: INTEGER
     - name: nmMark
@@ -28,6 +29,7 @@
       type: ProcPtr
     - name: nmRefCon
       type: LONGINT
+      lp64: long
     size: 36
 - typedef:
     name: NMRecPtr

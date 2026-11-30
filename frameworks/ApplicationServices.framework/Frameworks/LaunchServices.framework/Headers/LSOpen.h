@@ -53,7 +53,11 @@ enum {
 
 struct LSLaunchFSRefSpec {
     const FSRef *appRef;
+#if __LP64__
+    ItemCount numDocs;
+#else
     UInt32 numDocs;
+#endif
     const FSRef *itemRefs;
     const AEDesc *passThruParams;
     LSLaunchFlags launchFlags;

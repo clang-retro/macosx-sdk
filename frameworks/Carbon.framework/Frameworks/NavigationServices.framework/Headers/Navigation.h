@@ -49,6 +49,7 @@ enum {
 
 typedef UInt32 NavDialogOptionFlags;
 
+#if !__LP64__
 struct NavDialogCreationOptions {
     UInt16 version;
     NavDialogOptionFlags optionFlags;
@@ -65,6 +66,7 @@ struct NavDialogCreationOptions {
     WindowRef parentWindow;
     char reserved[16];
 };
+#endif
 
 extern OSErr NavGetDefaultDialogOptions(NavDialogOptions *dialogOptions) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -195,6 +197,7 @@ enum {
     kNavReplyRecordVersion = 2,
 };
 
+#if !__LP64__
 struct NavReplyRecord {
     UInt16 version;
     Boolean validRecord;
@@ -210,6 +213,7 @@ struct NavReplyRecord {
     UInt8 reserved2;
     char reserved[225];
 };
+#endif
 
 enum {
     kNavMenuItemSpecVersion = 0,
@@ -237,6 +241,7 @@ enum {
     kNavDialogOptionsVersion = 0,
 };
 
+#if !__LP64__
 struct NavDialogOptions {
     UInt16 version;
     NavDialogOptionFlags dialogOptionFlags;
@@ -251,6 +256,7 @@ struct NavDialogOptions {
     NavMenuItemSpecArrayHandle popupExtension;
     char reserved[494];
 };
+#endif
 
 struct NavFileOrFolderInfo {
     UInt16 version;
@@ -296,6 +302,7 @@ struct NavEventData {
     SInt16 itemHit;
 };
 
+#if !__LP64__
 struct NavCBRec {
     UInt16 version;
     NavContext context;
@@ -306,6 +313,7 @@ struct NavCBRec {
     NavUserAction userAction;
     char reserved[218];
 };
+#endif
 
 struct NavTypeList {
     OSType componentSignature;

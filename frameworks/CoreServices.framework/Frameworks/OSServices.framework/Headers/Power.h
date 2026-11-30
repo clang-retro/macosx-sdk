@@ -109,36 +109,46 @@ extern OSErr SetWUTime(SInt32 wTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr DisableWUTime(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct BatteryInfo {
     UInt8 flags;
     UInt8 warningLevel;
     UInt8 reserved;
     UInt8 batteryLevel;
 };
+#endif
 
+#if !__LP64__
 struct BatteryTimeRec {
     UInt32 expectedBatteryTime;
     UInt32 minimumBatteryTime;
     UInt32 maximumBatteryTime;
     UInt32 timeUntilCharged;
 };
+#endif
 
+#if !__LP64__
 struct WakeupTime {
     UInt32 wakeTime;
     Boolean wakeEnabled;
     SInt8 filler;
 };
+#endif
 
+#if !__LP64__
 struct StartupTime {
     UInt32 startTime;
     Boolean startEnabled;
     SInt8 filler;
 };
+#endif
 
+#if !__LP64__
 struct ActivityInfo {
     SInt16 ActivityType;
     UInt32 ActivityTime;
 };
+#endif
 
 typedef SInt8 SoundMixerByte;
 
@@ -148,6 +158,7 @@ extern HDSpindownUPP NewHDSpindownUPP(HDSpindownProcPtr userRoutine) AVAILABLE_M
 extern void DisposeHDSpindownUPP(HDSpindownUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void InvokeHDSpindownUPP(HDQueueElement *theElement, HDSpindownUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct HDQueueElement {
     HDQueueElement *hdQLink;
     SInt16 hdQType;
@@ -155,6 +166,7 @@ struct HDQueueElement {
     HDSpindownUPP hdProc;
     SInt32 hdUser;
 };
+#endif
 
 typedef void (*PMgrStateChangeProcPtr)(PMgrQueueElement *theElement, SInt32 stateBits);
 typedef PMgrStateChangeProcPtr PMgrStateChangeUPP;
@@ -162,6 +174,7 @@ extern PMgrStateChangeUPP NewPMgrStateChangeUPP(PMgrStateChangeProcPtr userRouti
 extern void DisposePMgrStateChangeUPP(PMgrStateChangeUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void InvokePMgrStateChangeUPP(PMgrQueueElement *theElement, SInt32 stateBits, PMgrStateChangeUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct PMgrQueueElement {
     PMgrQueueElement *pmQLink;
     SInt16 pmQType;
@@ -170,6 +183,7 @@ struct PMgrQueueElement {
     PMgrStateChangeUPP pmProc;
     SInt32 pmUser;
 };
+#endif
 
 enum {
     hasWakeupTimer = 0,

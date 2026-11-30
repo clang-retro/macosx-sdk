@@ -180,7 +180,7 @@
     - {name: glyphID, type: GlyphID}
     - {name: reserved, type: UInt16}
     - {name: layoutFlags, type: UInt32}
-    - {name: charIndex, type: UniCharArrayOffset}
+    - {name: charIndex, type: UniCharArrayOffset, lp64: UniCharArrayOffset}
     - {name: style, type: ATSUStyle}
     - {name: deltaY, type: Float32}
     - {name: idealX, type: Float32}
@@ -269,8 +269,8 @@
     name: ATSUStyleRunInfo
     size: 8
     members:
-    - {name: runLength, type: UniCharCount}
-    - {name: styleObjectIndex, type: ItemCount}
+    - {name: runLength, type: UniCharCount, lp64: UInt32}
+    - {name: styleObjectIndex, type: ItemCount, lp64: UInt32}
 - typedef: {name: ATSUDirectDataSelector, type: UInt32}
 - enum:
     values:

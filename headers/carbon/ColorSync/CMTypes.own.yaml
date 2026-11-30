@@ -197,8 +197,8 @@
     - {name: rowBytes, type: long}
     - {name: pixelSize, type: long}
     - {name: space, type: CMBitmapColorSpace}
-    - {name: user1, type: long}
-    - {name: user2, type: long}
+    - {name: user1, type: long, lp64: UInt32}
+    - {name: user2, type: long, lp64: UInt32}
 - callback: OSErr CMFlattenProcPtr(long command, long *size, void *data, void *refCon)
 - callback: Boolean CMBitmapCallBackProcPtr(long progress, void *refCon)
 - callback: Boolean CMConcatCallBackProcPtr(long progress, void *refCon)
@@ -229,7 +229,7 @@
     name: CMPathLocation
     size: 256
     members:
-    - {name: path, type: "char[256]"}
+    - {name: path, type: "char[256]", lp64: 'char[1024]'}
 - struct:
     name: CMBufferLocation
     size: 8

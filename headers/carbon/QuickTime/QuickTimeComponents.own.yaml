@@ -424,7 +424,7 @@
 - struct:
     name: TimeCodeDef
     members:
-    - {name: flags, type: long}
+    - {name: flags, type: long, lp64: SInt32}
     - {name: fTimeScale, type: TimeScale}
     - {name: frameDuration, type: TimeValue}
     - {name: numFrames, type: UInt8}

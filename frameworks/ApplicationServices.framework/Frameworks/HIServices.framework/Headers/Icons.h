@@ -141,6 +141,7 @@ enum {
 
 typedef UInt32 IconSelectorValue;
 
+#if !__LP64__
 struct CIcon {
     PixMap iconPMap;
     BitMap iconMask;
@@ -148,6 +149,7 @@ struct CIcon {
     Handle iconData;
     SInt16 iconMaskData[1];
 };
+#endif
 
 typedef CIcon *CIconPtr;
 

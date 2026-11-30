@@ -247,7 +247,7 @@ struct CtlCTab {
     SInt32 ccSeed;
     SInt16 ccReserved;
     SInt16 ctSize;
-    cSpecArray ctTable;
+    ColorSpec ctTable[4];
 };
 
 typedef CtlCTab *CCTabPtr;

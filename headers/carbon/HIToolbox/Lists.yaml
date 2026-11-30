@@ -45,6 +45,7 @@
       type: SignedByte
     - name: clikTime
       type: LONGINT
+      lp64: long
     - name: clikLoc
       type: Point
     - name: mouseLoc
@@ -55,6 +56,7 @@
       type: Cell
     - name: refCon
       type: LONGINT
+      lp64: long
     - name: listDefProc
       type: Handle
     - name: userHandle

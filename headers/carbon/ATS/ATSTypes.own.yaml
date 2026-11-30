@@ -88,20 +88,20 @@
     size: 60
     members:
     - {name: version, type: UInt32}
-    - {name: ascent, type: Float32}
-    - {name: descent, type: Float32}
-    - {name: leading, type: Float32}
-    - {name: avgAdvanceWidth, type: Float32}
-    - {name: maxAdvanceWidth, type: Float32}
-    - {name: minLeftSideBearing, type: Float32}
-    - {name: minRightSideBearing, type: Float32}
-    - {name: stemWidth, type: Float32}
-    - {name: stemHeight, type: Float32}
-    - {name: capHeight, type: Float32}
-    - {name: xHeight, type: Float32}
-    - {name: italicAngle, type: Float32}
-    - {name: underlinePosition, type: Float32}
-    - {name: underlineThickness, type: Float32}
+    - {name: ascent, type: Float32, lp64: CGFloat}
+    - {name: descent, type: Float32, lp64: CGFloat}
+    - {name: leading, type: Float32, lp64: CGFloat}
+    - {name: avgAdvanceWidth, type: Float32, lp64: CGFloat}
+    - {name: maxAdvanceWidth, type: Float32, lp64: CGFloat}
+    - {name: minLeftSideBearing, type: Float32, lp64: CGFloat}
+    - {name: minRightSideBearing, type: Float32, lp64: CGFloat}
+    - {name: stemWidth, type: Float32, lp64: CGFloat}
+    - {name: stemHeight, type: Float32, lp64: CGFloat}
+    - {name: capHeight, type: Float32, lp64: CGFloat}
+    - {name: xHeight, type: Float32, lp64: CGFloat}
+    - {name: italicAngle, type: Float32, lp64: CGFloat}
+    - {name: underlinePosition, type: Float32, lp64: CGFloat}
+    - {name: underlineThickness, type: Float32, lp64: CGFloat}
 - enum:
     values:
     - {name: kATSItalicQDSkew, value: (1 << 16) / 4}
@@ -122,7 +122,7 @@
     members:
     - {name: vectors, type: UInt32}
     - {name: controlBits, type: "UInt32[1]"}
-    - {name: vector, type: "Float32Point[1]"}
+    - {name: vector, type: "Float32Point[1]", lp64: 'CGPoint[1]'}
 - struct:
     name: ATSUCurvePaths
     size: 20
@@ -133,17 +133,17 @@
     name: ATSGlyphIdealMetrics
     size: 24
     members:
-    - {name: advance, type: Float32Point}
-    - {name: sideBearing, type: Float32Point}
-    - {name: otherSideBearing, type: Float32Point}
+    - {name: advance, type: Float32Point, lp64: CGPoint}
+    - {name: sideBearing, type: Float32Point, lp64: CGPoint}
+    - {name: otherSideBearing, type: Float32Point, lp64: CGPoint}
 - struct:
     name: ATSGlyphScreenMetrics
     size: 40
     members:
-    - {name: deviceAdvance, type: Float32Point}
-    - {name: topLeft, type: Float32Point}
+    - {name: deviceAdvance, type: Float32Point, lp64: CGPoint}
+    - {name: topLeft, type: Float32Point, lp64: CGPoint}
     - {name: height, type: UInt32}
     - {name: width, type: UInt32}
-    - {name: sideBearing, type: Float32Point}
-    - {name: otherSideBearing, type: Float32Point}
+    - {name: sideBearing, type: Float32Point, lp64: CGPoint}
+    - {name: otherSideBearing, type: Float32Point, lp64: CGPoint}
 - typedef: {name: GlyphID, type: ATSGlyphRef}

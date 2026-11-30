@@ -126,8 +126,12 @@ struct LSItemInfoRecord {
     OSType filetype;
     OSType creator;
     CFStringRef extension;
+#if !__LP64__
     CFStringRef iconFileName;
+#endif
+#if !__LP64__
     LSKindID kindID;
+#endif
 };
 
 typedef OptionBits LSHandlerOptions;

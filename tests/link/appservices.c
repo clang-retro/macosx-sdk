@@ -168,18 +168,18 @@ int main(void)
 #endif
 	{
 		SpeechDoneUPP done = NewSpeechDoneUPP(NULL);
-		CMSearchRecord search;
-		CMProfileSearchRef found;
-		UInt32 nfound = 0;
 		DisposeSpeechDoneUPP(done);
-		search.searchMask = cmMatchAnyProfile;
-		search.filter = NULL;
 #if !__LP64__
-		if (CMNewProfileSearch(&search, NULL, &nfound, &found) == noErr)
-			CMDisposeProfileSearch(found);
-#else
-		(void)found;
-		(void)nfound;
+		{
+			/* The 64-bit SDK does not have the profile search. */
+			CMSearchRecord search;
+			CMProfileSearchRef found;
+			UInt32 nfound = 0;
+			search.searchMask = cmMatchAnyProfile;
+			search.filter = NULL;
+			if (CMNewProfileSearch(&search, NULL, &nfound, &found) == noErr)
+				CMDisposeProfileSearch(found);
+		}
 #endif
 	}
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040

@@ -14,6 +14,7 @@
       type: INTEGER
     - name: evtQMessage
       type: LONGINT
+      lp64: long
     - name: evtQWhen
       type: LONGINT
     - name: evtQWhere

@@ -140,8 +140,8 @@
     - name: ctSize
       type: INTEGER
     - name: ctTable
-      type: cSpecArray
-    size: 16
+      type: 'ColorSpec[4]'
+    size: 40
 - typedef:
     name: CCTabPtr
     type: CtlCTab*

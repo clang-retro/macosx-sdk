@@ -118,6 +118,7 @@ extern long OTCreateDeferredTaskInContext(OTProcessUPP upp, void *arg, OTClientC
 
 typedef UInt32 OTFlags;
 
+#if !__LP64__
 #pragma options align=power
 struct TNetbuf {
     OTByteCount maxlen;
@@ -125,20 +126,26 @@ struct TNetbuf {
     UInt8 *buf;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 struct TRegisterRequest {
     TNetbuf name;
     TNetbuf addr;
     OTFlags flags;
 };
+#endif
 
 typedef SInt32 OTNameID;
 
+#if !__LP64__
 struct TRegisterReply {
     TNetbuf addr;
     OTNameID nameid;
 };
+#endif
 
+#if !__LP64__
 struct TLookupRequest {
     TNetbuf name;
     TNetbuf addr;
@@ -146,11 +153,14 @@ struct TLookupRequest {
     OTTimeout timeout;
     OTFlags flags;
 };
+#endif
 
+#if !__LP64__
 struct TLookupReply {
     TNetbuf names;
     UInt32 rspcount;
 };
+#endif
 
 extern OSStatus OTRegisterName(MapperRef ref, TRegisterRequest *req, TRegisterReply *reply) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -407,6 +417,7 @@ enum {
 
 #define kOTNetbufDataIsOTData kNetbufDataIsOTData
 
+#if !__LP64__
 #pragma options align=power
 struct OTData {
     void *fNext;
@@ -414,21 +425,27 @@ struct OTData {
     OTByteCount fLen;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct OTAddress {
     OTAddressType fAddressType;
     UInt8 fAddress[1];
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct TBind {
     TNetbuf addr;
     OTQLen qlen;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct TDiscon {
     TNetbuf udata;
@@ -436,7 +453,9 @@ struct TDiscon {
     OTSequence sequence;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct TCall {
     TNetbuf addr;
@@ -445,7 +464,9 @@ struct TCall {
     OTSequence sequence;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct TUnitData {
     TNetbuf addr;
@@ -453,7 +474,9 @@ struct TUnitData {
     TNetbuf udata;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct TUDErr {
     TNetbuf addr;
@@ -461,14 +484,18 @@ struct TUDErr {
     SInt32 error;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct TOptMgmt {
     TNetbuf opt;
     OTFlags flags;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct TOptionHeader {
     OTByteCount len;
@@ -477,7 +504,9 @@ struct TOptionHeader {
     UInt32 status;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct TOption {
     OTByteCount len;
@@ -487,7 +516,9 @@ struct TOption {
     UInt32 value[1];
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct TEndpointInfo {
     OTDataSize addr;
@@ -500,24 +531,31 @@ struct TEndpointInfo {
     UInt32 flags;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct OTLink {
     struct OTLink *fNext;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct OTLIFO {
     OTLink *fHead;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct OTList {
     OTLink *fHead;
 };
 #pragma options align=reset
+#endif
 
 extern OSStatus OTCloseProvider(ProviderRef ref) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 

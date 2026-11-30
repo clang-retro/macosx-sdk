@@ -231,7 +231,11 @@ struct ATSUGlyphInfo {
     GlyphID glyphID;
     UInt16 reserved;
     UInt32 layoutFlags;
+#if __LP64__
     UniCharArrayOffset charIndex;
+#else
+    UniCharArrayOffset charIndex;
+#endif
     ATSUStyle style;
     Float32 deltaY;
     Float32 idealX;
@@ -336,8 +340,16 @@ enum {
 };
 
 struct ATSUStyleRunInfo {
+#if __LP64__
+    UInt32 runLength;
+#else
     UniCharCount runLength;
+#endif
+#if __LP64__
+    UInt32 styleObjectIndex;
+#else
     ItemCount styleObjectIndex;
+#endif
 };
 
 typedef UInt32 ATSUDirectDataSelector;

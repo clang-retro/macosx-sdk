@@ -43,7 +43,7 @@ typedef FileType TypesBlock[64];
 
 typedef FileType *TypesBlockPtr;
 
-typedef short TranslationAttributes;
+typedef OptionBits TranslationAttributes;
 
 enum {
     taDstDocNeedsResourceFork = 1,

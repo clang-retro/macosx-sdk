@@ -127,7 +127,44 @@ The script also writes:
   Apple's SDK. It includes the umbrella header;
 - `tests/link/carbonsizes.c`, which checks the size of each struct
   whose definition gives one. It checks the structs of a header only if
-  the release has the header (it tests the include guard).
+  the release has the header (it tests the include guard). In 64-bit
+  code it checks the sizes of `headers/carbon-lp64-sizes.txt`.
+
+## The 64-bit layout
+
+Mac OS X 10.6 has the Carbon structs in x86_64 code too. Their layout
+is not the 32-bit layout:
+
+- The alignment is 2 bytes (`#pragma pack(push, 2)`), not mac68k. The
+  structs of ColorSync have the natural alignment (`LP64_NATURAL` in
+  `tools/gen-carbon.py`).
+- Many `long` members stay `long` (8 bytes), and some members get other
+  types (`CGFloat`, `CGPoint`, a larger array).
+- The 64-bit SDK does not have all structs.
+
+The definitions give this layout with these keys:
+
+| Key | Result |
+| --- | --- |
+| member `lp64: TYPE` | The member has the type TYPE in 64-bit code. |
+| member `if: CONDITION` | The member is in the struct only if CONDITION is true (for example `__LP64__`). |
+| struct `lp64_align: natural` | The struct has the natural alignment in 64-bit code. |
+
+`headers/carbon-lp64-sizes.txt` gives the x86_64 size of each struct
+that has a size in its definition. "-" tells that the 64-bit SDK does
+not have the struct. Then the 64-bit headers declare the struct name,
+but not its members. The script keeps the members if a 64-bit struct
+or an array type holds the struct.
+
+We measured the sizes and the member offsets with `sizeof` and
+`offsetof` against Apple's SDKs of 10.4, 10.5 and 10.6, on a computer
+that has them. Only names and numbers came back from that computer.
+The measurements also fixed some 32-bit structs (for example
+`GetVolParmsInfoBuffer`, `CtlCTab` and the full arrays of the TextEdit
+records). Four i386 structs still have a different size:
+`FPUInformationIntel`, `ExtendedSoundComponentData`,
+`InstrumentAboutInfo` (their members have other names in the SDK) and
+`ProgressTrackInfo` (1 byte from 10.5).
 
 ## Coverage
 

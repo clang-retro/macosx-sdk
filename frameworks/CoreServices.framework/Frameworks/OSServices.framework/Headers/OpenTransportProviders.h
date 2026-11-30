@@ -78,6 +78,7 @@ enum {
     INET_UDP = 17,
 };
 
+#if !__LP64__
 #pragma options align=power
 struct InetAddress {
     OTAddressType fAddressType;
@@ -86,35 +87,45 @@ struct InetAddress {
     UInt8 fUnused[8];
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct DNSAddress {
     OTAddressType fAddressType;
     InetDomainName fName;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct InetHostInfo {
     InetDomainName name;
     InetHost addrs[10];
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct InetSysInfo {
     char cpuType[32];
     char osType[32];
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct InetMailExchange {
     UInt16 preference;
     InetDomainName exchange;
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct DNSQueryInfo {
     UInt16 qType;
@@ -126,7 +137,9 @@ struct DNSQueryInfo {
     char resourceData[4];
 };
 #pragma options align=reset
+#endif
 
+#if !__LP64__
 #pragma options align=power
 struct InetInterfaceInfo {
     InetHost fAddress;
@@ -144,6 +157,7 @@ struct InetInterfaceInfo {
     UInt8 fReserved[252];
 };
 #pragma options align=reset
+#endif
 
 extern OSStatus OTInetStringToHost(const char *str, InetHost *host) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 

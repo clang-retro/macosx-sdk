@@ -105,8 +105,11 @@ int main(void)
 		return 15;
 	{
 		UInt32 urlVersion;
+#if !__LP64__
+		/* The 64-bit SDK does not have the Color Picker. */
 		RGBColor rgb = {0xFFFF, 0, 0};
 		HSVColor hsv;
+#endif
 
 		if (URLGetURLAccessVersion(&urlVersion) != noErr)
 			return 18;
@@ -124,9 +127,6 @@ int main(void)
 			events++;
 		HRScreenConfigurationChanged();
 		RGB2HSV(&rgb, &hsv);
-#else
-		(void)rgb;
-		(void)hsv;
 #endif
 		if (AHGotoMainTOC(kAHApplicationHelpTOC) == noErr)
 			events++;
@@ -140,17 +140,15 @@ int main(void)
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
 	{
+#if !__LP64__
+		/* The 64-bit SDK does not have Navigation Services. */
 		NavDialogCreationOptions navOptions;
 		CFIndex layouts;
 
-#if !__LP64__
 		if (NavGetDefaultDialogCreationOptions(&navOptions) != noErr)
 			return 16;
 		if (KLGetKeyboardLayoutCount(&layouts) != noErr)
 			return 17;
-#else
-		(void)navOptions;
-		(void)layouts;
 #endif
 		if (FPIsFontPanelVisible())
 			events++;

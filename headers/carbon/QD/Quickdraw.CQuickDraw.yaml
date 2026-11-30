@@ -116,6 +116,7 @@
       type: Handle
     - name: gdReserved
       type: LONGINT
+      lp64: long
     size: 62
 - typedef:
     name: DeviceLoopFlags
@@ -149,12 +150,17 @@
       type: INTEGER
     - name: pmWindow
       type: GrafPtr
+      if: '!__LP64__'
     - name: pmPrivate
       type: INTEGER
+      if: '!__LP64__'
     - name: pmDevices
       type: LONGINT
+      if: '!__LP64__'
     - name: pmSeeds
       type: Handle
+      if: '!__LP64__'
+    - {name: pmDataFields, type: 'short[7]', if: __LP64__}
     - name: pmInfo
       type: ColorInfo[1]
     size: 32
@@ -260,10 +266,12 @@
       type: int16_t
     - name: size
       type: int32_t[4]
+      lp64: 'long[4]'
     - name: style
       type: int16_t
     - name: nameOffset
       type: int32_t
+      lp64: long
     size: 26
 - typedef:
     name: FontSpecPtr
@@ -278,6 +286,7 @@
       type: int16_t
     - name: uniqueColors
       type: int32_t
+      lp64: long
     - name: thePalette
       type: PaletteHandle
     - name: theColorTable
@@ -292,40 +301,55 @@
       type: Rect
     - name: textCount
       type: int32_t
+      lp64: long
     - name: lineCount
       type: int32_t
+      lp64: long
     - name: rectCount
       type: int32_t
+      lp64: long
     - name: rRectCount
       type: int32_t
+      lp64: long
     - name: ovalCount
       type: int32_t
+      lp64: long
     - name: arcCount
       type: int32_t
+      lp64: long
     - name: polyCount
       type: int32_t
+      lp64: long
     - name: regionCount
       type: int32_t
+      lp64: long
     - name: bitMapCount
       type: int32_t
+      lp64: long
     - name: pixMapCount
       type: int32_t
+      lp64: long
     - name: commentCount
       type: int32_t
+      lp64: long
     - name: uniqueComments
       type: int32_t
+      lp64: long
     - name: commentHandle
       type: CommentSpecHandle
     - name: uniqueFonts
       type: int32_t
+      lp64: long
     - name: fontHandle
       type: FontSpecHandle
     - name: fontNamesHandle
       type: Handle
     - name: reserved1
       type: int32_t
+      lp64: long
     - name: reserved2
       type: int32_t
+      lp64: long
     size: 104
 - typedef:
     name: PictInfoPtr

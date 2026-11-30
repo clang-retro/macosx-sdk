@@ -102,9 +102,17 @@ enum {
 struct SpeechErrorInfo {
     SInt16 count;
     OSErr oldest;
+#if __LP64__
+    long oldPos;
+#else
     SInt32 oldPos;
+#endif
     OSErr newest;
+#if __LP64__
+    long newPos;
+#else
     SInt32 newPos;
+#endif
 };
 
 struct SpeechVersionInfo {

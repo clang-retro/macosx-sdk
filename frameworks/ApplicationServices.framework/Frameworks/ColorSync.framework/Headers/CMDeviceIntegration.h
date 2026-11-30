@@ -70,13 +70,24 @@ enum {
     cmDeviceProfileInfoVersion2 = 131072,
 };
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMDeviceScope {
     CFStringRef deviceUser;
     CFStringRef deviceHost;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 typedef CMDeviceScope CMDeviceProfileScope;
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMDeviceInfo {
     UInt32 dataVersion;
     CMDeviceClass deviceClass;
@@ -88,9 +99,16 @@ struct CMDeviceInfo {
     UInt32 profileCount;
     UInt32 reserved;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 typedef CMDeviceInfo *CMDeviceInfoPtr;
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMDeviceProfileInfo {
     UInt32 dataVersion;
     CMDeviceProfileID profileID;
@@ -98,7 +116,14 @@ struct CMDeviceProfileInfo {
     CFDictionaryRef profileName;
     UInt32 reserved;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct NCMDeviceProfileInfo {
     UInt32 dataVersion;
     CMDeviceProfileID profileID;
@@ -107,11 +132,21 @@ struct NCMDeviceProfileInfo {
     CMDeviceProfileScope profileScope;
     UInt32 reserved;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMDeviceProfileArray {
     UInt32 profileCount;
     CMDeviceProfileInfo profiles[1];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 typedef CMDeviceProfileArray *CMDeviceProfileArrayPtr;
 

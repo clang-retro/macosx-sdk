@@ -70,17 +70,22 @@ enum {
     kQTVRObjectType = 'obje',
 };
 
+#if !__LP64__
 struct QTVRFloatPoint {
     float x;
     float y;
 };
+#endif
 
+#if !__LP64__
 struct QTVRCursorRecord {
     UInt16 theType;
     SInt16 rsrcID;
     Handle handle;
 };
+#endif
 
+#if !__LP64__
 struct QTVRAreaOfInterest {
     float panAngle;
     float tiltAngle;
@@ -88,7 +93,9 @@ struct QTVRAreaOfInterest {
     float height;
     UInt32 flags;
 };
+#endif
 
+#if !__LP64__
 struct QTVRInterceptRecord {
     SInt32 reserved1;
     SInt32 selector;
@@ -97,6 +104,7 @@ struct QTVRInterceptRecord {
     SInt32 paramCount;
     void *parameter[6];
 };
+#endif
 
 typedef QTVRInterceptRecord *QTVRInterceptPtr;
 

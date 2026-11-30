@@ -34,20 +34,50 @@ typedef AEKeyword LAPropertyKey;
 
 typedef DescType LAPropertyType;
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct LAMorphemeRec {
+#if __LP64__
+    UInt32 sourceTextLength;
+#else
     ByteCount sourceTextLength;
+#endif
     LogicalAddress sourceTextPtr;
+#if __LP64__
+    UInt32 morphemeTextLength;
+#else
     ByteCount morphemeTextLength;
+#endif
     LogicalAddress morphemeTextPtr;
     UInt32 partOfSpeech;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct LAMorphemesArray {
     ItemCount morphemesCount;
+#if __LP64__
+    UInt32 processedTextLength;
+#else
     ByteCount processedTextLength;
+#endif
+#if __LP64__
+    UInt32 morphemesTextLength;
+#else
     ByteCount morphemesTextLength;
+#endif
     LAMorphemeRec morphemes[1];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 typedef LAMorphemesArray *LAMorphemesArrayPtr;
 

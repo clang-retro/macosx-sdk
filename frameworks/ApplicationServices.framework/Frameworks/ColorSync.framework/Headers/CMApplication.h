@@ -40,23 +40,48 @@ enum {
     cmProfileIterateDataVersion3 = 196608,
 };
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 union CMAppleProfileHeader {
     CM2Header cm2;
     CM4Header cm4;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMConcatProfileSet {
     UInt16 keyIndex;
     UInt16 count;
     CMProfileRef profileSet[1];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct NCMConcatProfileSpec {
     UInt32 renderingIntent;
     UInt32 transformTag;
     CMProfileRef profile;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct NCMConcatProfileSet {
     OSType cmm;
     UInt32 flags;
@@ -64,17 +89,42 @@ struct NCMConcatProfileSet {
     UInt32 profileCount;
     NCMConcatProfileSpec profileSpecs[1];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if !__LP64__
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMMInfoRecord {
     OSType CMMType;
     long CMMVersion;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
+#endif
 
+#if !__LP64__
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMCWInfoRecord {
     UInt32 cmmCount;
     CMMInfoRecord cmmInfo[2];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMMakeAndModel {
     OSType manufacturer;
     UInt32 model;
@@ -85,7 +135,14 @@ struct CMMakeAndModel {
     UInt32 reserved3;
     UInt32 reserved4;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMProfileIterateData {
     UInt32 dataVersion;
     CM2Header header;
@@ -98,9 +155,20 @@ struct CMProfileIterateData {
     CMMakeAndModel *makeAndModel;
     CMProfileMD5Ptr digest;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMMInfo {
+#if __LP64__
+    unsigned long dataSize;
+#else
     UInt32 dataSize;
+#endif
     OSType CMMType;
     OSType CMMMfr;
     UInt32 CMMVersion;
@@ -111,6 +179,9 @@ struct CMMInfo {
     UniCharCount UniCodeDescCount;
     UniChar UniCodeDesc[256];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 typedef OSErr (*CMProfileIterateProcPtr)(CMProfileIterateData *iterateData, void *refCon);
 typedef CMProfileIterateProcPtr CMProfileIterateUPP;
@@ -304,6 +375,11 @@ enum {
     cmMatchProfileFlags = 128,
 };
 
+#if !__LP64__
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMSearchRecord {
     OSType CMMType;
     OSType profileClass;
@@ -316,13 +392,26 @@ struct CMSearchRecord {
     UInt32 searchMask;
     CMProfileFilterUPP filter;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
+#endif
 
+#if !__LP64__
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct CMProfileIdentifier {
     CM2Header profileHeader;
     CMDateTime calibrationDate;
     UInt32 ASCIIProfileDescriptionLen;
     char ASCIIProfileDescription[1];
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
+#endif
 
 typedef CMProfileIdentifier *CMProfileIdentifierPtr;
 

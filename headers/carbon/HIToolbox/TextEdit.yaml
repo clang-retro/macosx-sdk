@@ -104,10 +104,12 @@
       type: ProcPtr
     - name: clickTime
       type: LONGINT
+      lp64: long
     - name: clickLoc
       type: INTEGER
     - name: caretTime
       type: LONGINT
+      lp64: long
     - name: caretState
       type: INTEGER
     - name: just
@@ -118,8 +120,10 @@
       type: Handle
     - name: recalBack
       type: INTEGER
+      lp64: int
     - name: recalLines
       type: INTEGER
+      lp64: int
     - name: clikStuff
       type: INTEGER
     - name: crOnly
@@ -143,8 +147,8 @@
     - name: nLines
       type: INTEGER
     - name: lineStarts
-      type: INTEGER[1]
-    size: 98
+      type: 'INTEGER[16001]'
+    size: 32098
 - typedef:
     name: TEPtr
     type: TERec*
@@ -241,7 +245,7 @@
     size: 20
 - typedef:
     name: ScrpSTTable
-    type: ScrpSTElement[1]
+    type: 'ScrpSTElement[1601]'
 - struct:
     name: StScrpRec
     members:
@@ -249,7 +253,7 @@
       type: INTEGER
     - name: scrpStyleTab
       type: ScrpSTTable
-    size: 22
+    size: 32022
 - typedef:
     name: StScrpPtr
     type: StScrpRec*
@@ -283,11 +287,12 @@
       type: LHHandle
     - name: teRefCon
       type: LONGINT
+      lp64: long
     - name: nullStyle
       type: NullSTHandle
     - name: runs
-      type: StyleRun[1]
-    size: 24
+      type: 'StyleRun[8001]'
+    size: 32024
 - typedef:
     name: TEStylePtr
     type: TEStyleRec*

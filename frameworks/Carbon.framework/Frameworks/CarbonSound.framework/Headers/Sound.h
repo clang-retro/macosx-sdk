@@ -343,11 +343,13 @@ enum {
     siWritePermission = 1,
 };
 
+#if !__LP64__
 struct SndCommand {
     unsigned short cmd;
     short param1;
     long param2;
 };
+#endif
 
 typedef struct SndChannel *SndChannelPtr;
 
@@ -357,6 +359,7 @@ extern SndCallBackUPP NewSndCallBackUPP(SndCallBackProcPtr userRoutine) AVAILABL
 extern void DisposeSndCallBackUPP(SndCallBackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void InvokeSndCallBackUPP(SndChannelPtr chan, SndCommand *cmd, SndCallBackUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct SndChannel {
     SndChannelPtr nextChan;
     Ptr firstMod;
@@ -370,12 +373,16 @@ struct SndChannel {
     short qTail;
     SndCommand queue[128];
 };
+#endif
 
+#if !__LP64__
 struct ModRef {
     unsigned short modNumber;
     long modInit;
 };
+#endif
 
+#if !__LP64__
 struct SndListResource {
     short format;
     short numModifiers;
@@ -384,6 +391,7 @@ struct SndListResource {
     SndCommand commandPart[1];
     UInt8 dataPart[1];
 };
+#endif
 
 typedef SndListResource *SndListPtr;
 
@@ -391,6 +399,7 @@ typedef SndListPtr *SndListHandle;
 
 typedef SndListHandle SndListHndl;
 
+#if !__LP64__
 struct Snd2ListResource {
     short format;
     short refCount;
@@ -398,6 +407,7 @@ struct Snd2ListResource {
     SndCommand commandPart[1];
     UInt8 dataPart[1];
 };
+#endif
 
 typedef Snd2ListResource *Snd2ListPtr;
 
@@ -405,6 +415,7 @@ typedef Snd2ListPtr *Snd2ListHandle;
 
 typedef Snd2ListHandle Snd2ListHndl;
 
+#if !__LP64__
 struct SoundHeader {
     Ptr samplePtr;
     unsigned long length;
@@ -415,22 +426,28 @@ struct SoundHeader {
     UInt8 baseFrequency;
     UInt8 sampleArea[1];
 };
+#endif
 
 typedef SoundHeader *SoundHeaderPtr;
 
+#if !__LP64__
 struct StateBlock {
     short stateVar[64];
 };
+#endif
 
 typedef StateBlock *StateBlockPtr;
 
+#if !__LP64__
 struct LeftOverBlock {
     unsigned long count;
     SInt8 sampleArea[32];
 };
+#endif
 
 typedef LeftOverBlock *LeftOverBlockPtr;
 
+#if !__LP64__
 struct CmpSoundHeader {
     Ptr samplePtr;
     unsigned long numChannels;
@@ -452,9 +469,11 @@ struct CmpSoundHeader {
     unsigned short sampleSize;
     UInt8 sampleArea[1];
 };
+#endif
 
 typedef CmpSoundHeader *CmpSoundHeaderPtr;
 
+#if !__LP64__
 struct ExtSoundHeader {
     Ptr samplePtr;
     unsigned long numChannels;
@@ -475,18 +494,22 @@ struct ExtSoundHeader {
     unsigned long futureUse4;
     UInt8 sampleArea[1];
 };
+#endif
 
 typedef ExtSoundHeader *ExtSoundHeaderPtr;
 
+#if !__LP64__
 struct ConversionBlock {
     short destination;
     short unused;
     CmpSoundHeaderPtr inputPtr;
     CmpSoundHeaderPtr outputPtr;
 };
+#endif
 
 typedef ConversionBlock *ConversionBlockPtr;
 
+#if !__LP64__
 struct SCStatus {
     UnsignedFixed scStartTime;
     UnsignedFixed scEndTime;
@@ -498,32 +521,40 @@ struct SCStatus {
     unsigned long scChannelAttributes;
     long scCPULoad;
 };
+#endif
 
 typedef SCStatus *SCStatusPtr;
 
+#if !__LP64__
 struct SMStatus {
     short smMaxCPULoad;
     short smNumChannels;
     short smCurCPULoad;
 };
+#endif
 
 typedef SMStatus *SMStatusPtr;
 
+#if !__LP64__
 struct AudioSelection {
     long unitType;
     UnsignedFixed selStart;
     UnsignedFixed selEnd;
 };
+#endif
 
 typedef AudioSelection *AudioSelectionPtr;
 
+#if !__LP64__
 struct SoundInfoList {
     short count;
     Handle infoHandle;
 };
+#endif
 
 typedef SoundInfoList *SoundInfoListPtr;
 
+#if !__LP64__
 struct SoundComponentData {
     long flags;
     OSType format;
@@ -534,15 +565,18 @@ struct SoundComponentData {
     Byte *buffer;
     long reserved;
 };
+#endif
 
 typedef SoundComponentData *SoundComponentDataPtr;
 
+#if !__LP64__
 struct ExtendedSoundComponentData {
     SoundComponentData desc;
     long recordSize;
     long extendedFlags;
     long bufferSize;
 };
+#endif
 
 typedef ExtendedSoundComponentData *ExtendedSoundComponentDataPtr;
 
@@ -554,6 +588,7 @@ extern SoundParamUPP NewSoundParamUPP(SoundParamProcPtr userRoutine) AVAILABLE_M
 extern void DisposeSoundParamUPP(SoundParamUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern Boolean InvokeSoundParamUPP(SoundParamBlockPtr *pb, SoundParamUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct SoundParamBlock {
     long recordSize;
     SoundComponentData desc;
@@ -567,7 +602,9 @@ struct SoundParamBlock {
     long refCon;
     short result;
 };
+#endif
 
+#if !__LP64__
 struct CompressionInfo {
     long recordSize;
     OSType format;
@@ -578,6 +615,7 @@ struct CompressionInfo {
     unsigned short bytesPerSample;
     unsigned short futureUse1;
 };
+#endif
 
 typedef CompressionInfo *CompressionInfoPtr;
 
@@ -587,11 +625,13 @@ typedef struct SoundSourceOpaque *SoundSource;
 
 typedef SoundSource *SoundSourcePtr;
 
+#if !__LP64__
 struct SoundComponentLink {
     ComponentDescription description;
     SoundSource mixerID;
     SoundSource *linkID;
 };
+#endif
 
 typedef SoundComponentLink *SoundComponentLinkPtr;
 
@@ -609,6 +649,7 @@ extern SIInterruptUPP NewSIInterruptUPP(SIInterruptProcPtr userRoutine) AVAILABL
 extern void DisposeSIInterruptUPP(SIInterruptUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern void InvokeSIInterruptUPP(SPBPtr inParamPtr, Ptr dataBuffer, short peakAmplitude, long sampleSize, SIInterruptUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
 struct SPB {
     long inRefNum;
     unsigned long count;
@@ -621,6 +662,7 @@ struct SPB {
     OSErr error;
     long unused1;
 };
+#endif
 
 typedef struct OpaqueSoundConverter *SoundConverter;
 

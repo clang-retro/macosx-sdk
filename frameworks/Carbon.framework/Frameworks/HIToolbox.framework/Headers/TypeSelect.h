@@ -30,7 +30,11 @@ enum {
 };
 
 struct TypeSelectRecord {
+#if __LP64__
+    UInt32 tsrLastKeyTime;
+#else
     unsigned long tsrLastKeyTime;
+#endif
     ScriptCode tsrScript;
     Str63 tsrKeyStrokes;
 };

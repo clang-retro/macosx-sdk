@@ -116,10 +116,17 @@ struct KCAttribute {
     void *data;
 };
 
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
 struct KCAttributeList {
     UInt32 count;
     KCAttribute *attr;
 };
+#if __LP64__
+#pragma pack(pop)
+#endif
 
 enum {
     kUnlockStateKCStatus = 1,

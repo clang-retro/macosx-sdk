@@ -67,9 +67,9 @@
     members:
     - {name: count, type: SInt16}
     - {name: oldest, type: OSErr}
-    - {name: oldPos, type: SInt32}
+    - {name: oldPos, type: SInt32, lp64: long}
     - {name: newest, type: OSErr}
-    - {name: newPos, type: SInt32}
+    - {name: newPos, type: SInt32, lp64: long}
 - struct:
     name: SpeechVersionInfo
     size: 20

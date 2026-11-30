@@ -55,6 +55,7 @@ enum {
 
 typedef UInt32 FNSFeatureFlags;
 
+#pragma options align=power
 struct FNSSysInfo {
     FNSObjectVersion iSysInfoVersion;
     FNSFeatureFlags oFeatures;
@@ -64,6 +65,7 @@ struct FNSSysInfo {
     FNSObjectVersion oMinProfileVersion;
     UInt16 oFontSyncVersion;
 };
+#pragma options align=reset
 
 extern void FNSSysInfoGet(FNSSysInfo *ioInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 

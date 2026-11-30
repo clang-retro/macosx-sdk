@@ -27,7 +27,7 @@
     size: 24
     members:
     - {name: appRef, type: const FSRef *}
-    - {name: numDocs, type: UInt32}
+    - {name: numDocs, type: UInt32, lp64: ItemCount}
     - {name: itemRefs, type: const FSRef *}
     - {name: passThruParams, type: const AEDesc *}
     - {name: launchFlags, type: LSLaunchFlags}

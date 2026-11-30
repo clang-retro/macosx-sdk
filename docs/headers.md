@@ -1402,8 +1402,8 @@ headers for LP64 as follows:
   pointer itself. On x86_64 they are inline functions.
 - `NSMailDelivery.h` declares nothing on x86_64.
 
-All changes keep the i386 headers the same. The x86_64 structure sizes
-of Carbon are not measured yet. The old vDSP names (`fft_zip`, `vadd`)
+All changes keep the i386 headers the same. The Carbon structs have the
+x86_64 layout of the 10.6 SDK (see [carbon.md](carbon.md)). The old vDSP names (`fft_zip`, `vadd`)
 stay declared on x86_64, but the x86_64 library has only the `vDSP_`
 names.
 

@@ -289,12 +289,14 @@
     members:
     - name: togFlags
       type: int32_t
+      lp64: long
     - name: amChars
       type: ResType
     - name: pmChars
       type: ResType
     - name: reserved
       type: int32_t[4]
+      lp64: 'long[4]'
     size: 28
 - enum:
     values:
@@ -614,6 +616,7 @@
       type: Ptr
     - name: length
       type: int32_t
+      lp64: long
     - name: stringPosition
       type: StringPtr
 - typedef:
@@ -627,18 +630,23 @@
       type: Ptr
     - name: sourceLength
       type: int32_t
+      lp64: long
     - name: tokenList
       type: Ptr
     - name: tokenLength
       type: int32_t
+      lp64: long
     - name: tokenCount
       type: int32_t
+      lp64: long
     - name: stringList
       type: Ptr
     - name: stringLength
       type: int32_t
+      lp64: long
     - name: stringCount
       type: int32_t
+      lp64: long
     - name: doString
       type: Boolean
     - name: doAppend
@@ -663,6 +671,7 @@
       type: Handle
     - name: reserved
       type: int32_t[8]
+      lp64: 'long[8]'
 - typedef:
     name: TokenBlockPtr
     type: TokenBlock*

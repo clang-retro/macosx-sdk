@@ -1232,8 +1232,11 @@
       type: LONGINT
     - name: vMForeignPrivID
       type: INTEGER
+    - {name: vMExtendedAttributes, type: LONGINT}
+    - {name: vMDeviceID, type: void *}
+    - {name: vMMaxNameLength, type: UniCharCount}
     name: GetVolParmsInfoBuffer
-    size: 20
+    size: 32
 - enum:
     values:
     - name: bHasExtFSVol
@@ -1979,6 +1982,7 @@
       type: UTCDateTime
     - name: permissions
       type: uint32_t[4]
+      lp64: 'uint32_t[5]'
     - name: finderInfo
       type: uint8_t[16]
     - name: extFinderInfo
@@ -2156,6 +2160,7 @@
       type: INTEGER
     - name: forkRefNum
       type: INTEGER
+      lp64: int
     - name: reserved3
       type: uint8_t
     - name: permissions
@@ -2232,10 +2237,12 @@
       type: OSErr
     - name: desiredRefNum
       type: INTEGER
+      lp64: int
     - name: volumeRefNum
       type: INTEGER
     - name: iterator
       type: INTEGER
+      lp64: int
     - name: actualRefNum
       type: INTEGER
     - name: ref
@@ -2354,6 +2361,7 @@
       type: uint16_t
     - name: driverRefNum
       type: INTEGER
+      lp64: int
 - typedef:
     name: FSVolumeInfoPtr
     type: FSVolumeInfo*

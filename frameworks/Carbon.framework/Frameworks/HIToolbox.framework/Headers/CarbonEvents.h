@@ -519,10 +519,12 @@ enum {
     kMouseTrackingOptionsStandard = 0,
 };
 
+#if !__LP64__
 struct MouseTrackingRegionID {
     OSType signature;
     SInt32 id;
 };
+#endif
 
 extern OSStatus CreateMouseTrackingRegion(WindowRef inWindow, RgnHandle inRegion, RgnHandle inClip, MouseTrackingOptions inOptions, MouseTrackingRegionID inID, void *inRefCon, EventTargetRef inTargetToNotify, MouseTrackingRef *outTrackingRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
