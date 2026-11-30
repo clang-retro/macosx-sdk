@@ -111,7 +111,7 @@ ARCH_FLAGS = {
 UMBRELLAS = {
     "AppKit": ["AppKit.h", "psops.h"],
     "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h"],
-    "GLUT": ["glut.h"],
+    "GLUT": ["glut.h", "tube.h", "glsmap.h"],
     "AGL": ["agl.h", "aglRenderers.h"],
     "Kerberos": ["Kerberos.h", "gssapi.h", "gssapi_krb5.h", "krb.h", "KClient.h"],
     "Python": ["Python.h"],
@@ -139,6 +139,9 @@ UMBRELLAS = {
                  "SecCmsSignerInfo.h", "SecSMIME.h"],
     "JavaVM": ["jni.h"],
     "WebKit": ["WebKit.h", "CarbonUtils.h", "HIWebView.h"],
+    "AddressBook": ["AddressBook.h", "AddressBookUI.h"],
+    "SystemConfiguration": ["SystemConfiguration.h", "SCDynamicStoreCopyDHCPInfo.h",
+                            "DHCPClientPreferences.h", "SCPreferencesSetSpecific.h"],
 }
 
 
@@ -737,6 +740,242 @@ PRIVATE = [
      "with SSL_"),
     (("libssl",), "c", r"^SSL(23)?_version_str$",
      "version strings of the protocol modules (ssl_locl.h)"),
+    (("CoreFoundation",), "c",
+     r"^CF(Pasteboard|Weak(Map|Set)|UniChar|RunArray|Storage|ServiceController|"
+     r"XNotification|StringHash|StringEncoding(BytesToUnicode|UnicodeToBytes|"
+     r"IsValidCombining|PrecomposeLatin|DecomposeCharacter|IsDecomposable))|"
+     r"^kCF(Pasteboard|ServiceController|FileURL|HTTPURL|DataURL|ManagedPreferences|"
+     r"PreferencesDidChange|NotificationAny)|OpenUText$|"
+     r"^(read|write)Data(Retain|Release|CopyDescription)$",
+     "private pasteboard, weak collection, Unicode table, run array, storage, "
+     "services, distributed notification and encoding converter layers of "
+     "CoreFoundation"),
+    (("CoreFoundation",), "c",
+     r"^(CFBundle(CopyLocalizationForLocalizationInfo|GetLocalizationInfoForLocalization|"
+     r"GetExecutableType)|CFCalendar(Copy|Set)GregorianStartDate|"
+     r"CFCharacterSet(Compact|Fast|InitInlineBuffer|IsSurrogatePairMember|TypeID|"
+     r"CreateWithBitmapReresentation)|CFCollection_non_gc_storage_error|"
+     r"CFCopy(HomeDirectoryURLForUser|SearchPathForDirectoriesInDomains|SystemVersionString)|"
+     r"CFDictionaryGetKeyIfPresent|CFError(Get|Set)CallBackForDomain|"
+     r"CFGet(ExecutableLinkedLibraryVersion|ExecutingLibraryVersion|UserName)|CFHashBytes|"
+     r"CFLocaleGetLanguageRegionEncodingForLocaleIdentifier|CFLog|CFLog2|CFLogTest|"
+     r"CFMachPort(GetQueuedMessageCount|InvalidateAll)|CFMergeSortArray|CFQSortArray|"
+     r"CFMessagePortCreatePerProcess(Local|Remote)|CFNotificationCenter(Is|Set)Suspended|"
+     r"CFPreferences(FlushCaches|AppBooleanValue)|"
+     r"CF(Read|Write)Stream(Create|GetInfoPointer|SignalEvent|CreateFilteredStream)|"
+     r"CFReadStreamCreateWithData|CFRunLoopRunSpecific|CFRunLoopSourceIsSignalled|"
+     r"CFStringFileSystemEncoding|CFStringGetRangeOfCharacterClusterAtIndex|CFTypeGetTypeID|"
+     r"CFURLCreateStringWithFileSystemPath|CFURL(CopyComponents|CreateFromComponents)|"
+     r"kCFCoreFoundationVersionString|kCFDateFormatterCalendarIdentifier|kCFEmptyString|"
+     r"kCFErrorDebugDescriptionKey|kCFErrorDomainCoreFoundation|kCFNSDecimalSeparatorKey|"
+     r"kCFStreamPropertyAutoErrorOnSystemChange|kCFStreamPropertySocketSSLContext|"
+     r"kCFURLFileScheme|kCFURLLocalhost|kCFUseCollectableAllocator|"
+     r"kCFUserNotification(AlertSource|CheckBoxLabels|Flags|IconPath|KeyboardTypes|"
+     r"LocalizationPath|SessionID|SoundPath|TextFieldLabels|Timeout|Token)Key)$",
+     "private functions and constants of CoreFoundation (CFPriv.h, CFBundlePriv.h, "
+     "CFStreamAbstract.h, CFUtilities.h and other headers that are not in the SDK)"),
+    (("CoreFoundation",), "c",
+     r"^kCFStream(Property(SOCKS\w*|SocketSecurityLevel|ShouldCloseNativeSocket)|"
+     r"SocketSOCKSVersion[45]|SocketSecurityLevel\w+|ErrorDomain(SOCKS|SSL))$",
+     "names that CoreFoundation exports and that CFSocketStream.h of CFNetwork "
+     "declares; programs include CoreServices for them"),
+    (("CoreFoundation",), "c", r"^NS[A-Z]",
+     "Foundation names that the CoreFoundation of 10.5 exports (exceptions, run loop "
+     "modes, locale keys, stream keys); Foundation headers declare them"),
+    (("CoreFoundation",), "class", r"^NS[A-Z]",
+     "Foundation classes that the CoreFoundation of 10.5 implements; Foundation "
+     "headers declare them"),
+    (("CoreFoundation",), "class", r"^CFXPreferences",
+     "private classes of the preferences system"),
+    (("AddressBook",), "c",
+     r"^(?!ABPickerIsVisible$)AB\w*Visible$|^AB(BuiltIn|BuildIn|Initial)Labels|"
+     r"^kABConverter|^kABCoreData|Priv$|"
+     r"^kAB(Groups|Members)(List|Selection)ChangedNotification$|^kABImageInfo|"
+     r"DistributionListDictionaryKey$|^ABPerfLog|^ABPhoneFormat|^ABCopyDotMac|^kABOWA|"
+     r"^kABSmartGroup|"
+     r"^(ABEnglishLocalizedPropertyOrLabel|ABExpandedSelectionStringArrayType|"
+     r"ABFetchImageDataForEmails|ABFinishedRebuildingDatabaseIndexNotification|ABFontProxy|"
+     r"ABFrameworkBundle|ABGroupsUIDsPboardType|ABInvalidateFontAndColorCache|"
+     r"ABIsParagraphSeparator|ABLocalizedString|ABMailRecentsCoreDataDatabaseFileName|"
+     r"ABNetworkConfigurationDidChangeNotification|ABPathUtils_MakeCompletePath|"
+     r"ABPeoplePickerDisplayedPropertyWillChangeNotification|"
+     r"ABPeoplePickerValueSelectionDidImmediateChangeNotification|"
+     r"ABRebuildingDatabaseIndexNotification|ABSelectionStringArrayType|ABTempVCardUIDKey|"
+     r"ABTemplateLayoutHasChanged|kAB21vCardEncoding|kABDontAutoMerge|kABGroupClassKey|"
+     r"kABImageProperty|kABIndexVersionKey|kABLargeImageProperty|kABLayoutChangedNotification|"
+     r"kABMailLastDatesProperty|kABMembersDictionaryKey|kABNameDisplay|kABNameSorting|"
+     r"kABParentGroupsProperty|kABPersonUIDProperty|kABPublishLabel|kABReadSharingACLProperty|"
+     r"kABReadWriteSharingACLProperty|kABRemoteLocationProperty|kABRestoreFromBackup|"
+     r"kABSearchElementProperty|kABSenderProcessID|kABSubgroupsDictionaryKey|kABSubscribeLabel|"
+     r"kABUse21vCardFormat)$",
+     "internal names of the Address Book application and framework: field visibility "
+     "flags, label lists, converters, Core Data store, smart groups, sharing, .Mac and "
+     "Exchange layers"),
+    (("AddressBook",), "class",
+     r"^(?!(ABAddressBook|ABRecord|ABPerson|ABGroup|ABMultiValue|ABMutableMultiValue|"
+     r"ABSearchElement|ABPeoplePickerView)$)",
+     "internal classes of the Address Book application and framework; the public "
+     "classes are ABAddressBook, ABRecord, ABPerson, ABGroup, ABMultiValue, "
+     "ABMutableMultiValue, ABSearchElement and ABPeoplePickerView"),
+    (("DiscRecording",), "c",
+     r"^(DRXMLNodeName|DiscRec|OI[A-Z]|SUIS|DRPrepare|DRSession(?!(Format|Number)Key$)|"
+     r"DRTask|DRCallbackDevice|kDRPrepare|kDRTask|DRStatusPrepare|kDRStatusPrepare)|"
+     r"^(DRCopyLocalizedStringForExceptionInfo|DRDeviceCopyCDText|DRDeviceCopyMediaID|"
+     r"DRDeviceQueryProperty|DRGetBridgeObject|DRSetBridgeObject|DRInternalExceptionKey|"
+     r"DRLibraryInit|DRVerboseLogging|kDRDeviceProfilePathKey|kDRErase(Created|Destroyed)Notification|"
+     r"kDRFlagsKey)$",
+     "internal names of DiscRecording: the device XML node names, the old DiscRec "
+     "burn interface, the optical image (OI) and server (SUIS) layers, and the "
+     "prepare, session and task objects that no public header declares"),
+    (("DiscRecording",), "class", r"^DR(CallbackDevice|Prepare|Session|Task)$",
+     "internal classes of DiscRecording"),
+    (("WebKit",), "c",
+     r"^WebCore|^WebReport|^WebScriptDebugServer|^WebScriptError|^WebDatabase|^WebIcon|"
+     r"^url[A-Z]|"
+     r"^(JNI_GetCreatedJavaVMs|NPScriptObjectClass|WebLocalizedString|WebLog|WebMainResourceKey|"
+     r"WebPlugInModeKey|WebURLNamePboardType|WebURLPboardType|canonicalURL|"
+     r"filenameByFixingIllegalCharacters|getFunctionPointer|hasCaseInsensitiveSubstring|"
+     r"hasCaseInsensitiveSuffix|intIdentifierCallbacks|loadFramework|stringIdentifierCallbacks|"
+     r"stringIsFileURL|suggestedFilenameWithMIMEType)$",
+     "internal functions and private keys of WebKit: the WebCore text and Unicode glue, "
+     "assertions and logs, the script debugger, the icon and database stores, the URL "
+     "helpers and the NPAPI and Java glue"),
+    (("WebKit",), "class",
+     r"^Web(BaseNetscapePluginView|Cache|DashboardRegion|DatabaseManager|DebugDOMNode|"
+     r"DefaultPolicyDelegate|DynamicScrollBarsView|FormDelegate|HTMLRepresentation|HTMLView|"
+     r"IconDatabase|IconLoader|Inspector|JavaScriptTextInputPanel|KeyGenerator|KitStatistics|"
+     r"PanelAuthenticationHandler|PluginDatabase|RenderNode|ScriptCallFrame|SecurityOrigin|"
+     r"StringTruncator|TextView|URLsWithTitles)$",
+     "private classes of WebKit (WebKitPrivate headers and internal views)"),
+    (("OpenGL",), "c",
+     r"^(CPP|str[A-Z]|mem_|OpsList_|gll_|glSRaster|glp_)|^glSamplePass(ARB)?$|"
+     r"^CGL(AreContextsShared|BackDispatch|FrontDispatch|GetNextContext|GetSurface|SetSurface|"
+     r"RestoreDispatch|RestoreDispatchFunction|SelectDispatch|SelectDispatchBounded|"
+     r"SelectDispatchFunction|SetPBufferVolatileState)$",
+     "internal names of OpenGL: the 3Dlabs GLSL preprocessor and compiler, the program "
+     "assemblers, the software rasterizer, and the private CGL dispatch and surface "
+     "functions (CGLPrivate.h)"),
+    (("OpenGL",), "c",
+     r"^("
+     r"AddAtom|AddSymbol|Bail|ChkCorrectElseNesting|ComputeEllipsoid|CubeRoot|CurrentScope|"
+     r"DecLineNumber|DeleteTokenStream|DumpTokenStream|FinalCPP|FinalizePreprocessor|"
+     r"FindCoefficients|FindEigenvector|FreeAtomTable|FreeCPP|FreeCPPStruct|FreeMacro|"
+     r"FreeScanner|GetAtomString|GetBehavior|GetChunkAllocationSize|GetLineNumber|"
+     r"GetReversedAtom|GetStrfromTStr|GetStringNumber|GetStringOfAtom|GlobalScope|"
+     r"HandlePragma|IncLineNumber|InitAtomTable|InitCPP|InitCPPStruct|InitPreprocessor|"
+     r"InitScanner|LookUpAddString|LookUpLocalSymbol|LookUpSymbol|MacroExpand|"
+     r"NewScopeInPool|NewSymbol|NewTokenStream|PerProcessGPA|PopScope|PrintAtomTable|"
+     r"PushScope|ReadFromTokenStream|ReadToken|RecordToken|ResetPreprocessor|ResetTString|"
+     r"RewindTokenStream|ScanFromString|ScopeList|SetLineNumber|SetStringNumber|StoreStr|"
+     r"UngetToken|a|aplList|atable|b|binop|check_EOF|clip|compileErrorString|"
+     r"compileUtilString|compressTexture|cpp|createAlphaBlock|createCompressedBlock|"
+     r"createInterpAlphaBlock|deleteGenericTess|fastfloor|fpDclList|gPollAllocThreadData|"
+     r"getRegister|glTypeNameStrings|gluDeleteNurbsTessellatorEXT|glu_LOD_eval_list|"
+     r"linkErrorString|linkIntErrorString|linkUtilString|newGenericTess|operatorStrings|"
+     r"pixelBoundaryBottomLeft|pixelBoundaryTopRight|ppstreamOpString|readCPPline|"
+     r"remapPhysical|setAlphaInterp|setStackOffset|shaderString|shaderTypeNameStrings|"
+     r"symbolUtilString|uShortRepIsGreater|unop|updateExtensionBehavior|vpDclList"
+     r")$",
+     "internal functions and tables of the GLSL compiler (symbol tables, scanner, atom "
+     "table), the texture compressor and the GLU tessellator"),
+    (("Automator",), "c", r".",
+     "internal functions and constants of Automator: action categories, the media "
+     "browser, split views, variables and pasteboard types; no public header "
+     "declares them"),
+    (("Automator",), "class",
+     r"^(?!(AMAction|AMAppleScriptAction|AMBundleAction|AMShellScriptAction|AMWorkflow|"
+     r"AMWorkflowController|AMWorkflowView)$)",
+     "internal classes of Automator and of its media browser; the public classes are "
+     "AMAction, AMBundleAction, AMAppleScriptAction, and from 10.5 AMShellScriptAction, "
+     "AMWorkflow, AMWorkflowController and AMWorkflowView"),
+    (("AppleScriptKit",), "c", r"^(?!ASKInitialize$)",
+     "internal functions and constants of AppleScript Studio; the public C interface "
+     "is ASKInitialize"),
+    (("AppleScriptKit",), "class", r"^(?!ASKPluginObject$)",
+     "internal classes of AppleScript Studio (event handlers, script parser, nib "
+     "loader); the public class is ASKPluginObject"),
+    (("PreferencePanes",), "c",
+     r"^(?!NSPreferencePane(Cancel|Do)UnselectNotification$)",
+     "internal functions and constants of System Preferences (nvram, hot keys, the "
+     "old preference keys); the public names are the two unselect notifications"),
+    (("PreferencePanes",), "class", r"^(?!NSPreferencePane$)",
+     "internal classes of System Preferences; the public class is NSPreferencePane"),
+    (("OSAKit",), "c", r"^(OSA_|scriptAssistant)|^(Active|Filter|Idle|Send)Proc$",
+     "internal functions of OSAKit: text helpers, the script assistant and the OSA "
+     "callback procedures"),
+    (("OSAKit",), "class",
+     r"^(?!(OSALanguage|OSAScript|OSAScriptController|OSAScriptView)$)",
+     "internal classes of OSAKit (dictionary viewer, script assistant, script "
+     "parser); the public classes are OSALanguage, OSAScript, OSAScriptController "
+     "and OSAScriptView"),
+    (("InstantMessage",), "c",
+     r"^(FZ|kFZ|kFez)|^IM(Managed|ServiceAgent|AVChat|AuxVideo)|"
+     r"^("
+     r"IMAIMListPrefKey|IMAIMServiceName|IMBonjourListPrefKey|IMBonjourServiceName|"
+     r"IMBuddyListSortChangedNotification|IMCustomStatusMessagesChangedNotification|"
+     r"IMDisplayStatusTextNotification|IMJabberListPrefKey|IMJabberServiceName|"
+     r"IMLocalObjectDidDisconnectNotification|IMMyInfoChangedNotification|"
+     r"IMPersonAllowedCapabilitiesKey|IMPersonNicknameKey|IMPersonProfileKey|"
+     r"IMRemoteObjectDidDisconnectNotification|IMServiceDefaultsChangedNotification|"
+     r"IMServiceInitialSyncPerformedNotification|IMServiceStatusFromFZServiceStatus|"
+     r"InstantMessageVersionNumber|InstantMessageVersionString|LoadRemoteObjectsPref|"
+     r"SetupTypeTable|SizeOfObjCType|convertToPlainText|decodeEntities|kBufferIdKey|"
+     r"kIMPersonSortOrder|kKeyPrefClientSignature|kPrefUseAlternateStatusIndicators|"
+     r"kSharedPixelBufferBufferIDKey|kSharedPixelBufferPoolNameKey|kSharedPoolKey|"
+     r"sSharedPoolLock"
+     r")$",
+     "internal names of iChat and of the InstantMessage agent: the FZ (Fez) daemon "
+     "keys, service defaults, managed accounts, AV chat and shared pixel buffers"),
+    (("InstantMessage",), "class", r"^(?!(IMService|IMAVManager)$)",
+     "internal classes of iChat and of the InstantMessage agent; the public classes "
+     "are IMService and, from 10.5, IMAVManager"),
+    (("DVDPlayback",), "c",
+     r"^DVD(Private|Copy|FastScan)|EQ|^DVD(Get|Set)(VideoColor|DeInterlace|Ac3|AppleVirtualizer|"
+     r"DolbyHeadphone|DirtyScratched|Decoding|NativeVideo(Source)?CropRect|VideoOutputFeature|"
+     r"Video(Device|Display)Capabilities|VideoNoiseLevel|VideoSharpness|VideoSurfaceID|VideoViewArea|"
+     r"VideoStreaminfo|Parental|UOPState|ClosedCaption|DisplayStatus|Jacket|CurrentImage|"
+     r"ImageInfo|GPRMValue|DVDDomainCode|ExtendedMediaType|MediaType$|DebugMsgCallBack|"
+     r"StateCallBack)|^DVD(Disable|Remove)AllAudioFeatures$|^DVDGetAudioFeatures$|PopUpMenu",
+     "private interface of DVD Player: equalizer, video color and filters, decoder "
+     "modes, parental control, jacket pictures, pop-up menus and debug functions"),
+    (("SystemConfiguration",), "c",
+     r"^(SCD|SCP|SCN)[A-Z][a-z]|^kSCCache|^(Bond|VLAN|DeviceOnHold)[A-Z]|"
+     r"^Is(Bond|VLAN|DeviceOnHold)Supported$|^NetworkInterfaceCopy|^SCUserPreferences|^kSCConsoleSession|^SCNetworkSignature|"
+     r"^kSCNetworkSignature|^kSC(Prop|Pref)VirtualNetworkInterfaces|PPPOnDemand|"
+     r"^SCDynamicStore(AddWatchedKey|CopyWatchedKeyList|RemoveWatchedKey|Lock|Unlock|"
+     r"Notify(Callback|Cancel|FileDescriptor|MachPort|Signal|Wait)|"
+     r"Snapshot|TouchValue|CopyConsoleInformation|SetConsoleInformation|SetConsoleUser|"
+     r"KeyCreatePreferences|KeyCreateUserPreferences)$|"
+     r"^SCNetworkConnection(CopyAllUserPreferences|CopyAvailableServices|CopyCurrentUserPreferences|"
+     r"CreateUserPreferences|CreateWithService|GetService|Resume|StartWithUserPreferences|Suspend)$|"
+     r"^SCNetworkInterface(CheckPassword|CopyPassword|RemovePassword|SetPassword|CreateWithBond|"
+     r"CreateWithVLAN|SupportsBonding)$|^SCBondInterface(Get|Set)Mode$|"
+     r"^SCNetworkReachability(CopyResolvedAddress|CreateWithOptions)$|"
+     r"^SCNetworkSetEstablishDefault(Interface)?Configuration$|^SCPreferences(Get|Set)HostName$|"
+     r"^(SCLog|SCPrint|SCTrace|SystemConfigurationVersionNumber|SystemConfigurationVersionString|"
+     r"kSCEntNetEAPOL|kSCPropNetIgnoreLinkStatus|kSCPropSystemHostName|"
+     r"kSCValNetIPv4ConfigMethodFailover)$",
+     "private interfaces of configd: the old SCD/SCP/SCN interface of 10.1 and 10.2, "
+     "the Bond and VLAN preferences, user preferences, the dynamic store notifier and "
+     "console session functions, network signatures, passwords, on-demand PPP and "
+     "the private schema keys (SCDynamicStorePrivate.h, SCPreferencesPrivate.h, "
+     "SCNetworkConfigurationPrivate.h, SCSchemaDefinitionsPrivate.h)"),
+    (("GLUT",), "c", r"^gleCreateGC$",
+     "internal graphics context of GLE (tube_gc.h)"),
+    (("AudioToolbox",), "c",
+     r"^(DLS|NewDLS|QTMusicEventDispatcher_|SharedGraphMgr_|AudioQueueServer)|"
+     r"^(Float32To(Native|Swap)Int(16|24|32)|(Native|Swap)Int(16|24|32)ToFloat32)$|"
+     r"^(AUGraphDisonnectNodeInput|AUGraphGetConnectedSources|AUGraphGetOutputNodeInfo|"
+     r"AUGraphNodeCountSourceNodes|AUGraph(Set|Remove)RenderNotification|AUMIDIControllerHandleMIDI|"
+     r"AudioServicesCreateSystemSoundIDWithPath|AudioServices(Start|Stop)SystemSound|"
+     r"CAClockGetTime|CAShowStreamDescription|GetNameFromSoundBankFile|kDefaultModulationEnvelope)$",
+     "internal functions of AudioToolbox: the DLS sound bank and QuickTime music glue, "
+     "the audio queue server, sample format converters and old AUGraph and system "
+     "sound functions that no public header declares"),
+    (("DiskArbitration",), "c",
+     r"^DiskArb|^(DARegisterIdleCallback|kDAApprovalRunLoopMode)$",
+     "the old DiskArb interface of Mac OS X 10.0 to 10.3, which had no public header, "
+     "and private functions of the DiskArbitration framework of 10.4"),
 ]
 
 

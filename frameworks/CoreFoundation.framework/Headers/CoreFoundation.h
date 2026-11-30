@@ -104,6 +104,14 @@
 #endif
 
 #include <CoreFoundation/CFStream.h>
+/*
+ * clang-retro macosx-sdk added the headers of the Mac OS X 10.5 interfaces on 2026-11-30.
+ */
+#include <CoreFoundation/CFError.h>
+#include <CoreFoundation/CFStringTokenizer.h>
+#if defined(__MACH__)
+#include <CoreFoundation/CFFileDescriptor.h>
+#endif
 
 #if defined(__MACH__)
 

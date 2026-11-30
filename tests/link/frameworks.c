@@ -70,6 +70,25 @@ int main(void)
 			CFRelease(cal);
 	}
 #endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+	{
+		SCPreferencesRef prefs = SCPreferencesCreate(kCFAllocatorDefault, CFSTR("frameworks"), NULL);
+		CFErrorRef err = SCCopyLastError();
+		if (err != NULL)
+			CFRelease(err);
+		if (prefs != NULL) {
+			CFArrayRef bonds = SCBondInterfaceCopyAll(prefs);
+			CFArrayRef vlans = SCVLANInterfaceCopyAll(prefs);
+			if (bonds != NULL)
+				CFRelease(bonds);
+			if (vlans != NULL)
+				CFRelease(vlans);
+			CFRelease(prefs);
+		}
+		(void)kSCEntNetSMB;
+		(void)kSCNetworkInterfaceTypeWWAN;
+	}
+#endif
 	if (da) {
 		CFURLRef root = CFURLCreateWithFileSystemPath(kCFAllocatorDefault, CFSTR("/"),
 		                                              kCFURLPOSIXPathStyle, true);

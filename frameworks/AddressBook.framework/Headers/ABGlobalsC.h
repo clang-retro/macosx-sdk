@@ -125,6 +125,9 @@ extern AB_STRING const kABDeletedRecords;
 /* Return the localized name of a property or label. */
 extern AB_STRING ABLocalizedPropertyOrLabel(AB_STRING propertyOrLabel);
 
+/* The same for C programs: the caller releases the string. */
+extern CFStringRef ABCopyLocalizedPropertyOrLabel(CFStringRef labelOrProperty);
+
 #ifdef __cplusplus
 }
 #endif

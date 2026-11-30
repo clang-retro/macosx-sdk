@@ -775,6 +775,28 @@ void CFShowStr(CFStringRef str);
 CF_EXPORT
 CFStringRef  __CFStringMakeConstantString(const char *cStr);	/* Private; do not use */
 
+/*
+ * clang-retro macosx-sdk added these names of Mac OS X 10.5 on 2026-11-30.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+enum {
+    kCFCompareDiacriticInsensitive = 128,
+    kCFCompareWidthInsensitive = 256,
+    kCFCompareForcedOrdering = 512
+};
+
+CF_EXPORT
+CFComparisonResult CFStringCompareWithOptionsAndLocale(CFStringRef theString1, CFStringRef theString2, CFRange rangeToCompare, CFOptionFlags compareOptions, CFLocaleRef locale) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CF_EXPORT
+Boolean CFStringFindWithOptionsAndLocale(CFStringRef theString, CFStringRef stringToFind, CFRange rangeToSearch, CFOptionFlags searchOptions, CFLocaleRef locale, CFRange *result) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CF_EXPORT
+void CFStringGetParagraphBounds(CFStringRef string, CFRange range, CFIndex *parBeginIndex, CFIndex *parEndIndex, CFIndex *contentsEndIndex) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CF_EXPORT
+void CFStringFold(CFMutableStringRef theString, CFOptionFlags theFlags, CFLocaleRef theLocale) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CF_EXPORT
+const CFStringRef kCFStringTransformStripDiacritics AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 #if defined(__cplusplus)
 }
 #endif

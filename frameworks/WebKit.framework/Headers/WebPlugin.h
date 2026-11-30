@@ -22,3 +22,11 @@
 - (void)webPlugInMainResourceDidFinishLoading;
 #endif
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/*
+ * A plug-in posts this notification before it shows a window, a menu or
+ * other native user interface, so that the application can prepare for it.
+ */
+extern NSString *WebPluginWillPresentNativeUserInterfaceNotification AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif

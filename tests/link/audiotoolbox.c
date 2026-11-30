@@ -31,5 +31,17 @@ int main(void)
 		AudioFileGetGlobalInfoSize(kAudioFileGlobalInfo_ReadableTypes, 0, NULL, &size);
 	}
 #endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1040
+	{
+		ComponentDescription desc = { 'afil', 'AIFF', 'appl', 0, 0 };
+		Component comp = FindNextComponent(NULL, &desc);
+		AudioFileComponent af = comp ? OpenComponent(comp) : NULL;
+		UInt32 isAIFF = 0;
+		if (af != NULL) {
+			AudioFileComponentExtensionIsThisFormat(af, CFSTR("aiff"), &isAIFF);
+			CloseComponent(af);
+		}
+	}
+#endif
 	return 0;
 }

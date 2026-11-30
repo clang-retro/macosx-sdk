@@ -783,6 +783,14 @@ Mac OS X 10.4. Our headers in `headers/own-frameworks/` add
 `CFRunLoopGetMain`, the `FSRef` functions of `CFURL.h` and the new
 headers to `CoreFoundation.h`.
 
+For 10.5, our headers add `CFError.h`, `CFFileDescriptor.h` and
+`CFStringTokenizer.h`. The patch `CoreFoundation-names.patch` adds the
+10.5 names of `CFBundle.h`, `CFString.h`, `CFStream.h` and
+`CFTimeZone.h`, and `CFPreferencesAppValueIsForced`. The patch
+`SystemConfiguration-names.patch` adds the 10.5 names of
+SystemConfiguration: Bond and VLAN interfaces, media options, the
+schema keys and `SCCopyLastError`.
+
 ## Carbon
 
 The Carbon umbrella framework holds HIToolbox and NavigationServices in

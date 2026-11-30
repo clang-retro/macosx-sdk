@@ -418,4 +418,15 @@ SCPreferencesSynchronize		(
 
 __END_DECLS
 
+/*
+ * clang-retro macosx-sdk added these names of Mac OS X 10.5 on 2026-11-30.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#include <Security/Authorization.h>
+__BEGIN_DECLS
+/* Like SCPreferencesCreate, with the authorization to change the preferences. */
+SCPreferencesRef SCPreferencesCreateWithAuthorization(CFAllocatorRef allocator, CFStringRef name, CFStringRef prefsID, AuthorizationRef authorization) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+__END_DECLS
+#endif
+
 #endif /* _SCPREFERENCES_H */
