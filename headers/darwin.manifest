@@ -391,6 +391,10 @@ netinet6/ipsec.h	xnu-792.25.20/bsd/netinet6/ipsec.h	xnu
 netinet6/nd6.h	xnu-792.25.20/bsd/netinet6/nd6.h	xnu
 netinet6/pim6.h	xnu-792.25.20/bsd/netinet6/pim6.h	copy
 netinet6/raw_ip6.h	xnu-792.25.20/bsd/netinet6/raw_ip6.h	copy
+netinfo/ni.h	Libinfo-222.4.12/netinfo.subproj/ni.h	copy
+netinfo/ni_prot.h	Libinfo-222.4.12/netinfo.subproj/ni_prot.x	rpcgen
+netinfo/ni_util.h	Libinfo-222.4.12/netinfo.subproj/ni_util.h	copy
+netinfo/nibind_prot.h	Libinfo-222.4.12/netinfo.subproj/nibind_prot.x	rpcgen
 netkey/keysock.h	xnu-792.25.20/bsd/netkey/keysock.h	xnu
 nfs/krpc.h	xnu-792.25.20/bsd/nfs/krpc.h	copy
 nfs/nfs.h	xnu-792.25.20/bsd/nfs/nfs.h	xnu

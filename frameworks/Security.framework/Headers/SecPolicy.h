@@ -71,6 +71,16 @@ OSStatus SecPolicyGetValue(SecPolicyRef policyRef, CSSM_DATA *value);
 */
 OSStatus SecPolicyGetTPHandle(SecPolicyRef policyRef, CSSM_TP_HANDLE *tpHandle);
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the functions
+ * that the SecPolicy.h of Mac OS X 10.5 declares and that are not above
+ * were added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+OSStatus SecPolicySetValue(SecPolicyRef policyRef, const CSSM_DATA *value);
+#endif
+
 #if defined(__cplusplus)
 }
 #endif

@@ -213,6 +213,13 @@ extern bool_t	xdr_replymsg	__P((XDR *, struct rpc_msg *));
  * 	struct rpc_err *error;
  */
 extern void	_seterr_reply	__P((struct rpc_msg *, struct rpc_err *));
+
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the prototypes of
+ * xdr_accepted_reply and xdr_rejected_reply, which libSystem has, were added.
+ */
+extern bool_t	xdr_accepted_reply __P((XDR *, struct accepted_reply *));
+extern bool_t	xdr_rejected_reply __P((XDR *, struct rejected_reply *));
 __END_DECLS
 
 #endif /* !_RPC_RPCMSG_H */

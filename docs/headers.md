@@ -40,7 +40,7 @@ for MIG.
 | File | Contents |
 |------|----------|
 | `headers/sources` | The Darwin projects and their tags. |
-| `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc`, `xnu`, `carboncore` or `carbonconfig`). |
+| `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc`, `xnu`, `carboncore`, `carbonconfig` or `rpcgen`). |
 | `headers/kernel.manifest` | The Kernel.framework headers, in the same format as `headers/frameworks.manifest` (see [Kernel.framework](#kernelframework)). |
 | `headers/mig.list` | The Mach interface headers to make with MIG, the `.defs` file of each, and optional C preprocessor flags. A destination that starts with `../frameworks/` is a framework header. |
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
@@ -58,6 +58,11 @@ The changes are these:
   blocks with simple conditions, as the `unifdef` of Darwin did.
 - `xnukernel`, `xnuversion` and `ionetkernel`: the changes for the
   Kernel.framework headers (see [Kernel.framework](#kernelframework)).
+- `rpcgen`: the source is an RPC protocol file (`.x`). `rpcgen -h -C`
+  makes the C header from it, as the Libinfo build does. The script
+  removes the prototypes of the server (`_svc`) functions, because
+  libSystem has only the client functions, and puts the license
+  comment of the source at the top. `rpcgen` must be on `PATH`.
 - `carbonconfig`: in `TargetConditionals.h`, the values
   `@CONFIG_EMBEDDED@`, `@CONFIG_IPHONE@` and `@CONFIG_IPHONE_SIMULATOR@`
   become `0`, as the CarbonHeaders build does for Mac OS X. Without this
@@ -70,9 +75,42 @@ The headers of Libinfo are the `PUBLIC_HEADERS` of its subprojects:
 `netdb.h`, `aliasdb.h`, `bootparams.h`, `printerdb.h`, `ifaddrs.h`,
 `membership.h`, `ntsid.h`, `dns_sd.h`, the `rpc/` and `rpcsvc/`
 headers, `DNSServiceDiscovery/DNSServiceDiscovery.h` and the resolver
-compatibility headers. The NetInfo headers (`netinfo/ni.h`) and
-`netdb_async.h` are private headers of Libinfo-222.4.12, thus they are
-not in the SDK. Include `<rpc/rpc.h>` before `<rpcsvc/yp_prot.h>`.
+compatibility headers. Include `<rpc/rpc.h>` before
+`<rpcsvc/yp_prot.h>`. `netdb_async.h` is a private header of
+Libinfo-222.4.12, thus it is not in the SDK.
+
+The NetInfo headers are `netinfo/ni.h`, `netinfo/ni_util.h`,
+`netinfo/ni_prot.h` and `netinfo/nibind_prot.h`. Libinfo-222.4.12
+installs them in `/usr/local/include/netinfo`, but the headers of
+Mac OS X 10.3 and earlier had them in `/usr/include/netinfo`, and
+libSystem has the NetInfo functions in all releases. `ni_prot.h` and
+`nibind_prot.h` are made from `ni_prot.x` and `nibind_prot.x` with the
+`rpcgen` change. A patch puts the names after `#endif` in `ni.h` and
+`ni_util.h` into comments.
+
+Patches add prototypes of libSystem functions that the Darwin headers
+do not declare: `xdr_opaque_auth` (`rpc/auth.h`), `xdr_accepted_reply`
+and `xdr_rejected_reply` (`rpc/rpc_msg.h`), `svcfd_create`,
+`svcudp_enablecache` and `registerrpc` (`rpc/svc.h`), `xdr_sizeof`
+(`rpc/xdr.h`, 10.4 and later), `malloc_good_size`
+(`malloc/malloc.h`), and `mbr_sid_to_string`, `mbr_string_to_sid` and
+`mbr_check_service_membership` (`membership.h`, when
+`MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more, as in the 10.5 header).
+
+These libSystem headers are in `headers/own/`, written from the
+documentation:
+
+- `notify.h` and `notify_keys.h`: the notification functions of 10.3
+  and later (`notify_post`, `notify_register_check` and the others) and
+  the names of the system notifications.
+- `CommonCrypto/CommonDigest.h`: the MD2, MD4, MD5, SHA-1 and SHA-2
+  digests of 10.4. The one-call functions (`CC_MD5` and the others) and
+  SHA-224 are for 10.5 and later.
+- `CommonCrypto/CommonCryptor.h` and `CommonCrypto/CommonHMAC.h`: the
+  ciphers and HMAC of 10.5 and later.
+- `libkern/OSCacheControl.h`: `sys_cache_control` and
+  `sys_icache_invalidate` (10.3 and later), and `sys_dcache_flush`
+  (10.5 and later).
 
 The patch `rpcsvc-yp_prot.h.patch` changes the `typedef` of `bool` in
 `rpcsvc/yp_prot.h`. The `typedef` is only for C without `<stdbool.h>`.
@@ -125,13 +163,30 @@ and the ASN.1 template headers of libsecurity_asn1 (`asn1Templates.h`,
 `keyTemplates.h`, `nameTemplates.h`, `ocspTemplates.h` and
 `osKeyTemplates.h`). `Security.h` does not include `AuthSession.h`,
 `SecAsn1Coder.h` and the template headers. Include them directly. The
-other headers of the Security projects (`SecCms*.h`, `SecManifest.h`,
-the `*Priv.h` headers) are private. They are not in the SDK.
+other headers of the Security projects (`SecManifest.h`, the
+`*Priv.h` headers) are private. They are not in the SDK.
 
-A patch in `headers/patches/frameworks/` changes one framework header:
-`AUTH_TYPE_FIX_` of `Security/SecKeychain.h` shifts an unsigned value.
-The original macro shifts a signed value past 32 bits on i386, and
-then C++ does not accept the enum values.
+The CMS headers (`SecCmsBase.h`, `SecCmsContentInfo.h`,
+`SecCmsDecoder.h`, `SecCmsDigestContext.h`, `SecCmsDigestedData.h`,
+`SecCmsEncoder.h`, `SecCmsEncryptedData.h`, `SecCmsEnvelopedData.h`,
+`SecCmsMessage.h`, `SecCmsRecipientInfo.h`, `SecCmsSignedData.h`,
+`SecCmsSignerInfo.h` and `SecSMIME.h`) are in
+`headers/own-frameworks/Security.framework/Headers/`, written from the
+documentation. Their declarations are for 10.4 and later
+(`MAC_OS_X_VERSION_MAX_ALLOWED` 1040 or more): 10.3 has an older form
+of some of the functions. `SecCmsContentInfoSetContentOther` is for
+10.5 and later. `SECOidTag` gives only the first values of the list.
+
+Patches in `headers/patches/frameworks/` change these framework headers:
+
+- `AUTH_TYPE_FIX_` of `Security/SecKeychain.h` shifts an unsigned
+  value. The original macro shifts a signed value past 32 bits on
+  i386, and then C++ does not accept the enum values.
+- `SecBase.h`, `SecCertificate.h`, `SecIdentity.h`, `SecKey.h`,
+  `SecPolicy.h` and `SecTrust.h` get the functions that their 10.5
+  versions add (for example `SecCertificateCopyPublicKey`,
+  `SecTrustSetPolicies` and `SecCopyErrorMessageString`), when
+  `MAC_OS_X_VERSION_MAX_ALLOWED` is 1050 or more.
 
 The patch `CFNetwork-additions.patch` adds names of Mac OS X 10.5 to
 the CFNetwork headers of CFNetwork-129 (10.4): `CFNetServiceGetPortNumber`,

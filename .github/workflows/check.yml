@@ -55,7 +55,7 @@ jobs:
           echo "$RUNNER_TEMP/cctools-ppc/bin" >> "$GITHUB_PATH"
       - name: Make the headers again
         run: |
-          sudo apt-get install -y -q bison flex python3-yaml >/dev/null
+          sudo apt-get install -y -q bison flex python3-yaml rpcsvc-proto >/dev/null
           tools/fetch-sources.sh "$RUNNER_TEMP/src"
           HOSTCC=clang-18 tools/build-migcom.sh "$RUNNER_TEMP/src/bootstrap_cmds-60" \
             "$RUNNER_TEMP/src/xnu-792.25.20" build/migcom
