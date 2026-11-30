@@ -31,6 +31,11 @@ int main(void)
 	CFRelease(phones);
 	CFRelease(person);
 	(void)ABLocalizedPropertyOrLabel(kABFirstNameProperty);
+	{
+		CFStringRef name = ABCopyLocalizedPropertyOrLabel(kABLastNameProperty);
+		if (name != NULL)
+			CFRelease(name);
+	}
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1030
 	{
 		ABPickerRef picker = ABPickerCreate();

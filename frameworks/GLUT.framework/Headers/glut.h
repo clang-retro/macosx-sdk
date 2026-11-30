@@ -9,8 +9,8 @@
  * ("The OpenGL Utility Toolkit (GLUT) Programming Interface, API
  * Version 3") and from the names that GLUT.framework of Mac OS X 10.4
  * exports. The values are those of the specification. This file
- * declares only the functions that the 10.4 framework exports. It does
- * not declare the GLE and sphere map functions.
+ * declares only the functions that the 10.4 framework exports. The GLE
+ * functions are in tube.h and the sphere map functions in glsmap.h.
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  */
 #ifndef __glut_h__
@@ -324,6 +324,11 @@ GLUTAPI void APIENTRY glutJoystickFunc(void (*func)(unsigned int buttonMask, int
 GLUTAPI void APIENTRY glutWMCloseFunc(void (*func)(void));
 /* A Mac OS X extension: do one pass of the event loop and return. */
 GLUTAPI void APIENTRY glutCheckLoop(void);
+/*
+ * A Mac OS X extension: use the contents of the window SURFACEWIN as the
+ * image of the current texture TARGET, with INTERNALFORMAT.
+ */
+GLUTAPI void APIENTRY glutSurfaceTexture(GLenum target, GLenum internalformat, int surfacewin);
 
 /* Color index maps. */
 GLUTAPI void APIENTRY glutSetColor(int ndx, GLfloat red, GLfloat green, GLfloat blue);

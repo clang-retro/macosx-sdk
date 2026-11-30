@@ -32,6 +32,7 @@
 #include <CoreFoundation/CFDictionary.h>
 #include <CoreFoundation/CFString.h>
 #include <CoreFoundation/CFURL.h>
+#include <CoreFoundation/CFError.h>
 
 #if defined(__cplusplus)
 extern "C" {
@@ -309,6 +310,27 @@ SInt32 CFBundleOpenBundleResourceFiles(CFBundleRef bundle, short *refNum, short 
 
 CF_EXPORT
 void CFBundleCloseBundleResourceMap(CFBundleRef bundle, short refNum);
+
+/*
+ * clang-retro macosx-sdk added these names of Mac OS X 10.5 on 2026-11-30.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+enum {
+    kCFBundleExecutableArchitectureI386 = 0x00000007,
+    kCFBundleExecutableArchitecturePPC = 0x00000012,
+    kCFBundleExecutableArchitectureX86_64 = 0x01000007,
+    kCFBundleExecutableArchitecturePPC64 = 0x01000012
+};
+
+CF_EXPORT
+CFArrayRef CFBundleCopyExecutableArchitectures(CFBundleRef bundle) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CF_EXPORT
+CFArrayRef CFBundleCopyExecutableArchitecturesForURL(CFURLRef url) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CF_EXPORT
+Boolean CFBundlePreflightExecutable(CFBundleRef bundle, CFErrorRef *error) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CF_EXPORT
+Boolean CFBundleLoadExecutableAndReturnError(CFBundleRef bundle, CFErrorRef *error) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 
 #if defined(__cplusplus)
 }

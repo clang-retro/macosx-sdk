@@ -748,6 +748,69 @@ SCNetworkSetSetServiceOrder			(SCNetworkSetRef		set,
 						 CFArrayRef			newOrder)	AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;	/* serviceID CFStringRef's */
 
 
+/*
+ * clang-retro macosx-sdk added these names of Mac OS X 10.5 on 2026-11-30.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const CFStringRef kSCNetworkInterfaceTypeWWAN AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kSCNetworkProtocolTypeSMB AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Media and MTU of an interface. */
+Boolean SCNetworkInterfaceCopyMediaOptions(SCNetworkInterfaceRef interface, CFDictionaryRef *current, CFDictionaryRef *active, CFArrayRef *available, Boolean filter) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFArrayRef SCNetworkInterfaceCopyMediaSubTypes(CFArrayRef available) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFArrayRef SCNetworkInterfaceCopyMediaSubTypeOptions(CFArrayRef available, CFStringRef subType) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCNetworkInterfaceCopyMTU(SCNetworkInterfaceRef interface, int *mtu_cur, int *mtu_min, int *mtu_max) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCNetworkInterfaceSetMediaOptions(SCNetworkInterfaceRef interface, CFStringRef subtype, CFArrayRef options) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCNetworkInterfaceSetMTU(SCNetworkInterfaceRef interface, int mtu) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCNetworkInterfaceForceConfigurationRefresh(SCNetworkInterfaceRef interface) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFDictionaryRef SCNetworkInterfaceGetExtendedConfiguration(SCNetworkInterfaceRef interface, CFStringRef extendedType) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCNetworkInterfaceSetExtendedConfiguration(SCNetworkInterfaceRef interface, CFStringRef extendedType, CFDictionaryRef config) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Bond (link aggregation) interfaces. */
+typedef SCNetworkInterfaceRef SCBondInterfaceRef;
+typedef const struct __SCBondStatus *SCBondStatusRef;
+enum {
+	kSCBondStatusOK = 0,
+	kSCBondStatusLinkInvalid = 1,
+	kSCBondStatusNoPartner = 2,
+	kSCBondStatusNotInActiveGroup = 3,
+	kSCBondStatusUnknown = 999
+};
+extern const CFStringRef kSCBondStatusDeviceAggregationStatus AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kSCBondStatusDeviceCollecting AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kSCBondStatusDeviceDistributing AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFArrayRef SCBondInterfaceCopyAll(SCPreferencesRef prefs) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFArrayRef SCBondInterfaceCopyAvailableMemberInterfaces(SCPreferencesRef prefs) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+SCBondInterfaceRef SCBondInterfaceCreate(SCPreferencesRef prefs) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCBondInterfaceRemove(SCBondInterfaceRef bond) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFArrayRef SCBondInterfaceGetMemberInterfaces(SCBondInterfaceRef bond) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFDictionaryRef SCBondInterfaceGetOptions(SCBondInterfaceRef bond) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCBondInterfaceSetMemberInterfaces(SCBondInterfaceRef bond, CFArrayRef members) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCBondInterfaceSetLocalizedDisplayName(SCBondInterfaceRef bond, CFStringRef newName) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCBondInterfaceSetOptions(SCBondInterfaceRef bond, CFDictionaryRef newOptions) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+SCBondStatusRef SCBondInterfaceCopyStatus(SCBondInterfaceRef bond) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFTypeID SCBondStatusGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFArrayRef SCBondStatusGetMemberInterfaces(SCBondStatusRef bondStatus) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFDictionaryRef SCBondStatusGetInterfaceStatus(SCBondStatusRef bondStatus, SCNetworkInterfaceRef interface) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* VLAN interfaces. */
+typedef SCNetworkInterfaceRef SCVLANInterfaceRef;
+CFArrayRef SCVLANInterfaceCopyAll(SCPreferencesRef prefs) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFArrayRef SCVLANInterfaceCopyAvailablePhysicalInterfaces(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+SCVLANInterfaceRef SCVLANInterfaceCreate(SCPreferencesRef prefs, SCNetworkInterfaceRef physical, CFNumberRef tag) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCVLANInterfaceRemove(SCVLANInterfaceRef vlan) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+SCNetworkInterfaceRef SCVLANInterfaceGetPhysicalInterface(SCVLANInterfaceRef vlan) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFNumberRef SCVLANInterfaceGetTag(SCVLANInterfaceRef vlan) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CFDictionaryRef SCVLANInterfaceGetOptions(SCVLANInterfaceRef vlan) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCVLANInterfaceSetPhysicalInterfaceAndTag(SCVLANInterfaceRef vlan, SCNetworkInterfaceRef physical, CFNumberRef tag) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCVLANInterfaceSetLocalizedDisplayName(SCVLANInterfaceRef vlan, CFStringRef newName) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCVLANInterfaceSetOptions(SCVLANInterfaceRef vlan, CFDictionaryRef newOptions) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Services and sets. */
+Boolean SCNetworkServiceEstablishDefaultConfiguration(SCNetworkServiceRef service) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+Boolean SCNetworkSetContainsInterface(SCNetworkSetRef set, SCNetworkInterfaceRef interface) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 __END_DECLS
 
 #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED >= 1040 */

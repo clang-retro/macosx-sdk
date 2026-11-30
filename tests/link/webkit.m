@@ -50,6 +50,9 @@ int main(void)
 		(void)WebElementDOMNodeKey;
 	}
 #endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+	(void)WebPluginWillPresentNativeUserInterfaceNotification;
+#endif
 	[view release];
 	[delegate release];
 	[pool release];

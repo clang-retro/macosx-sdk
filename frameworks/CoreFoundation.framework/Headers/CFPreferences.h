@@ -139,6 +139,14 @@ CF_EXPORT
 CFArrayRef CFPreferencesCopyKeyList(CFStringRef applicationID, CFStringRef userName, CFStringRef hostName);
 
 
+/*
+ * clang-retro macosx-sdk added this function of Mac OS X 10.2 on 2026-11-30.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020
+CF_EXPORT
+Boolean CFPreferencesAppValueIsForced(CFStringRef key, CFStringRef applicationID) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#endif
+
 #if defined(__cplusplus)
 }
 #endif

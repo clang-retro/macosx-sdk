@@ -143,6 +143,16 @@ int	SCError				();
  */
 const char *	SCErrorString		(int	status);
 
+/*
+ * clang-retro macosx-sdk added these names of Mac OS X 10.5 on 2026-11-30.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The error domain of the CFError objects of the framework. */
+extern const CFStringRef kCFErrorDomainSystemConfiguration AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+/* Return the most recent error of the calling thread, as a CFError. */
+CFErrorRef SCCopyLastError(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 __END_DECLS
 
 #endif /* _SYSTEMCONFIGURATION_H */
