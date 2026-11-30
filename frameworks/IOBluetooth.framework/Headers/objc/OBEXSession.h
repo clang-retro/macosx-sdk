@@ -23,7 +23,9 @@ typedef struct OBEXTransportEvent {
 
 /* An OBEX session. The event selector has the form
    - (void)handleSessionEvent:(const OBEXSessionEvent *)event. */
-@interface OBEXSession : NSObject
+@interface OBEXSession : NSObject {
+	void *_retro_OBEXSession_reserved[7];
+}
 
 /* Client commands. */
 - (OBEXError)OBEXConnect:(OBEXFlags)inFlags

@@ -16,7 +16,7 @@
 @interface NSMigrationManager : NSObject
 {
 @private
-	void *_retro_NSMigrationManager_reserved[16];
+	void *_retro_NSMigrationManager_reserved[15];
 }
 - (id)initWithSourceModel:(NSManagedObjectModel *)sourceModel destinationModel:(NSManagedObjectModel *)destinationModel;
 - (BOOL)migrateStoreFromURL:(NSURL *)sourceURL type:(NSString *)sStoreType options:(NSDictionary *)sOptions withMappingModel:(NSMappingModel *)mappings toDestinationURL:(NSURL *)dURL destinationType:(NSString *)dStoreType destinationOptions:(NSDictionary *)dOptions error:(NSError **)error;

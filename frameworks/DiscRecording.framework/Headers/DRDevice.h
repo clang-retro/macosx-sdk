@@ -3,8 +3,9 @@
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  * Written from the published Disc Recording documentation.
  *
- * The instance variables of the Disc Recording classes are not given.
- * Do not make subclasses of them, except where the documentation says so.
+ * The Disc Recording classes have reserved words in place of their
+ * instance variables. They give the instance sizes of the classes on
+ * Mac OS X 10.4 and 10.5 (measured).
  */
 #import <Foundation/Foundation.h>
 #import <DiscRecording/DRCoreDevice.h>
@@ -12,7 +13,9 @@
 @class DRMSF;
 
 /* A device that can write discs. */
-@interface DRDevice : NSObject
+@interface DRDevice : NSObject {
+	void *_retro_DRDevice_reserved[1];
+}
 + (NSArray *)devices;
 + (DRDevice *)deviceForBSDName:(NSString *)bsdName;
 + (DRDevice *)deviceForIORegistryEntryPath:(NSString *)path;

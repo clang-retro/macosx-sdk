@@ -27,7 +27,9 @@ extern NSString *const kFTSListingSizeKey;
 
 /* The file transfer services of a remote device. The delegate gets the
    messages of OBEXFileTransferServicesDelegate. */
-@interface OBEXFileTransferServices : NSObject
+@interface OBEXFileTransferServices : NSObject {
+	void *_retro_OBEXFileTransferServices_reserved[20];
+}
 + (id)withOBEXSession:(IOBluetoothOBEXSession *)inOBEXSession;
 - (id)initWithOBEXSession:(IOBluetoothOBEXSession *)inOBEXSession;
 - (id)delegate;

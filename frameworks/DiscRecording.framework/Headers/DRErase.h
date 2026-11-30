@@ -9,7 +9,9 @@
 @class DRDevice;
 
 /* An erase. */
-@interface DRErase : NSObject
+@interface DRErase : NSObject {
+	void *_retro_DRErase_reserved[1];
+}
 + (DRErase *)eraseForDevice:(DRDevice *)device;
 - (id)initWithDevice:(DRDevice *)device;
 - (void)start;

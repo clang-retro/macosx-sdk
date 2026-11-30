@@ -25,8 +25,7 @@ FOUNDATION_EXPORT NSString * const NSDecimalNumberDivideByZeroException;
 /* A decimal number object. */
 @interface NSDecimalNumber : NSNumber {
 @private
-	unsigned int _retro_flags;
-	unsigned short _retro_mantissa[1];
+	void *_retro_NSDecimalNumber_reserved[1];
 }
 - (id)initWithMantissa:(unsigned long long)mantissa exponent:(short)exponent isNegative:(BOOL)flag;
 - (id)initWithDecimal:(NSDecimal)dcm;
@@ -66,9 +65,7 @@ FOUNDATION_EXPORT NSString * const NSDecimalNumberDivideByZeroException;
 /* An object that gives the rounding and the error behavior. */
 @interface NSDecimalNumberHandler : NSObject <NSDecimalNumberBehaviors, NSCoding> {
 @private
-	signed short _retro_scale;
-	unsigned _retro_flags;
-	void *_retro_reserved[2];
+	void *_retro_NSDecimalNumberHandler_reserved[3];
 }
 + (id)defaultDecimalNumberHandler;
 - (id)initWithRoundingMode:(NSRoundingMode)roundingMode scale:(short)scale raiseOnExactness:(BOOL)exact raiseOnOverflow:(BOOL)overflow raiseOnUnderflow:(BOOL)underflow raiseOnDivideByZero:(BOOL)divideByZero;

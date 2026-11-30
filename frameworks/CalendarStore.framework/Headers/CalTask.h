@@ -17,8 +17,7 @@ typedef NSUInteger CalPriority;
 
 @interface CalTask : CalCalendarItem
 {
-@private
-	id _taskReserved[4];
+	void *_retro_CalTask_reserved[3];
 }
 + (id)task;
 - (NSDate *)dueDate;

@@ -7,10 +7,7 @@
 #import <AppKit/NSDatePickerCell.h>
 
 /* A date picker: a control with an NSDatePickerCell. */
-@interface NSDatePicker : NSControl {
-@private
-	void *_retro_NSDatePicker_reserved[3];
-}
+@interface NSDatePicker : NSControl
 - (NSDatePickerStyle)datePickerStyle;
 - (void)setDatePickerStyle:(NSDatePickerStyle)newStyle;
 - (BOOL)isBezeled;

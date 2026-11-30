@@ -9,8 +9,8 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 
-/* The size of the instance variables of the classes here was not
- * measured on a real system: do not make subclasses. */
+/* The reserved words of the classes here give the instance sizes of
+ * the classes on Mac OS X 10.5 (measured). */
 /* The notifications and attributes of a connection. */
 QTKIT_EXTERN NSString *const QTCaptureConnectionFormatDescriptionWillChangeNotification AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 QTKIT_EXTERN NSString *const QTCaptureConnectionFormatDescriptionDidChangeNotification AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
@@ -26,7 +26,7 @@ QTKIT_EXTERN NSString *const QTCaptureConnectionEnabledAudioChannelsAttribute AV
 /* A connection of one media stream. */
 @interface QTCaptureConnection : NSObject {
 @private
-	void *_retro_QTCaptureConnection_reserved[1];
+	void *_retro_QTCaptureConnection_reserved[4];
 }
 - (id)owner;
 - (NSString *)mediaType;

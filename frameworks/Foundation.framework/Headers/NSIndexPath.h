@@ -11,6 +11,7 @@
 	NSUInteger *_retro_indexes;
 	NSUInteger _retro_length;
 	void *_retro_reserved;
+	void *_retro_NSIndexPath_reserved[1];
 }
 + (id)indexPathWithIndex:(NSUInteger)index;
 + (id)indexPathWithIndexes:(NSUInteger *)indexes length:(NSUInteger)length;

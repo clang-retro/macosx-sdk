@@ -12,12 +12,12 @@
 @class SFCertificateView;
 
 /*
- * The instance size of this class is not known: do not make subclasses
- * with instance variables.
+ * The reserved words give the instance size of the class on Mac OS X
+ * 10.4 and 10.5 (measured).
  */
 @interface SFCertificatePanel : NSPanel {
 @private
-	void *_retro_SFCertificatePanel_reserved[16];
+	void *_retro_SFCertificatePanel_reserved[10];
 }
 + (SFCertificatePanel *)sharedCertificatePanel;
 - (int)runModalForCertificates:(NSArray *)certificates showGroup:(BOOL)showGroup;

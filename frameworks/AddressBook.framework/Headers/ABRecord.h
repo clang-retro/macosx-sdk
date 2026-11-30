@@ -7,7 +7,9 @@
 #import <AddressBook/ABTypedefs.h>
 
 /* A record: a person or a group. */
-@interface ABRecord : NSObject
+@interface ABRecord : NSObject {
+	void *_retro_ABRecord_reserved[4];
+}
 /* Return the value of a property, or nil. */
 - (id)valueForProperty:(NSString *)property;
 /* Set the value of a property. Return NO if the value is not valid. */

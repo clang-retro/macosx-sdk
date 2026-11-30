@@ -11,7 +11,9 @@
 @class ABSearchElement;
 
 /* A group of people and groups. */
-@interface ABGroup : ABRecord
+@interface ABGroup : ABRecord {
+	void *_retro_ABGroup_reserved[2];
+}
 - (NSArray *)members;
 - (BOOL)addMember:(ABPerson *)person;
 - (BOOL)removeMember:(ABPerson *)person;

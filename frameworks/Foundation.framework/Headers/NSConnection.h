@@ -23,9 +23,7 @@ FOUNDATION_EXPORT NSString * const NSConnectionRequestsSent;
 /* A connection between two threads or two processes. */
 @interface NSConnection : NSObject {
 @private
-	id _retro_receivePort;
-	id _retro_sendPort;
-	id _retro_reserved[20];
+	void *_retro_NSConnection_reserved[19];
 }
 + (NSArray *)allConnections;
 + (NSConnection *)defaultConnection;

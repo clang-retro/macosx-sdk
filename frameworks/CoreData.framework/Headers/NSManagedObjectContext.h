@@ -38,7 +38,7 @@ COREDATA_EXTERN id NSRollbackMergePolicy;
 @interface NSManagedObjectContext : NSObject <NSCoding, NSLocking>
 {
 @private
-	void *_retro_NSManagedObjectContext_reserved[32];
+	void *_retro_NSManagedObjectContext_reserved[31];
 }
 - (void)setPersistentStoreCoordinator:(NSPersistentStoreCoordinator *)coordinator;
 - (NSPersistentStoreCoordinator *)persistentStoreCoordinator;

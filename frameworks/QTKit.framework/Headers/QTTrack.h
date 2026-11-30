@@ -36,11 +36,11 @@ QTKIT_EXTERN NSString *const QTTrackIsChapterTrackAttribute AVAILABLE_MAC_OS_X_V
 QTKIT_EXTERN NSString *const QTTrackHasApertureModeDimensionsAttribute AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 
-/* A track. The size of the instance variables was not measured on a
- * real system: do not make subclasses. */
+/* A track. The reserved words give the instance size of the class on
+ * Mac OS X 10.4 and 10.5 (measured). */
 @interface QTTrack : NSObject {
 @private
-	void *_retro_QTTrack_reserved[4];
+	void *_retro_QTTrack_reserved[9];
 }
 + (id)trackWithQuickTimeTrack:(Track)track error:(NSError **)errorPtr;
 - (id)initWithQuickTimeTrack:(Track)track error:(NSError **)errorPtr;

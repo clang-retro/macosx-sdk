@@ -31,7 +31,7 @@ typedef enum {
 /* A node of an XML tree. */
 @interface NSXMLNode : NSObject <NSCopying> {
 @private
-	void *_retro_node[6];
+	void *_retro_NSXMLNode_reserved[4];
 }
 - (id)initWithKind:(NSXMLNodeKind)kind;
 - (id)initWithKind:(NSXMLNodeKind)kind options:(NSUInteger)options;

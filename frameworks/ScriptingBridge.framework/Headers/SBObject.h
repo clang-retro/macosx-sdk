@@ -13,6 +13,7 @@
 {
 @private
 	id _reserved;
+	void *_retro_SBObject_reserved[3];
 }
 - (id)init;
 /* Make an object for insertion into an element array. */

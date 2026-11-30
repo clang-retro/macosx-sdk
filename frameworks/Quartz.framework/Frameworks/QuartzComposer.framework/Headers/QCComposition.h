@@ -47,6 +47,7 @@ extern NSString * const QCCompositionProtocolMusicVisualizer AVAILABLE_MAC_OS_X_
 {
 @private
 	void *_private;
+	void *_retro_QCComposition_reserved[8];
 }
 + (QCComposition *)compositionWithFile:(NSString *)path;
 + (QCComposition *)compositionWithData:(NSData *)data;
@@ -65,6 +66,7 @@ extern NSString * const QCCompositionRepositoryDidUpdateNotification AVAILABLE_M
 {
 @private
 	void *_private[4];
+	void *_retro_QCCompositionRepository_reserved[12];
 }
 + (QCCompositionRepository *)sharedCompositionRepository;
 - (QCComposition *)compositionWithIdentifier:(NSString *)identifier;

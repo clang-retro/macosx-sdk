@@ -12,7 +12,7 @@
 @interface NSFetchRequest : NSObject <NSCoding, NSCopying>
 {
 @private
-	void *_retro_NSFetchRequest_reserved[8];
+	void *_retro_NSFetchRequest_reserved[12];
 }
 - (NSEntityDescription *)entity;
 - (void)setEntity:(NSEntityDescription *)entity;

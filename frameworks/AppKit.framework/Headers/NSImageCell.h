@@ -37,7 +37,7 @@ typedef enum {
 /* A cell that shows an image. */
 @interface NSImageCell : NSCell <NSCopying, NSCoding> {
 @private
-	void *_retro_NSImageCell_reserved[3];
+	void *_retro_NSImageCell_reserved[4];
 }
 - (NSImageAlignment)imageAlignment;
 - (void)setImageAlignment:(NSImageAlignment)newAlign;

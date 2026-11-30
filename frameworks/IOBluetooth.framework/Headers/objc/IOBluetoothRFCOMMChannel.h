@@ -11,7 +11,9 @@
 
 /* An RFCOMM channel. The delegate gets the messages of
    IOBluetoothRFCOMMChannelDelegate. */
-@interface IOBluetoothRFCOMMChannel : IOBluetoothObject
+@interface IOBluetoothRFCOMMChannel : IOBluetoothObject {
+	void *_retro_IOBluetoothRFCOMMChannel_reserved[14];
+}
 + (IOBluetoothUserNotification *)registerForChannelOpenNotifications:(id)object selector:(SEL)selector;
 + (IOBluetoothUserNotification *)registerForChannelOpenNotifications:(id)object selector:(SEL)selector
                                                         withChannelID:(BluetoothRFCOMMChannelID)channelID

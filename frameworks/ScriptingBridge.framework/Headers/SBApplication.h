@@ -14,11 +14,6 @@
 @end
 
 @interface SBApplication : SBObject <NSCoding>
-{
-@private
-	id _reserved1;
-	id _reserved2;
-}
 + (id)applicationWithBundleIdentifier:(NSString *)ident;
 + (id)applicationWithURL:(NSURL *)url;
 + (id)applicationWithProcessIdentifier:(pid_t)pid;

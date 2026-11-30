@@ -10,7 +10,9 @@
 @class IOBluetoothSDPDataElement;
 
 /* An SDP service attribute. */
-@interface IOBluetoothSDPServiceAttribute : NSObject <NSCoding>
+@interface IOBluetoothSDPServiceAttribute : NSObject <NSCoding> {
+	void *_retro_IOBluetoothSDPServiceAttribute_reserved[4];
+}
 + (IOBluetoothSDPServiceAttribute *)withID:(BluetoothSDPServiceAttributeID)newAttributeID
                      attributeElementValue:(NSObject *)attributeElementValue;
 + (IOBluetoothSDPServiceAttribute *)withID:(BluetoothSDPServiceAttributeID)newAttributeID

@@ -55,11 +55,11 @@ QTKIT_EXTERN NSString *const QTMediaQualityAttribute;
 QTKIT_EXTERN NSString *const QTMediaTimeScaleAttribute;
 QTKIT_EXTERN NSString *const QTMediaTypeAttribute;
 
-/* The media of a track. The size of the instance variables was not
- * measured on a real system: do not make subclasses. */
+/* The media of a track. The reserved words give the instance
+ * size of the class on Mac OS X (measured). */
 @interface QTMedia : NSObject {
 @private
-	void *_retro_QTMedia_reserved[4];
+	void *_retro_QTMedia_reserved[6];
 }
 + (id)mediaWithQuickTimeMedia:(Media)media error:(NSError **)errorPtr;
 - (id)initWithQuickTimeMedia:(Media)media error:(NSError **)errorPtr;

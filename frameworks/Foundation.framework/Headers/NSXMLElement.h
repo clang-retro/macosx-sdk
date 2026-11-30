@@ -12,7 +12,7 @@
 /* An element: a name, attributes, namespaces and children. */
 @interface NSXMLElement : NSXMLNode {
 @private
-	void *_retro_element[10];
+	void *_retro_NSXMLElement_reserved[7];
 }
 - (id)initWithName:(NSString *)name;
 - (id)initWithName:(NSString *)name URI:(NSString *)URI;

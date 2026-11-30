@@ -11,7 +11,9 @@
 
 /* A pairing operation. The delegate gets the messages of
    IOBluetoothDevicePairDelegate. */
-@interface IOBluetoothDevicePair : NSObject
+@interface IOBluetoothDevicePair : NSObject {
+	void *_retro_IOBluetoothDevicePair_reserved[6];
+}
 + (id)pairWithDevice:(IOBluetoothDevice *)device;
 - (id)delegate;
 - (void)setDelegate:(id)delegate;

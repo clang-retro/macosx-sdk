@@ -9,11 +9,7 @@
 @class Protocol;
 
 /* A proxy that sends to its target only the methods of one protocol. */
-@interface NSProtocolChecker : NSProxy {
-@private
-	id _retro_target;
-	Protocol *_retro_protocol;
-}
+@interface NSProtocolChecker : NSProxy
 + (id)protocolCheckerWithTarget:(NSObject *)anObject protocol:(Protocol *)aProtocol;
 - (id)initWithTarget:(NSObject *)anObject protocol:(Protocol *)aProtocol;
 - (Protocol *)protocol;

@@ -8,7 +8,9 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030
 /* The CD-Text of one language. Track index 0 is the disc. */
-@interface DRCDTextBlock : NSObject
+@interface DRCDTextBlock : NSObject {
+	void *_retro_DRCDTextBlock_reserved[1];
+}
 + (NSArray *)arrayOfCDTextBlocksFromPacks:(NSData *)packs;
 + (DRCDTextBlock *)cdTextBlockWithLanguage:(NSString *)lang encoding:(NSStringEncoding)enc;
 - (id)initWithLanguage:(NSString *)lang encoding:(NSStringEncoding)enc;

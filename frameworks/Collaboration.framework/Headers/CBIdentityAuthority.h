@@ -6,7 +6,9 @@
  */
 #import <Foundation/Foundation.h>
 
-@interface CBIdentityAuthority : NSObject
+@interface CBIdentityAuthority : NSObject {
+	void *_retro_CBIdentityAuthority_reserved[2];
+}
 + (CBIdentityAuthority *)localIdentityAuthority;
 + (CBIdentityAuthority *)managedIdentityAuthority;
 + (CBIdentityAuthority *)defaultIdentityAuthority;

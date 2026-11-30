@@ -69,6 +69,9 @@ for release in "$@"; do
       -framework ExceptionHandling -framework AppKit -framework Foundation -lobjc
     build "$arch" "$release" message "$here/link/message.m" -framework Message -framework Foundation -lobjc
     case $release in
+    10.4|10.5) build "$arch" "$release" probes "$here/measure/probes.c" -framework CoreFoundation ;;
+    esac
+    case $release in
     10.0|10.1|10.2) ;;
     *) build "$arch" "$release" webkit "$here/link/webkit.m" -framework WebKit -framework AppKit \
          -framework Foundation -lobjc
@@ -196,5 +199,18 @@ for release in "$@"; do
       build "$arch" "$release" objc2 "$here/link/objc2.m" -lobjc ;;
     esac
   done
+  # The class size program of tools/gen-measure.py (PowerPC only: the
+  # program reads the structures of the old Objective-C runtime).
+  case $release in
+  10.4|10.5)
+    if flags=$(CLANG=$CLANG python3 "$here/../tools/gen-measure.py" "$SYSROOTS/macosx$release" \
+        "$release" "$OUT/measure-$release.m"); then
+      # shellcheck disable=SC2086
+      build ppc "$release" measure "$OUT/measure-$release.m" $flags -lobjc
+    else
+      echo "FAIL measure ppc $release"
+      fails=$((fails + 1))
+    fi ;;
+  esac
 done
 [ "$fails" = 0 ] || { echo "$fails failed"; exit 1; }

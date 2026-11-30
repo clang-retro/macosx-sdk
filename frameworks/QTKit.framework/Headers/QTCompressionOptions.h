@@ -8,11 +8,11 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 
-/* The size of the instance variables of the classes here was not
- * measured on a real system: do not make subclasses. */
+/* The reserved words of the classes here give the instance sizes of
+ * the classes on Mac OS X 10.5 (measured). */
 @interface QTCompressionOptions : NSObject <NSCoding, NSCopying> {
 @private
-	void *_retro_QTCompressionOptions_reserved[1];
+	void *_retro_QTCompressionOptions_reserved[2];
 }
 + (NSArray *)compressionOptionsIdentifiersForMediaType:(NSString *)mediaType;
 + (id)compressionOptionsWithIdentifier:(NSString *)identifier;

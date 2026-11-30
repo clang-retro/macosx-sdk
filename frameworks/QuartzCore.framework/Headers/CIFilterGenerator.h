@@ -14,10 +14,10 @@ extern NSString *const kCIFilterGeneratorExportedKey AVAILABLE_MAC_OS_X_VERSION_
 extern NSString *const kCIFilterGeneratorExportedKeyTargetObject AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern NSString *const kCIFilterGeneratorExportedKeyName AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
-/* A graph of filters. The size of the instance variables was not
- * measured on a real system: do not make subclasses. */
+/* A graph of filters. The reserved words give the instance
+ * size of the class on Mac OS X (measured). */
 @interface CIFilterGenerator : NSObject <NSCopying, NSCoding, CIFilterConstructor> {
-	void *_retro_CIFilterGenerator_reserved[6];
+	void *_retro_CIFilterGenerator_reserved[1];
 }
 + (CIFilterGenerator *)filterGenerator;
 + (CIFilterGenerator *)filterGeneratorWithContentsOfURL:(NSURL *)aURL;

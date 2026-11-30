@@ -7,7 +7,9 @@
 #import <Foundation/Foundation.h>
 
 /* An MSF value. It is a kind of NSNumber with the number of frames. */
-@interface DRMSF : NSNumber
+@interface DRMSF : NSNumber {
+	void *_retro_DRMSF_reserved[1];
+}
 + (DRMSF *)msf;
 + (DRMSF *)msfWithFrames:(UInt32)frames;
 + (DRMSF *)msfWithString:(NSString *)string;

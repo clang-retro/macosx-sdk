@@ -22,9 +22,7 @@ extern NSString * const IKFilterBrowserDefaultInputImage;
 
 @interface IKFilterBrowserPanel : NSPanel
 {
-@private
-	id _appKitPanel;
-	id _reserved;
+	void *_retro_IKFilterBrowserPanel_reserved[1];
 }
 + (id)filterBrowserPanelWithStyleMask:(unsigned int)styleMask;
 - (NSString *)filterName;

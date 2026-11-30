@@ -9,8 +9,7 @@
 
 @interface CalCalendarItem : NSObject <NSCopying>
 {
-@private
-	id _reserved[10];
+	void *_retro_CalCalendarItem_reserved[9];
 }
 - (CalCalendar *)calendar;
 - (void)setCalendar:(CalCalendar *)calendar;

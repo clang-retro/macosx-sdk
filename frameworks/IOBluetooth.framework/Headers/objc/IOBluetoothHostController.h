@@ -11,7 +11,9 @@
 @class NSString;
 
 /* The local host controller. */
-@interface IOBluetoothHostController : NSObject
+@interface IOBluetoothHostController : NSObject {
+	void *_retro_IOBluetoothHostController_reserved[11];
+}
 + (IOBluetoothHostController *)defaultController;
 - (id)delegate;
 - (void)setDelegate:(id)delegate;

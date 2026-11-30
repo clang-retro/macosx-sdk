@@ -61,7 +61,7 @@ typedef struct _NSTypesetterGlyphInfo {
 /* A typesetter for horizontal text. */
 @interface NSSimpleHorizontalTypesetter : NSTypesetter {
 @private
-	void *_retro_NSSimpleHorizontalTypesetter_reserved[64];
+	void *_retro_NSSimpleHorizontalTypesetter_reserved[68];
 }
 + (id)sharedInstance;
 - (NSTextContainer *)currentContainer;

@@ -6,7 +6,9 @@
 #import <Foundation/Foundation.h>
 
 /* An MSF formatter. The format has the same codes as -[DRMSF descriptionWithFormat:]. */
-@interface DRMSFFormatter : NSFormatter
+@interface DRMSFFormatter : NSFormatter {
+	void *_retro_DRMSFFormatter_reserved[1];
+}
 - (id)initWithFormat:(NSString *)format;
 - (NSString *)format;
 - (void)setFormat:(NSString *)format;

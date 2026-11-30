@@ -7,7 +7,9 @@
 #import <DiscRecordingUI/DRSetupPanel.h>
 
 /* The erase setup panel. */
-@interface DREraseSetupPanel : DRSetupPanel
+@interface DREraseSetupPanel : DRSetupPanel {
+	void *_retro_DREraseSetupPanel_reserved[4];
+}
 + (DREraseSetupPanel *)setupPanel;
 - (DRErase *)eraseObject;
 - (IBAction)eraseType:(id)sender;

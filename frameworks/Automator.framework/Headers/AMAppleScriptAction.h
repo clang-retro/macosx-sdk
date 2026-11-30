@@ -9,12 +9,7 @@
 
 @interface AMAppleScriptAction : AMBundleAction
 {
-@private
-	OSAScript *_script;
-	id _scriptReserved;
-	id _scriptReserved2;
-	id _scriptReserved3;
-	id _scriptReserved4;
+	void *_retro_AMAppleScriptAction_reserved[1];
 }
 - (OSAScript *)script;
 - (void)setScript:(OSAScript *)newScript;

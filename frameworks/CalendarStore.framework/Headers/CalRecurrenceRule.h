@@ -20,10 +20,7 @@ typedef NSUInteger CalRecurrenceType;
 /* The end of a recurrence: a date or a number of occurrences. */
 @interface CalRecurrenceEnd : NSObject <NSCopying>
 {
-@private
-	id _reserved1;
-	NSUInteger _reserved2;
-	BOOL _reserved3;
+	void *_retro_CalRecurrenceEnd_reserved[2];
 }
 + (id)recurrenceEndWithEndDate:(NSDate *)endDate;
 + (id)recurrenceEndWithOccurrenceCount:(NSUInteger)occurrenceCount;

@@ -7,14 +7,6 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 @interface AMShellScriptAction : AMBundleAction
-{
-@private
-	BOOL _remapLineEndings;
-	id _shellReserved;
-	id _shellReserved2;
-	id _shellReserved3;
-	id _shellReserved4;
-}
 - (NSString *)scriptPath;
 - (NSString *)inputFieldSeparator;
 - (NSString *)outputFieldSeparator;

@@ -20,7 +20,7 @@ typedef enum {
 @interface NSRelationshipDescription : NSPropertyDescription
 {
 @private
-	void *_retro_NSRelationshipDescription_reserved[8];
+	void *_retro_NSRelationshipDescription_reserved[9];
 }
 - (NSEntityDescription *)destinationEntity;
 - (void)setDestinationEntity:(NSEntityDescription *)entity;

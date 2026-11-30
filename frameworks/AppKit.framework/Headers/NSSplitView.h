@@ -18,7 +18,7 @@ typedef enum {
    that the user can drag. */
 @interface NSSplitView : NSView {
 @private
-	void *_retro_NSSplitView_reserved[3];
+	void *_retro_NSSplitView_reserved[1];
 }
 - (void)setVertical:(BOOL)flag;
 - (BOOL)isVertical;

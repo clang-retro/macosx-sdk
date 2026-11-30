@@ -11,12 +11,12 @@
 #include <Security/SecTrust.h>
 
 /*
- * The instance size of this class is not known: do not make subclasses
- * with instance variables.
+ * The reserved words give the instance size of the class on Mac OS X
+ * 10.4 and 10.5 (measured).
  */
 @interface SFCertificateTrustPanel : SFCertificatePanel {
 @private
-	void *_retro_SFCertificateTrustPanel_reserved[16];
+	void *_retro_SFCertificateTrustPanel_reserved[7];
 }
 + (SFCertificateTrustPanel *)sharedCertificateTrustPanel;
 - (int)runModalForTrust:(SecTrustRef)trust message:(NSString *)message;

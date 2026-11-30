@@ -17,7 +17,7 @@
    cancel button and a menu of recent searches. */
 @interface NSSearchFieldCell : NSTextFieldCell {
 @private
-	void *_retro_NSSearchFieldCell_reserved[8];
+	void *_retro_NSSearchFieldCell_reserved[12];
 }
 - (NSButtonCell *)searchButtonCell;
 - (void)setSearchButtonCell:(NSButtonCell *)cell;

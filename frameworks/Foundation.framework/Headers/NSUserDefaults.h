@@ -14,7 +14,7 @@ FOUNDATION_EXPORT NSString * const NSRegistrationDomain;
 /* Reads and writes the defaults (preferences) of the user. */
 @interface NSUserDefaults : NSObject {
 @private
-	void *_retro_reserved[9];
+	void *_retro_NSUserDefaults_reserved[5];
 }
 + (NSUserDefaults *)standardUserDefaults;
 + (void)resetStandardUserDefaults;

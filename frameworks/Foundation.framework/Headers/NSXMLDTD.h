@@ -13,7 +13,7 @@
 /* A DTD: its identifiers and its declarations. */
 @interface NSXMLDTD : NSXMLNode {
 @private
-	void *_retro_dtd[16];
+	void *_retro_NSXMLDTD_reserved[11];
 }
 - (id)initWithContentsOfURL:(NSURL *)url options:(NSUInteger)mask error:(NSError **)error;
 - (id)initWithData:(NSData *)data options:(NSUInteger)mask error:(NSError **)error;

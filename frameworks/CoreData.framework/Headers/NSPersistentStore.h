@@ -11,17 +11,7 @@
 
 @interface NSPersistentStore : NSObject
 {
-@private
-	NSPersistentStoreCoordinator *_coordinator;
-	NSString *_configurationName;
-	NSURL *_url;
-	NSDictionary *_options;
-	id _oidFactories[16];
-	void *_defaultFaultHandler;
-	unsigned int _flags;
-	void *_temporaryIDClass;
-	void *_reserved2;
-	void *_reserved3;
+	void *_retro_NSPersistentStore_reserved[10];
 }
 + (NSDictionary *)metadataForPersistentStoreWithURL:(NSURL *)url error:(NSError **)error;
 + (BOOL)setMetadata:(NSDictionary *)metadata forPersistentStoreWithURL:(NSURL *)url error:(NSError **)error;
