@@ -34,6 +34,9 @@ for release in "$@"; do
       d=${h%/*}
       [ "$d" = "$h" ] || rmdir -p "$root/usr/include/$d" 2>/dev/null || true
     done
+    # copyfile(3) is new in 10.5. libc++ uses fcopyfile when <copyfile.h>
+    # exists, thus the older sysroots must not have the header.
+    rm -f "$root/usr/include/copyfile.h"
     ;;
   esac
   # Kernel.framework has headers only (for kernel extensions). It has no
