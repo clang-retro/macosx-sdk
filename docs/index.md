@@ -2,11 +2,10 @@
 
 This SDK lets clang build programs for Mac OS X 10.0 to 10.6,
 without Apple's SDKs. All of its files are free to copy and change. The
-headers that we wrote are under the Apache License 2.0 with LLVM
-Exceptions, the license of LLVM. Our tools, stubs and start files are
-under the GNU AGPL 3.0. The headers from Darwin keep the Apple Public
-Source License or BSD license in each file (see
-[NOTICE.md](../NOTICE.md)).
+files that we wrote (headers, tools, stubs and start files) are under the
+Apache License 2.0 with LLVM Exceptions, the license of LLVM. The headers
+from Darwin keep the Apple Public Source License or BSD license in each
+file (see [NOTICE.md](../NOTICE.md)).
 
 | Release | PowerPC | 32-bit Intel | 64-bit Intel |
 |---------|---------|--------------|--------------|
