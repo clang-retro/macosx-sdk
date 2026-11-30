@@ -156,6 +156,34 @@ Objective-C classes. These rules apply to all patterns:
 | Message | all classes except `NSMailDelivery` | class | Internal classes of Mail. |
 | Quartz | `^GF`, `^QC` but not `QCView`, `QCRenderer`, `QCPatchController`, `QCComposition...` and `QCPlugIn...` | class | Internal graph and patch classes of Quartz Composer. |
 | Quartz | `^GF`, `^QC(Quaternion\|Matrix\|Vector\|Utils\|Visualizer...)_`, `^QCMD5` | C | Internal graph and math functions of Quartz Composer. |
+| Quartz | `^IK` but not the 9 public Image Kit classes, `^QFilter`, `CIVectorView`, `NSMutableAffineTransform` and other classes | class | Internal classes of Image Kit (cells, caches, animations, editors, slideshow engines) and of the Quartz Filters editor. `IKImageBrowserCell` is public only from 10.6. |
+| Quartz | `^PDF(HUD\|CoachMark\|Preview)...`, `PDFThumbnail`, `PDFForm`, `PDFPrintView`, `PDFActionURI` and other classes | class | Internal view, animation, print and form classes of PDF Kit. |
+| Quartz | `^IK(Accelerate\|Animat\|CG\|Cache\|GL\|ImageFlow\|NS\|OpenGL\|Task\|Texture\|Thumb...)` and other Image Kit groups, `^kIK[A-Z]` | C | Internal texture, cache, animation, task and image conversion functions and keys of Image Kit. Some keys (`IKPictureTakerShowEmptyPictureKey`) are public only from 10.6. |
+| Quartz | `^kQFilter`, `^QuartzFilter[A-Z]`, `UpdateQFilterInfo` and other names | C | Internal C interface and property keys of Quartz Filters. The public interface is the `QuartzFilter` and `QuartzFilterManager` classes. |
+| Quartz | `^PDFHUD` | C | Controls and notifications of the internal heads-up display of PDF Kit. |
+| Quartz | `^QC(CompositionFrom\|CompositionTo\|PatchFrom\|GL\|Compute\|PixelFormatCompatibility_\|ProFX...)`, the private `QC...Key` names, `kQCNullMD5`, `QuartzVersionNumber` and the other version symbols | C | Internal composition file, movie track, OpenGL and pixel format functions and private keys of Quartz Composer, and the version symbols of Quartz. |
+| Quartz | `BeginTrackingWithEvent`, `DrawCheckerboard`, `getRmax`, `scaleRectToRect` and other names | C | Internal helper functions of Image Kit, Quartz Composer and Quartz Filters. |
+| QuartzCore, CoreVideo | `^CVDisplayLink(CreateWithDisplay\|GetCurrentDisplay\|SetPaused...)$`, `^CVImageBuffer(Set...\|Provide...)$`, `^CVOpenGLTexture(BackingImage\|GetSize...)$`, `^kCVPixelBuffer(BytesPerRowKey\|PixelFormatDescriptionKey...)$`, `^kCICVImage...`, the version numbers and others | C | Internal Core Video functions and keys: display link, image buffer and texture internals, backing images and pixel buffer layout keys. |
+| QuartzCore | `^CA(InternAtom\|GetDebugFlags\|Point...\|EncodeLayerTreeToFile...)$`, `^CATransform3D\w+_$`, `^kCA(Atom\|Attribute\|Subtype\|Render\|Context)`, the `kCAFilter...` compositing names of `CAFilter` | C | Internal atoms, debug, coding and geometry functions of Core Animation, and the attribute and filter names of its private `CAFilter` class. `kCAFilterLinear` and `kCAFilterNearest` are public and declared. |
+| QuartzCore | `^kCAEmitterLayer`, `kCAFilterTrilinear`, `kCATransactionAnimationTimingFunction` | C | Core Animation names that are public only from 10.6. The 10.5 interface does not have them. |
+| QuartzCore | `CAContext`, `CAFilter`, `CAPDFLayer`, `CATableLayoutManager` and other classes | class | Internal classes of Core Animation (render contexts, coding, layout managers). |
+| QuartzCore | `CAEmitterCell`, `CAEmitterLayer`, `CATransformLayer` | class | Core Animation classes that are public only from 10.6. |
+| QuartzCore | `kCIContext...` (not `kCIContextWorkingFormat` and `kCIContextOutputPremultiplied`), private `kCIFormat...` formats, `kCIImage...` video filter and accumulator options, `kCIKernelMessage...`, `kCIPlugIn...` and others | C | Internal context options, pixel formats, image options, kernel messages and plug-in keys of Core Image. |
+| QTKit | `^(HY\|Tundra\|QTObjectToken\|QTImageConsumer\|QTImageBuffer\|QTDisplay\|QTSurfaceRenderer\|QTCAImageQueue\|QTCG...)`, the private `QTMovieFrameImage...` options and the GWorld and data handler helpers | C | Internal renderers, image consumers, display, object token and GWorld helpers of QTKit. |
+| QTKit | The private `QTMovie...` and `QTTrack...` attributes, notifications and keys (`QTMovieAudioGainAttribute`, `QTTrackMaskAttribute` and others), `QTMovieViewEditable` and other names | C | Private movie and track attributes and notifications. The public ones are declared in `QTMovie.h` and `QTTrack.h`. |
+| QTKit | all classes except the 22 public QTKit classes (`QTMovie`, `QTMovieView`, `QTTrack`, the `QTCapture...` classes and others) | class | Internal classes of QTKit: renderers, texture caches, capture devices and enumerators. |
+| ScreenSaver | `^(SSD\|SSM)[A-Z]`, `^SSDotMac`, `SSRandomInt`, `SSCenterRectInRect`, `^PhotoRSS` and other names | C | Internal defaults keys, menus, random helpers and photo feed functions of the screen saver engine. The public helpers are inline functions in `ScreenSaverView.h`. |
+| ScreenSaver | `^ScreenSaver` but not `ScreenSaverView` and `ScreenSaverDefaults` | class | Internal classes of the screen saver engine and of its preference pane. |
+| InstallerPlugins | `^k?IFX`, `^TMC_`, `logdatasource_notify`, `regExCompare` | C | Internal names of the Installer application. |
+| InstallerPlugins | `^(IFX\|IA[A-Z])`, `CellImageLayer`, `InstallerTextView` and other classes | class | Internal view and window classes of the Installer application. |
+| ScriptingBridge | `^SB(AppContext\|...AppLocator\|Proxy...\|RelativePosition)$` | class | Internal classes of Scripting Bridge (application locators, proxies). |
+| JavaScriptCore | `^(KJS_\|WTF\|jscore_\|kjs_)` | C | Internal KJS, WTF and memory introspection functions of JavaScriptCore. |
+| LatentSemanticMapping | `LSMMapCreateSRLanguageModel`, `LSMMapCreateTextLanguageModel`, `^LSMTextCreateFromSR` | C | Private functions that connect Latent Semantic Mapping to the speech recognizer. |
+| PubSub | `PSAgentFrameworkMain`, the 3 `PS...PublishingProtocol` names, `PSFeedPublishingNotification` | C | The feed agent and the private publishing interface of PubSub. |
+| PubSub | `PSAggregate`, `PSPublishedFeed`, `PSUtils` and other classes | class | Internal classes and the private publishing classes of PubSub. |
+| QuickLook | `^QL` but not `QLThumbnailRequest...`, `QLPreviewRequest...` and `QLThumbnailImageCreate`; `^kQL` but not the 11 public option and property keys; `QuickLookVersion...`, `gQLCrashReporterInfo` | C | Private Quick Look client, server, icon and drawing interfaces. `QLThumbnail...` and the preview types are public only from 10.6. |
+| CalendarStore | all names except the 26 constants of the public headers | C | Internal names of iCal and of the CalDAV, iCalendar and Core Data stores of the framework. |
+| CalendarStore | all classes except `CalCalendarStore`, `CalCalendar`, `CalCalendarItem`, `CalEvent`, `CalTask`, `CalAlarm`, `CalAttendee`, `CalRecurrenceRule`, `CalRecurrenceEnd` and `CalNthWeekDay` | class | Internal classes of the CalDAV, iCalendar and Core Data stores. |
 | SyncServices | `^ISync(Entity\|Attribute\|Relationship\|EnumValue)_`, `^ISD`, `^ISync(Plan\|Job\|Conflict\|Schema...)`, the description file keys, `^sqlite` and others | C | Apple schema names, the keys of the schema and client description files, and the internals of the sync engine, the conflict resolver and its SQLite store. No public header declares them. |
 | SyncServices | `^ISD`, `^ISyncConcrete`, `GraphNode$` and others | class | Internal classes of the sync engine. |
 | XgridFoundation | `^XGMessage` | C | Names of the private Xgrid wire protocol. |
@@ -242,8 +270,6 @@ private groups.
 | libSystem | 408 | `xdr__lu_...` 31, private `notify...` 12, `malloc_zones` and other malloc globals 12, `CC_..._Transform` 3 | Probably all private (lookupd internals, `notify_private.h`, malloc debug globals). |
 | Security | 108 | `SecKeychain...` and `SecCertificate...` of the 10.4 `*Priv.h` headers | Private on 10.4; the names that 10.5 makes public are declared for 10.5. |
 | IOBluetooth | 181 | `IOBluetooth...` C functions, `OBEXFileTransferServices...` 32, `IOBluetooth...` classes 20 | The `IOBluetooth...` names and classes that are left are probably private. No public C header for `OBEXFileTransferServices...` is known; the Objective-C class is declared. |
-| QuartzCore | 114 | `kCIContext...` 13, `kCIFormat...` 13, `kCIKernel...` 11 | Probably private or public only after 10.5. `kCISamplerColorSpace` is possibly public. |
-| QTKit | 100 | `QTMovie...` 34, `QTObject...` 10, `QTTrack...` 7 | The public QTKit names are declared; the rest are not in the public headers. |
 | IOKit | 77 | `IOAccel...` 21, `IOPM...` 12, `IOPS...` 3 | `IOAccel` is in the Kernel headers (`IOAccelSurfaceConnect.h`); public status is not sure. |
 
 ## Where the headers come from
@@ -298,7 +324,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AGL | Written | Done |
 | ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
 | QuickTime, QTKit | mac-sdk definitions, written | Movie Toolbox, Image Compression Manager and components done; VR, media handlers, music and streaming done; QTKit done (10.4 and 10.5, with QTCapture) |
-| QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | Done (no ImageKit, QuartzFilters or QCCompositionLayer) |
+| QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | Done (with ImageKit, QuartzFilters and QCCompositionLayer of 10.5) |
 | Accelerate, vecLib, vImage | Written (BLAS from the CBLAS standard); LAPACK made from CLAPACK | Yes (the other exports are Fortran aliases and private names) |
 | WebKit | Written | Done (no npapi or npruntime) |
 | The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | Done |
@@ -344,7 +370,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | FWAUserLib.framework | no | 83 | 0 | 0% | 0 | 0% |
 | GLUT.framework | yes | 189 | 188 | 99% | 1 | 100% |
 | ICADevices.framework | no | 176 | 0 | 0% | 29 | 0% |
-| InstallerPlugins.framework | no | 9 | 0 | 0% | 0 | 0% |
+| InstallerPlugins.framework | yes | 9 | 6 | 66% | 3 | 100% |
 | InstantMessage.framework | yes | 150 | 23 | 15% | 127 | 100% |
 | IOBluetooth.framework | yes | 1056 | 264 | 25% | 611 | 59% |
 | IOBluetoothUI.framework | yes | 29 | 14 | 48% | 0 | 48% |
@@ -359,11 +385,11 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | PCSC.framework | yes | 149 | 60 | 40% | 89 | 100% |
 | PreferencePanes.framework | yes | 86 | 3 | 3% | 83 | 100% |
 | Python.framework | no | 909 | 0 | 0% | 0 | 0% |
-| QTKit.framework | yes | 355 | 169 | 47% | 86 | 62% |
-| Quartz.framework | yes | 353 | 64 | 18% | 254 | 64% |
-| QuartzCore.framework | yes | 531 | 244 | 45% | 173 | 68% |
+| QTKit.framework | yes | 355 | 169 | 47% | 181 | 97% |
+| Quartz.framework | yes | 353 | 64 | 18% | 288 | 98% |
+| QuartzCore.framework | yes | 531 | 244 | 45% | 285 | 99% |
 | QuickTime.framework | yes | 4457 | 2535 | 56% | 707 | 67% |
-| ScreenSaver.framework | yes | 31 | 3 | 9% | 0 | 9% |
+| ScreenSaver.framework | yes | 31 | 3 | 9% | 28 | 100% |
 | Scripting.framework | no | 2 | 0 | 0% | 0 | 0% |
 | Security.framework | yes | 1073 | 954 | 88% | 108 | 98% |
 | SecurityFoundation.framework | yes | 16 | 1 | 6% | 15 | 100% |
@@ -406,5 +432,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 32042 | 57% | 17500 | 83% |
+| **All** | | 55919 | 32048 | 57% | 17772 | 84% |
 <!-- parity table end -->

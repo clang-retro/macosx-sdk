@@ -572,6 +572,228 @@ PRIVATE = [
      "internal graph and patch classes of Quartz Composer"),
     (("Quartz",), "c", r"^GF|^QC(Quaternion|Matrix|Vector|Utils|Visualizer\w*)_|^QCMD5",
      "internal graph and math functions of Quartz Composer"),
+    (("QuartzCore", "CoreVideo"), "c",
+     r"^CVDisplayLink(CreateWithDisplays?|GetCurrentDisplay|SetCurrentDisplay|SetDisplayCallback|"
+     r"SetPaused|SetRenderCallback)$|"
+     r"^CVImageBuffer(DeleteImageTexture|GetBufferBackingSize|GetPixelFormatType|HasCleanRect|"
+     r"ProvideImageData|ProvideImageTexture|Set(CleanAperture|ColorSpace|DisplayDimensions|"
+     r"FieldCount|PixelAspectRatio))$|"
+     r"^CVOpenGLTexture(BackingImage|BufferBackingImage|CopyBacking|GetBounds|GetCGLContextObj|"
+     r"GetCleanRect|GetSize)$|^CVOpenGLBufferGet(DisplayMask|PBuffer|SurfaceID)$|"
+     r"^CVPixelBuffer(CreateFromCVImageBufferRef|GetAttributes|GetBufferBacking|"
+     r"IsCompatibleWithAttributes)$|"
+     r"^CVPixelFormatDescriptionGet(DescriptionWithPixelFormatType|PixelFormatTypes)$|"
+     r"^CVObjectGetTypeID$|^kCVOpenGLTexture(BottomField|BottomHalf|FieldKey|TopField|TopHalf)$|"
+     r"^kCVOpenGLBufferFlipped$|^kCVBufferBackingWillDeallocate$|"
+     r"^kCVPixelBuffer(BaseAddressAdjustmentKey|BytesPerRowKey|CustomMemoryLayoutCallbacksKey|"
+     r"PixelFormatDescriptionKey)$|"
+     r"^kCVPixelBufferPool(AdjustableBaseAddressGranularityKey|AllocationThresholdKey|"
+     r"WorstCaseBytesPerRowKey)$|^kCVPixelFormatComponents$|"
+     r"^kCICVImage(TextureCache|TextureMaxHeight|TextureMaxWidth|TextureCacheOptions|Buffer)$|"
+     r"^(CoreVideo|QuartzCore)VersionNumber$",
+     "internal Core Video functions and keys: display link, image buffer and texture "
+     "internals, backing images and pixel buffer layout keys"),
+    (("QuartzCore",), "c",
+     r"^CA(AtomGetString|InternAtom|CodingImageFormat|DebugLayerRelease|EncodeBackingStores|"
+     r"EncodeLayerTreeToFile|Get(CurrentImageBytes|DebugFlags|FrameCounter|MaximumImageBytes|"
+     r"TransactionCounter)|SetDebugFlags|LayerFrameAffineTransform|Point\w*|VolumeNull|_CG\w+)$|"
+     r"^CATransform3D\w+_$|^CATransform3D(ConcatAffineTransform|TranslateRight)$|"
+     r"^kCA(Atom|Attribute|Subtype|Render|Context)[A-Z]|"
+     r"^kCAFilter(Clear|Copy|Dest\w+|Source\w+|Fog|GaussianBlur|Lanczos|Lighting|Multiply\w*|"
+     r"PlusL|Reflection|Xor)$|^kCATransactionAnimationDelegate$",
+     "internal atoms, debug, coding and geometry functions of Core Animation, and the "
+     "attribute and compositing filter names of its private CAFilter class"),
+    (("QuartzCore",), "c",
+     r"^kCAEmitterLayer[A-Z]|^kCAFilterTrilinear$|^kCATransactionAnimationTimingFunction$",
+     "Core Animation names that are public only from Mac OS X 10.6 (emitter layers, "
+     "trilinear filter, transaction timing function); the 10.5 interface does not have them"),
+    (("QuartzCore",), "class",
+     r"^CA(BoxLayoutManager|CodingProxy|Context|ContextImpl|Filter|MLParser|PDFLayer|"
+     r"ScriptContext|ScrollLayoutManager|SlotProxy|SublayerEnumerator|TableLayoutManager|"
+     r"WrappedLayoutManager)$",
+     "internal classes of Core Animation (render contexts, coding, layout managers)"),
+    (("QuartzCore",), "class", r"^CA(EmitterCell|EmitterLayer|TransformLayer)$",
+     "Core Animation classes that are public only from Mac OS X 10.6"),
+    (("QuartzCore",), "c",
+     r"^kCIContext(ColorCubeSize|DefaultCGImageFormat|DownsamplingMode|ImageTileSize|"
+     r"InlineAffineTransforms|MaxCacheFraction|MaxCacheSize|OpenGLShareContext|OptimizeCaching|"
+     r"ParametricColorMatching|Quality|ReorderAffineTransforms|Version)$|"
+     r"^kCIFormat(ARGB16|ARGBf|BGRX8|CbYCrY8|I16|I8|If|Ih|Nil|RGB16|RGB8|RGBA14|RGBf|RGBh|XRGB8|"
+     r"YCbYCr8)$|"
+     r"^kCIImage(Accumulator(Abortable|ColorSpace)|Apply\w+VideoFilter|AutoApplyVideoFilter|"
+     r"Flipped|IgnorePixelFormatFor601Fixup|Opaque|Premultiplied)$|"
+     r"^kCIKernel(File|FileExtension|Message\w+)$|^kCIApplyOption(Format|OpaqueShape)$|"
+     r"^kCIAttributeFilterCategory$|^kCICategory(ApplePrivate|LightingEffect)$|"
+     r"^kCIFilter(AddedNotification|Attributes|Class)$|^kCIHasCustomInterface$|"
+     r"^kCI(Inputs|Outputs)$|^kCIPlugIn(FilterList|Version)$|"
+     r"^kCISampler(Blur|BlurFormat|FilterPoint|WrapPeriodic)$|"
+     r"^CI(CreateCGImageRefFromYCbCrData|GetCGImageRefFromBayerData|PlugInFlags)$",
+     "internal context options, pixel formats, image options, kernel messages and plug-in "
+     "keys of Core Image"),
+    (("Quartz",), "class",
+     r"^IK(?!(ImageBrowserView|ImageView|ImageEditPanel|PictureTaker|SaveOptions|Slideshow|"
+     r"FilterUIView|FilterBrowserView|FilterBrowserPanel)$)|^QFilter|"
+     r"^(AccessibleThumbnail|CIFilterListProvider|CIMutableVector|CIVectorView|"
+     r"NSAffineTransformView|NSMutableAffineTransform)$",
+     "internal classes of Image Kit (cells, caches, animations, editors, slideshow engines) "
+     "and of the Quartz Filters editor"),
+    (("Quartz",), "class",
+     r"^PDF(HUD\w*|CoachMark\w*|Preview\w+|Thumbnail|ThumbnailDisplayView|ViewAnimation|"
+     r"ViewController|FadeOutAnimation|PulseAnimation|PageTransition|PopupView|DisplayView|"
+     r"MatteView|PrintView|OutputLink|PageRange|Form|FormField|AppearanceCharacteristics|"
+     r"ActionLaunch|ActionURI)$",
+     "internal view, animation, print and form classes of PDF Kit"),
+    (("Quartz",), "c",
+     r"^IK(Accelerate|Alloc|Animat|ArrayOf|BezelGroupType|BitmapRep|CG|Cache|Camera|Create|"
+     r"CurrentTime|DecelerateTime|Default|Fast|FilterBrowser(HideCancelAndOKButtons|"
+     r"UseNarrowLayout)$|FilterPboardType|Flip|GIF|GL|Group|IconImage|ImageBrowser(Animation|KVO|"
+     r"Task|CellsHighlighted(Subtitle|UnfocusedTitle))|ImageCrop|ImageFlow|ImageWithMovieHoles|"
+     r"InlinePreviewImage|Intersection|Limit|Load|Middle|Mipmap|NS|Nv|OpenGL|"
+     r"PictureTakerShow(AddressBook|Empty)Picture|Push|QuickLook|Range|Raw|Register|Round|"
+     r"Sigmoide|SizeOfIcon|Slideshow(AutoShowMenuBar|GetHostTime|ModeQuickLook|RunWithOptions|"
+     r"Stop)$|Task|Text|Texture|Thumb|Time|TimingFunction|ToolModePaste$|Union|Unregister|Update|"
+     r"Write)|^kIK[A-Z]",
+     "internal functions and keys of Image Kit (texture, cache, animation, task and image "
+     "conversion helpers), and keys that are public only from Mac OS X 10.6"),
+    (("Quartz",), "c",
+     r"^kQFilter|^QuartzFilter[A-Z]|^(UpdateQFilterInfo|filterFileIs\w+|localized|"
+     r"k(BPC|Custom|Intermediate|SrcIntent|Target|TrgIntent)Names|"
+     r"kQuartzFilterManagerOtherNotification)$",
+     "internal C interface and property keys of Quartz Filters; the public interface is the "
+     "QuartzFilter and QuartzFilterManager classes"),
+    (("Quartz",), "c", r"^PDFHUD",
+     "controls and notifications of the internal heads-up display of PDF Kit"),
+    (("Quartz",), "c",
+     r"^QC(Composition(From|To|sFrom)\w*|PatchFrom\w*|PatchTo\w*|DataFromComposition|"
+     r"InfoFromComposition|FileIsComposition|Compute\w+|GL\w+|HostTime|ResolveAliasPath|"
+     r"RestorePatchInputParameters|SavePatchInputParameters|PathFromState|StateFromPath|"
+     r"Add\w+|Append\w+|Count\w+|Get\w+|PixelFormatCompatibility_\w+|ProFX\w*)$|"
+     r"^QC(CompositionAttribute(ApplePrivate|ExcludedHosts|ExclusiveHosts|Protocols|Source|"
+     r"ThumbnailData)Key|PlugInAttributeApplePrivateKey|Runtime(Event|MouseLocation)Key)$|"
+     r"^kQCNullMD5$|^Quartz(Composer)?Version(Number|String)$",
+     "internal composition file, movie track, OpenGL and pixel format functions and "
+     "private keys of Quartz Composer, and the version symbols of Quartz"),
+    (("Quartz",), "c",
+     r"^(BeginTrackingWithEvent|CGAffineTransformExtractAngle|DrawCheckerboard|"
+     r"FindMaxTextureSize|HandleQ8|HandleUSBMiscellaneousClassDevice|"
+     r"MyAffineTransformEqualToTransform|ValueTransformerInit|control(Height|Size|Width)"
+     r"FromConfiguration|fontFromConfiguration|gFilterListProvider|gValueTransformerInitialized|"
+     r"getFilenameForEncoding|getFilepathFromObjectDetermineEncoding|getRmax|writeCGImageToFile|"
+     r"bitmapContextCreate|scaleRectToRect|kIrisStateKey)$",
+     "internal helper functions of Image Kit, Quartz Composer and Quartz Filters"),
+    (("QTKit",), "c",
+     r"^(HY[A-Z]|Tundra|QTObjectToken|QTO(Get|Set)ObjectForPrimitive|QTORemoveObjectPrimitive|"
+     r"QTCAImageQueue|"
+     r"QTCG|QTImageBuffer|"
+     r"QTImageConsumer|QTDisplay|QTSurfaceRenderer|QTVideoRendererWebKitOnly|QTOpenGLContext|"
+     r"QTSecurityPolicy|QTLocalizedString|QTKitError(Exception|Value)$|QTConvert|"
+     r"QTGet(Image|Resolved|Active|"
+     r"DisplayConfiguration)|QTSetImageConsumer|QTVisualContextAttributes)|"
+     r"^(QTErrorFromOSStatus|QTMediaTypeStringForOSType|QTAcceleratedDisplayMask)$|"
+     r"^QTMovieFrameImage(CloneMovie|ForceNoVisualContexts|ForceVisualContexts|"
+     r"PegLoopingTimeToDuration|PreflightVisualData|PreviousKeyframeOK|SessionMode|StopMovie)$|"
+     r"^(CopyNSImageToGWorld|CreateNS(Data|Object)DataRef|MovieControllerFilter(After|Before)|"
+     r"NSObjectWrite64|OutputNow_NSVCView|RegisterNS(Data|Object)HandlerComponent|"
+     r"compareImageRepsAccordingToQTFriendliness|copyBitmapRepToGWorld|"
+     r"create(OpenGLTexture|PixelBuffer)Context|dimensionsTypeForApertureMode|"
+     r"drawImageDataToGWorldWithGraphicsImporter|drawPICTDataToGWorldWithQuickDraw|"
+     r"friendlinessofNSImageRep|getBitsFromNSData|getCapabilitiesFromCGLContext|"
+     r"kOldEqualizer\w+|objectDictionary|qtUtilities)$",
+     "internal renderers, image consumers, display, object token and GWorld helpers of "
+     "QTKit (10.5)"),
+    (("QTKit",), "c",
+     r"^QTMovie(AllowPersistentCacheAttribute|AudioBalanceAttribute|AudioChannelsAttribute|"
+     r"AudioFadeAttribute|AudioGainAttribute|AudioIsMutedAttribute|"
+     r"BackgroundColorDidChangeNotification|BalanceDidChangeNotification|"
+     r"BassDidChangeNotification|BoxIsOpaqueDidChangeNotification|"
+     r"CanDRMInteractWithUserAttribute|CompositingModeDidChangeNotification|"
+     r"ControllerDidChangeNotification|DataHandlerSyncReadTimeoutAttribute|"
+     r"DrawsMovieBoxBackgroundColorDidChangeNotification|ErrorNotificationParameter|"
+     r"FadeDidChangeNotification|IdleImportOKAttribute|ImageConsumersDidChangeNotification|"
+     r"ImageConsumersWillChangeNotification|IsDRMAuthorizedAttribute|IsDRMProtectedAttribute|"
+     r"MIMETypeAttribute|MovieAttributesKey|MovieBoxBackgroundColorDidChangeNotification|"
+     r"MovieObjectKey|MovieStructureAvailableCallbackAttribute|MutedDidChangeNotification|"
+     r"PrerollCompleteNotification|PreventRefMoviesAttribute|TrebleDidChangeNotification|"
+     r"UsesPreferredLanguageAttribute|VisualBackgroundColorAttribute|"
+     r"VisualBrightnessAttribute|VisualContrastAttribute|"
+     r"VisualDrawsMovieBoxBackgroundColorAttribute|VisualHueAttribute|"
+     r"VisualMovieBoxBackgroundColorAttribute|VisualMovieBoxIsOpaqueAttribute|"
+     r"VisualSaturationAttribute|VolumeMeteringIsEnabledAttribute|VolumePeakLevelsAttribute|"
+     r"VolumePowerLevelsAttribute|WouldUseVisualContextDidChangeNotification)$|"
+     r"^QTTrack(AudioGainAttribute|AudioIsMutedAttribute|BalanceAttribute|"
+     r"BalanceDidChangeNotification|BassDidChangeNotification|"
+     r"CanDRMInteractWithUserAttribute|ChapterlistAttribute|ContentsAttribute|"
+     r"DeinterlaceVideoAttribute|HighQualityVideoAttribute|HrefAttribute|"
+     r"IsDRMAuthorizedAttribute|IsDRMProtectedAttribute|LanguageAttribute|MaskAttribute|"
+     r"MatrixAttribute|MediaTypeInMediaAttribute|MutedDidChangeNotification|"
+     r"NeverPurgeTrackAttribute|OperationColorAttribute|PositionAttribute|"
+     r"PreloadTrackAttribute|SingleFieldVideoAttribute|SourceDimensionsAttribute|"
+     r"SourcePositionAttribute|TransferModeAttribute|TrebleDidChangeNotification|"
+     r"VolumeDidChangeNotification)$|"
+     r"^QTMovie(ViewEditable|ExportHighResolutionAudioFeatures|InitializedOnWrongThread)$",
+     "private movie and track attributes and notifications of QTKit; the public ones are "
+     "declared in QTMovie.h and QTTrack.h"),
+    (("QTKit",), "class",
+     r"^(?!QT(Movie|MovieView|MovieLayer|Track|Media|DataReference|FormatDescription|SampleBuffer|"
+     r"CompressionOptions|Capture(Connection|Device|DeviceInput|Input|Output|FileOutput|"
+     r"MovieFileOutput|DecompressedVideoOutput|VideoPreviewOutput|AudioPreviewOutput|Session|"
+     r"View|Layer))$)",
+     "internal classes of QTKit (renderers, texture caches, capture devices, enumerators); "
+     "QTCaptureAudioDataOutput and the QTCompressionOptions subclasses are public only "
+     "from 10.6"),
+    (("ScreenSaver",), "c",
+     r"^(SSD|SSM)[A-Z]|^SSDotMac|"
+     r"^SS(InitRandom\w*|RandomInt|RandomFloat|RandomPointForSizeWithinBounds|"
+     r"CenterRectInRect|ScreenIsMirrored|ScreenSaverWindowLevel|GetScaleFactor)$|"
+     r"^(PhotoRSS\w+|LWNotifyScreenLockPrefChanged|ModuleNameSort|PictureFolderModuleNameSort|"
+     r"ILVersionFromString|ShouldUseComputerNameAsDefault)$",
+     "internal defaults keys, menus, random helpers and photo feed functions of the screen "
+     "saver engine; the public helpers are inline functions in ScreenSaverView.h"),
+    (("ScreenSaver",), "class", r"^ScreenSaver(?!(View|Defaults)$)",
+     "internal classes of the screen saver engine and of its preference pane"),
+    (("InstallerPlugins",), "c", r"^k?IFX|^TMC_|^(logdatasource_notify|regExCompare)$",
+     "internal names of the Installer application"),
+    (("InstallerPlugins",), "class",
+     r"^(IFX|IA[A-Z])|^(CellImageLayer|InstallerAutoTextView|InstallerSizeTransformer|"
+     r"InstallerTextView)$",
+     "internal view and window classes of the Installer application"),
+    (("ScriptingBridge",), "class",
+     r"^SB(AppContext|\w*AppLocator|Proxy\w*|RelativePosition)$",
+     "internal classes of Scripting Bridge (application locators, proxies)"),
+    (("JavaScriptCore",), "c", r"^(KJS_|WTF|jscore_|kjs_)",
+     "internal KJS, WTF and memory introspection functions of JavaScriptCore"),
+    (("LatentSemanticMapping",), "c",
+     r"^LSM(MapCreate(SR|Text)LanguageModel|TextCreateFromSR\w+)$",
+     "private functions that connect Latent Semantic Mapping to the speech recognizer"),
+    (("PubSub",), "c",
+     r"^(PSAgentFrameworkMain|PS(Atom|DotMac|Upload)PublishingProtocol|"
+     r"PSFeedPublishingNotification)$",
+     "the feed agent and the private publishing interface of PubSub"),
+    (("PubSub",), "class",
+     r"^PS(Aggregate|FeedURLUtils|PublishedEntry|PublishedFeed|SCGIProtocol|Utils|"
+     r"WebScriptWordMatcher)$",
+     "internal classes and the private publishing classes of PubSub"),
+    (("QuickLook",), "c",
+     r"^QL(?!(Thumbnail|Preview)Request|ThumbnailImageCreate$)|"
+     r"^kQL(?!ThumbnailOption(IconMode|ScaleFactor)Key$|"
+     r"PreviewProperty(DisplayName|Width|Height|StringEncoding|MIMEType|TextEncodingName|"
+     r"Attachments|AttachmentData)Key$|PreviewContentIDScheme$)|"
+     r"^(QuickLookVersion\w+|gQLCrashReporterInfo)$",
+     "private Quick Look client, server, icon and drawing interfaces; QLThumbnail and the "
+     "other names are public only from Mac OS X 10.6"),
+    (("CalendarStore",), "c",
+     r"^(?!Cal(Calendars|Events|Tasks)Changed(Externally)?Notification$|"
+     r"Cal(SenderProcessID|UserUID|InsertedRecords|UpdatedRecords|DeletedRecords)Key$|"
+     r"CalCalendarStoreErrorDomain$|CalCalendarType(Birthday|CalDAV|IMAP|Local|Subscription)$|"
+     r"CalAlarmAction(Display|Email|Procedure|Sound)$|"
+     r"CalAttendeeStatus(NeedsAction|Accepted|Declined|Tentative)$|CalDefaultRecurrenceInterval$)",
+     "internal names of iCal and of the CalDAV, iCalendar and Core Data stores of the "
+     "framework; the public names are in CalCalendarStore.h and the other public headers"),
+    (("CalendarStore",), "class",
+     r"^(?!Cal(CalendarStore|Calendar|CalendarItem|Event|Task|Alarm|Attendee|RecurrenceRule|"
+     r"RecurrenceEnd|NthWeekDay)$)",
+     "internal classes of the CalDAV, iCalendar and Core Data stores; the public classes "
+     "are CalCalendarStore, CalCalendar, CalEvent, CalTask and the other Cal classes"),
     (("SyncServices",), "c",
      r"^ISync(Entity|Attribute|Relationship|EnumValue)_|^ISD[A-Z]"
      r"|^ISync(Plan|Job|Airbag|TruthPusher|Conflict|Schema|DataType|CoreData)"

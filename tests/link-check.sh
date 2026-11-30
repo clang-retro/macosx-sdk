@@ -77,13 +77,19 @@ for release in "$@"; do
          -framework CoreFoundation
        build "$arch" "$release" oss105 "$here/link/oss105.c" \
          -I"$SYSROOTS/macosx$release/usr/include/apr-1" -DMACOSX -D_LONGLONG_TYPE \
-         -lapr-1 -laprutil-1 -lsvn_subr-1 -lneon -lexpat -lxar -lffi -lfcgi -lwrap -ldtrace ;;
+         -lapr-1 -laprutil-1 -lsvn_subr-1 -lneon -lexpat -lxar -lffi -lfcgi -lwrap -ldtrace
+       build "$arch" "$release" frameworks105 "$here/link/frameworks105.m" -framework CalendarStore \
+         -framework QuickLook -framework ScriptingBridge -framework JavaScriptCore \
+         -framework LatentSemanticMapping -framework PubSub -framework CoreVideo \
+         -framework ApplicationServices -framework Foundation -lobjc ;;
     esac
     case $release in
     10.4|10.5)
       build "$arch" "$release" coredata "$here/link/coredata.m" -framework CoreData -framework Foundation -lobjc
       build "$arch" "$release" quartz "$here/link/quartz.m" -framework Quartz -framework AppKit \
         -framework Foundation -lobjc
+      build "$arch" "$release" installer "$here/link/installer.m" -framework InstallerPlugins \
+        -framework AppKit -framework Foundation -lobjc
       build "$arch" "$release" scripting "$here/link/scripting.m" -framework OSAKit -framework Automator \
         -framework InstantMessage -framework XgridFoundation -framework SyncServices -framework AppKit \
         -framework Foundation -lobjc ;;

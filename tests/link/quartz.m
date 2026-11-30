@@ -1,7 +1,8 @@
 /*
  * quartz.m: open a PDF document and make a Quartz Composer view, so
  * that the program links against the stubs of the Quartz framework
- * (PDF Kit and Quartz Composer, Mac OS X 10.4 and later).
+ * (PDF Kit and Quartz Composer, Mac OS X 10.4 and later; Image Kit and
+ * Quartz Filters, 10.5 and later).
  */
 #import <Quartz/Quartz.h>
 
@@ -32,6 +33,29 @@ int main(void)
 	(void)[PDFThumbnailView class];
 	(void)QCPlugInPixelFormatARGB8;
 	(void)PDFDocumentTitleAttribute;
+	{
+		/* Image Kit, Quartz Filters and the composition layer of 10.5. */
+		IKImageBrowserView *browser = [[IKImageBrowserView alloc] initWithFrame:NSMakeRect(0, 0, 100, 100)];
+		QCCompositionLayer *layer = [QCCompositionLayer compositionLayerWithFile:@"/tmp/none.qtz"];
+
+		[browser setCellsStyleMask:IKCellsStyleTitled | IKCellsStyleShadowed];
+		[browser reloadData];
+		(void)[layer composition];
+		(void)[[IKSlideshow sharedSlideshow] indexOfCurrentSlideshowItem];
+		(void)[IKPictureTaker class];
+		(void)[IKImageView class];
+		(void)[IKFilterBrowserPanel class];
+		(void)[[QuartzFilterManager filterManager] selectedFilter];
+		(void)[QuartzFilter quartzFilterWithURL:[NSURL fileURLWithPath:@"/tmp/none.qfilter"]];
+		(void)IKImageBrowserPathRepresentationType;
+		(void)IKToolModeCrop;
+		(void)IKSlideshowModeImages;
+		(void)IKUISizeFlavor;
+		(void)IKFilterBrowserShowPreview;
+		(void)IKPictureTakerAllowsEditingKey;
+		(void)kQuartzFilterManagerDidAddFilterNotification;
+		[browser release];
+	}
 #endif
 	[note release];
 	[qcView release];

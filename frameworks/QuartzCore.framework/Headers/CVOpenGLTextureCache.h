@@ -15,6 +15,15 @@ extern "C" {
 /* A cache of OpenGL textures for one OpenGL context. */
 typedef struct __CVOpenGLTextureCache *CVOpenGLTextureCacheRef;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The attribute of a cache that selects how it samples the chroma of
+   YCbCr images, and its values (Mac OS X 10.5 and later). */
+CV_EXPORT const CFStringRef kCVOpenGLTextureCacheChromaSamplingModeKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CV_EXPORT const CFStringRef kCVOpenGLTextureCacheChromaSamplingModeAutomatic AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CV_EXPORT const CFStringRef kCVOpenGLTextureCacheChromaSamplingModeHighestQuality AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CV_EXPORT const CFStringRef kCVOpenGLTextureCacheChromaSamplingModeBestPerformance AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 /* Return the type of the texture caches. */
 CV_EXPORT CFTypeID CVOpenGLTextureCacheGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 /* Add a reference to a texture cache. */
