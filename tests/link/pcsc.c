@@ -11,7 +11,11 @@ int main(void)
 {
 	SCARDCONTEXT context;
 
-	if (SCardEstablishContext(SCARD_SCOPE_SYSTEM, NULL, NULL, &context) == SCARD_S_SUCCESS)
+	if (SCardEstablishContext(SCARD_SCOPE_SYSTEM, NULL, NULL, &context) == SCARD_S_SUCCESS) {
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+		(void)SCardIsValidContext(context);
+#endif
 		SCardReleaseContext(context);
+	}
 	return 0;
 }

@@ -601,10 +601,13 @@ Services and ApplicationServices first, as Apple's header does.
   (`SpeechRecognition.h`).
 - Ink: the handwriting recognition functions of 10.3 and later
   (`Ink.h`). `Carbon.h` includes it only if the release has Ink.
+- ImageCapture: the classic Image Capture API (`ICAApplication.h`):
+  the parameter blocks, objects, properties and the download
+  functions. The dictionary functions of 10.4 and 10.5 and the `kICA*`
+  string keys are not there yet.
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
-the headers of HIToolbox can use them without a circular include. The
-other frameworks of Carbon are not there yet.
+the headers of HIToolbox can use them without a circular include.
 
 ## OpenGL and GLUT
 
@@ -772,7 +775,8 @@ were written for this SDK from the published CoreMIDI documentation.
 Each name has the availability of the first release that exports it.
 `MIDIPacket` and `MIDIPacketList` have an alignment of 4. On Intel,
 `MIDIPacketNext` puts each packet on a 4-byte boundary. The SDK does not
-have `MIDIDriver.h` (the driver plug-in interface). It does not declare
+put `MIDIDriver.h` (the driver plug-in interface) in CoreMIDIServer
+(see [Other frameworks](#other-frameworks)). It does not declare
 the `MIDIConfig` and `MIDIDeviceDB` functions, which are not part of the
 published interface.
 
@@ -924,6 +928,23 @@ published QuickTime API reference.
 The headers do not yet have the stream handler internals, the
 Instrument and MusicExport calls and the private interfaces. `XMLDoc` is an
 opaque type: the headers do not give the fields of the parsed document.
+
+## Other frameworks
+
+These headers were written for this SDK from the published
+documentation. Each name has the availability of the first release
+that exports it.
+
+| Framework | Headers | Contents |
+| --- | --- | --- |
+| AGL (10.0 and later) | `agl.h`, `aglRenderers.h` | The Carbon interface to OpenGL: pixel formats, contexts, drawables, renderer information and the renderer IDs. |
+| AddressBook (10.2 and later) | `AddressBook.h`, `AddressBookUI.h` and the `AB*.h` headers | The C interface (`ABAddressBookC.h`) and the Objective-C classes: the address book, records, people, groups, multi-values, search elements, the people picker and the action plug-ins. The `kAB*` constants are `NSString *` in Objective-C and `CFStringRef` in C. |
+| DVDPlayback (10.3 and later) | `DVDPlayback.h` | DVD playback: the player, the media, navigation, audio, subpictures and events. |
+| CoreMIDIServer (10.0 and later) | `CoreMIDIServer.h`, `MIDIDriver.h` | The driver plug-in interface. The `kMIDIDriverTypeID` and `kMIDIDriverInterfaceID` UUIDs are not there yet. |
+| PreferencePanes (10.1 and later) | `PreferencePanes.h`, `NSPreferencePane.h` | The `NSPreferencePane` class. |
+
+`headers/patches/frameworks` adds the functions of 10.5 to the Darwin
+headers of PCSC (`winscard.h`) and DiskArbitration (`DADisk.h`).
 
 ## AvailabilityMacros
 

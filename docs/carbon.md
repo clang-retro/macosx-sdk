@@ -161,7 +161,7 @@ later. `Carbon.h` includes Ink only if the release has the framework. The ColorS
 interface, the rest of the PrintCore driver interface (templates,
 plug-ins and some ticket functions; `PMTicket.h` has the ticket core),
 the other headers of HIServices, `PickColor` and `NPickColor`, and the
-other frameworks of Carbon (ImageCapture) are not there
+ImageCapture dictionary functions and keys are not there
 yet. The names that the frameworks
 export but that the headers do not declare are mostly private or not
 done yet. To see them:

@@ -67,19 +67,20 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | SASL, libresolv | Darwin and free projects | Done |
 | CoreServices: CarbonCore, OSServices | mac-sdk definitions, written (`tools/gen-carbon.py`) | Part: CarbonCore done, OSServices part |
 | CoreServices: Metadata, SearchKit, WebServicesCore | Written | To do |
-| ApplicationServices (AE, LaunchServices, ATS, ColorSync, QD, PrintCore, SpeechSynthesis, LangAnalysis, FindByContent) | mac-sdk definitions, written | To do |
+| ApplicationServices (AE, LaunchServices, ATS, ColorSync, QD, PrintCore, SpeechSynthesis, LangAnalysis, FindByContent) | mac-sdk definitions, written | Public interfaces mostly done; PMTemplate and some ticket functions to do |
 | Carbon (HIToolbox, CommonPanels, Help, ImageCapture, Ink, NavigationServices, OpenScripting, Print, SecurityHI, SpeechRecognition, CarbonSound, HTMLRendering) | mac-sdk definitions, written | To do |
 | CoreMIDI | Written | Done (no driver interface) |
 | CoreAudio | Written | Done (no HAL plug-in interface) |
 | AudioUnit | Written | Done (no Carbon view or v1 interface) |
 | AudioToolbox | Written | Done (no audio file plug-in interface) |
-| CoreMIDIServer | Written | To do |
-| AGL, ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
+| CoreMIDIServer | Written | Done (no driver UUIDs) |
+| AGL | Written | Done |
+| ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
 | QuickTime, QTKit | mac-sdk definitions, written | Movie Toolbox, Image Compression Manager and components done; VR, media handlers, music and streaming done; QTKit to do |
 | QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | Core Video done; Core Image, Quartz and CoreData to do |
 | Accelerate, vecLib, vImage | Written (BLAS from the CBLAS standard); LAPACK made from CLAPACK | Yes (the other exports are Fortran aliases and private names) |
 | WebKit | WebKit open source (BSD) | To do |
-| The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | To do |
+| The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | AddressBook, DVDPlayback and PreferencePanes done; the others to do |
 | Kernel.framework | Darwin (xnu, IOKit families) | To do |
 
 ## Coverage of 10.4 (PowerPC)
@@ -88,8 +89,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Framework or library | Headers | Exported | Declared | Parity |
 | --- | --- | ---: | ---: | ---: |
 | Accelerate.framework | yes | 7075 | 2566 | 36% |
-| AddressBook.framework | no | 363 | 0 | 0% |
-| AGL.framework | no | 71 | 0 | 0% |
+| AddressBook.framework | yes | 363 | 185 | 50% |
+| AGL.framework | yes | 71 | 42 | 59% |
 | AppKit.framework | yes | 2477 | 1434 | 57% |
 | AppKitScripting.framework | no | 2 | 0 | 0% |
 | AppleScriptKit.framework | no | 120 | 0 | 0% |
@@ -100,22 +101,22 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AudioToolbox.framework | yes | 259 | 195 | 75% |
 | AudioUnit.framework | yes | 35 | 30 | 85% |
 | Automator.framework | no | 83 | 0 | 0% |
-| Carbon.framework | yes | 3516 | 2438 | 69% |
+| Carbon.framework | yes | 3516 | 2467 | 70% |
 | Cocoa.framework | yes | 2 | 0 | 0% |
 | CoreAudio.framework | yes | 54 | 40 | 74% |
 | CoreAudioKit.framework | no | 1 | 0 | 0% |
 | CoreData.framework | no | 46 | 0 | 0% |
 | CoreFoundation.framework | yes | 1046 | 865 | 82% |
 | CoreMIDI.framework | yes | 127 | 113 | 88% |
-| CoreMIDIServer.framework | no | 128 | 0 | 0% |
+| CoreMIDIServer.framework | yes | 128 | 124 | 96% |
 | CoreServices.framework | yes | 3064 | 1643 | 53% |
 | DirectoryService.framework | yes | 95 | 95 | 100% |
 | DiscRecording.framework | no | 867 | 0 | 0% |
 | DiscRecordingUI.framework | no | 28 | 0 | 0% |
-| DiskArbitration.framework | yes | 131 | 76 | 58% |
+| DiskArbitration.framework | yes | 131 | 78 | 59% |
 | DrawSprocket.framework | no | 36 | 0 | 0% |
 | DVComponentGlue.framework | no | 25 | 0 | 0% |
-| DVDPlayback.framework | no | 200 | 0 | 0% |
+| DVDPlayback.framework | yes | 200 | 113 | 56% |
 | ExceptionHandling.framework | no | 5 | 0 | 0% |
 | ForceFeedback.framework | no | 20 | 0 | 0% |
 | Foundation.framework | yes | 984 | 580 | 58% |
@@ -135,7 +136,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | OpenGL.framework | yes | 1471 | 863 | 58% |
 | OSAKit.framework | no | 111 | 0 | 0% |
 | PCSC.framework | yes | 149 | 60 | 40% |
-| PreferencePanes.framework | no | 86 | 0 | 0% |
+| PreferencePanes.framework | yes | 86 | 3 | 3% |
 | Python.framework | no | 909 | 0 | 0% |
 | QTKit.framework | no | 355 | 0 | 0% |
 | Quartz.framework | no | 353 | 0 | 0% |
@@ -184,5 +185,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 27727 | 49% |
+| **All** | | 55919 | 28225 | 50% |
 <!-- parity table end -->
