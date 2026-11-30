@@ -247,6 +247,16 @@ int main(void) {
     if (![NSThread isMainThread] || [NSRunLoopCommonModes length] == 0) fails++;
   }
 #endif
+  {
+    /* The old serialization of property lists. */
+    NSData *ser = [NSSerializer serializePropertyList:[NSArray arrayWithObject:@"s"]];
+    unsigned cursor = 0;
+    id back = [NSDeserializer deserializePropertyListFromData:ser atCursor:&cursor mutableContainers:NO];
+    if (ser == nil || [back count] != 1) fails++;
+  }
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+  if (NSURLAuthenticationMethodNTLM == nil || NSURLAuthenticationMethodNegotiate == nil) fails++;
+#endif
   printf("%s %s\n", [NSStringFromClass([c class]) UTF8String], fails ? "FAILED" : "passed");
   [c release];
   [pool release];

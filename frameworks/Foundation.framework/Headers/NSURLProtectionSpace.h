@@ -23,6 +23,11 @@ FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodDefault;
 FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodHTTPBasic;
 FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodHTTPDigest;
 FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodHTMLForm;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The NTLM and Negotiate (Kerberos) methods (10.5 and later). */
+FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodNTLM AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodNegotiate AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 
 /* A host, a port, a protocol, a realm and an authentication method. */
 @interface NSURLProtectionSpace : NSObject <NSCopying> {

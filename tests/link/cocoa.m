@@ -498,6 +498,7 @@ int main(void) {
     (void)NSGrammarRange;
     (void)NSURLProtectionSpaceHTTP;
     (void)NSFullScreenModeAllScreens;
+    (void)NSAllRomanInputSourcesLocaleIdentifier;
 #endif
     [item release]; [tv release]; [m release]; [pb release]; [sv release]; [t release]; [b release];
   }

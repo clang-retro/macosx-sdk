@@ -270,6 +270,231 @@ PRIVATE = [
      "scripting descriptions"),
     (("Foundation",), "c", r"^NS(LRUFileList|URLLog|URLReport|URLDownload)",
      "private file cache, logging and download names of the URL loading system"),
+    (("AppKit",), "c",
+     r"^(DPS(AllocUserObjectLock|HostName|NextUserObject|ContextExceptionInfo)|"
+     r"DPS\w+ExceptionUserInfo|NS(DPS|Graphics)RunLoopMode)$",
+     "Display PostScript client state and run loop modes that no header declares"),
+    (("AppKit",), "c",
+     r"^NSAFM(BoxPointers|CharWidth|Characters|EscChar|Is\w+|MetricsSets|MiscFields|"
+     r"NameArray|NameToEncodingArray|NextFontClassification|NotClassified|PanoseNumber|"
+     r"ScreenFontSize|VVector[XY])$|Blockname$",
+     "tables and block names of the AFM font metrics parser"),
+    (("AppKit",), "c",
+     r"^NSAccessibility(Attribute(Getter|Setter|SettableTester|Value\w*)|"
+     r"ParameterizedAttributeGetter|SetAttributeValue|"
+     r"Is(AnyNotificationObserved|AttributeSettable|CurrentFocusUIElement|Supported\w+)|"
+     r"Log\w*|Original\w+Name|Flipped\w+|Handle\w+|CreateAXUIElementRef|Carbon\w+|"
+     r"ChildrenOrEmptyArray|ParentOrNil|Enabled|EnhancedUserInterfaceEnabled|"
+     r"PostNotificationForObservedElement|Remove\w+|Unregister\w+|"
+     r"SpellingStateAttributeName)$|^Raise(Get|Set)AttributeNilHelpingParentException$",
+     "internal helpers of the accessibility interface of AppKit"),
+    (("AppKit",), "c",
+     r"^NSDraw(HelpArea|HelpResults|Menu|Overlay|ScopeBar|SearchArea|SearchResults|SourceList)",
+     "private drawing functions of menus, the menu search and source lists"),
+    (("AppKit",), "c",
+     r"^NS(\w+InterfaceStyle|MiniWindowStyle|ScrollerPagingBehavior|DragCancelLimit)"
+     r"Default(Value)?$|"
+     r"^NS(IconSize|TokenSize|SystemFont|BoldSystemFont|DefaultFont|UserKeyEquivalents|"
+     r"MenuFlashCount|MenuScrolling\w+|MenuBarSpansScreen|ImageBufferingSize|"
+     r"TearOffMenuLocations|FindPanelMaxRecentStrings|Get(Boolean|Integer)Default)$",
+     "user defaults keys and default values of AppKit"),
+    (("AppKit",), "c",
+     r"^NS(Click|FocusReceived|Hilited|Idle|Key(Down|Up)|"
+     r"Mouse(Down|Dragged|Entered|Exited|Moved|Up)|Scrolled|SelectionMade)Notification$",
+     "old NeXTSTEP event notifications"),
+    (("AppKit",), "c",
+     r"^NSApple\w+Changed(Notification)?$|"
+     r"^NS(ApplicationDockDidRestart|BrowserColumnConfigurationChanged|ComboBoxCell\w+|"
+     r"FontOptionsUpdate|SystemColorPreferencesChanged|TextRulerOptionsUpdate|"
+     r"Window(Did|Will)OrderO(n|ff)Screen|RuleEditorRowCountDidChange)Notification$|"
+     r"^NSPreferences(ContentSize|SelectedIndex|DidChange)$",
+     "private notifications of AppKit and of the preferences window"),
+    (("AppKit",), "c", r"Trace$|^NSMiscTraceFlavor$",
+     "debug trace flags of the text system"),
+    (("AppKit",), "c",
+     r"^NS(Embossment|Glow|Recoloring|Shadow|Tint)\w*EffectKey$|"
+     r"^NSImageName(MoveSpl\w+|Script)Template$",
+     "private image effect keys and image names"),
+    (("AppKit",), "c", r"^NS(Font|Main|RecentDocuments|Services|Windows)MenuName$",
+     "names of the standard menus in nib files"),
+    (("AppKit",), "c",
+     r"^NSRuler(Unit\w+|Hash\w+|LabelInterval|DocViewToRulerConversion)$|RulerMarkerTag$",
+     "keys of the ruler unit table and tags of the ruler markers"),
+    (("AppKit",), "c", r"^NS(DIB|PNG|RectangularTextSelection|Selection|Typed\w+)PboardType$",
+     "private pasteboard types"),
+    (("AppKit",), "c",
+     r"^NS(ConvertFile|ConvertType|ExpandPasteboard|PossibleConversionSourcesForType|"
+     r"ServiceListenerName|InputManagerPortName)$|^NXWorkspace(Reply)?Name$",
+     "internals of the pasteboard filter services, the services and the input managers"),
+    (("AppKit",), "c", r"CanonicalStringBuffer$",
+     "internal string buffer of the key binding manager"),
+    (("AppKit", "Foundation"), "c",
+     r"^NS(ClassAndMethod|ErrorCode|LastTransaction|Selector)ExceptionInfo$|"
+     r"^NS(RTF|Serialize|Deserialize|OtherSerialization)Exception$",
+     "exception user info keys and exceptions of the RTF and serialization code"),
+    (("AppKit",), "c",
+     r"^NS(CocoaRTFVersion|DisplayName|Generator|NoIndex|UTI)DocumentAttribute$|"
+     r"^NSZipTextDocumentType$|^NSUnderlineSpellingMask$|"
+     r"^NS(FontName|FontSize|FontTrait|Language|OriginalFont|SmallCaps|StrikeThrough|"
+     r"TypographyFeature)AttributeName$",
+     "private document and text attributes of the text system"),
+    (("AppKit",), "c",
+     r"^NSSpeech(RecognizerCommands|RecognizerDisplayed|SynthesizerBoundary)",
+     "private keys of the speech recognizer and the speech synthesizer"),
+    (("AppKit",), "c",
+     r"PropertyTag$|^NSViewCarbonControlMagicPartCode$|^NSMenuToCarbonIndex$|"
+     r"^GetCarbonMenu$|^NSAccessoryViewPDE(Create|Destroy)$",
+     "bridge between Carbon and Cocoa windows, controls, menus and print dialogs"),
+    (("AppKit",), "c",
+     r"^NSHelp(RTFD?Key|Version(Key|Value))$|"
+     r"^NS(ToolTipHelpKey|ContextHelpFilename|ShowSystemInfoPanel)$",
+     "keys of the help files and the system information panel"),
+    (("AppKit",), "c",
+     r"^NSFont(Collection|Favorites)(Path|Filename)(ForUser)?$|"
+     r"^NS(FontFlippedMatrix|TextFontInfo|GlyphGeneratorSetCoversCharacter)$",
+     "internals of the font panel and the font collections"),
+    (("AppKit",), "c",
+     r"^NSFullScreenMode(Animation|AspectRatio|BackgroundColor)$|"
+     r"^NS(Localized)?(Key|Value)DictionaryControllerKey$|"
+     r"^NSPrintInfo\w+AttributeKeys$|^NSPrintReverseOrientation$|^NSStringFromToolbar\w+$|"
+     r"^NSToolbarFixedWidthSpaceItemIdentifier$|^NSRuleEditorRowCountChange(Indexes|Type)$",
+     "private keys of full screen mode, the dictionary controller, the print info, "
+     "the toolbar and the rule editor"),
+    (("AppKit",), "c",
+     r"^NS(Clip(FrameRect|RectFill)|Composite(Rect)?|ContainRect|CopyBitsFromGraphicsContext|"
+     r"RectFromCGSRect|RectToCGSRect|DifferenceRanges|OrderRanges|KeyEquivalentMapKeyCallBacks|"
+     r"AttributedStringFromMacSimpleTextData|TableCheckFixBOOL|DataLinkFilenameExtension|"
+     r"DynamicSystemColorSpace|Document(ContentsURL|SaveOperation)ErrorKey|"
+     r"OwnedMapTableMapValueCallBacks|AppKitPropertyCreator)$|^(GDB|IB)\w+$",
+     "internal geometry, drawing, range and document names, and debug and "
+     "Interface Builder names"),
+    (("AppKit",), "c",
+     r"^NS(AllowsEditingMultipleValuesSelection|AllowsNullArgument|"
+     r"ConditionallySets(Editable|Enabled|Hidden)|ContinuouslyUpdatesValue|DisplayPattern|"
+     r"HandlesContentAsCompoundValue|InsertsNullPlaceholder|InvokesSeparatelyWithArrayObjects|"
+     r"(MultipleValues|NoSelection|NotApplicable|Null)Placeholder|RaisesForNotApplicableKeys|"
+     r"ReplacesEntireRelationship|SelectorName|SelectsAllWhenSettingContent|"
+     r"ValidatesImmediately|ValueTransformer(Name)?)Option$|"
+     r"^NS(Color|Icon|PathValue|Font\w*Value)Binding$",
+     "binding names of 10.3 that no header declared; 10.4 renamed the options "
+     "to NS...BindingOption"),
+    (("AppKit", "Foundation"), "c", r"^NS(AppKit|Foundation)VersionString$",
+     "version strings of the framework; programs use the version numbers"),
+    (("AppKit", "Foundation"), "c", r"^NSChunk(Zone)?(Malloc|Realloc)$",
+     "internal memory functions"),
+    (("AppKit",), "c", r"^(?!NS|NX|DPS|PS)[A-Z]",
+     "internal functions of the image readers and writers (GIF, Targa) and the RTF reader"),
+    (("AppKit", "Foundation"), "c", r"^(?!(fontPanel|isMultiThreaded|panel)$)[a-z]",
+     "internal functions and variables with a lower case name (callbacks, tables, "
+     "image codecs)"),
+    (("Foundation",), "c", r"^(YES|NO|nil|Nil|NULL)$",
+     "data symbols with the names of the macros YES, NO, nil, Nil and NULL"),
+    (("Foundation",), "c",
+     r"^NS(Allocate|Reallocate|Free)(ObjectArray|ScannedUncollectable)$|"
+     r"^NS(Collected)?(Scanned|Unscanned)Zone$|^NS(MallocZone|ZoneReallyFree)$",
+     "internal memory zones and allocation functions of the garbage collector"),
+    (("Foundation",), "c",
+     r"^NS(Push|Pop)AutoreleasePool$|^NS(Top)?AutoreleasePoolCount$|^NSAutoreleaseObject$|"
+     r"^NS(DebugRecordObjectAndStack|Log2|HangOnMallocError|RequestConcreteImplementation|"
+     r"ClassFromObject|BundleDisableCodeLoading)$",
+     "internal autorelease pool and debug functions"),
+    (("AppKit", "Foundation"), "c",
+     r"^NS(Compare(CString|Characters)|ConvertTo(Lower|Title|Upper)|(Simply)?DecomposeCharacter|"
+     r"Hash(CString|CStringAsIs|Characters|String)|NEXTSTEPToPrecompUnicode|"
+     r"PrecompUnicodeToNEXTSTEP|StringFromBOOL|BOOLFromString|IntersectsRange|SubtractRange|"
+     r"NeXTRootDirectory|OpenStepDirectoryForUser|AffineTransformStructIdentity)$",
+     "internal string, range, path and geometry functions"),
+    (("Foundation",), "c",
+     r"^NS(DebugDescription|Description|DestinationFilePath|UserStringVariant)ErrorKey$|"
+     r"^NSError(ClientCertificate(Chain|State)|PeerCertificateChain|FailingURL)Key$|"
+     r"^NSFileExtendedAttributes$",
+     "private keys of errors and file attributes"),
+    (("Foundation",), "c",
+     r"^NSHTTPCookie(LocationHeader|StorageServerCookies(Changed|Synced))$|"
+     r"^NS(URLLocalizedString|XMLTidyBufferDecode)$",
+     "internals of the URL loading system and of the XML parser"),
+    (("Foundation",), "c",
+     r"^NSJava(BundleClassLoaderClassName|ClassLoaderForPath|ClassesFromClassLoader|"
+     r"DefinitiveSetupDictionary|GetSystemProperty\w*|PathResourceLocatorClassName|"
+     r"SetSystemProperty|StandardClassLoaderClassName)$|^NS_CF",
+     "internals of the Java bridge and of the CoreFoundation bridge"),
+    (("AppKit",), "class",
+     r"^(?!NS(?:"
+     r"ATSTypesetter|ActionCell|AffineTransform|Alert|Animation|"
+     r"AnimationContext|Application|ArrayController|BezierPath|BitmapImageRep|"
+     r"Box|Browser|BrowserCell|Button|ButtonCell|CIImageRep|CachedImageRep|"
+     r"Cell|ClipView|CollectionView|CollectionViewItem|Color|ColorList|"
+     r"ColorPanel|ColorPicker|ColorSpace|ColorWell|ComboBox|ComboBoxCell|"
+     r"Control|Controller|Cursor|CustomImageRep|DatePicker|DatePickerCell|"
+     r"DictionaryController|DockTile|Document|DocumentController|Drawer|"
+     r"EPSImageRep|Event|FileWrapper|Font|FontDescriptor|FontManager|"
+     r"FontPanel|Form|FormCell|GlyphGenerator|GlyphInfo|Gradient|"
+     r"GraphicsContext|HelpManager|Image|ImageCell|ImageRep|ImageView|"
+     r"InputManager|InputServer|LayoutManager|LevelIndicator|"
+     r"LevelIndicatorCell|Matrix|Menu|MenuItem|MenuItemCell|MenuView|Movie|"
+     r"MovieView|MutableParagraphStyle|Nib|NibConnector|NibControlConnector|"
+     r"NibOutletConnector|ObjectController|OpenGLContext|OpenGLPixelBuffer|"
+     r"OpenGLPixelFormat|OpenGLView|OpenPanel|OutlineView|PDFImageRep|"
+     r"PICTImageRep|PageLayout|Panel|ParagraphStyle|Pasteboard|PathCell|"
+     r"PathComponentCell|PathControl|PersistentDocument|PopUpButton|"
+     r"PopUpButtonCell|PredicateEditor|PredicateEditorRowTemplate|PrintInfo|"
+     r"PrintOperation|PrintPanel|Printer|ProgressIndicator|QuickDrawView|"
+     r"Responder|RuleEditor|RulerMarker|RulerView|SavePanel|Screen|ScrollView|"
+     r"Scroller|SearchField|SearchFieldCell|SecureTextField|"
+     r"SecureTextFieldCell|SegmentedCell|SegmentedControl|Shadow|"
+     r"SimpleHorizontalTypesetter|Slider|SliderCell|Sound|SpeechRecognizer|"
+     r"SpeechSynthesizer|SpellChecker|SplitView|StatusBar|StatusItem|Stepper|"
+     r"StepperCell|TabView|TabViewItem|TableColumn|TableHeaderCell|"
+     r"TableHeaderView|TableView|Text|TextAttachment|TextAttachmentCell|"
+     r"TextBlock|TextContainer|TextField|TextFieldCell|TextList|TextStorage|"
+     r"TextTab|TextTable|TextTableBlock|TextView|TokenField|TokenFieldCell|"
+     r"Toolbar|ToolbarItem|ToolbarItemGroup|TrackingArea|TreeController|"
+     r"TreeNode|Typesetter|UserDefaultsController|View|ViewAnimation|"
+     r"ViewController|Window|WindowController|Workspace"
+     r")$)",
+     "classes that are not in the class lists of the AppKit references of 10.0 to 10.5"),
+    (("Foundation",), "class",
+     r"^(?!NS(?:"
+     r"AffineTransform|AppleEventDescriptor|AppleEventManager|AppleScript|"
+     r"Archiver|Array|AssertionHandler|AttributedString|AutoreleasePool|"
+     r"Bundle|CachedURLResponse|Calendar|CalendarDate|CharacterSet|"
+     r"ClassDescription|CloneCommand|CloseCommand|Coder|ComparisonPredicate|"
+     r"CompoundPredicate|Condition|ConditionLock|Connection|ConstantString|"
+     r"CountCommand|CountedSet|CreateCommand|Data|Date|DateComponents|"
+     r"DateFormatter|DecimalNumber|DecimalNumberHandler|DeleteCommand|"
+     r"Deserializer|Dictionary|DirectoryEnumerator|DistantObject|"
+     r"DistantObjectRequest|DistributedLock|DistributedNotificationCenter|"
+     r"Enumerator|Error|Exception|ExistsCommand|Expression|FileHandle|"
+     r"FileManager|Formatter|GarbageCollector|GetCommand|HTTPCookie|"
+     r"HTTPCookieStorage|HTTPURLResponse|HashTable|Host|IndexPath|IndexSet|"
+     r"IndexSpecifier|InputStream|Invocation|InvocationOperation|"
+     r"KeyedArchiver|KeyedUnarchiver|Locale|Lock|LogicalTest|"
+     r"MachBootstrapServer|MachPort|MapTable|MessagePort|"
+     r"MessagePortNameServer|MetadataItem|MetadataQuery|"
+     r"MetadataQueryAttributeValueTuple|MetadataQueryResultGroup|"
+     r"MethodSignature|MiddleSpecifier|MoveCommand|MutableArray|"
+     r"MutableAttributedString|MutableCharacterSet|MutableData|"
+     r"MutableDictionary|MutableIndexSet|MutableSet|MutableString|"
+     r"MutableURLRequest|NameSpecifier|NetService|NetServiceBrowser|"
+     r"Notification|NotificationCenter|NotificationQueue|Null|Number|"
+     r"NumberFormatter|Object|Operation|OperationQueue|OutputStream|Pipe|"
+     r"PointerArray|PointerFunctions|Port|PortCoder|PortMessage|"
+     r"PortNameServer|PositionalSpecifier|Predicate|ProcessInfo|"
+     r"PropertyListSerialization|PropertySpecifier|ProtocolChecker|Proxy|"
+     r"QuitCommand|RandomSpecifier|RangeSpecifier|RecursiveLock|"
+     r"RelativeSpecifier|RunLoop|Scanner|ScriptClassDescription|"
+     r"ScriptCoercionHandler|ScriptCommand|ScriptCommandDescription|"
+     r"ScriptExecutionContext|ScriptObjectSpecifier|ScriptSuiteRegistry|"
+     r"ScriptWhoseTest|Serializer|Set|SetCommand|SimpleCString|SocketPort|"
+     r"SocketPortNameServer|SortDescriptor|SpecifierTest|SpellServer|Stream|"
+     r"String|Task|Thread|TimeZone|Timer|URL|URLAuthenticationChallenge|"
+     r"URLCache|URLConnection|URLCredential|URLCredentialStorage|URLDownload|"
+     r"URLHandle|URLProtectionSpace|URLProtocol|URLRequest|URLResponse|"
+     r"Unarchiver|UndoManager|UniqueIDSpecifier|UserDefaults|Value|"
+     r"ValueTransformer|WhoseSpecifier|XMLDTD|XMLDTDNode|XMLDocument|"
+     r"XMLElement|XMLNode|XMLParser"
+     r")$)",
+     "classes that are not in the class lists of the Foundation references of 10.0 to 10.5"),
     (("IOBluetooth",), "c", r"^(?!IOBluetooth|OBEX|Bluetooth|k)",
      "internal functions of IOBluetooth (MoreFiles, notification and "
      "device manager code); the public names start with IOBluetooth, OBEX "

@@ -62,6 +62,7 @@
 #import <Foundation/NSArchiver.h>
 #import <Foundation/NSKeyedArchiver.h>
 #import <Foundation/NSPropertyList.h>
+#import <Foundation/NSSerialization.h>
 #import <Foundation/NSUserDefaults.h>
 #import <Foundation/NSURL.h>
 #import <Foundation/NSFileManager.h>
