@@ -1,0 +1,82 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The job tickets of the printing
+# system, for printer modules and other printing system plug-ins. Only
+# the functions whose parameters the documentation makes clear are here.
+- include: CoreFoundation/CoreFoundation.h
+- include: stdio.h
+- typedef: {name: PMTicketRef, type: struct OpaquePMTicketRef *}
+- typedef: {name: PMTemplateRef, type: struct OpaquePMTemplateRef *}
+- define: {name: kPMLocked, value: "true"}
+- define: {name: kPMUnlocked, value: "false"}
+# The types of the tickets.
+- define: {name: kPMJobTicket, value: "CFSTR(\"com.apple.print.JobTicket\")"}
+- define: {name: kPMDocumentTicket, value: "CFSTR(\"com.apple.print.DocumentTicket\")"}
+- define: {name: kPMPageTicket, value: "CFSTR(\"com.apple.print.PageTicket\")"}
+- define: {name: kPMPageFormatTicket, value: "CFSTR(\"com.apple.print.PageFormatTicket\")"}
+- define: {name: kPMPrintSettingsTicket, value: "CFSTR(\"com.apple.print.PrintSettingsTicket\")"}
+- define: {name: kPMPrinterInfoTicket, value: "CFSTR(\"com.apple.print.PrinterInfoTicket\")"}
+- define: {name: kPMPaperInfoTicket, value: "CFSTR(\"com.apple.print.PaperInfoTicket\")"}
+# Making, copying and releasing tickets.
+- proto: OSStatus PMTicketCreate(CFAllocatorRef allocator, CFStringRef ticketType, PMTicketRef *newTicket)
+- proto: OSStatus PMTicketCopy(CFAllocatorRef allocator, PMTicketRef sourceTicket, PMTicketRef *destinationTicket)
+- proto: OSStatus PMTicketRetain(PMTicketRef ticket)
+- proto: OSStatus PMTicketRelease(PMTicketRef ticket)
+- proto: OSStatus PMTicketReleaseAndClear(PMTicketRef *ticket)
+- proto: OSStatus PMTicketGetRetainCount(PMTicketRef ticket, CFIndex *retainCount)
+- proto: OSStatus PMTicketGetLockedState(PMTicketRef ticket, Boolean *lockedState)
+- proto: OSStatus PMTicketValidate(PMTicketRef ticket, PMTemplateRef verifyTemplate, Boolean *validTicket)
+- proto: OSStatus PMTicketGetAPIVersion(PMTicketRef ticket, CFStringRef *apiVersion)
+- proto: OSStatus PMTicketGetAllocator(PMTicketRef ticket, CFAllocatorRef *allocator)
+- proto: OSStatus PMTicketGetType(PMTicketRef ticket, CFStringRef *ticketType)
+# The tickets in a ticket.
+- proto: OSStatus PMTicketSetTicket(PMTicketRef ticket, PMTicketRef ticketToAdd, CFIndex index)
+- proto: OSStatus PMTicketContainsTicket(PMTicketRef ticket, CFStringRef requestedType, CFIndex index, Boolean *exists)
+- proto: OSStatus PMTicketGetTicket(PMTicketRef ticket, CFStringRef requestedType, CFIndex index, PMTicketRef *retrievedTicket)
+- proto: OSStatus PMTicketRemoveTicket(PMTicketRef ticket, CFStringRef typeToRemove, CFIndex index)
+# XML.
+- proto: OSStatus PMTicketToXML(PMTicketRef ticket, CFDataRef *xmlData)
+- proto: OSStatus PMXMLToTicket(CFAllocatorRef allocator, CFDataRef xmlData, PMTicketRef *ticket, CFStringRef *errorString)
+- proto: OSStatus PMTicketReadXMLFromFile(CFAllocatorRef allocator, const char *path, PMTicketRef *ticket, CFStringRef *errorString)
+- proto: OSStatus PMTicketWriteXMLToFile(PMTicketRef ticket, const char *path)
+- proto: OSStatus PMTicketWriteXML(PMTicketRef ticket, FILE *xmlFile)
+# The items of a ticket. A get function looks in the sub-tickets that
+# nodeIndex1 and nodeIndex2 select.
+- proto: OSStatus PMTicketSetItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFTypeRef item, Boolean locked)
+- proto: OSStatus PMTicketGetItem(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFTypeRef *item)
+- proto: OSStatus PMTicketContainsItem(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, Boolean *exists)
+- proto: OSStatus PMTicketCopyItem(PMTicketRef sourceTicket, PMTicketRef destTicket, CFStringRef clientID, CFStringRef key, Boolean locked)
+- proto: OSStatus PMTicketDeleteItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key)
+- proto: OSStatus PMTicketLockItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key)
+- proto: OSStatus PMTicketUnlockItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key)
+- proto: OSStatus PMTicketSetCFString(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFStringRef item, Boolean locked)
+- proto: OSStatus PMTicketGetCFString(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFStringRef *item)
+- proto: OSStatus PMTicketSetCFArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFArrayRef item, Boolean locked)
+- proto: OSStatus PMTicketGetCFArray(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFArrayRef *item)
+- proto: OSStatus PMTicketSetCFDictionary(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFDictionaryRef item, Boolean locked)
+- proto: OSStatus PMTicketGetCFDictionary(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFDictionaryRef *item)
+- proto: OSStatus PMTicketSetCFData(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFDataRef item, Boolean locked)
+- proto: OSStatus PMTicketGetCFData(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFDataRef *item)
+- proto: OSStatus PMTicketSetCFDate(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFDateRef item, Boolean locked)
+- proto: OSStatus PMTicketGetCFDate(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFDateRef *item)
+- proto: OSStatus PMTicketSetCFNumber(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFNumberRef item, Boolean locked)
+- proto: OSStatus PMTicketGetCFNumber(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFNumberRef *item)
+- proto: OSStatus PMTicketSetCFBoolean(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFBooleanRef item, Boolean locked)
+- proto: OSStatus PMTicketGetCFBoolean(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFBooleanRef *item)
+- proto: OSStatus PMTicketSetBoolean(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, Boolean value, Boolean locked)
+- proto: OSStatus PMTicketGetBoolean(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, Boolean *value)
+- proto: OSStatus PMTicketSetSInt32(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, SInt32 value, Boolean locked)
+- proto: OSStatus PMTicketGetSInt32(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, SInt32 *value)
+- proto: OSStatus PMTicketSetUInt32(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, UInt32 value, Boolean locked)
+- proto: OSStatus PMTicketGetUInt32(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, UInt32 *value)
+- proto: OSStatus PMTicketSetDouble(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, double value, Boolean locked)
+- proto: OSStatus PMTicketGetDouble(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, double *value)
+- proto: OSStatus PMTicketSetPMRect(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const PMRect *value, Boolean locked)
+- proto: OSStatus PMTicketGetPMRect(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, PMRect *value)
+- proto: OSStatus PMTicketSetPMResolution(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const PMResolution *value, Boolean locked)
+- proto: OSStatus PMTicketGetPMResolution(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, PMResolution *value)
+- proto: OSStatus PMTicketSetSInt32Array(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const SInt32 *values, UInt32 arraySize, Boolean locked)
+- proto: OSStatus PMTicketSetUInt32Array(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const UInt32 *values, UInt32 arraySize, Boolean locked)
+- proto: OSStatus PMTicketSetDoubleArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const double *values, UInt32 arraySize, Boolean locked)
+- proto: OSStatus PMTicketSetPMRectArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const PMRect *values, UInt32 arraySize, Boolean locked)
+- proto: OSStatus PMTicketSetPMResolutionArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const PMResolution *values, UInt32 arraySize, Boolean locked)

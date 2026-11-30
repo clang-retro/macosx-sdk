@@ -1,0 +1,201 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The Internet Config functions of
+# Carbon (Internet Config 2.5 and later).
+- typedef: {name: ICAttr, type: UInt32}
+- enum:
+    values:
+    - {name: kICAttrLockedBit, value: 0}
+    - {name: kICAttrVolatileBit, value: 1}
+- enum:
+    values:
+    - {name: kICAttrNoChange, value: 0xFFFFFFFF}
+    - {name: kICAttrLockedMask, value: 0x00000001}
+    - {name: kICAttrVolatileMask, value: 0x00000002}
+- typedef: {name: ICPerm, type: UInt8}
+- enum:
+    values:
+    - {name: icNoPerm, value: 0}
+    - {name: icReadOnlyPerm, value: 1}
+    - {name: icReadWritePerm, value: 2}
+- typedef: {name: ICProfileID, type: SInt32}
+- typedef: {name: ICProfileIDPtr, type: ICProfileID*}
+- enum:
+    values:
+    - {name: kICNilProfileID, value: 0}
+- enum:
+    values:
+    - {name: kICNoUserInteractionBit, value: 0}
+- enum:
+    values:
+    - {name: kICNoUserInteractionMask, value: 0x00000001}
+- enum:
+    values:
+    - {name: kICFileType, value: "'ICAp'"}
+    - {name: kICCreator, value: "'ICAp'"}
+- enum:
+    values:
+    - {name: kInternetEventClass, value: "'GURL'"}
+    - {name: kAEGetURL, value: "'GURL'"}
+    - {name: kAEFetchURL, value: "'FURL'"}
+    - {name: keyAEAttaching, value: "'Atch'"}
+- enum:
+    values:
+    - {name: kICEditPreferenceEventClass, value: "'ICAp'"}
+    - {name: kICEditPreferenceEvent, value: "'ICAp'"}
+    - {name: keyICEditPreferenceDestination, value: "'dest'"}
+- enum:
+    values:
+    - {name: kICComponentVersion, value: 0}
+    - {name: kICNumVersion, value: 1}
+- typedef: {name: ICInstance, type: struct OpaqueICInstance *}
+- struct:
+    name: ICFontRecord
+    size: 260
+    members:
+    - {name: size, type: SInt16}
+    - {name: face, type: Style}
+    - {name: pad, type: char}
+    - {name: font, type: Str255}
+- typedef: {name: ICFontRecordPtr, type: ICFontRecord*}
+- typedef: {name: ICFontRecordHandle, type: ICFontRecordPtr*}
+- struct:
+    name: ICCharTable
+    size: 512
+    members:
+    - {name: netToMac, type: "unsigned char[256]"}
+    - {name: macToNet, type: "unsigned char[256]"}
+- typedef: {name: ICCharTablePtr, type: ICCharTable*}
+- typedef: {name: ICCharTableHandle, type: ICCharTablePtr*}
+- struct:
+    name: ICAppSpec
+    size: 68
+    members:
+    - {name: fCreator, type: OSType}
+    - {name: name, type: Str63}
+- typedef: {name: ICAppSpecPtr, type: ICAppSpec*}
+- typedef: {name: ICAppSpecHandle, type: ICAppSpecPtr*}
+- struct:
+    name: ICAppSpecList
+    size: 70
+    members:
+    - {name: numberOfItems, type: SInt16}
+    - {name: appSpecs, type: "ICAppSpec[1]"}
+- typedef: {name: ICAppSpecListPtr, type: ICAppSpecList*}
+- typedef: {name: ICAppSpecListHandle, type: ICAppSpecListPtr*}
+- struct:
+    name: ICFileSpec
+    members:
+    - {name: volName, type: Str31}
+    - {name: volCreationDate, type: long}
+    - {name: fss, type: FSSpec}
+    - {name: alias, type: AliasRecord}
+- typedef: {name: ICFileSpecPtr, type: ICFileSpec*}
+- typedef: {name: ICFileSpecHandle, type: ICFileSpecPtr*}
+- enum:
+    values:
+    - {name: kICFileSpecHeaderSize, value: sizeof(ICFileSpec) - sizeof(AliasRecord)}
+- typedef: {name: ICMapEntryFlags, type: long}
+- typedef: {name: ICFixedLength, type: short}
+- struct:
+    name: ICMapEntry
+    members:
+    - {name: totalLength, type: short}
+    - {name: fixedLength, type: ICFixedLength}
+    - {name: version, type: short}
+    - {name: fileType, type: OSType}
+    - {name: fileCreator, type: OSType}
+    - {name: postCreator, type: OSType}
+    - {name: flags, type: ICMapEntryFlags}
+    - {name: extension, type: Str255}
+    - {name: creatorAppName, type: Str255}
+    - {name: postAppName, type: Str255}
+    - {name: MIMEType, type: Str255}
+    - {name: entryName, type: Str255}
+- typedef: {name: ICMapEntryPtr, type: ICMapEntry*}
+- typedef: {name: ICMapEntryHandle, type: ICMapEntryPtr*}
+- enum:
+    values:
+    - {name: kICMapFixedLength, value: 22}
+- enum:
+    values:
+    - {name: kICMapBinaryBit, value: 0}
+    - {name: kICMapResourceForkBit, value: 1}
+    - {name: kICMapDataForkBit, value: 2}
+    - {name: kICMapPostBit, value: 3}
+    - {name: kICMapNotIncomingBit, value: 4}
+    - {name: kICMapNotOutgoingBit, value: 5}
+- enum:
+    values:
+    - {name: kICMapBinaryMask, value: 0x00000001}
+    - {name: kICMapResourceForkMask, value: 0x00000002}
+    - {name: kICMapDataForkMask, value: 0x00000004}
+    - {name: kICMapPostMask, value: 0x00000008}
+    - {name: kICMapNotIncomingMask, value: 0x00000010}
+    - {name: kICMapNotOutgoingMask, value: 0x00000020}
+- typedef: {name: ICServiceEntryFlags, type: short}
+- struct:
+    name: ICServiceEntry
+    size: 260
+    members:
+    - {name: name, type: Str255}
+    - {name: port, type: short}
+    - {name: flags, type: ICServiceEntryFlags}
+- typedef: {name: ICServiceEntryPtr, type: ICServiceEntry*}
+- typedef: {name: ICServiceEntryHandle, type: ICServiceEntryPtr*}
+- enum:
+    values:
+    - {name: kICServicesTCPBit, value: 0}
+    - {name: kICServicesUDPBit, value: 1}
+- enum:
+    values:
+    - {name: kICServicesTCPMask, value: 0x00000001}
+    - {name: kICServicesUDPMask, value: 0x00000002}
+- struct:
+    name: ICServices
+    size: 262
+    members:
+    - {name: count, type: short}
+    - {name: services, type: "ICServiceEntry[1]"}
+- typedef: {name: ICServicesPtr, type: ICServices*}
+- typedef: {name: ICServicesHandle, type: ICServicesPtr*}
+- proto: OSStatus ICStart(ICInstance *inst, OSType signature)
+- proto: OSStatus ICStop(ICInstance inst)
+- proto: OSStatus ICGetVersion(ICInstance inst, long whichVersion, UInt32 *version)
+- proto: OSStatus ICGetConfigName(ICInstance inst, Boolean longname, Str255 name)
+- proto: OSStatus ICGetSeed(ICInstance inst, long *seed)
+- proto: OSStatus ICGetPerm(ICInstance inst, ICPerm *perm)
+- proto: OSStatus ICBegin(ICInstance inst, ICPerm perm)
+- proto: OSStatus ICGetPref(ICInstance inst, ConstStr255Param key, ICAttr *attr, void *buf, long *size)
+- proto: OSStatus ICSetPref(ICInstance inst, ConstStr255Param key, ICAttr attr, const void *buf, long size)
+- proto: OSStatus ICFindPrefHandle(ICInstance inst, ConstStr255Param key, ICAttr *attr, Handle prefh)
+- proto: OSStatus ICGetPrefHandle(ICInstance inst, ConstStr255Param key, ICAttr *attr, Handle *prefh)
+- proto: OSStatus ICSetPrefHandle(ICInstance inst, ConstStr255Param key, ICAttr attr, Handle prefh)
+- proto: OSStatus ICCountPref(ICInstance inst, long *count)
+- proto: OSStatus ICGetIndPref(ICInstance inst, long index, Str255 key)
+- proto: OSStatus ICDeletePref(ICInstance inst, ConstStr255Param key)
+- proto: OSStatus ICEnd(ICInstance inst)
+- proto: OSStatus ICGetDefaultPref(ICInstance inst, ConstStr255Param key, Handle prefH)
+- proto: OSStatus ICEditPreferences(ICInstance inst, ConstStr255Param key)
+- proto: OSStatus ICLaunchURL(ICInstance inst, ConstStr255Param hint, const void *data, long len, long *selStart, long *selEnd)
+- proto: OSStatus ICParseURL(ICInstance inst, ConstStr255Param hint, const void *data, long len, long *selStart, long *selEnd, Handle url)
+- proto: OSStatus ICCreateGURLEvent(ICInstance inst, OSType helperCreator, Handle urlH, AppleEvent *theEvent)
+- proto: OSStatus ICSendGURLEvent(ICInstance inst, AppleEvent *theEvent)
+- proto: OSStatus ICMapFilename(ICInstance inst, ConstStr255Param filename, ICMapEntry *entry)
+- proto: OSStatus ICMapTypeCreator(ICInstance inst, OSType fType, OSType fCreator, ConstStr255Param filename, ICMapEntry *entry)
+- proto: OSStatus ICMapEntriesFilename(ICInstance inst, Handle entries, ConstStr255Param filename, ICMapEntry *entry)
+- proto: OSStatus ICMapEntriesTypeCreator(ICInstance inst, Handle entries, OSType fType, OSType fCreator, ConstStr255Param filename, ICMapEntry *entry)
+- proto: OSStatus ICCountMapEntries(ICInstance inst, Handle entries, long *count)
+- proto: OSStatus ICGetIndMapEntry(ICInstance inst, Handle entries, long index, long *pos, ICMapEntry *entry)
+- proto: OSStatus ICGetMapEntry(ICInstance inst, Handle entries, long pos, ICMapEntry *entry)
+- proto: OSStatus ICSetMapEntry(ICInstance inst, Handle entries, long pos, const ICMapEntry *entry)
+- proto: OSStatus ICDeleteMapEntry(ICInstance inst, Handle entries, long pos)
+- proto: OSStatus ICAddMapEntry(ICInstance inst, Handle entries, const ICMapEntry *entry)
+- proto: OSStatus ICGetCurrentProfile(ICInstance inst, ICProfileID *currentID)
+- proto: OSStatus ICSetCurrentProfile(ICInstance inst, ICProfileID newID)
+- proto: OSStatus ICCountProfiles(ICInstance inst, long *count)
+- proto: OSStatus ICGetIndProfile(ICInstance inst, long index, ICProfileID *thisID)
+- proto: OSStatus ICGetProfileName(ICInstance inst, ICProfileID thisID, Str255 name)
+- proto: OSStatus ICSetProfileName(ICInstance inst, ICProfileID thisID, ConstStr255Param name)
+- proto: OSStatus ICAddProfile(ICInstance inst, ICProfileID prototypeID, ICProfileID *newID)
+- proto: OSStatus ICDeleteProfile(ICInstance inst, ICProfileID thisID)

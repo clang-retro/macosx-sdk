@@ -25,13 +25,55 @@ typedef struct CIcon CIcon;
 typedef struct IconFamilyElement IconFamilyElement;
 typedef struct IconFamilyResource IconFamilyResource;
 
+typedef OSErr (*IconActionProcPtr)(ResType theType, Handle *theIcon, void *yourDataPtr);
+typedef IconActionProcPtr IconActionUPP;
+extern IconActionUPP NewIconActionUPP(IconActionProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeIconActionUPP(IconActionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeIconActionUPP(ResType theType, Handle *theIcon, void *yourDataPtr, IconActionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef Handle (*IconGetterProcPtr)(ResType theType, void *yourDataPtr);
+typedef IconGetterProcPtr IconGetterUPP;
+extern IconGetterUPP NewIconGetterUPP(IconGetterProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeIconGetterUPP(IconGetterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern Handle InvokeIconGetterUPP(ResType theType, void *yourDataPtr, IconGetterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef UInt32 PlotIconRefFlags;
+
+enum {
+    kPlotIconRefNormalFlags = 0,
+    kPlotIconRefNoImage = 1 << 1,
+    kPlotIconRefNoMask = 1 << 2,
+};
+
+typedef SInt16 IconAlignmentType;
+
 typedef struct OpaqueIconRef *IconRef;
 
-extern OSStatus GetIconRefFromIconFamilyPtr(const IconFamilyResource *inIconFamilyPtr, Size inSize, IconRef *outIconRef) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+typedef SInt16 IconTransformType;
+
+extern OSErr PlotIconRefInContext(CGContextRef inContext, const CGRect *inRect, IconAlignmentType inAlign, IconTransformType inTransform, const RGBColor *inLabelColor, PlotIconRefFlags inFlags, IconRef inIconRef) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 
 typedef UInt32 IconServicesUsageFlags;
 
+extern OSErr GetIconRefFromFileInfo(const FSRef *inRef, UniCharCount inFileNameLength, const UniChar *inFileName, FSCatalogInfoBitmap inWhichInfo, const FSCatalogInfo *inCatalogInfo, IconServicesUsageFlags inUsageFlags, IconRef *outIconRef, SInt16 *outLabel) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern Boolean IsDataAvailableInIconRef(OSType inIconKind, IconRef inIconRef) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+typedef IconFamilyResource *IconFamilyPtr;
+
+typedef IconFamilyPtr *IconFamilyHandle;
+
+extern OSErr ReadIconFromFSRef(const FSRef *ref, IconFamilyHandle *iconFamily) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern OSErr RegisterIconRefFromFSRef(OSType creator, OSType iconType, const FSRef *iconFile, IconRef *theIconRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus GetIconRefFromIconFamilyPtr(const IconFamilyResource *inIconFamilyPtr, Size inSize, IconRef *outIconRef) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
 extern OSErr GetIconRefFromTypeInfo(OSType inCreator, OSType inType, CFStringRef inExtension, CFStringRef inMIMEType, IconServicesUsageFlags inUsageFlags, IconRef *outIconRef) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern Boolean IconRefContainsCGPoint(const CGPoint *testPt, const CGRect *iconRect, IconAlignmentType align, IconServicesUsageFlags iconServicesUsageFlags, IconRef theIconRef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern Boolean IconRefIntersectsCGRect(const CGRect *testRect, const CGRect *iconRect, IconAlignmentType align, IconServicesUsageFlags iconServicesUsageFlags, IconRef theIconRef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 enum {
     large1BitMask = 'ICN#',
@@ -114,15 +156,7 @@ enum {
     svAllAvailableData = 16777215,
 };
 
-typedef ProcPtr IconActionUPP;
-
-typedef ProcPtr IconGetterUPP;
-
 typedef UInt32 IconSelectorValue;
-
-typedef SInt16 IconAlignmentType;
-
-typedef SInt16 IconTransformType;
 
 struct CIcon {
     PixMap iconPMap;
@@ -219,10 +253,6 @@ struct IconFamilyResource {
     Size resourceSize;
     IconFamilyElement elements[1];
 };
-
-typedef IconFamilyResource *IconFamilyPtr;
-
-typedef IconFamilyPtr *IconFamilyHandle;
 
 enum {
     kIconServicesNormalUsageFlag = 0,

@@ -142,12 +142,6 @@
     - name: svAllAvailableData
       value: 16777215
 - typedef:
-    name: IconActionUPP
-    type: ProcPtr
-- typedef:
-    name: IconGetterUPP
-    type: ProcPtr
-- typedef:
     name: IconSelectorValue
     type: uint32_t
 - typedef:

@@ -7,6 +7,7 @@
 #define CGDATAPROVIDER_H_
 
 #include <CoreGraphics/CGBase.h>
+#include <sys/types.h>
 
 CG_EXTERN_C_BEGIN
 
@@ -39,10 +40,34 @@ struct CGDataProviderDirectAccessCallbacks {
 };
 typedef struct CGDataProviderDirectAccessCallbacks CGDataProviderDirectAccessCallbacks;
 
+/* The callbacks of a sequential data provider of 10.5 and later. */
+typedef off_t (*CGDataProviderSkipForwardCallback)(void *info, off_t count);
+struct CGDataProviderSequentialCallbacks {
+	unsigned int version;
+	CGDataProviderGetBytesCallback getBytes;
+	CGDataProviderSkipForwardCallback skipForward;
+	CGDataProviderRewindCallback rewind;
+	CGDataProviderReleaseInfoCallback releaseInfo;
+};
+typedef struct CGDataProviderSequentialCallbacks CGDataProviderSequentialCallbacks;
+
+/* The callbacks of a direct-access data provider of 10.5 and later. */
+typedef size_t (*CGDataProviderGetBytesAtPositionCallback)(void *info, void *buffer, off_t position, size_t count);
+struct CGDataProviderDirectCallbacks {
+	unsigned int version;
+	CGDataProviderGetBytePointerCallback getBytePointer;
+	CGDataProviderReleaseBytePointerCallback releaseBytePointer;
+	CGDataProviderGetBytesAtPositionCallback getBytesAtPosition;
+	CGDataProviderReleaseInfoCallback releaseInfo;
+};
+typedef struct CGDataProviderDirectCallbacks CGDataProviderDirectCallbacks;
+
 typedef void (*CGDataProviderReleaseDataCallback)(void *info, const void *data, size_t size);
 
 CG_EXTERN CFTypeID CGDataProviderGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 CG_EXTERN CGDataProviderRef CGDataProviderCreate(void *info, const CGDataProviderCallbacks *callbacks);
+CG_EXTERN CGDataProviderRef CGDataProviderCreateSequential(void *info, const CGDataProviderSequentialCallbacks *callbacks) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CG_EXTERN CGDataProviderRef CGDataProviderCreateDirect(void *info, off_t size, const CGDataProviderDirectCallbacks *callbacks) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 CG_EXTERN CGDataProviderRef CGDataProviderCreateDirectAccess(void *info, size_t size, const CGDataProviderDirectAccessCallbacks *callbacks);
 CG_EXTERN CGDataProviderRef CGDataProviderCreateWithData(void *info, const void *data, size_t size, CGDataProviderReleaseDataCallback releaseData);
 CG_EXTERN CGDataProviderRef CGDataProviderCreateWithCFData(CFDataRef data) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;

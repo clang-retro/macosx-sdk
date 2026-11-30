@@ -11,5 +11,6 @@
 
 #include <PrintCore/PMCore.h>
 #include <PrintCore/PMDefinitions.h>
+#include <PrintCore/PMTicket.h>
 
 #endif /* __PRINTCORE__ */

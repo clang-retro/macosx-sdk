@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The list iterators of the Display
+# Manager. The list entry structs are incomplete here: the iterators get
+# only pointers to them.
+- struct: {name: DMComponentListEntryRec}
+- typedef: {name: DMComponentListEntryPtr, type: DMComponentListEntryRec*}
+- struct: {name: DMDisplayModeListEntryRec}
+- typedef: {name: DMDisplayModeListEntryPtr, type: DMDisplayModeListEntryRec*}
+- struct: {name: DMProfileListEntryRec}
+- typedef: {name: DMProfileListEntryPtr, type: DMProfileListEntryRec*}
+- struct: {name: DisplayListEntryRec}
+- typedef: {name: DisplayListEntryPtr, type: DisplayListEntryRec*}
+- callback: void DMComponentListIteratorProcPtr(void *userData, DMListIndexType itemIndex, DMComponentListEntryPtr componentInfo)
+- callback: void DMDisplayModeListIteratorProcPtr(void *userData, DMListIndexType itemIndex, DMDisplayModeListEntryPtr displaymodeInfo)
+- callback: void DMProfileListIteratorProcPtr(void *userData, DMListIndexType itemIndex, DMProfileListEntryPtr profileInfo)
+- callback: void DMDisplayListIteratorProcPtr(void *userData, DMListIndexType itemIndex, DisplayListEntryPtr displaymodeInfo)
+- proto: OSErr DMGetIndexedDisplayModeFromList(DMListType panelListID, DMListIndexType itemIndex, UInt32 reserved, DMDisplayModeListIteratorUPP listIterator, void *userData)
+- proto: OSErr DMGetIndexedComponentFromList(DMListType panelListID, DMListIndexType itemIndex, UInt32 reserved, DMComponentListIteratorUPP listIterator, void *userData)

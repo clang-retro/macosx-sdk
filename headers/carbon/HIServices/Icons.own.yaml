@@ -1,6 +1,21 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Written for clang-retro/macosx-sdk from the published documentation of
-# the interface (see docs/carbon.md). The Icon Services functions of
-# Mac OS X 10.5.
+# the interface (see docs/carbon.md). The callbacks of the icon suite
+# functions, and the Icon Services functions of Mac OS X 10.1 to 10.5.
+- callback: OSErr IconActionProcPtr(ResType theType, Handle *theIcon, void *yourDataPtr)
+- callback: Handle IconGetterProcPtr(ResType theType, void *yourDataPtr)
+- typedef: {name: PlotIconRefFlags, type: UInt32}
+- enum:
+    values:
+    - {name: kPlotIconRefNormalFlags, value: 0}
+    - {name: kPlotIconRefNoImage, value: 1 << 1}
+    - {name: kPlotIconRefNoMask, value: 1 << 2}
+- proto: OSErr PlotIconRefInContext(CGContextRef inContext, const CGRect *inRect, IconAlignmentType inAlign, IconTransformType inTransform, const RGBColor *inLabelColor, PlotIconRefFlags inFlags, IconRef inIconRef)
+- proto: OSErr GetIconRefFromFileInfo(const FSRef *inRef, UniCharCount inFileNameLength, const UniChar *inFileName, FSCatalogInfoBitmap inWhichInfo, const FSCatalogInfo *inCatalogInfo, IconServicesUsageFlags inUsageFlags, IconRef *outIconRef, SInt16 *outLabel)
+- proto: Boolean IsDataAvailableInIconRef(OSType inIconKind, IconRef inIconRef)
+- proto: OSErr ReadIconFromFSRef(const FSRef *ref, IconFamilyHandle *iconFamily)
+- proto: OSErr RegisterIconRefFromFSRef(OSType creator, OSType iconType, const FSRef *iconFile, IconRef *theIconRef)
 - proto: OSStatus GetIconRefFromIconFamilyPtr(const IconFamilyResource *inIconFamilyPtr, Size inSize, IconRef *outIconRef)
 - proto: OSErr GetIconRefFromTypeInfo(OSType inCreator, OSType inType, CFStringRef inExtension, CFStringRef inMIMEType, IconServicesUsageFlags inUsageFlags, IconRef *outIconRef)
+- proto: Boolean IconRefContainsCGPoint(const CGPoint *testPt, const CGRect *iconRect, IconAlignmentType align, IconServicesUsageFlags iconServicesUsageFlags, IconRef theIconRef)
+- proto: Boolean IconRefIntersectsCGRect(const CGRect *testRect, const CGRect *iconRect, IconAlignmentType align, IconServicesUsageFlags iconServicesUsageFlags, IconRef theIconRef)
