@@ -1,0 +1,384 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# QuickTime Music Architecture: music components, the note allocator,
+# the tune player and the QuickTime MIDI components. Written for
+# clang-retro from the published QuickTime API reference (QuickTime
+# Music Architecture).
+
+# -- Component types ---------------------------------------------------
+
+- enum:
+    values:
+    - {name: kMusicComponentType, value: "'musi'"}
+    - {name: kInstrumentComponentType, value: "'inst'"}
+    - {name: kNoteAllocatorComponentType, value: "'nota'"}
+    - {name: kTunePlayerComponentType, value: "'tune'"}
+    - {name: kQTMIDIComponentType, value: "'midi'"}
+- enum:
+    values:
+    - {name: kSoftSynthComponentSubType, value: "'ss  '"}
+    - {name: kGMSynthComponentSubType, value: "'gm  '"}
+    - {name: kOMSComponentSubType, value: "'OMS '"}
+    - {name: kFMSComponentSubType, value: "'FMS '"}
+    - {name: kMIDIManagerComponentSubType, value: "'mmgr'"}
+    - {name: kOSXMIDIComponentSubType, value: "'osxm'"}
+
+# -- Types -------------------------------------------------------------
+
+- typedef: {name: MusicComponent, type: ComponentInstance}
+- typedef: {name: NoteAllocator, type: ComponentInstance}
+- typedef: {name: TunePlayer, type: ComponentInstance}
+- typedef: {name: QTMIDIComponent, type: ComponentInstance}
+- typedef: {name: NoteChannel, type: struct OpaqueNoteChannel*}
+- typedef: {name: MusicController, type: long}
+- typedef: {name: AtomicInstrument, type: Handle}
+- typedef: {name: AtomicInstrumentPtr, type: Ptr}
+
+# A description of an instrument (a tone).
+- struct:
+    name: ToneDescription
+    members:
+    - {name: synthesizerType, type: OSType}
+    - {name: synthesizerName, type: Str31}
+    - {name: instrumentName, type: Str31}
+    - {name: instrumentNumber, type: long}
+    - {name: gmNumber, type: long}
+    size: 76
+
+# The polyphony that a note channel requests.
+- struct:
+    name: NoteRequestInfo
+    members:
+    - {name: flags, type: UInt8}
+    - {name: midiChannelAssignment, type: UInt8}
+    - {name: polyphony, type: BigEndianShort}
+    - {name: typicalPolyphony, type: BigEndianFixed}
+    size: 8
+
+# A request for a note channel.
+- struct:
+    name: NoteRequest
+    members:
+    - {name: info, type: NoteRequestInfo}
+    - {name: tone, type: ToneDescription}
+    size: 84
+
+# The flags of NoteRequestInfo.
+- enum:
+    values:
+    - {name: kNoteRequestNoGM, value: 1}
+    - {name: kNoteRequestNoSynthType, value: 2}
+    - {name: kNoteRequestSynthMustMatch, value: 4}
+
+# The MIDI connections of a synthesizer.
+- struct:
+    name: SynthesizerConnections
+    members:
+    - {name: clientID, type: OSType}
+    - {name: inputPortID, type: OSType}
+    - {name: outputPortID, type: OSType}
+    - {name: midiChannel, type: long}
+    - {name: flags, type: long}
+    - {name: unique, type: long}
+    - {name: reserved1, type: long}
+    - {name: reserved2, type: long}
+    size: 32
+
+# A description of a synthesizer.
+- struct:
+    name: SynthesizerDescription
+    members:
+    - {name: synthesizerType, type: OSType}
+    - {name: name, type: Str31}
+    - {name: flags, type: unsigned long}
+    - {name: voiceCount, type: unsigned long}
+    - {name: partCount, type: unsigned long}
+    - {name: instrumentCount, type: unsigned long}
+    - {name: modifiableInstrumentCount, type: unsigned long}
+    - {name: channelMask, type: unsigned long}
+    - {name: drumPartCount, type: unsigned long}
+    - {name: drumCount, type: unsigned long}
+    - {name: modifiableDrumCount, type: unsigned long}
+    - {name: drumChannelMask, type: unsigned long}
+    - {name: outputCount, type: unsigned long}
+    - {name: latency, type: unsigned long}
+    - {name: controllers, type: "unsigned long[4]"}
+    - {name: gmInstruments, type: "unsigned long[4]"}
+    - {name: gmDrums, type: "unsigned long[4]"}
+    size: 132
+
+# The flags of SynthesizerDescription.
+- enum:
+    values:
+    - {name: kSynthesizerDynamicVoice, value: 1}
+    - {name: kSynthesizerUsesMIDIPort, value: 2}
+    - {name: kSynthesizerMicrotone, value: 4}
+    - {name: kSynthesizerHasSamples, value: 8}
+    - {name: kSynthesizerMixedDrums, value: 16}
+    - {name: kSynthesizerSoftware, value: 32}
+    - {name: kSynthesizerHardware, value: 64}
+    - {name: kSynthesizerDynamicChannel, value: 128}
+    - {name: kSynthesizerHogsSystemChannel, value: 256}
+    - {name: kSynthesizerHasSystemChannel, value: 512}
+    - {name: kSynthesizerSlowSetPart, value: 1024}
+    - {name: kSynthesizerOffline, value: 2048}
+    - {name: kSynthesizerGM, value: 16384}
+    - {name: kSynthesizerDLS, value: 32768}
+    - {name: kSynthesizerSoundLocalization, value: 65536}
+
+# A knob of an instrument or of a synthesizer.
+- struct:
+    name: KnobDescription
+    members:
+    - {name: name, type: Str63}
+    - {name: lowValue, type: long}
+    - {name: highValue, type: long}
+    - {name: defaultValue, type: long}
+    - {name: flags, type: long}
+    - {name: knobID, type: long}
+    size: 84
+
+# The pictures and the text of an instrument.
+- struct:
+    name: InstrumentAboutInfo
+    members:
+    - {name: smallPict, type: PicHandle}
+    - {name: largePict, type: PicHandle}
+    - {name: text, type: Handle}
+    - {name: styleText, type: StScrpHandle}
+    size: 16
+
+# The instruments of a music component.
+- struct:
+    name: InstrumentInfoRecord
+    members:
+    - {name: instrumentNumber, type: long}
+    - {name: flags, type: long}
+    - {name: toneNameIndex, type: long}
+    - {name: itxtNameAtomID, type: long}
+    size: 16
+- typedef: {name: InstrumentInfoRecordPtr, type: InstrumentInfoRecord*}
+- struct:
+    name: InstrumentInfoList
+    members:
+    - {name: recordCount, type: long}
+    - {name: toneNames, type: Handle}
+    - {name: itxtNames, type: QTAtomContainer}
+    - {name: info, type: "InstrumentInfoRecord[1]"}
+    size: 28
+- typedef: {name: InstrumentInfoListPtr, type: InstrumentInfoList*}
+- typedef: {name: InstrumentInfoListHandle, type: InstrumentInfoListPtr*}
+
+# A MIDI packet.
+- struct:
+    name: MusicMIDIPacket
+    members:
+    - {name: length, type: unsigned short}
+    - {name: reserved, type: unsigned long}
+    - {name: data, type: "UInt8[249]"}
+    size: 256
+
+# The MIDI ports of a QuickTime MIDI component.
+- struct:
+    name: QTMIDIPort
+    members:
+    - {name: portConnections, type: SynthesizerConnections}
+    - {name: portName, type: Str63}
+    size: 96
+- struct:
+    name: QTMIDIPortList
+    members:
+    - {name: portCount, type: short}
+    - {name: port, type: "QTMIDIPort[1]"}
+    size: 98
+- typedef: {name: QTMIDIPortListPtr, type: QTMIDIPortList*}
+- typedef: {name: QTMIDIPortListHandle, type: QTMIDIPortListPtr*}
+
+# The state of a tune player.
+- struct:
+    name: TuneStatus
+    members:
+    - {name: tune, type: unsigned long*}
+    - {name: tunePtr, type: unsigned long*}
+    - {name: time, type: TimeValue}
+    - {name: queueCount, type: short}
+    - {name: queueSpots, type: short}
+    - {name: queueTime, type: TimeValue}
+    - {name: reserved, type: "long[3]"}
+    size: 32
+
+- callback: "ComponentResult MusicMIDISendProcPtr(ComponentInstance ci, long refCon, MusicMIDIPacket *mmp)"
+- callback: "ComponentResult MusicMIDIReadHookProcPtr(MusicMIDIPacket *mp, long myRefCon)"
+- callback: "ComponentResult MusicOfflineDataProcPtr(Ptr SoundData, long numBytes, long myRefCon)"
+- callback: "void TuneCallBackProcPtr(const TuneStatus *status, long refCon)"
+- callback: "void TunePlayCallBackProcPtr(unsigned long *event, long seed, long refCon)"
+
+# The controllers of a part.
+- enum:
+    values:
+    - {name: kControllerModulationWheel, value: 1}
+    - {name: kControllerBreath, value: 2}
+    - {name: kControllerFoot, value: 4}
+    - {name: kControllerPortamentoTime, value: 5}
+    - {name: kControllerVolume, value: 7}
+    - {name: kControllerBalance, value: 8}
+    - {name: kControllerPan, value: 10}
+    - {name: kControllerExpression, value: 11}
+    - {name: kControllerPitchBend, value: 32}
+    - {name: kControllerAfterTouch, value: 33}
+    - {name: kControllerPartTranspose, value: 40}
+    - {name: kControllerTuneTranspose, value: 41}
+    - {name: kControllerPartVolume, value: 42}
+    - {name: kControllerTuneVolume, value: 43}
+    - {name: kControllerSustain, value: 64}
+    - {name: kControllerPortamento, value: 65}
+    - {name: kControllerSostenuto, value: 66}
+    - {name: kControllerSoftPedal, value: 67}
+    - {name: kControllerReverb, value: 91}
+    - {name: kControllerTremolo, value: 92}
+    - {name: kControllerChorus, value: 93}
+    - {name: kControllerCeleste, value: 94}
+    - {name: kControllerPhaser, value: 95}
+
+# The flags of TuneQueue.
+- enum:
+    values:
+    - {name: kTuneStartNow, value: 1}
+    - {name: kTuneDontClipNotes, value: 2}
+    - {name: kTuneExcludeEdgeNotes, value: 4}
+    - {name: kTuneQuickStart, value: 8}
+    - {name: kTuneLoopUntil, value: 16}
+    - {name: kTunePlayDifference, value: 32}
+    - {name: kTunePlayConcurrent, value: 64}
+    - {name: kTuneStartNewMaster, value: 16384}
+
+# The flags of TuneStop.
+- enum:
+    values:
+    - {name: kTuneStopFade, value: 1}
+    - {name: kTuneStopSustain, value: 2}
+    - {name: kTuneStopInstant, value: 4}
+    - {name: kTuneStopReleaseChannels, value: 8}
+
+# -- Music components --------------------------------------------------
+
+- proto: "ComponentResult MusicGetDescription(MusicComponent mc, SynthesizerDescription *sd)"
+- proto: "ComponentResult MusicGetPart(MusicComponent mc, long part, long *midiChannel, long *polyphony)"
+- proto: "ComponentResult MusicSetPart(MusicComponent mc, long part, long midiChannel, long polyphony)"
+- proto: "ComponentResult MusicSetPartInstrumentNumber(MusicComponent mc, long part, long instrumentNumber)"
+- proto: "ComponentResult MusicSetPartInstrumentNumberInterruptSafe(MusicComponent mc, long part, long instrumentNumber)"
+- proto: "ComponentResult MusicGetPartInstrumentNumber(MusicComponent mc, long part)"
+- proto: "ComponentResult MusicStorePartInstrument(MusicComponent mc, long part, long instrumentNumber)"
+- proto: "ComponentResult MusicGetPartAtomicInstrument(MusicComponent mc, long part, AtomicInstrument *ai, long flags)"
+- proto: "ComponentResult MusicSetPartAtomicInstrument(MusicComponent mc, long part, AtomicInstrumentPtr aiP, long flags)"
+- proto: "ComponentResult MusicGetPartKnob(MusicComponent mc, long knobID)"
+- proto: "ComponentResult MusicSetPartKnob(MusicComponent mc, long knobID, long knobValue)"
+- proto: "ComponentResult MusicGetKnob(MusicComponent mc, long knobID)"
+- proto: "ComponentResult MusicSetKnob(MusicComponent mc, long knobID, long knobValue)"
+- proto: "ComponentResult MusicGetPartName(MusicComponent mc, long part, StringPtr name)"
+- proto: "ComponentResult MusicSetPartName(MusicComponent mc, long part, StringPtr name)"
+- proto: "ComponentResult MusicFindTone(MusicComponent mc, ToneDescription *td, long *libraryIndexOut, unsigned long *fit)"
+- proto: "ComponentResult MusicPlayNote(MusicComponent mc, long part, long pitch, long velocity)"
+- proto: "ComponentResult MusicResetPart(MusicComponent mc, long part)"
+- proto: "ComponentResult MusicSetPartController(MusicComponent mc, long part, MusicController controllerNumber, long controllerValue)"
+- proto: "ComponentResult MusicGetPartController(MusicComponent mc, long part, MusicController controllerNumber)"
+- proto: "ComponentResult MusicGetMIDIProc(MusicComponent mc, MusicMIDISendUPP *midiSendProc, long *refCon)"
+- proto: "ComponentResult MusicSetMIDIProc(MusicComponent mc, MusicMIDISendUPP midiSendProc, long refCon)"
+- proto: "ComponentResult MusicGetInstrumentNames(MusicComponent mc, long modifiableInstruments, Handle *instrumentNames, Handle *instrumentCategoryLasts, Handle *instrumentCategoryNames)"
+- proto: "ComponentResult MusicGetDrumNames(MusicComponent mc, long modifiableInstruments, Handle *instrumentNumbers, Handle *instrumentNames)"
+- proto: "ComponentResult MusicGetMasterTune(MusicComponent mc)"
+- proto: "ComponentResult MusicSetMasterTune(MusicComponent mc, long masterTune)"
+- proto: "ComponentResult MusicGetInstrumentAboutInfo(MusicComponent mc, long part, InstrumentAboutInfo *iai)"
+- proto: "ComponentResult MusicGetDeviceConnection(MusicComponent mc, long index, long *id1, long *id2)"
+- proto: "ComponentResult MusicUseDeviceConnection(MusicComponent mc, long id1, long id2)"
+- proto: "ComponentResult MusicGetKnobSettingStrings(MusicComponent mc, long knobIndex, long isGlobal, Handle *settingsNames, Handle *settingsCategoryLasts, Handle *settingsCategoryNames)"
+- proto: "ComponentResult MusicGetMIDIPorts(MusicComponent mc, long *inputPortCount, long *outputPortCount)"
+- proto: "ComponentResult MusicSendMIDI(MusicComponent mc, long portIndex, MusicMIDIPacket *mp)"
+- proto: "ComponentResult MusicStartOffline(MusicComponent mc, unsigned long *numChannels, UnsignedFixed *sampleRate, unsigned short *sampleSize, MusicOfflineDataUPP dataProc, long dataProcRefCon)"
+- proto: "ComponentResult MusicSetOfflineTimeTo(MusicComponent mc, long newTimeStamp)"
+- proto: "ComponentResult MusicGetInstrumentKnobDescription(MusicComponent mc, long knobIndex, KnobDescription *mkd)"
+- proto: "ComponentResult MusicGetDrumKnobDescription(MusicComponent mc, long knobIndex, KnobDescription *mkd)"
+- proto: "ComponentResult MusicGetKnobDescription(MusicComponent mc, long knobIndex, KnobDescription *mkd)"
+- proto: "ComponentResult MusicGetInfoText(MusicComponent mc, long selector, Handle *textH, Handle *styleH)"
+- proto: "ComponentResult MusicGetInstrumentInfo(MusicComponent mc, long getInstrumentInfoFlags, InstrumentInfoListHandle *infoListH)"
+- proto: "ComponentResult MusicTask(MusicComponent mc)"
+- proto: "ComponentResult MusicSetPartSoundLocalization(MusicComponent mc, long part, Handle data)"
+- proto: "ComponentResult MusicGenericConfigure(MusicComponent mc, long mode, long flags, long baseResID)"
+- proto: "ComponentResult MusicGenericSetResourceNumbers(MusicComponent mc, Handle resourceIDH)"
+- proto: "ComponentResult MusicDerivedOpenResFile(MusicComponent mc)"
+- proto: "ComponentResult MusicDerivedCloseResFile(MusicComponent mc, short resRefNum)"
+- proto: "ComponentResult MusicDerivedMIDISend(MusicComponent mc, MusicMIDIPacket *packet)"
+
+# The music media handler.
+- proto: "ComponentResult MusicMediaGetIndexedTunePlayer(ComponentInstance ti, long sampleDescIndex, ComponentInstance *tp)"
+
+# -- The note allocator ------------------------------------------------
+
+- proto: "ComponentResult NARegisterMusicDevice(NoteAllocator na, OSType synthType, Str31 name, SynthesizerConnections *connections)"
+- proto: "ComponentResult NAUnregisterMusicDevice(NoteAllocator na, long index)"
+- proto: "ComponentResult NAGetRegisteredMusicDevice(NoteAllocator na, long index, OSType *synthType, Str31 name, SynthesizerConnections *connections, MusicComponent *mc)"
+- proto: "ComponentResult NASaveMusicConfiguration(NoteAllocator na)"
+- proto: "ComponentResult NANewNoteChannel(NoteAllocator na, NoteRequest *noteRequest, NoteChannel *outChannel)"
+- proto: "ComponentResult NADisposeNoteChannel(NoteAllocator na, NoteChannel noteChannel)"
+- proto: "ComponentResult NAGetNoteChannelInfo(NoteAllocator na, NoteChannel noteChannel, long *index, long *part)"
+- proto: "ComponentResult NAPrerollNoteChannel(NoteAllocator na, NoteChannel noteChannel)"
+- proto: "ComponentResult NAUnrollNoteChannel(NoteAllocator na, NoteChannel noteChannel)"
+- proto: "ComponentResult NASetNoteChannelVolume(NoteAllocator na, NoteChannel noteChannel, Fixed volume)"
+- proto: "ComponentResult NAResetNoteChannel(NoteAllocator na, NoteChannel noteChannel)"
+- proto: "ComponentResult NAPlayNote(NoteAllocator na, NoteChannel noteChannel, long pitch, long velocity)"
+- proto: "ComponentResult NASetController(NoteAllocator na, NoteChannel noteChannel, long controllerNumber, long controllerValue)"
+- proto: "ComponentResult NASetKnob(NoteAllocator na, NoteChannel noteChannel, long knobNumber, long knobValue)"
+- proto: "ComponentResult NAFindNoteChannelTone(NoteAllocator na, NoteChannel noteChannel, ToneDescription *td, long *instrumentNumber)"
+- proto: "ComponentResult NASetInstrumentNumber(NoteAllocator na, NoteChannel noteChannel, long instrumentNumber)"
+- proto: "ComponentResult NASetInstrumentNumberInterruptSafe(NoteAllocator na, NoteChannel noteChannel, long instrumentNumber)"
+- proto: "ComponentResult NAPickInstrument(NoteAllocator na, ModalFilterUPP filterProc, StringPtr prompt, ToneDescription *sd, unsigned long flags, long refCon, long reserved1, long reserved2)"
+- proto: "ComponentResult NAPickArrangement(NoteAllocator na, ModalFilterUPP filterProc, StringPtr prompt, long zero1, long zero2, Track t, StringPtr songName)"
+- proto: "ComponentResult NAStuffToneDescription(NoteAllocator na, long gmNumber, ToneDescription *td)"
+- proto: "ComponentResult NACopyrightDialog(NoteAllocator na, PicHandle p, StringPtr author, StringPtr copyright, StringPtr other, StringPtr title, ModalFilterUPP filterProc, long refCon)"
+- proto: "ComponentResult NAGetIndNoteChannel(NoteAllocator na, long index, NoteChannel *nc, long *seed)"
+- proto: "ComponentResult NAGetMIDIPorts(NoteAllocator na, QTMIDIPortListHandle *inputPorts, QTMIDIPortListHandle *outputPorts)"
+- proto: "ComponentResult NAGetNoteRequest(NoteAllocator na, NoteChannel noteChannel, NoteRequest *nrOut)"
+- proto: "ComponentResult NASendMIDI(NoteAllocator na, NoteChannel noteChannel, MusicMIDIPacket *mp)"
+- proto: "ComponentResult NAPickEditInstrument(NoteAllocator na, ModalFilterUPP filterProc, StringPtr prompt, long refCon, NoteChannel nc, AtomicInstrument ai, long flags)"
+- proto: "ComponentResult NANewNoteChannelFromAtomicInstrument(NoteAllocator na, AtomicInstrumentPtr instrument, long flags, NoteChannel *outChannel)"
+- proto: "ComponentResult NASetAtomicInstrument(NoteAllocator na, NoteChannel noteChannel, AtomicInstrumentPtr instrument, long flags)"
+- proto: "ComponentResult NAGetKnob(NoteAllocator na, NoteChannel noteChannel, long knobNumber, long *knobValue)"
+- proto: "ComponentResult NATask(NoteAllocator na)"
+- proto: "ComponentResult NASetNoteChannelBalance(NoteAllocator na, NoteChannel noteChannel, long balance)"
+- proto: "ComponentResult NASetNoteChannelSoundLocalization(NoteAllocator na, NoteChannel noteChannel, Handle data)"
+- proto: "ComponentResult NAGetController(NoteAllocator na, NoteChannel noteChannel, long controllerNumber, long *controllerValue)"
+- proto: "ComponentResult NAGetDefaultMIDIInput(NoteAllocator na, SynthesizerConnections *sc)"
+- proto: "ComponentResult NASetDefaultMIDIInput(NoteAllocator na, SynthesizerConnections *sc)"
+- proto: "ComponentResult NAUseDefaultMIDIInput(NoteAllocator na, MusicMIDIReadHookUPP readHook, long refCon, unsigned long flags)"
+- proto: "ComponentResult NALoseDefaultMIDIInput(NoteAllocator na)"
+
+# -- The tune player ---------------------------------------------------
+
+- proto: "ComponentResult TuneSetHeader(TunePlayer tp, unsigned long *header)"
+- proto: "ComponentResult TuneGetTimeBase(TunePlayer tp, TimeBase *tb)"
+- proto: "ComponentResult TuneSetTimeScale(TunePlayer tp, TimeScale scale)"
+- proto: "ComponentResult TuneGetTimeScale(TunePlayer tp, TimeScale *scale)"
+- proto: "ComponentResult TuneGetIndexedNoteChannel(TunePlayer tp, long i, NoteChannel *nc)"
+- proto: "ComponentResult TuneQueue(TunePlayer tp, unsigned long *tune, Fixed tuneRate, unsigned long tuneStartPosition, unsigned long tuneStopPosition, unsigned long queueFlags, TuneCallBackUPP callBackProc, long refCon)"
+- proto: "ComponentResult TuneInstant(TunePlayer tp, unsigned long *tune, unsigned long tunePosition)"
+- proto: "ComponentResult TuneGetStatus(TunePlayer tp, TuneStatus *status)"
+- proto: "ComponentResult TuneStop(TunePlayer tp, long stopFlags)"
+- proto: "ComponentResult TuneSetVolume(TunePlayer tp, Fixed volume)"
+- proto: "ComponentResult TuneGetVolume(TunePlayer tp)"
+- proto: "ComponentResult TunePreroll(TunePlayer tp)"
+- proto: "ComponentResult TuneUnroll(TunePlayer tp)"
+- proto: "ComponentResult TuneSetNoteChannels(TunePlayer tp, unsigned long count, NoteChannel *noteChannelList, TunePlayCallBackUPP playCallBackProc, long refCon)"
+- proto: "ComponentResult TuneSetPartTranspose(TunePlayer tp, unsigned long part, long transpose, long velocityShift)"
+- proto: "NoteAllocator TuneGetNoteAllocator(TunePlayer tp)"
+- proto: "ComponentResult TuneSetSofter(TunePlayer tp, long softer)"
+- proto: "ComponentResult TuneTask(TunePlayer tp)"
+- proto: "ComponentResult TuneSetBalance(TunePlayer tp, long balance)"
+- proto: "ComponentResult TuneSetSoundLocalization(TunePlayer tp, Handle data)"
+- proto: "ComponentResult TuneSetHeaderWithSize(TunePlayer tp, unsigned long *header, unsigned long size)"
+- proto: "ComponentResult TuneSetPartMix(TunePlayer tp, unsigned long partNumber, long volume, long balance, long mixFlags)"
+- proto: "ComponentResult TuneGetPartMix(TunePlayer tp, unsigned long partNumber, long *volumeOut, long *balanceOut, long *mixFlagsOut)"
+
+# -- QuickTime MIDI components -----------------------------------------
+
+- proto: "ComponentResult QTMIDIGetMIDIPorts(QTMIDIComponent ci, QTMIDIPortListHandle *inputPorts, QTMIDIPortListHandle *outputPorts)"
+- proto: "ComponentResult QTMIDIUseSendPort(QTMIDIComponent ci, long portIndex, long inUse)"
+- proto: "ComponentResult QTMIDISendMIDI(QTMIDIComponent ci, long portIndex, MusicMIDIPacket *mp)"

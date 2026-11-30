@@ -2,7 +2,9 @@
  * quicktime.c: include the QuickTime umbrella header and call functions
  * of the Movie Toolbox, the Image Compression Manager, the movie
  * controller, the sequence grabber and the standard compression
- * component, so that the program links against the stubs of the
+ * component, the media handler calls, the note allocator and the tune
+ * player of QuickTime Music, and the stream buffers of QuickTime
+ * Streaming, so that the program links against the stubs of the
  * QuickTime framework. The functions of 10.4 (the movie properties and
  * the audio controls of QuickTime 7) are only for a deployment target
  * of 10.4 or later, so that the program links for each release.
@@ -77,6 +79,32 @@ int main(void)
 		ICMCompressionSessionOptionsRelease(options);
 	}
 #endif
+	{
+		NoteAllocator na = OpenDefaultComponent(kNoteAllocatorComponentType, 0);
+		NoteRequest request;
+		NoteChannel channel = NULL;
+		short balance = 0;
+
+		if (na != NULL) {
+			BlockZero(&request, sizeof request);
+			NAStuffToneDescription(na, 1, &request.tone);
+			if (NANewNoteChannel(na, &request, &channel) == noErr) {
+				NAPlayNote(na, channel, 60, 80);
+				NADisposeNoteChannel(na, channel);
+			}
+			CloseComponent(na);
+		}
+		(void)TuneGetVolume(NULL);
+		(void)MediaGetSoundBalance(NULL, &balance);
+	}
+	{
+		QTSStreamBuffer *buffer = NULL;
+		char text[64];
+
+		if (QTSNewStreamBuffer(16, 0, &buffer) == noErr)
+			QTSFreeMessage(buffer);
+		(void)QTSGetErrorString(-5400, sizeof text, text, 0);
+	}
 	(void)MCIsPlayerEvent(NULL, NULL);
 	(void)SGInitialize(NULL);
 	/* Take the address only: a QuickTime VR call needs a VR movie. */

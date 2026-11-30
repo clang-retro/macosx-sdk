@@ -1,0 +1,132 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# The media handler component calls of QuickTime 3 to 7 that the import
+# does not give. Written for clang-retro from the published QuickTime
+# API reference (Media Handler Components).
+
+# -- Types -------------------------------------------------------------
+
+# The target of a custom wired action.
+- struct:
+    name: QTCustomActionTargetRecord
+    members:
+    - {name: movie, type: Movie}
+    - {name: doMCActionCallbackProc, type: DoMCActionUPP}
+    - {name: callBackRefcon, type: long}
+    - {name: track, type: Track}
+    - {name: trackObjectRefCon, type: long}
+    - {name: defaultTrack, type: Track}
+    - {name: defaultObjectRefCon, type: long}
+    - {name: reserved1, type: long}
+    - {name: reserved2, type: long}
+    size: 36
+- typedef: {name: QTCustomActionTargetPtr, type: QTCustomActionTargetRecord*}
+
+# The levels of the sound level meter.
+- struct:
+    name: LevelMeterInfo
+    members:
+    - {name: numChannels, type: short}
+    - {name: leftMeter, type: UInt8}
+    - {name: rightMeter, type: UInt8}
+    size: 4
+- typedef: {name: LevelMeterInfoPtr, type: LevelMeterInfo*}
+
+# The frequency bands of the sound equalizer.
+- struct:
+    name: MediaEQSpectrumBandsRecord
+    members:
+    - {name: count, type: short}
+    - {name: frequency, type: UnsignedFixedPtr}
+    size: 6
+- typedef: {name: MediaEQSpectrumBandsRecordPtr, type: MediaEQSpectrumBandsRecord*}
+
+# A list of the codecs that the user prefers.
+- typedef: {name: CodecComponentPtr, type: CodecComponent*}
+- typedef: {name: CodecComponentHandle, type: CodecComponentPtr*}
+
+- callback: "void PrePrerollCompleteProcPtr(MediaHandler mh, OSErr err, void *refcon)"
+
+# The flags of MediaSetChunkManagementFlags.
+- enum:
+    values:
+    - {name: kEmptyPurgableChunksOverAllowance, value: 1}
+
+# -- The calls of a media handler --------------------------------------
+
+- proto: "ComponentResult CallComponentExecuteWiredAction(ComponentInstance ci, QTAtomContainer actionContainer, QTAtom actionAtom, QTCustomActionTargetPtr target, QTEventRecordPtr event)"
+- proto: "ComponentResult MediaSetChunkManagementFlags(MediaHandler mh, UInt32 flags, UInt32 flagsMask)"
+- proto: "ComponentResult MediaGetChunkManagementFlags(MediaHandler mh, UInt32 *flags)"
+- proto: "ComponentResult MediaSetPurgeableChunkMemoryAllowance(MediaHandler mh, Size allowance)"
+- proto: "ComponentResult MediaGetPurgeableChunkMemoryAllowance(MediaHandler mh, Size *allowance)"
+- proto: "ComponentResult MediaEmptyAllPurgeableChunks(MediaHandler mh)"
+- proto: "ComponentResult MediaSetSoundBalance(MediaHandler mh, short balance)"
+- proto: "ComponentResult MediaGetSoundBalance(MediaHandler mh, short *balance)"
+- proto: "ComponentResult MediaGetOffscreenBufferSize(MediaHandler mh, Rect *bounds, short depth, CTabHandle ctab)"
+- proto: "ComponentResult MediaSetHints(MediaHandler mh, long hints)"
+- proto: "ComponentResult MediaGetName(MediaHandler mh, Str255 name, long requestedLanguage, long *actualLanguage)"
+- proto: "ComponentResult MediaForceUpdate(MediaHandler mh, long forceUpdateFlags)"
+- proto: "ComponentResult MediaGetDrawingRgn(MediaHandler mh, RgnHandle *partialRgn)"
+- proto: "ComponentResult MediaGSetActiveSegment(MediaHandler mh, TimeValue activeStart, TimeValue activeDuration)"
+- proto: "ComponentResult MediaInvalidateRegion(MediaHandler mh, RgnHandle invalRgn)"
+- proto: "ComponentResult MediaGetNextStepTime(MediaHandler mh, short flags, TimeValue mediaTimeIn, TimeValue *mediaTimeOut, Fixed rate)"
+- proto: "ComponentResult MediaSetNonPrimarySourceData(MediaHandler mh, long inputIndex, long dataDescriptionSeed, Handle dataDescription, void *data, long dataSize, ICMCompletionProcRecordPtr asyncCompletionProc, ICMConvertDataFormatUPP transferProc, void *refCon)"
+- proto: "ComponentResult MediaChangedNonPrimarySource(MediaHandler mh, long inputIndex)"
+- proto: "ComponentResult MediaTrackReferencesChanged(MediaHandler mh)"
+- proto: "ComponentResult MediaGetSampleDataPointer(MediaHandler mh, long sampleNum, Ptr *dataPtr, long *dataSize, long *sampleDescIndex)"
+- proto: "ComponentResult MediaReleaseSampleDataPointer(MediaHandler mh, long sampleNum)"
+- proto: "ComponentResult MediaTrackPropertyAtomChanged(MediaHandler mh)"
+- proto: "ComponentResult MediaSetTrackInputMapReference(MediaHandler mh, QTAtomContainer inputMap)"
+- proto: "ComponentResult MediaSetVideoParam(MediaHandler mh, long whichParam, unsigned short *value)"
+- proto: "ComponentResult MediaGetVideoParam(MediaHandler mh, long whichParam, unsigned short *value)"
+- proto: "ComponentResult MediaCompare(MediaHandler mh, Boolean *isOK, Media srcMedia, ComponentInstance srcMediaComponent)"
+- proto: "ComponentResult MediaGetClock(MediaHandler mh, ComponentInstance *clock)"
+- proto: "ComponentResult MediaSetSoundOutputComponent(MediaHandler mh, Component outputComponent)"
+- proto: "ComponentResult MediaGetSoundOutputComponent(MediaHandler mh, Component *outputComponent)"
+- proto: "ComponentResult MediaSetSoundLocalizationData(MediaHandler mh, Handle data)"
+- proto: "ComponentResult MediaGetInvalidRegion(MediaHandler mh, RgnHandle rgn)"
+- proto: "ComponentResult MediaSampleDescriptionB2N(MediaHandler mh, SampleDescriptionHandle sampleDescriptionH)"
+- proto: "ComponentResult MediaSampleDescriptionN2B(MediaHandler mh, SampleDescriptionHandle sampleDescriptionH)"
+- proto: "ComponentResult MediaQueueNonPrimarySourceData(MediaHandler mh, long inputIndex, long dataDescriptionSeed, Handle dataDescription, void *data, long dataSize, ICMCompletionProcRecordPtr asyncCompletionProc, const ICMFrameTimeRecord *frameTime, ICMConvertDataFormatUPP transferProc, void *refCon)"
+- proto: "ComponentResult MediaFlushNonPrimarySourceData(MediaHandler mh, long inputIndex)"
+- proto: "ComponentResult MediaGetURLLink(MediaHandler mh, Point displayWhere, Handle *urlLink)"
+- proto: "ComponentResult MediaMakeMediaTimeTable(MediaHandler mh, long **offsets, TimeValue startTime, TimeValue endTime, TimeValue timeIncrement, short firstDataRefIndex, short lastDataRefIndex, long *retDataRefSkew)"
+- proto: "ComponentResult MediaHitTestForTargetRefCon(MediaHandler mh, long flags, Point loc, long *targetRefCon)"
+- proto: "ComponentResult MediaHitTestTargetRefCon(MediaHandler mh, long targetRefCon, long flags, Point loc, Boolean *wasHit)"
+- proto: "ComponentResult MediaGetActionsForQTEvent(MediaHandler mh, QTEventRecordPtr event, long targetRefCon, QTAtomContainer *container, QTAtom *atom)"
+- proto: "ComponentResult MediaDisposeTargetRefCon(MediaHandler mh, long targetRefCon)"
+- proto: "ComponentResult MediaTargetRefConsEqual(MediaHandler mh, long firstRefCon, long secondRefCon, Boolean *equal)"
+- proto: "ComponentResult MediaSetActionsCallback(MediaHandler mh, ActionsUPP actionsCallbackProc, void *refcon)"
+- proto: "ComponentResult MediaPrePrerollBegin(MediaHandler mh, TimeValue time, Fixed rate, PrePrerollCompleteUPP completeProc, void *refcon)"
+- proto: "ComponentResult MediaPrePrerollCancel(MediaHandler mh, void *refcon)"
+- proto: "ComponentResult MediaEnterEmptyEdit(MediaHandler mh)"
+- proto: "ComponentResult MediaCurrentMediaQueuedData(MediaHandler mh, long *milliSecs)"
+- proto: "ComponentResult MediaGetEffectiveVolume(MediaHandler mh, short *volume)"
+- proto: "ComponentResult MediaResolveTargetRefCon(MediaHandler mh, QTAtomContainer container, QTAtom atom, long *targetRefCon)"
+- proto: "ComponentResult MediaGetSoundLevelMeteringEnabled(MediaHandler mh, Boolean *enabled)"
+- proto: "ComponentResult MediaSetSoundLevelMeteringEnabled(MediaHandler mh, Boolean enable)"
+- proto: "ComponentResult MediaGetSoundLevelMeterInfo(MediaHandler mh, LevelMeterInfoPtr levelInfo)"
+- proto: "ComponentResult MediaGetEffectiveSoundBalance(MediaHandler mh, short *balance)"
+- proto: "ComponentResult MediaSetScreenLock(MediaHandler mh, Boolean lockIt)"
+- proto: "ComponentResult MediaSetDoMCActionCallback(MediaHandler mh, DoMCActionUPP doMCActionCallbackProc, void *refcon)"
+- proto: "ComponentResult MediaGetErrorString(MediaHandler mh, ComponentResult theError, Str255 errorString)"
+- proto: "ComponentResult MediaGetSoundEqualizerBands(MediaHandler mh, MediaEQSpectrumBandsRecordPtr spectrumInfo)"
+- proto: "ComponentResult MediaSetSoundEqualizerBands(MediaHandler mh, MediaEQSpectrumBandsRecordPtr spectrumInfo)"
+- proto: "ComponentResult MediaGetSoundEqualizerBandLevels(MediaHandler mh, UInt8 *bandLevels)"
+- proto: "ComponentResult MediaDoIdleActions(MediaHandler mh)"
+- proto: "ComponentResult MediaSetSoundBassAndTreble(MediaHandler mh, short bass, short treble)"
+- proto: "ComponentResult MediaGetSoundBassAndTreble(MediaHandler mh, short *bass, short *treble)"
+- proto: "ComponentResult MediaTimeBaseChanged(MediaHandler mh)"
+- proto: "ComponentResult MediaMCIsPlayerEvent(MediaHandler mh, const EventRecord *e, Boolean *handledIt)"
+- proto: "ComponentResult MediaGetMediaLoadState(MediaHandler mh, long *mediaLoadState)"
+- proto: "ComponentResult MediaVideoOutputChanged(MediaHandler mh, ComponentInstance vout)"
+- proto: "ComponentResult MediaEmptySampleCache(MediaHandler mh, long sampleNum, long sampleCount)"
+- proto: "ComponentResult MediaGetPublicInfo(MediaHandler mh, OSType infoSelector, void *infoDataPtr, Size *ioDataSize)"
+- proto: "ComponentResult MediaSetPublicInfo(MediaHandler mh, OSType infoSelector, void *infoDataPtr, Size dataSize)"
+- proto: "ComponentResult MediaGetUserPreferredCodecs(MediaHandler mh, CodecComponentHandle *userPreferredCodecs)"
+- proto: "ComponentResult MediaSetUserPreferredCodecs(MediaHandler mh, CodecComponentHandle userPreferredCodecs)"
+- proto: "ComponentResult MediaRefConSetProperty(MediaHandler mh, long refCon, long propertyType, void *propertyValue)"
+- proto: "ComponentResult MediaRefConGetProperty(MediaHandler mh, long refCon, long propertyType, void *propertyValue)"
+- proto: "ComponentResult MediaNavigateTargetRefCon(MediaHandler mh, long navigation, long *refCon)"
+- proto: "ComponentResult MediaGGetIdleManager(MediaHandler mh, IdleManager *pim)"
+- proto: "ComponentResult MediaGSetIdleManager(MediaHandler mh, IdleManager im)"
+- proto: "ComponentResult MediaGGetLatency(MediaHandler mh, TimeRecord *latency)"

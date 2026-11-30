@@ -1,0 +1,231 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# The QuickTime Streaming API: presentations and streams, stream
+# buffers, the streaming media handler, sourcers, and the RTP media
+# packetizer, packet builder and reassembler components. Written for
+# clang-retro from the published QuickTime Streaming API reference.
+# The parameter blocks whose layout we do not know are incomplete types:
+# a program can use only pointers to them.
+
+# -- Component types ---------------------------------------------------
+
+- enum:
+    values:
+    - {name: kQTSStreamMediaType, value: "'strm'"}
+    - {name: kQTSSourcerType, value: "'srcr'"}
+    - {name: kRTPMediaPacketizerType, value: "'rtpm'"}
+    - {name: kRTPPacketBuilderType, value: "'rtpb'"}
+    - {name: kRTPReassemblerType, value: "'rtpr'"}
+
+# -- Types -------------------------------------------------------------
+
+- typedef: {name: QTSPresentation, type: struct QTSPresentationRecord*}
+- typedef: {name: QTSStream, type: struct QTSStreamRecord*}
+- define: {name: kQTSInvalidPresentation, value: "((QTSPresentation)0L)"}
+- define: {name: kQTSInvalidStream, value: "((QTSStream)0L)"}
+- typedef: {name: QTSSourcer, type: ComponentInstance}
+- typedef: {name: RTPMediaPacketizer, type: ComponentInstance}
+- typedef: {name: RTPPacketBuilder, type: ComponentInstance}
+- typedef: {name: RTPReassembler, type: ComponentInstance}
+- typedef: {name: RTPPacketGroupRef, type: struct OpaqueRTPPacketGroupHandle*}
+- typedef: {name: RTPPacketRef, type: struct OpaqueRTPPacketHandle*}
+- typedef: {name: RTPPacketRepeatedDataRef, type: struct OpaqueRTPPacketRepeatedDataHandle*}
+
+- typedef: {name: QTSStreamBuffer, type: struct QTSStreamBuffer}
+- typedef: {name: QTSMediaParams, type: struct QTSMediaParams}
+- typedef: {name: QTSPresParams, type: struct QTSPresParams}
+- typedef: {name: QTSNewPresentationParams, type: struct QTSNewPresentationParams}
+- typedef: {name: QTSPresIdleParams, type: struct QTSPresIdleParams}
+- typedef: {name: QTSExportParams, type: struct QTSExportParams}
+- typedef: {name: QTSSourcerInitParams, type: struct QTSSourcerInitParams}
+- typedef: {name: RTPMPSampleDataParams, type: struct RTPMPSampleDataParams}
+- typedef: {name: RTPRssmInitParams, type: struct RTPRssmInitParams}
+- typedef: {name: RTPRssmPacket, type: struct RTPRssmPacket}
+- typedef: {name: RTPSendStreamBufferRangeParams, type: struct RTPSendStreamBufferRangeParams}
+- typedef: {name: SHChunkRecord, type: struct SHChunkRecord}
+- typedef: {name: SHServerEditParameters, type: struct SHServerEditParameters}
+
+- callback: "ComponentResult QTSNotificationProcPtr(ComponentResult inErr, OSType inNotificationType, void *inNotificationParams, void *inRefCon)"
+- callback: "Boolean QTSModalFilterProcPtr(DialogPtr inDialog, const EventRecord *inEvent, SInt16 *ioItemHit, void *inRefCon)"
+- callback: "void RTPMPDataReleaseProcPtr(UInt8 *inData, void *inRefCon)"
+- callback: "void RTPPBCallbackProcPtr(OSType inSelector, void *ioParams, void *inRefCon)"
+
+# -- Presentations -----------------------------------------------------
+
+- proto: "OSErr QTSNewPresentation(const QTSNewPresentationParams *inParams, QTSPresentation *outPresentation)"
+- proto: "OSErr QTSNewPresentationFromData(OSType inDataType, const void *inData, const SInt64 *inDataLength, const QTSPresParams *inPresParams, QTSPresentation *outPresentation)"
+- proto: "OSErr QTSNewPresentationFromFile(const FSSpec *inFileSpec, const QTSPresParams *inPresParams, QTSPresentation *outPresentation)"
+- proto: "OSErr QTSNewPresentationFromDataRef(Handle inDataRef, OSType inDataRefType, const QTSPresParams *inPresParams, QTSPresentation *outPresentation)"
+- proto: "OSErr QTSDisposePresentation(QTSPresentation inPresentation, SInt32 inFlags)"
+- proto: "OSErr QTSPresExport(QTSPresentation inPresentation, QTSStream inStream, QTSExportParams *inExportParams)"
+- proto: "void QTSPresIdle(QTSPresentation inPresentation, QTSPresIdleParams *ioParams)"
+- proto: "OSErr QTSPresSetFlags(QTSPresentation inPresentation, SInt32 inFlags, SInt32 inFlagsMask)"
+- proto: "OSErr QTSPresGetFlags(QTSPresentation inPresentation, SInt32 *outFlags)"
+- proto: "OSErr QTSPresGetTimeBase(QTSPresentation inPresentation, TimeBase *outTimeBase)"
+- proto: "OSErr QTSPresGetTimeScale(QTSPresentation inPresentation, TimeScale *outTimeScale)"
+- proto: "OSErr QTSPresSetInfo(QTSPresentation inPresentation, QTSStream inStream, OSType inSelector, void *ioParam)"
+- proto: "OSErr QTSPresGetInfo(QTSPresentation inPresentation, QTSStream inStream, OSType inSelector, void *ioParam)"
+- proto: "OSErr QTSPresHasCharacteristic(QTSPresentation inPresentation, QTSStream inStream, OSType inCharacteristic, Boolean *outHasIt)"
+- proto: "OSErr QTSPresSetNotificationProc(QTSPresentation inPresentation, QTSNotificationUPP inNotificationProc, void *inRefCon)"
+- proto: "OSErr QTSPresGetNotificationProc(QTSPresentation inPresentation, QTSNotificationUPP *outNotificationProc, void **outRefCon)"
+- proto: "OSErr QTSPresPreroll(QTSPresentation inPresentation, QTSStream inStream, UInt32 inTimeValue, Fixed inRate, SInt32 inFlags)"
+- proto: "OSErr QTSPresPreroll64(QTSPresentation inPresentation, QTSStream inStream, const TimeValue64 *inPrerollTime, Fixed inRate, SInt32 inFlags)"
+- proto: "OSErr QTSPresStart(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags)"
+- proto: "OSErr QTSPresSkipTo(QTSPresentation inPresentation, UInt32 inTimeValue)"
+- proto: "OSErr QTSPresSkipTo64(QTSPresentation inPresentation, const TimeValue64 *inTimeValue)"
+- proto: "OSErr QTSPresStop(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags)"
+- proto: "OSErr QTSPresNewStream(QTSPresentation inPresentation, OSType inDataType, const void *inData, UInt32 inDataLength, SInt32 inFlags, QTSStream *outStream)"
+- proto: "OSErr QTSDisposeStream(QTSStream inStream, SInt32 inFlags)"
+- proto: "UInt32 QTSPresGetNumStreams(QTSPresentation inPresentation)"
+- proto: "QTSStream QTSPresGetIndStream(QTSPresentation inPresentation, UInt32 inIndex)"
+- proto: "QTSPresentation QTSGetStreamPresentation(QTSStream inStream)"
+- proto: "OSErr QTSPresSetPreferredRate(QTSPresentation inPresentation, Fixed inRate, SInt32 inFlags)"
+- proto: "OSErr QTSPresGetPreferredRate(QTSPresentation inPresentation, Fixed *outRate)"
+- proto: "OSErr QTSPresSetEnable(QTSPresentation inPresentation, QTSStream inStream, Boolean inEnableMode)"
+- proto: "OSErr QTSPresGetEnable(QTSPresentation inPresentation, QTSStream inStream, Boolean *outEnableMode)"
+- proto: "OSErr QTSPresSetPresenting(QTSPresentation inPresentation, QTSStream inStream, Boolean inPresentingMode)"
+- proto: "OSErr QTSPresGetPresenting(QTSPresentation inPresentation, QTSStream inStream, Boolean *outPresentingMode)"
+- proto: "OSErr QTSPresSetPlayHints(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags, SInt32 inFlagsMask)"
+- proto: "OSErr QTSPresGetPlayHints(QTSPresentation inPresentation, QTSStream inStream, SInt32 *outFlags)"
+- proto: "OSErr QTSPresSetGWorld(QTSPresentation inPresentation, QTSStream inStream, CGrafPtr inGWorld, GDHandle inGDHandle)"
+- proto: "OSErr QTSPresGetGWorld(QTSPresentation inPresentation, QTSStream inStream, CGrafPtr *outGWorld, GDHandle *outGDHandle)"
+- proto: "OSErr QTSPresSetClip(QTSPresentation inPresentation, QTSStream inStream, RgnHandle inClip)"
+- proto: "OSErr QTSPresGetClip(QTSPresentation inPresentation, QTSStream inStream, RgnHandle *outClip)"
+- proto: "OSErr QTSPresSetMatrix(QTSPresentation inPresentation, QTSStream inStream, const MatrixRecord *inMatrix)"
+- proto: "OSErr QTSPresGetMatrix(QTSPresentation inPresentation, QTSStream inStream, MatrixRecord *outMatrix)"
+- proto: "OSErr QTSPresSetDimensions(QTSPresentation inPresentation, QTSStream inStream, Fixed inWidth, Fixed inHeight)"
+- proto: "OSErr QTSPresGetDimensions(QTSPresentation inPresentation, QTSStream inStream, Fixed *outWidth, Fixed *outHeight)"
+- proto: "OSErr QTSPresSetGraphicsMode(QTSPresentation inPresentation, QTSStream inStream, short inMode, const RGBColor *inOpColor)"
+- proto: "OSErr QTSPresGetGraphicsMode(QTSPresentation inPresentation, QTSStream inStream, short *outMode, RGBColor *outOpColor)"
+- proto: "OSErr QTSPresGetPicture(QTSPresentation inPresentation, QTSStream inStream, PicHandle *outPicture)"
+- proto: "OSErr QTSPresSetVolumes(QTSPresentation inPresentation, QTSStream inStream, short inLeftVolume, short inRightVolume)"
+- proto: "OSErr QTSPresGetVolumes(QTSPresentation inPresentation, QTSStream inStream, short *outLeftVolume, short *outRightVolume)"
+- proto: "OSErr QTSPresGetSettings(QTSPresentation inPresentation, QTSStream inStream, QTAtomContainer *outSettings, SInt32 inFlags)"
+- proto: "OSErr QTSPresSetSettings(QTSPresentation inPresentation, QTSStream inStream, QTAtomSpecPtr inSettings, SInt32 inFlags)"
+- proto: "OSErr QTSPresSettingsDialog(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags, QTSModalFilterUPP inFilterProc, void *inFilterProcRefCon)"
+- proto: "OSErr QTSPresAddSourcer(QTSPresentation inPresentation, QTSStream inStream, ComponentInstance inSourcer, SInt32 inFlags)"
+- proto: "OSErr QTSPresRemoveSourcer(QTSPresentation inPresentation, QTSStream inStream, ComponentInstance inSourcer, SInt32 inFlags)"
+- proto: "UInt32 QTSPresGetNumSourcers(QTSPresentation inPresentation, QTSStream inStream)"
+- proto: "OSErr QTSPresGetIndSourcer(QTSPresentation inPresentation, QTSStream inStream, UInt32 inIndex, ComponentInstance *outSourcer)"
+- proto: "OSErr QTSNewSourcer(void *params, const QTAtomContainer inSourcerSettings, SInt32 inFlags, ComponentInstance *outSourcer)"
+
+# -- Stream buffers and memory -----------------------------------------
+
+- proto: "OSErr QTSNewStreamBuffer(UInt32 inDataSize, SInt32 inFlags, QTSStreamBuffer **outStreamBuffer)"
+- proto: "void QTSFreeMessage(QTSStreamBuffer *inMessage)"
+- proto: "OSErr QTSDupMessage(QTSStreamBuffer *inMessage, SInt32 inFlags, QTSStreamBuffer **outDuplicatedMessage)"
+- proto: "OSErr QTSCopyMessage(QTSStreamBuffer *inMessage, SInt32 inFlags, QTSStreamBuffer **outCopiedMessage)"
+- proto: "OSErr QTSFlattenMessage(QTSStreamBuffer *inMessage, SInt32 inFlags, QTSStreamBuffer **outFlattenedMessage)"
+- proto: "SInt32 QTSMessageLength(QTSStreamBuffer *inMessage)"
+- proto: "OSErr QTSStreamBufferDataInfo(QTSStreamBuffer *inStreamBuffer, unsigned char **outDataStart, UInt32 *outDataMaxLength)"
+- proto: "Handle QTSNewHandle(UInt32 inByteCount, SInt32 inFlags, SInt32 *outFlags)"
+- proto: "Ptr QTSNewPtr(UInt32 inByteCount, SInt32 inFlags, SInt32 *outFlags)"
+- proto: "void QTSInitializeMediaParams(QTSMediaParams *inMediaParams)"
+- proto: "OSErr QTSGetErrorString(SInt32 inErrorCode, UInt32 inMaxErrorStringLength, char *outErrorString, SInt32 inFlags)"
+- proto: "OSErr QTSGetOrMakeStatAtomForStream(QTAtomContainer inContainer, QTSStream inStream, QTAtom *outParentAtom)"
+- proto: "OSErr QTSFindMediaPacketizerForTrack(Track inTrack, long inSampleDescIndex, SInt32 inFlags, QTAtomContainer *outPacketizerList)"
+- proto: "OSErr QTSFindMediaPacketizerForPayloadID(long payloadID, SInt32 inFlags, QTAtomContainer *outPacketizerList)"
+- proto: "OSErr QTSFindMediaPacketizerForPayloadName(const char *payloadName, SInt32 inFlags, QTAtomContainer *outPacketizerList)"
+
+# -- The streaming media handler ---------------------------------------
+
+- proto: "ComponentResult QTSMediaSetInfo(MediaHandler mh, OSType inSelector, void *ioParams)"
+- proto: "ComponentResult QTSMediaGetInfo(MediaHandler mh, OSType inSelector, void *ioParams)"
+- proto: "ComponentResult QTSMediaSetIndStreamInfo(MediaHandler mh, SInt32 inIndex, OSType inSelector, void *ioParams)"
+- proto: "ComponentResult QTSMediaGetIndStreamInfo(MediaHandler mh, SInt32 inIndex, OSType inSelector, void *ioParams)"
+
+# -- Sourcers ----------------------------------------------------------
+
+- proto: "ComponentResult QTSSourcerInitialize(QTSSourcer inSourcer, const QTSSourcerInitParams *inInitParams)"
+- proto: "ComponentResult QTSSourcerIdle(QTSSourcer inSourcer, const TimeValue64 *inTime, SInt32 inFlags, SInt32 *outFlags)"
+- proto: "ComponentResult QTSSourcerSetEnable(QTSSourcer inSourcer, Boolean inEnableMode, SInt32 inFlags)"
+- proto: "ComponentResult QTSSourcerGetEnable(QTSSourcer inSourcer, Boolean *outEnableMode, SInt32 inFlags)"
+- proto: "ComponentResult QTSSourcerSetTimeScale(QTSSourcer inSourcer, TimeScale inTimeScale)"
+- proto: "ComponentResult QTSSourcerGetTimeScale(QTSSourcer inSourcer, TimeScale *outTimeScale)"
+- proto: "ComponentResult QTSSourcerSetInfo(QTSSourcer inSourcer, OSType inSelector, void *ioParams)"
+- proto: "ComponentResult QTSSourcerGetInfo(QTSSourcer inSourcer, OSType inSelector, void *ioParams)"
+
+# -- RTP media packetizers ---------------------------------------------
+
+- proto: "ComponentResult RTPMPInitialize(RTPMediaPacketizer rtpm, SInt32 inFlags)"
+- proto: "ComponentResult RTPMPPreflightMedia(RTPMediaPacketizer rtpm, OSType inMediaType, SampleDescriptionHandle inSampleDescription)"
+- proto: "ComponentResult RTPMPIdle(RTPMediaPacketizer rtpm, SInt32 inFlags, SInt32 *outFlags)"
+- proto: "ComponentResult RTPMPSetSampleData(RTPMediaPacketizer rtpm, const RTPMPSampleDataParams *inSampleData, SInt32 *outFlags)"
+- proto: "ComponentResult RTPMPFlush(RTPMediaPacketizer rtpm, SInt32 inFlags, SInt32 *outFlags)"
+- proto: "ComponentResult RTPMPReset(RTPMediaPacketizer rtpm, SInt32 inFlags)"
+- proto: "ComponentResult RTPMPSetInfo(RTPMediaPacketizer rtpm, OSType inSelector, const void *ioParams)"
+- proto: "ComponentResult RTPMPGetInfo(RTPMediaPacketizer rtpm, OSType inSelector, void *ioParams)"
+- proto: "ComponentResult RTPMPSetTimeScale(RTPMediaPacketizer rtpm, TimeScale inNewTimeScale)"
+- proto: "ComponentResult RTPMPGetTimeScale(RTPMediaPacketizer rtpm, TimeScale *outTimeScale)"
+- proto: "ComponentResult RTPMPSetTimeBase(RTPMediaPacketizer rtpm, TimeBase inTimeBase)"
+- proto: "ComponentResult RTPMPGetTimeBase(RTPMediaPacketizer rtpm, TimeBase *outTimeBase)"
+- proto: "ComponentResult RTPMPHasCharacteristic(RTPMediaPacketizer rtpm, OSType inSelector, Boolean *outHasIt)"
+- proto: "ComponentResult RTPMPSetPacketBuilder(RTPMediaPacketizer rtpm, ComponentInstance inPacketBuilder)"
+- proto: "ComponentResult RTPMPGetPacketBuilder(RTPMediaPacketizer rtpm, ComponentInstance *outPacketBuilder)"
+- proto: "ComponentResult RTPMPSetMediaType(RTPMediaPacketizer rtpm, OSType inMediaType)"
+- proto: "ComponentResult RTPMPGetMediaType(RTPMediaPacketizer rtpm, OSType *outMediaType)"
+- proto: "ComponentResult RTPMPSetMaxPacketSize(RTPMediaPacketizer rtpm, UInt32 inMaxPacketSize)"
+- proto: "ComponentResult RTPMPGetMaxPacketSize(RTPMediaPacketizer rtpm, UInt32 *outMaxPacketSize)"
+- proto: "ComponentResult RTPMPSetMaxPacketDuration(RTPMediaPacketizer rtpm, UInt32 inMaxPacketDuration)"
+- proto: "ComponentResult RTPMPGetMaxPacketDuration(RTPMediaPacketizer rtpm, UInt32 *outMaxPacketDuration)"
+- proto: "ComponentResult RTPMPDoUserDialog(RTPMediaPacketizer rtpm, ModalFilterUPP inFilterUPP, Boolean *canceled)"
+- proto: "ComponentResult RTPMPSetSettingsFromAtomContainerAtAtom(RTPMediaPacketizer rtpm, QTAtomContainer inContainer, QTAtom inParentAtom)"
+- proto: "ComponentResult RTPMPGetSettingsIntoAtomContainerAtAtom(RTPMediaPacketizer rtpm, QTAtomContainer inOutContainer, QTAtom inParentAtom)"
+- proto: "ComponentResult RTPMPGetSettingsAsText(RTPMediaPacketizer rtpm, Handle *text)"
+- proto: "ComponentResult RTPMPGetSettings(RTPMediaPacketizer rtpm, QTAtomContainer *outSettings, SInt32 inFlags)"
+- proto: "ComponentResult RTPMPSetSettings(RTPMediaPacketizer rtpm, QTAtomSpecPtr inSettings, SInt32 inFlags)"
+
+# -- RTP packet builders -----------------------------------------------
+
+- proto: "ComponentResult RTPPBBeginPacketGroup(RTPPacketBuilder rtpb, SInt32 inFlags, UInt32 inTimeStamp, RTPPacketGroupRef *outPacketGroup)"
+- proto: "ComponentResult RTPPBEndPacketGroup(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup)"
+- proto: "ComponentResult RTPPBBeginPacket(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, UInt32 inPacketMaxDataLength, RTPPacketRef *outPacket)"
+- proto: "ComponentResult RTPPBEndPacket(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, RTPPacketRef inPacket, UInt32 inTransmissionTimeOffset, UInt32 inDuration)"
+- proto: "ComponentResult RTPPBAddPacketLiteralData(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, RTPPacketRef inPacket, UInt8 *inData, UInt32 inDataLength, RTPPacketRepeatedDataRef *outDataRef)"
+- proto: "ComponentResult RTPPBAddPacketSampleData(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, RTPPacketRef inPacket, RTPMPSampleDataParams *inSampleDataParams, UInt32 inSampleOffset, UInt32 inSampleDataLength, RTPPacketRepeatedDataRef *outDataRef)"
+- proto: "ComponentResult RTPPBAddPacketSampleData64(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, RTPPacketRef inPacket, RTPMPSampleDataParams *inSampleDataParams, const UInt64 *inSampleOffset, UInt32 inSampleDataLength, RTPPacketRepeatedDataRef *outDataRef)"
+- proto: "ComponentResult RTPPBAddPacketRepeatedData(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, RTPPacketRef inPacket, RTPPacketRepeatedDataRef inDataRef)"
+- proto: "ComponentResult RTPPBReleaseRepeatedData(RTPPacketBuilder rtpb, RTPPacketRepeatedDataRef inDataRef)"
+- proto: "ComponentResult RTPPBSetPacketSequenceNumber(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, RTPPacketRef inPacket, UInt32 inSequenceNumber)"
+- proto: "ComponentResult RTPPBGetPacketSequenceNumber(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, RTPPacketRef inPacket, UInt32 *outSequenceNumber)"
+- proto: "ComponentResult RTPPBSetPacketTimeStampOffset(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, RTPPacketRef inPacket, SInt32 inTimeStampOffset)"
+- proto: "ComponentResult RTPPBGetPacketTimeStampOffset(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, RTPPacketRef inPacket, SInt32 *outTimeStampOffset)"
+- proto: "ComponentResult RTPPBAddRepeatPacket(RTPPacketBuilder rtpb, SInt32 inFlags, RTPPacketGroupRef inPacketGroup, RTPPacketRef inPacket, TimeValue inTransmissionOffset, UInt32 inSequenceNumber)"
+- proto: "ComponentResult RTPPBSetCallback(RTPPacketBuilder rtpb, RTPPBCallbackUPP inCallback, void *inRefCon)"
+- proto: "ComponentResult RTPPBGetCallback(RTPPacketBuilder rtpb, RTPPBCallbackUPP *outCallback, void **outRefCon)"
+- proto: "ComponentResult RTPPBSetInfo(RTPPacketBuilder rtpb, OSType inSelector, void *ioParams)"
+- proto: "ComponentResult RTPPBGetInfo(RTPPacketBuilder rtpb, OSType inSelector, void *ioParams)"
+- proto: "ComponentResult RTPPBGetSampleData(RTPPacketBuilder rtpb, RTPMPSampleDataParams *inParams, UInt32 inStartOffset, UInt8 *outDataBuffer, UInt32 inBytesToRead, UInt32 *outBytesRead, SInt32 *outFlags)"
+
+# -- RTP reassemblers --------------------------------------------------
+
+- proto: "ComponentResult RTPRssmInitialize(RTPReassembler rtpr, RTPRssmInitParams *inInitParams)"
+- proto: "ComponentResult RTPRssmHandleNewPacket(RTPReassembler rtpr, QTSStreamBuffer *inStreamBuffer, SInt32 inNumWraparounds)"
+- proto: "ComponentResult RTPRssmComputeChunkSize(RTPReassembler rtpr, RTPRssmPacket *inPacketListHead, SInt32 inFlags, UInt32 *outChunkDataSize)"
+- proto: "ComponentResult RTPRssmAdjustPacketParams(RTPReassembler rtpr, RTPRssmPacket *inPacket, SInt32 inFlags)"
+- proto: "ComponentResult RTPRssmCopyDataToChunk(RTPReassembler rtpr, RTPRssmPacket *inPacketListHead, UInt32 inMaxChunkDataSize, SHChunkRecord *inChunk, SInt32 inFlags)"
+- proto: "ComponentResult RTPRssmSendPacketList(RTPReassembler rtpr, RTPRssmPacket *inPacketListHead, const TimeValue64 *inLastChunkPresentationTime, SInt32 inFlags)"
+- proto: "ComponentResult RTPRssmGetTimeScaleFromPacket(RTPReassembler rtpr, QTSStreamBuffer *inStreamBuffer, TimeScale *outTimeScale)"
+- proto: "ComponentResult RTPRssmSetInfo(RTPReassembler rtpr, OSType inSelector, void *ioParams)"
+- proto: "ComponentResult RTPRssmGetInfo(RTPReassembler rtpr, OSType inSelector, void *ioParams)"
+- proto: "ComponentResult RTPRssmHasCharacteristic(RTPReassembler rtpr, OSType inCharacteristic, Boolean *outHasIt)"
+- proto: "ComponentResult RTPRssmReset(RTPReassembler rtpr, SInt32 inFlags)"
+- proto: "ComponentResult RTPRssmSetCapabilities(RTPReassembler rtpr, SInt32 inFlags, SInt32 inFlagsMask)"
+- proto: "ComponentResult RTPRssmGetCapabilities(RTPReassembler rtpr, SInt32 *outFlags)"
+- proto: "ComponentResult RTPRssmSetPayloadHeaderLength(RTPReassembler rtpr, UInt32 inPayloadHeaderLength)"
+- proto: "ComponentResult RTPRssmGetPayloadHeaderLength(RTPReassembler rtpr, UInt32 *outPayloadHeaderLength)"
+- proto: "ComponentResult RTPRssmSetTimeScale(RTPReassembler rtpr, TimeScale inSHTimeScale)"
+- proto: "ComponentResult RTPRssmGetTimeScale(RTPReassembler rtpr, TimeScale *outSHTimeScale)"
+- proto: "ComponentResult RTPRssmNewStreamHandler(RTPReassembler rtpr, OSType inSHType, SampleDescriptionHandle inSampleDescription, TimeScale inSHTimeScale, ComponentInstance *outHandler)"
+- proto: "ComponentResult RTPRssmSetStreamHandler(RTPReassembler rtpr, ComponentInstance inStreamHandler)"
+- proto: "ComponentResult RTPRssmGetStreamHandler(RTPReassembler rtpr, ComponentInstance *outStreamHandler)"
+- proto: "ComponentResult RTPRssmSendStreamHandlerChanged(RTPReassembler rtpr)"
+- proto: "ComponentResult RTPRssmSetSampleDescription(RTPReassembler rtpr, SampleDescriptionHandle inSampleDescription)"
+- proto: "ComponentResult RTPRssmGetChunkAndIncrRefCount(RTPReassembler rtpr, UInt32 inChunkDataSize, const TimeValue64 *inChunkPresentationTime, SHChunkRecord **outChunk)"
+- proto: "ComponentResult RTPRssmSendChunkAndDecrRefCount(RTPReassembler rtpr, SHChunkRecord *inChunk, const SHServerEditParameters *inServerEdit, SInt32 inFlags)"
+- proto: "ComponentResult RTPRssmSendLostChunk(RTPReassembler rtpr, const TimeValue64 *inChunkPresentationTime)"
+- proto: "ComponentResult RTPRssmSendStreamBufferRange(RTPReassembler rtpr, RTPSendStreamBufferRangeParams *inParams)"
+- proto: "ComponentResult RTPRssmClearCachedPackets(RTPReassembler rtpr, SInt32 inFlags)"
+- proto: "ComponentResult RTPRssmFillPacketListParams(RTPReassembler rtpr, RTPRssmPacket *inPacketListHead, SInt32 inNumWraparounds, SInt32 inFlags)"
+- proto: "ComponentResult RTPRssmReleasePacketList(RTPReassembler rtpr, RTPRssmPacket *inPacketListHead)"
+- proto: "ComponentResult RTPRssmIncrChunkRefCount(RTPReassembler rtpr, SHChunkRecord *inChunk)"
+- proto: "ComponentResult RTPRssmDecrChunkRefCount(RTPReassembler rtpr, SHChunkRecord *inChunk)"
