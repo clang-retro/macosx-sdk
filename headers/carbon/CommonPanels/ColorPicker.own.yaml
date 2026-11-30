@@ -13,3 +13,93 @@
 - proto: void HSV2RGB(const HSVColor *hColor, RGBColor *rColor)
 - proto: void RGB2HSV(const RGBColor *rColor, HSVColor *hColor)
 - proto: Boolean GetColor(Point where, ConstStr255Param prompt, const RGBColor *inColor, RGBColor *outColor)
+# The Color Picker dialog.
+- typedef: {name: DialogPlacementSpec, type: SInt16}
+- enum:
+    values:
+    - {name: kAtSpecifiedOrigin, value: 0}
+    - {name: kDeepestColorScreen, value: 1}
+    - {name: kCenterOnMainScreen, value: 2}
+- enum:
+    values:
+    - {name: kColorPickerDialogIsMoveable, value: 1}
+    - {name: kColorPickerDialogIsModal, value: 2}
+    - {name: kColorPickerCanModifyPalette, value: 4}
+    - {name: kColorPickerCanAnimatePalette, value: 8}
+    - {name: kColorPickerAppIsColorSyncAware, value: 16}
+    - {name: kColorPickerInSystemDialog, value: 32}
+    - {name: kColorPickerInApplicationDialog, value: 64}
+    - {name: kColorPickerInPickerDialog, value: 128}
+    - {name: kColorPickerDetachedFromChoices, value: 256}
+    - {name: kColorPickerCallColorProcLive, value: 512}
+# A color and its profile. The profile of PMColor is a CMProfileHandle.
+- struct:
+    name: PMColor
+    members:
+    - {name: profile, type: Handle}
+    - {name: color, type: CMColor}
+- typedef: {name: PMColorPtr, type: PMColor *}
+- struct:
+    name: NPMColor
+    members:
+    - {name: profile, type: CMProfileRef}
+    - {name: color, type: CMColor}
+- typedef: {name: NPMColorPtr, type: NPMColor *}
+- struct:
+    name: PickerMenuItemInfo
+    members:
+    - {name: editMenuID, type: short}
+    - {name: cutItem, type: short}
+    - {name: copyItem, type: short}
+    - {name: pasteItem, type: short}
+    - {name: clearItem, type: short}
+    - {name: undoItem, type: short}
+- callback: Boolean UserEventProcPtr(EventRecord *event)
+- callback: void ColorChangedProcPtr(long userData, PMColor *newColor)
+- callback: void NColorChangedProcPtr(long userData, NPMColor *newColor)
+- struct:
+    name: ColorPickerInfo
+    members:
+    - {name: theColor, type: PMColor}
+    - {name: dstProfile, type: Handle}
+    - {name: flags, type: UInt32}
+    - {name: placeWhere, type: DialogPlacementSpec}
+    - {name: dialogOrigin, type: Point}
+    - {name: pickerType, type: OSType}
+    - {name: eventProc, type: UserEventUPP}
+    - {name: colorProc, type: ColorChangedUPP}
+    - {name: colorProcData, type: UInt32}
+    - {name: prompt, type: Str255}
+    - {name: mInfo, type: PickerMenuItemInfo}
+    - {name: newColorChosen, type: Boolean}
+    - {name: filler, type: SInt8}
+- struct:
+    name: NColorPickerInfo
+    members:
+    - {name: theColor, type: NPMColor}
+    - {name: dstProfile, type: CMProfileRef}
+    - {name: flags, type: UInt32}
+    - {name: placeWhere, type: DialogPlacementSpec}
+    - {name: dialogOrigin, type: Point}
+    - {name: pickerType, type: OSType}
+    - {name: eventProc, type: UserEventUPP}
+    - {name: colorProc, type: NColorChangedUPP}
+    - {name: colorProcData, type: UInt32}
+    - {name: prompt, type: Str255}
+    - {name: mInfo, type: PickerMenuItemInfo}
+    - {name: newColorChosen, type: Boolean}
+    - {name: reserved, type: UInt8}
+- proto: OSErr PickColor(ColorPickerInfo *theColorInfo)
+- proto: OSErr NPickColor(NColorPickerInfo *theColorInfo)
+# Display calibration. Apple's SDK declares these items in CMCalibrator.h.
+- callback: void CalibrateEventProcPtr(EventRecord *event)
+- struct:
+    name: CalibratorInfo
+    members:
+    - {name: dataSize, type: UInt32}
+    - {name: displayID, type: CMDisplayIDType}
+    - {name: profileLocationSize, type: UInt32}
+    - {name: profileLocationPtr, type: CMProfileLocation *}
+    - {name: eventProc, type: CalibrateEventUPP}
+    - {name: isGood, type: Boolean}
+- proto: Boolean CMCalibrateDisplay(CalibratorInfo *theInfo)

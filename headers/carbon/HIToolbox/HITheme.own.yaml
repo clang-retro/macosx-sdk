@@ -323,3 +323,41 @@
 - proto: OSStatus HIThemeSetFill(ThemeBrush inBrush, void *inInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
 - proto: OSStatus HIThemeSetStroke(ThemeBrush inBrush, void *inInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
 - proto: OSStatus HIThemeSetTextFill(ThemeTextColor inColor, void *inInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+# Segments of a segmented view.
+- typedef: {name: HIThemeSegmentPosition, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeSegmentPositionFirst, value: 0}
+    - {name: kHIThemeSegmentPositionMiddle, value: 1}
+    - {name: kHIThemeSegmentPositionLast, value: 2}
+    - {name: kHIThemeSegmentPositionOnly, value: 3}
+- typedef: {name: HIThemeSegmentKind, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeSegmentKindNormal, value: 0}
+- typedef: {name: HIThemeSegmentSize, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeSegmentSizeNormal, value: 0}
+    - {name: kHIThemeSegmentSizeSmall, value: 1}
+    - {name: kHIThemeSegmentSizeMini, value: 3}
+- typedef: {name: HIThemeSegmentAdornment, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeSegmentAdornmentNone, value: 0}
+    - {name: kHIThemeSegmentAdornmentFocus, value: 1 << 2}
+    - {name: kHIThemeSegmentAdornmentLeadingSeparator, value: 1 << 3}
+    - {name: kHIThemeSegmentAdornmentTrailingSeparator, value: 1 << 4}
+- struct:
+    name: HIThemeSegmentDrawInfo
+    members:
+    - {name: version, type: UInt32}
+    - {name: state, type: ThemeDrawState}
+    - {name: value, type: ThemeButtonValue}
+    - {name: size, type: UInt8}
+    - {name: kind, type: HIThemeSegmentKind}
+    - {name: position, type: HIThemeSegmentPosition}
+    - {name: adornment, type: HIThemeSegmentAdornment}
+- typedef: {name: HIThemeSegmentDrawInfoPtr, type: HIThemeSegmentDrawInfo *}
+- proto: OSStatus HIThemeDrawSegment(const HIRect *inBounds, const HIThemeSegmentDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
+- proto: OSStatus HIThemeBrushCreateCGColor(ThemeBrush inBrush, CGColorRef *outColor)

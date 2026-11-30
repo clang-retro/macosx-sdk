@@ -391,3 +391,30 @@
 - proto: OSStatus SetDataBrowserItemDataItemID(DataBrowserItemDataRef itemData, DataBrowserItemID theData)
 - proto: OSStatus GetDataBrowserItemDataItemID(DataBrowserItemDataRef itemData, DataBrowserItemID *theData)
 - proto: OSStatus GetDataBrowserItemDataProperty(DataBrowserItemDataRef itemData, DataBrowserPropertyID *theData)
+# The accessibility objects of the items of a data browser.
+- struct:
+    name: DataBrowserAccessibilityItemInfoV0
+    members:
+    - {name: container, type: DataBrowserItemID}
+    - {name: columnProperty, type: DataBrowserPropertyID}
+    - {name: item, type: DataBrowserItemID}
+    - {name: itemProperty, type: DataBrowserPropertyID}
+- struct:
+    name: DataBrowserAccessibilityItemInfoV1
+    members:
+    - {name: container, type: DataBrowserItemID}
+    - {name: columnProperty, type: DataBrowserPropertyID}
+    - {name: item, type: DataBrowserItemID}
+    - {name: itemProperty, type: DataBrowserPropertyID}
+    - {name: rowIndex, type: DataBrowserTableViewRowIndex}
+    - {name: columnIndex, type: DataBrowserTableViewColumnIndex}
+- struct:
+    name: DataBrowserAccessibilityItemInfo
+    members:
+    - {name: version, type: UInt32}
+    - name: u
+      union:
+      - {name: v0, type: DataBrowserAccessibilityItemInfoV0}
+      - {name: v1, type: DataBrowserAccessibilityItemInfoV1}
+- proto: AXUIElementRef AXUIElementCreateWithDataBrowserAndItemInfo(ControlRef inDataBrowser, const DataBrowserAccessibilityItemInfo *inInfo)
+- proto: OSStatus AXUIElementGetDataBrowserItemInfo(AXUIElementRef inElement, ControlRef inDataBrowser, UInt32 inDesiredInfoVersion, DataBrowserAccessibilityItemInfo *outInfo)

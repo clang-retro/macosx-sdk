@@ -55,6 +55,7 @@ typedef struct HIThemeBackgroundDrawInfo HIThemeBackgroundDrawInfo;
 typedef struct HIThemeGrowBoxDrawInfo HIThemeGrowBoxDrawInfo;
 typedef struct HIThemeChasingArrowsDrawInfo HIThemeChasingArrowsDrawInfo;
 typedef struct HIThemeSplitterDrawInfo HIThemeSplitterDrawInfo;
+typedef struct HIThemeSegmentDrawInfo HIThemeSegmentDrawInfo;
 
 typedef UInt32 HIThemeOrientation;
 
@@ -459,6 +460,54 @@ extern OSStatus HIThemeSetFill(ThemeBrush inBrush, void *inInfo, CGContextRef in
 extern OSStatus HIThemeSetStroke(ThemeBrush inBrush, void *inInfo, CGContextRef inContext, HIThemeOrientation inOrientation) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 extern OSStatus HIThemeSetTextFill(ThemeTextColor inColor, void *inInfo, CGContextRef inContext, HIThemeOrientation inOrientation) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+typedef UInt32 HIThemeSegmentPosition;
+
+enum {
+    kHIThemeSegmentPositionFirst = 0,
+    kHIThemeSegmentPositionMiddle = 1,
+    kHIThemeSegmentPositionLast = 2,
+    kHIThemeSegmentPositionOnly = 3,
+};
+
+typedef UInt32 HIThemeSegmentKind;
+
+enum {
+    kHIThemeSegmentKindNormal = 0,
+};
+
+typedef UInt32 HIThemeSegmentSize;
+
+enum {
+    kHIThemeSegmentSizeNormal = 0,
+    kHIThemeSegmentSizeSmall = 1,
+    kHIThemeSegmentSizeMini = 3,
+};
+
+typedef UInt32 HIThemeSegmentAdornment;
+
+enum {
+    kHIThemeSegmentAdornmentNone = 0,
+    kHIThemeSegmentAdornmentFocus = 1 << 2,
+    kHIThemeSegmentAdornmentLeadingSeparator = 1 << 3,
+    kHIThemeSegmentAdornmentTrailingSeparator = 1 << 4,
+};
+
+struct HIThemeSegmentDrawInfo {
+    UInt32 version;
+    ThemeDrawState state;
+    ThemeButtonValue value;
+    UInt8 size;
+    HIThemeSegmentKind kind;
+    HIThemeSegmentPosition position;
+    HIThemeSegmentAdornment adornment;
+};
+
+typedef HIThemeSegmentDrawInfo *HIThemeSegmentDrawInfoPtr;
+
+extern OSStatus HIThemeDrawSegment(const HIRect *inBounds, const HIThemeSegmentDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus HIThemeBrushCreateCGColor(ThemeBrush inBrush, CGColorRef *outColor) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 #pragma options align=reset
 

@@ -101,7 +101,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AudioToolbox.framework | yes | 259 | 195 | 75% |
 | AudioUnit.framework | yes | 35 | 30 | 85% |
 | Automator.framework | no | 83 | 0 | 0% |
-| Carbon.framework | yes | 3516 | 2467 | 70% |
+| Carbon.framework | yes | 3516 | 2606 | 74% |
 | Cocoa.framework | yes | 2 | 0 | 0% |
 | CoreAudio.framework | yes | 54 | 40 | 74% |
 | CoreAudioKit.framework | no | 1 | 0 | 0% |
@@ -141,7 +141,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QTKit.framework | yes | 355 | 169 | 47% |
 | Quartz.framework | no | 353 | 0 | 0% |
 | QuartzCore.framework | yes | 531 | 243 | 45% |
-| QuickTime.framework | yes | 4457 | 2342 | 52% |
+| QuickTime.framework | yes | 4457 | 2367 | 53% |
 | ScreenSaver.framework | no | 31 | 0 | 0% |
 | Scripting.framework | no | 2 | 0 | 0% |
 | Security.framework | yes | 1073 | 856 | 79% |
@@ -185,5 +185,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 30311 | 54% |
+| **All** | | 55919 | 30475 | 54% |
 <!-- parity table end -->

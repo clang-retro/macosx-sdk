@@ -46,6 +46,9 @@ typedef struct DataBrowserListViewHeaderDesc DataBrowserListViewHeaderDesc;
 typedef struct DataBrowserListViewColumnDesc DataBrowserListViewColumnDesc;
 typedef struct DataBrowserCallbacks DataBrowserCallbacks;
 typedef struct DataBrowserCustomCallbacks DataBrowserCustomCallbacks;
+typedef struct DataBrowserAccessibilityItemInfoV0 DataBrowserAccessibilityItemInfoV0;
+typedef struct DataBrowserAccessibilityItemInfoV1 DataBrowserAccessibilityItemInfoV1;
+typedef struct DataBrowserAccessibilityItemInfo DataBrowserAccessibilityItemInfo;
 
 typedef OSType DataBrowserViewStyle;
 
@@ -695,6 +698,34 @@ extern OSStatus SetDataBrowserItemDataItemID(DataBrowserItemDataRef itemData, Da
 extern OSStatus GetDataBrowserItemDataItemID(DataBrowserItemDataRef itemData, DataBrowserItemID *theData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSStatus GetDataBrowserItemDataProperty(DataBrowserItemDataRef itemData, DataBrowserPropertyID *theData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+struct DataBrowserAccessibilityItemInfoV0 {
+    DataBrowserItemID container;
+    DataBrowserPropertyID columnProperty;
+    DataBrowserItemID item;
+    DataBrowserPropertyID itemProperty;
+};
+
+struct DataBrowserAccessibilityItemInfoV1 {
+    DataBrowserItemID container;
+    DataBrowserPropertyID columnProperty;
+    DataBrowserItemID item;
+    DataBrowserPropertyID itemProperty;
+    DataBrowserTableViewRowIndex rowIndex;
+    DataBrowserTableViewColumnIndex columnIndex;
+};
+
+struct DataBrowserAccessibilityItemInfo {
+    UInt32 version;
+    union {
+        DataBrowserAccessibilityItemInfoV0 v0;
+        DataBrowserAccessibilityItemInfoV1 v1;
+    } u;
+};
+
+extern AXUIElementRef AXUIElementCreateWithDataBrowserAndItemInfo(ControlRef inDataBrowser, const DataBrowserAccessibilityItemInfo *inInfo) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus AXUIElementGetDataBrowserItemInfo(AXUIElementRef inElement, ControlRef inDataBrowser, UInt32 inDesiredInfoVersion, DataBrowserAccessibilityItemInfo *outInfo) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 #pragma options align=reset
 

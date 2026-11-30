@@ -36,3 +36,11 @@
 - variable: const CFStringRef kHIObjectCustomDataSuperClassIDKey
 - variable: const CFStringRef kHIObjectCustomDataCDEFProcIDKey
 - variable: const CFStringRef kHIObjectCustomDataClassIDKey
+# The accessibility objects of HIObjects.
+- proto: AXUIElementRef AXUIElementCreateWithHIObjectAndIdentifier(HIObjectRef inHIObject, UInt64 inIdentifier)
+- proto: HIObjectRef AXUIElementGetHIObject(AXUIElementRef inUIElement)
+- proto: void AXUIElementGetIdentifier(AXUIElementRef inUIElement, UInt64 *outIdentifier)
+- proto: void AXNotificationHIObjectNotify(CFStringRef inNotification, HIObjectRef inHIObject, UInt64 inIdentifier)
+- proto: CFStringRef HICopyAccessibilityRoleDescription(CFStringRef inRole, CFStringRef inSubrole)
+- proto: CFStringRef HICopyAccessibilityActionDescription(CFStringRef inAction)
+- proto: OSStatus HIObjectOverrideAccessibilityContainment(HIObjectRef inHIObject, AXUIElementRef inDesiredParent, AXUIElementRef inDesiredWindow, AXUIElementRef inDesiredTopLevelUIElement)

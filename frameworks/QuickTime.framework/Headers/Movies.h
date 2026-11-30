@@ -1274,6 +1274,34 @@ extern OSStatus QTPixelBufferContextCreate(CFAllocatorRef allocator, CFDictionar
 
 extern OSStatus QTOpenGLTextureContextCreate(CFAllocatorRef allocator, CGLContextObj cglContext, CGLPixelFormatObj cglPixelFormat, CFDictionaryRef attributes, QTVisualContextRef *newTextureContext) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+typedef ComponentInstance MediaHandler;
+
+extern ComponentResult Media3DGetNamedObjectList(MediaHandler mh, QTAtomContainer *objectList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DGetRendererList(MediaHandler mh, QTAtomContainer *rendererList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DGetCurrentGroup(MediaHandler mh, void *group) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DTranslateNamedObjectTo(MediaHandler mh, char *objectName, Fixed x, Fixed y, Fixed z) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DScaleNamedObjectTo(MediaHandler mh, char *objectName, Fixed xScale, Fixed yScale, Fixed zScale) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DRotateNamedObjectTo(MediaHandler mh, char *objectName, Fixed xDegrees, Fixed yDegrees, Fixed zDegrees) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DSetCameraData(MediaHandler mh, void *cameraData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DGetCameraData(MediaHandler mh, void *cameraData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DSetCameraAngleAspect(MediaHandler mh, QTFloatSingle fov, QTFloatSingle aspectRatioXToY) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DGetCameraAngleAspect(MediaHandler mh, QTFloatSingle *fov, QTFloatSingle *aspectRatioXToY) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DSetCameraRange(MediaHandler mh, void *tQ3CameraRange) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DGetCameraRange(MediaHandler mh, void *tQ3CameraRange) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult Media3DGetViewObject(MediaHandler mh, void *tq3viewObject) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 extern OSErr EnterMovies(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern void ExitMovies(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
@@ -1425,8 +1453,6 @@ enum {
 };
 
 typedef MovieRgnCoverProcPtr MovieRgnCoverProc;
-
-typedef ComponentInstance MediaHandler;
 
 typedef Component MediaHandlerComponent;
 

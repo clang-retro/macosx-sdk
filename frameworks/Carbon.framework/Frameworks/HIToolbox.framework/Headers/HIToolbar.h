@@ -20,6 +20,11 @@
 #endif
 #include <HIToolbox/HIObject.h>
 #include <HIToolbox/Menus.h>
+#if !defined(__has_include) || __has_include(<QD/QD.h>)
+#include <QD/QD.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -152,6 +157,10 @@ extern Boolean HIToolbarItemIsEnabled(HIToolbarItemRef inItem) AVAILABLE_MAC_OS_
 extern OSStatus HIToolbarItemSetEnabled(HIToolbarItemRef inItem, Boolean inEnabled) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 extern OSStatus HIToolbarItemConfigDataChanged(HIToolbarItemRef inItem) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus HIToolbarItemChangeAttributesInWindow(HIToolbarItemRef inItem, WindowRef inWindow, OptionBits inAttrsToSet, OptionBits inAttrsToClear) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus HIToolbarItemGetAttributesInWindow(HIToolbarItemRef inItem, WindowRef inWindow, OptionBits *outOverriddenAttributes, OptionBits *outCombinedAttributes) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 #pragma options align=reset
 

@@ -382,3 +382,17 @@
 - proto: "ComponentResult QTMIDIGetMIDIPorts(QTMIDIComponent ci, QTMIDIPortListHandle *inputPorts, QTMIDIPortListHandle *outputPorts)"
 - proto: "ComponentResult QTMIDIUseSendPort(QTMIDIComponent ci, long portIndex, long inUse)"
 - proto: "ComponentResult QTMIDISendMIDI(QTMIDIComponent ci, long portIndex, MusicMIDIPacket *mp)"
+# The calls of instrument components.
+- proto: "ComponentResult InstrumentInitialize(ComponentInstance ci, long initFormat, void *initParams)"
+- proto: "ComponentResult InstrumentGetInst(ComponentInstance ci, long instID, AtomicInstrument *atomicInst, long flags)"
+- proto: "ComponentResult InstrumentGetInfo(ComponentInstance ci, long getInstrumentInfoFlags, InstrumentInfoListHandle *instInfo)"
+- proto: "ComponentResult InstrumentOpenComponentResFile(ComponentInstance ci, short *resFile)"
+- proto: "ComponentResult InstrumentCloseComponentResFile(ComponentInstance ci, short resFile)"
+- proto: "ComponentResult InstrumentGetComponentRefCon(ComponentInstance ci, void **refCon)"
+- proto: "ComponentResult InstrumentSetComponentRefCon(ComponentInstance ci, void *refCon)"
+- proto: "ComponentResult InstrumentGetSynthesizerType(ComponentInstance ci, OSType *synthesizerType)"
+# The music component calls of the first QuickTime music interface.
+- proto: "ComponentResult MusicGetInstrumentKnobDescriptionObsolete(MusicComponent mc, long knobIndex, void *mkd)"
+- proto: "ComponentResult MusicGetDrumKnobDescriptionObsolete(MusicComponent mc, long knobIndex, void *mkd)"
+- proto: "ComponentResult MusicGetKnobDescriptionObsolete(MusicComponent mc, long knobIndex, void *mkd)"
+- proto: "ComponentResult QTMIDIUseReceivePort(QTMIDIComponent ci, long portIndex, MusicMIDIReadHookUPP readHook, long refCon)"

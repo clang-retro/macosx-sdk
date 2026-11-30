@@ -75,3 +75,5 @@
 - proto: Boolean HIToolbarItemIsEnabled(HIToolbarItemRef inItem)
 - proto: OSStatus HIToolbarItemSetEnabled(HIToolbarItemRef inItem, Boolean inEnabled)
 - proto: OSStatus HIToolbarItemConfigDataChanged(HIToolbarItemRef inItem)
+- proto: OSStatus HIToolbarItemChangeAttributesInWindow(HIToolbarItemRef inItem, WindowRef inWindow, OptionBits inAttrsToSet, OptionBits inAttrsToClear)
+- proto: OSStatus HIToolbarItemGetAttributesInWindow(HIToolbarItemRef inItem, WindowRef inWindow, OptionBits *outOverriddenAttributes, OptionBits *outCombinedAttributes)

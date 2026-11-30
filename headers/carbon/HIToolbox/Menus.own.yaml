@@ -220,3 +220,4 @@
 - proto: OSStatus CreateStandardFontMenu(MenuRef menu, MenuItemIndex afterItem, MenuID firstHierMenuID, OptionBits options, ItemCount *outHierMenuCount)
 - proto: OSStatus UpdateStandardFontMenu(MenuRef menu, ItemCount *outHierMenuCount)
 - proto: OSStatus GetFontFamilyFromMenuSelection(MenuRef menu, MenuItemIndex item, FMFontFamily *outFontFamily, FMFontStyle *outStyle)
+- proto: OSStatus CopyServicesMenuCommandKeys(CFArrayRef *outCommandKeyArray)
