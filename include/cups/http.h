@@ -379,6 +379,119 @@ extern void		httpSeparateApple(const char *uri,
  * C++ magic...
  */
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the address,
+ * URI and accessor functions that the http.h of CUPS 1.3 (Mac OS X 10.5)
+ * adds were added. The accessor macros of CUPS 1.1 are functions there.
+ */
+#  include <AvailabilityMacros.h>
+#  if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#    include <sys/un.h>
+
+/* A socket address of IPv4, IPv6 or a local domain socket. */
+typedef union _http_addr_u
+{
+  struct sockaddr	addr;		/* Base structure for family value */
+  struct sockaddr_in	ipv4;		/* IPv4 address */
+  struct sockaddr_in6	ipv6;		/* IPv6 address */
+  struct sockaddr_un	un;		/* Domain socket file */
+  char			pad[256];	/* Padding to ensure binary compatibility */
+} http_addr_t;
+
+/* A list of socket addresses. */
+typedef struct http_addrlist_s
+{
+  struct http_addrlist_s *next;		/* Pointer to next address in list */
+  http_addr_t		addr;		/* Address */
+} http_addrlist_t;
+
+/* The status of URI separation and assembly. */
+typedef enum http_uri_status_e
+{
+  HTTP_URI_OVERFLOW = -8,
+  HTTP_URI_BAD_ARGUMENTS = -7,
+  HTTP_URI_BAD_RESOURCE = -6,
+  HTTP_URI_BAD_PORT = -5,
+  HTTP_URI_BAD_HOSTNAME = -4,
+  HTTP_URI_BAD_USERNAME = -3,
+  HTTP_URI_BAD_SCHEME = -2,
+  HTTP_URI_BAD_URI = -1,
+  HTTP_URI_OK = 0,
+  HTTP_URI_MISSING_SCHEME,
+  HTTP_URI_UNKNOWN_SCHEME,
+  HTTP_URI_MISSING_RESOURCE
+} http_uri_status_t;
+
+/* The parts of a URI to encode or decode. */
+typedef enum http_uri_coding_e
+{
+  HTTP_URI_CODING_NONE = 0,
+  HTTP_URI_CODING_USERNAME = 1,
+  HTTP_URI_CODING_HOSTNAME = 2,
+  HTTP_URI_CODING_RESOURCE = 4,
+  HTTP_URI_CODING_MOST = 7,
+  HTTP_URI_CODING_QUERY = 8,
+  HTTP_URI_CODING_ALL = 15
+} http_uri_coding_t;
+
+#    undef httpBlocking
+#    undef httpClearFields
+#    undef httpError
+#    undef httpGetField
+#    undef httpGetCookie
+
+extern int		httpAddrAny(const http_addr_t *addr);
+extern http_addrlist_t	*httpAddrConnect(http_addrlist_t *addrlist, int *sock);
+extern int		httpAddrEqual(const http_addr_t *addr1,
+			              const http_addr_t *addr2);
+extern void		httpAddrFreeList(http_addrlist_t *addrlist);
+extern http_addrlist_t	*httpAddrGetList(const char *hostname, int family,
+			                 const char *service);
+extern int		httpAddrLength(const http_addr_t *addr);
+extern int		httpAddrLocalhost(const http_addr_t *addr);
+extern char		*httpAddrLookup(const http_addr_t *addr, char *name,
+			                int namelen);
+extern char		*httpAddrString(const http_addr_t *addr, char *s, int slen);
+extern http_uri_status_t httpAssembleURI(http_uri_coding_t encoding, char *uri,
+			                 int urilen, const char *scheme,
+			                 const char *username, const char *host,
+			                 int port, const char *resource);
+extern http_uri_status_t httpAssembleURIf(http_uri_coding_t encoding, char *uri,
+			                  int urilen, const char *scheme,
+			                  const char *username, const char *host,
+			                  int port, const char *resourcef, ...)
+			    __attribute__((__format__(__printf__, 8, 9)));
+extern void		httpBlocking(http_t *http, int b);
+extern void		httpClearFields(http_t *http);
+extern int		httpError(http_t *http);
+extern int		httpFlushWrite(http_t *http);
+extern char		*httpGetAuthString(http_t *http);
+extern int		httpGetBlocking(http_t *http);
+extern const char	*httpGetCookie(http_t *http);
+extern const char	*httpGetDateString2(time_t t, char *s, int slen);
+extern int		httpGetFd(http_t *http);
+extern const char	*httpGetField(http_t *http, http_field_t field);
+extern char		*httpGetHostname(http_t *http, char *s, int slen);
+extern off_t		httpGetLength2(http_t *http);
+extern http_status_t	httpGetStatus(http_t *http);
+extern char		*httpGetSubField2(http_t *http, http_field_t field,
+			                  const char *name, char *value,
+			                  int valuelen);
+extern ssize_t		httpRead2(http_t *http, char *buffer, size_t length);
+extern http_uri_status_t httpSeparateURI(http_uri_coding_t decoding,
+			                 const char *uri, char *scheme,
+			                 int schemelen, char *username,
+			                 int usernamelen, char *host, int hostlen,
+			                 int *port, char *resource,
+			                 int resourcelen);
+extern void		httpSetAuthString(http_t *http, const char *scheme,
+			                  const char *data);
+extern void		httpSetExpect(http_t *http, http_status_t expect);
+extern void		httpSetLength(http_t *http, size_t length);
+extern ssize_t		httpWrite2(http_t *http, const char *buffer,
+			           size_t length);
+#  endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
+
 #  ifdef __cplusplus
 }
 #  endif /* __cplusplus */

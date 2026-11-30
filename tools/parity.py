@@ -41,10 +41,12 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 USR_LIB_HEADERS = {
     "libSystem": ["stdio.h"],
     "libobjc": ["objc/objc-runtime.h", "objc/objc-class.h", "objc/objc-load.h",
-                "objc/objc-exception.h", "objc/objc-sync.h", "objc/hashtable.h"],
+                "objc/objc-exception.h", "objc/objc-sync.h", "objc/hashtable.h",
+                "objc/objc-auto.h", "objc/Object.h", "objc/List.h", "objc/Protocol.h",
+                "objc/runtime.h", "objc/message.h"],
     "libz": ["zlib.h"],
     "libbz2": ["bzlib.h"],
-    "libiconv": ["iconv.h"],
+    "libiconv": ["iconv.h", "localcharset.h"],
     "libcharset": ["libcharset.h"],
     "libxml2": ["libxml2/libxml/*"],
     "libxslt": ["libxslt/*"],
@@ -52,24 +54,27 @@ USR_LIB_HEADERS = {
     "libcrypto": ["openssl/*"],
     "libssl": ["openssl/*"],
     "libcurl": ["curl/*"],
-    "libncurses": ["ncurses.h", "term.h"],
+    "libncurses": ["ncurses.h", "term.h", "termcap.h"],
     "libform": ["form.h"],
     "libmenu": ["menu.h"],
     "libpanel": ["panel.h"],
     "libedit": ["histedit.h", "readline/readline.h", "readline/history.h"],
-    "libpam": ["pam/pam_appl.h", "pam/pam_modules.h", "pam/pam_misc.h", "pam/pam_client.h"],
+    "libpam": ["pam/pam_appl.h", "pam/pam_modules.h", "pam/pam_misc.h", "pam/pam_client.h",
+               "pam/pam_mod_misc.h"],
     "libpcap": ["pcap.h"],
     "libsqlite3": ["sqlite3.h"],
-    "libsasl2": ["sasl/sasl.h"],
+    "libsasl2": ["sasl/sasl.h", "sasl/saslplug.h", "sasl/saslutil.h", "sasl/prop.h"],
     "libtidy": ["tidy/tidy.h", "tidy/buffio.h"],
     "libiodbc": ["sql.h", "sqlext.h", "iodbcext.h"],
     "libiodbcinst": ["iodbcinst.h"],
     "libcups": ["cups/cups.h", "cups/ppd.h", "cups/http.h", "cups/ipp.h",
-                "cups/language.h", "cups/md5.h"],
-    "libcupsimage": ["cups/raster.h"],
+                "cups/language.h", "cups/md5.h", "cups/array.h", "cups/file.h",
+                "cups/dir.h", "cups/adminutil.h", "cups/backend.h", "cups/sidechannel.h",
+                "cups/transcode.h", "cups/notify.h"],
+    "libcupsimage": ["cups/raster.h", "cups/image.h"],
     "libbsm": ["bsm/libbsm.h"],
     "libpcap": ["pcap.h", "pcap-namedb.h"],
-    "libresolv": ["resolv.h", "arpa/nameser.h"],
+    "libresolv": ["resolv.h", "arpa/nameser.h", "dns.h", "dns_util.h"],
     "libipsec": ["netinet6/ipsec.h"],
     # Tcl 8.3. Its public interface is a part of the Tcl 8.4 interface
     # of Tcl.framework, thus the framework headers measure it.
@@ -98,6 +103,10 @@ LIB_FLAGS = {
     # _LONGLONG_TYPE for the 32-bit GElf types, as their projects build.
     "libffi": ["-DMACOSX"],
     "libdtrace": ["-D_LONGLONG_TYPE"],
+    # The wide character functions of ncurses are for X/Open programs.
+    "libncurses": ["-D_XOPEN_SOURCE_EXTENDED"],
+    # Mac OS X builds libpcap with IPv6 support.
+    "libpcap": ["-DINET6"],
 }
 # The APR and Subversion headers include the APR headers as <apr.h>.
 # FW/../../.. is the top of the sysroot.
@@ -142,6 +151,7 @@ UMBRELLAS = {
     "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h"],
     "GLUT": ["glut.h", "tube.h", "glsmap.h"],
     "AGL": ["agl.h", "aglRenderers.h"],
+    "AudioUnit": ["AudioUnit.h", "AudioUnitCarbonView.h"],
     "Kerberos": ["Kerberos.h", "CredentialsCache2.h", "gssapi.h", "gssapi_krb5.h", "krb.h",
                  "KClient.h"],
     "Python": ["Python.h"],
@@ -1627,6 +1637,403 @@ PRIVATE = [
      "classes that hold the parts of the public views and panels (the lock button, "
      "the password assistant, the certificate data and the token plug-in support); "
      "the public classes are the eight classes of the headers"),
+    # The libraries and small frameworks of round 4.
+    (("libSystem",), "c",
+     r"^(xdr__lu_\w+|lu_\w+|LI_\w+|lookupd_(make_)?query|libinfoDSmig_\w+|DSlibinfoMIG\w+|"
+     r"memberdDSmig_\w+|kvbuf_\w+|kvarray_free|gethostbynameerrno|gai_files|rpcdata|NETGROUP|"
+     r"(gethostbyaddr|gethostbyname|getipnodebyaddr|getipnodebyname|getaddrinfo|getnameinfo)"
+     r"_async_\w+|(get|put)_(long|short|rdata|uint16|uint32)|put_string|res_getshort|"
+     r"inet_ntop[46]|getgrouplist_2|parseUser|putpwpasswd|bootp_getby(ether|ip)|"
+     r"ni_(host_domain|parse_url|property_merge|proplist_merge))$",
+     "internal functions of Libinfo: the lookupd and DirectoryService clients, the "
+     "asynchronous lookups of the private netdb_async.h and the resolver helpers"),
+    (("libSystem",), "c",
+     r"^(xdr_(keydat|valdat|x_passwd|yppasswd)|ypresp_(allfn|data)|set_rpc_maxgrouplist|"
+     r"svc_maxfd|clnttcp_create_timeout|bindresvport(_sa)?|get_myaddress|getrpcport|"
+     r"pmap_wakeup|multi_call|(set|get|end)netgrent|rcmd_af|rcmdsh|iruserok_sa|h_errlist|"
+     r"h_nerr|getdiskbyname|getfsbyname|offtime|timeoff|rinttoll|s_wrde_err|popen_oe|"
+     r"ConvertHeaderBytes|mkcomplex|uuid_(pack|unpack))$",
+     "BSD, RPC and NIS functions that the Darwin headers of the release (Libc and "
+     "Libinfo) do not declare"),
+    (("libSystem",), "c",
+     r"^((?!mach_msg_trap$|task_self_trap$)\w+_trap|host_self|mach_init_\w+|mig_init|mig_fork_child|fork_mach_init|mach_host_self_|"
+     r"task_self_|thread_recycle_port|reply_port_lock|mach_reply_port|bootstrap_ports|"
+     r"clock_port|clock_sem|exc_server(_routine)?|internal_catch_exc_subsystem|"
+     r"exception_raise(_state|_state_identity)?|mach_notify_\w+|mk_timer_\w+|"
+     r"mach_error_full_diag|error_system_count|syscall_thread_switch|thread_stack_pcs|"
+     r"processor_facilities_used|swap_(hppa|i860|m68k|m88110|m88k|sparc)_\w+|"
+     r"msg_(send|receive|rpc)|kqueue_(from_)?portset_np|macx_\w+|ktrace|init_process|"
+     r"cthread_\w+|ur_cthread_self|mutex_(try|wait)_lock|spin_(lock|unlock)|"
+     r"MKGetTimeBaseInfo|OSSystemInfo|CHUDCall|diagCall|perfmon_control|ppcNull(inst)?|"
+     r"bb_(disable_bluebox|enable_bluebox|settaskenv)|vmm_\w+|gL1CacheEnabled|pmsCPUCntrl|"
+     r"csops|reboot2|setprivexec|semconfig|modwatch|waitevent|watchevent|kvm_uread|"
+     r"moncount|sigcatch|f_prealloc|(l|f)?statv|dummy_dyld_symbol|start_wqthread|"
+     r"thread_start|pthread_workqueue_\w+|pthread_key_init_np|"
+     r"posix_spawn_(create|destroy|grow)portactions_np)$",
+     "internal Mach, kernel and threading interfaces of libSystem: the system call "
+     "traps, the MIG stubs of the exception and notification servers, the old "
+     "cthreads and the thread work queues"),
+    (("libSystem",), "c",
+     r"^(malloc_(check_\w+|debug|debug_flags|error|freezedry|jumpstart|logger|num_zones|"
+     r"singlethreaded|zones)|set_malloc_singlethreaded|create_scalable_zone|"
+     r"scalable_zone_\w+|szone_\w+|stack_logging_\w+|vfree)$",
+     "the debug globals of malloc and the internal scalable zone (malloc.c, "
+     "scalable_malloc.c, stack_logging.h)"),
+    (("libSystem",), "c",
+     r"^NX(AddRegion|ChangeBuffer|Close|CloseMemory|CreateChildZone|DefaultRead|"
+     r"DefaultWrite|Fill|Flush|GetMemoryBuffer|GetStreamOnSection\w*|Is[A-Z][A-Za-z]+|"
+     r"MallocCheck|MapFile|MergeZone|OpenFile|OpenMemory|OpenPort|OpenSmallMemory|Printf|"
+     r"ProtectZone|RegisterPrintfProc|RemoveRegion|SaveToFile|Scanf|Seek|StreamCreate|"
+     r"StreamCreateFromZone|StreamDestroy|Tell|ToAscii|ToLower|ToUpper|Ungetc|VPrintf|"
+     r"VScanf|ZonePtrInfo)$",
+     "the NeXTSTEP streams and character class functions (streams.h, NXCType.h), "
+     "which the SDK does not have"),
+    (("libSystem",), "c",
+     r"^((Sin|Cos|Cot|Tan|Tanh|Trig|asin|atan)(Coeff16Entry|CoeffEntry|Coeff|TblEntry|Tbl|"
+     r"tblEntry)|atanCore(Inv)?)$",
+     "internal coefficient tables of the math library"),
+    (("libSystem",), "c",
+     r"^(CC_(MD4|MD5|SHA1)_Transform|CC_CAST_\w+|CC_DES_\w+|CC_RC4(_set_key)?|aes_\w+|"
+     r"cast_cc_\w+|ccBlockCipherCallouts|ccRC4Callouts|commonCryptoVersion(Number|String)|"
+     r"osDes3?(Decrypt|Encrypt|Setkey)|gen_tabs|i224|t_(fl|fn|il|im|in|rc))$",
+     "internal functions and tables of CommonCrypto (the block functions of the "
+     "digests, the cipher cores and the AES tables)"),
+    (("libSystem",), "c",
+     r"^(ATP(getreq|getrsp|sndreq|sndrsp)|ATgetmsg|ATputmsg|ATsocket)$",
+     "the AppleTalk transport calls of libSystem; programs use AppleTalk.framework"),
+    (("libSystem",), "c",
+     r"^(DNSService\w+_rpc|DNSServiceDiscovery(LookupServer|Reply_server(_routine)?)|"
+     r"internal_DNSService\w+|VersionString_SCCS_libdnssd)$",
+     "the MIG stubs of the DNSServiceDiscovery and dns_sd clients"),
+    (("libSystem",), "c", r"^(UNC[A-Z]\w+|kUNC\w+Key)$",
+     "the old user notification interface of the kernel (UNCUserNotification.h); "
+     "programs use CFUserNotification"),
+    (("libSystem",), "c",
+     r"^(acl_(delete_fd_np|delete_file_np|delete_link_np|set_link_np|valid_link)|"
+     r"asl_(msg_cmp|msg_from_string|msg_string|msg_to_string|parse_time|"
+     r"syslog_faciliy_name_to_num|syslog_faciliy_num_to_name|add_output|remove_output|"
+     r"format_message|list_from_string|list_to_string)|copyfile_(init|free)|"
+     r"notify_(check_addr|get_access|get_event|get_owner|get_val|monitor_file|peek|"
+     r"register_plain|release_name|set_access|set_owner|set_val)|"
+     r"mbr_(check_membership_by_id|group_name_to_uuid|reset_cache|string_to_uuid|"
+     r"user_name_to_uuid|uuid_to_string|uuid_to_sid_type))$",
+     "private functions of the ACL, ASL, copyfile, notify and membership interfaces "
+     "(asl_private.h, notify_private.h, membershipPriv.h) and ACL functions that "
+     "sys/acl.h does not declare"),
+    (("libSystem",), "c",
+     r"^(launchd_\w+|launch_data_(array_pop_first|pack|unpack)|"
+     r"bootstrap_(look_up2|look_up_per_user|register2|set_policy)|vproc_\w+|"
+     r"create_and_switch_to_per_session_launchd|load_launchd_jobs_at_loginwindow_prompt|"
+     r"mpm_(uncork_fork|wait)|re_init(_c)?|NSFindSectionAndOffsetInObjectFileImage|"
+     r"getsectbynamefromheaderwithswap|dyld_register_image_state_change_handler|"
+     r"libmacho_version)$",
+     "private functions of launchd (launch_priv.h, bootstrap_priv.h, vproc_priv.h) "
+     "and of dyld (dyld_priv.h)"),
+    (("libobjc",), "c",
+     r"^(NX(Compare|Count|Create|Free|Reset)MapTable\w*|NXMap(Get|Insert|Member|Remove)|"
+     r"NX(Init|Next)MapState|NX(Object|PtrValue|StrValue)MapPrototype)$",
+     "the map tables of objc4 (maptable.h), which the build installs in "
+     "/usr/local/include, not in the SDK"),
+    (("libobjc",), "c",
+     r"^(do_not_remove_this_dummy_function|instrumentObjcMessageSends|"
+     r"objc_assign_\w+_(generic|CF)|objc_collect_(init|generation)|objc_getOrigClass|"
+     r"objc_isAuto|objc_copyStruct|objc_(get|set)Property|"
+     r"object_(get|set)Property_by(copy|ref)|objc_msgSend\w*_fixup_rtp)$",
+     "internal functions of the Objective-C runtime: the write barrier and "
+     "collector variants of the garbage collector, the property accessors that "
+     "the compiler calls and the messengers of the runtime pages"),
+    (("libedit",), "c",
+     r"^((c|ce|ch|cv|ed|em|vi|key|map|parse|prompt|re|search|sig|term|tty|hist|fn|"
+     r"libedit)_\w+|read_(finish|init|prepare)|(c|ce|cv|key|parse|term|help|func)__\w+|"
+     r"el_(editmode|match|read_getfn|read_setfn)|"
+     r"vis|svis|strvis|strvisx|strsvis|strsvisx|unvis|strunvis|strunvisx)$",
+     "internal functions of libedit (the editor commands, the terminal, key map and "
+     "tty layers and its own copies of the vis functions); the 10.5 library exports "
+     "all of its functions"),
+    (("libedit",), "c",
+     r"^(history_(expansion_char|inhibit_expansion_function|no_expand_chars|subst_char)|"
+     r"rl_(catch_signals|done|event_hook|linefunc|startup1_hook))$",
+     "variables of the readline emulation that readline.h of libedit does not declare"),
+    (("libncurses",), "c", r"^SP$",
+     "the current screen of ncurses, which only the private curses.priv.h declares"),
+    (("libresolv",), "c",
+     r"^(res_9_(dst_\w+|freeupdrec|get_nsaddr|key_file_fmt_str|mkupdrec|nmkupdate|"
+     r"nsend_2|nupdate|ourserver_p)|res_(build|build_finish|build_sortlist|build_start|"
+     r"client_open|client_close|next_word|nquery_2|nquerydomain_2|nsearch_2|state_new|"
+     r"vinit_from_file|delete_interrupt_token|init_interrupt_token|interrupt_request|"
+     r"interrupt_requests_disable|interrupt_requests_enable)|"
+     r"dns_(all_server_addrs|async_\w+|build_reply|clients_for_name|search_list_count|"
+     r"server_list_address|server_list_count|lookup_soa_min|res_once|res_send))$",
+     "internal functions of libresolv: the DNSSEC key code (dst.h), dynamic update, "
+     "the client and interrupt functions of res_private.h and the asynchronous and "
+     "server list functions of dns_private.h"),
+    (("libcupsimage",), "c", r"^(Image[A-Z]\w+|sgi(Close|GetRow|Open|OpenFile|PutRow))$",
+     "the image library of the CUPS 1.1 filters and the SGI image functions; their "
+     "header (filter/image.h) needs the config.h of the CUPS build and is not in the "
+     "SDK. CUPS 1.2 renamed the public functions (cupsImage..., cups/image.h)"),
+    (("libcups",), "c", r"^cups_strcpy$",
+     "an internal string function of CUPS (string.h of the CUPS sources)"),
+    (("IOKit",), "c",
+     r"^((?!IOAccelFindAccelerator$)IOAccel\w+|IOHID(Event|EventQueue|EventSystem|EventSystemClient|Session|Service|"
+     r"Notification)\w*|IOHIDElementGetDuplicateIndex|IOFBCreateModeInfoDictionary|"
+     r"IODisplayForFramebuffer|IOFBGetInterruptSemaphore|IOFramebufferServerStart|"
+     r"IOLoadPEFsFromURL|IODispatchCalloutFromCFMessage|IOMakeMatching|IOServiceGetState|"
+     r"iokit_user_client_trap|io_connect_(async_method|method|map_memory_into_task|"
+     r"unmap_memory_from_task)|ioCallout|gIOCFPlugInInterfaceID|IOCFURLWriteDataAndPropertiesToResource|"
+     r"IOCatlogueGetGenCount|IOCloseConnection|IOOpenConnection|IORegisterClient|"
+     r"IOSetNotificationPort|IOInitContainerClasses|IORegistryCreateEnumerator|"
+     r"IORegistryEnumeratorNextConforming|IORegistryEnumeratorReset|"
+     r"IOPM(ActivatePMPreference|ActivateSystemPowerSettings|CancelAllRepeatingPowerEvents|"
+     r"ClaimADBDevice|CopyActivePMPreferences|CopyActivePowerProfiles|CopyCustomPMPreferences|"
+     r"CopyPMPreferences|CopyPowerProfiles|CopyRepeatingPowerEvents|CopySystemPowerSettings|"
+     r"CopyUPSShutdownLevels|CopyUnabridgedActivePMPreferences|FeatureIsAvailable|"
+     r"FindADBController|PrefsNotificationCreateRunLoopSource|ReadADBDevice|ReleaseADBDevice|"
+     r"ScheduleRepeatingPowerEvent|SetActivePowerProfiles|SetCustomPMPreferences|"
+     r"SetPMPreferences|SetSystemPowerSetting|SetUPSShutdownLevels|SleepSystemWithOptions|"
+     r"SystemPowerEventOccurred|WriteADBDevice)|"
+     r"IOPS(CopyInternalBatteriesArray|CopyUPSArray|GetActiveBattery|GetActiveUPS|"
+     r"GetProvidingPowerSourceType|PowerSourceSupported)|"
+     r"copyKextUUID|copyMachoUUIDFromMemory|uuid_callback|createCFStringForPlist|printPList|"
+     r"showPList|rem3_remangle_name|fill_backward_load_order|log_level)$",
+     "private functions of IOKitUser: the accelerator surfaces (IOAccelSurfaceControl.h), "
+     "the private HID event system, the graphics, power management and power source "
+     "functions of IOGraphicsLibPrivate.h, IOPMLibPrivate.h, IOPMUPSPrivate.h and "
+     "IOPowerSourcesPrivate.h, IOKitLibPrivate.h, the MIG stubs of iokitmig.defs of "
+     "10.5, the old connection functions of 10.0 and the kext tool helpers"),
+    (("IOKit",), "c", r"^IOCreateDisplayInfoDictionary$",
+     "the old name of IODisplayCreateInfoDictionary; IOGraphicsLib.h gives it as a macro"),
+    (("IOBluetooth",), "c",
+     r"^(IOBluetooth(AllowRoleSwitchForDevice|AudioDeviceIsRunning|ClearCachedValues|"
+     r"ClearIncomingChannelRules|CoalesceSniffIntervals|ConfigureHIDDevice|"
+     r"ControllerCreateWithCallbackRefCon|ControllerDelete|ControllerGetUserRefCon|"
+     r"ControllerSetUserRefCon|DisallowRoleSwitchForDevice|"
+     r"GainAdministrationPrivileges|HCIControllerDisableL2CAPKernelDrivers|"
+     r"HardcopyCableReplacementConnectionWithTransport|IgnoreHIDDevice|InitForAsync|"
+     r"IsBluetoothSecured|IsConfiguredDevice|IsConfiguredHIDDevice|L2CAPChannelCreate|"
+     r"ModifyPersistentSerialPort|ObjectServiceTerminated|OpenBluetoothHelpAtPath|"
+     r"PANDevices|RegisterForNotifications|RegisterForPairingNotifications|"
+     r"SecureBluetooth|SetPANConnectionState|SetPANSupportedConnections|"
+     r"SetRunInactivityTimer|SetSupervisionTimeout|ShouldRunInactivityTimer|"
+     r"TearDownPreferencesServer|UnCoalesceSniffIntervals|"
+     r"UnregisterForPairingNotifications|UnregisterHIDDevice|"
+     r"UpdateAllowedDeviceForL2CAPChannel|UpdateAllowedDeviceForRFCOMMChannel|"
+     r"UpdateSystemActivity)|IOBluetoothAdd(AllowedDeviceForL2CAPChannel|"
+     r"AllowedDeviceForRFCOMMChannel|AllowedDeviceToService|"
+     r"AllowedIncomingL2CAPChannel|AllowedIncomingRFCOMMChannel|"
+     r"DeniedDeviceForL2CAPChannel|DeniedDeviceForRFCOMMChannel|Headphones|Headset|"
+     r"PANDevice|PersistentSerialPort|PersistentSerialPortWithService|"
+     r"SecureIncomingRFCOMMChannel)|IOBluetoothDevice(ConnectionComplete|"
+     r"CreateWithService|DestroyRFCOMMChannel|GetConfigurableTypes|GetConfiguredTypes|"
+     r"Inquiry_SearchResultsCallback|OpenConnectionWithTimeout|"
+     r"RemoteNameRequestComplete|RequestAuthentication|SearchCreate|SearchDestroy|"
+     r"SearchGetSDPData|SearchStartInquiry|ServiceAdded)|"
+     r"IOBluetoothGet(AddressFromService|AllOpenL2CAPChannelsForPSM|"
+     r"AllOpenRFCOMMChannelsForID|AllowedIncomingL2CAPChannels|"
+     r"AllowedIncomingRFCOMMChannels|BluetoothHCIVersionString|"
+     r"BluetoothModemPortDictionary|BluetoothStackVersionString|CachedValues|"
+     r"ConfiguredDeviceAddresses|ConfiguredDevices|LocalServices|"
+     r"NumberOfPANVendedServices|ObjectIDFromIOService|PANConnectionState|"
+     r"PANSecurityModel)|IOBluetoothLocalDevice(CancelInquiry|GetConfigState|"
+     r"GetFeatureFlags|GetUSBProductID|GetUSBVendorID|HCIReset|"
+     r"InitializeForNewHostController|ReadExtendedInquiryResponse|ReadStoredLinkKey|"
+     r"RegisterDaemon|SetConfigState|SetDiscoverable|SetPowerState|StartInquiry|"
+     r"SupportsPowerOff|TearDownHostController|WriteAuthenticationEnable|"
+     r"WriteClassOfDevice|WriteConnectionAcceptTimeout|WriteEncryptionMode|"
+     r"WriteExtendedInquiryResponse|WriteName|WritePageScanMode|"
+     r"WritePageScanPeriodMode|WritePageTimeout|WriteScanEnable)|"
+     r"IOBluetoothRemoteDevice(ChangeConnectionPacketType|CloseConnection|"
+     r"CreateConnection|CreateConnectionWithOptions|GetLinkQuality|NameRequest|"
+     r"NameRequestWithTimeout|PINCodeRequestReply|QualityOfServiceSetup|"
+     r"ReadLinkPolicySettings|ReadRSSI|ReadRemoteSupportedFeatures|"
+     r"ReadRemoteVersionInformation|RequestAuthentication|RoleDiscovery|"
+     r"SetEncryptionMode|SwitchRole|WriteLinkPolicySettings)|"
+     r"IOBluetoothRemove(AllowedDeviceForL2CAPChannel|AllowedDeviceForRFCOMMChannel|"
+     r"AllowedDeviceFromService|AllowedIncomingL2CAPChannel|"
+     r"AllowedIncomingRFCOMMChannel|CachedValue|ConfiguredDevice|"
+     r"DeniedDeviceForL2CAPChannel|DeniedDeviceForRFCOMMChannel|Headphones|Headset|"
+     r"IgnoredHIDDevice|LinkKeyForDevice|PANDevice|PersistentSerialPort|"
+     r"RegistrationForNotifications)|IOBluetoothSCOAudioDevice(DisconnectedError|"
+     r"DoneWithSCOLink|MuteChanged|NeedsSCOLink|SCOLinkDestroyed|SCOLinkEstablished|"
+     r"SCOLinkInUseError|VolumeChanged)|OBEX(CreateVCalendar|"
+     r"FolderListingCreateFromFile|FolderListingGetObjectArray|"
+     r"FolderListingPrintDictionary|PatchXMLData|SetDebugLogVerbosity)|"
+     r"OBEXFileTransferServices(Abort|ChangeCurrentFolderBackward|"
+     r"ChangeCurrentFolderForward|ChangeCurrentFolderToRoot|ConnectToFTPService|"
+     r"ConnectToObjectPushService|CopyRemoteFile|CreateFolder|CreateWithSession|"
+     r"CurrentPath|Delete|Disconnect|GetDefaultVCard|GetUserRefCon|IsBusy|IsConnected|"
+     r"RemoveItem|RetrieveFolderListing|SendData|SendFile|SetAbortCallback|"
+     r"SetConnectCallback|SetCopyRemoteFileCompleteCallback|"
+     r"SetCopyRemoteFileProgressCallback|SetCreateFolderCallback|SetDisconnectCallback|"
+     r"SetFilePreparationCompleteCallback|SetPathChangeCallback|SetRemoveItemCallback|"
+     r"SetRetrieveFolderListingCallback|SetSendFileCompleteCallback|"
+     r"SetSendFileProgressCallback|SetUserRefCon)|"
+     r"k(Basic_Imaging_Image_Pull_Profile_UUID|"
+     r"Basic_Imaging_Image_Pull_Profile_UUID_Size|"
+     r"Basic_Imaging_Image_Push_Profile_UUID|"
+     r"Basic_Imaging_Image_Push_Profile_UUID_Size|File_Transfer_Profile_UUID|"
+     r"File_Transfer_Profile_UUID_Size))$",
+     "private functions of IOBluetooth that IOBluetoothUserLib.h and OBEXBluetooth.h "
+     "do not declare: the local and remote device commands of the Bluetooth "
+     "preferences and daemon, the channel rules, the serial port, headset and PAN "
+     "configuration, the SCO audio device and the C interface of "
+     "OBEXFileTransferServices"),
+    (("IOBluetooth",), "class",
+     r"^(IOBluetooth(AutomaticDeviceSetup|Controller|DeviceDiscovery|"
+     r"DeviceInfoGatherer|DeviceManager|DevicePairing|DeviceSearch|HandsFreeController|"
+     r"HandsFreeDevice|HandsFreeGateway|HardcopyCableReplacement|HeadsetDevice|"
+     r"LocalSDPServiceRecord|Notification|NotificationData|RFCOMMAudioController|"
+     r"RFCOMMConnection|SCOAudioDevice|SerialPort|SerialPortManager|TransferProgress)|"
+     r"OBEX(FileAction|FileGet|FilePut|FileTransferServicesCShim))$",
+     "private classes of IOBluetooth that are not in the IOBluetooth class "
+     "references of 10.4 and 10.5 (controllers, device managers, serial port, "
+     "hands-free and the OBEX file transfer helpers)"),
+    (("IOBluetoothUI",), "c",
+     r"^(IOBluetooth(AlertHCIControllerPublished|AlertHCIPowerStateOn|"
+     r"DecodeManufacturerName|IsOptionKeyDown|IsServiceUsableByUser|"
+     r"OpenBluetoothHelpAtPath)|IOBluetoothGet(DefaultNameOfL2CAPPSMString|"
+     r"DefaultNameOfServiceString|GenericTypeStringForDevice|"
+     r"GenericTypeStringForDeviceClasses|LocalizedUIStringForKey|"
+     r"MajorClassOfDeviceString|MajorClassOfDeviceStringClass|MinorClassOfDeviceString|"
+     r"MinorClassOfDeviceStringClass)|BluetoothPreferencesChanged|"
+     r"DeviceControllerHCIControllerNotificationHandler|"
+     r"DeviceControllerSearchResultsCallback|ObjectTableDataSource_ColumnSorter|"
+     r"gAppleObjectPushServiceClassUUID|sOBEXObjectPushSupportFormatsListNameMapping)$",
+     "private functions of IOBluetoothUI: string helpers, alerts and callbacks "
+     "that IOBluetoothUIUserLib.h does not declare"),
+    (("IOBluetoothUI",), "class",
+     r"^(IOBluetooth(DeviceImageVault|DeviceInquiryTableView|HardwareValidation|"
+     r"PasskeyWindowController|TransferProgressUI)|"
+     r"IOBluetoothConcrete(DeviceController|DeviceSelectorController|ObjectPush|"
+     r"PairingController|ServiceBrowserController)|"
+     r"OBEX(ObjectReceiveConcreteWindowController|ObjectReceiveWindowController)|"
+     r"ObjectTableDataSource|PlainFormatter|TerminateEnabledModalPanel)$",
+     "private classes of IOBluetoothUI (the concrete controllers behind the public "
+     "panel classes, and their views and helpers)"),
+    (("XgridFoundation",), "c",
+     r"^(Db(Blob|DateTime|Integer|RowId|RowIdType|String)|"
+     r"XGConnectionMIMEUtilities_(GetCipherFromString|GetStringFromCipher|MD5HMAC_Init|"
+     r"MD5HMAC_InputBytes|MD5HMAC_Output|MD5_CreateEncryptedBytes|MD5_Crypto_Init|"
+     r"MD5_Crypto_Release|MD5_Init|MD5_InputBytes|MD5_Output)|XGLoggerLevel(Alert|"
+     r"Critical|Debug|Emergency|Error|Info|Notice|Warning)|"
+     r"XgridFoundationVersion(Number|String)|XGConnectionMIMEUtilitiesGetRandomBytes|"
+     r"XGConnectionObserverKey|XGConnectionSelectorKey|"
+     r"agentItemAvailableReverseCPUPowerSort|createOrVerifyDirectoryPath|dbWeakRef|"
+     r"do_agent_exit|do_controller_exit|do_exit|dynamicStoreDidChange|gControllerItem|"
+     r"obfuscate|parsePredicate|recv_fd|stringIsFalse|stringToBool|"
+     r"taskItemIdentifierSort|xgaPowerManagerCallback|xgsPowerManagerCallback)$",
+     "internal functions and variables of XgridFoundation: the MIME and MD5 helpers "
+     "of the connection, the logger, the agent and controller code of the 10.5 "
+     "framework and the version symbols"),
+    (("XgridFoundation",), "class",
+     r"^(XG(Agent|CachedFile|Log|Logger|PrivateConnection|TarWrapper))$",
+     "classes that are not in the class list of the Xgrid Foundation reference"),
+    (("libpam",), "c", r"^pam_misc_copy_env$",
+     "pam_misc.h says that it no longer declares this function; programs use "
+     "pam_getenvlist"),
+    (("libsasl2",), "c", r"^sasl_config_(getstring|init)$",
+     "internal configuration functions of Cyrus SASL (config.c)"),
+    (("libpcap",), "c",
+     r"^(pcap_(alloc|realloc|free|close_common|lex_destroy|lineno|version|"
+     r"(get|set)_(debug|in|out|lineno)|get_(leng|text)|(pop|push)_buffer_state))$",
+     "internal functions of libpcap: the filter lexer that flex makes, the memory "
+     "and close helpers and the version string of pcap-int.h"),
+    (("libipsec",), "c", r"^ipsec_dump_policy_withports$",
+     "an internal function of libipsec that the racoon tools use; ipsec.h does not "
+     "declare it"),
+    (("libbz2",), "c",
+     r"^BZ2_(blockSort|bsInitWrite|bz__AssertH__fail|compressBlock|crc32Table|decompress|"
+     r"hbAssignCodes|hbCreateDecodeTables|hbMakeCodeLengths|indexIntoF|rNums)$",
+     "internal functions and tables of bzip2 (bzlib_private.h)"),
+    (("libiconv", "libcharset"), "c",
+     r"^(iconv|iconv_open|iconv_close|iconvctl|iconvlist|iconv_canonicalize)$",
+     "the plain names of the libiconv functions; iconv.h and localcharset.h rename "
+     "them to libiconv... and libcharset... names, which they declare"),
+    (("libiconv", "libcharset"), "c",
+     r"^(aliases2?_lookup|utf8_(decodestr|encodestr)|utf_extrabytes|"
+     r"lib(iconv|charset)_relocate)$",
+     "internal functions of libiconv: the alias tables, the UTF-8 helpers of Apple "
+     "and the relocation helper"),
+    (("Cocoa", "AppKitScripting", "Scripting", "InputMethodKit"), "c",
+     r"^(Cocoa|NSAppKitScripting|NSScripting|IMKInputMethodKit)Version(Number|String)$",
+     "the version symbols that the build of the framework makes; no header declares "
+     "them"),
+    (("vecLib",), "c", r"^InitMachOLib$",
+     "the initialization routine of the vecLib library"),
+    (("libAPSimple", "libgermantok", "liblangid"), "c",
+     r"^(APShimEnableWPAEnterprise|germantok_tokenize|langid_\w+|textcat_(Classify|Init))$",
+     "private libraries of Mac OS X 10.5 (the AirPort shim and the language "
+     "identification and German tokenizer of Spotlight); the SDK has no headers "
+     "for them"),
+    (("libutil",), "c",
+     r"^(freemntopts|getmnt_silent|getmntoptnum|getmntopts|getmntoptstr|humanize_number|"
+     r"pidfile_(close|open|remove|write)|properties_(free|read)|property_find|"
+     r"realhostname(_sa)?|trimdomain|uu_lock(_txfr|err)?|uu_unlock)$",
+     "libutil of Mac OS X 10.5, whose headers (libutil.h, mntopts.h) the build "
+     "installs in /usr/local/include, not in the SDK"),
+    (("OpenAL",), "c",
+     r"^(alBufferDataStatic|alMacOSX(Get)?RenderChannelCount|alSet(Double|Integer)|"
+     r"alcASA(Get|Set)(Listener|Source)|alcMacOSX(Get)?(MixerMaxiumumBusses|"
+     r"MixerOutputRate|RenderingQuality))$",
+     "the Mac OS X extensions of OpenAL, which programs get with alGetProcAddress "
+     "or alcGetProcAddress (MacOSX_OALExtensions.h gives only their pointer types), "
+     "and internal setters"),
+    (("DiscRecordingUI",), "class",
+     r"^(DRDeviceArrayController|DRDeviceChooser|DRDeviceChooserCell|DRDeviceFilter|"
+     r"DRDeviceObjectController|DRMediaEraseController|DROpticalDiscEraseView)$",
+     "private classes of DiscRecordingUI behind the public panels"),
+    (("DiscRecordingUI",), "c", r"^DRMediaEraseControllerDidFailToEjectNotification$",
+     "a notification of the private DRMediaEraseController class"),
+    (("CoreMIDI",), "c",
+     r"^(MIDIConfig(CheckVirginState|Delete|Duplicate|Exists|GetCurrent|GetList|Install|"
+     r"New|Rename)|MIDIDeviceDB(GetManufModelProperties|GetManufacturers|GetModels))$",
+     "private functions of the MIDI configuration and device database of the Audio "
+     "MIDI Setup application"),
+    (("AGL",), "c", r"^agl(ChoosePixelFormat|Configure|CreateContext|CreatePixelFormat|"
+     r"QueryRendererInfo)CFM$",
+     "the variants of the AGL functions for CFM programs, which the CFM glue calls"),
+    (("libcurl",), "c", r"^tftp_set_timeouts$",
+     "an internal function of the TFTP code of curl 7.16 (tftp.c); no header "
+     "declares it"),
+    (("libsqlite3",), "c", r"^sqlite3_(io_trace|mallocHasFailed)$",
+     "internal names of SQLite 3.4 (sqliteInt.h): the I/O trace hook and the "
+     "malloc failure test"),
+    (("libiodbcinst",), "c", r"^iodbcinst_version$",
+     "the version string of the iODBC installer library; no header declares it"),
+    (("AppleTalk",), "c",
+     r"^(ASYNCread_complete|asp_init|aurpd|at_(open_dev|savecfgdefaults|send_nowait_request|"
+     r"send_request|send_to_dev)|check(ATStack|Seeds)|ddp_config|deleteSess|"
+     r"get(ConfigInfo|IFInfo|ZoneInfo)|homePort|ifcompare|in_list|initSess|"
+     r"nbp_(iswild|reg_lookup)|pap_(can_request|open2|send_request|start_tickle|"
+     r"status_(get|str|update)|timeout)|pap(fd|m|s)|pram_file|seed_(ind|names)|"
+     r"show(Cfg|Routes|Zones)|zip_getzonesfrombridge)$",
+     "internal functions and variables of the AppleTalk library that the appletalk, "
+     "atlookup and atprint tools use: the stack configuration, the routing seeds, "
+     "the device calls and the PAP state"),
+    (("InputMethodKit",), "c",
+     r"^(asl_(init|stop)|kCandidateWindowFudgeFactor|kEventPending|"
+     r"InputMethodServer(ControllerClass|DelegateClass|ModeDictionary))$",
+     "internal names of Input Method Kit: its log helpers, the layout and event "
+     "values of the candidate window and the names of the Info.plist keys, which "
+     "an input method uses as strings"),
+    (("InputMethodKit",), "class",
+     r"^(BorderlessWindow|IMCandidate\w*|IMKMultiCandidates|IMKNodeInformation|"
+     r"IMKPreferences|IMScrollingCandidateView|IMSelectionView|"
+     r"IMSteppingCandidateView|IPMD\w+)$",
+     "internal classes of Input Method Kit: the views and windows of the candidate "
+     "panel and the connection to the input method server"),
+    (("Collaboration",), "c",
+     r"^(Sidebar(AddressBook|NetworkGroups|NetworkUsers|UsersGroups)|"
+     r"Sort(ABGroupsByName|ABPeopleByFirstName|IdentitiesByFirstName)|"
+     r"dynamicStoreCallback)$",
+     "internal functions and variables of the identity picker: its sidebar and "
+     "sort helpers"),
+    (("Collaboration",), "class",
+     r"^(CBIdentityQuery|IdentityDataSource|IdentityPickerInfo|ListObject|"
+     r"SidebarDataSource)$",
+     "internal classes of the Collaboration framework that the identity picker "
+     "uses; no header declares them"),
+    (("CoreAudioKit",), "class", r"^AUGenericViewFactory$",
+     "the internal factory class of the generic view of Core Audio Kit"),
 ]
 
 

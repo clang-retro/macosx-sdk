@@ -1,0 +1,49 @@
+--- a/sys/stat.h
++++ b/sys/stat.h
+@@ -370,5 +370,46 @@
+ int	statx_np(const char *, struct stat *, filesec_t);
+ int	umaskx_np(filesec_t);
+ #endif	/* POSIX_C_SOURCE */
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: lchmod, struct stat64
++ * and the 64-bit inode functions of Mac OS X 10.5 were added.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++#ifndef _POSIX_C_SOURCE
++/*
++ * The stat structure with 64-bit inode numbers of Mac OS X 10.5.
++ */
++struct stat64 {
++	dev_t		st_dev;		/* ID of device containing file */
++	mode_t		st_mode;	/* Mode of file */
++	nlink_t		st_nlink;	/* Number of hard links */
++	__uint64_t	st_ino;		/* File serial number */
++	uid_t		st_uid;		/* User ID of the file */
++	gid_t		st_gid;		/* Group ID of the file */
++	dev_t		st_rdev;	/* Device ID */
++	struct	timespec st_atimespec;	/* time of last access */
++	struct	timespec st_mtimespec;	/* time of last data modification */
++	struct	timespec st_ctimespec;	/* time of last status change */
++	struct	timespec st_birthtimespec; /* time of file creation */
++	off_t		st_size;	/* file size, in bytes */
++	blkcnt_t	st_blocks;	/* blocks allocated for file */
++	blksize_t	st_blksize;	/* optimal blocksize for I/O */
++	__uint32_t	st_flags;	/* user defined flags for file */
++	__uint32_t	st_gen;		/* file generation number */
++	__int32_t	st_lspare;	/* RESERVED */
++	__int64_t	st_qspare[2];	/* RESERVED */
++};
++
++int	lchmod(const char *, mode_t);
++int	fstat64(int, struct stat64 *);
++int	lstat64(const char *, struct stat64 *);
++int	stat64(const char *, struct stat64 *);
++int	fstatx64_np(int, struct stat64 *, filesec_t);
++int	lstatx64_np(const char *, struct stat64 *, filesec_t);
++int	statx64_np(const char *, struct stat64 *, filesec_t);
++#endif	/* !_POSIX_C_SOURCE */
++#endif
++
+ __END_DECLS
+ #endif /* !_SYS_STAT_H_ */

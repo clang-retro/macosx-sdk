@@ -1,0 +1,29 @@
+--- a/sys/resource.h
++++ b/sys/resource.h
+@@ -221,6 +221,26 @@
+ int	getrusage(int, struct rusage *);
+ int	setpriority(int, id_t, int);
+ int	setrlimit(int, const struct rlimit *);
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the I/O policy
++ * functions of Mac OS X 10.5 were added.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++#ifndef _POSIX_C_SOURCE
++#define	IOPOL_TYPE_DISK		0
++#define	IOPOL_SCOPE_PROCESS	0
++#define	IOPOL_SCOPE_THREAD	1
++#define	IOPOL_DEFAULT		0
++#define	IOPOL_NORMAL		1
++#define	IOPOL_PASSIVE		2
++#define	IOPOL_THROTTLE		3
++
++int	getiopolicy_np(int, int);
++int	setiopolicy_np(int, int, int);
++#endif
++#endif
++
+ __END_DECLS
+ 
+ #endif	/* !_SYS_RESOURCE_H_ */

@@ -331,6 +331,38 @@ extern void		ppdSetConformance(ppd_conform_t c);
  * C++ magic...
  */
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the functions that
+ * the ppd.h of CUPS 1.3 (Mac OS X 10.5) adds were added. The structures of
+ * the custom options are opaque here.
+ */
+#  include <AvailabilityMacros.h>
+#  if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#    include "file.h"
+typedef struct ppd_coption_s ppd_coption_t;	/* Custom option */
+typedef struct ppd_cparam_s ppd_cparam_t;	/* Custom option parameter */
+
+extern int		ppdCollect2(ppd_file_t *ppd, ppd_section_t section,
+			            float min_order, ppd_choice_t ***choices);
+extern int		ppdEmitJCLEnd(ppd_file_t *ppd, FILE *fp);
+extern char		*ppdEmitString(ppd_file_t *ppd, ppd_section_t section,
+			               float min_order);
+extern ppd_coption_t	*ppdFindCustomOption(ppd_file_t *ppd,
+			                     const char *keyword);
+extern ppd_cparam_t	*ppdFindCustomParam(ppd_coption_t *opt,
+			                    const char *name);
+extern ppd_cparam_t	*ppdFirstCustomParam(ppd_coption_t *opt);
+extern ppd_option_t	*ppdFirstOption(ppd_file_t *ppd);
+extern int		ppdLocalize(ppd_file_t *ppd);
+extern const char	*ppdLocalizeIPPReason(ppd_file_t *ppd,
+			                      const char *reason,
+			                      const char *scheme,
+			                      char *buffer, size_t bufsize);
+extern ppd_cparam_t	*ppdNextCustomParam(ppd_coption_t *opt);
+extern ppd_option_t	*ppdNextOption(ppd_file_t *ppd);
+extern ppd_file_t	*ppdOpen2(cups_file_t *fp);
+#  endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
+
 #  ifdef __cplusplus
 }
 #  endif /* __cplusplus */

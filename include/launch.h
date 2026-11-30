@@ -155,6 +155,20 @@ const char *	launch_data_get_string(launch_data_t);
 void *		launch_data_get_opaque(launch_data_t);
 size_t		launch_data_get_opaque_size(launch_data_t);
 int		launch_data_get_errno(launch_data_t);
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the functions
+ * of the launch.h of Mac OS X 10.5 for Mach ports and errors were added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#include <mach/port.h>
+launch_data_t	launch_data_new_errno(int);
+bool		launch_data_set_errno(launch_data_t, int);
+launch_data_t	launch_data_new_machport(mach_port_t);
+bool		launch_data_set_machport(launch_data_t, mach_port_t);
+mach_port_t	launch_data_get_machport(launch_data_t);
+#endif
+
 
 
 /* launch_get_fd()

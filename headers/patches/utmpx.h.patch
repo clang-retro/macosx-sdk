@@ -1,0 +1,48 @@
+--- a/utmpx.h
++++ b/utmpx.h
+@@ -39,7 +39,13 @@
+ #define	_UTMPX_H_
+ 
+ #include <sys/cdefs.h>
+-#include <sys/featuretest.h>
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the include of
++ * <sys/featuretest.h>, which no release has, was replaced with the
++ * headers that give the types of this file.
++ */
++#include <stdint.h>
++#include <sys/types.h>
+ #include <sys/socket.h>
+ #include <sys/time.h>
+ 
+@@ -139,6 +145,30 @@
+ 
+ #endif /* _NETBSD_SOURCE */
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the wtmpx and
++ * lastlogx functions of Mac OS X 10.5 were added.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++#if !defined(_POSIX_C_SOURCE) && !defined(_NETBSD_SOURCE)
++struct lastlogx {
++	struct timeval ll_tv;		/* time entry was created */
++	char ll_line[_UTX_LINESIZE];	/* tty name */
++	char ll_host[_UTX_HOSTSIZE];	/* host name */
++	struct sockaddr_storage ll_ss;	/* address where entry was made from */
++};
++
++void	endutxent_wtmp(void);
++struct lastlogx *getlastlogx(uid_t, struct lastlogx *);
++struct lastlogx *getlastlogxbyname(const char *, struct lastlogx *);
++struct utmpx *getutxent_wtmp(void);
++void	setutxent_wtmp(int);
++int	utmpxname(const char *);
++int	wtmpxname(const char *);
++#endif
++#endif
++
+ __END_DECLS
+ 
+ #endif /* !_UTMPX_H_ */

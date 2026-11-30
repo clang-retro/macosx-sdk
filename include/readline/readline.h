@@ -183,6 +183,37 @@ Keymap		 rl_get_keymap(void);
 Keymap		 rl_make_bare_keymap(void);
 int		 rl_generic_bind(int, const char *, const char *, Keymap);
 int		 rl_bind_key_in_map(int, Function *, Keymap);
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the names that
+ * the readline.h of Mac OS X 10.5 (libedit-11) adds were added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+typedef void	  VCPFunction(char *);
+typedef int	  rl_command_func_t (int, int);
+
+/* only supports length */
+typedef struct {
+	int length;
+} HISTORY_STATE;
+
+typedef void *histdata_t;
+
+#define RL_READLINE_VERSION 		0x0402
+
+extern int		 rl_readline_version;
+extern int		 rl_attempted_completion_over;
+extern int		 rl_inhibit_completion;
+
+HIST_ENTRY	*remove_history(int);
+HIST_ENTRY	*replace_history_entry(int, const char *, histdata_t);
+int		 history_truncate_file(const char *, int);
+int		 rl_insert_text(const char *);
+int		 rl_variable_bind(const char *, const char *);
+HISTORY_STATE	*history_get_history_state(void);
+void		 rl_cleanup_after_signal(void);
+void		 rl_free_line_state(void);
+#endif
 #ifdef __cplusplus
 }
 #endif

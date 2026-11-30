@@ -49,6 +49,7 @@ int mbr_check_membership(uuid_t user, uuid_t group, int* ismember);
 int mbr_sid_to_string(const nt_sid_t* sid, char* string);
 int mbr_string_to_sid(const char* string, nt_sid_t* sid);
 int mbr_check_service_membership(const uuid_t user, const char* servicename, int* ismember);
+int mbr_check_membership_refresh(const uuid_t user, uuid_t group, int* ismember);
 #endif
 
 __END_DECLS

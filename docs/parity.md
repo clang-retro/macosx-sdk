@@ -259,6 +259,59 @@ Objective-C classes. These rules apply to all patterns:
 | Security | `CMSDecoderGetCmsMessage` and 5 other `CMS...` names, 4 `SecTrustSettings...` names, the keychain item extended attributes, `SecKeychainSetBatchMode` and other names (32 names in all) | C | Private interfaces of 10.5 (`CMSPrivate.h`, `SecTrustSettingsPriv.h`, `SecKeychainItemExtendedAttributes.h` and the other `*Priv.h` headers). |
 | SecurityFoundation | all names; all classes except `SFAuthorization` | C, class | The FileVault, certificate authority and certificate assistant layers. The public interface is `SFAuthorization.h`. |
 | SecurityInterface | all classes except the 8 classes of the headers (`SFAuthorizationView`, `SFCertificatePanel`, `SFCertificateTrustPanel`, `SFCertificateView`, `SFChooseIdentityPanel`, `SFKeychainSavePanel`, `SFKeychainSettingsPanel`, `SFAuthorizationPluginView`) | class | Parts of the public views and panels: the lock button, the password assistant, the certificate data and the token plug-in support. |
+| libSystem | `^(xdr__lu_\w+\|lu_\w+\|LI_\w+\|lookupd_(make_)?query\|libinfoDSmig_\w+\|DSlibinfoMIG\w+\|memberdDSmig_\w+`... and others | C | Internal functions of Libinfo: the lookupd and DirectoryService clients, the asynchronous lookups of the private netdb_async.h and the resolver helpers. |
+| libSystem | `^(xdr_(keydat\|valdat\|x_passwd\|yppasswd)\|ypresp_(allfn\|data)\|set_rpc_maxgrouplist\|svc_maxfd`... and others | C | BSD, RPC and NIS functions that the Darwin headers of the release (Libc and Libinfo) do not declare. |
+| libSystem | `^((?!mach_msg_trap$\|task_self_trap$)\w+_trap\|host_self\|mach_init_\w+\|mig_init\|mig_fork_child`... and others | C | Internal Mach, kernel and threading interfaces of libSystem: the system call traps, the MIG stubs of the exception and notification servers, the old cthreads and the thread work queues. |
+| libSystem | `^(malloc_(check_\w+\|debug\|debug_flags\|error\|freezedry\|jumpstart\|logger\|num_zones\|singlethreaded`... and others | C | The debug globals of malloc and the internal scalable zone (malloc.c, scalable_malloc.c, stack_logging.h). |
+| libSystem | `^NX(AddRegion\|ChangeBuffer\|Close\|CloseMemory\|CreateChildZone\|DefaultRead\|DefaultWrite\|Fill\|Flush`... and others | C | The NeXTSTEP streams and character class functions (streams.h, NXCType.h), which the SDK does not have. |
+| libSystem | `^((Sin\|Cos\|Cot\|Tan\|Tanh\|Trig\|asin\|atan)(Coeff16Entry\|CoeffEntry\|Coeff\|TblEntry\|Tbl\|tblEntry)\|atanCore(Inv)?)$` | C | Internal coefficient tables of the math library. |
+| libSystem | `^(CC_(MD4\|MD5\|SHA1)_Transform\|CC_CAST_\w+\|CC_DES_\w+\|CC_RC4(_set_key)?\|aes_\w+\|cast_cc_\w+`... and others | C | Internal functions and tables of CommonCrypto (the block functions of the digests, the cipher cores and the AES tables). |
+| libSystem | `^(ATP(getreq\|getrsp\|sndreq\|sndrsp)\|ATgetmsg\|ATputmsg\|ATsocket)$` | C | The AppleTalk transport calls of libSystem; programs use AppleTalk.framework. |
+| libSystem | `^(DNSService\w+_rpc\|DNSServiceDiscovery(LookupServer\|Reply_server(_routine)?)`... and others | C | The MIG stubs of the DNSServiceDiscovery and dns_sd clients. |
+| libSystem | `^(UNC[A-Z]\w+\|kUNC\w+Key)$` | C | The old user notification interface of the kernel (UNCUserNotification.h); programs use CFUserNotification. |
+| libSystem | `^(acl_(delete_fd_np\|delete_file_np\|delete_link_np\|set_link_np\|valid_link)\|asl_(msg_cmp`... and others | C | Private functions of the ACL, ASL, copyfile, notify and membership interfaces (asl_private.h, notify_private.h, membershipPriv.h) and ACL functions that sys/acl.h does not declare. |
+| libSystem | `^(launchd_\w+\|launch_data_(array_pop_first\|pack\|unpack)\|bootstrap_(look_up2\|look_up_per_user`... and others | C | Private functions of launchd (launch_priv.h, bootstrap_priv.h, vproc_priv.h) and of dyld (dyld_priv.h). |
+| libobjc | `^(NX(Compare\|Count\|Create\|Free\|Reset)MapTable\w*\|NXMap(Get\|Insert\|Member\|Remove)\|NX(Init`... and others | C | The map tables of objc4 (maptable.h), which the build installs in /usr/local/include, not in the SDK. |
+| libobjc | `^(do_not_remove_this_dummy_function\|instrumentObjcMessageSends\|objc_assign_\w+_(generic\|CF)`... and others | C | Internal functions of the Objective-C runtime: the write barrier and collector variants of the garbage collector, the property accessors that the compiler calls and the messengers of the runtime pages. |
+| libedit | `^((c\|ce\|ch\|cv\|ed\|em\|vi\|key\|map\|parse\|prompt\|re\|search\|sig\|term\|tty\|hist\|fn\|libedit)_\w+`... and others | C | Internal functions of libedit (the editor commands, the terminal, key map and tty layers and its own copies of the vis functions); the 10.5 library exports all of its functions. |
+| libedit | `^(history_(expansion_char\|inhibit_expansion_function\|no_expand_chars\|subst_char)\|rl_(catch_signals`... and others | C | Variables of the readline emulation that readline.h of libedit does not declare. |
+| libncurses | `^SP$` | C | The current screen of ncurses, which only the private curses.priv.h declares. |
+| libresolv | `^(res_9_(dst_\w+\|freeupdrec\|get_nsaddr\|key_file_fmt_str\|mkupdrec\|nmkupdate\|nsend_2\|nupdate`... and others | C | Internal functions of libresolv: the DNSSEC key code (dst.h), dynamic update, the client and interrupt functions of res_private.h and the asynchronous and server list functions of dns_private.h. |
+| libcupsimage | `^(Image[A-Z]\w+\|sgi(Close\|GetRow\|Open\|OpenFile\|PutRow))$` | C | The image library of the CUPS 1.1 filters and the SGI image functions; their header (filter/image.h) needs the config.h of the CUPS build and is not in the SDK. CUPS 1.2 renamed the public functions (cupsImage..., cups/image.h). |
+| libcups | `^cups_strcpy$` | C | An internal string function of CUPS (string.h of the CUPS sources). |
+| IOKit | `^((?!IOAccelFindAccelerator$)IOAccel\w+\|IOHID(Event\|EventQueue\|EventSystem\|EventSystemClient`... and others | C | Private functions of IOKitUser: the accelerator surfaces (IOAccelSurfaceControl.h), the private HID event system, the graphics, power management and power source functions of IOGraphicsLibPrivate.h, IOPMLibPrivate.h, IOPMUPSPrivate.h and IOPowerSourcesPrivate.h, IOKitLibPrivate.h, the MIG stubs of iokitmig.defs of 10.5, the old connection functions of 10.0 and the kext tool helpers. |
+| IOKit | `^IOCreateDisplayInfoDictionary$` | C | The old name of IODisplayCreateInfoDictionary; IOGraphicsLib.h gives it as a macro. |
+| IOBluetooth | `^(IOBluetooth(AllowRoleSwitchForDevice\|AudioDeviceIsRunning\|ClearCachedValues`... and others | C | Private functions of IOBluetooth that IOBluetoothUserLib.h and OBEXBluetooth.h do not declare: the local and remote device commands of the Bluetooth preferences and daemon, the channel rules, the serial port, headset and PAN configuration, the SCO audio device and the C interface of OBEXFileTransferServices. |
+| IOBluetooth | `^(IOBluetooth(AutomaticDeviceSetup\|Controller\|DeviceDiscovery\|DeviceInfoGatherer\|DeviceManager`... and others | class | Private classes of IOBluetooth that are not in the IOBluetooth class references of 10.4 and 10.5 (controllers, device managers, serial port, hands-free and the OBEX file transfer helpers). |
+| IOBluetoothUI | `^(IOBluetooth(AlertHCIControllerPublished\|AlertHCIPowerStateOn\|DecodeManufacturerName`... and others | C | Private functions of IOBluetoothUI: string helpers, alerts and callbacks that IOBluetoothUIUserLib.h does not declare. |
+| IOBluetoothUI | `^(IOBluetooth(DeviceImageVault\|DeviceInquiryTableView\|HardwareValidation\|PasskeyWindowController`... and others | class | Private classes of IOBluetoothUI (the concrete controllers behind the public panel classes, and their views and helpers). |
+| XgridFoundation | `^(Db(Blob\|DateTime\|Integer\|RowId\|RowIdType\|String)\|XGConnectionMIMEUtilities_(GetCipherFromString`... and others | C | Internal functions and variables of XgridFoundation: the MIME and MD5 helpers of the connection, the logger, the agent and controller code of the 10.5 framework and the version symbols. |
+| XgridFoundation | `^(XG(Agent\|CachedFile\|Log\|Logger\|PrivateConnection\|TarWrapper))$` | class | Classes that are not in the class list of the Xgrid Foundation reference. |
+| libpam | `^pam_misc_copy_env$` | C | Pam_misc.h says that it no longer declares this function; programs use pam_getenvlist. |
+| libsasl2 | `^sasl_config_(getstring\|init)$` | C | Internal configuration functions of Cyrus SASL (config.c). |
+| libpcap | `^(pcap_(alloc\|realloc\|free\|close_common\|lex_destroy\|lineno\|version\|(get\|set)_(debug\|in\|out\|lineno)`... and others | C | Internal functions of libpcap: the filter lexer that flex makes, the memory and close helpers and the version string of pcap-int.h. |
+| libipsec | `^ipsec_dump_policy_withports$` | C | An internal function of libipsec that the racoon tools use; ipsec.h does not declare it. |
+| libbz2 | `^BZ2_(blockSort\|bsInitWrite\|bz__AssertH__fail\|compressBlock\|crc32Table\|decompress\|hbAssignCodes`... and others | C | Internal functions and tables of bzip2 (bzlib_private.h). |
+| libiconv, libcharset | `^(iconv\|iconv_open\|iconv_close\|iconvctl\|iconvlist\|iconv_canonicalize)$` | C | The plain names of the libiconv functions; iconv.h and localcharset.h rename them to libiconv... and libcharset... names, which they declare. |
+| libiconv, libcharset | `^(aliases2?_lookup\|utf8_(decodestr\|encodestr)\|utf_extrabytes\|lib(iconv\|charset)_relocate)$` | C | Internal functions of libiconv: the alias tables, the UTF-8 helpers of Apple and the relocation helper. |
+| Cocoa, AppKitScripting, Scripting, InputMethodKit | `^(Cocoa\|NSAppKitScripting\|NSScripting\|IMKInputMethodKit)Version(Number\|String)$` | C | The version symbols that the build of the framework makes; no header declares them. |
+| vecLib | `^InitMachOLib$` | C | The initialization routine of the vecLib library. |
+| libAPSimple, libgermantok, liblangid | `^(APShimEnableWPAEnterprise\|germantok_tokenize\|langid_\w+\|textcat_(Classify\|Init))$` | C | Private libraries of Mac OS X 10.5 (the AirPort shim and the language identification and German tokenizer of Spotlight); the SDK has no headers for them. |
+| libutil | `^(freemntopts\|getmnt_silent\|getmntoptnum\|getmntopts\|getmntoptstr\|humanize_number\|pidfile_(close`... and others | C | Libutil of Mac OS X 10.5, whose headers (libutil.h, mntopts.h) the build installs in /usr/local/include, not in the SDK. |
+| OpenAL | `^(alBufferDataStatic\|alMacOSX(Get)?RenderChannelCount\|alSet(Double\|Integer)\|alcASA(Get`... and others | C | The Mac OS X extensions of OpenAL, which programs get with alGetProcAddress or alcGetProcAddress (MacOSX_OALExtensions.h gives only their pointer types), and internal setters. |
+| DiscRecordingUI | `^(DRDeviceArrayController\|DRDeviceChooser\|DRDeviceChooserCell\|DRDeviceFilter`... and others | class | Private classes of DiscRecordingUI behind the public panels. |
+| DiscRecordingUI | `^DRMediaEraseControllerDidFailToEjectNotification$` | C | A notification of the private DRMediaEraseController class. |
+| CoreMIDI | `^(MIDIConfig(CheckVirginState\|Delete\|Duplicate\|Exists\|GetCurrent\|GetList\|Install\|New\|Rename)`... and others | C | Private functions of the MIDI configuration and device database of the Audio MIDI Setup application. |
+| AGL | `^agl(ChoosePixelFormat\|Configure\|CreateContext\|CreatePixelFormat\|QueryRendererInfo)CFM$` | C | The variants of the AGL functions for CFM programs, which the CFM glue calls. |
+| libcurl | `^tftp_set_timeouts$` | C | An internal function of the TFTP code of curl 7.16 (tftp.c); no header declares it. |
+| libsqlite3 | `^sqlite3_(io_trace\|mallocHasFailed)$` | C | Internal names of SQLite 3.4 (sqliteInt.h): the I/O trace hook and the malloc failure test. |
+| libiodbcinst | `^iodbcinst_version$` | C | The version string of the iODBC installer library; no header declares it. |
+| AppleTalk | `^(ASYNCread_complete\|asp_init\|aurpd\|at_(open_dev\|savecfgdefaults\|send_nowait_request\|send_request`... and others | C | Internal functions and variables of the AppleTalk library that the appletalk, atlookup and atprint tools use: the stack configuration, the routing seeds, the device calls and the PAP state. |
+| InputMethodKit | `^(asl_(init\|stop)\|kCandidateWindowFudgeFactor\|kEventPending\|InputMethodServer(ControllerClass`... and others | C | Internal names of Input Method Kit: its log helpers, the layout and event values of the candidate window and the names of the Info.plist keys, which an input method uses as strings. |
+| InputMethodKit | `^(BorderlessWindow\|IMCandidate\w*\|IMKMultiCandidates\|IMKNodeInformation\|IMKPreferences`... and others | class | Internal classes of Input Method Kit: the views and windows of the candidate panel and the connection to the input method server. |
+| Collaboration | `^(Sidebar(AddressBook\|NetworkGroups\|NetworkUsers\|UsersGroups)\|Sort(ABGroupsByName`... and others | C | Internal functions and variables of the identity picker: its sidebar and sort helpers. |
+| Collaboration | `^(CBIdentityQuery\|IdentityDataSource\|IdentityPickerInfo\|ListObject\|SidebarDataSource)$` | class | Internal classes of the Collaboration framework that the identity picker uses; no header declares them. |
+| CoreAudioKit | `^AUGenericViewFactory$` | class | The internal factory class of the generic view of Core Audio Kit. |
 
 `libtcl8` (`/usr/lib/libtcl8.3.dylib`, Mac OS X 10.0 to 10.4) is Tcl
 8.3. It is not the same library as Tcl.framework (Tcl 8.4), but its
@@ -357,49 +410,49 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Accelerate.framework | yes | 7075 | 2566 | 36% | 4500 | 99% |
 | AddressBook.framework | yes | 363 | 191 | 52% | 172 | 100% |
-| AGL.framework | yes | 71 | 42 | 59% | 0 | 59% |
+| AGL.framework | yes | 71 | 42 | 59% | 4 | 62% |
 | AppKit.framework | yes | 2477 | 1475 | 59% | 1000 | 99% |
-| AppKitScripting.framework | no | 2 | 0 | 0% | 0 | 0% |
+| AppKitScripting.framework | no | 2 | 0 | 0% | 2 | - |
 | AppleScriptKit.framework | yes | 120 | 2 | 1% | 118 | 100% |
 | AppleShareClient.framework | no | 14 | 0 | 0% | 0 | 0% |
 | AppleShareClientCore.framework | no | 44 | 0 | 0% | 0 | 0% |
-| AppleTalk.framework | no | 104 | 0 | 0% | 0 | 0% |
+| AppleTalk.framework | yes | 104 | 40 | 38% | 39 | 61% |
 | ApplicationServices.framework | yes | 7247 | 2825 | 38% | 3258 | 70% |
 | AudioToolbox.framework | yes | 259 | 218 | 84% | 41 | 100% |
-| AudioUnit.framework | yes | 35 | 30 | 85% | 0 | 85% |
+| AudioUnit.framework | yes | 35 | 32 | 91% | 0 | 91% |
 | Automator.framework | yes | 83 | 3 | 3% | 80 | 100% |
 | Carbon.framework | yes | 3516 | 2642 | 75% | 500 | 87% |
-| Cocoa.framework | yes | 2 | 0 | 0% | 0 | 0% |
+| Cocoa.framework | yes | 2 | 0 | 0% | 2 | - |
 | CoreAudio.framework | yes | 54 | 40 | 74% | 0 | 74% |
-| CoreAudioKit.framework | no | 1 | 0 | 0% | 0 | 0% |
+| CoreAudioKit.framework | yes | 1 | 1 | 100% | 0 | 100% |
 | CoreData.framework | yes | 46 | 44 | 95% | 1 | 97% |
 | CoreFoundation.framework | yes | 1046 | 866 | 82% | 180 | 100% |
-| CoreMIDI.framework | yes | 127 | 113 | 88% | 0 | 88% |
+| CoreMIDI.framework | yes | 127 | 113 | 88% | 12 | 98% |
 | CoreMIDIServer.framework | yes | 128 | 124 | 96% | 0 | 96% |
 | CoreServices.framework | yes | 3064 | 2119 | 69% | 607 | 86% |
 | DirectoryService.framework | yes | 95 | 95 | 100% | 0 | 100% |
 | DiscRecording.framework | yes | 867 | 694 | 80% | 173 | 100% |
-| DiscRecordingUI.framework | yes | 28 | 25 | 89% | 0 | 89% |
+| DiscRecordingUI.framework | yes | 28 | 25 | 89% | 3 | 100% |
 | DiskArbitration.framework | yes | 131 | 78 | 59% | 53 | 100% |
-| DrawSprocket.framework | no | 36 | 0 | 0% | 0 | 0% |
+| DrawSprocket.framework | yes | 36 | 34 | 94% | 0 | 94% |
 | DVComponentGlue.framework | no | 25 | 0 | 0% | 0 | 0% |
 | DVDPlayback.framework | yes | 200 | 113 | 56% | 83 | 96% |
 | ExceptionHandling.framework | yes | 5 | 5 | 100% | 0 | 100% |
-| ForceFeedback.framework | no | 20 | 0 | 0% | 0 | 0% |
+| ForceFeedback.framework | yes | 20 | 20 | 100% | 0 | 100% |
 | Foundation.framework | yes | 984 | 583 | 59% | 401 | 100% |
 | FWAUserLib.framework | no | 83 | 0 | 0% | 0 | 0% |
 | GLUT.framework | yes | 189 | 188 | 99% | 1 | 100% |
 | ICADevices.framework | no | 176 | 0 | 0% | 29 | 0% |
 | InstallerPlugins.framework | yes | 9 | 6 | 66% | 3 | 100% |
 | InstantMessage.framework | yes | 150 | 23 | 15% | 127 | 100% |
-| IOBluetooth.framework | yes | 1056 | 264 | 25% | 611 | 59% |
-| IOBluetoothUI.framework | yes | 29 | 14 | 48% | 0 | 48% |
-| IOKit.framework | yes | 601 | 306 | 50% | 218 | 79% |
+| IOBluetooth.framework | yes | 1056 | 264 | 25% | 792 | 100% |
+| IOBluetoothUI.framework | yes | 29 | 14 | 48% | 13 | 87% |
+| IOKit.framework | yes | 601 | 306 | 50% | 291 | 98% |
 | JavaEmbedding.framework | no | 26 | 0 | 0% | 0 | 0% |
 | Kerberos.framework | yes | 588 | 549 | 93% | 39 | 100% |
 | LDAP.framework | yes | 217 | 217 | 100% | 0 | 100% |
 | Message.framework | yes | 406 | 6 | 1% | 400 | 100% |
-| OpenAL.framework | yes | 77 | 75 | 97% | 0 | 97% |
+| OpenAL.framework | yes | 77 | 75 | 97% | 2 | 100% |
 | OpenGL.framework | yes | 1471 | 963 | 65% | 508 | 100% |
 | OSAKit.framework | yes | 111 | 14 | 12% | 97 | 100% |
 | PCSC.framework | yes | 149 | 60 | 40% | 89 | 100% |
@@ -410,7 +463,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QuartzCore.framework | yes | 531 | 244 | 45% | 285 | 99% |
 | QuickTime.framework | yes | 4457 | 2553 | 57% | 1091 | 75% |
 | ScreenSaver.framework | yes | 31 | 3 | 9% | 28 | 100% |
-| Scripting.framework | no | 2 | 0 | 0% | 0 | 0% |
+| Scripting.framework | no | 2 | 0 | 0% | 2 | - |
 | Security.framework | yes | 1073 | 954 | 88% | 108 | 98% |
 | SecurityFoundation.framework | yes | 16 | 1 | 6% | 15 | 100% |
 | SecurityInterface.framework | yes | 22 | 7 | 31% | 15 | 100% |
@@ -418,39 +471,39 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | SystemConfiguration.framework | yes | 486 | 400 | 82% | 83 | 99% |
 | Tcl.framework | yes | 970 | 501 | 51% | 441 | 94% |
 | Tk.framework | yes | 924 | 376 | 40% | 520 | 93% |
-| TWAIN.framework | no | 1 | 0 | 0% | 0 | 0% |
-| vecLib.framework | yes | 1 | 0 | 0% | 0 | 0% |
+| TWAIN.framework | yes | 1 | 1 | 100% | 0 | 100% |
+| vecLib.framework | yes | 1 | 0 | 0% | 1 | - |
 | WebKit.framework | yes | 238 | 131 | 55% | 107 | 100% |
-| XgridFoundation.framework | yes | 248 | 49 | 19% | 180 | 72% |
+| XgridFoundation.framework | yes | 248 | 49 | 19% | 199 | 100% |
 | libbsm | yes | 97 | 90 | 92% | 0 | 92% |
-| libbz2 | yes | 35 | 24 | 68% | 0 | 68% |
-| libcharset | yes | 3 | 2 | 66% | 0 | 66% |
+| libbz2 | yes | 35 | 24 | 68% | 11 | 100% |
+| libcharset | yes | 3 | 2 | 66% | 1 | 100% |
 | libcrypto | yes | 2681 | 2423 | 90% | 0 | 90% |
-| libcups | yes | 147 | 146 | 99% | 0 | 99% |
-| libcupsimage | yes | 48 | 6 | 12% | 0 | 12% |
+| libcups | yes | 147 | 146 | 99% | 1 | 100% |
+| libcupsimage | yes | 48 | 6 | 12% | 42 | 100% |
 | libcurl | yes | 213 | 46 | 21% | 167 | 100% |
-| libedit | yes | 111 | 100 | 90% | 0 | 90% |
+| libedit | yes | 111 | 100 | 90% | 9 | 98% |
 | libexslt | yes | 13 | 13 | 100% | 0 | 100% |
 | libform | yes | 80 | 80 | 100% | 0 | 100% |
-| libiconv | yes | 16 | 6 | 37% | 0 | 37% |
+| libiconv | yes | 16 | 7 | 43% | 9 | 100% |
 | libiodbc | yes | 150 | 149 | 99% | 0 | 99% |
-| libiodbcinst | yes | 29 | 28 | 96% | 0 | 96% |
+| libiodbcinst | yes | 29 | 28 | 96% | 1 | 100% |
 | libipsec | yes | 4 | 4 | 100% | 0 | 100% |
 | libmenu | yes | 64 | 64 | 100% | 0 | 100% |
-| libncurses | yes | 422 | 322 | 76% | 0 | 76% |
-| libobjc | yes | 128 | 82 | 64% | 0 | 64% |
-| libpam | yes | 39 | 35 | 89% | 0 | 89% |
+| libncurses | yes | 422 | 421 | 99% | 1 | 100% |
+| libobjc | yes | 128 | 99 | 77% | 26 | 97% |
+| libpam | yes | 39 | 38 | 97% | 1 | 100% |
 | libpanel | yes | 15 | 15 | 100% | 0 | 100% |
-| libpcap | yes | 140 | 54 | 38% | 84 | 96% |
-| libresolv | yes | 176 | 110 | 62% | 0 | 62% |
-| libsasl2 | yes | 60 | 44 | 73% | 0 | 73% |
+| libpcap | yes | 140 | 55 | 39% | 85 | 100% |
+| libresolv | yes | 176 | 133 | 75% | 43 | 100% |
+| libsasl2 | yes | 60 | 58 | 96% | 2 | 100% |
 | libsqlite3 | yes | 469 | 94 | 20% | 375 | 100% |
 | libssl | yes | 326 | 195 | 59% | 130 | 99% |
-| libSystem | yes | 2753 | 2345 | 85% | 0 | 85% |
+| libSystem | yes | 2753 | 2347 | 85% | 406 | 100% |
 | libtcl8 | yes | 795 | 418 | 52% | 350 | 93% |
 | libtidy | yes | 312 | 291 | 93% | 0 | 93% |
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 32068 | 57% | 18228 | 85% |
+| **All** | | 55919 | 32326 | 57% | 19135 | 87% |
 <!-- parity table end -->

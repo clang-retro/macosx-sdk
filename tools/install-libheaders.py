@@ -13,7 +13,7 @@ project does before the build: it unpacks the source archive and applies
 the patches of the project (AEP_Patches). When the library makes some
 of its headers with its configure script, the script runs configure for
 PowerPC Mac OS X 10.4 with clang. Then it copies the public headers into
-OUT.
+OUT and applies the patches of this project in headers/patches/libs/LIBRARY.
 
 The configure scripts need clang (CLANG, default: clang) and ld64 for
 PowerPC (powerpc-apple-darwin8-ld on PATH).
@@ -113,6 +113,20 @@ def makefile_list(tree, makefile, var):
         text = f.read().replace("\\\n", " ")
     m = re.search(r"^%s\s*=(.*)$" % re.escape(var), text, re.M)
     return m.group(1).split() if m else []
+
+
+def own_patches(name, out):
+    """Apply the patches of headers/patches/libs/NAME to the headers in OUT.
+
+    These patches of this project add the names of later releases (for
+    example Mac OS X 10.5) that the library exports. Each patch adds a
+    notice that tells the change and its date.
+    """
+    pdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "headers", "patches", "libs", name)
+    for path in sorted(glob.glob(os.path.join(pdir, "*.patch"))):
+        subprocess.run(["patch", "-s", "-p1", "--no-backup-if-mismatch", "-d", out,
+                        "-i", path], check=True)
 
 
 # Each recipe takes (src, sysroot, work, out) and returns the number of
@@ -559,6 +573,7 @@ def main():
     for name in names:
         with tempfile.TemporaryDirectory() as work:
             n = RECIPES[name](src, sysroot, work, out)
+        own_patches(name, out)
         print("%s: %d headers" % (name, n))
 
 

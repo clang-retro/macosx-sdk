@@ -1,0 +1,21 @@
+--- a/histedit.h
++++ b/histedit.h
+@@ -192,6 +192,18 @@
+ #define	H_CLEAR		19	/* , void);		*/
+ #define	H_SETUNIQUE	20	/* , int);		*/
+ #define	H_GETUNIQUE	21	/* , void);		*/
++/*
++ * clang-retro macosx-sdk changed this file on 2026-11-30: the history
++ * operations that the histedit.h of Mac OS X 10.5 (libedit-11) adds
++ * were added.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++#define	H_DEL		22	/* , int);		*/
++#define	H_NEXT_EVDATA	23	/* , const int, histdata_t *);	*/
++#define	H_DELDATA	24	/* , int, histdata_t *);*/
++#define	H_REPLACE	25	/* , const char *, histdata_t);	*/
++#endif
+ 
+ 
+ /*

@@ -171,6 +171,30 @@ for release in "$@"; do
         -lz -lbz2 -liconv -lxml2 -lxslt -lexslt -lssl -lcrypto -lcurl -lncurses -lform -lmenu \
         -lpanel -ledit -lpcap -lpam -ltidy -liodbc -lcups -lbsm -lsqlite3 ;;
     esac
+    hw=
+    case $release in
+    10.0|10.1) ;;
+    10.2) hw=-DHAVE_TWAIN ;;
+    *) hw="-DHAVE_TWAIN -DHAVE_FF -framework ForceFeedback -framework IOKit" ;;
+    esac
+    case $release in
+    10.0|10.1) build "$arch" "$release" hardware "$here/link/hardware.c" -framework AppleTalk \
+         -framework DrawSprocket -framework Carbon ;;
+    *) build "$arch" "$release" hardware "$here/link/hardware.c" -framework AppleTalk \
+         -framework DrawSprocket -framework TWAIN -framework Carbon $hw ;;
+    esac
+    case $release in
+    10.4|10.5)
+      ak="-framework CoreAudioKit -framework AudioUnit -framework Cocoa -lobjc"
+      [ "$release" = 10.5 ] && ak="$ak -framework Collaboration -framework InputMethodKit"
+      build "$arch" "$release" audiokit "$here/link/audiokit.m" $ak ;;
+    esac
+    case $release in
+    10.5)
+      build "$arch" "$release" libsystem105 "$here/link/libsystem105.c" -ledit -lcups -lcurl \
+        -lsqlite3 -liodbcinst
+      build "$arch" "$release" objc2 "$here/link/objc2.m" -lobjc ;;
+    esac
   done
 done
 [ "$fails" = 0 ] || { echo "$fails failed"; exit 1; }

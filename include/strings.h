@@ -77,5 +77,16 @@ char    *rindex(const char *, int);
 int      strcasecmp(const char *, const char *);
 int      strncasecmp(const char *, const char *, size_t);
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: ffsl, fls and flsl
+ * of Mac OS X 10.5 were added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+int      ffsl(long);
+int      fls(int);
+int      flsl(long);
+#endif
+
 #endif  /* _POSIX_C_SOURCE */
 

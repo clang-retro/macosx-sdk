@@ -159,10 +159,17 @@
 
 @end
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: for Mac OS X 10.5
+ * and later, <objc/runtime.h> declares these functions with the types of
+ * the 10.5 runtime.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1050
 OBJC_EXPORT id object_dispose(Object *anObject);
 OBJC_EXPORT id object_copy(Object *anObject, unsigned nBytes);
 OBJC_EXPORT id object_copyFromZone(Object *anObject, unsigned nBytes, void *z);
 OBJC_EXPORT id object_realloc(Object *anObject, unsigned nBytes);
 OBJC_EXPORT id object_reallocFromZone(Object *anObject, unsigned nBytes, void *z);
+#endif
 
 #endif /* _OBJC_OBJECT_H_ */

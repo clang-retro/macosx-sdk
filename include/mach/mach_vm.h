@@ -259,6 +259,22 @@ kern_return_t mach_vm_remap
 	vm_inherit_t inheritance
 );
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: mach_vm_purgable_control
+ * of Mac OS X 10.5 was added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#include <mach/vm_purgable.h>
+extern kern_return_t mach_vm_purgable_control
+(
+	vm_map_t target_task,
+	mach_vm_address_t address,
+	vm_purgable_t control,
+	int *state
+);
+#endif
+
 /* Routine mach_vm_page_query */
 #ifdef	mig_external
 mig_external

@@ -251,6 +251,15 @@ int	setitimer(int, const struct itimerval * __restrict,
 		struct itimerval * __restrict);
 int	utimes(const char *, const struct timeval *);
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: lutimes of
+ * Mac OS X 10.5 was added.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+int	lutimes(const char *, const struct timeval *);
+#endif
+
 __END_DECLS
 
 

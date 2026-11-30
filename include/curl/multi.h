@@ -76,6 +76,13 @@
 
 #include "curl.h"
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: the error codes,
+ * the options and the socket functions that curl 7.16.3 (Mac OS X 10.5)
+ * adds, from the multi.h of that version.
+ */
+#include <AvailabilityMacros.h>
+
 #ifdef  __cplusplus
 extern "C" {
 #endif
@@ -89,6 +96,10 @@ typedef enum {
   CURLM_BAD_EASY_HANDLE, /* an easy handle was not good/valid */
   CURLM_OUT_OF_MEMORY,   /* if you ever get this, you're in deep sh*t */
   CURLM_INTERNAL_ERROR,  /* this is a libcurl bug */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+  CURLM_BAD_SOCKET,      /* the passed in socket argument did not match */
+  CURLM_UNKNOWN_OPTION,  /* curl_multi_setopt() with unsupported option */
+#endif
   CURLM_LAST
 } CURLMcode;
 
@@ -220,6 +231,56 @@ CURL_EXTERN CURLMsg *curl_multi_info_read(CURLM *multi_handle,
  * for printing meaningful error messages.
  */
 CURL_EXTERN const char *curl_multi_strerror(CURLMcode);
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#define CURLM_CALL_MULTI_SOCKET CURLM_CALL_MULTI_PERFORM
+
+#define CURL_POLL_NONE   0
+#define CURL_POLL_IN     1
+#define CURL_POLL_OUT    2
+#define CURL_POLL_INOUT  3
+#define CURL_POLL_REMOVE 4
+
+#define CURL_SOCKET_TIMEOUT CURL_SOCKET_BAD
+
+#define CURL_CSELECT_IN   0x01
+#define CURL_CSELECT_OUT  0x02
+#define CURL_CSELECT_ERR  0x04
+
+typedef int (*curl_socket_callback)(CURL *easy, curl_socket_t s, int what,
+                                    void *userp, void *socketp);
+typedef int (*curl_multi_timer_callback)(CURLM *multi, long timeout_ms,
+                                         void *userp);
+
+CURL_EXTERN CURLMcode curl_multi_socket(CURLM *multi_handle, curl_socket_t s,
+                                        int *running_handles);
+CURL_EXTERN CURLMcode curl_multi_socket_action(CURLM *multi_handle,
+                                               curl_socket_t s,
+                                               int ev_bitmask,
+                                               int *running_handles);
+CURL_EXTERN CURLMcode curl_multi_socket_all(CURLM *multi_handle,
+                                            int *running_handles);
+#ifndef CURL_ALLOW_OLD_MULTI_SOCKET
+#define curl_multi_socket(x,y,z) curl_multi_socket_action(x,y,0,z)
+#endif
+CURL_EXTERN CURLMcode curl_multi_timeout(CURLM *multi_handle,
+                                         long *milliseconds);
+
+typedef enum {
+  CURLMOPT_SOCKETFUNCTION = CURLOPTTYPE_FUNCTIONPOINT + 1,
+  CURLMOPT_SOCKETDATA = CURLOPTTYPE_OBJECTPOINT + 2,
+  CURLMOPT_PIPELINING = CURLOPTTYPE_LONG + 3,
+  CURLMOPT_TIMERFUNCTION = CURLOPTTYPE_FUNCTIONPOINT + 4,
+  CURLMOPT_TIMERDATA = CURLOPTTYPE_OBJECTPOINT + 5,
+  CURLMOPT_MAXCONNECTS = CURLOPTTYPE_LONG + 6,
+  CURLMOPT_LASTENTRY /* the last unused */
+} CURLMoption;
+
+CURL_EXTERN CURLMcode curl_multi_setopt(CURLM *multi_handle,
+                                        CURLMoption option, ...);
+CURL_EXTERN CURLMcode curl_multi_assign(CURLM *multi_handle,
+                                        curl_socket_t sockfd, void *sockp);
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
 
 #ifdef __cplusplus
 } /* end of extern "C" */
