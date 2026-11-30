@@ -1,11 +1,12 @@
 /*
- * tcltk.c: include the Tcl headers (and the Tk headers when HAVE_TK is
- * defined) and call some of their functions, so that the program links
- * against the stubs of Tcl and Tk.
+ * tcltk.c: include the Tcl headers (and the Tk headers with tkMacOSX.h
+ * when HAVE_TK is defined) and call some of their functions, so that the
+ * program links against the stubs of Tcl and Tk.
  */
 #include <tcl.h>
 #ifdef HAVE_TK
 #include <tk.h>
+#include <tkMacOSX.h>
 #endif
 
 /* Return 0 when the Tcl interpreter gives the expected result. */
@@ -20,6 +21,8 @@ int main(void)
 #ifdef HAVE_TK
 	if (ok && Tk_MainWindow(interp) != NULL)
 		return 2;
+	if (ok && Tk_MacOSXIsAppInFront())
+		Tk_MacOSXTkOwnsCursor(1);
 #endif
 	Tcl_DeleteInterp(interp);
 	return ok ? 0 : 3;

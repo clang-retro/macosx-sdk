@@ -2,7 +2,7 @@
 """Measure how much of the interface of each framework the headers declare.
 
     parity.py [--release 10.4] [--arch ppc] [--clang clang] [--update FILE]
-              [--missing FRAMEWORK]
+              [--missing FRAMEWORK] [--private [FRAMEWORK]]
 
 The script reads the export file of the release. For each public
 framework and library it counts the exported C functions and variables
@@ -10,9 +10,13 @@ and the exported Objective-C classes. Then it preprocesses the headers of
 the framework with clang and counts the names that the headers declare.
 
 The result is a table: one row for each framework, with the number of
-exported names, the number of declared names and the percentage. With
---missing, the script prints the exported names of one framework that
-no header declares.
+exported names, the number of declared names and the percentage. The
+libraries also export private names (see PRIVATE). The table also gives
+the number of private names and the public parity: the percentage
+without the private names. With --missing, the script prints the public
+exported names of one framework that no header declares. With
+--private, it prints the private names that the public parity excludes,
+and the reason for each.
 
 The headers come from this repository (include/ and frameworks/). The
 script does not need a built sysroot or the stub libraries.
@@ -67,7 +71,15 @@ USR_LIB_HEADERS = {
     "libpcap": ["pcap.h", "pcap-namedb.h"],
     "libresolv": ["resolv.h", "arpa/nameser.h"],
     "libipsec": ["netinet6/ipsec.h"],
-    "libtcl8": ["tcl.h"],
+    # Tcl 8.3. Its public interface is a part of the Tcl 8.4 interface
+    # of Tcl.framework, thus the framework headers measure it.
+    "libtcl8": ["Tcl.framework/tcl.h"],
+}
+
+# Extra compiler flags for /usr/lib libraries. FW is replaced with the
+# Frameworks folder.
+LIB_FLAGS = {
+    "libtcl8": ["-DMAC_OSX_TCL", "-IFW/Tcl.framework/Headers"],
 }
 
 # Libraries of /usr/lib that Apple's SDK does not give headers for.
@@ -84,8 +96,9 @@ NO_HEADERS = {
 # Extra compiler flags for frameworks whose headers include each other
 # by short names. FW is replaced with the Frameworks folder.
 FLAGS = {
-    "Tcl": ["-IFW/Tcl.framework/Headers"],
-    "Tk": ["-DMAC_OSX_TK", "-IFW/Tcl.framework/Headers", "-IFW/Tk.framework/Headers"],
+    "Tcl": ["-DMAC_OSX_TCL", "-IFW/Tcl.framework/Headers"],
+    "Tk": ["-DMAC_OSX_TCL", "-DMAC_OSX_TK", "-IFW/Tcl.framework/Headers",
+           "-IFW/Tk.framework/Headers"],
 }
 
 # Extra compiler flags for a framework on one architecture. The vector
@@ -103,7 +116,7 @@ UMBRELLAS = {
     "Kerberos": ["Kerberos.h", "gssapi.h", "gssapi_krb5.h", "krb.h", "KClient.h"],
     "Python": ["Python.h"],
     "Tcl": ["tcl.h"],
-    "Tk": ["tk.h"],
+    "Tk": ["tk.h", "tkIntXlibDecls.h", "tkMacOSX.h"],
     "OpenAL": ["al.h", "alc.h", "alut.h"],
     "LDAP": ["ldap.h", "lber.h"],
     "PCSC": ["winscard.h", "wintypes.h", "musclecard.h"],
@@ -125,16 +138,145 @@ UMBRELLAS = {
 }
 
 
+# Private names. Each entry is (groups, kind, pattern, reason). GROUPS is
+# a tuple of framework and library names, or None for all of them. KIND
+# is "c" for C functions and variables or "class" for Objective-C
+# classes. PATTERN is a regular expression for re.search, or ALIAS.
+# REASON tells why the names are private; docs/parity.md gives it too.
+#
+# A name that a header declares is never private: the patterns only
+# remove exported names that no header declares. Add a pattern only when
+# a sample of the exported names (parity.py --private) shows that it
+# matches private names only.
+#
+# Names with a leading underscore in C (symbols that start with "__")
+# are not counted at all (see classify).
+ALIAS = "alias"
+
+PRIVATE = [
+    (None, "class", r"^_",
+     "Objective-C classes with a leading underscore are private by convention"),
+    (None, "class", r"^NSCF",
+     "toll-free bridged CoreFoundation classes; programs use the NS classes"),
+    (None, "class", r"Private$",
+     "classes that hold the private state of a public class"),
+    (("ApplicationServices",), "c", r"^CGS[A-Z]",
+     "private interface of the window server (CoreGraphics Services)"),
+    (("ApplicationServices",), "c", r"^CPS[A-Z]",
+     "private interface of the process manager (CoreProcesses)"),
+    (("ApplicationServices",), "c", r"^(FO|LLC|OFA)[A-Z]",
+     "private font object, line layout and font access layers of ATS"),
+    (("Accelerate", "vecLib"), "c", ALIAS,
+     "other spellings (DGESV, DGESV_, dgesv, vvsqrtf_) of a declared "
+     "BLAS, LAPACK or vForce name, for Fortran callers"),
+    (("QuickTime",), "c", r"^(WF|Warhol|QTVU|Dbg)[A-Z]",
+     "private file, alias, visual unit and debug layers of QuickTime"),
+    (("QuickTime",), "c", r"_priv$",
+     "private variants of other QuickTime functions"),
+    (("Tcl", "libtcl8"), "c", r"^Tcl[A-Za-z]",
+     "internal functions of Tcl (tclInt.h, tclIntDecls.h and "
+     "tclIntPlatDecls.h); the public names start with Tcl_"),
+    (("Tcl", "libtcl8"), "c", r"^Tcl_\w+ObjCmd$",
+     "procedures of the built-in Tcl commands (tclInt.h)"),
+    (("Tcl", "libtcl8"), "c", r"^tclp?(?!(Plat)?StubsPtr$)[A-Z]",
+     "internal variables of Tcl (object types, stub tables and others)"),
+    (("Tk",), "c", r"^Tk[A-Za-z]",
+     "internal functions of Tk (tkInt.h, tkIntDecls.h and "
+     "tkIntPlatDecls.h); the public names start with Tk_"),
+    (("Tk",), "c", r"^Tk_\w+Cmd$",
+     "procedures of the built-in Tk commands (tkInt.h)"),
+    (("Tk",), "c", r"^tkp?(?!(Plat|IntXlib)?StubsPtr$)[A-Z]",
+     "internal variables of Tk (object types, stub tables and others)"),
+    (("Tk",), "c",
+     r"ToAscii$|^print(Point|Rect|Region|WindowTitle)$|^(classicEventNames|msgNames)$",
+     "debug helpers of Tk on Mac OS X (tkMacOSXDebug.c)"),
+    (("libcurl",), "c", r"^(Curl_|curlx_)",
+     "internal functions of libcurl; the public names start with curl_"),
+    (("libcurl",), "c", r"^curl_(jmpenv|memdebug)$",
+     "internal state of the name resolver and the memory debugger"),
+    (("libpcap",), "c", r"^gen_",
+     "code generator of the filter compiler (gencode.h)"),
+    (("libpcap",), "c", r"^pcap__|^pcap_(lex|parse|lval|char|nerrs|text|leng|in|out|wrap|restart)$",
+     "scanner and parser of the filter compiler, made by lex and yacc "
+     "with the prefix pcap_"),
+    (("libpcap",), "c",
+     r"^(bpf_error|bpf_optimize|icode_to_fcode|install_bpf_program|finish_parse|"
+     r"lex_init|lex_cleanup|sappend|sdup|n_errors|no_optimize|"
+     r"blocks|edges|levels|space|vmap|vnode_base|next_vnode|eproto_db)$",
+     "internal functions and variables of the filter compiler and optimizer"),
+    (("libpcap",), "c",
+     r"^(pcap_(add_if|platform_finddevs|read|offline_read|fddipad|getnonblock_fd|"
+     r"setnonblock_fd|strcasecmp)|add_addr_to_iflist|add_or_find_if|dup_sockaddr)$",
+     "internal functions of libpcap (pcap-int.h)"),
+    (("libsqlite3",), "c", r"^(?!sqlite3_)",
+     "internal functions of SQLite; the public names start with sqlite3_"),
+    (("libsqlite3",), "c",
+     r"^sqlite3_(btree_trace|interrupt_count|malloc_failed|os_trace|search_count|sort_count)$",
+     "test and trace counters of SQLite (sqliteInt.h)"),
+    (("libssl",), "c", r"^(ssl|sslv2|sslv3|sslv23|ssl2|ssl3|ssl23|tls1|tlsv1)_",
+     "internal functions of OpenSSL (ssl_locl.h); the public names start "
+     "with SSL_"),
+    (("libssl",), "c", r"^SSL(23)?_version_str$",
+     "version strings of the protocol modules (ssl_locl.h)"),
+]
+
+
+def compile_private():
+    """Return PRIVATE with each pattern compiled, as (groups, kind, regex, reason)."""
+    return [(g, k, p if p == ALIAS else re.compile(p), r) for g, k, p, r in PRIVATE]
+
+
+def fold(name):
+    """Return NAME in lower case without the trailing underscores."""
+    return name.lower().rstrip("_")
+
+
+def private_names(name, cnames, classes, idents, iclasses, table):
+    """Return (private, kept) for the group NAME.
+
+    PRIVATE holds the names that match an entry of TABLE and that no
+    header declares. KEPT holds the names that match an entry but that a
+    header declares. Both are dicts: C name or "@class" -> reason.
+    """
+    out, kept = {}, {}
+    folded = None
+    for groups, kind, rx, reason in table:
+        if groups is not None and name not in groups:
+            continue
+        if kind == "class":
+            for c in classes:
+                if rx.search(c):
+                    (kept if c in iclasses else out).setdefault("@" + c, reason)
+            continue
+        if rx == ALIAS:
+            if folded is None:
+                folded = {fold(n) for n in cnames & idents}
+            for n in cnames - idents:
+                if fold(n) in folded:
+                    out.setdefault(n, reason)
+            continue
+        for n in cnames:
+            if rx.search(n):
+                (kept if n in idents else out).setdefault(n, reason)
+    return out, kept
+
 def lib_includes(name):
     """Return the headers of the /usr/lib library NAME that exist in include/.
 
     An entry "DIR/*" stands for every header in include/DIR. libxml2's
     headers are in include/libxml2/libxml and are included as <libxml/...>.
+    An entry "NAME.framework/HEADER" is a header of a framework in
+    frameworks/, included as <NAME/HEADER>.
     """
     inc = os.path.join(HERE, "include")
     out = []
     for h in USR_LIB_HEADERS.get(name, []):
-        if h.endswith("/*"):
+        m = re.match(r"([^/]+)\.framework/(.+)$", h)
+        if m:
+            if os.path.exists(os.path.join(HERE, "frameworks", m.group(1) + ".framework",
+                                           "Headers", m.group(2))):
+                out.append("%s/%s" % m.groups())
+        elif h.endswith("/*"):
             folder = h[:-2]
             for f in sorted(glob.glob(os.path.join(inc, folder, "*.h"))):
                 rel = os.path.relpath(f, inc)
@@ -233,6 +375,11 @@ def raw_idents(top):
     return out
 
 
+def pct(have, total):
+    """Return HAVE of TOTAL as a whole percentage, or "-" when TOTAL is 0."""
+    return "%d%%" % (100 * have // total) if total else "-"
+
+
 def main():
     """Parse the arguments, measure each framework and print the table."""
     ap = argparse.ArgumentParser()
@@ -241,8 +388,13 @@ def main():
     ap.add_argument("--clang", default=os.environ.get("CLANG", "clang"))
     ap.add_argument("--update", metavar="FILE",
                     help="replace the table between the parity markers of FILE")
-    ap.add_argument("--missing")
+    ap.add_argument("--missing", metavar="FRAMEWORK",
+                    help="print the public exported names that no header declares")
+    ap.add_argument("--private", metavar="FRAMEWORK", nargs="?", const="",
+                    help="print the private names that the public parity excludes "
+                         "(all frameworks when FRAMEWORK is not given)")
     args = ap.parse_args()
+    only = args.missing or args.private or None
 
     libs = exports.read(os.path.join(HERE, "exports", args.release, args.arch + ".exports"))
     groups = {}
@@ -259,52 +411,66 @@ def main():
             continue
         groups.setdefault(key, set()).update(lib.symbols)
 
+    table = compile_private()
     tmp = tempfile.mkdtemp(prefix="parity-")
     rows = []
     try:
         fwroot = make_tree(tmp)
         for (kind, name) in sorted(groups, key=lambda k: (k[0] != "framework", k[1].lower())):
-            if args.missing and name != args.missing:
+            if only and name != only:
                 continue
             cnames, classes = classify(groups[(kind, name)])
             if kind == "framework":
                 includes = headers_of(os.path.join(fwroot, name + ".framework"), name)
+                flags = FLAGS.get(name, []) + ARCH_FLAGS.get((name, args.arch), [])
             else:
                 includes = lib_includes(name)
-            flags = [f.replace("FW", fwroot) for f in FLAGS.get(name, [])] if kind == "framework" else []
-            if kind == "framework":
-                flags += ARCH_FLAGS.get((name, args.arch), [])
+                flags = LIB_FLAGS.get(name, [])
+            flags = [f.replace("FW", fwroot) for f in flags]
             idents, iclasses, ok = declared(args.clang, tmp, includes, args.release, args.arch, flags)
             if kind == "lib" and name == "libSystem":
                 # The C library has no umbrella header: read every header.
                 idents |= raw_idents(os.path.join(HERE, "include"))
                 ok = True
-            have_c = cnames & idents
-            have_cls = classes & iclasses
+            priv, kept = private_names(name, cnames, classes, idents, iclasses, table)
+            have = len(cnames & idents) + len(classes & iclasses)
             total = len(cnames) + len(classes)
-            have = len(have_c) + len(have_cls)
-            rows.append((kind, name, bool(includes), ok, total, have))
-            if args.missing:
+            rows.append((kind, name, bool(includes), ok, total, have, len(priv)))
+            if args.missing is not None:
                 for n in sorted(cnames - idents):
-                    print(n)
+                    if n not in priv:
+                        print(n)
                 for n in sorted(classes - iclasses):
-                    print("@" + n)
+                    if "@" + n not in priv:
+                        print("@" + n)
+            if args.private is not None:
+                label = name + (".framework" if kind == "framework" else "")
+                print("# %s: %d private names" % (label, len(priv)))
+                for n in sorted(priv):
+                    print("%s\t%s" % (n, priv[n]))
+                if kept:
+                    print("# %s: %d declared names that match a pattern (kept)" % (label, len(kept)))
+                    for n in sorted(kept):
+                        print("%s\t%s" % (n, kept[n]))
     finally:
         shutil.rmtree(tmp)
-    if args.missing:
+    if only is not None or args.private is not None:
         return
 
-    lines = ["| %s | Headers | Exported | Declared | Parity |" % "Framework or library",
-             "| --- | --- | ---: | ---: | ---: |"]
-    tot = tot_have = 0
-    for kind, name, has, ok, total, have in rows:
+    lines = ["| %s | Headers | Exported | Declared | Parity | Private | Public parity |"
+             % "Framework or library",
+             "| --- | --- | ---: | ---: | ---: | ---: | ---: |"]
+    tot = tot_have = tot_priv = 0
+    for kind, name, has, ok, total, have, npriv in rows:
         label = name + (".framework" if kind == "framework" else "")
         state = "yes" if has and ok else ("errors" if has else "no")
-        pct = "%d%%" % (100 * have // total) if total else "-"
-        lines.append("| %s | %s | %d | %d | %s |" % (label, state, total, have, pct))
+        lines.append("| %s | %s | %d | %d | %s | %d | %s |" % (
+            label, state, total, have, pct(have, total), npriv, pct(have, total - npriv)))
         tot += total
         tot_have += have
-    lines.append("| **All** | | %d | %d | %d%% |" % (tot, tot_have, 100 * tot_have // max(tot, 1)))
+        tot_priv += npriv
+    lines.append("| **All** | | %d | %d | %s | %d | %s |" % (
+        tot, tot_have, pct(tot_have, tot), tot_priv, pct(tot_have, tot - tot_priv)))
     text = "\n".join(lines) + "\n"
     if args.update:
         with open(args.update) as f:
@@ -314,7 +480,6 @@ def main():
         with open(args.update, "w") as f:
             f.write(doc[:a] + text + doc[b:])
     sys.stdout.write(text)
-
 
 if __name__ == "__main__":
     main()

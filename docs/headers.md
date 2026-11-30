@@ -811,17 +811,29 @@ source releases (`generic/` and `xlib/X11/`). Mac OS X 10.3 has Tcl
 | `tcl.h`, `tclDecls.h`, `tclPlatDecls.h` | The Tcl interface. |
 | `tk.h`, `tkDecls.h`, `tkPlatDecls.h` | The Tk interface. |
 | `X11/*.h`, `tkIntXlibDecls.h` | The Xlib subset that Tk for Mac OS X uses. |
+| `tkMacOSX.h` | The Aqua interface of Tk: the embedding callback types and the `MAC_OSX_TK` functions of `tkPlatDecls.h`. Written for this SDK. |
 
 The headers include each other by their short names (`<tcl.h>`,
 `<X11/Xlib.h>`). Thus a program gives `-I` options for the two Headers
 folders, as on Mac OS X. A program that uses Tk also defines
-`MAC_OSX_TK`.
+`MAC_OSX_TK`. `tkMacOSX.h` defines `MAC_OSX_TK` when it is not defined.
+The two Mac OS X functions of `tclPlatDecls.h`
+(`Tcl_MacOSXOpenBundleResources` and
+`Tcl_MacOSXOpenVersionedBundleResources`) need `MAC_OSX_TCL`.
 
 As on Mac OS X, the sysroot also has links in `usr/include` to the public
 Tcl and Tk headers (`tcl.h`, `tclDecls.h`, `tclPlatDecls.h`, `tk.h`,
 `tkDecls.h`, `tkPlatDecls.h` and `tkIntXlibDecls.h`). `build-sysroot.sh`
-makes the links only for a release that has the framework. The SDK does
-not have `tkMacOSX.h`, because it includes the private header `tkInt.h`.
+makes the links only for a release that has the framework.
+
+The `tkMacOSX.h` of the Tk sources includes the private header
+`tkInt.h`. Thus the SDK has its own `tkMacOSX.h`. It includes
+`<Carbon/Carbon.h>` and `tk.h`, declares `TkWindow` as an incomplete
+type (when `tkInt.h` is not included), and defines the five
+`Tk_MacOSXEmbed...Proc` types. Then it includes `tkPlatDecls.h`.
+A program that includes `tk.h` and `Carbon.h` must define `MAC_OSX_TK`
+or include `tkMacOSX.h` first. If not, the X11 `Cursor` type of `tk.h`
+and the QuickDraw `Cursor` type have the same name.
 
 ## CoreMIDI
 
