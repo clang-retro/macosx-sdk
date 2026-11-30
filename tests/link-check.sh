@@ -87,7 +87,9 @@ for release in "$@"; do
        build "$arch" "$release" frameworks105 "$here/link/frameworks105.m" -framework CalendarStore \
          -framework QuickLook -framework ScriptingBridge -framework JavaScriptCore \
          -framework LatentSemanticMapping -framework PubSub -framework CoreVideo \
-         -framework ApplicationServices -framework Foundation -lobjc ;;
+         -framework ApplicationServices -framework Foundation -lobjc
+       build "$arch" "$release" probes105 "$here/measure/probes105.c" -framework CoreFoundation \
+         -framework CoreServices -framework QuickLook -framework Security ;;
     esac
     case $release in
     10.4|10.5)
