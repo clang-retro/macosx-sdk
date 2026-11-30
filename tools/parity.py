@@ -74,13 +74,35 @@ USR_LIB_HEADERS = {
     # Tcl 8.3. Its public interface is a part of the Tcl 8.4 interface
     # of Tcl.framework, thus the framework headers measure it.
     "libtcl8": ["Tcl.framework/tcl.h"],
+    # The libraries of Mac OS X 10.5 (headers/darwin-10.5.manifest).
+    "libapr": ["apr-1/*"],
+    "libaprutil": ["apr-1/*"],
+    "libneon": ["neon/*"],
+    "libexpat": ["expat.h"],
+    "libfcgi": ["fcgi_config.h", "fcgios.h", "fcgiapp.h", "fcgi_stdio.h"],
+    "libwrap": ["tcpd.h"],
+    "libxar": ["xar/xar.h"],
+    "libffi": ["ffi/ffi.h", "ffi/ffi_common.h"],
+    "libdtrace": ["dtrace.h"],
 }
+# The Subversion libraries (not the SWIG bindings) share one header folder.
+for _svn in ("client", "delta", "diff", "fs", "fs_fs", "ra", "ra_dav", "ra_local",
+             "ra_svn", "repos", "subr", "wc"):
+    USR_LIB_HEADERS["libsvn_" + _svn] = ["subversion-1/*"]
 
 # Extra compiler flags for /usr/lib libraries. FW is replaced with the
 # Frameworks folder.
 LIB_FLAGS = {
     "libtcl8": ["-DMAC_OSX_TCL", "-IFW/Tcl.framework/Headers"],
+    # libffi of 10.5 needs MACOSX (ffi/ffi.h), and dtrace.h needs
+    # _LONGLONG_TYPE for the 32-bit GElf types, as their projects build.
+    "libffi": ["-DMACOSX"],
+    "libdtrace": ["-D_LONGLONG_TYPE"],
 }
+# The APR and Subversion headers include the APR headers as <apr.h>.
+# FW/../../.. is the top of the sysroot.
+for _name in [n for n in USR_LIB_HEADERS if n.startswith(("libsvn_", "libapr"))]:
+    LIB_FLAGS[_name] = ["-isystem", "FW/../../../usr/include/apr-1"]
 
 # Libraries of /usr/lib that Apple's SDK does not give headers for.
 NO_HEADERS = {
@@ -976,6 +998,49 @@ PRIVATE = [
      r"^DiskArb|^(DARegisterIdleCallback|kDAApprovalRunLoopMode)$",
      "the old DiskArb interface of Mac OS X 10.0 to 10.3, which had no public header, "
      "and private functions of the DiskArbitration framework of 10.4"),
+    # The open-source libraries of Mac OS X 10.5 (headers/darwin-10.5.manifest).
+    (("libsvn_client", "libsvn_delta", "libsvn_diff", "libsvn_fs", "libsvn_fs_fs", "libsvn_ra",
+      "libsvn_ra_dav", "libsvn_ra_local", "libsvn_ra_svn", "libsvn_repos", "libsvn_subr",
+      "libsvn_wc"), "c",
+     r"^(?!svn_(cmdline__getopt_init|error__locate|sort__hash)$)svn_[a-z0-9_]*?[a-z0-9]__[a-z]",
+     "internal functions of Subversion: a name with two underscores after the library "
+     "name (svn_wc__..., svn_fs_fs__...) is private to the Subversion libraries, but not "
+     "svn_cmdline__getopt_init, svn_error__locate and svn_sort__hash, which the public "
+     "headers declare"),
+    (("libsvn_subr",), "c", r"^uri_autoescape_chars$",
+     "internal table of the URI functions of libsvn_subr (path.c)"),
+    (("libapr",), "c",
+     r"^apr__SHA(256|384|512)_|^apr_unix_|^apr_(filepath_list_(merge|split)_impl|inet_ntop|"
+     r"inet_pton|proc_mutex_unix_setup_lock|sockaddr_vars_set)$",
+     "internal functions of APR: the SHA-2 code of the random functions and the functions "
+     "of the include/arch headers, which are not installed"),
+    (("libaprutil",), "c", r"^apu__sdbm_|^apr_(dbd_sqlite3_driver|dbm_type_sdbm|posix_perms2mode)$",
+     "internal functions and driver tables of APR-util (sdbm_private.h, apr_dbd_internal.h, "
+     "apr_dbm_private.h)"),
+    (("libexpat",), "c", r"^Xml[A-Z]",
+     "internal functions of expat (xmltok.h, xmlrole.h); the public names start with XML_"),
+    (("libwrap",), "c", r"^(fix_options|percent_m|skip_ipv6_addrs|tcpd_buf|main|sccsid)$",
+     "internal functions and variables of tcp_wrappers that tcpd.h does not declare"),
+    (("libffi",), "c",
+     r"^ffi_(call_(AIX|DARWIN|SYSV)|closure_ASM|closure_helper_DARWIN|prep_args)$",
+     "the assembly and helper functions of the PowerPC and Intel ports of libffi"),
+    (("libdtrace",), "c", r"^ctf_",
+     "the CTF type library that libdtrace contains (libctf); its headers are not installed"),
+    (("libdtrace",), "c",
+     r"^(Pstate|Pstatus|Pxlookup_by_addr|dtrace_(aggregate_hash|analyze|collect|farm|"
+     r"ld_create_dof|setup|sprintf))$",
+     "internal functions of libdtrace and of its libproc layer (libproc.h, dt_impl.h, dt_ld.h)"),
+    (("libxar",), "c",
+     r"^xar_(1VersionNumber|1VersionString|arcmod_(archive|extract|verify)|arcmods|attr_(free|new)|"
+     r"attrcopy_(from_heap|from_heap_to_heap|to_heap)|(bzip|gzip)_(fromheap|toheap)_(done|in)|"
+     r"(darwinattr|ext2attr|fbsdattr|linuxattr|stat)_(archive|extract)|"
+     r"data_(archive|extract|read|verify|write)|datamods|file_(find|free|new|replicate|serialize|"
+     r"unserialize)|(from|to)_base64|hash_(archived|archived_in|done|out_done|unarchived|"
+     r"unarchived_out)|heap_to_archive|macho_(done|in)|prop_(find|free|new|replicate_r|serialize|"
+     r"unserialize)|(read|write)_fd|script_(done|in)|set_perm|signature_(remove|serialize|"
+     r"unserialize)|subdoc_(serialize|unserialize)|swap32|underbar_check)$",
+     "internal functions of libxar (the headers of xar/lib, which are not installed) and the "
+     "version variables that Xcode makes"),
 ]
 
 

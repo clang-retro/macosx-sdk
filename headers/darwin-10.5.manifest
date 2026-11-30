@@ -1,0 +1,154 @@
+# Headers of the open-source libraries that only Mac OS X 10.5 has.
+# tools/install-headers.py installs them into include/ in the same way
+# as headers/darwin.manifest. build-sysroot.sh removes them from the
+# sysroots of 10.0 to 10.4.
+# Columns: installed path (under usr/include), source (project-tag/path),
+# transform, and for the configure and autoheader transforms a values
+# file in headers/configure/. Transforms: copy, xnu (see
+# headers/darwin.manifest), configure (put the values in place of the
+# @NAME@ names, as config.status does for a .h.in file), autoheader
+# (change each "#undef NAME" to "#define NAME VALUE", or to a comment
+# when the values file does not give NAME, as config.status does for a
+# configuration header).
+apr-1/apr_allocator.h	apr-12/apr/apr/include/apr_allocator.h	copy
+apr-1/apr_atomic.h	apr-12/apr/apr/include/apr_atomic.h	copy
+apr-1/apr_dso.h	apr-12/apr/apr/include/apr_dso.h	copy
+apr-1/apr_env.h	apr-12/apr/apr/include/apr_env.h	copy
+apr-1/apr_errno.h	apr-12/apr/apr/include/apr_errno.h	copy
+apr-1/apr_file_info.h	apr-12/apr/apr/include/apr_file_info.h	copy
+apr-1/apr_file_io.h	apr-12/apr/apr/include/apr_file_io.h	copy
+apr-1/apr_fnmatch.h	apr-12/apr/apr/include/apr_fnmatch.h	copy
+apr-1/apr_general.h	apr-12/apr/apr/include/apr_general.h	copy
+apr-1/apr_getopt.h	apr-12/apr/apr/include/apr_getopt.h	copy
+apr-1/apr_global_mutex.h	apr-12/apr/apr/include/apr_global_mutex.h	copy
+apr-1/apr_hash.h	apr-12/apr/apr/include/apr_hash.h	copy
+apr-1/apr_inherit.h	apr-12/apr/apr/include/apr_inherit.h	copy
+apr-1/apr_lib.h	apr-12/apr/apr/include/apr_lib.h	copy
+apr-1/apr_mmap.h	apr-12/apr/apr/include/apr_mmap.h	copy
+apr-1/apr_network_io.h	apr-12/apr/apr/include/apr_network_io.h	copy
+apr-1/apr_poll.h	apr-12/apr/apr/include/apr_poll.h	copy
+apr-1/apr_pools.h	apr-12/apr/apr/include/apr_pools.h	copy
+apr-1/apr_portable.h	apr-12/apr/apr/include/apr_portable.h	copy
+apr-1/apr_proc_mutex.h	apr-12/apr/apr/include/apr_proc_mutex.h	copy
+apr-1/apr_random.h	apr-12/apr/apr/include/apr_random.h	copy
+apr-1/apr_ring.h	apr-12/apr/apr/include/apr_ring.h	copy
+apr-1/apr_shm.h	apr-12/apr/apr/include/apr_shm.h	copy
+apr-1/apr_signal.h	apr-12/apr/apr/include/apr_signal.h	copy
+apr-1/apr_strings.h	apr-12/apr/apr/include/apr_strings.h	copy
+apr-1/apr_support.h	apr-12/apr/apr/include/apr_support.h	copy
+apr-1/apr_tables.h	apr-12/apr/apr/include/apr_tables.h	copy
+apr-1/apr_thread_cond.h	apr-12/apr/apr/include/apr_thread_cond.h	copy
+apr-1/apr_thread_mutex.h	apr-12/apr/apr/include/apr_thread_mutex.h	copy
+apr-1/apr_thread_proc.h	apr-12/apr/apr/include/apr_thread_proc.h	copy
+apr-1/apr_thread_rwlock.h	apr-12/apr/apr/include/apr_thread_rwlock.h	copy
+apr-1/apr_time.h	apr-12/apr/apr/include/apr_time.h	copy
+apr-1/apr_user.h	apr-12/apr/apr/include/apr_user.h	copy
+apr-1/apr_version.h	apr-12/apr/apr/include/apr_version.h	copy
+apr-1/apr_want.h	apr-12/apr/apr/include/apr_want.h	copy
+apr-1/apr.h	apr-12/apr/apr/include/apr.h.in	configure	apr.h.values
+apr-1/apr_anylock.h	apr-12/apr-util/apr-util/include/apr_anylock.h	copy
+apr-1/apr_base64.h	apr-12/apr-util/apr-util/include/apr_base64.h	copy
+apr-1/apr_buckets.h	apr-12/apr-util/apr-util/include/apr_buckets.h	copy
+apr-1/apr_date.h	apr-12/apr-util/apr-util/include/apr_date.h	copy
+apr-1/apr_dbd.h	apr-12/apr-util/apr-util/include/apr_dbd.h	copy
+apr-1/apr_dbm.h	apr-12/apr-util/apr-util/include/apr_dbm.h	copy
+apr-1/apr_hooks.h	apr-12/apr-util/apr-util/include/apr_hooks.h	copy
+apr-1/apr_ldap_init.h	apr-12/apr-util/apr-util/include/apr_ldap_init.h	copy
+apr-1/apr_ldap_option.h	apr-12/apr-util/apr-util/include/apr_ldap_option.h	copy
+apr-1/apr_ldap_url.h	apr-12/apr-util/apr-util/include/apr_ldap_url.h	copy
+apr-1/apr_md4.h	apr-12/apr-util/apr-util/include/apr_md4.h	copy
+apr-1/apr_md5.h	apr-12/apr-util/apr-util/include/apr_md5.h	copy
+apr-1/apr_optional.h	apr-12/apr-util/apr-util/include/apr_optional.h	copy
+apr-1/apr_optional_hooks.h	apr-12/apr-util/apr-util/include/apr_optional_hooks.h	copy
+apr-1/apr_queue.h	apr-12/apr-util/apr-util/include/apr_queue.h	copy
+apr-1/apr_reslist.h	apr-12/apr-util/apr-util/include/apr_reslist.h	copy
+apr-1/apr_rmm.h	apr-12/apr-util/apr-util/include/apr_rmm.h	copy
+apr-1/apr_sdbm.h	apr-12/apr-util/apr-util/include/apr_sdbm.h	copy
+apr-1/apr_sha1.h	apr-12/apr-util/apr-util/include/apr_sha1.h	copy
+apr-1/apr_strmatch.h	apr-12/apr-util/apr-util/include/apr_strmatch.h	copy
+apr-1/apr_uri.h	apr-12/apr-util/apr-util/include/apr_uri.h	copy
+apr-1/apr_uuid.h	apr-12/apr-util/apr-util/include/apr_uuid.h	copy
+apr-1/apr_xlate.h	apr-12/apr-util/apr-util/include/apr_xlate.h	copy
+apr-1/apr_xml.h	apr-12/apr-util/apr-util/include/apr_xml.h	copy
+apr-1/apu_version.h	apr-12/apr-util/apr-util/include/apu_version.h	copy
+apr-1/apu.h	apr-12/apr-util/apr-util/include/apu.h.in	configure	apu.h.values
+apr-1/apu_want.h	apr-12/apr-util/apr-util/include/apu_want.h.in	configure	apu_want.h.values
+apr-1/apr_ldap.h	apr-12/apr-util/apr-util/include/apr_ldap.h.in	configure	apr_ldap.h.values
+subversion-1/svn_auth.h	subversion-16/subversion/subversion/include/svn_auth.h	copy
+subversion-1/svn_base64.h	subversion-16/subversion/subversion/include/svn_base64.h	copy
+subversion-1/svn_client.h	subversion-16/subversion/subversion/include/svn_client.h	copy
+subversion-1/svn_cmdline.h	subversion-16/subversion/subversion/include/svn_cmdline.h	copy
+subversion-1/svn_config.h	subversion-16/subversion/subversion/include/svn_config.h	copy
+subversion-1/svn_ctype.h	subversion-16/subversion/subversion/include/svn_ctype.h	copy
+subversion-1/svn_dav.h	subversion-16/subversion/subversion/include/svn_dav.h	copy
+subversion-1/svn_delta.h	subversion-16/subversion/subversion/include/svn_delta.h	copy
+subversion-1/svn_diff.h	subversion-16/subversion/subversion/include/svn_diff.h	copy
+subversion-1/svn_dso.h	subversion-16/subversion/subversion/include/svn_dso.h	copy
+subversion-1/svn_error.h	subversion-16/subversion/subversion/include/svn_error.h	copy
+subversion-1/svn_error_codes.h	subversion-16/subversion/subversion/include/svn_error_codes.h	copy
+subversion-1/svn_fs.h	subversion-16/subversion/subversion/include/svn_fs.h	copy
+subversion-1/svn_hash.h	subversion-16/subversion/subversion/include/svn_hash.h	copy
+subversion-1/svn_io.h	subversion-16/subversion/subversion/include/svn_io.h	copy
+subversion-1/svn_md5.h	subversion-16/subversion/subversion/include/svn_md5.h	copy
+subversion-1/svn_nls.h	subversion-16/subversion/subversion/include/svn_nls.h	copy
+subversion-1/svn_opt.h	subversion-16/subversion/subversion/include/svn_opt.h	copy
+subversion-1/svn_path.h	subversion-16/subversion/subversion/include/svn_path.h	copy
+subversion-1/svn_pools.h	subversion-16/subversion/subversion/include/svn_pools.h	copy
+subversion-1/svn_props.h	subversion-16/subversion/subversion/include/svn_props.h	copy
+subversion-1/svn_quoprint.h	subversion-16/subversion/subversion/include/svn_quoprint.h	copy
+subversion-1/svn_ra.h	subversion-16/subversion/subversion/include/svn_ra.h	copy
+subversion-1/svn_ra_svn.h	subversion-16/subversion/subversion/include/svn_ra_svn.h	copy
+subversion-1/svn_repos.h	subversion-16/subversion/subversion/include/svn_repos.h	copy
+subversion-1/svn_sorts.h	subversion-16/subversion/subversion/include/svn_sorts.h	copy
+subversion-1/svn_string.h	subversion-16/subversion/subversion/include/svn_string.h	copy
+subversion-1/svn_subst.h	subversion-16/subversion/subversion/include/svn_subst.h	copy
+subversion-1/svn_time.h	subversion-16/subversion/subversion/include/svn_time.h	copy
+subversion-1/svn_types.h	subversion-16/subversion/subversion/include/svn_types.h	copy
+subversion-1/svn_user.h	subversion-16/subversion/subversion/include/svn_user.h	copy
+subversion-1/svn_utf.h	subversion-16/subversion/subversion/include/svn_utf.h	copy
+subversion-1/svn_version.h	subversion-16/subversion/subversion/include/svn_version.h	copy
+subversion-1/svn_wc.h	subversion-16/subversion/subversion/include/svn_wc.h	copy
+subversion-1/svn_xml.h	subversion-16/subversion/subversion/include/svn_xml.h	copy
+neon/ne_request.h	neon-8/neon/src/ne_request.h	copy
+neon/ne_session.h	neon-8/neon/src/ne_session.h	copy
+neon/ne_utils.h	neon-8/neon/src/ne_utils.h	copy
+neon/ne_uri.h	neon-8/neon/src/ne_uri.h	copy
+neon/ne_socket.h	neon-8/neon/src/ne_socket.h	copy
+neon/ne_basic.h	neon-8/neon/src/ne_basic.h	copy
+neon/ne_207.h	neon-8/neon/src/ne_207.h	copy
+neon/ne_props.h	neon-8/neon/src/ne_props.h	copy
+neon/ne_xml.h	neon-8/neon/src/ne_xml.h	copy
+neon/ne_dates.h	neon-8/neon/src/ne_dates.h	copy
+neon/ne_string.h	neon-8/neon/src/ne_string.h	copy
+neon/ne_defs.h	neon-8/neon/src/ne_defs.h	copy
+neon/ne_locks.h	neon-8/neon/src/ne_locks.h	copy
+neon/ne_alloc.h	neon-8/neon/src/ne_alloc.h	copy
+neon/ne_md5.h	neon-8/neon/src/ne_md5.h	copy
+neon/ne_i18n.h	neon-8/neon/src/ne_i18n.h	copy
+neon/ne_redirect.h	neon-8/neon/src/ne_redirect.h	copy
+neon/ne_auth.h	neon-8/neon/src/ne_auth.h	copy
+neon/ne_compress.h	neon-8/neon/src/ne_compress.h	copy
+neon/ne_acl.h	neon-8/neon/src/ne_acl.h	copy
+neon/ne_ssl.h	neon-8/neon/src/ne_ssl.h	copy
+neon/ne_xmlreq.h	neon-8/neon/src/ne_xmlreq.h	copy
+expat.h	expat-6/expat/lib/expat.h	copy
+expat_external.h	expat-6/expat/lib/expat_external.h	copy
+fastcgi.h	FastCGI-4/fcgi/include/fastcgi.h	copy
+fcgi_stdio.h	FastCGI-4/fcgi/include/fcgi_stdio.h	copy
+fcgiapp.h	FastCGI-4/fcgi/include/fcgiapp.h	copy
+fcgimisc.h	FastCGI-4/fcgi/include/fcgimisc.h	copy
+fcgio.h	FastCGI-4/fcgi/include/fcgio.h	copy
+fcgios.h	FastCGI-4/fcgi/include/fcgios.h	copy
+fcgi_config.h	FastCGI-4/fcgi/fcgi_config.h.in	autoheader	fcgi_config.h.values
+tcpd.h	tcp_wrappers-18/tcp_wrappers/tcpd.h	copy
+xar/xar.h	xar-36.1/xar/include/xar.h	copy
+ffi/ffi.h	libffi-10/include/ffi.h	copy
+ffi/ffi_common.h	libffi-10/include/ffi_common.h	copy
+ffi/fficonfig.h	libffi-10/include/fficonfig.h	copy
+ffi/ffitarget.h	libffi-10/include/ffitarget.h	copy
+ffi/ppc-ffitarget.h	libffi-10/include/ppc-ffitarget.h	copy
+ffi/x86-ffitarget.h	libffi-10/include/x86-ffitarget.h	copy
+ffi/ppc-darwin.h	libffi-10/powerpc/ppc-darwin.h	copy
+dtrace.h	dtrace-48/head/dtrace.h	copy
+sys/dtrace.h	xnu-1228.5.20/bsd/sys/dtrace.h	xnu
+sys/dtrace_glue.h	xnu-1228.5.20/bsd/sys/dtrace_glue.h	xnu

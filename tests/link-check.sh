@@ -74,7 +74,10 @@ for release in "$@"; do
     esac
     case $release in
     10.5) build "$arch" "$release" coretext "$here/link/coretext.c" -framework ApplicationServices \
-         -framework CoreFoundation ;;
+         -framework CoreFoundation
+       build "$arch" "$release" oss105 "$here/link/oss105.c" \
+         -I"$SYSROOTS/macosx$release/usr/include/apr-1" -DMACOSX -D_LONGLONG_TYPE \
+         -lapr-1 -laprutil-1 -lsvn_subr-1 -lneon -lexpat -lxar -lffi -lfcgi -lwrap -ldtrace ;;
     esac
     case $release in
     10.4|10.5)

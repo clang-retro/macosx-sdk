@@ -1,0 +1,21 @@
+# The values that the configure script of APR-util 1.2.7 (apr-12) gives
+# for include/apr_ldap.h.in on Mac OS X 10.5. The Makefile of apr-12 does
+# not give --with-ldap, and libaprutil of 10.5 has no apr_ldap functions.
+apu_has_ldap 0
+apu_has_ldap_netscape 0
+apu_has_ldap_solaris 0
+apu_has_ldap_novell 0
+apu_has_ldap_mozilla 0
+apu_has_ldap_openldap 0
+apu_has_ldap_microsoft 0
+apu_has_ldap_other 0
+lber_h
+ldap_h
+ldap_ssl_h
+apu_has_ldapssl_client_init 0
+apu_has_ldapssl_client_deinit 0
+apu_has_ldapssl_add_trusted_cert 0
+apu_has_ldap_start_tls_s 0
+apu_has_ldap_sslinit 0
+apu_has_ldapssl_init 0
+apu_has_ldapssl_install_routines 0

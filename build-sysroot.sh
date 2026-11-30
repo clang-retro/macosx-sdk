@@ -24,6 +24,18 @@ for release in "$@"; do
   sh "$here/crt/build.sh" "$release" "$root"
   mkdir -p "$root/usr"
   cp -R "$here/include" "$root/usr/include"
+  # The libraries of headers/darwin-10.5.manifest (APR, Subversion, neon,
+  # expat and others) are only in Mac OS X 10.5. The older sysroots do
+  # not get their headers, and not the folders that only they use.
+  case $release in
+  10.[0-4])
+    grep -v '^#' "$here/headers/darwin-10.5.manifest" | cut -f1 | while read -r h; do
+      rm -f "$root/usr/include/$h"
+      d=${h%/*}
+      [ "$d" = "$h" ] || rmdir -p "$root/usr/include/$d" 2>/dev/null || true
+    done
+    ;;
+  esac
   # Kernel.framework has headers only (for kernel extensions). It has no
   # library, thus make-stubs.py leaves only an empty Versions folder (the
   # Versions/Current link has no target). Its headers come from

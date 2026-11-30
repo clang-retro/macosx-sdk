@@ -191,6 +191,16 @@ Objective-C classes. These rules apply to all patterns:
 | libsqlite3 | `sqlite3_btree_trace`, `sqlite3_malloc_failed` and 4 other counters | C | Test and trace counters of SQLite (`sqliteInt.h`). |
 | libssl | `^(ssl\|ssl2\|ssl3\|ssl23\|tls1\|sslv2\|sslv3\|sslv23\|tlsv1)_` | C | Internal functions of OpenSSL (`ssl_locl.h`). The public names start with `SSL_`. |
 | libssl | `SSL_version_str`, `SSL23_version_str` | C | Version strings of the protocol modules (`ssl_locl.h`). |
+| libapr | `^apr__SHA(256\|384\|512)_`, `^apr_unix_`, `apr_inet_ntop`, `apr_inet_pton` and 4 other names | C | Internal functions of APR: the SHA-2 code of the random functions and the functions of the `include/arch` headers, which are not installed (10.5). |
+| libaprutil | `^apu__sdbm_`, `apr_dbd_sqlite3_driver`, `apr_dbm_type_sdbm`, `apr_posix_perms2mode` | C | Internal functions and driver tables of APR-util (`sdbm_private.h`, `apr_dbd_internal.h`, `apr_dbm_private.h`) (10.5). |
+| libsvn_* (not the SWIG libraries) | `^svn_..._name__...` (two underscores after the library name), but not `svn_cmdline__getopt_init`, `svn_error__locate` and `svn_sort__hash` | C | Functions that are private to the Subversion libraries (`svn_wc__...`, `svn_fs_fs__...`, `svn_ra_dav__...`). The three names that the public headers declare are not private (10.5). |
+| libsvn_subr | `uri_autoescape_chars` | C | Internal table of the URI functions (`path.c`) (10.5). |
+| libexpat | `^Xml[A-Z]` | C | Internal functions of expat (`xmltok.h`, `xmlrole.h`). The public names start with `XML_` (10.5). |
+| libwrap | `fix_options`, `percent_m`, `skip_ipv6_addrs`, `tcpd_buf`, `main`, `sccsid` | C | Internal functions and variables of tcp_wrappers that `tcpd.h` does not declare (10.5). |
+| libffi | `ffi_call_AIX`, `ffi_call_DARWIN`, `ffi_call_SYSV`, `ffi_closure_ASM`, `ffi_closure_helper_DARWIN`, `ffi_prep_args` | C | Assembly and helper functions of the PowerPC and Intel ports of libffi (10.5). |
+| libdtrace | `^ctf_` | C | The CTF type library (libctf) in libdtrace. Its headers are not installed (10.5). |
+| libdtrace | `Pstate`, `Pstatus`, `Pxlookup_by_addr`, `dtrace_setup`, `dtrace_sprintf` and 5 other names | C | Internal functions of libdtrace and of its libproc layer (`libproc.h`, `dt_impl.h`, `dt_ld.h`) (10.5). |
+| libxar | 70 names, such as `xar_file_new`, `xar_prop_serialize`, `xar_gzip_toheap_in`, `xar_1VersionString` | C | Internal functions of libxar (the headers of `xar/lib`, which are not installed) and the version variables that Xcode makes (10.5). |
 
 `libtcl8` (`/usr/lib/libtcl8.3.dylib`, Mac OS X 10.0 to 10.4) is Tcl
 8.3. It is not the same library as Tcl.framework (Tcl 8.4), but its
