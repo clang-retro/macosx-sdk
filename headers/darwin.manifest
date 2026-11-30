@@ -5,6 +5,7 @@
 # blocks, as the xnu build does for user headers).
 AssertMacros.h	CarbonHeaders-18.1/AssertMacros.h	copy
 AvailabilityMacros.h	CarbonHeaders-18.1/AvailabilityMacros.h	copy
+DNSServiceDiscovery/DNSServiceDiscovery.h	Libinfo-222.4.12/mdns.subproj/DNSServiceDiscovery.h	copy
 NSSystemDirectories.h	Libc-391.5.22/include/NSSystemDirectories.h	copy
 TargetConditionals.h	CarbonHeaders-18.1/TargetConditionals.h	carbonconfig
 _locale.h	Libc-391.5.22/include/_locale.h	copy
@@ -12,6 +13,7 @@ _types.h	Libc-391.5.22/include/_types.h	copy
 _wctype.h	Libc-391.5.22/include/_wctype.h	copy
 _xlocale.h	Libc-391.5.22/include/_xlocale.h	copy
 aio.h	Libc-391.5.22/include/aio.h	copy
+aliasdb.h	Libinfo-222.4.12/lookup.subproj/aliasdb.h	copy
 alloca.h	Libc-391.5.22/include/alloca.h	copy
 ar.h	Libc-391.5.22/include/ar.h	copy
 architecture/adb_bus.h	architecture-237/adb_bus.h	copy
@@ -58,6 +60,7 @@ arpa/tftp.h	Libc-391.5.22/include/arpa/tftp.h	copy
 asl.h	Libc-391.5.22/include/asl.h	copy
 assert.h	Libc-391.5.22/include/assert.h	copy
 bitstring.h	Libc-391.5.22/include/bitstring.h	copy
+bootparams.h	Libinfo-222.4.12/lookup.subproj/bootparams.h	copy
 bsm/audit.h	xnu-792.25.20/bsd/bsm/audit.h	xnu
 bsm/audit_kevents.h	xnu-792.25.20/bsd/bsm/audit_kevents.h	copy
 bsm/audit_record.h	xnu-792.25.20/bsd/bsm/audit_record.h	copy
@@ -444,6 +447,7 @@ ppc/signal.h	xnu-792.25.20/bsd/ppc/signal.h	copy
 ppc/types.h	xnu-792.25.20/bsd/ppc/types.h	copy
 ppc/ucontext.h	xnu-792.25.20/bsd/ppc/ucontext.h	copy
 ppc/vmparam.h	xnu-792.25.20/bsd/ppc/vmparam.h	copy
+printerdb.h	Libinfo-222.4.12/lookup.subproj/printerdb.h	copy
 protocols/dumprestore.h	Libc-391.5.22/include/protocols/dumprestore.h	copy
 protocols/routed.h	Libc-391.5.22/include/protocols/routed.h	copy
 protocols/rwhod.h	Libc-391.5.22/include/protocols/rwhod.h	copy
@@ -469,6 +473,8 @@ rpc/svc.h	Libinfo-222.4.12/rpc.subproj/svc.h	copy
 rpc/svc_auth.h	Libinfo-222.4.12/rpc.subproj/svc_auth.h	copy
 rpc/types.h	Libinfo-222.4.12/rpc.subproj/types.h	copy
 rpc/xdr.h	Libinfo-222.4.12/rpc.subproj/xdr.h	copy
+rpcsvc/yp_prot.h	Libinfo-222.4.12/nis.subproj/yp_prot.h	copy
+rpcsvc/ypclnt.h	Libinfo-222.4.12/nis.subproj/ypclnt.h	copy
 rune.h	Libc-391.5.22/include/rune.h	copy
 runetype.h	Libc-391.5.22/include/runetype.h	copy
 sasl/hmac-md5.h	passwordserver_sasl-59.4/cyrus_sasl/include/hmac-md5.h	copy

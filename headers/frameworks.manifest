@@ -133,6 +133,7 @@ PCSC.framework/Headers/musclecard.h	SmartCardServices-31/src/PCSC/musclecard.h	c
 PCSC.framework/Headers/pcsclite.h	SmartCardServices-31/src/PCSC/pcsclite.h	copy
 PCSC.framework/Headers/winscard.h	SmartCardServices-31/src/PCSC/winscard.h	copy
 PCSC.framework/Headers/wintypes.h	SmartCardServices-31/src/PCSC/wintypes.h	copy
+Security.framework/Headers/AuthSession.h	libsecurity_authorization-11/lib/AuthSession.h	copy
 Security.framework/Headers/Authorization.h	libsecurity_authorization-11/lib/Authorization.h	copy
 Security.framework/Headers/AuthorizationDB.h	libsecurity_authorization-11/lib/AuthorizationDB.h	copy
 Security.framework/Headers/AuthorizationPlugin.h	libsecurity_authorization-11/lib/AuthorizationPlugin.h	copy
@@ -156,7 +157,11 @@ Security.framework/Headers/SecTrust.h	libsecurity_keychain-78/lib/SecTrust.h	cop
 Security.framework/Headers/SecTrustedApplication.h	libsecurity_keychain-78/lib/SecTrustedApplication.h	copy
 Security.framework/Headers/SecureTransport.h	libsecurity_ssl-10/lib/SecureTransport.h	copy
 Security.framework/Headers/Security.h	libsecurity_keychain-78/lib/Security.h	copy
+Security.framework/Headers/X509Templates.h	libsecurity_asn1-9/lib/X509Templates.h	copy
+Security.framework/Headers/asn1Templates.h	libsecurity_asn1-9/lib/asn1Templates.h	copy
+Security.framework/Headers/certExtensionTemplates.h	libsecurity_asn1-9/lib/certExtensionTemplates.h	copy
 Security.framework/Headers/certextensions.h	libsecurity_cssm-31/lib/certextensions.h	copy
+Security.framework/Headers/csrTemplates.h	libsecurity_asn1-9/lib/csrTemplates.h	copy
 Security.framework/Headers/cssm.h	libsecurity_cssm-31/lib/cssm.h	copy
 Security.framework/Headers/cssmaci.h	libsecurity_cssm-31/lib/cssmaci.h	copy
 Security.framework/Headers/cssmapi.h	libsecurity_cssm-31/lib/cssmapi.h	copy
@@ -174,13 +179,17 @@ Security.framework/Headers/cssmtype.h	libsecurity_cssm-31/lib/cssmtype.h	copy
 Security.framework/Headers/eisl.h	libsecurity_cssm-31/lib/eisl.h	copy
 Security.framework/Headers/emmspi.h	libsecurity_cssm-31/lib/emmspi.h	copy
 Security.framework/Headers/emmtype.h	libsecurity_cssm-31/lib/emmtype.h	copy
+Security.framework/Headers/keyTemplates.h	libsecurity_asn1-9/lib/keyTemplates.h	copy
 Security.framework/Headers/mds.h	libsecurity_mds-14/lib/mds.h	copy
 Security.framework/Headers/mds_schema.h	libsecurity_mds-14/lib/mds_schema.h	copy
+Security.framework/Headers/nameTemplates.h	libsecurity_asn1-9/lib/nameTemplates.h	copy
+Security.framework/Headers/ocspTemplates.h	libsecurity_asn1-9/lib/ocspTemplates.h	copy
 Security.framework/Headers/oidsalg.h	libsecurity_cssm-31/lib/oidsalg.h	copy
 Security.framework/Headers/oidsattr.h	libsecurity_cssm-31/lib/oidsattr.h	copy
 Security.framework/Headers/oidsbase.h	libsecurity_cssm-31/lib/oidsbase.h	copy
 Security.framework/Headers/oidscert.h	libsecurity_cssm-31/lib/oidscert.h	copy
 Security.framework/Headers/oidscrl.h	libsecurity_cssm-31/lib/oidscrl.h	copy
+Security.framework/Headers/osKeyTemplates.h	libsecurity_asn1-9/lib/osKeyTemplates.h	copy
 Security.framework/Headers/secasn1t.h	libsecurity_asn1-9/lib/secasn1t.h	copy
 Security.framework/Headers/x509defs.h	libsecurity_cssm-31/lib/x509defs.h	copy
 SystemConfiguration.framework/Headers/DHCPClientPreferences.h	configd-137.3/SystemConfiguration.fproj/DHCPClientPreferences.h	copy
