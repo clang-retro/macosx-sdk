@@ -138,3 +138,29 @@ typedef int NSToolTipTag;
 - (void)unregisterDraggedTypes;
 - (BOOL)dragFile:(NSString *)filename fromRect:(NSRect)rect slideBack:(BOOL)aFlag event:(NSEvent *)event;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The keys of the options of -enterFullScreenMode:withOptions: (10.5
+   and later). */
+APPKIT_EXTERN NSString *NSFullScreenModeAllScreens AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+APPKIT_EXTERN NSString *NSFullScreenModeSetting AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+APPKIT_EXTERN NSString *NSFullScreenModeWindowLevel AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+@class NSScreen, NSDictionary;
+
+/* Show a view on the full screen (10.5 and later). */
+@interface NSView (NSFullScreenMode)
+- (BOOL)enterFullScreenMode:(NSScreen *)screen withOptions:(NSDictionary *)options AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (void)exitFullScreenModeWithOptions:(NSDictionary *)options AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (BOOL)isInFullScreenMode AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+@end
+#endif
+
+/* The notifications of a view. */
+APPKIT_EXTERN NSString *NSViewFrameDidChangeNotification;
+APPKIT_EXTERN NSString *NSViewFocusDidChangeNotification;
+APPKIT_EXTERN NSString *NSViewBoundsDidChangeNotification;
+APPKIT_EXTERN NSString *NSViewGlobalFrameDidChangeNotification AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+APPKIT_EXTERN NSString *NSViewDidUpdateTrackingAreasNotification AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif

@@ -12,6 +12,13 @@ FOUNDATION_EXPORT NSString * const NSURLProtectionSpaceHTTPProxy;
 FOUNDATION_EXPORT NSString * const NSURLProtectionSpaceHTTPSProxy;
 FOUNDATION_EXPORT NSString * const NSURLProtectionSpaceFTPProxy;
 FOUNDATION_EXPORT NSString * const NSURLProtectionSpaceSOCKSProxy;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The protocols of a protection space (10.5 and later). */
+FOUNDATION_EXPORT NSString * const NSURLProtectionSpaceHTTP AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+FOUNDATION_EXPORT NSString * const NSURLProtectionSpaceHTTPS AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+FOUNDATION_EXPORT NSString * const NSURLProtectionSpaceFTP AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+FOUNDATION_EXPORT NSString * const NSURLProtectionSpaceFTPS AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodDefault;
 FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodHTTPBasic;
 FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodHTTPDigest;

@@ -91,7 +91,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | Accelerate.framework | yes | 7075 | 2566 | 36% |
 | AddressBook.framework | yes | 363 | 185 | 50% |
 | AGL.framework | yes | 71 | 42 | 59% |
-| AppKit.framework | yes | 2477 | 1434 | 57% |
+| AppKit.framework | yes | 2477 | 1475 | 59% |
 | AppKitScripting.framework | no | 2 | 0 | 0% |
 | AppleScriptKit.framework | no | 120 | 0 | 0% |
 | AppleShareClient.framework | no | 14 | 0 | 0% |
@@ -119,7 +119,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | DVDPlayback.framework | yes | 200 | 113 | 56% |
 | ExceptionHandling.framework | no | 5 | 0 | 0% |
 | ForceFeedback.framework | no | 20 | 0 | 0% |
-| Foundation.framework | yes | 984 | 580 | 58% |
+| Foundation.framework | yes | 984 | 581 | 59% |
 | FWAUserLib.framework | no | 83 | 0 | 0% |
 | GLUT.framework | yes | 189 | 126 | 66% |
 | ICADevices.framework | no | 176 | 0 | 0% |
@@ -185,5 +185,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 28225 | 50% |
+| **All** | | 55919 | 28267 | 50% |
 <!-- parity table end -->

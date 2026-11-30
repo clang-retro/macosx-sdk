@@ -23,6 +23,7 @@ FOUNDATION_EXPORT NSString * const NSRecoveryAttempterErrorKey AVAILABLE_MAC_OS_
 FOUNDATION_EXPORT NSString * const NSStringEncodingErrorKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 FOUNDATION_EXPORT NSString * const NSURLErrorKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 FOUNDATION_EXPORT NSString * const NSFilePathErrorKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+FOUNDATION_EXPORT NSString * const NSHelpAnchorErrorKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 /* An error: a domain, a code and a dictionary of more information. */
 @interface NSError : NSObject <NSCopying, NSCoding> {

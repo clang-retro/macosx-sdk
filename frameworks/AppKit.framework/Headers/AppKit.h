@@ -22,6 +22,7 @@
 #import <AppKit/AppKitDefines.h>
 #import <AppKit/NSGraphics.h>
 #import <AppKit/NSResponder.h>
+#import <AppKit/NSInterfaceStyle.h>
 #import <AppKit/NSEvent.h>
 #import <AppKit/NSApplication.h>
 #import <AppKit/NSView.h>
@@ -61,6 +62,7 @@
 #import <AppKit/NSScrollView.h>
 #import <AppKit/NSProgressIndicator.h>
 #import <AppKit/NSMenuItemCell.h>
+#import <AppKit/NSMenuView.h>
 #import <AppKit/NSPopUpButtonCell.h>
 #import <AppKit/NSPopUpButton.h>
 #import <AppKit/NSStepperCell.h>
@@ -98,6 +100,7 @@
 #import <AppKit/NSRulerView.h>
 #import <AppKit/NSLayoutManager.h>
 #import <AppKit/NSTypesetter.h>
+#import <AppKit/NSSimpleHorizontalTypesetter.h>
 #import <AppKit/NSATSTypesetter.h>
 #import <AppKit/NSTextView.h>
 #import <AppKit/NSSpellChecker.h>
@@ -110,6 +113,9 @@
 #import <AppKit/NSBrowser.h>
 #import <AppKit/NSNibDeclarations.h>
 #import <AppKit/NSNibLoading.h>
+#import <AppKit/NSNibConnector.h>
+#import <AppKit/NSNibControlConnector.h>
+#import <AppKit/NSNibOutletConnector.h>
 #import <AppKit/NSPanel.h>
 #import <AppKit/NSSavePanel.h>
 #import <AppKit/NSOpenPanel.h>
@@ -136,6 +142,7 @@
 #import <AppKit/NSFileWrapper.h>
 #import <AppKit/NSWindowController.h>
 #import <AppKit/NSDocument.h>
+#import <AppKit/NSPersistentDocument.h>
 #import <AppKit/NSDocumentController.h>
 #import <AppKit/NSToolbar.h>
 #import <AppKit/NSToolbarItem.h>

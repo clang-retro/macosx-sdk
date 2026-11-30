@@ -28,6 +28,10 @@ APPKIT_EXTERN NSString *NSPDFPboardType;
 APPKIT_EXTERN NSString *NSVCardPboardType;
 APPKIT_EXTERN NSString *NSFilesPromisePboardType AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 APPKIT_EXTERN NSString *NSInkTextPboardType AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+APPKIT_EXTERN NSString *NSDataLinkPboardType;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+APPKIT_EXTERN NSString *NSMultipleTextSelectionPboardType AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 
 /* The names of the standard pasteboards. */
 APPKIT_EXTERN NSString *NSGeneralPboard;

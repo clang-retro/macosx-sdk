@@ -41,3 +41,17 @@
 - (void)spellServer:(NSSpellServer *)sender didForgetWord:(NSString *)word inLanguage:(NSString *)language;
 - (NSArray *)spellServer:(NSSpellServer *)sender suggestCompletionsForPartialWordRange:(NSRange)range inString:(NSString *)string language:(NSString *)language AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The keys of the dictionaries that give the grammar errors of a
+   sentence (10.5 and later). */
+FOUNDATION_EXPORT NSString * const NSGrammarRange AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+FOUNDATION_EXPORT NSString * const NSGrammarUserDescription AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+FOUNDATION_EXPORT NSString * const NSGrammarCorrections AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* The grammar method of the delegate of a spelling server (10.5 and
+   later). */
+@interface NSObject (NSSpellServerGrammarDelegate)
+- (NSRange)spellServer:(NSSpellServer *)sender checkGrammarInString:(NSString *)stringToCheck language:(NSString *)language details:(NSArray **)details AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+@end
+#endif

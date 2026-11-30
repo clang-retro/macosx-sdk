@@ -36,6 +36,14 @@ APPKIT_EXTERN NSString *NSToolTipAttributeName AVAILABLE_MAC_OS_X_VERSION_10_3_A
 APPKIT_EXTERN NSString *NSCharacterShapeAttributeName AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 APPKIT_EXTERN NSString *NSGlyphInfoAttributeName AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 APPKIT_EXTERN NSString *NSMarkedClauseSegmentAttributeName AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The spelling and grammar marks of a range of text (10.5 and later). */
+APPKIT_EXTERN NSString *NSSpellingStateAttributeName AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+enum {
+	NSSpellingStateSpellingFlag = (1 << 0),
+	NSSpellingStateGrammarFlag = (1 << 1)
+};
+#endif
 
 /* The styles of underlines and strikethroughs. */
 enum {
@@ -109,6 +117,8 @@ APPKIT_EXTERN NSString *NSModificationTimeDocumentAttribute AVAILABLE_MAC_OS_X_V
 APPKIT_EXTERN NSString *NSExcludedElementsDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 APPKIT_EXTERN NSString *NSTextEncodingNameDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 APPKIT_EXTERN NSString *NSPrefixSpacesDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+APPKIT_EXTERN NSString *NSManagerDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+APPKIT_EXTERN NSString *NSTextEncodingNameDocumentOption AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 /* The AppKit methods to read the attributes of an attributed string. */
 @interface NSAttributedString (NSAttributedStringKitAdditions)

@@ -52,11 +52,28 @@ APPKIT_EXTERN NSString *NSPrintFaxNumber AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LAT
 APPKIT_EXTERN NSString *NSPrintPrinterName AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 APPKIT_EXTERN NSString *NSPrintHeaderAndFooter AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+/* Old keys of the dictionary of a print info (deprecated). */
+APPKIT_EXTERN NSString *NSPrintFormName;
+APPKIT_EXTERN NSString *NSPrintJobFeatures;
+APPKIT_EXTERN NSString *NSPrintManualFeed;
+APPKIT_EXTERN NSString *NSPrintPagesPerSheet;
+APPKIT_EXTERN NSString *NSPrintPaperFeed;
+APPKIT_EXTERN NSString *NSPrintFaxReceiverNames;
+APPKIT_EXTERN NSString *NSPrintFaxReceiverNumbers;
+APPKIT_EXTERN NSString *NSPrintFaxSendTime;
+APPKIT_EXTERN NSString *NSPrintFaxUseCoverSheet;
+APPKIT_EXTERN NSString *NSPrintFaxCoverSheetName;
+APPKIT_EXTERN NSString *NSPrintFaxReturnReceipt;
+APPKIT_EXTERN NSString *NSPrintFaxHighResolution;
+APPKIT_EXTERN NSString *NSPrintFaxTrimPageEnds;
+APPKIT_EXTERN NSString *NSPrintFaxModem;
+
 /* The values of NSPrintJobDisposition. */
 APPKIT_EXTERN NSString *NSPrintSpoolJob;
 APPKIT_EXTERN NSString *NSPrintPreviewJob;
 APPKIT_EXTERN NSString *NSPrintSaveJob;
 APPKIT_EXTERN NSString *NSPrintCancelJob;
+APPKIT_EXTERN NSString *NSPrintFaxJob;
 
 /* The paper, the margins, the printer and the other settings of a
    print job. */
