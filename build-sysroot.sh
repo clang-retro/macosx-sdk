@@ -34,9 +34,12 @@ for release in "$@"; do
       d=${h%/*}
       [ "$d" = "$h" ] || rmdir -p "$root/usr/include/$d" 2>/dev/null || true
     done
-    # copyfile(3) is new in 10.5. libc++ uses fcopyfile when <copyfile.h>
-    # exists, thus the older sysroots must not have the header.
-    rm -f "$root/usr/include/copyfile.h"
+    # These headers are new in 10.5. Configure checks and libc++ use a
+    # function when its header exists (for example fcopyfile when
+    # <copyfile.h> exists), thus the older sysroots must not have them.
+    for h in copyfile.h execinfo.h libproc.h removefile.h sandbox.h spawn.h; do
+      rm -f "$root/usr/include/$h"
+    done
     ;;
   esac
   # Kernel.framework has headers only (for kernel extensions). It has no
