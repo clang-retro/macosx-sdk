@@ -371,7 +371,23 @@ class Generator:
                                             self.availability(name)))
 
     def item(self, kind, v, out):
-        """Write the definition V of the kind KIND to OUT."""
+        """Write the definition V of the kind KIND to OUT.
+
+        If V has the key "if", write the definition between "#if" with
+        that C condition and "#endif".
+        """
+        cond = v.get("if") if isinstance(v, dict) else None
+        if not cond:
+            self.item_text(kind, v, out)
+            return
+        out.append("#if %s" % cond)
+        self.item_text(kind, v, out)
+        while out and out[-1] == "":
+            out.pop()
+        out += ["#endif", ""]
+
+    def item_text(self, kind, v, out):
+        """Write the definition V of the kind KIND to OUT, without its condition."""
         if kind == "common":
             return
         if kind in ("function", "variable") and v["name"] not in self.first:

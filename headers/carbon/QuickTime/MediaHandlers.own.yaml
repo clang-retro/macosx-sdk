@@ -130,3 +130,13 @@
 - proto: "ComponentResult MediaGGetIdleManager(MediaHandler mh, IdleManager *pim)"
 - proto: "ComponentResult MediaGSetIdleManager(MediaHandler mh, IdleManager im)"
 - proto: "ComponentResult MediaGGetLatency(MediaHandler mh, TimeRecord *latency)"
+
+# The graphics mode of a media handler.
+- proto: "ComponentResult MediaSetGraphicsMode(MediaHandler mh, long mode, const RGBColor *opColor)"
+- proto: "ComponentResult MediaGetGraphicsMode(MediaHandler mh, long *mode, RGBColor *opColor)"
+
+# The aperture modes of QuickTime 7.1.
+- proto: "ComponentResult MediaSetTrackApertureModeDimensionsUsingSampleDescription(MediaHandler mh, SampleDescriptionHandle sampleDesc)"
+- proto: "ComponentResult MediaGetApertureModeClipRectForSampleDescriptionIndex(MediaHandler mh, long sampleDescIndex, FixedRect *clipFixedRectOut, OSType apertureMode)"
+- proto: "ComponentResult MediaGetApertureModeMatrixForSampleDescriptionIndex(MediaHandler mh, long sampleDescIndex, MatrixRecord *matrixOut, OSType apertureMode)"
+- proto: "ComponentResult MediaGenerateApertureModeDimensions(MediaHandler mh)"

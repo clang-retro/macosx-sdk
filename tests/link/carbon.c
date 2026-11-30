@@ -2,7 +2,8 @@
  * carbon.c: include the Carbon headers of Core Services (CarbonCore and
  * OSServices) and call some of their functions, so that the program
  * links against the stubs. It uses only functions of Mac OS X 10.0, so
- * that it links for each release.
+ * that it links for each release. It also links the exception handler
+ * (MachineExceptions.h) and the NSL Manager (NSLCore.h).
  */
 #include <CoreServices/CoreServices.h>
 
@@ -11,6 +12,18 @@ static void completion(ParmBlkPtr pb)
 {
 	(void)pb;
 }
+
+/* Do nothing; the program only needs a routine to make an NSL UPP. */
+static void notify(NSLClientAsyncInfo *info)
+{
+	(void)info;
+}
+
+/* Functions that the program does not call, but must link. */
+static void *volatile linked[] = {
+	(void *)InstallExceptionHandler, (void *)NSLOpenNavigationAPI,
+	(void *)NSLPrepareRequest, (void *)NSLStartServicesLookup,
+};
 
 /* Return 0 when every call gives the expected result. */
 int main(void)
@@ -41,5 +54,9 @@ int main(void)
 	(void)ns;
 	upp = NewIOCompletionUPP(completion);
 	DisposeIOCompletionUPP(upp);
+	DisposeNSLClientNotifyUPP(NewNSLClientNotifyUPP(notify));
+	(void)NSLLibraryVersion();
+	(void)linked;
+	(void)sizeof(ExceptionInformation);
 	return S64Compare(S64Add(S64Set(1), S64Set(2)), S64Set(3)) == 0 && equal ? 0 : 5;
 }

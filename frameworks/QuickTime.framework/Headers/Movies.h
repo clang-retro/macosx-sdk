@@ -795,6 +795,14 @@ extern void SampleNumToMediaDecodeTime(Media theMedia, SInt64 logicalSampleNum, 
 
 extern void SampleNumToMediaDisplayTime(Media theMedia, SInt64 logicalSampleNum, TimeValue64 *sampleDisplayTime, TimeValue64 *sampleDisplayDuration) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+extern void MediaDecodeTimeToSampleNum(Media theMedia, TimeValue64 decodeTime, SInt64 *sampleNumOut, TimeValue64 *sampleDecodeTimeOut, TimeValue64 *sampleDecodeDurationOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void MediaDisplayTimeToSampleNum(Media theMedia, TimeValue64 displayTime, SInt64 *sampleNumOut, TimeValue64 *sampleDisplayTimeOut, TimeValue64 *sampleDisplayDurationOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern Boolean MediaContainsDisplayOffsets(Media theMedia) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr AddMediaSampleFromEncodedFrame(Media theMedia, ICMEncodedFrameRef encodedFrame, TimeValue64 *sampleDecodeTimeOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 extern OSErr GetMediaBoundaryTimes(Media theMedia, TimeValue *mediaStartTime, TimeValue *mediaEndTime) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 extern OSErr SetMediaBoundaryTimes(Media theMedia, TimeValue mediaStartTime, TimeValue mediaEndTime) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;

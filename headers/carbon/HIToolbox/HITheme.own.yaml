@@ -361,3 +361,13 @@
 - typedef: {name: HIThemeSegmentDrawInfoPtr, type: HIThemeSegmentDrawInfo *}
 - proto: OSStatus HIThemeDrawSegment(const HIRect *inBounds, const HIThemeSegmentDrawInfo *inDrawInfo, CGContextRef inContext, HIThemeOrientation inOrientation)
 - proto: OSStatus HIThemeBrushCreateCGColor(ThemeBrush inBrush, CGColorRef *outColor)
+
+# Focus rings around any drawing (10.4).
+- typedef: {name: HIThemeFocus, type: UInt32}
+- enum:
+    values:
+    - {name: kHIThemeFocusRingOnly, value: 0}
+    - {name: kHIThemeFocusRingAbove, value: 1}
+    - {name: kHIThemeFocusRingBelow, value: 2}
+- proto: OSStatus HIThemeBeginFocus(CGContextRef inContext, HIThemeFocus inRing, void *inReserved)
+- proto: OSStatus HIThemeEndFocus(CGContextRef inContext)
