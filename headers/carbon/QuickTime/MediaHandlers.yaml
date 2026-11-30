@@ -1,0 +1,320 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/QuickTime.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- enum:
+    values:
+    - name: handlerHasSpatial
+      value: 1
+    - name: handlerCanClip
+      value: 2
+    - name: handlerCanMatte
+      value: 4
+    - name: handlerCanTransferMode
+      value: 8
+    - name: handlerNeedsBuffer
+      value: 16
+    - name: handlerNoIdle
+      value: 32
+    - name: handlerNoScheduler
+      value: 64
+    - name: handlerWantsTime
+      value: 128
+    - name: handlerCGrafPortOnly
+      value: 256
+- enum:
+    values:
+    - name: mMustDraw
+      value: 8
+    - name: mAtEnd
+      value: 16
+    - name: mPreflightDraw
+      value: 32
+- enum:
+    values:
+    - name: mDidDraw
+      value: 1
+    - name: mNeedsToDraw
+      value: 4
+- struct:
+    name: GetMovieCompleteParams
+    members:
+    - name: version
+      type: INTEGER
+    - name: theMovie
+      type: Movie
+    - name: theTrack
+      type: Track
+    - name: theMedia
+      type: Media
+    - name: movieScale
+      type: TimeScale
+    - name: mediaScale
+      type: TimeScale
+    - name: movieDuration
+      type: TimeValue
+    - name: trackDuration
+      type: TimeValue
+    - name: mediaDuration
+      type: TimeValue
+    - name: effectiveRate
+      type: Fixed
+    - name: timeBase
+      type: TimeBase
+    - name: volume
+      type: INTEGER
+    - name: width
+      type: Fixed
+    - name: height
+      type: Fixed
+    - name: trackMovieMatrix
+      type: MatrixRecord
+    - name: moviePort
+      type: CGrafPtr
+    - name: movieGD
+      type: GDHandle
+    - name: trackMatte
+      type: PixMapHandle
+- enum:
+    values:
+    - name: kMediaInitializeSelect
+      value: 1281
+    - name: kMediaSetHandlerCapabilitiesSelect
+      value: 1282
+    - name: kMediaIdleSelect
+      value: 1283
+    - name: kMediaGetMediaInfoSelect
+      value: 1284
+    - name: kMediaPutMediaInfoSelect
+      value: 1285
+    - name: kMediaSetActiveSelect
+      value: 1286
+    - name: kMediaSetRateSelect
+      value: 1287
+    - name: kMediaGGetStatusSelect
+      value: 1288
+    - name: kMediaTrackEditedSelect
+      value: 1289
+    - name: kMediaSetMediaTimeScaleSelect
+      value: 1290
+    - name: kMediaSetMovieTimeScaleSelect
+      value: 1291
+    - name: kMediaSetGWorldSelect
+      value: 1292
+    - name: kMediaSetDimensionsSelect
+      value: 1293
+    - name: kMediaSetClipSelect
+      value: 1294
+    - name: kMediaSetMatrixSelect
+      value: 1295
+    - name: kMediaGetTrackOpaqueSelect
+      value: 1296
+    - name: kMediaSetGraphicsModeSelect
+      value: 1297
+    - name: kMediaGetGraphicsModeSelect
+      value: 1298
+    - name: kMediaGSetVolumeSelect
+      value: 1299
+    - name: kMediaSetSoundBalanceSelect
+      value: 1300
+    - name: kMediaGetSoundBalanceSelect
+      value: 1301
+    - name: kMediaGetNextBoundsChangeSelect
+      value: 1302
+    - name: kMediaGetSrcRgnSelect
+      value: 1303
+    - name: kMediaPrerollSelect
+      value: 1304
+- function:
+    name: MediaInitialize
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: gmc
+      type: GetMovieCompleteParams*
+- function:
+    name: MediaSetHandlerCapabilities
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: flags
+      type: int32_t
+    - name: flagsMask
+      type: int32_t
+- function:
+    name: MediaIdle
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: atMediaTime
+      type: TimeValue
+    - name: flagsIn
+      type: int32_t
+    - name: flagsOut
+      type: int32_t*
+    - name: movieTime
+      type: const TimeRecord*
+- function:
+    name: MediaGetMediaInfo
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: h
+      type: Handle
+- function:
+    name: MediaPutMediaInfo
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: h
+      type: Handle
+- function:
+    name: MediaSetActive
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: enableMedia
+      type: Boolean
+- function:
+    name: MediaSetRate
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: rate
+      type: Fixed
+- function:
+    name: MediaGGetStatus
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: statusErr
+      type: ComponentResult*
+- function:
+    name: MediaTrackEdited
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+- function:
+    name: MediaSetMediaTimeScale
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: newTimeScale
+      type: TimeScale
+- function:
+    name: MediaSetMovieTimeScale
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: newTimeScale
+      type: TimeScale
+- function:
+    name: MediaSetGWorld
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: aPort
+      type: CGrafPtr
+    - name: aGD
+      type: GDHandle
+- function:
+    name: MediaSetDimensions
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: width
+      type: Fixed
+    - name: height
+      type: Fixed
+- function:
+    name: MediaSetClip
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: theClip
+      type: RgnHandle
+- function:
+    name: MediaSetMatrix
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: trackMovieMatrix
+      type: MatrixRecord*
+- function:
+    name: MediaGetTrackOpaque
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: trackIsOpaque
+      type: Boolean*
+- function:
+    name: MediaGSetVolume
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: volume
+      type: INTEGER
+- function:
+    name: MediaGetNextBoundsChange
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: when
+      type: TimeValue*
+- function:
+    name: MediaGetSrcRgn
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: rgn
+      type: RgnHandle
+    - name: atMediaTime
+      type: TimeValue
+- function:
+    name: MediaPreroll
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: time
+      type: TimeValue
+    - name: rate
+      type: Fixed
+- function:
+    name: MediaSampleDescriptionChanged
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: index
+      type: int32_t
+- function:
+    name: MediaHasCharacteristic
+    return: ComponentResult
+    args:
+    - name: ci
+      type: ComponentInstance
+    - name: characteristic
+      type: OSType
+    - name: hasIt
+      type: Boolean*

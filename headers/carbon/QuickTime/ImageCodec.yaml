@@ -1,0 +1,114 @@
+# SPDX-License-Identifier: MIT AND Apache-2.0 WITH LLVM-exception
+# Imported by tools/import-carbon-defs.py from defs/QuickTime.yaml of
+# clang-retro/mac-sdk (commit d890d68), which comes from Multiversal
+# Interfaces (LICENSES/COPYING.multiversal). Changed by hand after the
+# import: see the git log.
+- struct:
+    name: CodecCapabilities
+    members:
+    - name: flags
+      type: int32_t
+    - name: wantedPixelSize
+      type: INTEGER
+    - name: extendWidth
+      type: INTEGER
+    - name: extendHeight
+      type: INTEGER
+    - name: bandMin
+      type: INTEGER
+    - name: bandInc
+      type: INTEGER
+    - name: pad
+      type: INTEGER
+    - name: time
+      type: uint32_t
+- struct:
+    name: CodecCompressParams
+    members:
+    - name: sequenceID
+      type: ImageSequence
+    - name: imageDescription
+      type: ImageDescriptionHandle
+    - name: data
+      type: Ptr
+    - name: bufferSize
+      type: int32_t
+    - name: frameNumber
+      type: int32_t
+    - name: startLine
+      type: int32_t
+    - name: stopLine
+      type: int32_t
+    - name: conditionFlags
+      type: int32_t
+    - name: callerFlags
+      type: CodecFlags
+    - name: capabilities
+      type: CodecCapabilities*
+    - name: progressProcRecord
+      type: ProgressProcRecord
+    - name: completionProcRecord
+      type: CompletionProcRecord
+    - name: flushProcRecord
+      type: FlushProcRecord
+    - name: srcPixMap
+      type: PixMap
+    - name: prevPixMap
+      type: PixMap
+    - name: spatialQuality
+      type: CodecQ
+    - name: temporalQuality
+      type: CodecQ
+    - name: similarity
+      type: Fixed
+    - name: dataRateParams
+      type: DataRateParamsPtr
+    - name: reserved
+      type: int32_t
+- struct:
+    name: CodecDecompressParams
+    members:
+    - name: sequenceID
+      type: ImageSequence
+    - name: imageDescription
+      type: ImageDescriptionHandle
+    - name: data
+      type: Ptr
+    - name: bufferSize
+      type: int32_t
+    - name: frameNumber
+      type: int32_t
+    - name: startLine
+      type: int32_t
+    - name: stopLine
+      type: int32_t
+    - name: conditionFlags
+      type: int32_t
+    - name: callerFlags
+      type: CodecFlags
+    - name: capabilities
+      type: CodecCapabilities*
+    - name: progressProcRecord
+      type: ProgressProcRecord
+    - name: completionProcRecord
+      type: CompletionProcRecord
+    - name: dataProcRecord
+      type: DataProcRecord
+    - name: port
+      type: CGrafPtr
+    - name: dstPixMap
+      type: PixMap
+    - name: maskBits
+      type: BitMapPtr
+    - name: mattePixMap
+      type: PixMapPtr
+    - name: srcRect
+      type: Rect
+    - name: matrix
+      type: MatrixRecord*
+    - name: accuracy
+      type: CodecQ
+    - name: transferMode
+      type: INTEGER
+    - name: reserved
+      type: int32_t[2]

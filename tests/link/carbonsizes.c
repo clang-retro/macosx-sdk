@@ -6,6 +6,7 @@
  * of the classic Mac OS structs (mac68k alignment).
  */
 #include <Carbon/Carbon.h>
+#include <QuickTime/QuickTime.h>
 
 #define CHECK(type, size) \
     typedef char check_##type[sizeof(type) == (size) ? 1 : -1]
@@ -495,6 +496,12 @@ CHECK(PixMap, 50);
 CHECK(PixPat, 28);
 CHECK(CCrsr, 96);
 CHECK(MatchRec, 10);
+#endif
+#ifdef __IMAGECOMPRESSION__
+CHECK(MovieRecord, 4);
+#endif
+#ifdef __QUICKTIMECOMPONENTS__
+CHECK(VDGammaRecord, 4);
 #endif
 #ifdef __URLACCESS__
 CHECK(URLCallbackInfo, 20);
