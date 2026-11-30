@@ -215,3 +215,11 @@
 - proto: CMError CMCreateProfileIdentifier(CMProfileRef prof, CMProfileIdentifierPtr ident, UInt32 *size)
 - proto: CMError CMProfileIdentifierFolderSearch(CMProfileIdentifierPtr ident, UInt32 *matchedCount, CMProfileSearchRef *searchResult)
 - proto: CMError CMProfileIdentifierListSearch(CMProfileIdentifierPtr ident, CMProfileRef *profileList, UInt32 listSize, UInt32 *matchedCount, CMProfileRef *matchedList)
+# The QuickDraw-specific functions. The QD framework exports them.
+- proto: CMError NCMBeginMatching(CMProfileRef src, CMProfileRef dst, CMMatchRef *myRef)
+- proto: void CMEndMatching(CMMatchRef myRef)
+- proto: void NCMDrawMatchedPicture(PicHandle myPicture, CMProfileRef dst, Rect *myRect)
+- proto: void CMEnableMatchingComment(Boolean enableIt)
+- proto: CMError NCMUseProfileComment(CMProfileRef prof, UInt32 flags)
+- proto: CMError CWMatchPixMap(CMWorldRef cw, PixMap *myPixMap, CMBitmapCallBackUPP progressProc, void *refCon)
+- proto: CMError CWCheckPixMap(CMWorldRef cw, PixMap *myPixMap, CMBitmapCallBackUPP progressProc, void *refCon, BitMap *resultBitMap)

@@ -21,6 +21,7 @@ extern "C" {
 #pragma options align=mac68k
 
 typedef struct ATSFontFilter ATSFontFilter;
+typedef struct ATSFontQuerySourceContext ATSFontQuerySourceContext;
 
 enum {
     kATSOptionFlagsDefault = kNilOptions,
@@ -222,6 +223,21 @@ extern OSStatus ATSFontSetAutoActivationSettingForApplication(ATSFontAutoActivat
 extern ATSFontAutoActivationSetting ATSFontGetGlobalAutoActivationSetting(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 extern OSStatus ATSFontSetGlobalAutoActivationSetting(ATSFontAutoActivationSetting iSetting) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+typedef enum {
+    kATSQueryActivateFontMessage = 'atsa',
+} ATSFontQueryMessageID;
+
+typedef CFPropertyListRef (*ATSFontQueryCallback)(ATSFontQueryMessageID msgid, CFPropertyListRef data, void *refCon);
+
+struct ATSFontQuerySourceContext {
+    UInt32 version;
+    void *refCon;
+    CFAllocatorRetainCallBack retain;
+    CFAllocatorReleaseCallBack release;
+};
+
+extern CFRunLoopSourceRef ATSCreateFontQueryRunLoopSource(CFIndex queryOrder, CFIndex sourceOrder, ATSFontQueryCallback callout, const ATSFontQuerySourceContext *context) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 #pragma options align=reset
 

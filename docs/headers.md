@@ -523,8 +523,11 @@ umbrella framework.
   flags and the bottleneck procedures of `CQDProcs`. ATS
   has the font types, `ATSFont.h`, the layout types and the SFNT
   types. ColorSync has the profile, color world, conversion and
-  device functions. PrintCore has `PMCore.h` and `PMDefinitions.h`.
-  HIServices has the Process Manager, Icon Services, the Pasteboard
+  device functions and the QuickDraw matching functions. PrintCore has
+  `PMCore.h`, `PMDefinitions.h` and the job ticket core (`PMTicket.h`).
+  QD also has the Display Manager list callbacks and the classic
+  low-memory accessors. HIServices has the Process Manager, Icon
+  Services, Internet Config (`InternetConfig.h`), the Pasteboard
   Manager, Translation Services, the Accessibility API (`AXUIElement.h`,
   `AXValue.h` and the `AX*Constants.h` names) and Universal Access.
 - ImageIO (10.4 and later): image sources (`CGImageSource.h`), image

@@ -23,6 +23,7 @@
 #include <CoreGraphics/CGDataProvider.h>
 #include <CoreGraphics/CGFont.h>
 #include <CoreGraphics/CGFunction.h>
+#include <CoreGraphics/CGGradient.h>
 #include <CoreGraphics/CGGLContext.h>
 #include <CoreGraphics/CGImage.h>
 #include <CoreGraphics/CGLayer.h>

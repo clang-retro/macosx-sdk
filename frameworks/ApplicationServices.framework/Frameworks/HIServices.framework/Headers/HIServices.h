@@ -21,6 +21,7 @@
 #include <HIServices/AXValueConstants.h>
 #include <HIServices/Accessibility.h>
 #include <HIServices/Icons.h>
+#include <HIServices/InternetConfig.h>
 #include <HIServices/Pasteboard.h>
 #include <HIServices/Processes.h>
 #include <HIServices/TranslationServices.h>

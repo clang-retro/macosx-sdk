@@ -158,7 +158,8 @@ Carbon Printing Manager (`PMApplication.h`). HTMLRendering has the HTML
 Rendering Library. SpeechRecognition has the Speech Recognition
 Manager. Ink has the handwriting recognition functions of 10.3 and
 later. `Carbon.h` includes Ink only if the release has the framework. The ColorSync CMM
-interface, the PrintCore driver interface (tickets, templates, plug-ins),
+interface, the rest of the PrintCore driver interface (templates,
+plug-ins and some ticket functions; `PMTicket.h` has the ticket core),
 the other headers of HIServices, `PickColor` and `NPickColor`, and the
 other frameworks of Carbon (ImageCapture) are not there
 yet. The names that the frameworks

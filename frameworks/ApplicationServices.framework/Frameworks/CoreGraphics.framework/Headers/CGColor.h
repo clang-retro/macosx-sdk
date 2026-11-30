@@ -31,6 +31,11 @@ CG_EXTERN CGColorSpaceRef CGColorGetColorSpace(CGColorRef color) AVAILABLE_MAC_O
 CG_EXTERN CGPatternRef CGColorGetPattern(CGColorRef color) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 CG_EXTERN CFTypeID CGColorGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+/* The colors in the generic color spaces. */
+CG_EXTERN CGColorRef CGColorCreateGenericGray(CGFloat gray, CGFloat alpha) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CG_EXTERN CGColorRef CGColorCreateGenericRGB(CGFloat red, CGFloat green, CGFloat blue, CGFloat alpha) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CG_EXTERN CGColorRef CGColorCreateGenericCMYK(CGFloat cyan, CGFloat magenta, CGFloat yellow, CGFloat black, CGFloat alpha) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 /* The names of the constant colors (10.5 and later). */
 CG_EXTERN const CFStringRef kCGColorWhite AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 CG_EXTERN const CFStringRef kCGColorBlack AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;

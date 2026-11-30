@@ -13,6 +13,7 @@
 #include <AvailabilityMacros.h>
 #include <ColorSync/CMICCProfile.h>
 #include <ColorSync/CMTypes.h>
+#include <QD/Quickdraw.h>
 #include <CoreFoundation/CoreFoundation.h>
 
 #ifdef __cplusplus
@@ -340,6 +341,20 @@ extern CMError CMCreateProfileIdentifier(CMProfileRef prof, CMProfileIdentifierP
 extern CMError CMProfileIdentifierFolderSearch(CMProfileIdentifierPtr ident, UInt32 *matchedCount, CMProfileSearchRef *searchResult) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern CMError CMProfileIdentifierListSearch(CMProfileIdentifierPtr ident, CMProfileRef *profileList, UInt32 listSize, UInt32 *matchedCount, CMProfileRef *matchedList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError NCMBeginMatching(CMProfileRef src, CMProfileRef dst, CMMatchRef *myRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CMEndMatching(CMMatchRef myRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void NCMDrawMatchedPicture(PicHandle myPicture, CMProfileRef dst, Rect *myRect) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CMEnableMatchingComment(Boolean enableIt) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError NCMUseProfileComment(CMProfileRef prof, UInt32 flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError CWMatchPixMap(CMWorldRef cw, PixMap *myPixMap, CMBitmapCallBackUPP progressProc, void *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError CWCheckPixMap(CMWorldRef cw, PixMap *myPixMap, CMBitmapCallBackUPP progressProc, void *refCon, BitMap *resultBitMap) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 #pragma options align=reset
 

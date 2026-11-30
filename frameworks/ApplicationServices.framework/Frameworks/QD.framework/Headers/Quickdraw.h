@@ -831,6 +831,114 @@ extern SInt16 LMGetFONDID(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern void LMSetFONDID(SInt16 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern Handle LMGetQDColors(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetQDColors(Handle value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Ptr LMGetWidthPtr(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetWidthPtr(Ptr value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Handle LMGetWidthTabHandle(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetWidthTabHandle(Handle value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern SInt32 LMGetLastSPExtra(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetLastSPExtra(SInt32 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern UInt8 LMGetFractEnable(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetFractEnable(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed LMGetFScaleHFact(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetFScaleHFact(Fixed value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed LMGetFScaleVFact(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetFScaleVFact(Fixed value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern UInt8 LMGetFontFlag(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetFontFlag(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern UInt8 LMGetFMExist(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetFMExist(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern UInt8 LMGetFMDefaultSize(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetFMDefaultSize(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern UInt8 LMGetFondState(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetFondState(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern UInt8 LMGetSaveFondFlags(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetSaveFondFlags(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean LMGetCursorNew(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetCursorNew(Boolean value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern SInt16 LMGetQDErr(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetQDErr(SInt16 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Point LMGetMouse(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetMouse(Point value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Ptr LMGetMickeyBytes(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetMickeyBytes(Ptr value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Handle LMGetPortList(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetPortList(Handle value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Handle LMGetPmgrHandle(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetPmgrHandle(Handle value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void HandleToRgn(Handle oldRegion, RgnHandle region) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void RgnToHandle(RgnHandle region, Handle flattenedRgnDataHdl) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern void StdOpcode(const Rect *fromRect, const Rect *toRect, UInt16 opcode, SInt16 version) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Handle QDSaveRegionBits(RgnHandle region) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus QDRestoreRegionBits(RgnHandle region, Handle regionBits) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus QDDisposeRegionBits(Handle regionBits) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*InitPickMethodProcPtr)(SInt16 colorsRequested, UInt32 *dataRef, SInt16 *colorBankType);
+typedef InitPickMethodProcPtr InitPickMethodUPP;
+extern InitPickMethodUPP NewInitPickMethodUPP(InitPickMethodProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeInitPickMethodUPP(InitPickMethodUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeInitPickMethodUPP(SInt16 colorsRequested, UInt32 *dataRef, SInt16 *colorBankType, InitPickMethodUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*RecordColorsProcPtr)(UInt32 dataRef, RGBColor *colorsArray, SInt32 colorCount, SInt32 *uniqueColors);
+typedef RecordColorsProcPtr RecordColorsUPP;
+extern RecordColorsUPP NewRecordColorsUPP(RecordColorsProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeRecordColorsUPP(RecordColorsUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeRecordColorsUPP(UInt32 dataRef, RGBColor *colorsArray, SInt32 colorCount, SInt32 *uniqueColors, RecordColorsUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*CalcColorTableProcPtr)(UInt32 dataRef, SInt16 colorsRequested, void *colorBankPtr, ColorSpec *resultPtr);
+typedef CalcColorTableProcPtr CalcColorTableUPP;
+extern CalcColorTableUPP NewCalcColorTableUPP(CalcColorTableProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeCalcColorTableUPP(CalcColorTableUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeCalcColorTableUPP(UInt32 dataRef, SInt16 colorsRequested, void *colorBankPtr, ColorSpec *resultPtr, CalcColorTableUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*DisposeColorPickMethodProcPtr)(UInt32 dataRef);
+typedef DisposeColorPickMethodProcPtr DisposeColorPickMethodUPP;
+extern DisposeColorPickMethodUPP NewDisposeColorPickMethodUPP(DisposeColorPickMethodProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeDisposeColorPickMethodUPP(DisposeColorPickMethodUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeDisposeColorPickMethodUPP(UInt32 dataRef, DisposeColorPickMethodUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 typedef struct OpaqueWindowPtr *WindowPtr;
 
 typedef WindowPtr CWindowPtr;
@@ -892,6 +1000,8 @@ extern void QDDisplayWaitCursor(Boolean forceWaitCursor) AVAILABLE_MAC_OS_X_VERS
 extern OSStatus QDRegisterNamedPixMapCursor(PixMapHandle crsr, PixMapHandle mask, Point hotSpot, const char *name) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 extern OSStatus QDUnregisterNamedPixMapCursur(const char *name) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus QDUnregisterNamedPixMapCursor(const char *name) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
 extern OSStatus QDSetNamedPixMapCursor(const char *name) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 

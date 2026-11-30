@@ -185,6 +185,62 @@ int main(void)
 			return 6;
 	}
 #endif
+	/* Flattened regions, region bits, the QuickDraw functions of
+	   ColorSync, low memory accessors and print tickets. */
+	{
+		RgnHandle rgn2 = NewRgn();
+		Handle flat = NewHandle(0), bits;
+		PMTicketRef ticket;
+		CMMatchRef match;
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1010
+		RgnToHandle(rgn2, flat);
+#endif
+		HandleToRgn(flat, rgn2);
+		bits = QDSaveRegionBits(rgn2);
+		if (bits != NULL) {
+			(void)QDRestoreRegionBits(rgn2, bits);
+			(void)QDDisposeRegionBits(bits);
+		}
+		DisposeHandle(flat);
+		DisposeRgn(rgn2);
+		if (NCMBeginMatching(NULL, NULL, &match) == noErr)
+			CMEndMatching(match);
+		(void)LMGetQDColors();
+		if (PMTicketCreate(kCFAllocatorDefault, kPMPageFormatTicket, &ticket) == noErr) {
+			(void)PMTicketSetSInt32(ticket, CFSTR("test"), CFSTR("key"), 1, kPMUnlocked);
+			(void)PMTicketRelease(ticket);
+		}
+	}
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
+	/* Internet Config, Icon Services and the font query source. */
+	{
+		ICInstance ic;
+		CFRunLoopSourceRef src;
+		if (ICStart(&ic, 'Test') == noErr)
+			(void)ICStop(ic);
+		/* The i386 exports of 10.4 do not have the icon functions of 10.1. */
+#if defined(__ppc__) || MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+		(void)IsDataAvailableInIconRef('il32', NULL);
+#endif
+		src = ATSCreateFontQueryRunLoopSource(0, 0, NULL, NULL);
+		if (src != NULL)
+			CFRelease(src);
+	}
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+	/* The gradients and the generic colors of Quartz 2D. */
+	{
+		CGFloat loc[2] = { 0, 1 }, comp[8] = { 0, 0, 0, 1, 1, 1, 1, 1 };
+		CGColorSpaceRef rgb = CGColorSpaceCreateWithName(kCGColorSpaceGenericRGB);
+		CGGradientRef grad = CGGradientCreateWithColorComponents(rgb, comp, loc, 2);
+		CGColorRef color = CGColorCreateGenericRGB(1, 0, 0, 1);
+		CGGradientRelease(grad);
+		CGColorRelease(color);
+		CGColorSpaceRelease(rgb);
+		if (kCGImagePropertyDNGDictionary == NULL)
+			return 7;
+	}
+#endif
 	(void)LALibraryVersion();
 	(void)DCMLibraryVersion();
 /* The i386 releases have no FindByContent library. */

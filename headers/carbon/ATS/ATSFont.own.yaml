@@ -135,3 +135,18 @@
 - proto: OSStatus ATSFontSetAutoActivationSettingForApplication(ATSFontAutoActivationSetting iSetting, CFURLRef iApplicationFileURL)
 - proto: ATSFontAutoActivationSetting ATSFontGetGlobalAutoActivationSetting(void)
 - proto: OSStatus ATSFontSetGlobalAutoActivationSetting(ATSFontAutoActivationSetting iSetting)
+# The font query run loop source of Mac OS X 10.2 and later. ATS sends
+# the queries of the font activation to it.
+- enum:
+    name: ATSFontQueryMessageID
+    values:
+    - {name: kATSQueryActivateFontMessage, value: "'atsa'"}
+- callback: CFPropertyListRef ATSFontQueryCallback(ATSFontQueryMessageID msgid, CFPropertyListRef data, void *refCon)
+- struct:
+    name: ATSFontQuerySourceContext
+    members:
+    - {name: version, type: UInt32}
+    - {name: refCon, type: void*}
+    - {name: retain, type: CFAllocatorRetainCallBack}
+    - {name: release, type: CFAllocatorReleaseCallBack}
+- proto: CFRunLoopSourceRef ATSCreateFontQueryRunLoopSource(CFIndex queryOrder, CFIndex sourceOrder, ATSFontQueryCallback callout, const ATSFontQuerySourceContext *context)

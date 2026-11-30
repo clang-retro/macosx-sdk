@@ -21,6 +21,7 @@ typedef struct CGContext *CGContextRef;
 #include <CoreGraphics/CGPattern.h>
 #include <CoreGraphics/CGPDFDocument.h>
 #include <CoreGraphics/CGShading.h>
+#include <CoreGraphics/CGGradient.h>
 
 CG_EXTERN_C_BEGIN
 
@@ -202,6 +203,10 @@ CG_EXTERN void CGContextSetShadow(CGContextRef c, CGSize offset, float blur) AVA
 
 /* Shadings. */
 CG_EXTERN void CGContextDrawShading(CGContextRef c, CGShadingRef shading) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+/* Gradients. */
+CG_EXTERN void CGContextDrawLinearGradient(CGContextRef c, CGGradientRef gradient, CGPoint startPoint, CGPoint endPoint, CGGradientDrawingOptions options) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+CG_EXTERN void CGContextDrawRadialGradient(CGContextRef c, CGGradientRef gradient, CGPoint startCenter, CGFloat startRadius, CGPoint endCenter, CGFloat endRadius, CGGradientDrawingOptions options) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 /* Text. */
 CG_EXTERN void CGContextSetCharacterSpacing(CGContextRef c, float spacing);

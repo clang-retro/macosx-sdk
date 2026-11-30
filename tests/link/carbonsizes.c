@@ -276,6 +276,14 @@ CHECK(CIcon, 84);
 CHECK(IconFamilyElement, 10);
 CHECK(IconFamilyResource, 18);
 #endif
+#ifdef __INTERNETCONFIG__
+CHECK(ICFontRecord, 260);
+CHECK(ICCharTable, 512);
+CHECK(ICAppSpec, 68);
+CHECK(ICAppSpecList, 70);
+CHECK(ICServiceEntry, 260);
+CHECK(ICServices, 262);
+#endif
 #ifdef __PROCESSES__
 CHECK(LaunchParamBlockRec, 44);
 CHECK(ProcessInfoRec, 60);

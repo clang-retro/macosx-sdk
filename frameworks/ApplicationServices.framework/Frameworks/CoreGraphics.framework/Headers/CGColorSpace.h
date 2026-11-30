@@ -55,6 +55,7 @@ CG_EXTERN CGColorSpaceRef CGColorSpaceCreateIndexed(CGColorSpaceRef baseSpace, s
 CG_EXTERN CGColorSpaceRef CGColorSpaceCreatePattern(CGColorSpaceRef baseSpace);
 CG_EXTERN CGColorSpaceRef CGColorSpaceCreateWithPlatformColorSpace(void *platformColorSpaceReference);
 CG_EXTERN CGColorSpaceRef CGColorSpaceCreateWithName(CFStringRef name) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+CG_EXTERN CGColorSpaceRef CGColorSpaceCreateWithICCProfile(CFDataRef data) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 CG_EXTERN CGColorSpaceRef CGColorSpaceRetain(CGColorSpaceRef cs);
 CG_EXTERN void CGColorSpaceRelease(CGColorSpaceRef cs);
 CG_EXTERN CFTypeID CGColorSpaceGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;

@@ -26,6 +26,50 @@ extern "C" {
 
 #pragma options align=mac68k
 
+typedef struct DMComponentListEntryRec DMComponentListEntryRec;
+typedef struct DMDisplayModeListEntryRec DMDisplayModeListEntryRec;
+typedef struct DMProfileListEntryRec DMProfileListEntryRec;
+typedef struct DisplayListEntryRec DisplayListEntryRec;
+
+typedef DMComponentListEntryRec *DMComponentListEntryPtr;
+
+typedef DMDisplayModeListEntryRec *DMDisplayModeListEntryPtr;
+
+typedef DMProfileListEntryRec *DMProfileListEntryPtr;
+
+typedef DisplayListEntryRec *DisplayListEntryPtr;
+
+typedef UInt32 DMListIndexType;
+
+typedef void (*DMComponentListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DMComponentListEntryPtr componentInfo);
+typedef DMComponentListIteratorProcPtr DMComponentListIteratorUPP;
+extern DMComponentListIteratorUPP NewDMComponentListIteratorUPP(DMComponentListIteratorProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeDMComponentListIteratorUPP(DMComponentListIteratorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeDMComponentListIteratorUPP(void *userData, DMListIndexType itemIndex, DMComponentListEntryPtr componentInfo, DMComponentListIteratorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef void (*DMDisplayModeListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DMDisplayModeListEntryPtr displaymodeInfo);
+typedef DMDisplayModeListIteratorProcPtr DMDisplayModeListIteratorUPP;
+extern DMDisplayModeListIteratorUPP NewDMDisplayModeListIteratorUPP(DMDisplayModeListIteratorProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeDMDisplayModeListIteratorUPP(DMDisplayModeListIteratorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeDMDisplayModeListIteratorUPP(void *userData, DMListIndexType itemIndex, DMDisplayModeListEntryPtr displaymodeInfo, DMDisplayModeListIteratorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef void (*DMProfileListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DMProfileListEntryPtr profileInfo);
+typedef DMProfileListIteratorProcPtr DMProfileListIteratorUPP;
+extern DMProfileListIteratorUPP NewDMProfileListIteratorUPP(DMProfileListIteratorProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeDMProfileListIteratorUPP(DMProfileListIteratorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeDMProfileListIteratorUPP(void *userData, DMListIndexType itemIndex, DMProfileListEntryPtr profileInfo, DMProfileListIteratorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef void (*DMDisplayListIteratorProcPtr)(void *userData, DMListIndexType itemIndex, DisplayListEntryPtr displaymodeInfo);
+typedef DMDisplayListIteratorProcPtr DMDisplayListIteratorUPP;
+extern DMDisplayListIteratorUPP NewDMDisplayListIteratorUPP(DMDisplayListIteratorProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeDMDisplayListIteratorUPP(DMDisplayListIteratorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeDMDisplayListIteratorUPP(void *userData, DMListIndexType itemIndex, DisplayListEntryPtr displaymodeInfo, DMDisplayListIteratorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef void *DMListType;
+
+extern OSErr DMGetIndexedDisplayModeFromList(DMListType panelListID, DMListIndexType itemIndex, UInt32 reserved, DMDisplayModeListIteratorUPP listIterator, void *userData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr DMGetIndexedComponentFromList(DMListType panelListID, DMListIndexType itemIndex, UInt32 reserved, DMComponentListIteratorUPP listIterator, void *userData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 typedef void (*DMNotificationProcPtr)(AppleEvent *theEvent);
 typedef DMNotificationProcPtr DMNotificationUPP;
@@ -126,10 +170,6 @@ extern OSErr DMDisposeDisplay(GDHandle disposeDevice, Handle displayState) AVAIL
 extern OSErr DMResolveDisplayComponents(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 typedef UInt32 AVIDType;
-
-typedef void *DMListType;
-
-typedef UInt32 DMListIndexType;
 
 typedef UInt32 DMFidelityType;
 
