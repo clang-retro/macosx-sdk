@@ -1,0 +1,1 @@
+#import <XgridFoundation/XGResource.h>

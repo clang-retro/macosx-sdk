@@ -121,6 +121,7 @@ UMBRELLAS = {
                  "csrTemplates.h", "keyTemplates.h", "nameTemplates.h", "ocspTemplates.h",
                  "osKeyTemplates.h"],
     "JavaVM": ["jni.h"],
+    "WebKit": ["WebKit.h", "CarbonUtils.h", "HIWebView.h"],
 }
 
 

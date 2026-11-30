@@ -77,10 +77,10 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AGL | Written | Done |
 | ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
 | QuickTime, QTKit | mac-sdk definitions, written | Movie Toolbox, Image Compression Manager and components done; VR, media handlers, music and streaming done; QTKit done (10.4 and 10.5, with QTCapture) |
-| QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | Core Video, Core Image and Core Animation done; Quartz and CoreData to do |
+| QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | Done (no ImageKit, QuartzFilters or QCCompositionLayer) |
 | Accelerate, vecLib, vImage | Written (BLAS from the CBLAS standard); LAPACK made from CLAPACK | Yes (the other exports are Fortran aliases and private names) |
-| WebKit | WebKit open source (BSD) | To do |
-| The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | AddressBook, DiscRecording, DVDPlayback, IOBluetooth and PreferencePanes done; the others to do |
+| WebKit | Written | Done (no npapi or npruntime) |
+| The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | Done |
 | Kernel.framework | Darwin (xnu, IOKit families) | To do |
 
 ## Coverage of 10.4 (PowerPC)
@@ -93,19 +93,19 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AGL.framework | yes | 71 | 42 | 59% |
 | AppKit.framework | yes | 2477 | 1475 | 59% |
 | AppKitScripting.framework | no | 2 | 0 | 0% |
-| AppleScriptKit.framework | no | 120 | 0 | 0% |
+| AppleScriptKit.framework | yes | 120 | 2 | 1% |
 | AppleShareClient.framework | no | 14 | 0 | 0% |
 | AppleShareClientCore.framework | no | 44 | 0 | 0% |
 | AppleTalk.framework | no | 104 | 0 | 0% |
 | ApplicationServices.framework | yes | 7247 | 2774 | 38% |
 | AudioToolbox.framework | yes | 259 | 195 | 75% |
 | AudioUnit.framework | yes | 35 | 30 | 85% |
-| Automator.framework | no | 83 | 0 | 0% |
+| Automator.framework | yes | 83 | 3 | 3% |
 | Carbon.framework | yes | 3516 | 2606 | 74% |
 | Cocoa.framework | yes | 2 | 0 | 0% |
 | CoreAudio.framework | yes | 54 | 40 | 74% |
 | CoreAudioKit.framework | no | 1 | 0 | 0% |
-| CoreData.framework | no | 46 | 0 | 0% |
+| CoreData.framework | yes | 46 | 44 | 95% |
 | CoreFoundation.framework | yes | 1046 | 865 | 82% |
 | CoreMIDI.framework | yes | 127 | 113 | 88% |
 | CoreMIDIServer.framework | yes | 128 | 124 | 96% |
@@ -117,44 +117,44 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | DrawSprocket.framework | no | 36 | 0 | 0% |
 | DVComponentGlue.framework | no | 25 | 0 | 0% |
 | DVDPlayback.framework | yes | 200 | 113 | 56% |
-| ExceptionHandling.framework | no | 5 | 0 | 0% |
+| ExceptionHandling.framework | yes | 5 | 5 | 100% |
 | ForceFeedback.framework | no | 20 | 0 | 0% |
 | Foundation.framework | yes | 984 | 581 | 59% |
 | FWAUserLib.framework | no | 83 | 0 | 0% |
 | GLUT.framework | yes | 189 | 126 | 66% |
 | ICADevices.framework | no | 176 | 0 | 0% |
 | InstallerPlugins.framework | no | 9 | 0 | 0% |
-| InstantMessage.framework | no | 150 | 0 | 0% |
+| InstantMessage.framework | yes | 150 | 23 | 15% |
 | IOBluetooth.framework | yes | 1056 | 259 | 24% |
 | IOBluetoothUI.framework | yes | 29 | 14 | 48% |
 | IOKit.framework | yes | 601 | 306 | 50% |
 | JavaEmbedding.framework | no | 26 | 0 | 0% |
 | Kerberos.framework | yes | 588 | 513 | 87% |
 | LDAP.framework | yes | 217 | 217 | 100% |
-| Message.framework | no | 406 | 0 | 0% |
+| Message.framework | yes | 406 | 6 | 1% |
 | OpenAL.framework | yes | 77 | 75 | 97% |
 | OpenGL.framework | yes | 1471 | 963 | 65% |
-| OSAKit.framework | no | 111 | 0 | 0% |
+| OSAKit.framework | yes | 111 | 14 | 12% |
 | PCSC.framework | yes | 149 | 60 | 40% |
 | PreferencePanes.framework | yes | 86 | 3 | 3% |
 | Python.framework | no | 909 | 0 | 0% |
 | QTKit.framework | yes | 355 | 169 | 47% |
-| Quartz.framework | no | 353 | 0 | 0% |
+| Quartz.framework | yes | 353 | 64 | 18% |
 | QuartzCore.framework | yes | 531 | 243 | 45% |
 | QuickTime.framework | yes | 4457 | 2367 | 53% |
-| ScreenSaver.framework | no | 31 | 0 | 0% |
+| ScreenSaver.framework | yes | 31 | 3 | 9% |
 | Scripting.framework | no | 2 | 0 | 0% |
 | Security.framework | yes | 1073 | 856 | 79% |
 | SecurityFoundation.framework | no | 16 | 0 | 0% |
 | SecurityInterface.framework | no | 22 | 0 | 0% |
-| SyncServices.framework | no | 440 | 0 | 0% |
+| SyncServices.framework | yes | 440 | 32 | 7% |
 | SystemConfiguration.framework | yes | 486 | 393 | 80% |
 | Tcl.framework | yes | 970 | 499 | 51% |
 | Tk.framework | yes | 924 | 364 | 39% |
 | TWAIN.framework | no | 1 | 0 | 0% |
 | vecLib.framework | yes | 1 | 0 | 0% |
-| WebKit.framework | no | 238 | 0 | 0% |
-| XgridFoundation.framework | no | 248 | 0 | 0% |
+| WebKit.framework | yes | 238 | 131 | 55% |
+| XgridFoundation.framework | yes | 248 | 49 | 19% |
 | libbsm | yes | 97 | 90 | 92% |
 | libbz2 | yes | 35 | 24 | 68% |
 | libcharset | yes | 3 | 2 | 66% |
@@ -185,5 +185,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 30475 | 54% |
+| **All** | | 55919 | 30851 | 55% |
 <!-- parity table end -->
