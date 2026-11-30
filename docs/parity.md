@@ -87,7 +87,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 <!-- parity table start -->
 | Framework or library | Headers | Exported | Declared | Parity |
 | --- | --- | ---: | ---: | ---: |
-| Accelerate.framework | yes | 7075 | 2354 | 33% |
+| Accelerate.framework | yes | 7075 | 2566 | 36% |
 | AddressBook.framework | no | 363 | 0 | 0% |
 | AGL.framework | no | 71 | 0 | 0% |
 | AppKit.framework | yes | 2477 | 1434 | 57% |
@@ -184,5 +184,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 26952 | 48% |
+| **All** | | 55919 | 27164 | 48% |
 <!-- parity table end -->

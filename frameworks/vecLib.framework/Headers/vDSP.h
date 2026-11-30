@@ -173,6 +173,9 @@ void vDSP_svemg(const float *A, vDSP_Stride IA, float *C, vDSP_Length N) AVAILAB
 void vDSP_svemgD(const double *A, vDSP_Stride IA, double *C, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 void vDSP_svesq(const float *A, vDSP_Stride IA, float *C, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 void vDSP_svesqD(const double *A, vDSP_Stride IA, double *C, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+/* The sum of the signed squares: *C = sum of A[n] * |A[n]|. */
+void vDSP_svs(const float *A, vDSP_Stride IA, float *C, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+void vDSP_svsD(const double *A, vDSP_Stride IA, double *C, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 void vDSP_vaam(const float *A, vDSP_Stride IA, const float *B, vDSP_Stride IB, const float *C, vDSP_Stride IC, const float *D, vDSP_Stride ID, float *E, vDSP_Stride IE, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 void vDSP_vaamD(const double *A, vDSP_Stride IA, const double *B, vDSP_Stride IB, const double *C, vDSP_Stride IC, const double *D, vDSP_Stride ID, double *E, vDSP_Stride IE, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 void vDSP_vabs(const float *A, vDSP_Stride IA, float *C, vDSP_Stride IC, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
@@ -421,6 +424,33 @@ void vDSP_zvsub(DSPSplitComplex *A, vDSP_Stride IA, DSPSplitComplex *B, vDSP_Str
 void vDSP_zvsubD(DSPDoubleSplitComplex *A, vDSP_Stride IA, DSPDoubleSplitComplex *B, vDSP_Stride IB, DSPDoubleSplitComplex *C, vDSP_Stride IC, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 void vDSP_zvzsml(DSPSplitComplex *A, vDSP_Stride IA, DSPSplitComplex *B, DSPSplitComplex *C, vDSP_Stride IC, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 void vDSP_zvzsmlD(DSPDoubleSplitComplex *A, vDSP_Stride IA, DSPDoubleSplitComplex *B, DSPDoubleSplitComplex *C, vDSP_Stride IC, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/*
+ * The discrete Fourier transform of any length that is f * 2^n, with
+ * f 1, 3, 5 or 15 (10.5 and later). vDSP_DFT_CreateSetup makes the
+ * setup for Length complex elements. If Previous is not NULL, the new
+ * setup can share memory with it. Release each setup with
+ * vDSP_DFT_DestroySetup.
+ */
+typedef struct vDSP_DFT_SetupStruct *vDSP_DFT_Setup;
+enum vDSP_DFT_Direction { vDSP_DFT_FORWARD = +1, vDSP_DFT_INVERSE = -1 };
+typedef enum vDSP_DFT_Direction vDSP_DFT_Direction;
+vDSP_DFT_Setup vDSP_DFT_CreateSetup(vDSP_DFT_Setup Previous, vDSP_Length Length) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+void vDSP_DFT_DestroySetup(vDSP_DFT_Setup Setup) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+void vDSP_DFT_zop(const vDSP_DFT_Setup Setup, const float *Ir, const float *Ii, vDSP_Stride Is, float *Or, float *Oi, vDSP_Stride Os, vDSP_DFT_Direction Direction) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/*
+ * Fourier transforms of 16 or 32 complex elements, with no setup
+ * (10.5 and later). The _copv functions use interleaved complex data.
+ * The _zopv functions use split complex data. The arrays must be
+ * aligned to 16 bytes.
+ */
+void vDSP_FFT16_copv(float *Output, const float *Input, FFTDirection Direction) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+void vDSP_FFT32_copv(float *Output, const float *Input, FFTDirection Direction) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+void vDSP_FFT16_zopv(float *Or, float *Oi, const float *Ir, const float *Ii, FFTDirection Direction) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+void vDSP_FFT32_zopv(float *Or, float *Oi, const float *Ir, const float *Ii, FFTDirection Direction) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 
 /* The functions without the prefix. */
 void conv(const float *A, vDSP_Stride IA, const float *F, vDSP_Stride IF, float *C, vDSP_Stride IC, vDSP_Length N, vDSP_Length P);

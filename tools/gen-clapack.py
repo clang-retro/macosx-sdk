@@ -13,6 +13,9 @@ frameworks/vecLib.framework/Headers/clapack.h with these changes:
   - It keeps only the functions that a release of Mac OS X exports, and
     gives each one the availability of the first release that exports
     it.
+  - It adds the functions of EXTRA. vecLib exports them, but CLAPACK
+    3.2.1 does not have them, because LAPACK removed them after
+    LAPACK 3.0.
   - It uses the type names of vecLib (__CLPK_integer, __CLPK_real and
     the others) in place of the f2c names (integer, real and the
     others), so that the header does not define the short f2c names.
@@ -40,6 +43,19 @@ TYPES = {
     "ftnlen": "__CLPK_ftnlen",
     "VOID": "void",
 }
+
+# Functions of LAPACK 3.0 that vecLib exports and that CLAPACK 3.2.1
+# does not have: the name, the return type and the arguments, with the
+# f2c type names. DLASD9 and SLASD9 find the square roots of the roots
+# of the secular equation, for DLASDA and SLASDA of LAPACK 3.0.
+EXTRA = [
+    ("dlasd9_", "int", "integer *icompq, integer *ldu, integer *k, doublereal *d__, "
+     "doublereal *z__, doublereal *vf, doublereal *vl, doublereal *difl, doublereal *difr, "
+     "doublereal *dsigma, doublereal *work, integer *info"),
+    ("slasd9_", "int", "integer *icompq, integer *ldu, integer *k, real *d__, "
+     "real *z__, real *vf, real *vl, real *difl, real *difr, "
+     "real *dsigma, real *work, integer *info"),
+]
 
 HEAD = """/*
  * clapack.h: the C interface to LAPACK of vecLib.
@@ -124,6 +140,8 @@ def main():
         sys.exit(__doc__)
     first = first_releases()
     decls = declarations(open(sys.argv[1]).read())
+    have = set(d[0] for d in decls)
+    decls += [d for d in EXTRA if d[0] not in have]
     lines = [HEAD]
     kept = 0
     for name, ret, args in sorted(decls):

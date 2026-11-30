@@ -180,6 +180,28 @@ void cblas_zhemm(const enum CBLAS_ORDER Order, const enum CBLAS_SIDE Side, const
 void cblas_zherk(const enum CBLAS_ORDER Order, const enum CBLAS_UPLO Uplo, const enum CBLAS_TRANSPOSE Trans, const int N, const int K, const double alpha, const void *A, const int lda, const double beta, void *C, const int ldc) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 void cblas_zher2k(const enum CBLAS_ORDER Order, const enum CBLAS_UPLO Uplo, const enum CBLAS_TRANSPOSE Trans, const int N, const int K, const void *alpha, const void *A, const int lda, const void *B, const int ldb, const double beta, void *C, const int ldc) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
+/*
+ * The ATLAS extensions (10.4 and later). catlas_?axpby: Y = alpha * X
+ * + beta * Y. catlas_?set: each element of X = alpha. The complex
+ * forms take alpha and beta by address.
+ */
+void catlas_saxpby(const int N, const float alpha, const float *X, const int incX, const float beta, float *Y, const int incY) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+void catlas_daxpby(const int N, const double alpha, const double *X, const int incX, const double beta, double *Y, const int incY) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+void catlas_caxpby(const int N, const void *alpha, const void *X, const int incX, const void *beta, void *Y, const int incY) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+void catlas_zaxpby(const int N, const void *alpha, const void *X, const int incX, const void *beta, void *Y, const int incY) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+void catlas_sset(const int N, const float alpha, float *X, const int incX) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+void catlas_dset(const int N, const double alpha, double *X, const int incX) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+void catlas_cset(const int N, const void *alpha, void *X, const int incX) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+void catlas_zset(const int N, const void *alpha, void *X, const int incX) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+/*
+ * The function that the BLAS calls when an argument is not correct:
+ * the name of the function, the name of the argument, its position
+ * and its value. SetBLASParamErrorProc sets it.
+ */
+typedef void (*BLASParamErrorProc)(const char *funcName, const char *paramName, const int *paramPos, const int *paramValue);
+void SetBLASParamErrorProc(BLASParamErrorProc ErrorProc);
+
 /* The error handlers. */
 void cblas_xerbla(int p, const char *rout, const char *form, ...) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 void cblas_errprn(int ierr, int info, char *form, ...) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;

@@ -666,6 +666,21 @@ has AltiVec (`-maltivec`) or SSE2. `vectorOps.h` does not declare
 `vec_sdot`, because the `vec_` names belong to the AltiVec compiler
 interface.
 
+CLAPACK 3.2.1 does not have `dlasd9_` and `slasd9_` of LAPACK 3.0, but
+vecLib exports them. The table `EXTRA` of `tools/gen-clapack.py` gives
+their declarations.
+
+vecLib also exports each BLAS, LAPACK and vForce function under the
+names that Fortran compilers use: without the underscore (`dgesv`), in
+capitals (`DGESV`, `DGESV_`) and, for vForce, with an underscore
+(`vvsqrtf_`). The headers do not declare these names, because a C
+program calls the names with the underscore (LAPACK) or without it
+(vForce), and because short names such as `second` and `lsame` can
+conflict with the names of a program. `tools/parity.py` thus shows a
+low parity for Accelerate. The functions of the C interface are all
+declared, except the internal names (`ATLU_*`, `Init_vImage`,
+`SetvImage*`, `SignalAtlasParamError`, `gMacBLAS*`, `InitMachOLib`).
+
 `frameworks/Accelerate.framework/Frameworks/vImage.framework/Headers`
 holds the vImage headers of 10.3 and later. They were written for this
 SDK from the published vImage documentation. A program includes
