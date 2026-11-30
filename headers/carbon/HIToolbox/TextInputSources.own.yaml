@@ -1,0 +1,48 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+# The Text Input Source Services of Mac OS X 10.5.
+- typedef: {name: TISInputSourceRef, type: struct __TISInputSource *}
+- proto: CFTypeID TISInputSourceGetTypeID(void)
+- variable: const CFStringRef kTISPropertyInputSourceCategory
+- variable: const CFStringRef kTISPropertyInputSourceType
+- variable: const CFStringRef kTISPropertyInputSourceIsASCIICapable
+- variable: const CFStringRef kTISPropertyInputSourceIsEnableCapable
+- variable: const CFStringRef kTISPropertyInputSourceIsSelectCapable
+- variable: const CFStringRef kTISPropertyInputSourceIsEnabled
+- variable: const CFStringRef kTISPropertyInputSourceIsSelected
+- variable: const CFStringRef kTISPropertyInputSourceID
+- variable: const CFStringRef kTISPropertyBundleID
+- variable: const CFStringRef kTISPropertyInputModeID
+- variable: const CFStringRef kTISPropertyLocalizedName
+- variable: const CFStringRef kTISPropertyInputSourceLanguages
+- variable: const CFStringRef kTISPropertyUnicodeKeyLayoutData
+- variable: const CFStringRef kTISPropertyIconRef
+- variable: const CFStringRef kTISPropertyIconImageURL
+- variable: const CFStringRef kTISCategoryKeyboardInputSource
+- variable: const CFStringRef kTISCategoryPaletteInputSource
+- variable: const CFStringRef kTISCategoryInkInputSource
+- variable: const CFStringRef kTISTypeKeyboardLayout
+- variable: const CFStringRef kTISTypeKeyboardInputMethodWithoutModes
+- variable: const CFStringRef kTISTypeKeyboardInputMethodModeEnabled
+- variable: const CFStringRef kTISTypeKeyboardInputMode
+- variable: const CFStringRef kTISTypeCharacterPalette
+- variable: const CFStringRef kTISTypeKeyboardViewer
+- variable: const CFStringRef kTISTypeInk
+- proto: void *TISGetInputSourceProperty(TISInputSourceRef inputSource, CFStringRef propertyKey)
+- proto: CFArrayRef TISCreateInputSourceList(CFDictionaryRef properties, Boolean includeAllInstalled)
+- proto: TISInputSourceRef TISCopyCurrentKeyboardInputSource(void)
+- proto: TISInputSourceRef TISCopyCurrentKeyboardLayoutInputSource(void)
+- proto: TISInputSourceRef TISCopyCurrentASCIICapableKeyboardInputSource(void)
+- proto: TISInputSourceRef TISCopyCurrentASCIICapableKeyboardLayoutInputSource(void)
+- proto: TISInputSourceRef TISCopyInputSourceForLanguage(CFStringRef language)
+- proto: CFArrayRef TISCreateASCIICapableInputSourceList(void)
+- proto: OSStatus TISSelectInputSource(TISInputSourceRef inputSource)
+- proto: OSStatus TISDeselectInputSource(TISInputSourceRef inputSource)
+- proto: OSStatus TISEnableInputSource(TISInputSourceRef inputSource)
+- proto: OSStatus TISDisableInputSource(TISInputSourceRef inputSource)
+- proto: OSStatus TISSetInputMethodKeyboardLayoutOverride(TISInputSourceRef keyboardLayout)
+- proto: TISInputSourceRef TISCopyInputMethodKeyboardLayoutOverride(void)
+- proto: OSStatus TISRegisterInputSource(CFURLRef location)
+- variable: const CFStringRef kTISNotifySelectedKeyboardInputSourceChanged
+- variable: const CFStringRef kTISNotifyEnabledKeyboardInputSourcesChanged

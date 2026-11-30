@@ -228,6 +228,42 @@ extern UniversalProcPtr LMGetLvl2DT(short vectorNumber) AVAILABLE_MAC_OS_X_VERSI
 
 extern void LMSetLvl2DT(UniversalProcPtr lvl2DTValue, short vectorNumber) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern SInt16 LMGetApFontIDNoInit(void) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern SInt16 LMGetSysFontFamNoInit(void) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern UInt8 LMGetBrianBits(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetBrianBits(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Ptr LMGetDiskFormatingHFSDefaults(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetDiskFormatingHFSDefaults(Ptr value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Handle LMGetHSCHndl(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetHSCHndl(Handle value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Ptr LMGetItlSysCachePtr(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetItlSysCachePtr(Ptr value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Ptr LMGetLangMapPtr(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetLangMapPtr(Ptr value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Handle LMGetROMMapHndl(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetROMMapHndl(Handle value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Ptr LMGetScriptMapPtr(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetScriptMapPtr(Ptr value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Ptr LMGetStackLowPoint(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void LMSetStackLowPoint(Ptr value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

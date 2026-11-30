@@ -1,0 +1,21 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+# The debugging functions of the HIToolbox. They write to stderr.
+- proto: void DebugPrintWindowList(void)
+- proto: void DebugPrintWindow(WindowRef windowRef)
+- proto: void DebugFlashWindowVisRgn(WindowRef windowRef)
+- proto: void DebugFlashWindowUpdateRgn(WindowRef inWindow)
+- proto: void DebugPrintMenuList(void)
+- proto: void DebugPrintMenu(MenuRef inMenu)
+- proto: void DebugPrintMenuItem(MenuRef inMenu, MenuItemIndex inItem)
+- proto: void DebugPrintControlHierarchy(WindowRef inWindow)
+- proto: void DebugPrintControl(ControlRef inControl)
+- proto: void DebugPrintDialogInfo(DialogRef inDialog)
+- proto: void DebugPrintEventQueue(EventQueueRef inQueue)
+- proto: void DebugPrintMainEventQueue(void)
+- proto: void DebugPrintEvent(EventRef inEvent)
+- proto: void DebugSetEventTraceEnabled(Boolean inEnabled)
+- proto: OSStatus DebugTraceEventByName(CFStringRef eventName, Boolean trace)
+- proto: OSStatus DebugTraceEvent(OSType inEventClass, UInt32 inEventKind, Boolean inTrace)
+- proto: void DebugPrintTracedEvents(void)

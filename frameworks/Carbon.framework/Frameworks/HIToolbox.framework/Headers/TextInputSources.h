@@ -1,0 +1,116 @@
+/*
+ * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+ *
+ * Made by tools/gen-carbon.py of clang-retro/macosx-sdk from
+ * headers/carbon/HIToolbox/TextInputSources*.yaml. Do not change this file: change the
+ * definitions and make the headers again.
+ */
+
+#ifndef __TEXTINPUTSOURCES__
+#define __TEXTINPUTSOURCES__
+
+#include <CoreServices/CoreServices.h>
+#include <AvailabilityMacros.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#pragma options align=mac68k
+
+
+typedef struct __TISInputSource *TISInputSourceRef;
+
+extern CFTypeID TISInputSourceGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyInputSourceCategory AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyInputSourceType AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyInputSourceIsASCIICapable AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyInputSourceIsEnableCapable AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyInputSourceIsSelectCapable AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyInputSourceIsEnabled AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyInputSourceIsSelected AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyInputSourceID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyBundleID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyInputModeID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyLocalizedName AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyInputSourceLanguages AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyUnicodeKeyLayoutData AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyIconRef AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISPropertyIconImageURL AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISCategoryKeyboardInputSource AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISCategoryPaletteInputSource AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISCategoryInkInputSource AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISTypeKeyboardLayout AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISTypeKeyboardInputMethodWithoutModes AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISTypeKeyboardInputMethodModeEnabled AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISTypeKeyboardInputMode AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISTypeCharacterPalette AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISTypeKeyboardViewer AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISTypeInk AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern void * TISGetInputSourceProperty(TISInputSourceRef inputSource, CFStringRef propertyKey) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern CFArrayRef TISCreateInputSourceList(CFDictionaryRef properties, Boolean includeAllInstalled) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern TISInputSourceRef TISCopyCurrentKeyboardInputSource(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern TISInputSourceRef TISCopyCurrentKeyboardLayoutInputSource(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern TISInputSourceRef TISCopyCurrentASCIICapableKeyboardInputSource(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern TISInputSourceRef TISCopyCurrentASCIICapableKeyboardLayoutInputSource(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern TISInputSourceRef TISCopyInputSourceForLanguage(CFStringRef language) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern CFArrayRef TISCreateASCIICapableInputSourceList(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus TISSelectInputSource(TISInputSourceRef inputSource) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus TISDeselectInputSource(TISInputSourceRef inputSource) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus TISEnableInputSource(TISInputSourceRef inputSource) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus TISDisableInputSource(TISInputSourceRef inputSource) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus TISSetInputMethodKeyboardLayoutOverride(TISInputSourceRef keyboardLayout) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern TISInputSourceRef TISCopyInputMethodKeyboardLayoutOverride(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern OSStatus TISRegisterInputSource(CFURLRef location) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISNotifySelectedKeyboardInputSourceChanged AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern const CFStringRef kTISNotifyEnabledKeyboardInputSourcesChanged AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+#pragma options align=reset
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __TEXTINPUTSOURCES__ */

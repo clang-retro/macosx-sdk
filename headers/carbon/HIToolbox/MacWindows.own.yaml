@@ -170,6 +170,53 @@
 - proto: OSStatus HIWindowGetProxyFSRef(WindowRef window, FSRef *outRef)
 - proto: OSStatus HIWindowSetProxyFSRef(WindowRef window, const FSRef *inRef)
 - proto: Boolean HIWindowIsDocumentModalTarget(WindowRef inWindow, WindowRef *outOwner)
+# The window functions of Mac OS X 10.5 that take HIRects, HIShapes and
+# attribute bit numbers (zero-terminated int arrays).
+- typedef: {name: HIWindowBackingLocation, type: UInt32}
+- enum:
+    values:
+    - {name: kHIWindowBackingLocationDefault, value: 0}
+    - {name: kHIWindowBackingLocationVideoMemory, value: 1}
+    - {name: kHIWindowBackingLocationMainMemory, value: 2}
+- typedef: {name: HIWindowSharingType, type: UInt32}
+- enum:
+    values:
+    - {name: kHIWindowSharingNone, value: 1}
+    - {name: kHIWindowSharingReadOnly, value: 2}
+    - {name: kHIWindowSharingReadWrite, value: 3}
+- struct:
+    name: HIContentBorderMetrics
+    align: power
+    members:
+    - {name: top, type: float}
+    - {name: left, type: float}
+    - {name: bottom, type: float}
+    - {name: right, type: float}
+- proto: OSStatus HIWindowCreate(WindowClass inClass, const int *inAttributes, const WindowDefSpec *inDefSpec, HICoordinateSpace inSpace, const HIRect *inBounds, WindowRef *outWindow)
+- proto: OSStatus HIWindowChangeAttributes(WindowRef inWindow, const int *inAttrToSet, const int *inAttrToClear)
+- proto: Boolean HIWindowTestAttribute(WindowRef inWindow, int inAttr)
+- proto: Boolean HIWindowIsAttributeAvailable(WindowClass inClass, int inAttr)
+- proto: OSStatus HIWindowGetBounds(WindowRef inWindow, WindowRegionCode inRegion, HICoordinateSpace inSpace, HIRect *outBounds)
+- proto: OSStatus HIWindowSetBounds(WindowRef inWindow, WindowRegionCode inRegion, HICoordinateSpace inSpace, const HIRect *inBounds)
+- proto: OSStatus HIWindowCopyShape(WindowRef inWindow, WindowRegionCode inRegion, HICoordinateSpace inSpace, HIShapeRef *outShape)
+- proto: OSStatus HIWindowGetAvailablePositioningBounds(CGDirectDisplayID inDisplay, HICoordinateSpace inSpace, HIRect *outAvailableRect)
+- proto: OSStatus HIWindowCopyAvailablePositioningShape(CGDirectDisplayID inDisplay, HICoordinateSpace inSpace, HIShapeRef *outShape)
+- proto: OSStatus HIWindowGetGreatestAreaDisplay(WindowRef inWindow, WindowRegionCode inRegion, HICoordinateSpace inSpace, CGDirectDisplayID *outGreatestDisplay, HIRect *outGreatestDisplayRect)
+- proto: OSStatus HIWindowGetIdealUserState(WindowRef inWindow, HICoordinateSpace inSpace, HIRect *outUserState)
+- proto: OSStatus HIWindowSetIdealUserState(WindowRef inWindow, HICoordinateSpace inSpace, const HIRect *inUserState)
+- proto: Boolean HIWindowIsInStandardState(WindowRef inWindow, const HISize *inIdealSize, HICoordinateSpace inSpace, HIRect *outIdealStandardState)
+- proto: OSStatus HIWindowFindAtLocation(const HIPoint *inLocation, HICoordinateSpace inSpace, WindowRef inStartWindow, OptionBits inOptions, WindowRef *outWindow, WindowPartCode *outWindowPart, HIPoint *outWindowLocation)
+- proto: OSStatus HIWindowTrackProxyDrag(WindowRef inWindow, EventRef inEvent, DragRef inDrag)
+- proto: OSStatus HIWindowGetBackingLocation(WindowRef inWindow, HIWindowBackingLocation *outLocation)
+- proto: OSStatus HIWindowSetBackingLocation(WindowRef inWindow, HIWindowBackingLocation inLocation)
+- proto: OSStatus HIWindowGetSharingType(WindowRef inWindow, HIWindowSharingType *outType)
+- proto: OSStatus HIWindowSetSharingType(WindowRef inWindow, HIWindowSharingType inType)
+- proto: CGWindowID HIWindowGetCGWindowID(WindowRef inWindow)
+- proto: WindowRef HIWindowFromCGWindowID(CGWindowID inWindowID)
+- proto: OSStatus HIWindowGetContentBorderThickness(WindowRef inWindow, HIContentBorderMetrics *outBorderThickness)
+- proto: OSStatus HIWindowSetContentBorderThickness(WindowRef inWindow, const HIContentBorderMetrics *inBorderThickness)
+- proto: Boolean HIWindowShowsFocus(WindowRef inWindow)
+- proto: OSStatus HIWindowCopyDrawers(WindowRef inWindow, CFArrayRef *outDrawers)
 - proto: OSStatus SetWindowKind(WindowRef inWindow, SInt16 inWindowKind)
 - proto: ItemCount GetWindowRetainCount(WindowRef inWindow)
 - proto: OSStatus RetainWindow(WindowRef inWindow)

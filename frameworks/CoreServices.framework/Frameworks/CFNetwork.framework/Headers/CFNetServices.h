@@ -766,6 +766,14 @@ CFNetServiceCancel(CFNetServiceRef theService)                AVAILABLE_MAC_OS_X
 extern CFStringRef 
 CFNetServiceGetTargetHost(CFNetServiceRef theService)         AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+/*
+ * clang-retro macosx-sdk added this function of Mac OS X 10.5 on 2026-11-30.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern SInt32 CFNetServiceGetPortNumber(CFNetServiceRef theService) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+
 
 
 /*

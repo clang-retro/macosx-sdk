@@ -1,0 +1,68 @@
+--- a/CoreServices.framework/Frameworks/CFNetwork.framework/Headers/CFHTTPStream.h
++++ b/CoreServices.framework/Frameworks/CFNetwork.framework/Headers/CFHTTPStream.h
+@@ -276,6 +276,14 @@ extern const CFStringRef kCFStreamPropertyHTTPAttemptPersistentConnection AVAILA
+  */
+ extern const CFStringRef kCFStreamPropertyHTTPRequestBytesWrittenCount AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+ 
++/*
++ * clang-retro macosx-sdk added this property of Mac OS X 10.5 on 2026-11-30.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++extern const CFStringRef kCFStreamPropertyHTTPFinalRequest AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
++#endif
++
++
+ 
+ /*********************/
+ /* Creation routines */
+--- a/CoreServices.framework/Frameworks/CFNetwork.framework/Headers/CFNetServices.h
++++ b/CoreServices.framework/Frameworks/CFNetwork.framework/Headers/CFNetServices.h
+@@ -766,6 +766,14 @@ CFNetServiceCancel(CFNetServiceRef theService)                AVAILABLE_MAC_OS_X
+ extern CFStringRef 
+ CFNetServiceGetTargetHost(CFNetServiceRef theService)         AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+ 
++/*
++ * clang-retro macosx-sdk added this function of Mac OS X 10.5 on 2026-11-30.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++extern SInt32 CFNetServiceGetPortNumber(CFNetServiceRef theService) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
++#endif
++
++
+ 
+ 
+ /*
+--- a/CoreServices.framework/Frameworks/CFNetwork.framework/Headers/CFNetwork.h
++++ b/CoreServices.framework/Frameworks/CFNetwork.framework/Headers/CFNetwork.h
+@@ -87,6 +87,13 @@
+ #include <CFNetwork/CFNetServices.h>
+ #endif
+ 
++/*
++ * clang-retro macosx-sdk added this header of Mac OS X 10.5 on 2026-11-30.
++ */
++#ifndef __CFPROXYSUPPORT__
++#include <CFNetwork/CFProxySupport.h>
++#endif
++
+ 
+ #endif /* __CFNETWORK__ */
+ 
+--- a/CoreServices.framework/Frameworks/CFNetwork.framework/Headers/CFSocketStream.h
++++ b/CoreServices.framework/Frameworks/CFNetwork.framework/Headers/CFSocketStream.h
+@@ -253,6 +253,15 @@ extern const CFStringRef kCFStreamSSLIsServer                        AVAILABLE_M
+  */
+ extern const int kCFStreamErrorDomainSOCKS;
+ 
++/*
++ * clang-retro macosx-sdk added these names of Mac OS X 10.5 on 2026-11-30.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++extern const int kCFStreamErrorDomainWinSock AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
++extern const CFStringRef kCFStreamPropertySSLPeerTrust AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
++#endif
++
++
+ 
+ 
+ CF_INLINE

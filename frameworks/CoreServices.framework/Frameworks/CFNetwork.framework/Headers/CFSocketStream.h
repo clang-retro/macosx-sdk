@@ -253,6 +253,15 @@ extern const CFStringRef kCFStreamSSLIsServer                        AVAILABLE_M
  */
 extern const int kCFStreamErrorDomainSOCKS;
 
+/*
+ * clang-retro macosx-sdk added these names of Mac OS X 10.5 on 2026-11-30.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const int kCFStreamErrorDomainWinSock AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kCFStreamPropertySSLPeerTrust AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+
 
 
 CF_INLINE

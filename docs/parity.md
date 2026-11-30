@@ -147,8 +147,8 @@ private groups.
 | QuickTime | 1717 | `Media...` 234, `QTSCond...` 67, `QTSSourcer...` 45, `QTList...` 44, other `New/Dispose/Invoke...UPP` | Most `Media...` names are the internal media layer. `QTSSourcer` and `QTList` are possibly public; their prototypes are not known. `QTSCond` is possibly private. |
 | ApplicationServices | 1495 | `CGContext...` 129, `CTFont...` 81, `CGFont...` 79, `kCTFont...` 64, `CGImage...` 53, `PMTemplate...` 50 | CoreText is private on 10.4 but public on 10.5; it needs headers for 10.5 only. Many `CGContext`, `CGFont` and `CGImage` names are private (for example `CGContextGetDelegate`); compare with the 10.4 and 10.5 documentation. |
 | AppKit | 546 | `NSAccessibility...` 28, `NSSpeech...` 10, `NSColor...` classes 9, `NSToolbar...` classes 9, `NSFont...` 8, `NSRuler...` 8 | Many are private notification and key names. |
-| Carbon | 533 | `New/Dispose/Invoke...UPP` 72, `DrawTheme...` 22, `TSMGet...` 8, `GetTheme...` 7, `OSAInstall...` 7 | The 10.5 Text Input Sources (`TIS...`) and `HIWindow...` names are public. |
-| CoreServices | 516 | `New/Dispose/Invoke...UPP` 27, `kMDItem...` 23, `CFNet...` 13, `kCFStream...` 11, `LMGet...` 10 | `LMGet...` and `LMSet...` are public (`LowMem.h`). |
+| Carbon | 497 | `DrawTheme...WithContext` and other Appearance names 31, `TSM...`, the private `TIS...` names, some UPPs (`EventLoopObserver`, `TXN...`) | Probably private: no published prototype is known. |
+| CoreServices | 475 | `ExceptionHandler` and `NSL...Notify` UPPs, `CFNetDiagnostic...`, private `kCFStream...` properties | `ExceptionHandler` needs a full `MachineExceptions.h`; the rest is probably private. |
 | libSystem | 579 | `xdr...` 89, `ni...` 70, `notify...` 21, `malloc...` 13 | `xdr` (`rpc/xdr.h`), NetInfo (`netinfo/ni.h`) and `notify.h` are public. |
 | Security | 217 | `SecCms...` 95, `SecKeychain...` 41, `SecCertificate...` 21 | `SecCms` is public in 10.5 (`SecCmsBase.h` and others). |
 | IOBluetooth | 186 | `IOBluetooth...` 120, `OBEXFile...` 32, `IOBluetooth...` classes 20 | Public C functions and classes of `IOBluetoothUserLib.h` and of the 10.5 OBEX file transfer. |
@@ -238,7 +238,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AudioToolbox.framework | yes | 259 | 195 | 75% | 0 | 75% |
 | AudioUnit.framework | yes | 35 | 30 | 85% | 0 | 85% |
 | Automator.framework | yes | 83 | 3 | 3% | 0 | 3% |
-| Carbon.framework | yes | 3516 | 2606 | 74% | 377 | 83% |
+| Carbon.framework | yes | 3516 | 2642 | 75% | 377 | 84% |
 | Cocoa.framework | yes | 2 | 0 | 0% | 0 | 0% |
 | CoreAudio.framework | yes | 54 | 40 | 74% | 0 | 74% |
 | CoreAudioKit.framework | no | 1 | 0 | 0% | 0 | 0% |
@@ -246,7 +246,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreFoundation.framework | yes | 1046 | 865 | 82% | 0 | 82% |
 | CoreMIDI.framework | yes | 127 | 113 | 88% | 0 | 88% |
 | CoreMIDIServer.framework | yes | 128 | 124 | 96% | 0 | 96% |
-| CoreServices.framework | yes | 3064 | 2033 | 66% | 515 | 79% |
+| CoreServices.framework | yes | 3064 | 2074 | 67% | 515 | 81% |
 | DirectoryService.framework | yes | 95 | 95 | 100% | 0 | 100% |
 | DiscRecording.framework | yes | 867 | 694 | 80% | 0 | 80% |
 | DiscRecordingUI.framework | yes | 28 | 25 | 89% | 0 | 89% |
@@ -322,5 +322,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
 | libxslt | yes | 228 | 225 | 98% | 0 | 98% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 31445 | 56% | 14109 | 75% |
+| **All** | | 55919 | 31522 | 56% | 14109 | 75% |
 <!-- parity table end -->
