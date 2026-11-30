@@ -627,13 +627,20 @@ the headers of HIToolbox can use them without a circular include.
 
 `tools/gen-gl.py` makes `gl.h`, `glext.h` and `gliDispatch.h` of the
 OpenGL framework. It reads the Khronos OpenGL API registry (`gl.xml`)
-and the names that libGL of 10.4 exports. Run it again when you change
-the script:
+and the names that libGL of 10.4 and 10.5 exports. Run it again when
+you change the script:
 
     python3 tools/gen-gl.py path/to/OpenGL-Registry/xml/gl.xml
 
-`gl.h` has OpenGL 1.0 to 1.5. libGL of 10.4 does not export all of
-OpenGL 2.0. `glext.h` has the extensions whose functions libGL exports.
+`gl.h` has OpenGL 1.0 to 1.5, and the functions of OpenGL 2.0 and 2.1
+that libGL exports. libGL of 10.4 exports OpenGL 2.0 without
+`glBlendEquationSeparate`; libGL of 10.5 exports all of 2.0 and 2.1.
+`glext.h` has the extensions of which libGL exports half of the
+functions or more, with only the exported functions, and three Apple
+and ATI extensions that the registry does not have
+(`GL_APPLE_flush_render`, `GL_ATI_blend_equation_separate` and
+`GL_ATIX_pn_triangles`). A function that only libGL of 10.5 exports is
+in a block `#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`.
 On Mac OS X 10.4, `GLint`, `GLuint`, `GLsizei`, `GLenum` and
 `GLbitfield` are `long` types, as in the headers of Apple.
 
@@ -859,15 +866,16 @@ it. The SDK does not have `AudioFileComponent.h` (the interface of audio
 file plug-ins) or `CAFFile.h`. The headers do not declare the render
 notification functions of the version 1 Audio Unit interface.
 
-## Core Video (QuartzCore)
+## Core Video, Core Image and Core Animation (QuartzCore)
 
 `frameworks/QuartzCore.framework/Headers` holds the Core Video headers
-of Mac OS X 10.4. They were written for this SDK from the published Core
-Video documentation.
+of Mac OS X 10.4, the Core Image headers of 10.4 and 10.5 and the Core
+Animation headers of 10.5. They were written for this SDK from the
+published documentation.
 
 | Header | Contents |
 | --- | --- |
-| `QuartzCore.h` | The umbrella header. It includes `CoreVideo.h`. |
+| `QuartzCore.h` | The umbrella header. It includes `CoreVideo.h`, `CABase.h` and `CATransform3D.h`, and in Objective-C `CoreImage.h` and `CoreAnimation.h`. |
 | `CoreVideo.h` | The umbrella header of Core Video. |
 | `CVBase.h`, `CVReturn.h` | Times, time stamps, option flags and the result codes. |
 | `CVHostTime.h` | The host clock. |
@@ -877,11 +885,37 @@ Video documentation.
 | `CVOpenGLBuffer.h`, `CVOpenGLBufferPool.h` | OpenGL pixel buffers and their pools. |
 | `CVOpenGLTexture.h`, `CVOpenGLTextureCache.h` | OpenGL textures and texture caches. |
 | `CVDisplayLink.h` | Display links. |
+| `CoreImage.h` | The umbrella header of Core Image (Objective-C): `CIImage.h`, `CIContext.h`, `CIFilter.h`, `CIColor.h`, `CIVector.h`, `CIKernel.h`, `CISampler.h`, `CIFilterShape.h`, `CIImageAccumulator.h`, `CIImageProvider.h`, `CIPlugIn.h`, `CIPlugInInterface.h`, and for 10.5 `CIFilterGenerator.h` and `CIRAWFilter.h`. |
+| `CoreAnimation.h` | The umbrella header of Core Animation (10.5, Objective-C): `CABase.h`, `CATransform3D.h`, `CAMediaTiming.h`, `CAMediaTimingFunction.h`, `CALayer.h`, `CAAnimation.h`, `CAConstraintLayoutManager.h`, `CAOpenGLLayer.h`, `CAScrollLayer.h`, `CATextLayer.h`, `CATiledLayer.h`, `CATransaction.h` and `CARenderer.h`. |
 
 In Mac OS X 10.5, Core Video is a framework of its own. Each header of
 `frameworks/CoreVideo.framework/Headers` includes the header of the
 same name in QuartzCore, so that `<CoreVideo/CoreVideo.h>` works for
-10.5. The Core Image headers of QuartzCore are not there yet.
+10.5.
+
+The Core Animation headers use accessor methods, not `@property`, so
+that they compile in each Objective-C mode. The instance variables of
+`CIImage`, `CIFilter`, `CIContext`, `CIColor`, `CIVector` and the Core
+Animation classes follow the published headers. Their sizes were not
+measured on a real system, as the sizes of the AppKit classes were.
+
+## QTKit
+
+`frameworks/QTKit.framework/Headers` holds the QTKit headers: the
+Objective-C interface of QuickTime 7, on Mac OS X 10.4 with QuickTime 7
+and on 10.5. They were written for this SDK from the published QTKit
+documentation. `QTKit.h` includes `QTTime.h`, `QTTimeRange.h`,
+`QTUtilities.h`, `QTDataReference.h`, `QTMedia.h`, `QTTrack.h`,
+`QTMovie.h` and `QTMovieView.h`, and for 10.5 `QTError.h`,
+`QTMovieLayer.h` and the capture headers (`QTCaptureSession.h`,
+`QTCaptureDevice.h` and the other `QTCapture*.h`, `QTFormatDescription.h`,
+`QTSampleBuffer.h` and `QTCompressionOptions.h`). The names that only
+QTKit of 10.5 exports are in blocks
+`#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`.
+
+The sizes of the instance variables of the QTKit classes are not known.
+The classes hold an array `_retro_<class>_reserved`. Do not make
+subclasses of them with instance variables.
 
 ## QuickTime
 

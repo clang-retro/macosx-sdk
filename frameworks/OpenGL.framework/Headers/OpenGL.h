@@ -64,6 +64,26 @@ extern CGLError CGLUnlockContext(CGLContextObj ctx) AVAILABLE_MAC_OS_X_VERSION_1
 extern void CGLGetVersion(long *majorvers, long *minorvers);
 extern const char *CGLErrorString(CGLError error);
 
+/* Make the drawable of the context match the window again after the
+ * window moved or changed its size. */
+extern CGLError CGLUpdateContext(CGLContextObj ctx);
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* Reference counts of the CGL objects (10.5 and later). A retain adds
+ * one to the count; a release subtracts one and frees the object at 0. */
+extern CGLContextObj CGLRetainContext(CGLContextObj ctx) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern void CGLReleaseContext(CGLContextObj ctx) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern unsigned long CGLGetContextRetainCount(CGLContextObj ctx) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern CGLPixelFormatObj CGLRetainPixelFormat(CGLPixelFormatObj pix) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern void CGLReleasePixelFormat(CGLPixelFormatObj pix) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern unsigned long CGLGetPixelFormatRetainCount(CGLPixelFormatObj pix) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern CGLPBufferObj CGLRetainPBuffer(CGLPBufferObj pbuffer) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern void CGLReleasePBuffer(CGLPBufferObj pbuffer) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern unsigned long CGLGetPBufferRetainCount(CGLPBufferObj pbuffer) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+/* The pixel format that the context was made with. */
+extern CGLPixelFormatObj CGLGetPixelFormat(CGLContextObj ctx) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

@@ -82,9 +82,20 @@ for release in "$@"; do
     10.0|10.1|10.2) ;;
     *) build "$arch" "$release" dvdplayback "$here/link/dvdplayback.c" -framework DVDPlayback ;;
     esac
+    # Mac OS X 10.0 has no two-level namespace: the OpenGL framework does
+    # not re-export libGL and libGLU, so the program links them itself.
+    case $release in
+    10.0) build "$arch" "$release" opengl "$here/link/opengl.c" -framework OpenGL \
+         -L"$SYSROOTS/macosx$release/System/Library/Frameworks/OpenGL.framework/Libraries" -lGL -lGLU ;;
+    *) build "$arch" "$release" opengl "$here/link/opengl.c" -framework OpenGL ;;
+    esac
     case $release in
     10.4|10.5) build "$arch" "$release" corevideo "$here/link/corevideo.c" -framework QuartzCore \
-         -framework CoreFoundation -framework ApplicationServices ;;
+         -framework CoreFoundation -framework ApplicationServices
+       build "$arch" "$release" quartzcore "$here/link/quartzcore.m" -framework QuartzCore \
+         -framework Foundation -framework ApplicationServices -lobjc
+       build "$arch" "$release" qtkit "$here/link/qtkit.m" -framework QTKit -framework Cocoa \
+         -framework QuickTime -lobjc ;;
     esac
     case $release in
     10.0|10.1|10.2) ;;

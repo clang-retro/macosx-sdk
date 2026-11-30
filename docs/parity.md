@@ -76,8 +76,8 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreMIDIServer | Written | Done (no driver UUIDs) |
 | AGL | Written | Done |
 | ScreenSaver, DrawSprocket, ForceFeedback | Written | To do |
-| QuickTime, QTKit | mac-sdk definitions, written | Movie Toolbox, Image Compression Manager and components done; VR, media handlers, music and streaming done; QTKit to do |
-| QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | Core Video done; Core Image, Quartz and CoreData to do |
+| QuickTime, QTKit | mac-sdk definitions, written | Movie Toolbox, Image Compression Manager and components done; VR, media handlers, music and streaming done; QTKit done (10.4 and 10.5, with QTCapture) |
+| QuartzCore, Quartz (PDFKit, QuartzComposer), CoreData | Written | Core Video, Core Image and Core Animation done; Quartz and CoreData to do |
 | Accelerate, vecLib, vImage | Written (BLAS from the CBLAS standard); LAPACK made from CLAPACK | Yes (the other exports are Fortran aliases and private names) |
 | WebKit | WebKit open source (BSD) | To do |
 | The other Cocoa frameworks (AddressBook, Automator, DiscRecording, DVDPlayback, ExceptionHandling, IOBluetooth, InstantMessage, Message, OSAKit, PreferencePanes, SyncServices, XgridFoundation and others) | Written | AddressBook, DiscRecording, DVDPlayback, IOBluetooth and PreferencePanes done; the others to do |
@@ -133,14 +133,14 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | LDAP.framework | yes | 217 | 217 | 100% |
 | Message.framework | no | 406 | 0 | 0% |
 | OpenAL.framework | yes | 77 | 75 | 97% |
-| OpenGL.framework | yes | 1471 | 863 | 58% |
+| OpenGL.framework | yes | 1471 | 963 | 65% |
 | OSAKit.framework | no | 111 | 0 | 0% |
 | PCSC.framework | yes | 149 | 60 | 40% |
 | PreferencePanes.framework | yes | 86 | 3 | 3% |
 | Python.framework | no | 909 | 0 | 0% |
-| QTKit.framework | no | 355 | 0 | 0% |
+| QTKit.framework | yes | 355 | 169 | 47% |
 | Quartz.framework | no | 353 | 0 | 0% |
-| QuartzCore.framework | yes | 531 | 168 | 31% |
+| QuartzCore.framework | yes | 531 | 243 | 45% |
 | QuickTime.framework | yes | 4457 | 2342 | 52% |
 | ScreenSaver.framework | no | 31 | 0 | 0% |
 | Scripting.framework | no | 2 | 0 | 0% |
@@ -185,5 +185,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 29649 | 53% |
+| **All** | | 55919 | 29993 | 53% |
 <!-- parity table end -->
