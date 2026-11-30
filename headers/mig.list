@@ -1,6 +1,8 @@
 # Mach interface headers that MIG makes from Darwin .defs files.
 # Columns: installed path (under usr/include), .defs file
-# (project-tag/path), architecture (ppc, i386 or "-" for all).
+# (project-tag/path), architecture (ppc, i386 or "-" for all), and
+# optionally more C preprocessor flags. An installed path that starts
+# with ../frameworks/ is a framework header.
 mach/clock.h	Libc-391.5.22/mach/clock.defs	-
 mach/clock_priv.h	Libc-391.5.22/mach/clock_priv.defs	-
 mach/clock_reply.h	Libc-391.5.22/mach/clock_reply.defs	-
@@ -20,3 +22,4 @@ mach/i386/task.h	Libc-391.5.22/mach/task.defs	i386
 mach/i386/thread_act.h	Libc-391.5.22/mach/thread_act.defs	i386
 servers/bootstrap.h	launchd-106.20/launchd/src/bootstrap.defs	-
 servers/netname.h	Libc-391.5.22/mach/servers/netname.defs	-
+../frameworks/IOKit.framework/Headers/iokitmig_c.h	IOKitUser-184/iokitmig.defs	-	-DIOKIT

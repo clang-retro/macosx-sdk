@@ -211,6 +211,47 @@ IOReturn IOPMCancelScheduledPowerEvent(CFDateRef time_to_wake, CFStringRef my_id
 */
 CFArrayRef IOPMCopyScheduledPowerEvents(void); 
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-11-30: it adds the
+ * power assertion functions of Mac OS X 10.5 (IOPMAssertionCreate,
+ * IOPMAssertionRelease, IOPMCopyAssertionsByProcess and
+ * IOPMCopyAssertionsStatus), which the Mac OS X 10.5 SDK declares.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_5
+
+/* An assertion that prevents idle sleep while its level is on. */
+#define kIOPMAssertionTypeNoIdleSleep   CFSTR("NoIdleSleepAssertion")
+
+/* The identifier of an assertion. */
+typedef uint32_t IOPMAssertionID;
+
+/* The level of an assertion. */
+enum {
+    kIOPMAssertionLevelOff = 0,
+    kIOPMAssertionLevelOn  = 255
+};
+typedef uint32_t IOPMAssertionLevel;
+
+/* Make an assertion of type ASSERTIONTYPE and give its identifier in ASSERTIONID. */
+IOReturn IOPMAssertionCreate(CFStringRef AssertionType, IOPMAssertionLevel AssertionLevel,
+                             IOPMAssertionID *AssertionID)
+    AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Remove the assertion ASSERTIONID. */
+IOReturn IOPMAssertionRelease(IOPMAssertionID AssertionID)
+    AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Give the assertions of each process, keyed by process ID. */
+IOReturn IOPMCopyAssertionsByProcess(CFDictionaryRef *AssertionsByPID)
+    AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Give the level of each assertion type, for all processes together. */
+IOReturn IOPMCopyAssertionsStatus(CFDictionaryRef *AssertionsStatus)
+    AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+#endif /* MAC_OS_X_VERSION_10_5 */
+
 
 #ifdef __cplusplus
 }

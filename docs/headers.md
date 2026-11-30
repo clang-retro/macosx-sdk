@@ -41,7 +41,7 @@ for MIG.
 |------|----------|
 | `headers/sources` | The Darwin projects and their tags. |
 | `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc`, `xnu`, `carboncore` or `carbonconfig`). |
-| `headers/mig.list` | The Mach interface headers to make with MIG, and the `.defs` file of each. |
+| `headers/mig.list` | The Mach interface headers to make with MIG, the `.defs` file of each, and optional C preprocessor flags. A destination that starts with `../frameworks/` is a framework header. |
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
 | `headers/own-frameworks/` | Framework headers that we wrote. The script copies them into `frameworks/`. A header here replaces a Darwin header of the same name. |
 | `headers/patches/` | Patches that the script applies to `include/` at the end, and patches in `headers/patches/frameworks/` that it applies to `frameworks/`. Each patch adds a notice with the change and its date. |
@@ -109,6 +109,27 @@ A patch in `headers/patches/frameworks/` changes one framework header:
 `AUTH_TYPE_FIX_` of `Security/SecKeychain.h` shifts an unsigned value.
 The original macro shifts a signed value past 32 bits on i386, and
 then C++ does not accept the enum values.
+
+The IOKit framework has these changes:
+
+- MIG makes `IOKit/iokitmig_c.h` from `iokitmig.defs` of IOKitUser
+  with `-DIOKIT`, as the IOKitUser build does. A patch makes
+  `iokitmig.h` include `IOKit/IOTypes.h` first, which gives the
+  `io_name_t` types.
+- `IOKit/hidsystem/event_status_driver.h` comes from IOKitUser, and
+  `drivers/event_status_driver.h` comes from xnu.
+- The HID Manager headers of Mac OS X 10.5 (`hid/IOHIDBase.h`,
+  `IOHIDDevice.h`, `IOHIDElement.h`, `IOHIDValue.h`, `IOHIDQueue.h`,
+  `IOHIDTransaction.h` and `IOHIDManager.h`) were written for this SDK
+  (`headers/own-frameworks/IOKit.framework`). A patch makes
+  `hid/IOHIDLib.h` include `IOHIDManager.h`, as the 10.5 header does.
+- Patches add functions that IOKit exports and that later SDKs
+  declare: the `IOObjectCopy...Class` functions of 10.4 to
+  `IOKitLib.h`, and these functions of 10.5: `IOConnectCall...Method`
+  and `IOConnect(Un)MapMemory64` to `IOKitLib.h`, `IODataQueueEnqueue`
+  to `IODataQueueClient.h`, and the power assertion functions to
+  `pwr_mgt/IOPMLib.h`. Each group has a `MAC_OS_X_VERSION_MAX_ALLOWED`
+  guard.
 
 The CarbonHeaders files include each other as `<MacTypes.h>`. The
 change `carboncore` makes these includes name the framework

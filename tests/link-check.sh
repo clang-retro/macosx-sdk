@@ -56,6 +56,7 @@ for release in "$@"; do
     build "$arch" "$release" imagecapture "$here/link/imagecapture.c" -framework Carbon
     build "$arch" "$release" coremidiserver "$here/link/coremidiserver.c" -framework CoreMIDIServer \
       -framework CoreFoundation
+    build "$arch" "$release" iokit "$here/link/iokit.c" -framework IOKit -framework CoreFoundation
     case $release in
     10.0) ;;
     *) build "$arch" "$release" prefpane "$here/link/prefpane.m" -framework PreferencePanes \

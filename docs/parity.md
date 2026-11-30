@@ -127,7 +127,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | InstantMessage.framework | no | 150 | 0 | 0% |
 | IOBluetooth.framework | yes | 1056 | 259 | 24% |
 | IOBluetoothUI.framework | yes | 29 | 14 | 48% |
-| IOKit.framework | yes | 601 | 205 | 34% |
+| IOKit.framework | yes | 601 | 306 | 50% |
 | JavaEmbedding.framework | no | 26 | 0 | 0% |
 | Kerberos.framework | yes | 588 | 513 | 87% |
 | LDAP.framework | yes | 217 | 217 | 100% |
@@ -185,5 +185,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% |
 | libxslt | yes | 228 | 225 | 98% |
 | libz | yes | 51 | 51 | 100% |
-| **All** | | 55919 | 29993 | 53% |
+| **All** | | 55919 | 30094 | 53% |
 <!-- parity table end -->
