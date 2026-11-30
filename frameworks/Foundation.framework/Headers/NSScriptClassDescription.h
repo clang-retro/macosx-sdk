@@ -12,7 +12,7 @@
    attributes, its elements and its commands. */
 @interface NSScriptClassDescription : NSClassDescription {
 @private
-	void *_retro_reserved[16];
+	void *_retro_NSScriptClassDescription_reserved[9];
 }
 + (NSScriptClassDescription *)classDescriptionForClass:(Class)aClass;
 - (id)initWithSuiteName:(NSString *)suiteName className:(NSString *)className dictionary:(NSDictionary *)classDeclaration;

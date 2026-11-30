@@ -12,7 +12,9 @@ extern NSString *const DRBurnProgressPanelWillBeginNotification;
 extern NSString *const DRBurnProgressPanelDidFinishNotification;
 
 /* The burn progress panel. */
-@interface DRBurnProgressPanel : NSPanel
+@interface DRBurnProgressPanel : NSPanel {
+	void *_retro_DRBurnProgressPanel_reserved[12];
+}
 + (DRBurnProgressPanel *)progressPanel;
 - (void)beginProgressSheetForBurn:(DRBurn *)burn layout:(id)layout modalForWindow:(NSWindow *)docWindow;
 - (void)beginProgressPanelForBurn:(DRBurn *)burn layout:(id)layout;

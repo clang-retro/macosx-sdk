@@ -9,7 +9,7 @@
    smaller. */
 @interface NSStepperCell : NSActionCell {
 @private
-	void *_retro_NSStepperCell_reserved[25];
+	void *_retro_NSStepperCell_reserved[13];
 }
 - (double)minValue;
 - (void)setMinValue:(double)minValue;

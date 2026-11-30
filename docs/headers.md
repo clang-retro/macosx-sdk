@@ -675,9 +675,7 @@ Core Data. `NSMenuView`, `NSSimpleHorizontalTypesetter` and the nib
 connectors (`NSNibConnector`, `NSNibOutletConnector`,
 `NSNibControlConnector`) are the older classes that a program of 10.0
 to 10.4 can use. `NSInterfaceStyle.h` has the interface style
-functions. Do not subclass `NSMenuView`, `NSSimpleHorizontalTypesetter`
-or `NSPersistentDocument`: their instance sizes were not examined on a
-real Mac.
+functions.
 
 `NSAccessibility.h` (10.2) has the accessibility methods of the user
 interface elements, the helper functions, and the names of the
@@ -776,8 +774,14 @@ checked on 10.5. Each class has the same size on 10.4 and 10.5.
 | `NSColorPicker` | 16 | `NSSpeechSynthesizer` | 8 |
 | `NSSpeechRecognizer` | 8 | | |
 
-To compare these sizes with a real system, make the check program and
-run it on that release:
+`tools/gen-measure.py` checks the instance size of every class of the
+headers of all frameworks (see [tests.md](tests.md)). On 10.4 and 10.5,
+all of them agree with the classes of the system. Classes whose layout
+is not public have reserved words (`_retro_Class_reserved`) in place of
+their instance variables.
+
+To compare the AppKit sizes above with a real system, make the check
+program and run it on that release:
 
     python3 tools/gen-classsizes.py classsizes.m
     clang --target=ppc-apple-macosx10.4 -isysroot sysroots/macosx10.4 \
@@ -1209,8 +1213,9 @@ same name in QuartzCore, so that `<CoreVideo/CoreVideo.h>` works for
 The Core Animation headers use accessor methods, not `@property`, so
 that they compile in each Objective-C mode. The instance variables of
 `CIImage`, `CIFilter`, `CIContext`, `CIColor`, `CIVector` and the Core
-Animation classes follow the published headers. Their sizes were not
-measured on a real system, as the sizes of the AppKit classes were.
+Animation classes follow the published headers, except where the
+instance sizes of a 10.5 system differ: there the class has reserved
+words in place of its instance variables.
 
 ## QTKit
 
@@ -1226,9 +1231,9 @@ documentation. `QTKit.h` includes `QTTime.h`, `QTTimeRange.h`,
 QTKit of 10.5 exports are in blocks
 `#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`.
 
-The sizes of the instance variables of the QTKit classes are not known.
-The classes hold an array `_retro_<class>_reserved`. Do not make
-subclasses of them with instance variables.
+The QTKit classes hold an array `_retro_<class>_reserved` in place of
+their instance variables. Its size gives each class the instance size
+of the class on 10.4 and 10.5 systems.
 
 ## QuickTime
 
@@ -1333,14 +1338,15 @@ that exports it.
 | Collaboration (10.5) | `Collaboration.h`, `CBIdentity.h`, `CBIdentityAuthority.h`, `CBIdentityPicker.h` | Identities, users, groups, the identity authorities and the identity picker. |
 | InputMethodKit (10.5) | `InputMethodKit.h`, `IMKServer.h`, `IMKInputController.h`, `IMKCandidates.h` | The input method server, the input controller and its protocols, and the candidate window. |
 
-The headers of IOBluetooth, DiscRecording, CoreAudioKit, Collaboration
-and InputMethodKit do not declare the instance variables of their
-classes. Do not subclass these classes. The Input Method Kit classes
+The classes of IOBluetooth, DiscRecording, CoreAudioKit and
+Collaboration hold an array `_retro_<class>_reserved` in place of their
+instance variables. Its size gives each class the instance size of the
+class on 10.4 and 10.5 systems. The Input Method Kit classes
 declare one private instance variable, so an input method can subclass
 `IMKInputController`.
-The instance sizes of the SecurityInterface classes are not known. Each
-class holds an array `_retro_<class>_reserved` of 16 pointers. Do not
-make subclasses of them with instance variables.
+Each SecurityInterface class holds an array `_retro_<class>_reserved`
+in place of its instance variables. Its size gives the class the
+instance size of the class on 10.4 and 10.5 systems.
 
 `headers/patches/frameworks` adds the functions of 10.5 to the Darwin
 headers of PCSC (`winscard.h`), DiskArbitration (`DADisk.h`),

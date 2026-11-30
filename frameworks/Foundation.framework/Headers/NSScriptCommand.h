@@ -27,7 +27,7 @@ enum {
    result. */
 @interface NSScriptCommand : NSObject <NSCoding> {
 @private
-	void *_retro_reserved[16];
+	void *_retro_NSScriptCommand_reserved[9];
 }
 - (id)initWithCommandDescription:(NSScriptCommandDescription *)commandDef;
 - (NSScriptCommandDescription *)commandDescription;

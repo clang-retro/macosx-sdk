@@ -26,10 +26,7 @@ typedef enum {
 /* An expression that gives a value for an object. */
 @interface NSExpression : NSObject <NSCoding, NSCopying> {
 @private
-	void *_retro_reserved;
-	NSExpressionType _retro_expressionType;
-	uint32_t _retro_flags;
-	uint32_t _retro_reserved2;
+	void *_retro_NSExpression_reserved[2];
 }
 + (NSExpression *)expressionForConstantValue:(id)obj;
 + (NSExpression *)expressionForEvaluatedObject;

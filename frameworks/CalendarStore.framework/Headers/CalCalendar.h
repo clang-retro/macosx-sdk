@@ -24,6 +24,7 @@ extern NSString * const CalCalendarTypeIMAP;
 	id _reserved5;
 	id _reserved6;
 	BOOL _reserved7;
+	void *_retro_CalCalendar_reserved[2];
 }
 /* Make a new local calendar. Save it with -[CalCalendarStore saveCalendar:error:]. */
 + (id)calendar;

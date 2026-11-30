@@ -14,6 +14,7 @@
 @interface NSScriptSuiteRegistry : NSObject {
 @private
 	void *_retro_reserved[14];
+	void *_retro_NSScriptSuiteRegistry_reserved[2];
 }
 + (NSScriptSuiteRegistry *)sharedScriptSuiteRegistry;
 + (void)setSharedScriptSuiteRegistry:(NSScriptSuiteRegistry *)registry;

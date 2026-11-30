@@ -10,7 +10,7 @@
 @interface NSPropertyMapping : NSObject
 {
 @private
-	void *_retro_NSPropertyMapping_reserved[6];
+	void *_retro_NSPropertyMapping_reserved[7];
 }
 - (NSString *)name;
 - (void)setName:(NSString *)name;

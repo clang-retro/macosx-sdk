@@ -34,13 +34,13 @@ extern NSString * const SFAuthorizationPluginViewUserShortNameKey;
 extern NSString * const SFDisplayViewException;
 
 /*
- * The instance size of this class is not known: do not make subclasses
- * with instance variables. A plug-in makes a subclass without instance
- * variables and keeps its state in other objects.
+ * The reserved words give the instance size of the class on Mac OS X
+ * 10.5 (measured), so a plug-in can make a subclass with instance
+ * variables.
  */
 @interface SFAuthorizationPluginView : NSObject {
 @private
-	void *_retro_SFAuthorizationPluginView_reserved[16];
+	void *_retro_SFAuthorizationPluginView_reserved[3];
 }
 - (id)initWithCallbacks:(const AuthorizationCallbacks *)callbacks
 	andEngineRef:(AuthorizationEngineRef)engineRef;

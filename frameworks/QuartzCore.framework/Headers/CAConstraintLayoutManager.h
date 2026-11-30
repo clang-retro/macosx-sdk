@@ -31,10 +31,7 @@ enum {
  * source is the sibling or the superlayer ("superlayer") with the name. */
 @interface CAConstraint : NSObject <NSCoding> {
 @private
-	NSString *_srcId;
-	CAConstraintAttribute _srcAttr;
-	CAConstraintAttribute _attr;
-	CGFloat _scale, _offset;
+	void *_retro_CAConstraint_reserved[4];
 }
 + (id)constraintWithAttribute:(CAConstraintAttribute)attr relativeTo:(NSString *)srcId
                     attribute:(CAConstraintAttribute)srcAttr scale:(CGFloat)scale offset:(CGFloat)offset;

@@ -48,7 +48,7 @@ COREDATA_EXTERN NSString * const NSPersistentStoreOSCompatibility AVAILABLE_MAC_
 @interface NSPersistentStoreCoordinator : NSObject <NSLocking>
 {
 @private
-	void *_retro_NSPersistentStoreCoordinator_reserved[12];
+	void *_retro_NSPersistentStoreCoordinator_reserved[7];
 }
 - (id)initWithManagedObjectModel:(NSManagedObjectModel *)model;
 - (NSManagedObjectModel *)managedObjectModel;

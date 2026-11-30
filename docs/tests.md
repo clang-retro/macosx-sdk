@@ -40,3 +40,40 @@ the C99 and C++ tests also link libc99 of dos-sdk.
 
 There is no QEMU guest for Intel Mac OS X. The Intel files are only
 checked with links.
+
+## Measurements on a real system
+
+Some values of the headers come from documentation, not from a source
+file. These programs compare them with a real system. Run them in QEMU
+with `tests/qemu-run.sh`.
+
+- `tools/gen-measure.py SYSROOT RELEASE OUT.m` writes a program that
+  compares the instance size of each Objective-C class of the headers
+  with the class of the running system. For a class that differs, it
+  also prints the offsets and type codes of the instance variables of
+  the system class. The script prints the link flags.
+- `tests/measure/probes.c` compares some struct sizes and constants.
+  It calls system functions on a buffer with marker bytes, and finds
+  the number of bytes that each call writes.
+
+Make and run them for 10.4 (do the same for 10.5):
+
+    flags=$(python3 tools/gen-measure.py sysroots/macosx10.4 10.4 measure.m)
+    clang --target=powerpc-apple-macosx10.4 -isysroot sysroots/macosx10.4 \
+        measure.m $flags -lobjc -o run/measure-ppc
+    clang --target=powerpc-apple-macosx10.4 -isysroot sysroots/macosx10.4 \
+        tests/measure/probes.c -framework CoreFoundation -o run/probes-ppc
+    printf '#!/bin/sh\n./probes-ppc\n./measure-ppc\n' > run/run.sh
+    tests/qemu-run.sh 10.4 tiger.qcow2 run
+
+The programs print only numbers, names and type codes.
+
+Results on 2026-11-30, in QEMU:
+
+| Release | Classes | Probes |
+|---------|---------|--------|
+| 10.4 | All 553 classes have the size of the system. | All agree. |
+| 10.5 | All 686 classes have the size of the system. | All agree. `getlastlogx` gave no record, so the size of `struct lastlogx` is not checked. |
+
+The `struct statfs` probe finds 255 bytes for a 272-byte structure: the
+system does not write the reserved words at the end.

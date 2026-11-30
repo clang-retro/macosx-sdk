@@ -13,7 +13,9 @@
 @class IOBluetoothUserNotification;
 
 /* A remote device. */
-@interface IOBluetoothDevice : IOBluetoothObject
+@interface IOBluetoothDevice : IOBluetoothObject {
+	void *_retro_IOBluetoothDevice_reserved[15];
+}
 + (IOBluetoothUserNotification *)registerForConnectNotifications:(id)observer selector:(SEL)inSelector;
 - (IOBluetoothUserNotification *)registerForDisconnectNotification:(id)observer selector:(SEL)inSelector;
 + (IOBluetoothDevice *)withAddress:(const BluetoothDeviceAddress *)address;

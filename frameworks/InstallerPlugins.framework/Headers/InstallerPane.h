@@ -23,6 +23,7 @@ typedef enum {
 	IBOutlet InstallerPane *nextPane;
 @private
 	id _private;
+	void *_retro_InstallerPane_reserved[1];
 }
 - (id)initWithSection:(id)parent;
 - (InstallerSection *)section;

@@ -8,7 +8,9 @@
 #import <QuartzCore/CIPlugInInterface.h>
 
 /* The image units of the system and of a program. */
-@interface CIPlugIn : NSObject
+@interface CIPlugIn : NSObject {
+	void *_retro_CIPlugIn_reserved[8];
+}
 /* Load the image units of the usual folders. */
 + (void)loadAllPlugIns;
 /* Load only the image units that have no user interface. */

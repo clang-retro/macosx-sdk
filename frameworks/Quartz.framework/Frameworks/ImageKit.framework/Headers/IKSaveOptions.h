@@ -10,6 +10,7 @@
 {
 @private
 	void *_privateData;
+	void *_retro_IKSaveOptions_reserved[1];
 }
 - (id)initWithImageProperties:(NSDictionary *)imageProperties imageUTType:(NSString *)imageUTType;
 - (void)addSaveOptionsAccessoryViewToSavePanel:(NSSavePanel *)savePanel;

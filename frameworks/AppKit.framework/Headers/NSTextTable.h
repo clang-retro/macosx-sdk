@@ -91,7 +91,7 @@ typedef enum {
 /* A table of text: a block with columns of table blocks. */
 @interface NSTextTable : NSTextBlock {
 @private
-	void *_retro_NSTextTable_reserved[6];
+	void *_retro_NSTextTable_reserved[5];
 }
 - (unsigned)numberOfColumns;
 - (void)setNumberOfColumns:(unsigned)numCols;

@@ -8,7 +8,9 @@
 #import <IOBluetooth/IOBluetoothUserLib.h>
 
 /* An SDP UUID. It is a kind of NSData with the bytes of the UUID. */
-@interface IOBluetoothSDPUUID : NSData
+@interface IOBluetoothSDPUUID : NSData {
+	void *_retro_IOBluetoothSDPUUID_reserved[2];
+}
 + (IOBluetoothSDPUUID *)uuidWithBytes:(const void *)bytes length:(unsigned)length;
 + (IOBluetoothSDPUUID *)uuidWithData:(NSData *)data;
 + (IOBluetoothSDPUUID *)uuid16:(BluetoothSDPUUID16)uuid16;

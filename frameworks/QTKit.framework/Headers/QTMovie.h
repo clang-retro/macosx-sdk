@@ -172,11 +172,11 @@ enum {
 };
 typedef long QTMovieLoadState;
 
-/* A movie. The size of the instance variables was not measured on a
- * real system: do not make subclasses. */
+/* A movie. The reserved words give the instance size of the class on
+ * Mac OS X 10.4 and 10.5 (measured). */
 @interface QTMovie : NSObject <NSCoding, NSCopying> {
 @private
-	void *_retro_QTMovie_reserved[8];
+	void *_retro_QTMovie_reserved[20];
 }
 + (BOOL)canInitWithPasteboard:(NSPasteboard *)pasteboard;
 + (BOOL)canInitWithFile:(NSString *)fileName;

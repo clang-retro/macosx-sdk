@@ -19,7 +19,7 @@ typedef enum _NSTabState {
 /* A tab of a tab view: a label and a view. */
 @interface NSTabViewItem : NSObject <NSCoding> {
 @private
-	void *_retro_NSTabViewItem_reserved[16];
+	void *_retro_NSTabViewItem_reserved[17];
 }
 - (id)initWithIdentifier:(id)identifier;
 - (id)identifier;

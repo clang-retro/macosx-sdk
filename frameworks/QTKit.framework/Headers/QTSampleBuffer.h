@@ -10,8 +10,8 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 
-/* The size of the instance variables of the classes here was not
- * measured on a real system: do not make subclasses. */
+/* The reserved words of the classes here give the instance sizes of
+ * the classes on Mac OS X 10.5 (measured). */
 /* The attributes of a sample buffer. */
 QTKIT_EXTERN NSString *const QTSampleBufferSMPTETimeAttribute AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 QTKIT_EXTERN NSString *const QTSampleBufferDateRecordedAttribute AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
@@ -23,7 +23,7 @@ QTKIT_EXTERN NSString *const QTSampleBufferTimeStampDiscontinuitySceneChange AVA
 /* A buffer of samples of one format. */
 @interface QTSampleBuffer : NSObject {
 @private
-	void *_retro_QTSampleBuffer_reserved[1];
+	void *_retro_QTSampleBuffer_reserved[4];
 }
 - (void *)bytesForAllSamples;
 - (unsigned)lengthForAllSamples;

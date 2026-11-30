@@ -20,7 +20,7 @@ typedef enum {
 /* An XML document: a root element, a DTD and the document properties. */
 @interface NSXMLDocument : NSXMLNode {
 @private
-	void *_retro_document[14];
+	void *_retro_NSXMLDocument_reserved[10];
 }
 + (Class)replacementClassForClass:(Class)cls;
 - (id)initWithXMLString:(NSString *)string options:(NSUInteger)mask error:(NSError **)error;

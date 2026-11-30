@@ -13,5 +13,7 @@
 #import <IOBluetooth/IOBluetoothUserLib.h>
 
 /* The superclass of IOBluetoothDevice and of the channel classes. */
-@interface IOBluetoothObject : NSObject <NSCopying>
+@interface IOBluetoothObject : NSObject <NSCopying> {
+	void *_retro_IOBluetoothObject_reserved[3];
+}
 @end

@@ -10,19 +10,7 @@
 
 @interface ScreenSaverView : NSView
 {
-@private
-	NSTimer *_animationTimer;
-	NSTimeInterval _timeInterval;
-	BOOL _isPreview;
-	void *_reserved1;
-	void *_reserved2;
-	void *_reserved3;
-	void *_reserved4;
-	void *_reserved5;
-	void *_reserved6;
-	void *_reserved7;
-	void *_reserved8;
-	void *_reserved9;
+	void *_retro_ScreenSaverView_reserved[7];
 }
 + (NSBackingStoreType)backingStoreType;
 + (BOOL)performGammaFade;

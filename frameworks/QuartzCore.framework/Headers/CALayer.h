@@ -33,22 +33,11 @@ enum CAEdgeAntialiasingMask {
 	kCALayerTopEdge = 1U << 3
 };
 
-/* A layer. The instance variables follow the published header of 10.5;
- * their size was not measured on a real system. */
+/* A layer. The reserved words give the instance size of the class on
+ * Mac OS X 10.5 (measured). */
 @interface CALayer : NSObject <NSCoding, CAMediaTiming> {
 @private
-	struct _CALayerIvars {
-		int32_t refcount;
-		uint32_t flags;
-		uintptr_t parent;
-		CALayerArray *sublayers;
-		CALayer *mask;
-		struct _CALayerState *state;
-		struct _CALayerState *previous_state;
-		struct _CALayerAnimation *animations;
-		struct _CALayerTransaction *transaction;
-		uintptr_t slots[3];
-	} _attr;
+	void *_retro_CALayer_reserved[11];
 }
 + (id)layer;
 - (id)init;

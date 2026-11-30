@@ -9,6 +9,7 @@
 {
 @private
 	id _filterBrowser;
+	void *_retro_IKFilterBrowserView_reserved[20];
 }
 - (void)setPreviewState:(BOOL)inState;
 - (NSString *)filterName;

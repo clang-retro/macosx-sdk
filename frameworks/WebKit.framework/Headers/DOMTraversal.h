@@ -40,7 +40,9 @@ enum {
 - (short)acceptNode:(DOMNode *)n;
 @end
 
-@interface DOMNodeIterator : DOMObject
+@interface DOMNodeIterator : DOMObject {
+	void *_retro_DOMNodeIterator_reserved[1];
+}
 - (DOMNode *)root;
 - (unsigned long)whatToShow;
 - (id <DOMNodeFilter>)filter;
@@ -50,7 +52,9 @@ enum {
 - (void)detach;
 @end
 
-@interface DOMTreeWalker : DOMObject
+@interface DOMTreeWalker : DOMObject {
+	void *_retro_DOMTreeWalker_reserved[1];
+}
 - (DOMNode *)root;
 - (unsigned long)whatToShow;
 - (id <DOMNodeFilter>)filter;

@@ -10,12 +10,12 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 
-/* The size of the instance variables of the classes here was not
- * measured on a real system: do not make subclasses. */
+/* The reserved words of the classes here give the instance sizes of
+ * the classes on Mac OS X 10.5 (measured). */
 /* The input of a device. */
 @interface QTCaptureDeviceInput : QTCaptureInput {
 @private
-	void *_retro_QTCaptureDeviceInput_reserved[1];
+	void *_retro_QTCaptureDeviceInput_reserved[4];
 }
 + (id)deviceInputWithDevice:(QTCaptureDevice *)device;
 - (id)initWithDevice:(QTCaptureDevice *)device;

@@ -10,8 +10,8 @@
 #include <Security/Authorization.h>
 
 /*
- * An authorization. The instance variables are not known: do not make
- * subclasses with instance variables.
+ * An authorization. The instance variables give the instance size of
+ * the class on Mac OS X 10.4 and 10.5 (measured).
  */
 @interface SFAuthorization : NSObject <NSCoding> {
 @private

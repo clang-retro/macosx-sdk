@@ -9,7 +9,9 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 
 /* A capture output. */
-@interface QTCaptureOutput : NSObject
+@interface QTCaptureOutput : NSObject {
+	void *_retro_QTCaptureOutput_reserved[4];
+}
 - (NSArray *)connections;
 @end
 

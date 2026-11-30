@@ -17,6 +17,7 @@ extern NSString * const CalAttendeeStatusTentative;
 	id _reserved1;
 	id _reserved2;
 	id _reserved3;
+	void *_retro_CalAttendee_reserved[2];
 }
 - (NSURL *)address;
 - (NSString *)commonName;

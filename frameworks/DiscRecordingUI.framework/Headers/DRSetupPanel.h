@@ -4,14 +4,17 @@
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  * Written from the published Disc Recording UI documentation.
  *
- * The instance variables of the Disc Recording UI classes are not
- * given. Do not make subclasses of them.
+ * The Disc Recording UI classes have reserved words in place of their
+ * instance variables. They give the instance sizes of the classes on
+ * Mac OS X 10.4 and 10.5 (measured).
  */
 #import <AppKit/AppKit.h>
 #import <DiscRecording/DiscRecording.h>
 
 /* A setup panel. */
-@interface DRSetupPanel : NSPanel
+@interface DRSetupPanel : NSPanel {
+	void *_retro_DRSetupPanel_reserved[9];
+}
 - (id)initWithNibName:(NSString *)nibName;
 - (int)runSetupPanel;
 - (void)beginSetupSheetForWindow:(NSWindow *)owner modalDelegate:(id)modalDelegate

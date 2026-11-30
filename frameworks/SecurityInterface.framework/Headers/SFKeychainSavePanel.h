@@ -10,12 +10,12 @@
 #include <Security/SecKeychain.h>
 
 /*
- * The instance size of this class is not known: do not make subclasses
- * with instance variables.
+ * The reserved words give the instance size of the class on Mac OS X
+ * 10.4 and 10.5 (measured).
  */
 @interface SFKeychainSavePanel : NSSavePanel {
 @private
-	void *_retro_SFKeychainSavePanel_reserved[16];
+	void *_retro_SFKeychainSavePanel_reserved[13];
 }
 + (SFKeychainSavePanel *)sharedKeychainSavePanel;
 - (int)runModalForDirectory:(NSString *)path file:(NSString *)name;

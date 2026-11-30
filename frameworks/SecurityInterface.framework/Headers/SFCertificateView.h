@@ -10,12 +10,12 @@
 #include <Security/SecCertificate.h>
 
 /*
- * The instance size of this class is not known: do not make subclasses
- * with instance variables.
+ * The reserved words give the instance size of the class on Mac OS X
+ * 10.4 and 10.5 (measured).
  */
 @interface SFCertificateView : NSView {
 @private
-	void *_retro_SFCertificateView_reserved[16];
+	void *_retro_SFCertificateView_reserved[1];
 }
 - (void)setCertificate:(SecCertificateRef)certificate;
 - (SecCertificateRef)certificate;

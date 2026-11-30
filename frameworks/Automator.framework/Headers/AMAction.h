@@ -17,6 +17,7 @@
 	id _reserved2;
 	id _reserved3;
 	id _reserved4;
+	void *_retro_AMAction_reserved[6];
 }
 - (id)initWithDefinition:(NSDictionary *)dict fromArchive:(BOOL)archived;
 - (NSMutableDictionary *)definition;

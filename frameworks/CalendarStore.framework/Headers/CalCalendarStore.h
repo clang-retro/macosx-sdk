@@ -27,9 +27,7 @@ extern NSString * const CalDeletedRecordsKey;
 
 @interface CalCalendarStore : NSObject
 {
-@private
-	id _reserved1;
-	id _reserved2;
+	void *_retro_CalCalendarStore_reserved[1];
 }
 + (CalCalendarStore *)defaultCalendarStore;
 

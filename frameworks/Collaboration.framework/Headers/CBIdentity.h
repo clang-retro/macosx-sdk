@@ -10,7 +10,9 @@
 
 @class CBIdentityAuthority;
 
-@interface CBIdentity : NSObject <NSCoding, NSCopying>
+@interface CBIdentity : NSObject <NSCoding, NSCopying> {
+	void *_retro_CBIdentity_reserved[4];
+}
 + (CBIdentity *)identityWithName:(NSString *)name
                        authority:(CBIdentityAuthority *)authority;
 + (CBIdentity *)identityWithUUIDString:(NSString *)uuid

@@ -10,8 +10,8 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 
-/* The size of the instance variables of the classes here was not
- * measured on a real system: do not make subclasses. */
+/* The reserved words of the classes here give the instance sizes of
+ * the classes on Mac OS X 10.5 (measured). */
 /* The notification of a runtime error, and the key of its error. */
 QTKIT_EXTERN NSString *const QTCaptureSessionRuntimeErrorNotification AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 QTKIT_EXTERN NSString *const QTCaptureSessionErrorKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
@@ -19,7 +19,7 @@ QTKIT_EXTERN NSString *const QTCaptureSessionErrorKey AVAILABLE_MAC_OS_X_VERSION
 /* A capture session. */
 @interface QTCaptureSession : NSObject {
 @private
-	void *_retro_QTCaptureSession_reserved[1];
+	void *_retro_QTCaptureSession_reserved[5];
 }
 - (NSArray *)inputs;
 - (BOOL)addInput:(QTCaptureInput *)input error:(NSError **)errorPtr;

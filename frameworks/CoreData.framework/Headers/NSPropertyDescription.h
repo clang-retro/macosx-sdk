@@ -11,7 +11,7 @@
 @interface NSPropertyDescription : NSObject <NSCoding, NSCopying>
 {
 @private
-	void *_retro_NSPropertyDescription_reserved[12];
+	void *_retro_NSPropertyDescription_reserved[11];
 }
 - (NSEntityDescription *)entity;
 - (NSString *)name;

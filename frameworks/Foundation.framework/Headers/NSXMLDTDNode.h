@@ -36,7 +36,7 @@ typedef enum {
 /* A declaration of an element, an attribute, an entity or a notation. */
 @interface NSXMLDTDNode : NSXMLNode {
 @private
-	void *_retro_dtdNode[6];
+	void *_retro_NSXMLDTDNode_reserved[5];
 }
 - (id)initWithXMLString:(NSString *)string;
 - (void)setDTDKind:(NSXMLDTDNodeKind)kind;

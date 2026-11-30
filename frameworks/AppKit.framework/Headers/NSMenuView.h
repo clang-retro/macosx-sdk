@@ -13,7 +13,7 @@
 /* A view that shows the items of a menu. */
 @interface NSMenuView : NSView {
 @private
-	void *_retro_NSMenuView_reserved[17];
+	void *_retro_NSMenuView_reserved[19];
 }
 + (float)menuBarHeight;
 - (id)initWithFrame:(NSRect)frame;

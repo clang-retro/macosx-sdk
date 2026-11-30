@@ -135,10 +135,7 @@ typedef void (*QCPlugInTextureReleaseCallback)(CGLContextObj cgl_ctx, GLuint nam
 /* The controller of the settings view of a plug-in. */
 @interface QCPlugInViewController : NSViewController
 {
-@private
-	QCPlugIn *_plugIn;
-	id _objectController;
-	void *_reserved[4];
+	void *_retro_QCPlugInViewController_reserved[1];
 }
 - (id)initWithPlugIn:(QCPlugIn *)plugIn viewNibName:(NSString *)name;
 - (QCPlugIn *)plugIn;
