@@ -29,22 +29,14 @@ typedef NSUInteger NSPointerFunctionsOptions;
 @interface NSPointerFunctions : NSObject <NSCopying>
 - (id)initWithOptions:(NSPointerFunctionsOptions)options;
 + (id)pointerFunctionsWithOptions:(NSPointerFunctionsOptions)options;
-- (NSUInteger (*)(const void *item, NSUInteger (*size)(const void *item)))hashFunction;
-- (void)setHashFunction:(NSUInteger (*)(const void *item, NSUInteger (*size)(const void *item)))function;
-- (BOOL (*)(const void *item1, const void *item2, NSUInteger (*size)(const void *item)))isEqualFunction;
-- (void)setIsEqualFunction:(BOOL (*)(const void *item1, const void *item2, NSUInteger (*size)(const void *item)))function;
-- (NSUInteger (*)(const void *item))sizeFunction;
-- (void)setSizeFunction:(NSUInteger (*)(const void *item))function;
-- (NSString *(*)(const void *item))descriptionFunction;
-- (void)setDescriptionFunction:(NSString *(*)(const void *item))function;
-- (void (*)(const void *item, NSUInteger (*size)(const void *item)))relinquishFunction;
-- (void)setRelinquishFunction:(void (*)(const void *item, NSUInteger (*size)(const void *item)))function;
-- (void *(*)(const void *src, NSUInteger (*size)(const void *item), BOOL shouldCopy))acquireFunction;
-- (void)setAcquireFunction:(void *(*)(const void *src, NSUInteger (*size)(const void *item), BOOL shouldCopy))function;
-- (BOOL)usesStrongWriteBarrier;
-- (void)setUsesStrongWriteBarrier:(BOOL)flag;
-- (BOOL)usesWeakReadAndWriteBarriers;
-- (void)setUsesWeakReadAndWriteBarriers:(BOOL)flag;
+@property NSUInteger (*hashFunction)(const void *item, NSUInteger (*size)(const void *item));
+@property BOOL (*isEqualFunction)(const void *item1, const void *item2, NSUInteger (*size)(const void *item));
+@property void (*relinquishFunction)(const void *item, NSUInteger (*size)(const void *item));
+@property NSString *(*descriptionFunction)(const void *item);
+@property NSUInteger (*sizeFunction)(const void *item);
+@property void *(*acquireFunction)(const void *src, NSUInteger (*size)(const void *item), BOOL shouldCopy);
+@property BOOL usesStrongWriteBarrier;
+@property BOOL usesWeakReadAndWriteBarriers;
 @end
 
 #endif

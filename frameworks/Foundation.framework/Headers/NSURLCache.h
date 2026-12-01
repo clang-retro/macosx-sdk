@@ -7,6 +7,9 @@
 #import <Foundation/NSObject.h>
 
 @class NSData, NSDictionary, NSURLRequest, NSURLResponse, NSString;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSCachedURLResponseInternal, NSURLCacheInternal;
+#endif
 
 /* Where a response can be kept. */
 typedef enum {

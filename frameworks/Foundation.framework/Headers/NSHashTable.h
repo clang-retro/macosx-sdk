@@ -9,6 +9,7 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 #import <Foundation/NSPointerFunctions.h>
+#import <Foundation/NSEnumerator.h>
 
 @class NSEnumerator, NSSet;
 
@@ -22,7 +23,7 @@ enum {
 typedef NSUInteger NSHashTableOptions;
 
 /* A set of pointers or objects, with the memory options of its pointer functions. */
-@interface NSHashTable : NSObject <NSCopying, NSCoding>
+@interface NSHashTable : NSObject <NSCopying, NSCoding, NSFastEnumeration>
 - (id)initWithOptions:(NSPointerFunctionsOptions)options capacity:(NSUInteger)initialCapacity;
 - (id)initWithPointerFunctions:(NSPointerFunctions *)functions capacity:(NSUInteger)initialCapacity;
 + (id)hashTableWithOptions:(NSPointerFunctionsOptions)options;

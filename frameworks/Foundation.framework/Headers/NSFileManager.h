@@ -11,6 +11,11 @@
 
 @class NSArray, NSData, NSDate, NSDirectoryEnumerator, NSError, NSNumber, NSString;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The first version of Foundation in which NSFileManager copies resource forks. */
+#define NSFoundationVersionWithFileManagerResourceForkSupport 412
+#endif
+
 /* Finds, makes, copies, moves and removes files. */
 @interface NSFileManager : NSObject
 + (NSFileManager *)defaultManager;

@@ -7,6 +7,9 @@
 #import <Foundation/NSObject.h>
 
 @class NSArray, NSHTTPCookie, NSURL, NSString;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSHTTPCookieStorageInternal;
+#endif
 
 /* Which cookies the storage accepts. */
 typedef enum {

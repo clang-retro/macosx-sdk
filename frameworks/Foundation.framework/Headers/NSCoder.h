@@ -66,13 +66,15 @@
 - (NSSize)decodeSize;
 - (void)encodeRect:(NSRect)rect;
 - (NSRect)decodeRect;
-- (void)encodePoint:(NSPoint)point forKey:(NSString *)key;
-- (void)encodeSize:(NSSize)size forKey:(NSString *)key;
-- (void)encodeRect:(NSRect)rect forKey:(NSString *)key;
-- (NSPoint)decodePointForKey:(NSString *)key;
-- (NSSize)decodeSizeForKey:(NSString *)key;
-- (NSRect)decodeRectForKey:(NSString *)key;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The objects of the typedstream archives of NeXTSTEP. */
+@interface NSCoder (NSTypedstreamCompatibility)
+- (void)encodeNXObject:(id)object;
+- (id)decodeNXObject;
+@end
+#endif
 
 /* Read an object that a NeXTSTEP typed stream holds. */
 FOUNDATION_EXPORT NSObject *NXReadNSObjectFromCoder(NSCoder *decoder);

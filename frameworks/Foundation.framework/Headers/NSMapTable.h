@@ -9,6 +9,7 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 #import <Foundation/NSPointerFunctions.h>
+#import <Foundation/NSEnumerator.h>
 
 @class NSEnumerator, NSDictionary;
 
@@ -22,7 +23,7 @@ enum {
 typedef NSUInteger NSMapTableOptions;
 
 /* A map from keys to values, with the memory options of its pointer functions. */
-@interface NSMapTable : NSObject <NSCopying, NSCoding>
+@interface NSMapTable : NSObject <NSCopying, NSCoding, NSFastEnumeration>
 - (id)initWithKeyOptions:(NSPointerFunctionsOptions)keyOptions valueOptions:(NSPointerFunctionsOptions)valueOptions capacity:(NSUInteger)initialCapacity;
 - (id)initWithKeyPointerFunctions:(NSPointerFunctions *)keyFunctions valuePointerFunctions:(NSPointerFunctions *)valueFunctions capacity:(NSUInteger)initialCapacity;
 + (id)mapTableWithKeyOptions:(NSPointerFunctionsOptions)keyOptions valueOptions:(NSPointerFunctionsOptions)valueOptions;
@@ -65,6 +66,9 @@ typedef struct {
 
 #define NSNotAnIntMapKey ((const void *)0x80000000)
 #define NSNotAPointerMapKey ((const void *)UINTPTR_MAX)
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#define NSNotAnIntegerMapKey ((const void *)NSIntegerMin)
+#endif
 
 /* The functions that a map table calls for its values. */
 typedef struct {

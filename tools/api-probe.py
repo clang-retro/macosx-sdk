@@ -47,7 +47,7 @@ import subprocess
 import sys
 import tempfile
 
-ARCHES = ("i386", "x86_64")
+ARCHES = tuple(os.environ.get("PROBE_ARCHES", "i386 x86_64").split())
 CLANG = os.environ.get("CLANG", "clang")
 LANG = "c"
 PROPERTY_ATTRIBUTES = ("readonly", "readwrite", "assign", "retain", "copy", "nonatomic", "atomic", "strong",
@@ -61,9 +61,10 @@ def short_hash(text):
 
 
 def clang_args(sysroot, arch):
-    """Return the clang arguments that compile for ARCH against SYSROOT (Mac OS X 10.7)."""
+    """Return the clang arguments that compile for ARCH against SYSROOT (PROBE_TARGET, by default Mac OS X 10.7)."""
     extra = ["-I", os.environ["PROBE_INCLUDE"]] if os.environ.get("PROBE_INCLUDE") else []
-    return [CLANG, "--target=%s-apple-macosx10.7" % arch, "-isysroot", sysroot,
+    extra += os.environ.get("PROBE_CFLAGS", "").split()
+    return [CLANG, "--target=%s-apple-macosx%s" % (arch, os.environ.get("PROBE_TARGET", "10.7")), "-isysroot", sysroot,
             "-F", os.path.join(sysroot, "System/Library/Frameworks"),
             "-fblocks", "-w", "-ferror-limit=0"] + extra + ["-x", LANG]
 

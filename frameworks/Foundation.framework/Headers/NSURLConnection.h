@@ -6,6 +6,9 @@
 #import <Foundation/NSObject.h>
 
 @class NSCachedURLResponse, NSData, NSError, NSURLAuthenticationChallenge, NSURLRequest, NSURLResponse, NSRunLoop, NSString;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSURLConnectionInternal;
+#endif
 
 /* Loads a request and sends the data to its delegate. */
 @interface NSURLConnection : NSObject {

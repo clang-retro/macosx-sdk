@@ -70,6 +70,9 @@ typedef enum {
 - (NSInteger)evaluationErrorNumber;
 - (NSScriptObjectSpecifier *)evaluationErrorSpecifier;
 - (NSAppleEventDescriptor *)descriptor AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (void)setEvaluationErrorNumber:(NSInteger)error;
+#endif
 @end
 
 /* The specifier methods of each object. */

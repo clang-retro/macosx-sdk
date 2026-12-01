@@ -10,8 +10,11 @@
 
 /* A proxy that sends to its target only the methods of one protocol. */
 @interface NSProtocolChecker : NSProxy
-+ (id)protocolCheckerWithTarget:(NSObject *)anObject protocol:(Protocol *)aProtocol;
-- (id)initWithTarget:(NSObject *)anObject protocol:(Protocol *)aProtocol;
 - (Protocol *)protocol;
 - (NSObject *)target;
+@end
+
+@interface NSProtocolChecker (NSProtocolCheckerCreation)
++ (id)protocolCheckerWithTarget:(NSObject *)anObject protocol:(Protocol *)aProtocol;
+- (id)initWithTarget:(NSObject *)anObject protocol:(Protocol *)aProtocol;
 @end

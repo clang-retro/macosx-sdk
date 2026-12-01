@@ -1483,6 +1483,14 @@ alignment and the field offsets of each struct. The output has only
 names, hashes and numbers, thus a measurement of a vendor SDK can leave
 the machine that has the SDK. `compare` prints the differences.
 
+These environment variables change the measurement:
+
+| Variable | Default | Use |
+| --- | --- | --- |
+| `PROBE_ARCHES` | `i386 x86_64` | The architectures to compile for. Use `i386` for 10.5. |
+| `PROBE_TARGET` | `10.7` | The release in the `--target` option of clang. |
+| `PROBE_CFLAGS` | (empty) | More options for clang, for example `-DMAC_OS_X_VERSION_MAX_ALLOWED=1050`. |
+
 The Core Media headers agree with the 10.7 SDK for all functions,
 variables, typedefs, enum values and struct layouts. The only
 differences are macros of our own (`CM_AVAILABLE_10_7`) and the
@@ -1528,10 +1536,45 @@ All measured values agree with the 10.7 SDK, with these exceptions:
 - `kCMIOInvalidSequenceNumber` and `CMIOGetNextSequenceNumber`: the
   body of the macro has a different spelling. The names and the values
   are the same.
-- `NSDictionary`: our Foundation headers do not have the
-  `NSFastEnumeration` protocol (10.5 and later).
 - The `gssapi.h` of the SDK includes `GSS/gssapi_spi.h`. The SDK does
   not have this file. Our `gssapi.h` does not include it.
+
+## Foundation of 10.5
+
+Our Foundation headers started as the headers of 10.4. The 10.5
+additions are in blocks that only `MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`
+sees, thus the sysroots of 10.0 to 10.4 do not change. The 10.5
+additions are:
+
+- Fast enumeration: `NSFastEnumerationState` and the
+  `NSFastEnumeration` protocol in `NSEnumerator.h`. `NSArray`,
+  `NSDictionary`, `NSSet`, `NSEnumerator`, `NSHashTable`, `NSMapTable`
+  and `NSPointerArray` conform to it.
+- `FoundationErrors.h`: the error codes of `NSCocoaErrorDomain` (10.4)
+  and the executable loading errors (10.5).
+- The types `NSStringCompareOptions`,
+  `NSStringEncodingConversionOptions` and `NSNetServiceOptions`, the
+  UTF-16 and UTF-32 encodings, and the new options of `NSData`,
+  `NSString` and `NSURLRequest`.
+- About 120 methods (most of them in `NSString`, `NSData`, `NSArray`,
+  `NSDictionary`, `NSSet` and `NSNumber`), the properties of
+  `NSPointerFunctions`, and the conversions between the Foundation and
+  the CoreGraphics geometry types (`NSRectFromCGRect` and the others).
+- The categories of the 10.5 SDK, for example
+  `NSString (NSStringDeprecated)` and `NSObject (NSCoderMethods)`.
+  Some methods moved from the main interface to these categories. A
+  category does not change the API.
+
+`_NSAutoreleaseNoPool` and the other `_NSAutorelease` functions are
+only in the Foundation of 10.5, thus only `MAC_OS_X_VERSION_MAX_ALLOWED`
+1050 to 1059 sees them.
+
+With these additions, the names, types and values of the 10.5 SDK are
+all in our headers. The remaining differences are of spelling, not of
+API: our headers use `unsigned` where 10.5 uses `NSUInteger`, some
+enums do not have a typedef name, and the instance variables of the
+classes are not the same (`compare` shows these as different hashes).
+The next releases change these.
 
 ## AvailabilityMacros
 

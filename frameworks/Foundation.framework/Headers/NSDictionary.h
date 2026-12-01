@@ -8,7 +8,11 @@
 @class NSArray, NSString;
 
 /* A set of key and value pairs that does not change after it is made. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@interface NSDictionary : NSObject <NSCopying, NSMutableCopying, NSCoding, NSFastEnumeration>
+#else
 @interface NSDictionary : NSObject <NSCopying, NSMutableCopying, NSCoding>
+#endif
 - (unsigned)count;
 - (NSEnumerator *)keyEnumerator;
 - (id)objectForKey:(id)aKey;
@@ -39,6 +43,16 @@
 - (id)initWithObjects:(id *)objects forKeys:(id *)keys count:(unsigned)count;
 - (id)initWithObjectsAndKeys:(id)firstObject, ... NS_REQUIRES_NIL_TERMINATION;
 - (id)initWithDictionary:(NSDictionary *)otherDictionary;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++ (id)dictionaryWithContentsOfURL:(NSURL *)url;
+- (NSString *)descriptionInStringsFileFormat;
+- (NSString *)descriptionWithLocale:(id)locale indent:(NSUInteger)indent;
+- (NSString *)descriptionWithLocale:(id)locale;
+- (void)getObjects:(id *)objects andKeys:(id *)keys;
+- (id)initWithContentsOfURL:(NSURL *)url;
+- (id)initWithDictionary:(NSDictionary *)dictionary copyItems:(BOOL)flag;
+- (BOOL)writeToURL:(NSURL *)url atomically:(BOOL)atomically;
+#endif
 @end
 
 /* A set of key and value pairs that can change after it is made. */

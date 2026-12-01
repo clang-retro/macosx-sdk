@@ -24,6 +24,14 @@ typedef enum {
 	NSNetServicesTimeoutError = -72007
 } NSNetServicesError;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* Options for publishWithOptions:. */
+enum {
+	NSNetServiceNoAutoRename = 1 << 0
+};
+typedef NSUInteger NSNetServiceOptions;
+#endif
+
 /* A network service of a domain, a type and a name. */
 @interface NSNetService : NSObject {
 @private
@@ -54,8 +62,9 @@ typedef enum {
 - (BOOL)getInputStream:(NSInputStream **)inputStream outputStream:(NSOutputStream **)outputStream AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (void)startMonitoring AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (void)stopMonitoring AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
-- (NSString *)protocolSpecificInformation;
-- (void)setProtocolSpecificInformation:(NSString *)specificInformation;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (void)publishWithOptions:(NSNetServiceOptions)options;
+#endif
 @end
 
 /* Finds the domains and the services of the network. */
@@ -72,9 +81,19 @@ typedef enum {
 - (void)removeFromRunLoop:(NSRunLoop *)aRunLoop forMode:(NSString *)mode;
 - (void)searchForBrowsableDomains AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (void)searchForRegistrationDomains AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
-- (void)searchForAllDomains;
 - (void)searchForServicesOfType:(NSString *)type inDomain:(NSString *)domainString;
 - (void)stop;
+@end
+
+/* The deprecated methods of a net service. */
+@interface NSNetService (NSDeprecated)
+- (NSString *)protocolSpecificInformation;
+- (void)setProtocolSpecificInformation:(NSString *)specificInformation;
+@end
+
+/* The deprecated methods of a net service browser. */
+@interface NSNetServiceBrowser (NSDeprecated)
+- (void)searchForAllDomains;
 @end
 
 /* The methods that the delegate of a net service can implement. */

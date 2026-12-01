@@ -8,6 +8,9 @@
 #import <Foundation/NSURLCache.h>
 
 @class NSCachedURLResponse, NSError, NSMutableURLRequest, NSURLAuthenticationChallenge, NSURLConnection, NSURLProtocol, NSURLRequest, NSURLResponse, NSData, NSString;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSURLProtocolInternal;
+#endif
 
 /* The methods that a protocol calls to give the client its results. */
 @protocol NSURLProtocolClient <NSObject>

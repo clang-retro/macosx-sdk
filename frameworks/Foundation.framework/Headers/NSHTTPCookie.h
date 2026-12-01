@@ -6,6 +6,9 @@
 #import <Foundation/NSObject.h>
 
 @class NSArray, NSDate, NSDictionary, NSNumber, NSString, NSURL;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSHTTPCookieInternal;
+#endif
 
 FOUNDATION_EXPORT NSString * const NSHTTPCookieName;
 FOUNDATION_EXPORT NSString * const NSHTTPCookieValue;

@@ -8,7 +8,11 @@
 @class NSArray, NSString;
 
 /* An unordered set of distinct objects that does not change. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@interface NSSet : NSObject <NSCopying, NSMutableCopying, NSCoding, NSFastEnumeration>
+#else
 @interface NSSet : NSObject <NSCopying, NSMutableCopying, NSCoding>
+#endif
 - (unsigned)count;
 - (id)member:(id)object;
 - (NSEnumerator *)objectEnumerator;
@@ -37,6 +41,13 @@
 - (id)initWithObjects:(id *)objects count:(unsigned)cnt;
 - (id)initWithObjects:(id)firstObj, ... NS_REQUIRES_NIL_TERMINATION;
 - (id)initWithSet:(NSSet *)set;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (NSString *)descriptionWithLocale:(id)locale;
+- (id)initWithSet:(NSSet *)set copyItems:(BOOL)flag;
+- (NSSet *)setByAddingObject:(id)anObject;
+- (NSSet *)setByAddingObjectsFromArray:(NSArray *)other;
+- (NSSet *)setByAddingObjectsFromSet:(NSSet *)other;
+#endif
 @end
 
 /* An unordered set of distinct objects that can change. */
@@ -66,4 +77,11 @@
 }
 - (id)initWithCapacity:(unsigned)numItems;
 - (unsigned)countForObject:(id)object;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (void)addObject:(id)object;
+- (id)initWithArray:(NSArray *)array;
+- (id)initWithSet:(NSSet *)set;
+- (NSEnumerator *)objectEnumerator;
+- (void)removeObject:(id)object;
+#endif
 @end

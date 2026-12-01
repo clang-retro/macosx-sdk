@@ -7,6 +7,9 @@
 #import <Foundation/NSObject.h>
 
 @class NSDictionary, NSString, NSURLCredential, NSURLProtectionSpace;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSURLCredentialStorageInternal;
+#endif
 
 /* Keeps the credentials of each protection space. */
 @interface NSURLCredentialStorage : NSObject {

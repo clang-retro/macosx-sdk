@@ -82,3 +82,11 @@ FOUNDATION_EXPORT NSString * const NSConnectionRequestsSent;
 - (id)conversation;
 - (void)replyWithException:(NSException *)exception;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The method that a delegate of a connection can implement to handle
+ * each request itself. */
+@interface NSObject (NSDistantObjectRequestMethods)
+- (BOOL)connection:(NSConnection *)connection handleRequest:(NSDistantObjectRequest *)doreq;
+@end
+#endif
