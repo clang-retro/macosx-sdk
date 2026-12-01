@@ -13,7 +13,9 @@ On x86_64, `carbonsizes.c` checks the sizes of the 64-bit SDK of 10.6
 (`headers/carbon-lp64-sizes.txt`). `dispatch.c`
 uses blocks and Grand Central Dispatch, and is only built for 10.6 and
 later. `lion.c` uses the C library and dispatch functions that are new
-in 10.7, and is only built for 10.7. `instantmessage.m` uses IMService,
+in 10.7, and is only built for 10.7. `coremedia.c` uses the Core Media
+functions of 10.7 (time, block buffer, format description, sample
+buffer and queues), and is only built for 10.7. `instantmessage.m` uses IMService,
 which InstantMessage re-exports from IMCore from 10.6, and is only
 built for 10.6 and later. `scripting.m` (OSAKit, Automator,
 InstantMessage, XgridFoundation and SyncServices) is built for 10.4 and

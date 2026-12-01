@@ -25,8 +25,7 @@ enum {
 	kCMBlockBufferBadLengthParameterErr = -12704,
 	kCMBlockBufferBadPointerParameterErr = -12705,
 	kCMBlockBufferEmptyBBufErr = -12706,
-	kCMBlockBufferUnallocatedBlockErr = -12707,
-	kCMBlockBufferInsufficientSpaceErr = -12708
+	kCMBlockBufferUnallocatedBlockErr = -12707
 };
 
 /* The flags of the functions that make or change a block buffer. */

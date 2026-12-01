@@ -42,7 +42,7 @@ typedef struct {
 
 /* The tests of the flags of a time. */
 #define CMTIME_IS_VALID(time) ((Boolean)(((time).flags & kCMTimeFlags_Valid) != 0))
-#define CMTIME_IS_INVALID(time) (!CMTIME_IS_VALID(time))
+#define CMTIME_IS_INVALID(time) (! CMTIME_IS_VALID(time))
 #define CMTIME_IS_POSITIVE_INFINITY(time) \
 	((Boolean)(CMTIME_IS_VALID(time) && (((time).flags & kCMTimeFlags_PositiveInfinity) != 0)))
 #define CMTIME_IS_NEGATIVE_INFINITY(time) \

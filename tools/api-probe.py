@@ -58,7 +58,8 @@ def ast(sysroot, arch, source):
         path = f.name
     try:
         p = subprocess.run(clang_args(sysroot, arch) + ["-fsyntax-only", "-Xclang", "-ast-dump=json", path],
-                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+                           stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True,
+                           encoding="latin-1")
     finally:
         os.unlink(path)
     errors = p.stderr.count("error:")
@@ -145,7 +146,8 @@ def declarations(tree, framework):
 def macros(sysroot, arch, header, framework):
     """Return the object-like and function-like macros of FRAMEWORK, with a hash of each body."""
     p = subprocess.run(clang_args(sysroot, arch) + ["-E", "-dD", "-"], input="#include <%s>\n" % header,
-                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True)
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True,
+                           encoding="latin-1")
     out = {}
     current = None
     for line in p.stdout.splitlines():

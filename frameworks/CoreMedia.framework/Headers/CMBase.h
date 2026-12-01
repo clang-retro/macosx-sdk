@@ -23,14 +23,12 @@
 #define CM_EXPORT extern
 #endif
 
-#if defined(__cplusplus)
-#define CM_INLINE inline
-#else
-#define CM_INLINE static __inline__
-#endif
+#define CM_INLINE static inline
 
-#define CM_NONNULL
-#define CM_NULLABLE
+/* The export macros of the frameworks that use Core Media. */
+#define VT_EXPORT extern
+#define MT_EXPORT extern
+
 
 /* A count of items, and the index of an item. */
 typedef signed long CMItemCount;

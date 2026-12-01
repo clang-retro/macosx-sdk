@@ -1455,6 +1455,40 @@ removed API, as the 10.7 SDK does not declare it. Examples are the NSL
 Manager (`NSLCore.h` and the NSL functions of CommonPanels) and
 `IOSpinLock`.
 
+## Core Media (10.7)
+
+Core Media is new in Mac OS X 10.7. Its headers in
+`frameworks/CoreMedia.framework` are written from the published Core
+Media documentation: `CMBase.h`, `CMTime.h`, `CMTimeRange.h`,
+`CMAttachment.h`, `CMBlockBuffer.h`, `CMFormatDescription.h`,
+`CMSampleBuffer.h`, `CMBufferQueue.h`, `CMSimpleQueue.h` and the
+umbrella header `CoreMedia.h`. They declare only the public API of
+10.7. The library also exports private symbols (for example
+`CMByteStream`, `CMNotificationCenter` and the `Fig` functions); the
+headers do not declare them. Only the 10.7 sysroot gets these headers,
+because only 10.7 has the CoreMedia stub.
+
+### Measuring the API
+
+`tools/api-probe.py` measures the API of a framework:
+
+    api-probe.py facts SYSROOT FRAMEWORK HEADER OUT.json
+    api-probe.py compare OURS.json THEIRS.json
+
+`facts` compiles HEADER with clang for i386 and x86_64. It records the
+names of the functions, variables, types, enum constants and macros of
+FRAMEWORK, a short hash of each spelled type and each macro body, the
+value of each enum constant and integer macro, and the size, the
+alignment and the field offsets of each struct. The output has only
+names, hashes and numbers, thus a measurement of a vendor SDK can leave
+the machine that has the SDK. `compare` prints the differences.
+
+The Core Media headers agree with the 10.7 SDK for all functions,
+variables, typedefs, enum values and struct layouts. The only
+differences are macros of our own (`CM_AVAILABLE_10_7`) and the
+spelling of the body of `CMSimpleQueueGetFullness` (the result is the
+same).
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

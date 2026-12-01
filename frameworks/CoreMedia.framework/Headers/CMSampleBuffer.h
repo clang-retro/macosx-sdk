@@ -174,8 +174,6 @@ CM_EXPORT const CFStringRef kCMSampleBufferConduitNotification_UpcomingOutputPTS
 CM_EXPORT const CFStringRef kCMSampleBufferConduitNotificationParameter_UpcomingOutputPTSRangeMayOverlapQueuedOutputPTSRange
     CM_AVAILABLE_10_7;
 CM_EXPORT const CFStringRef kCMSampleBufferConduitNotificationParameter_MinUpcomingOutputPTS CM_AVAILABLE_10_7;
-CM_EXPORT const CFStringRef kCMSampleBufferConduitNotificationParameter_StartPresentationTimeStamp CM_AVAILABLE_10_7;
-CM_EXPORT const CFStringRef kCMSampleBufferConduitNotificationParameter_EndPresentationTimeStamp CM_AVAILABLE_10_7;
 
 /* Return the number of samples of a sample buffer. */
 CM_EXPORT CMItemCount CMSampleBufferGetNumSamples(CMSampleBufferRef sbuf) CM_AVAILABLE_10_7;
@@ -264,7 +262,6 @@ CM_EXPORT const CFStringRef kCMSampleBufferAttachmentKey_EndsPreviousSampleDurat
 CM_EXPORT const CFStringRef kCMSampleBufferAttachmentKey_SampleReferenceURL CM_AVAILABLE_10_7;
 CM_EXPORT const CFStringRef kCMSampleBufferAttachmentKey_SampleReferenceByteOffset CM_AVAILABLE_10_7;
 CM_EXPORT const CFStringRef kCMSampleBufferAttachmentKey_GradualDecoderRefresh CM_AVAILABLE_10_7;
-CM_EXPORT const CFStringRef kCMSampleBufferAttachmentKey_EmptyMediaBeforeBeginning CM_AVAILABLE_10_7;
 
 /* Call a function for each sample of a sample buffer; stop when it returns an error. */
 CM_EXPORT OSStatus CMSampleBufferCallForEachSample(CMSampleBufferRef sbuf,

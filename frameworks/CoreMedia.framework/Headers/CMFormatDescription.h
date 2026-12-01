@@ -23,8 +23,7 @@ extern "C" {
 /* The error codes of the format description functions. */
 enum {
 	kCMFormatDescriptionError_InvalidParameter = -12710,
-	kCMFormatDescriptionError_AllocationFailed = -12711,
-	kCMFormatDescriptionError_ValueNotAvailable = -12718
+	kCMFormatDescriptionError_AllocationFailed = -12711
 };
 
 /* A reference to a format description. */
@@ -76,6 +75,7 @@ CM_EXPORT const CFStringRef kCMFormatDescriptionExtension_OriginalCompressionSet
 CM_EXPORT const CFStringRef kCMFormatDescriptionExtension_SampleDescriptionExtensionAtoms CM_AVAILABLE_10_7;
 CM_EXPORT const CFStringRef kCMFormatDescriptionExtension_VerbatimSampleDescription CM_AVAILABLE_10_7;
 CM_EXPORT const CFStringRef kCMFormatDescriptionExtension_VerbatimISOSampleEntry CM_AVAILABLE_10_7;
+#define kCMFormatDescriptionExtension_VerbatimImageDescription kCMFormatDescriptionExtension_VerbatimSampleDescription
 
 /* Return the value of one extension of a format description. */
 CM_EXPORT CFPropertyListRef CMFormatDescriptionGetExtension(CMFormatDescriptionRef desc,
@@ -214,8 +214,8 @@ typedef struct {
 } CMVideoDimensions;
 
 /* The video extension keys. Some have the same value as a Core Video key. */
-#define kCMFormatDescriptionExtension_FormatName CFSTR("FormatName")
-#define kCMFormatDescriptionExtension_Depth CFSTR("Depth")
+CM_EXPORT const CFStringRef kCMFormatDescriptionExtension_FormatName CM_AVAILABLE_10_7;
+CM_EXPORT const CFStringRef kCMFormatDescriptionExtension_Depth CM_AVAILABLE_10_7;
 #define kCMFormatDescriptionExtension_CleanAperture kCVImageBufferCleanApertureKey
 #define kCMFormatDescriptionKey_CleanApertureWidth kCVImageBufferCleanApertureWidthKey
 #define kCMFormatDescriptionKey_CleanApertureHeight kCVImageBufferCleanApertureHeightKey
@@ -299,8 +299,7 @@ enum {
 	kCMMPEG2VideoProfile_XDCAM_HD422_540p = 'xdh2',
 	kCMMPEG2VideoProfile_XDCAM_HD422_720p24_CBR50 = 'xd54',
 	kCMMPEG2VideoProfile_XDCAM_HD422_720p25_CBR50 = 'xd55',
-	kCMMPEG2VideoProfile_XDCAM_HD422_720p30_CBR50 = 'xd51',
-	kCMMPEG2VideoProfile_XF = 'xfz1'
+	kCMMPEG2VideoProfile_XDCAM_HD422_720p30_CBR50 = 'xd51'
 };
 
 CM_EXPORT const CFStringRef kCMFormatDescriptionExtension_TemporalQuality CM_AVAILABLE_10_7;
@@ -384,9 +383,6 @@ enum {
 
 /* ---- Text ---- */
 
-/* A reference to a text format description. */
-typedef CMFormatDescriptionRef CMTextFormatDescriptionRef;
-
 /* The text format types. */
 typedef FourCharCode CMTextFormatType;
 enum {
@@ -407,7 +403,6 @@ enum {
 	kCMTextDisplayFlag_continuousKaraoke = 0x00000800,
 	kCMTextDisplayFlag_writeTextVertically = 0x00020000,
 	kCMTextDisplayFlag_fillTextRegion = 0x00040000,
-	kCMTextDisplayFlag_obeySubtitleFormatting = 0x20000000,
 	kCMTextDisplayFlag_forcedSubtitlesPresent = 0x40000000,
 	kCMTextDisplayFlag_allSubtitlesForced = 0x80000000
 };
@@ -508,6 +503,9 @@ CM_EXPORT CMTime CMTimeCodeFormatDescriptionGetFrameDuration(CMTimeCodeFormatDes
 CM_EXPORT uint32_t CMTimeCodeFormatDescriptionGetFrameQuanta(CMTimeCodeFormatDescriptionRef timeCodeFormatDescription)
     CM_AVAILABLE_10_7;
 
+/* Return the format type of a time code format description. */
+#define CMTimeCodeFormatDescriptionGetFormatType(desc) CMFormatDescriptionGetMediaSubType(desc)
+
 /* Return the time code flags of a time code format description. */
 CM_EXPORT uint32_t
 CMTimeCodeFormatDescriptionGetTimeCodeFlags(CMTimeCodeFormatDescriptionRef desc) CM_AVAILABLE_10_7;
@@ -525,9 +523,9 @@ typedef CMFormatDescriptionRef CMMetadataFormatDescriptionRef;
 /* The metadata format types. */
 typedef FourCharCode CMMetadataFormatType;
 enum {
-	kCMMetadataFormatType_ICY = 'icy ',
-	kCMMetadataFormatType_ID3 = 'id3 ',
-	kCMMetadataFormatType_Boxed = 'mebx'
+	kCMTimedMetadataFormatType_ICY = 'icy ',
+	kCMTimedMetadataFormatType_ID3 = 'id3 ',
+	kCMTimedMetadataFormatType_Boxed = 'mebx'
 };
 
 /* The metadata extension keys. */
