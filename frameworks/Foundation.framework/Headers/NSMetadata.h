@@ -9,6 +9,9 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
 
 @class NSArray, NSDictionary, NSPredicate, NSString, NSMetadataItem;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSMetadataQueryDelegate;
+#endif
 
 /* A live query of the Spotlight index. */
 @interface NSMetadataQuery : NSObject {
@@ -19,8 +22,13 @@
 	void *_retro_reserved;
 }
 - (id)init;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (id <NSMetadataQueryDelegate>)delegate;
+- (void)setDelegate:(id <NSMetadataQueryDelegate>)delegate;
+#else
 - (id)delegate;
 - (void)setDelegate:(id)delegate;
+#endif
 - (NSPredicate *)predicate;
 - (void)setPredicate:(NSPredicate *)predicate;
 - (NSArray *)sortDescriptors;

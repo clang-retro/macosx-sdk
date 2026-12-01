@@ -110,46 +110,82 @@ FOUNDATION_EXPORT NSException *_NSExceptionObjectFromHandler2(NSHandler2 *handle
 - (void)handleFailureInFunction:(NSString *)functionName file:(NSString *)fileName lineNumber:(int)line description:(NSString *)format, ...;
 @end
 
+/* The assertion macros. A failed assertion calls the assertion handler
+ * of the current thread. When NS_BLOCK_ASSERTIONS is defined, the
+ * assertions do nothing. */
 #if !defined(NS_BLOCK_ASSERTIONS)
-#define _NSAssertBody(condition, desc, a1, a2, a3, a4, a5) \
+#define _NSAssertBody(condition, desc, arg1, arg2, arg3, arg4, arg5) \
 	do { \
 		if (!(condition)) { \
 			[[NSAssertionHandler currentHandler] handleFailureInMethod:_cmd \
-				object:self \
-				file:[NSString stringWithUTF8String:__FILE__] \
-				lineNumber:__LINE__ \
-				description:(desc), (a1), (a2), (a3), (a4), (a5)]; \
+				object:self file:[NSString stringWithUTF8String:__FILE__] \
+				lineNumber:__LINE__ description:(desc), (arg1), (arg2), (arg3), (arg4), (arg5)]; \
 		} \
-	} while (0)
-#define _NSCAssertBody(condition, desc, a1, a2, a3, a4, a5) \
+	} while(0)
+#define _NSCAssertBody(condition, desc, arg1, arg2, arg3, arg4, arg5) \
 	do { \
 		if (!(condition)) { \
-			[[NSAssertionHandler currentHandler] handleFailureInFunction: \
-				[NSString stringWithUTF8String:__PRETTY_FUNCTION__] \
+			[[NSAssertionHandler currentHandler] handleFailureInFunction:[NSString stringWithUTF8String:__PRETTY_FUNCTION__] \
 				file:[NSString stringWithUTF8String:__FILE__] \
-				lineNumber:__LINE__ \
-				description:(desc), (a1), (a2), (a3), (a4), (a5)]; \
+				lineNumber:__LINE__ description:(desc), (arg1), (arg2), (arg3), (arg4), (arg5)]; \
 		} \
-	} while (0)
+	} while(0)
 #else
-#define _NSAssertBody(condition, desc, a1, a2, a3, a4, a5) do { } while (0)
-#define _NSCAssertBody(condition, desc, a1, a2, a3, a4, a5) do { } while (0)
+#define _NSAssertBody(condition, desc, arg1, arg2, arg3, arg4, arg5)
+#define _NSCAssertBody(condition, desc, arg1, arg2, arg3, arg4, arg5)
 #endif
 
-#define NSAssert5(c, d, a1, a2, a3, a4, a5) _NSAssertBody((c), (d), (a1), (a2), (a3), (a4), (a5))
-#define NSAssert4(c, d, a1, a2, a3, a4) _NSAssertBody((c), (d), (a1), (a2), (a3), (a4), 0)
-#define NSAssert3(c, d, a1, a2, a3) _NSAssertBody((c), (d), (a1), (a2), (a3), 0, 0)
-#define NSAssert2(c, d, a1, a2) _NSAssertBody((c), (d), (a1), (a2), 0, 0, 0)
-#define NSAssert1(c, d, a1) _NSAssertBody((c), (d), (a1), 0, 0, 0, 0)
-#define NSAssert(c, d) _NSAssertBody((c), (d), 0, 0, 0, 0, 0)
-#define NSParameterAssert(c) _NSAssertBody((c), @"Invalid parameter not satisfying: %s", #c, 0, 0, 0, 0)
-#define NSCAssert5(c, d, a1, a2, a3, a4, a5) _NSCAssertBody((c), (d), (a1), (a2), (a3), (a4), (a5))
-#define NSCAssert4(c, d, a1, a2, a3, a4) _NSCAssertBody((c), (d), (a1), (a2), (a3), (a4), 0)
-#define NSCAssert3(c, d, a1, a2, a3) _NSCAssertBody((c), (d), (a1), (a2), (a3), 0, 0)
-#define NSCAssert2(c, d, a1, a2) _NSCAssertBody((c), (d), (a1), (a2), 0, 0, 0)
-#define NSCAssert1(c, d, a1) _NSCAssertBody((c), (d), (a1), 0, 0, 0, 0)
-#define NSCAssert(c, d) _NSCAssertBody((c), (d), 0, 0, 0, 0, 0)
-#define NSCParameterAssert(c) _NSCAssertBody((c), @"Invalid parameter not satisfying: %s", #c, 0, 0, 0, 0)
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* From 10.6, NSAssert and NSCAssert take a variable number of arguments. */
+#if !defined(NS_BLOCK_ASSERTIONS)
+#define NSAssert(condition, desc, ...) \
+	do { \
+		if (!(condition)) { \
+			[[NSAssertionHandler currentHandler] handleFailureInMethod:_cmd \
+				object:self file:[NSString stringWithUTF8String:__FILE__] \
+				lineNumber:__LINE__ description:(desc), ##__VA_ARGS__]; \
+		} \
+	} while(0)
+#define NSCAssert(condition, desc, ...) \
+	do { \
+		if (!(condition)) { \
+			[[NSAssertionHandler currentHandler] handleFailureInFunction:[NSString stringWithUTF8String:__PRETTY_FUNCTION__] \
+				file:[NSString stringWithUTF8String:__FILE__] \
+				lineNumber:__LINE__ description:(desc), ##__VA_ARGS__]; \
+		} \
+	} while(0)
+#else
+#define NSAssert(condition, desc, ...)
+#define NSCAssert(condition, desc, ...)
+#endif
+#define NSAssert5(condition, desc, arg1, arg2, arg3, arg4, arg5) NSAssert((condition), (desc), (arg1), (arg2), (arg3), (arg4), (arg5))
+#define NSAssert4(condition, desc, arg1, arg2, arg3, arg4) NSAssert((condition), (desc), (arg1), (arg2), (arg3), (arg4))
+#define NSAssert3(condition, desc, arg1, arg2, arg3) NSAssert((condition), (desc), (arg1), (arg2), (arg3))
+#define NSAssert2(condition, desc, arg1, arg2) NSAssert((condition), (desc), (arg1), (arg2))
+#define NSAssert1(condition, desc, arg1) NSAssert((condition), (desc), (arg1))
+#define NSParameterAssert(condition) NSAssert((condition), @"Invalid parameter not satisfying: %s", #condition)
+#define NSCAssert5(condition, desc, arg1, arg2, arg3, arg4, arg5) NSCAssert((condition), (desc), (arg1), (arg2), (arg3), (arg4), (arg5))
+#define NSCAssert4(condition, desc, arg1, arg2, arg3, arg4) NSCAssert((condition), (desc), (arg1), (arg2), (arg3), (arg4))
+#define NSCAssert3(condition, desc, arg1, arg2, arg3) NSCAssert((condition), (desc), (arg1), (arg2), (arg3))
+#define NSCAssert2(condition, desc, arg1, arg2) NSCAssert((condition), (desc), (arg1), (arg2))
+#define NSCAssert1(condition, desc, arg1) NSCAssert((condition), (desc), (arg1))
+#define NSCParameterAssert(condition) NSCAssert((condition), @"Invalid parameter not satisfying: %s", #condition)
+#else
+#define NSAssert5(condition, desc, arg1, arg2, arg3, arg4, arg5) _NSAssertBody((condition), (desc), (arg1), (arg2), (arg3), (arg4), (arg5))
+#define NSAssert4(condition, desc, arg1, arg2, arg3, arg4) _NSAssertBody((condition), (desc), (arg1), (arg2), (arg3), (arg4), 0)
+#define NSAssert3(condition, desc, arg1, arg2, arg3) _NSAssertBody((condition), (desc), (arg1), (arg2), (arg3), 0, 0)
+#define NSAssert2(condition, desc, arg1, arg2) _NSAssertBody((condition), (desc), (arg1), (arg2), 0, 0, 0)
+#define NSAssert1(condition, desc, arg1) _NSAssertBody((condition), (desc), (arg1), 0, 0, 0, 0)
+#define NSAssert(condition, desc) _NSAssertBody((condition), (desc), 0, 0, 0, 0, 0)
+#define NSParameterAssert(condition) _NSAssertBody((condition), @"Invalid parameter not satisfying: %s", #condition, 0, 0, 0, 0)
+#define NSCAssert5(condition, desc, arg1, arg2, arg3, arg4, arg5) _NSCAssertBody((condition), (desc), (arg1), (arg2), (arg3), (arg4), (arg5))
+#define NSCAssert4(condition, desc, arg1, arg2, arg3, arg4) _NSCAssertBody((condition), (desc), (arg1), (arg2), (arg3), (arg4), 0)
+#define NSCAssert3(condition, desc, arg1, arg2, arg3) _NSCAssertBody((condition), (desc), (arg1), (arg2), (arg3), 0, 0)
+#define NSCAssert2(condition, desc, arg1, arg2) _NSCAssertBody((condition), (desc), (arg1), (arg2), 0, 0, 0)
+#define NSCAssert1(condition, desc, arg1) _NSCAssertBody((condition), (desc), (arg1), 0, 0, 0, 0)
+#define NSCAssert(condition, desc) _NSCAssertBody((condition), (desc), 0, 0, 0, 0, 0)
+#define NSCParameterAssert(condition) _NSCAssertBody((condition), @"Invalid parameter not satisfying: %s", #condition, 0, 0, 0, 0)
+#endif
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 /* The key of the assertion handler in the dictionary of the thread. */

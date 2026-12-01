@@ -10,6 +10,9 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 @class NSURLDownloadInternal;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@protocol NSURLDownloadDelegate;
+#endif
 
 /* Loads a request into a file and decodes the file if it can. */
 @interface NSURLDownload : NSObject {
@@ -17,8 +20,16 @@
 	void *_retro_internal;
 }
 + (BOOL)canResumeDownloadDecodedWithEncodingMIMEType:(NSString *)MIMEType;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (id)initWithRequest:(NSURLRequest *)request delegate:(id <NSURLDownloadDelegate>)delegate;
+#else
 - (id)initWithRequest:(NSURLRequest *)request delegate:(id)delegate;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (id)initWithResumeData:(NSData *)resumeData delegate:(id <NSURLDownloadDelegate>)delegate path:(NSString *)path;
+#else
 - (id)initWithResumeData:(NSData *)resumeData delegate:(id)delegate path:(NSString *)path;
+#endif
 - (void)cancel;
 - (void)setDestination:(NSString *)path allowOverwrite:(BOOL)allowOverwrite;
 - (NSURLRequest *)request;

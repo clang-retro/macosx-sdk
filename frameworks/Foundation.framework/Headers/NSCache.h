@@ -22,8 +22,13 @@
 }
 - (void)setName:(NSString *)n;
 - (NSString *)name;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)setDelegate:(id <NSCacheDelegate>)d;
+- (id <NSCacheDelegate>)delegate;
+#else
 - (void)setDelegate:(id)d;
 - (id)delegate;
+#endif
 - (id)objectForKey:(id)key;
 - (void)setObject:(id)obj forKey:(id)key;
 - (void)setObject:(id)obj forKey:(id)key cost:(NSUInteger)g;
@@ -38,7 +43,11 @@
 @end
 
 /* The method that the delegate of a cache can implement. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@protocol NSCacheDelegate <NSObject>
+#else
 @protocol NSCacheDelegate
+#endif
 @optional
 - (void)cache:(NSCache *)cache willEvictObject:(id)obj;
 @end

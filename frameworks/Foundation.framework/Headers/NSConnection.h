@@ -20,6 +20,9 @@ FOUNDATION_EXPORT NSString * const NSConnectionRepliesReceived;
 FOUNDATION_EXPORT NSString * const NSConnectionRepliesSent;
 FOUNDATION_EXPORT NSString * const NSConnectionRequestsReceived;
 FOUNDATION_EXPORT NSString * const NSConnectionRequestsSent;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSConnectionDelegate;
+#endif
 
 /* A connection between two threads or two processes. */
 @interface NSConnection : NSObject {
@@ -28,14 +31,14 @@ FOUNDATION_EXPORT NSString * const NSConnectionRequestsSent;
 }
 + (NSArray *)allConnections;
 + (NSConnection *)defaultConnection;
-+ (NSConnection *)connectionWithRegisteredName:(NSString *)name host:(NSString *)hostName;
-+ (NSConnection *)connectionWithRegisteredName:(NSString *)name host:(NSString *)hostName usingNameServer:(NSPortNameServer *)server;
++ (id)connectionWithRegisteredName:(NSString *)name host:(NSString *)hostName;
++ (id)connectionWithRegisteredName:(NSString *)name host:(NSString *)hostName usingNameServer:(NSPortNameServer *)server;
 + (NSDistantObject *)rootProxyForConnectionWithRegisteredName:(NSString *)name host:(NSString *)hostName;
 + (NSDistantObject *)rootProxyForConnectionWithRegisteredName:(NSString *)name host:(NSString *)hostName usingNameServer:(NSPortNameServer *)server;
 + (id)serviceConnectionWithName:(NSString *)name rootObject:(id)root usingNameServer:(NSPortNameServer *)server AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 + (id)serviceConnectionWithName:(NSString *)name rootObject:(id)root AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 + (id)currentConversation;
-+ (NSConnection *)connectionWithReceivePort:(NSPort *)receivePort sendPort:(NSPort *)sendPort;
++ (id)connectionWithReceivePort:(NSPort *)receivePort sendPort:(NSPort *)sendPort;
 - (id)initWithReceivePort:(NSPort *)receivePort sendPort:(NSPort *)sendPort;
 - (void)setRequestTimeout:(NSTimeInterval)ti;
 - (NSTimeInterval)requestTimeout;
@@ -44,8 +47,13 @@ FOUNDATION_EXPORT NSString * const NSConnectionRequestsSent;
 - (void)setRootObject:(id)anObject;
 - (id)rootObject;
 - (NSDistantObject *)rootProxy;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (void)setDelegate:(id <NSConnectionDelegate>)anObject;
+- (id <NSConnectionDelegate>)delegate;
+#else
 - (void)setDelegate:(id)anObject;
 - (id)delegate;
+#endif
 - (void)setIndependentConversationQueueing:(BOOL)yorn;
 - (BOOL)independentConversationQueueing;
 - (BOOL)isValid;

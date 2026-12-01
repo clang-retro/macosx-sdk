@@ -12,14 +12,22 @@
 typedef int NSSocketNativeHandle;
 
 FOUNDATION_EXPORT NSString * const NSPortDidBecomeInvalidNotification;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSPortDelegate, NSMachPortDelegate;
+#endif
 
 /* The abstract class of the ports that send and receive port messages. */
 @interface NSPort : NSObject <NSCopying, NSCoding>
 + (NSPort *)port;
 - (void)invalidate;
 - (BOOL)isValid;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (void)setDelegate:(id <NSPortDelegate>)anObject;
+- (id <NSPortDelegate>)delegate;
+#else
 - (void)setDelegate:(id)anObject;
 - (id)delegate;
+#endif
 - (void)scheduleInRunLoop:(NSRunLoop *)runLoop forMode:(NSString *)mode;
 - (void)removeFromRunLoop:(NSRunLoop *)runLoop forMode:(NSString *)mode;
 - (NSUInteger)reservedSpaceLength;
@@ -59,8 +67,13 @@ enum {
 }
 + (NSPort *)portWithMachPort:(uint32_t)machPort;
 - (id)initWithMachPort:(uint32_t)machPort;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (void)setDelegate:(id <NSMachPortDelegate>)anObject;
+- (id <NSMachPortDelegate>)delegate;
+#else
 - (void)setDelegate:(id)anObject;
 - (id)delegate;
+#endif
 + (NSPort *)portWithMachPort:(uint32_t)machPort options:(NSUInteger)f AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (id)initWithMachPort:(uint32_t)machPort options:(NSUInteger)f AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (uint32_t)machPort;

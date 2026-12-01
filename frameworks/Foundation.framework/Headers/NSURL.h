@@ -9,7 +9,7 @@
 
 @class NSNumber, NSData, NSDictionary, NSURLHandle, NSArray, NSError;
 
-FOUNDATION_EXPORT NSString * const NSURLFileScheme;
+FOUNDATION_EXPORT NSString *NSURLFileScheme;
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 /* Options for bookmarkDataWithOptions:includingResourceValuesForKeys:relativeToURL:error:. */

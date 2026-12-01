@@ -194,6 +194,7 @@ KEEP_INT = {
     "initWithProtocolFamily", "systemVersion", "machPort",
     "initWithMachPort", "portWithMachPort", "NSSocketNativeHandle",
     "initRemoteWithProtocolFamily", "serializeInts", "deserializeInts",
+    "port", "scriptErrorNumber", "setScriptErrorNumber", "NSRecordAllocationEvent",
 }
 
 # Names that have "Int" in them, but whose types change all the same.
@@ -437,7 +438,7 @@ def fix_foundation(root):
          "#define NS_DURING @try {\n"
          "#define NS_HANDLER } @catch (NSException *localException) {\n"
          "#define NS_ENDHANDLER }\n"
-         "#define NS_VALUERETURN(val, type) return (val)\n"
+         "#define NS_VALUERETURN(v, t) return (v)\n"
          "#define NS_VOIDRETURN return\n"
          "#else\n\\g<0>"),
         (r"^(#define NS_VOIDRETURN \\\n[^\n]*\n)", "\\1#endif /* __OBJC2__ */\n"),

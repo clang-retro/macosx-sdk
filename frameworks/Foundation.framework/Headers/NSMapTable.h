@@ -64,7 +64,11 @@ typedef struct {
 	const void *notAKeyMarker;
 } NSMapTableKeyCallBacks;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#define NSNotAnIntMapKey ((const void *)NSIntegerMin)
+#else
 #define NSNotAnIntMapKey ((const void *)0x80000000)
+#endif
 #define NSNotAPointerMapKey ((const void *)UINTPTR_MAX)
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 #define NSNotAnIntegerMapKey ((const void *)NSIntegerMin)

@@ -128,6 +128,12 @@ for release in "$@"; do
   case $release in
   10.7) python3 "$here/tools/removed-apis.py" "$root" 10.7 10.6 ;;
   esac
+  # From 10.5 the Foundation headers use NSInteger, NSUInteger and
+  # CGFloat, and their enumeration types are NSInteger or NSUInteger.
+  case $release in
+  10.[0-4]) ;;
+  *) python3 "$here/tools/foundation-types.py" "$root" ;;
+  esac
   # Mac OS X 10.6 and later have x86_64 libraries for all frameworks.
   # Their headers get the LP64 types (NSInteger is long, CGFloat is
   # double, and others). The i386 types do not change.

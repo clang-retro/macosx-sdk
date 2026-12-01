@@ -19,9 +19,9 @@
 	unsigned char _retro_wireType;
 	id _retro_remoteClass;
 }
-+ (id)proxyWithTarget:(id)target connection:(NSConnection *)connection;
++ (NSDistantObject *)proxyWithTarget:(id)target connection:(NSConnection *)connection;
 - (id)initWithTarget:(id)target connection:(NSConnection *)connection;
-+ (id)proxyWithLocal:(id)target connection:(NSConnection *)connection;
++ (NSDistantObject *)proxyWithLocal:(id)target connection:(NSConnection *)connection;
 - (id)initWithLocal:(id)target connection:(NSConnection *)connection;
 - (void)setProtocolForProxy:(Protocol *)proto;
 - (NSConnection *)connectionForProxy;

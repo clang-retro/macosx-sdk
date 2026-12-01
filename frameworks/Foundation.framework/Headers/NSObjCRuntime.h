@@ -13,18 +13,22 @@
 #include <limits.h>
 #include <objc/objc.h>
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* From 10.6, FOUNDATION_EXPORT and FOUNDATION_IMPORT are FOUNDATION_EXTERN. */
+#if defined(__cplusplus)
+#define FOUNDATION_EXTERN extern "C"
+#else
+#define FOUNDATION_EXTERN extern
+#endif
+#define FOUNDATION_EXPORT FOUNDATION_EXTERN
+#define FOUNDATION_IMPORT FOUNDATION_EXTERN
+#else
 #if defined(__cplusplus)
 #define FOUNDATION_EXPORT extern "C"
 #define FOUNDATION_IMPORT extern "C"
 #else
 #define FOUNDATION_EXPORT extern
 #define FOUNDATION_IMPORT extern
-#endif
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
-#if defined(__cplusplus)
-#define FOUNDATION_EXTERN extern "C"
-#else
-#define FOUNDATION_EXTERN extern
 #endif
 #endif
 #define FOUNDATION_STATIC_INLINE static __inline__
@@ -33,11 +37,23 @@
 #define NS_INLINE static __inline__ __attribute__((always_inline))
 #endif
 
+/* A method or function whose last argument must be nil. From 10.6 the
+ * nil is the last of the variable arguments, also for a method. */
 #ifndef NS_REQUIRES_NIL_TERMINATION
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#define NS_REQUIRES_NIL_TERMINATION __attribute__((sentinel(0,1)))
+#else
 #define NS_REQUIRES_NIL_TERMINATION __attribute__((sentinel))
 #endif
+#endif
+/* A function or method whose argument F is an NSString format, with the
+ * arguments from A. */
 #ifndef NS_FORMAT_FUNCTION
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#define NS_FORMAT_FUNCTION(F,A) __attribute__((format(__NSString__, F, A)))
+#else
 #define NS_FORMAT_FUNCTION(F, A)
+#endif
 #endif
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
@@ -51,8 +67,13 @@
 #define NS_RETURNS_RETAINED __attribute__((ns_returns_retained))
 #endif
 
-/* Properties that are nonatomic only on iPhone OS. */
+/* Properties that are nonatomic only on iPhone OS. From 10.7 the name
+ * is NS_NONATOMIC_IOSONLY. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#define NS_NONATOMIC_IPHONEONLY NS_NONATOMIC_IOSONLY
+#else
 #define NS_NONATOMIC_IPHONEONLY
+#endif
 
 /* Blocks are available when the compiler supports them (-fblocks). */
 #if defined(__BLOCKS__) && !defined(NS_BLOCKS_AVAILABLE)
@@ -115,9 +136,9 @@
 #if defined(MAC_OS_X_VERSION_10_7)
 #include <Availability.h>
 #endif
-#if defined(__MAC_10_7) && !defined(NS_AVAILABLE)
-#define NS_AVAILABLE(_mac, _ios) __OSX_AVAILABLE_STARTING(__MAC_##_mac, __IPHONE_##_ios)
-#define NS_CLASS_AVAILABLE(_mac, _ios) __attribute__((visibility("default"))) NS_AVAILABLE(_mac, _ios)
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 && !defined(NS_AVAILABLE)
+#define NS_AVAILABLE(_mac,_ios) AVAILABLE_MAC_OS_X_VERSION_##_mac##_AND_LATER
+#define NS_CLASS_AVAILABLE(_mac,_ios) __OSX_AVAILABLE_STARTING(__MAC_##_mac, __IPHONE_##_ios)
 #endif
 
 /* NSInteger and NSUInteger came with 10.5. On 32-bit Mac OS X they are

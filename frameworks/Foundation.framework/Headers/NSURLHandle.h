@@ -9,17 +9,17 @@
 @class NSURL, NSMutableArray, NSMutableData, NSData, NSString;
 @class NSURLHandle;
 
-FOUNDATION_EXPORT NSString * const NSHTTPPropertyStatusCodeKey;
-FOUNDATION_EXPORT NSString * const NSHTTPPropertyStatusReasonKey;
-FOUNDATION_EXPORT NSString * const NSHTTPPropertyServerHTTPVersionKey;
-FOUNDATION_EXPORT NSString * const NSHTTPPropertyRedirectionHeadersKey;
-FOUNDATION_EXPORT NSString * const NSHTTPPropertyErrorPageDataKey;
-FOUNDATION_EXPORT NSString * const NSHTTPPropertyHTTPProxy;
-FOUNDATION_EXPORT NSString * const NSFTPPropertyUserLoginKey;
-FOUNDATION_EXPORT NSString * const NSFTPPropertyUserPasswordKey;
-FOUNDATION_EXPORT NSString * const NSFTPPropertyActiveTransferModeKey;
-FOUNDATION_EXPORT NSString * const NSFTPPropertyFileOffsetKey;
-FOUNDATION_EXPORT NSString * const NSFTPPropertyFTPProxy;
+FOUNDATION_EXPORT NSString *NSHTTPPropertyStatusCodeKey;
+FOUNDATION_EXPORT NSString *NSHTTPPropertyStatusReasonKey;
+FOUNDATION_EXPORT NSString *NSHTTPPropertyServerHTTPVersionKey;
+FOUNDATION_EXPORT NSString *NSHTTPPropertyRedirectionHeadersKey;
+FOUNDATION_EXPORT NSString *NSHTTPPropertyErrorPageDataKey;
+FOUNDATION_EXPORT NSString *NSHTTPPropertyHTTPProxy;
+FOUNDATION_EXPORT NSString *NSFTPPropertyUserLoginKey;
+FOUNDATION_EXPORT NSString *NSFTPPropertyUserPasswordKey;
+FOUNDATION_EXPORT NSString *NSFTPPropertyActiveTransferModeKey;
+FOUNDATION_EXPORT NSString *NSFTPPropertyFileOffsetKey;
+FOUNDATION_EXPORT NSString *NSFTPPropertyFTPProxy;
 
 /* The states of a URL handle. */
 typedef enum {

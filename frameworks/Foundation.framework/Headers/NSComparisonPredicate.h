@@ -59,16 +59,28 @@ typedef enum {
 	NSExpression *_retro_lhs;
 	NSExpression *_retro_rhs;
 }
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
++ (NSPredicate *)predicateWithLeftExpression:(NSExpression *)lhs rightExpression:(NSExpression *)rhs modifier:(NSComparisonPredicateModifier)modifier type:(NSPredicateOperatorType)type options:(NSComparisonPredicateOptions)options;
+#else
 + (NSPredicate *)predicateWithLeftExpression:(NSExpression *)lhs rightExpression:(NSExpression *)rhs modifier:(NSComparisonPredicateModifier)modifier type:(NSPredicateOperatorType)type options:(NSUInteger)options;
+#endif
 + (NSPredicate *)predicateWithLeftExpression:(NSExpression *)lhs rightExpression:(NSExpression *)rhs customSelector:(SEL)selector;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (id)initWithLeftExpression:(NSExpression *)lhs rightExpression:(NSExpression *)rhs modifier:(NSComparisonPredicateModifier)modifier type:(NSPredicateOperatorType)type options:(NSComparisonPredicateOptions)options;
+#else
 - (id)initWithLeftExpression:(NSExpression *)lhs rightExpression:(NSExpression *)rhs modifier:(NSComparisonPredicateModifier)modifier type:(NSPredicateOperatorType)type options:(NSUInteger)options;
+#endif
 - (id)initWithLeftExpression:(NSExpression *)lhs rightExpression:(NSExpression *)rhs customSelector:(SEL)selector;
 - (NSPredicateOperatorType)predicateOperatorType;
 - (NSComparisonPredicateModifier)comparisonPredicateModifier;
 - (NSExpression *)leftExpression;
 - (NSExpression *)rightExpression;
 - (SEL)customSelector;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (NSComparisonPredicateOptions)options;
+#else
 - (NSUInteger)options;
+#endif
 @end
 
 #endif

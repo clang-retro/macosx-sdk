@@ -31,6 +31,9 @@ enum {
 };
 typedef NSUInteger NSNetServiceOptions;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSNetServiceDelegate, NSNetServiceBrowserDelegate;
+#endif
 
 /* A network service of a domain, a type and a name. */
 @interface NSNetService : NSObject {
@@ -43,8 +46,13 @@ typedef NSUInteger NSNetServiceOptions;
 - (id)initWithDomain:(NSString *)domain type:(NSString *)type name:(NSString *)name;
 - (void)scheduleInRunLoop:(NSRunLoop *)aRunLoop forMode:(NSString *)mode;
 - (void)removeFromRunLoop:(NSRunLoop *)aRunLoop forMode:(NSString *)mode;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (id <NSNetServiceDelegate>)delegate;
+- (void)setDelegate:(id <NSNetServiceDelegate>)delegate;
+#else
 - (id)delegate;
 - (void)setDelegate:(id)delegate;
+#endif
 - (NSString *)name;
 - (NSString *)type;
 - (NSString *)domain;
@@ -75,8 +83,13 @@ typedef NSUInteger NSNetServiceOptions;
 	void *_retro_reserved;
 }
 - (id)init;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (id <NSNetServiceBrowserDelegate>)delegate;
+- (void)setDelegate:(id <NSNetServiceBrowserDelegate>)delegate;
+#else
 - (id)delegate;
 - (void)setDelegate:(id)delegate;
+#endif
 - (void)scheduleInRunLoop:(NSRunLoop *)aRunLoop forMode:(NSString *)mode;
 - (void)removeFromRunLoop:(NSRunLoop *)aRunLoop forMode:(NSString *)mode;
 - (void)searchForBrowsableDomains AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;

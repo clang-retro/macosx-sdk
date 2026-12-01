@@ -28,13 +28,21 @@ typedef enum {
 	NSStreamEventErrorOccurred = 1 << 3,
 	NSStreamEventEndEncountered = 1 << 4
 } NSStreamEvent;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSStreamDelegate;
+#endif
 
 /* The abstract class of input and output streams. */
 @interface NSStream : NSObject
 - (void)open;
 - (void)close;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (id <NSStreamDelegate>)delegate;
+- (void)setDelegate:(id <NSStreamDelegate>)delegate;
+#else
 - (id)delegate;
 - (void)setDelegate:(id)delegate;
+#endif
 - (id)propertyForKey:(NSString *)key;
 - (BOOL)setProperty:(id)property forKey:(NSString *)key;
 - (void)scheduleInRunLoop:(NSRunLoop *)aRunLoop forMode:(NSString *)mode;

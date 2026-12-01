@@ -28,4 +28,4 @@
 - (NSString *)inverseForRelationshipKey:(NSString *)relationshipKey;
 @end
 
-FOUNDATION_EXPORT NSString * const NSClassDescriptionNeededForClassNotification;
+FOUNDATION_EXPORT NSString *NSClassDescriptionNeededForClassNotification;

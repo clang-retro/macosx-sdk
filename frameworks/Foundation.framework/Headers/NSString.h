@@ -116,15 +116,25 @@ typedef NSUInteger NSStringEnumerationOptions;
 - (NSString *)substringToIndex:(unsigned)to;
 - (NSString *)substringWithRange:(NSRange)range;
 - (NSComparisonResult)compare:(NSString *)string;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (NSComparisonResult)compare:(NSString *)string options:(NSStringCompareOptions)mask;
+- (NSComparisonResult)compare:(NSString *)string options:(NSStringCompareOptions)mask range:(NSRange)compareRange;
+#else
 - (NSComparisonResult)compare:(NSString *)string options:(unsigned)mask;
 - (NSComparisonResult)compare:(NSString *)string options:(unsigned)mask range:(NSRange)compareRange;
+#endif
 - (NSComparisonResult)caseInsensitiveCompare:(NSString *)string;
 - (BOOL)isEqualToString:(NSString *)aString;
 - (BOOL)hasPrefix:(NSString *)aString;
 - (BOOL)hasSuffix:(NSString *)aString;
 - (NSRange)rangeOfString:(NSString *)aString;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (NSRange)rangeOfString:(NSString *)aString options:(NSStringCompareOptions)mask;
+- (NSRange)rangeOfString:(NSString *)aString options:(NSStringCompareOptions)mask range:(NSRange)searchRange;
+#else
 - (NSRange)rangeOfString:(NSString *)aString options:(unsigned)mask;
 - (NSRange)rangeOfString:(NSString *)aString options:(unsigned)mask range:(NSRange)searchRange;
+#endif
 - (NSRange)rangeOfCharacterFromSet:(NSCharacterSet *)aSet;
 - (NSString *)stringByAppendingString:(NSString *)aString;
 - (NSString *)stringByAppendingFormat:(NSString *)format, ...;
@@ -133,7 +143,11 @@ typedef NSUInteger NSStringEnumerationOptions;
 - (int)intValue;
 - (BOOL)boolValue AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (NSArray *)componentsSeparatedByString:(NSString *)separator;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (NSString *)commonPrefixWithString:(NSString *)aString options:(NSStringCompareOptions)mask;
+#else
 - (NSString *)commonPrefixWithString:(NSString *)aString options:(unsigned)mask;
+#endif
 - (NSString *)uppercaseString;
 - (NSString *)lowercaseString;
 - (NSString *)capitalizedString;
@@ -188,7 +202,7 @@ typedef NSUInteger NSStringEnumerationOptions;
 - (id)initWithContentsOfURL:(NSURL *)url encoding:(NSStringEncoding)encoding error:(NSError **)error;
 - (id)initWithContentsOfURL:(NSURL *)url usedEncoding:(NSStringEncoding *)enc error:(NSError **)error;
 - (id)initWithFormat:(NSString *)format locale:(id)locale arguments:(va_list)argList;
-- (id)initWithFormat:(NSString *)format locale:(id)locale;
+- (id)initWithFormat:(NSString *)format locale:(id)locale, ...;
 - (NSInteger)integerValue;
 - (NSRange)lineRangeForRange:(NSRange)range;
 - (NSComparisonResult)localizedCaseInsensitiveCompare:(NSString *)string;
@@ -260,7 +274,11 @@ typedef NSUInteger NSStringEnumerationOptions;
 - (void)appendString:(NSString *)aString;
 - (void)appendFormat:(NSString *)format, ...;
 - (void)setString:(NSString *)aString;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (unsigned)replaceOccurrencesOfString:(NSString *)target withString:(NSString *)replacement options:(NSStringCompareOptions)opts range:(NSRange)searchRange;
+#else
 - (unsigned)replaceOccurrencesOfString:(NSString *)target withString:(NSString *)replacement options:(unsigned)opts range:(NSRange)searchRange;
+#endif
 - (id)initWithCapacity:(unsigned)capacity;
 + (id)stringWithCapacity:(unsigned)capacity;
 @end

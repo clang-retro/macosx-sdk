@@ -42,11 +42,11 @@ enum {
 - (BOOL)isWellFormed;
 - (id)performDefaultImplementation;
 - (id)executeCommand;
-- (void)setScriptErrorNumber:(NSInteger)errorNumber;
+- (void)setScriptErrorNumber:(int)errorNumber;
 - (void)setScriptErrorOffendingObjectDescriptor:(NSAppleEventDescriptor *)errorOffendingObjectDescriptor AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (void)setScriptErrorExpectedTypeDescriptor:(NSAppleEventDescriptor *)errorExpectedTypeDescriptor AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (void)setScriptErrorString:(NSString *)errorString;
-- (NSInteger)scriptErrorNumber;
+- (int)scriptErrorNumber;
 - (NSAppleEventDescriptor *)scriptErrorOffendingObjectDescriptor AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (NSAppleEventDescriptor *)scriptErrorExpectedTypeDescriptor AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (NSString *)scriptErrorString;

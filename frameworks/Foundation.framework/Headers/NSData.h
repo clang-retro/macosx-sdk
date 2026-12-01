@@ -78,21 +78,45 @@ typedef NSUInteger NSDataSearchOptions;
 - (id)initWithContentsOfFile:(NSString *)path;
 - (id)initWithData:(NSData *)data;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (id)dataWithContentsOfFile:(NSString *)path options:(NSDataReadingOptions)opts error:(NSError **)error;
+#else
 + (id)dataWithContentsOfFile:(NSString *)path options:(NSUInteger)opts error:(NSError **)error;
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED < 1060
 + (id)dataWithContentsOfMappedFile:(NSString *)path;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (id)dataWithContentsOfURL:(NSURL *)url options:(NSDataReadingOptions)opts error:(NSError **)error;
+#else
 + (id)dataWithContentsOfURL:(NSURL *)url options:(NSUInteger)opts error:(NSError **)error;
+#endif
 + (id)dataWithContentsOfURL:(NSURL *)url;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (id)initWithContentsOfFile:(NSString *)path options:(NSDataReadingOptions)opts error:(NSError **)error;
+#else
 - (id)initWithContentsOfFile:(NSString *)path options:(NSUInteger)opts error:(NSError **)error;
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED < 1060
 - (id)initWithContentsOfMappedFile:(NSString *)path;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (id)initWithContentsOfURL:(NSURL *)url options:(NSDataReadingOptions)opts error:(NSError **)error;
+#else
 - (id)initWithContentsOfURL:(NSURL *)url options:(NSUInteger)opts error:(NSError **)error;
+#endif
 - (id)initWithContentsOfURL:(NSURL *)url;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (BOOL)writeToFile:(NSString *)path options:(NSDataWritingOptions)opts error:(NSError **)error;
+#else
 - (BOOL)writeToFile:(NSString *)path options:(NSUInteger)opts error:(NSError **)error;
+#endif
 - (BOOL)writeToURL:(NSURL *)url atomically:(BOOL)atomically;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (BOOL)writeToURL:(NSURL *)url options:(NSDataWritingOptions)opts error:(NSError **)error;
+#else
 - (BOOL)writeToURL:(NSURL *)url options:(NSUInteger)opts error:(NSError **)error;
+#endif
 #endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 - (NSRange)rangeOfData:(NSData *)data options:(NSDataSearchOptions)opts range:(NSRange)range;
