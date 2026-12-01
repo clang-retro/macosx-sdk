@@ -121,9 +121,13 @@ for release in "$@"; do
         -framework Foundation -lobjc
       build "$arch" "$release" installer "$here/link/installer.m" -framework InstallerPlugins \
         -framework AppKit -framework Foundation -lobjc
-      build "$arch" "$release" scripting "$here/link/scripting.m" -framework OSAKit -framework Automator \
-        -framework InstantMessage -framework XgridFoundation -framework SyncServices -framework AppKit \
-        -framework Foundation -lobjc ;;
+      ;;
+    esac
+    case $release in
+    10.[0-3]) ;;
+    *) build "$arch" "$release" scripting "$here/link/scripting.m" -framework OSAKit -framework Automator \
+         -framework InstantMessage -framework XgridFoundation -framework SyncServices -framework AppKit \
+         -framework Foundation -lobjc ;;
     esac
     case $release in
     10.0) ;;

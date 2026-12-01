@@ -15,7 +15,9 @@ uses blocks and Grand Central Dispatch, and is only built for 10.6 and
 later. `lion.c` uses the C library and dispatch functions that are new
 in 10.7, and is only built for 10.7. `instantmessage.m` uses IMService,
 which InstantMessage re-exports from IMCore from 10.6, and is only
-built for 10.6 and later. The script does not
+built for 10.6 and later. `scripting.m` (OSAKit, Automator,
+InstantMessage, XgridFoundation and SyncServices) is built for 10.4 and
+later. The script does not
 build them for x86_64 (`X86_64_SKIP`). The other programs put the calls
 of 32-bit-only APIs in `#if !__LP64__`.
 

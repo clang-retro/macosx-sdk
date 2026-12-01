@@ -97,6 +97,10 @@ System/Library/Frameworks/AudioUnit.framework/AudioUnit -> Versions/Current/Audi
 System/Library/Frameworks/AudioUnit.framework/CodeResources -> Versions/A/CodeResources
 System/Library/Frameworks/AudioUnit.framework/Versions/A/CodeResources -> _CodeSignature/CodeResources
 System/Library/Frameworks/AudioUnit.framework/Versions/Current -> A
+System/Library/Frameworks/Automator.framework/Automator -> Versions/Current/Automator
+System/Library/Frameworks/Automator.framework/CodeResources -> Versions/A/CodeResources
+System/Library/Frameworks/Automator.framework/Versions/A/CodeResources -> _CodeSignature/CodeResources
+System/Library/Frameworks/Automator.framework/Versions/Current -> A
 System/Library/Frameworks/CalendarStore.framework/CalendarStore -> Versions/Current/CalendarStore
 System/Library/Frameworks/CalendarStore.framework/CodeResources -> Versions/A/CodeResources
 System/Library/Frameworks/CalendarStore.framework/Versions/A/CodeResources -> _CodeSignature/CodeResources
