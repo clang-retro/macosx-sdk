@@ -45,6 +45,7 @@ The SDK has these parts:
 - [The Carbon headers](carbon.md)
 - [Tests](tests.md)
 - [Parity with the 10.4u SDK](parity.md)
+- [Completeness of each release](completeness.md)
 - [The macOS 11 sysroot (x86_64, arm64)](macos11.md)
 
 ## What you need

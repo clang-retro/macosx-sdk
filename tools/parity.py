@@ -2084,7 +2084,7 @@ def lib_includes(name):
     An entry "NAME.framework/HEADER" is a header of a framework in
     frameworks/, included as <NAME/HEADER>.
     """
-    inc = os.path.join(HERE, "include")
+    inc = INCLUDE
     out = []
     for h in USR_LIB_HEADERS.get(name, []):
         m = re.match(r"([^/]+)\.framework/(.+)$", h)
@@ -2133,10 +2133,46 @@ def classify(symbols):
     return cnames, classes
 
 
-def make_tree(root):
-    """Lay out the headers of the repository as a sysroot in ROOT."""
+# The /usr/include folder of the release that the script measures.
+# make_tree sets it.
+INCLUDE = os.path.join(HERE, "include")
+
+
+def release_include(root, release):
+    """Make the /usr/include folder of RELEASE in ROOT and return its path.
+
+    Mac OS X 10.0 to 10.5 use include/. For 10.6 and 10.7, the script
+    copies include/ and then the headers of include-10.6/ and
+    include-10.7/ over it, and removes the headers of
+    headers/darwin-10.7.removed, as build-sysroot.sh does.
+    """
+    if release not in ("10.6", "10.7"):
+        return os.path.join(HERE, "include")
+    inc = os.path.join(root, "include-" + release)
+    shutil.copytree(os.path.join(HERE, "include"), inc, symlinks=True)
+    over = ["include-10.6"] + (["include-10.7"] if release == "10.7" else [])
+    for d in over:
+        shutil.copytree(os.path.join(HERE, d), inc, symlinks=True, dirs_exist_ok=True)
+    if release == "10.7":
+        with open(os.path.join(HERE, "headers", "darwin-10.7.removed")) as f:
+            for line in f:
+                h = line.strip()
+                if not h or h.startswith("#"):
+                    continue
+                path = os.path.join(inc, h)
+                if os.path.isdir(path) and not os.path.islink(path):
+                    shutil.rmtree(path)
+                elif os.path.lexists(path):
+                    os.remove(path)
+    return inc
+
+
+def make_tree(root, release="10.4"):
+    """Lay out the headers of the repository as a sysroot of RELEASE in ROOT."""
+    global INCLUDE
+    INCLUDE = release_include(root, release)
     os.makedirs(os.path.join(root, "usr"))
-    os.symlink(os.path.join(HERE, "include"), os.path.join(root, "usr", "include"))
+    os.symlink(INCLUDE, os.path.join(root, "usr", "include"))
     fwroot = os.path.join(root, "System", "Library", "Frameworks")
     os.makedirs(fwroot)
     src = os.path.join(HERE, "frameworks")
@@ -2231,7 +2267,7 @@ def main():
     tmp = tempfile.mkdtemp(prefix="parity-")
     rows = []
     try:
-        fwroot = make_tree(tmp)
+        fwroot = make_tree(tmp, args.release)
         for (kind, name) in sorted(groups, key=lambda k: (k[0] != "framework", k[1].lower())):
             if only and name != only:
                 continue
@@ -2246,7 +2282,7 @@ def main():
             idents, iclasses, ok = declared(args.clang, tmp, includes, args.release, args.arch, flags)
             if kind == "lib" and name == "libSystem":
                 # The C library has no umbrella header: read every header.
-                idents |= raw_idents(os.path.join(HERE, "include"))
+                idents |= raw_idents(INCLUDE)
                 ok = True
             priv, kept = private_names(name, cnames, classes, idents, iclasses, table)
             have = len(cnames & idents) + len(classes & iclasses)
