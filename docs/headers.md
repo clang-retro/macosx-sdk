@@ -1489,6 +1489,50 @@ differences are macros of our own (`CM_AVAILABLE_10_7`) and the
 spelling of the body of `CMSimpleQueueGetFullness` (the result is the
 same).
 
+## The other frameworks of 10.7
+
+These frameworks are new in Mac OS X 10.7. Their headers are written
+from the published documentation of each framework. Only the 10.7
+sysroot gets them, because only 10.7 has their stubs.
+
+| Framework | Headers | Contents |
+| --- | --- | --- |
+| AVFoundation | `AVFoundation.h`, `AVBase.h` and 38 other headers | The asset, player, capture, composition, reader, writer and audio classes, their protocols, constants and errors. |
+| CoreMediaIO | `CMIOHardware.h`, the other `CMIOHardware*.h` headers and `CMIOSampleBuffer.h` | The device, stream and control objects, their properties and the interface of a hardware plug-in. |
+| GSS | `GSS.h`, `gssapi.h`, `gssapi_krb5.h`, `gssapi_ntlm.h`, `gssapi_spnego.h`, `gssapi_netlogon.h` | The GSS-API functions, the OIDs of the mechanisms and name types, and the Kerberos lucid context structures. |
+| IMServicePlugIn | `IMServicePlugIn.h` and the protocol headers | The protocols of an instant message service plug-in and the keys of its properties. |
+| StoreKit | `StoreKit.h`, `StoreKitDefines.h` and one header for each class | The payment queue, the products request and the transaction classes. |
+| VideoDecodeAcceleration | `VDADecoder.h` | The hardware H.264 decoder. |
+
+`NSObjCRuntime.h` has the `NS_AVAILABLE` and `NS_CLASS_AVAILABLE`
+macros when `Availability.h` defines `__MAC_10_7`, thus only in the
+10.7 sysroot. StoreKit uses them.
+
+### Measuring Objective-C headers
+
+`api-probe.py` also measures Objective-C headers (give `objective-c`
+as the language). For each class, it records the superclass, the
+protocols, and a hash of the instance variables (name, type and
+access). It also records a hash of the type of each method and
+property, and the protocols with their methods. For each macro, it
+records the names and the numbers in the body. Thus `compare` can show
+which part of a macro is different when the hash is different. When
+the header does not compile, `facts` records the place of each error.
+
+### Known differences
+
+All measured values agree with the 10.7 SDK, with these exceptions:
+
+- `SKRequest`: the instance variables are not known. The hash does
+  not agree.
+- `kCMIOInvalidSequenceNumber` and `CMIOGetNextSequenceNumber`: the
+  body of the macro has a different spelling. The names and the values
+  are the same.
+- `NSDictionary`: our Foundation headers do not have the
+  `NSFastEnumeration` protocol (10.5 and later).
+- The `gssapi.h` of the SDK includes `GSS/gssapi_spi.h`. The SDK does
+  not have this file. Our `gssapi.h` does not include it.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

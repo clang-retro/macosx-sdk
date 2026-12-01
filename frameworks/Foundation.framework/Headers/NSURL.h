@@ -5,13 +5,14 @@
  */
 #import <Foundation/NSObject.h>
 #import <Foundation/NSString.h>
+#import <Foundation/NSURLHandle.h>
 
 @class NSNumber, NSData, NSDictionary, NSURLHandle;
 
 FOUNDATION_EXPORT NSString * const NSURLFileScheme;
 
 /* A URL, which can be relative to a base URL. */
-@interface NSURL : NSObject <NSCoding, NSCopying> {
+@interface NSURL : NSObject <NSCoding, NSCopying, NSURLHandleClient> {
 @private
 	NSString *_retro_urlString;
 	NSURL *_retro_baseURL;
