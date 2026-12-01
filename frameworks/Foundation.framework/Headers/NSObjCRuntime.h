@@ -30,6 +30,14 @@
 #define NS_FORMAT_FUNCTION(F, A)
 #endif
 
+/* The availability macros of Mac OS X 10.7 and later: NS_AVAILABLE(10_7, NA)
+ * marks a function that came with Mac OS X 10.7 and that iOS does not have. */
+#include <Availability.h>
+#if defined(__MAC_10_7) && !defined(NS_AVAILABLE)
+#define NS_AVAILABLE(_mac, _ios) __OSX_AVAILABLE_STARTING(__MAC_##_mac, __IPHONE_##_ios)
+#define NS_CLASS_AVAILABLE(_mac, _ios) __attribute__((visibility("default"))) NS_AVAILABLE(_mac, _ios)
+#endif
+
 /* NSInteger and NSUInteger came with 10.5. On 32-bit Mac OS X they are
  * the int and unsigned int of the older interfaces. */
 typedef int NSInteger;
