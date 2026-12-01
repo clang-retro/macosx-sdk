@@ -24,7 +24,8 @@ Then the script hides the 32-bit-only APIs on x86_64. An API is
 32-bit only when the i386 export file of the release has its symbol,
 but the x86_64 export file does not have it (the export files are
 measured on the Mac OS X media, see docs/exports.md). The script puts
-its one-line declaration in "#if !__LP64__". The routine descriptor
+its one-line declaration (with or without "extern") in
+"#if !__LP64__". The routine descriptor
 functions (NewXxxUPP, DisposeXxxUPP and InvokeXxxUPP) are not in the
 x86_64 libraries, because a UPP is the procedure pointer itself. On
 x86_64 they become inline functions.
@@ -95,14 +96,24 @@ def param_name(param):
     return name
 
 
+# A one-line function prototype without "extern" at the start of a line.
+PROTOTYPE = re.compile(r"(?!(?:typedef|static|return|struct|union|enum|if|while|for)\b)"
+                       r"[A-Za-z_][\w ]*[\w*]\s*\**\s*\w+\s*\([^;{}]*\)[^;{}]*;\s*$")
+
+
 def declared_name(line):
     """Return the name that the one-line extern declaration LINE declares.
+
+    A one-line function prototype without "extern" (as in vDSP.h) is a
+    declaration too.
 
     The function returns (name, open) where OPEN is the index of the
     "(" of a function declaration, or -1 for a data declaration. It
     returns (None, -1) when LINE is not a one-line extern declaration.
     """
-    if not line.startswith("extern ") or line.startswith('extern "C"'):
+    if line.startswith('extern "C"'):
+        return None, -1
+    if not line.startswith("extern ") and not PROTOTYPE.match(line):
         return None, -1
     if not line.rstrip().endswith(";"):
         return None, -1
