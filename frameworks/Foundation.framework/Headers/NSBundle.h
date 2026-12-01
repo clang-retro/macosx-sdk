@@ -78,6 +78,9 @@
 - (NSURL *)sharedFrameworksURL;
 - (NSURL *)sharedSupportURL;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (NSURL *)appStoreReceiptURL;
+#endif
 @end
 
 #define NSLocalizedString(key, comment) \

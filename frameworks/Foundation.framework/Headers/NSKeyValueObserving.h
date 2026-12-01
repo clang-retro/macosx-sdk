@@ -6,6 +6,9 @@
  */
 #import <Foundation/NSArray.h>
 #import <Foundation/NSSet.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#import <Foundation/NSOrderedSet.h>
+#endif
 
 @class NSIndexSet, NSString, NSDictionary;
 
@@ -51,19 +54,39 @@ FOUNDATION_EXPORT NSString * const NSKeyValueChangeNotificationIsPriorKey AVAILA
 @interface NSObject (NSKeyValueObserverRegistration)
 - (void)addObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath options:(NSKeyValueObservingOptions)options context:(void *)context;
 - (void)removeObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)removeObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath context:(void *)context;
+#endif
 @end
 
 @interface NSArray (NSKeyValueObserverRegistration)
 - (void)addObserver:(NSObject *)observer toObjectsAtIndexes:(NSIndexSet *)indexes forKeyPath:(NSString *)keyPath options:(NSKeyValueObservingOptions)options context:(void *)context;
 - (void)removeObserver:(NSObject *)observer fromObjectsAtIndexes:(NSIndexSet *)indexes forKeyPath:(NSString *)keyPath;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)removeObserver:(NSObject *)observer fromObjectsAtIndexes:(NSIndexSet *)indexes forKeyPath:(NSString *)keyPath context:(void *)context;
+#endif
 - (void)addObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath options:(NSKeyValueObservingOptions)options context:(void *)context;
 - (void)removeObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)removeObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath context:(void *)context;
+#endif
 @end
 
 @interface NSSet (NSKeyValueObserverRegistration)
 - (void)addObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath options:(NSKeyValueObservingOptions)options context:(void *)context;
 - (void)removeObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)removeObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath context:(void *)context;
+#endif
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@interface NSOrderedSet (NSKeyValueObserverRegistration)
+- (void)addObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath options:(NSKeyValueObservingOptions)options context:(void *)context;
+- (void)removeObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath context:(void *)context;
+- (void)removeObserver:(NSObject *)observer forKeyPath:(NSString *)keyPath;
+@end
+#endif
 
 /* The methods that tell the observers about a change. */
 @interface NSObject (NSKeyValueObserverNotification)

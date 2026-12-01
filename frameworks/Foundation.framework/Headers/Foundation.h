@@ -124,6 +124,15 @@
 #import <Foundation/NSCache.h>
 #import <Foundation/NSOrthography.h>
 #import <Foundation/NSTextCheckingResult.h>
+#import <Foundation/NSRegularExpression.h>
+#import <Foundation/NSJSONSerialization.h>
+#import <Foundation/NSOrderedSet.h>
+#import <Foundation/NSFileCoordinator.h>
+#import <Foundation/NSFilePresenter.h>
+#import <Foundation/NSFileVersion.h>
+#import <Foundation/NSFileWrapper.h>
+#import <Foundation/NSLinguisticTagger.h>
+#import <Foundation/NSUbiquitousKeyValueStore.h>
 #import <Foundation/NSGarbageCollector.h>
 #import <Foundation/NSClassDescription.h>
 #import <Foundation/NSSpellServer.h>

@@ -19,6 +19,11 @@ enum {
 	NSXMLDocumentTidyHTML = 1 << 9,
 	NSXMLDocumentTidyXML = 1 << 10,
 	NSXMLDocumentValidate = 1 << 13,
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+	NSXMLNodeLoadExternalEntitiesAlways = 1 << 14,
+	NSXMLNodeLoadExternalEntitiesSameOriginOnly = 1 << 15,
+	NSXMLNodeLoadExternalEntitiesNever = 1 << 19,
+#endif
 	NSXMLDocumentXInclude = 1 << 16,
 	NSXMLNodePrettyPrint = 1 << 17,
 	NSXMLDocumentIncludeContentTypeDeclaration = 1 << 18,

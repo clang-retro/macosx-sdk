@@ -76,6 +76,10 @@
 + (BOOL)resolveInstanceMethod:(SEL)sel;
 - (void)finalize;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (BOOL)allowsWeakReference UNAVAILABLE_ATTRIBUTE;
+- (BOOL)retainWeakReference UNAVAILABLE_ATTRIBUTE;
+#endif
 @end
 
 /* The methods that the archivers call. */
@@ -129,5 +133,29 @@ FOUNDATION_EXPORT unsigned NSExtraRefCount(id object);
 static __inline__ __attribute__((always_inline)) id NSMakeCollectable(CFTypeRef cf)
 {
 	return cf ? (id)CFMakeCollectable(cf) : nil;
+}
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#include <CoreFoundation/CFBase.h>
+
+/* Move an Objective-C object to Core Foundation: the result is a
+ * CFTypeRef that the caller must release with CFRelease. */
+NS_INLINE CFTypeRef CFBridgingRetain(id X) {
+#if __has_feature(objc_arc)
+	return (__bridge_retained CFTypeRef)X;
+#else
+	return X ? CFRetain((CFTypeRef)X) : NULL;
+#endif
+}
+
+/* Move a Core Foundation object that the caller owns to Objective-C:
+ * the result is an autoreleased object. */
+NS_INLINE id CFBridgingRelease(CFTypeRef X) {
+#if __has_feature(objc_arc)
+	return (__bridge_transfer id)X;
+#else
+	return [(id)CFMakeCollectable(X) autorelease];
+#endif
 }
 #endif

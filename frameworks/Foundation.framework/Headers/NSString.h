@@ -10,6 +10,11 @@
 
 /* One UTF-16 code unit. */
 typedef unsigned short unichar;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The maximum length of a string. */
+#include <limits.h>
+#define NSMaximumStringLength (INT_MAX-1)
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 #ifndef _OBJC_UNICHAR_H_
 #define _OBJC_UNICHAR_H_
@@ -29,6 +34,10 @@ enum {
 	NSDiacriticInsensitiveSearch = 128,
 	NSWidthInsensitiveSearch = 256,
 	NSForcedOrderingSearch = 512
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+	,
+	NSRegularExpressionSearch = 1024
 #endif
 };
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050

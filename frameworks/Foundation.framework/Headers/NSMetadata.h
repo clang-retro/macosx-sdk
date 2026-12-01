@@ -68,6 +68,30 @@ FOUNDATION_EXPORT NSString * const NSMetadataQueryResultContentRelevanceAttribut
 FOUNDATION_EXPORT NSString * const NSMetadataQueryUserHomeScope;
 FOUNDATION_EXPORT NSString * const NSMetadataQueryLocalComputerScope;
 FOUNDATION_EXPORT NSString * const NSMetadataQueryNetworkScope AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The scopes of the items in iCloud storage. */
+FOUNDATION_EXPORT NSString * const NSMetadataQueryUbiquitousDocumentsScope;
+FOUNDATION_EXPORT NSString * const NSMetadataQueryUbiquitousDataScope;
+
+/* The attributes of a metadata item. */
+FOUNDATION_EXPORT NSString * const NSMetadataItemFSNameKey;
+FOUNDATION_EXPORT NSString * const NSMetadataItemDisplayNameKey;
+FOUNDATION_EXPORT NSString * const NSMetadataItemURLKey;
+FOUNDATION_EXPORT NSString * const NSMetadataItemPathKey;
+FOUNDATION_EXPORT NSString * const NSMetadataItemFSSizeKey;
+FOUNDATION_EXPORT NSString * const NSMetadataItemFSCreationDateKey;
+FOUNDATION_EXPORT NSString * const NSMetadataItemFSContentChangeDateKey;
+
+/* The attributes of an item in iCloud storage. */
+FOUNDATION_EXPORT NSString * const NSMetadataItemIsUbiquitousKey;
+FOUNDATION_EXPORT NSString * const NSMetadataUbiquitousItemHasUnresolvedConflictsKey;
+FOUNDATION_EXPORT NSString * const NSMetadataUbiquitousItemIsDownloadedKey;
+FOUNDATION_EXPORT NSString * const NSMetadataUbiquitousItemIsDownloadingKey;
+FOUNDATION_EXPORT NSString * const NSMetadataUbiquitousItemIsUploadedKey;
+FOUNDATION_EXPORT NSString * const NSMetadataUbiquitousItemIsUploadingKey;
+FOUNDATION_EXPORT NSString * const NSMetadataUbiquitousItemPercentDownloadedKey;
+FOUNDATION_EXPORT NSString * const NSMetadataUbiquitousItemPercentUploadedKey;
+#endif
 
 /* One result of a query. */
 @interface NSMetadataItem : NSObject {

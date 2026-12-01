@@ -60,6 +60,55 @@
 #endif
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* A method that returns a pointer into the memory of its object. */
+#ifndef NS_RETURNS_INNER_POINTER
+#define NS_RETURNS_INNER_POINTER __attribute__((objc_returns_inner_pointer))
+#endif
+
+/* A function or method that returns an object that the caller does not own. */
+#ifndef NS_RETURNS_NOT_RETAINED
+#define NS_RETURNS_NOT_RETAINED __attribute__((ns_returns_not_retained))
+#endif
+
+/* A class or a method that automatic reference counting cannot use. */
+#ifndef NS_AUTOMATED_REFCOUNT_UNAVAILABLE
+#define NS_AUTOMATED_REFCOUNT_UNAVAILABLE
+#endif
+
+/* A class that a weak reference cannot refer to. */
+#ifndef NS_AUTOMATED_REFCOUNT_WEAK_UNAVAILABLE
+#define NS_AUTOMATED_REFCOUNT_WEAK_UNAVAILABLE __attribute__((objc_arc_weak_reference_unavailable))
+#endif
+
+/* Properties that are nonatomic only on iOS. */
+#define NS_NONATOMIC_IOSONLY
+
+/* An interface that no release of Mac OS X deprecates. */
+#define AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_NA AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER
+#define AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_NA AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER
+#define AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_NA AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER
+#define AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_NA AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER
+#define AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_NA AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER
+#define AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_NA AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER
+#define AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_NA AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER
+#define AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_NA AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER
+#define AVAILABLE_MAC_OS_X_VERSION_NA_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_NA UNAVAILABLE_ATTRIBUTE
+
+/* Availability of an interface on Mac OS X and on iOS. Mac OS X ignores
+ * the iOS versions; NA is "not available". */
+#define NS_AVAILABLE_MAC(_mac) AVAILABLE_MAC_OS_X_VERSION_##_mac##_AND_LATER
+#define NS_AVAILABLE_IOS(_ios) UNAVAILABLE_ATTRIBUTE
+#define NS_DEPRECATED(_macIntro,_macDep,_iosIntro,_iosDep) AVAILABLE_MAC_OS_X_VERSION_##_macIntro##_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_##_macDep
+#define NS_DEPRECATED_MAC(_macIntro,_macDep) AVAILABLE_MAC_OS_X_VERSION_##_macIntro##_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_##_macDep
+#define NS_DEPRECATED_IOS(_iosIntro,_iosDep) UNAVAILABLE_ATTRIBUTE
+#define NS_AVAILABLE_IPHONE(_ios) NS_AVAILABLE_IOS(_ios)
+#define NS_DEPRECATED_IPHONE(_iosIntro,_iosDep) NS_DEPRECATED_IOS(_iosIntro, _iosDep)
+
+/* An interface that the compiler does not let a program use. */
+#define NS_UNAVAILABLE UNAVAILABLE_ATTRIBUTE
+#endif
+
 /* The availability macros of Mac OS X 10.7 and later: NS_AVAILABLE(10_7, NA)
  * marks a function that came with Mac OS X 10.7 and that iOS does not have.
  * Availability.h came with 10.5, thus only a 10.7 sysroot includes it. */
@@ -161,6 +210,16 @@ FOUNDATION_EXPORT double NSFoundationVersionNumber;
 #define NSFoundationVersionNumber10_5_4 677.19
 #define NSFoundationVersionNumber10_5_5 677.21
 #define NSFoundationVersionNumber10_5_6 677.22
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#define NSFoundationVersionNumber10_5_7 677.24
+#define NSFoundationVersionNumber10_5_8 677.26
+#define NSFoundationVersionNumber10_6 751.00
+#define NSFoundationVersionNumber10_6_1 751.00
+#define NSFoundationVersionNumber10_6_2 751.14
+#define NSFoundationVersionNumber10_6_3 751.21
+#define NSFoundationVersionNumber10_6_4 751.29
+#define NSFoundationVersionNumber10_6_5 751.42
 #endif
 
 FOUNDATION_EXPORT NSString *NSStringFromSelector(SEL aSelector);

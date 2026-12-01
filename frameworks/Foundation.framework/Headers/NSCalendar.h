@@ -84,11 +84,36 @@ enum {
 - (NSInteger)quarter;
 - (void)setQuarter:(NSInteger)quarter;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (NSInteger)weekOfMonth;
+- (NSInteger)weekOfYear;
+- (NSInteger)yearForWeekOfYear;
+- (NSCalendar *)calendar;
+- (NSTimeZone *)timeZone;
+- (void)setWeekOfMonth:(NSInteger)w;
+- (void)setWeekOfYear:(NSInteger)w;
+- (void)setYearForWeekOfYear:(NSInteger)yyyy;
+- (void)setCalendar:(NSCalendar *)cal;
+- (void)setTimeZone:(NSTimeZone *)tz;
+- (NSDate *)date;
+#endif
 @end
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 /* The quarter unit of a calendar. */
 enum {
 	NSQuarterCalendarUnit = (1UL << 11)
+};
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The week units of a calendar, and the units for the calendar and the
+ * time zone of a date components object. */
+enum {
+	NSWeekOfMonthCalendarUnit = (1UL << 12),
+	NSWeekOfYearCalendarUnit = (1UL << 13),
+	NSYearForWeekOfYearCalendarUnit = (1UL << 14),
+	NSCalendarCalendarUnit = (1UL << 20),
+	NSTimeZoneCalendarUnit = (1UL << 21)
 };
 #endif

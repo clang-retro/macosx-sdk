@@ -23,7 +23,11 @@
 - (void)addAttribute:(NSXMLNode *)attribute;
 - (void)removeAttributeForName:(NSString *)name;
 - (void)setAttributes:(NSArray *)attributes;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)setAttributesWithDictionary:(NSDictionary *)attributes;
+#else
 - (void)setAttributesAsDictionary:(NSDictionary *)attributes;
+#endif
 - (NSArray *)attributes;
 - (NSXMLNode *)attributeForName:(NSString *)name;
 - (NSXMLNode *)attributeForLocalName:(NSString *)localName URI:(NSString *)URI;
@@ -42,5 +46,12 @@
 - (void)replaceChildAtIndex:(NSUInteger)index withNode:(NSXMLNode *)node;
 - (void)normalizeAdjacentTextNodesPreservingCDATA:(BOOL)preserve;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The old name of setAttributesWithDictionary:. */
+@interface NSXMLElement (NSDeprecated)
+- (void)setAttributesAsDictionary:(NSDictionary *)attributes;
+@end
+#endif
 
 #endif

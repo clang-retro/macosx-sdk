@@ -65,6 +65,9 @@ FOUNDATION_EXPORT NSString * const NSConnectionRequestsSent;
 - (NSArray *)remoteObjects;
 - (NSArray *)localObjects;
 - (NSDictionary *)statistics;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)dispatchWithComponents:(NSArray *)components;
+#endif
 @end
 
 /* The methods that the delegate of a connection can have. */

@@ -48,6 +48,11 @@ enum {
 - (NSString *)redoMenuItemTitle;
 - (NSString *)undoMenuTitleForUndoActionName:(NSString *)actionName;
 - (NSString *)redoMenuTitleForUndoActionName:(NSString *)actionName;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)setActionIsDiscardable:(BOOL)discardable;
+- (BOOL)undoActionIsDiscardable;
+- (BOOL)redoActionIsDiscardable;
+#endif
 @end
 
 FOUNDATION_EXPORT NSString * const NSUndoManagerCheckpointNotification;
@@ -57,3 +62,10 @@ FOUNDATION_EXPORT NSString * const NSUndoManagerDidUndoChangeNotification;
 FOUNDATION_EXPORT NSString * const NSUndoManagerDidRedoChangeNotification;
 FOUNDATION_EXPORT NSString * const NSUndoManagerDidOpenUndoGroupNotification;
 FOUNDATION_EXPORT NSString * const NSUndoManagerWillCloseUndoGroupNotification;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+FOUNDATION_EXPORT NSString * const NSUndoManagerDidCloseUndoGroupNotification;
+
+/* The key of the user info of NSUndoManagerDidCloseUndoGroupNotification:
+ * an NSNumber that tells if the group is discardable. */
+FOUNDATION_EXPORT NSString * const NSUndoManagerGroupIsDiscardableKey;
+#endif

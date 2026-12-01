@@ -6,6 +6,11 @@
 #import <Foundation/NSObject.h>
 #import <AppKit/AppKitDefines.h>
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* From 10.7 the class is in Foundation and the icon is in a category. */
+#import <AppKit/NSFileWrapperExtensions.h>
+#else
+
 @class NSData, NSDictionary, NSImage, NSString;
 
 /* The contents and the attributes of a file system node. */
@@ -43,3 +48,4 @@
 - (NSData *)regularFileContents;
 - (NSString *)symbolicLinkDestination;
 @end
+#endif

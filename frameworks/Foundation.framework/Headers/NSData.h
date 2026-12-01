@@ -23,8 +23,15 @@ enum {
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 /* Options for the methods that read a data object. */
 enum {
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+	NSDataReadingMappedIfSafe = 1UL << 0,
+	NSDataReadingUncached = 1UL << 1,
+	NSDataReadingMappedAlways = 1UL << 3,
+	NSDataReadingMapped = NSDataReadingMappedIfSafe
+#else
 	NSDataReadingMapped = 1UL << 0,
 	NSDataReadingUncached = 1UL << 1
+#endif
 };
 typedef NSUInteger NSDataReadingOptions;
 

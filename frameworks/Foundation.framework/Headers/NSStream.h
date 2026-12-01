@@ -112,3 +112,11 @@ FOUNDATION_EXPORT NSString * const NSStreamDataWrittenToMemoryStreamKey;
 FOUNDATION_EXPORT NSString * const NSStreamFileCurrentOffsetKey;
 FOUNDATION_EXPORT NSString * const NSStreamSocketSSLErrorDomain;
 FOUNDATION_EXPORT NSString * const NSStreamSOCKSErrorDomain;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The property key and the values of the network service type of a stream. */
+FOUNDATION_EXPORT NSString * const NSStreamNetworkServiceType;
+FOUNDATION_EXPORT NSString * const NSStreamNetworkServiceTypeVoIP;
+FOUNDATION_EXPORT NSString * const NSStreamNetworkServiceTypeVideo;
+FOUNDATION_EXPORT NSString * const NSStreamNetworkServiceTypeBackground;
+FOUNDATION_EXPORT NSString * const NSStreamNetworkServiceTypeVoice;
+#endif

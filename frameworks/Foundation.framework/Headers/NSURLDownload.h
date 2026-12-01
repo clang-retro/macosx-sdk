@@ -28,7 +28,12 @@
 @end
 
 /* The methods that the delegate of a download can implement. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@protocol NSURLDownloadDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSURLDownloadDelegate)
+#endif
 - (void)downloadDidBegin:(NSURLDownload *)download;
 - (NSURLRequest *)download:(NSURLDownload *)download willSendRequest:(NSURLRequest *)request redirectResponse:(NSURLResponse *)redirectResponse;
 - (void)download:(NSURLDownload *)download didReceiveAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge;

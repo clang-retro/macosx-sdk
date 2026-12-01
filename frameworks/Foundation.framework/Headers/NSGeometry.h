@@ -59,6 +59,43 @@ typedef enum {
 } NSRectEdge;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Options for NSIntegralRectWithOptions: for each edge or dimension,
+ * move it in, move it out, or move it to the nearest integral value.
+ * Give one option for each axis, for example a minimum edge and the
+ * width. NSAlignRectFlipped tells that the rectangle is in a flipped
+ * coordinate system. */
+enum {
+	NSAlignMinXInward = 1ULL << 0,
+	NSAlignMinYInward = 1ULL << 1,
+	NSAlignMaxXInward = 1ULL << 2,
+	NSAlignMaxYInward = 1ULL << 3,
+	NSAlignWidthInward = 1ULL << 4,
+	NSAlignHeightInward = 1ULL << 5,
+
+	NSAlignMinXOutward = 1ULL << 8,
+	NSAlignMinYOutward = 1ULL << 9,
+	NSAlignMaxXOutward = 1ULL << 10,
+	NSAlignMaxYOutward = 1ULL << 11,
+	NSAlignWidthOutward = 1ULL << 12,
+	NSAlignHeightOutward = 1ULL << 13,
+
+	NSAlignMinXNearest = 1ULL << 16,
+	NSAlignMinYNearest = 1ULL << 17,
+	NSAlignMaxXNearest = 1ULL << 18,
+	NSAlignMaxYNearest = 1ULL << 19,
+	NSAlignWidthNearest = 1ULL << 20,
+	NSAlignHeightNearest = 1ULL << 21,
+
+	NSAlignRectFlipped = 1ULL << 63,
+
+	NSAlignAllEdgesInward = NSAlignMinXInward | NSAlignMaxXInward | NSAlignMinYInward | NSAlignMaxYInward,
+	NSAlignAllEdgesOutward = NSAlignMinXOutward | NSAlignMaxXOutward | NSAlignMinYOutward | NSAlignMaxYOutward,
+	NSAlignAllEdgesNearest = NSAlignMinXNearest | NSAlignMaxXNearest | NSAlignMinYNearest | NSAlignMaxYNearest
+};
+typedef unsigned long long NSAlignmentOptions;
+#endif
+
 FOUNDATION_EXPORT const NSPoint NSZeroPoint;
 FOUNDATION_EXPORT const NSSize NSZeroSize;
 FOUNDATION_EXPORT const NSRect NSZeroRect;
@@ -146,6 +183,9 @@ FOUNDATION_EXPORT BOOL NSEqualRects(NSRect aRect, NSRect bRect);
 FOUNDATION_EXPORT BOOL NSIsEmptyRect(NSRect aRect);
 FOUNDATION_EXPORT NSRect NSInsetRect(NSRect aRect, float dX, float dY);
 FOUNDATION_EXPORT NSRect NSIntegralRect(NSRect aRect);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+FOUNDATION_EXPORT NSRect NSIntegralRectWithOptions(NSRect aRect, NSAlignmentOptions opts);
+#endif
 FOUNDATION_EXPORT NSRect NSUnionRect(NSRect aRect, NSRect bRect);
 FOUNDATION_EXPORT NSRect NSIntersectionRect(NSRect aRect, NSRect bRect);
 FOUNDATION_EXPORT NSRect NSOffsetRect(NSRect aRect, float dX, float dY);
