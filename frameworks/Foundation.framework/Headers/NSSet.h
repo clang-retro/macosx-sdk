@@ -34,11 +34,19 @@
 + (id)set;
 + (id)setWithArray:(NSArray *)array;
 + (id)setWithObject:(id)object;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
++ (id)setWithObjects:(const id *)objects count:(unsigned)cnt;
+#else
 + (id)setWithObjects:(id *)objects count:(unsigned)cnt;
+#endif
 + (id)setWithObjects:(id)firstObj, ... NS_REQUIRES_NIL_TERMINATION;
 + (id)setWithSet:(NSSet *)set;
 - (id)initWithArray:(NSArray *)array;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (id)initWithObjects:(const id *)objects count:(unsigned)cnt;
+#else
 - (id)initWithObjects:(id *)objects count:(unsigned)cnt;
+#endif
 - (id)initWithObjects:(id)firstObj, ... NS_REQUIRES_NIL_TERMINATION;
 - (id)initWithSet:(NSSet *)set;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050

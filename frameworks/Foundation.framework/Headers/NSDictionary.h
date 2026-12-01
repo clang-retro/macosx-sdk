@@ -34,13 +34,21 @@
 + (id)dictionary;
 + (id)dictionaryWithContentsOfFile:(NSString *)path;
 + (id)dictionaryWithObjects:(NSArray *)objects forKeys:(NSArray *)keys;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
++ (id)dictionaryWithObjects:(const id *)objects forKeys:(const id *)keys count:(unsigned)count;
+#else
 + (id)dictionaryWithObjects:(id *)objects forKeys:(id *)keys count:(unsigned)count;
+#endif
 + (id)dictionaryWithObjectsAndKeys:(id)firstObject, ... NS_REQUIRES_NIL_TERMINATION;
 + (id)dictionaryWithDictionary:(NSDictionary *)dict;
 + (id)dictionaryWithObject:(id)object forKey:(id)key;
 - (id)initWithContentsOfFile:(NSString *)path;
 - (id)initWithObjects:(NSArray *)objects forKeys:(NSArray *)keys;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (id)initWithObjects:(const id *)objects forKeys:(const id *)keys count:(unsigned)count;
+#else
 - (id)initWithObjects:(id *)objects forKeys:(id *)keys count:(unsigned)count;
+#endif
 - (id)initWithObjectsAndKeys:(id)firstObject, ... NS_REQUIRES_NIL_TERMINATION;
 - (id)initWithDictionary:(NSDictionary *)otherDictionary;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050

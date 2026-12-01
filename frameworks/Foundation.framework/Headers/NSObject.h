@@ -130,7 +130,11 @@ FOUNDATION_EXPORT unsigned NSExtraRefCount(id object);
 /* NSMakeCollectable: give a Core Foundation object to the garbage
    collector and return it as an Objective-C object (10.5 and later).
    It returns nil for NULL. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+NS_INLINE NS_RETURNS_RETAINED id NSMakeCollectable(CFTypeRef __attribute__((cf_consumed)) cf)
+#else
 static __inline__ __attribute__((always_inline)) id NSMakeCollectable(CFTypeRef cf)
+#endif
 {
 	return cf ? (id)CFMakeCollectable(cf) : nil;
 }

@@ -10,6 +10,9 @@
 
 FOUNDATION_EXPORT NSString * const NSInvalidArchiveOperationException;
 FOUNDATION_EXPORT NSString * const NSInvalidUnarchiveOperationException;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSKeyedArchiverDelegate, NSKeyedUnarchiverDelegate;
+#endif
 
 /* Writes a graph of objects to an archive with keys. */
 @interface NSKeyedArchiver : NSCoder {
@@ -19,8 +22,13 @@ FOUNDATION_EXPORT NSString * const NSInvalidUnarchiveOperationException;
 + (NSData *)archivedDataWithRootObject:(id)rootObject;
 + (BOOL)archiveRootObject:(id)rootObject toFile:(NSString *)path;
 - (id)initForWritingWithMutableData:(NSMutableData *)data;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (void)setDelegate:(id <NSKeyedArchiverDelegate>)delegate;
+- (id <NSKeyedArchiverDelegate>)delegate;
+#else
 - (void)setDelegate:(id)delegate;
 - (id)delegate;
+#endif
 - (void)setOutputFormat:(NSPropertyListFormat)format;
 - (NSPropertyListFormat)outputFormat;
 - (void)finishEncoding;
@@ -47,8 +55,13 @@ FOUNDATION_EXPORT NSString * const NSInvalidUnarchiveOperationException;
 + (id)unarchiveObjectWithData:(NSData *)data;
 + (id)unarchiveObjectWithFile:(NSString *)path;
 - (id)initForReadingWithData:(NSData *)data;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (void)setDelegate:(id <NSKeyedUnarchiverDelegate>)delegate;
+- (id <NSKeyedUnarchiverDelegate>)delegate;
+#else
 - (void)setDelegate:(id)delegate;
 - (id)delegate;
+#endif
 - (void)finishDecoding;
 + (void)setClass:(Class)cls forClassName:(NSString *)codedName;
 - (void)setClass:(Class)cls forClassName:(NSString *)codedName;

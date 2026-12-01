@@ -8,6 +8,9 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030
 
 @class NSData, NSDictionary, NSError, NSInputStream, NSString, NSURL;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSXMLParserDelegate;
+#endif
 
 /* A parser that tells its delegate about each part of an XML document. */
 @interface NSXMLParser : NSObject {
@@ -23,8 +26,13 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 - (id)initWithStream:(NSInputStream *)stream;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (id <NSXMLParserDelegate>)delegate;
+- (void)setDelegate:(id <NSXMLParserDelegate>)delegate;
+#else
 - (id)delegate;
 - (void)setDelegate:(id)delegate;
+#endif
 - (void)setShouldProcessNamespaces:(BOOL)shouldProcessNamespaces;
 - (void)setShouldReportNamespacePrefixes:(BOOL)shouldReportNamespacePrefixes;
 - (void)setShouldResolveExternalEntities:(BOOL)shouldResolveExternalEntities;

@@ -8,6 +8,15 @@
 
 @class NSString, NSArray, NSDictionary, NSData, NSLocale;
 
+/* The styles of the localized names of a time zone. 10.5 and later. */
+enum {
+	NSTimeZoneNameStyleStandard,
+	NSTimeZoneNameStyleShortStandard,
+	NSTimeZoneNameStyleDaylightSaving,
+	NSTimeZoneNameStyleShortDaylightSaving
+};
+typedef NSInteger NSTimeZoneNameStyle;
+
 /* A time zone: the offset from GMT and the names of a region. */
 @interface NSTimeZone : NSObject <NSCopying, NSCoding>
 - (NSString *)name;
@@ -34,17 +43,8 @@
 - (NSDate *)nextDaylightSavingTimeTransition AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (NSString *)description;
 - (BOOL)isEqualToTimeZone:(NSTimeZone *)aTimeZone;
-- (NSString *)localizedName:(NSInteger)style locale:(NSLocale *)locale AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (NSString *)localizedName:(NSTimeZoneNameStyle)style locale:(NSLocale *)locale AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 @end
-
-/* The styles of the localized names of a time zone. 10.5 and later. */
-enum {
-	NSTimeZoneNameStyleStandard,
-	NSTimeZoneNameStyleShortStandard,
-	NSTimeZoneNameStyleDaylightSaving,
-	NSTimeZoneNameStyleShortDaylightSaving
-};
-typedef NSInteger NSTimeZoneNameStyle;
 
 @interface NSTimeZone (NSTimeZoneCreation)
 + (id)timeZoneWithName:(NSString *)tzName;

@@ -25,7 +25,7 @@ enum {
 
 /* A notification center that sends notifications to other processes. */
 @interface NSDistributedNotificationCenter : NSNotificationCenter
-+ (id)notificationCenterForType:(NSString *)notificationCenterType;
++ (NSDistributedNotificationCenter *)notificationCenterForType:(NSString *)notificationCenterType;
 + (id)defaultCenter;
 - (void)addObserver:(id)observer selector:(SEL)selector name:(NSString *)name object:(NSString *)object suspensionBehavior:(NSNotificationSuspensionBehavior)suspensionBehavior;
 - (void)postNotificationName:(NSString *)name object:(NSString *)object userInfo:(NSDictionary *)userInfo deliverImmediately:(BOOL)deliverImmediately;

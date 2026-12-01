@@ -13,7 +13,7 @@ typedef const struct __NSAppleEventManagerSuspension *NSAppleEventManagerSuspens
 
 FOUNDATION_EXPORT const double NSAppleEventTimeOutDefault;
 FOUNDATION_EXPORT const double NSAppleEventTimeOutNone;
-FOUNDATION_EXPORT NSString * const NSAppleEventManagerWillProcessFirstEventNotification;
+FOUNDATION_EXPORT NSString *NSAppleEventManagerWillProcessFirstEventNotification;
 
 /* The object that sends Apple events to their handler methods. */
 @interface NSAppleEventManager : NSObject {
@@ -24,7 +24,12 @@ FOUNDATION_EXPORT NSString * const NSAppleEventManagerWillProcessFirstEventNotif
 + (NSAppleEventManager *)sharedAppleEventManager;
 - (void)setEventHandler:(id)handler andSelector:(SEL)handleEventSelector forEventClass:(AEEventClass)eventClass andEventID:(AEEventID)eventID;
 - (void)removeEventHandlerForEventClass:(AEEventClass)eventClass andEventID:(AEEventID)eventID;
-- (OSErr)dispatchRawAppleEvent:(const AppleEvent *)theAppleEvent withRawReply:(AppleEvent *)theReply handlerRefCon:(long)handlerRefCon;
+- (OSErr)dispatchRawAppleEvent:(const AppleEvent *)theAppleEvent withRawReply:(AppleEvent *)theReply handlerRefCon:
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+	(SRefCon)handlerRefCon;
+#else
+	(long)handlerRefCon;
+#endif
 - (NSAppleEventDescriptor *)currentAppleEvent;
 - (NSAppleEventDescriptor *)currentReplyAppleEvent;
 - (NSAppleEventManagerSuspensionID)suspendCurrentAppleEvent AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;

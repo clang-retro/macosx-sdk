@@ -44,7 +44,7 @@
 - (NSString *)stringValue;
 - (NSComparisonResult)compare:(NSNumber *)otherNumber;
 - (BOOL)isEqualToNumber:(NSNumber *)number;
-- (NSString *)descriptionWithLocale:(NSDictionary *)locale;
+- (NSString *)descriptionWithLocale:(id)locale;
 @end
 
 @interface NSNumber (NSNumberCreation)

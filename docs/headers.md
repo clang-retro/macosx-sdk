@@ -1642,6 +1642,47 @@ not declare them.
 A measurement of the 10.7 sysroot (i386 and x86_64) finds all names,
 types and values of the 10.7 SDK.
 
+## Foundation type names and macros of 10.5 to 10.7
+
+The Foundation headers of this SDK use the type names of Mac OS X 10.4
+(`int`, `unsigned`, `float` and `typedef enum`). For 10.5 and later,
+`build-sysroot.sh` runs `tools/foundation-types.py` on the sysroot. The
+script gives the Foundation headers the type names of Apple's 10.5
+headers:
+
+- `int`, `unsigned` and `float` become `NSInteger`, `NSUInteger` and
+  `CGFloat` (with the exceptions of `tools/macos11/frameworks.py`).
+- Each `typedef enum { ... } Name;` becomes `enum { ... };` and
+  `typedef NSUInteger Name;` (`NSInteger` when a value is negative).
+  `NSRectEdge` stays an enumeration type.
+
+On ppc and i386 the new names are the old types, thus the change does
+not change the 32-bit ABI. The script runs before `lp64-headers.py`.
+
+The headers also match these details of Apple's headers:
+
+- The assertion macros. From 10.6, `NSAssert` and `NSCAssert` take a
+  variable number of arguments, and `NSAssert1` to `NSAssert5` use them.
+- `FOUNDATION_EXPORT` is `FOUNDATION_EXTERN` from 10.6.
+  `NS_FORMAT_FUNCTION` and `NS_REQUIRES_NIL_TERMINATION` have the 10.6
+  attributes. `NS_AVAILABLE` and `NS_CLASS_AVAILABLE` have the 10.7
+  definitions.
+- The delegate methods of 10.6 and later take `id <XxxDelegate>`
+  (for example `-[NSStream setDelegate:]`). The option arguments have
+  their option types (`NSStringCompareOptions`, `NSDataReadingOptions`,
+  `NSComparisonPredicateOptions`).
+
+A measurement of the 10.5, 10.6 and 10.7 sysroots finds the same types
+and macro bodies as the SDKs, with two known differences:
+
+- The instance variables of the classes. Our instance variables have
+  other names (`_retro_...`), and the measurement does not record the
+  names of Apple's instance variables.
+- On i386, the reference measurement of the SDKs has the LP64 bodies of
+  `NSIntegerMax`, `NSIntegerMin`, `NSUIntegerMax` and the `NS_DURING`
+  macros. The i386 headers keep the 32-bit bodies, which the 32-bit
+  runtime needs.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

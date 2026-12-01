@@ -7,6 +7,9 @@
 #import <Foundation/NSRange.h>
 
 @class NSArray, NSString;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSSpellServerDelegate;
+#endif
 
 /* A spelling server: it registers languages and sends the requests of
    the clients to its delegate. */
@@ -26,8 +29,13 @@
 	id _retro_checker;
 	void *_retro_reserved;
 }
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (void)setDelegate:(id <NSSpellServerDelegate>)anObject;
+- (id <NSSpellServerDelegate>)delegate;
+#else
 - (void)setDelegate:(id)anObject;
 - (id)delegate;
+#endif
 - (BOOL)registerLanguage:(NSString *)language byVendor:(NSString *)vendor;
 - (BOOL)isWordInUserDictionaries:(NSString *)word caseSensitive:(BOOL)flag;
 - (void)run;
