@@ -7,6 +7,9 @@
 #import <Foundation/NSObject.h>
 
 @class NSString;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSURLCredentialInternal;
+#endif
 
 /* How long a credential is kept. */
 typedef enum {

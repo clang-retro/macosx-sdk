@@ -7,6 +7,9 @@
 #import <Foundation/NSObject.h>
 
 @class NSData, NSError, NSString, NSURLAuthenticationChallenge, NSURLRequest, NSURLResponse;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSURLDownloadInternal;
+#endif
 
 /* Loads a request into a file and decodes the file if it can. */
 @interface NSURLDownload : NSObject {

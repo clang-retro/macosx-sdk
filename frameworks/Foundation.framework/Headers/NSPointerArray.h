@@ -5,13 +5,14 @@
  */
 #import <Foundation/NSObject.h>
 #import <Foundation/NSPointerFunctions.h>
+#import <Foundation/NSEnumerator.h>
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 
 @class NSArray;
 
 /* An ordered list of pointers, which can include NULL. */
-@interface NSPointerArray : NSObject <NSCopying, NSCoding>
+@interface NSPointerArray : NSObject <NSCopying, NSCoding, NSFastEnumeration>
 - (id)initWithOptions:(NSPointerFunctionsOptions)options;
 - (id)initWithPointerFunctions:(NSPointerFunctions *)functions;
 + (id)pointerArrayWithOptions:(NSPointerFunctionsOptions)options;
@@ -27,7 +28,7 @@
 - (void)setCount:(NSUInteger)count;
 @end
 
-@interface NSPointerArray (NSPointerArrayConveniences)
+@interface NSPointerArray (NSArrayConveniences)
 + (id)pointerArrayWithStrongObjects;
 + (id)pointerArrayWithWeakObjects;
 - (NSArray *)allObjects;

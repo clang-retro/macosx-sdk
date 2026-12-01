@@ -9,6 +9,9 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
 
 @class NSExpression;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSPredicateOperator;
+#endif
 
 /* The options of a string comparison. */
 enum {

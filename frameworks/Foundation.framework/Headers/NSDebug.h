@@ -22,6 +22,14 @@ FOUNDATION_EXPORT NSUInteger NSCountFrames(void);
 /* The statistics of allocations. */
 FOUNDATION_EXPORT BOOL NSKeepAllocationStatistics;
 
+/* The kinds of allocation events. From 10.5 they are macros. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#define NSObjectAutoreleasedEvent 3
+#define NSObjectExtraRefIncrementedEvent 4
+#define NSObjectExtraRefDecrementedEvent 5
+#define NSObjectInternalRefIncrementedEvent 6
+#define NSObjectInternalRefDecrementedEvent 7
+#else
 enum {
 	NSObjectAutoreleasedEvent = 3,
 	NSObjectExtraRefIncrementedEvent = 4,
@@ -29,8 +37,19 @@ enum {
 	NSObjectInternalRefIncrementedEvent = 6,
 	NSObjectInternalRefDecrementedEvent = 7
 };
+#endif
 
 FOUNDATION_EXPORT void NSRecordAllocationEvent(int eventType, id object);
+
+/* These functions are only in the Foundation of 10.5. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060
+/* Set a breakpoint on these functions to find the objects that are
+ * autoreleased with no pool, and the objects that are freed while they
+ * are in a pool. */
+FOUNDATION_EXPORT void _NSAutoreleaseNoPool(void *object);
+FOUNDATION_EXPORT void _NSAutoreleaseFreedObject(void *freedObject);
+FOUNDATION_EXPORT void _NSAutoreleaseHighWaterLog(NSUInteger count);
+#endif
 
 /* The autorelease pools of the current thread. */
 @interface NSAutoreleasePool (NSAutoreleasePoolDebugging)

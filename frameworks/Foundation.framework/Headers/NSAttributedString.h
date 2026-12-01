@@ -21,6 +21,10 @@
 - (id)initWithString:(NSString *)str;
 - (id)initWithString:(NSString *)str attributes:(NSDictionary *)attrs;
 - (id)initWithAttributedString:(NSAttributedString *)attrStr;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (id)attribute:(NSString *)attribute atIndex:(NSUInteger)index longestEffectiveRange:(NSRangePointer)rangeLimit inRange:(NSRange)range;
+- (NSDictionary *)attributesAtIndex:(NSUInteger)index longestEffectiveRange:(NSRangePointer)rangeLimit inRange:(NSRange)range;
+#endif
 @end
 
 /* An attributed string that can change after it is made. */
@@ -39,4 +43,8 @@
 - (void)setAttributedString:(NSAttributedString *)attrString;
 - (void)beginEditing;
 - (void)endEditing;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (void)insertAttributedString:(NSAttributedString *)attributedString atIndex:(NSUInteger)index;
+- (void)replaceCharactersInRange:(NSRange)range withAttributedString:(NSAttributedString *)attrString;
+#endif
 @end

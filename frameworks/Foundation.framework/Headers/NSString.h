@@ -10,6 +10,12 @@
 
 /* One UTF-16 code unit. */
 typedef unsigned short unichar;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#ifndef _OBJC_UNICHAR_H_
+#define _OBJC_UNICHAR_H_
+#endif
+#define NS_UNICHAR_IS_EIGHT_BIT 0
+#endif
 
 /* Options for the compare and search methods. */
 enum {
@@ -18,7 +24,16 @@ enum {
 	NSBackwardsSearch = 4,
 	NSAnchoredSearch = 8,
 	NSNumericSearch = 64
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+	,
+	NSDiacriticInsensitiveSearch = 128,
+	NSWidthInsensitiveSearch = 256,
+	NSForcedOrderingSearch = 512
+#endif
 };
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+typedef NSUInteger NSStringCompareOptions;
+#endif
 
 /* The character encodings that a string can convert to and from. */
 typedef unsigned NSStringEncoding;
@@ -40,8 +55,25 @@ enum {
 	NSWindowsCP1250StringEncoding = 15,
 	NSISO2022JPStringEncoding = 21,
 	NSMacOSRomanStringEncoding = 30,
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+	NSUTF16StringEncoding = NSUnicodeStringEncoding,
+	NSUTF16BigEndianStringEncoding = 0x90000100,
+	NSUTF16LittleEndianStringEncoding = 0x94000100,
+	NSUTF32StringEncoding = 0x8c000100,
+	NSUTF32BigEndianStringEncoding = 0x98000100,
+	NSUTF32LittleEndianStringEncoding = 0x9c000100,
+#endif
 	NSProprietaryStringEncoding = 65536
 };
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* Options for getBytes:maxLength:usedLength:encoding:options:range:remainingRange:. */
+enum {
+	NSStringEncodingConversionAllowLossy = 1,
+	NSStringEncodingConversionExternalRepresentation = 2
+};
+typedef NSUInteger NSStringEncodingConversionOptions;
+#endif
 
 FOUNDATION_EXPORT NSString * const NSParseErrorException;
 FOUNDATION_EXPORT NSString * const NSCharacterConversionException;
@@ -89,11 +121,6 @@ FOUNDATION_EXPORT NSString * const NSCharacterConversionException;
 - (NSData *)dataUsingEncoding:(NSStringEncoding)encoding allowLossyConversion:(BOOL)lossy;
 - (NSData *)dataUsingEncoding:(NSStringEncoding)encoding;
 - (BOOL)canBeConvertedToEncoding:(NSStringEncoding)encoding;
-- (const char *)cString;
-- (const char *)lossyCString;
-- (unsigned)cStringLength;
-- (void)getCString:(char *)bytes;
-- (void)getCString:(char *)bytes maxLength:(unsigned)maxLength;
 - (const char *)UTF8String;
 - (const char *)cStringUsingEncoding:(NSStringEncoding)encoding AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (BOOL)getCString:(char *)buffer maxLength:(unsigned)maxBufferCount encoding:(NSStringEncoding)encoding AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
@@ -110,21 +137,82 @@ FOUNDATION_EXPORT NSString * const NSCharacterConversionException;
 - (id)initWithFormat:(NSString *)format arguments:(va_list)argList;
 - (id)initWithData:(NSData *)data encoding:(NSStringEncoding)encoding;
 - (id)initWithBytes:(const void *)bytes length:(unsigned)len encoding:(NSStringEncoding)encoding;
-- (id)initWithCString:(const char *)bytes length:(unsigned)length;
-- (id)initWithCString:(const char *)bytes;
 - (id)initWithCString:(const char *)nullTerminatedCString encoding:(NSStringEncoding)encoding AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
-- (id)initWithContentsOfFile:(NSString *)path;
 + (id)string;
 + (id)stringWithString:(NSString *)string;
 + (id)stringWithCharacters:(const unichar *)characters length:(unsigned)length;
 + (id)stringWithUTF8String:(const char *)nullTerminatedCString;
 + (id)stringWithFormat:(NSString *)format, ...;
 + (id)localizedStringWithFormat:(NSString *)format, ...;
++ (id)stringWithCString:(const char *)cString encoding:(NSStringEncoding)enc AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++ (id)stringWithContentsOfFile:(NSString *)path encoding:(NSStringEncoding)encoding error:(NSError **)error;
++ (id)stringWithContentsOfFile:(NSString *)path usedEncoding:(NSStringEncoding *)enc error:(NSError **)error;
++ (id)stringWithContentsOfURL:(NSURL *)url encoding:(NSStringEncoding)encoding error:(NSError **)error;
++ (id)stringWithContentsOfURL:(NSURL *)url usedEncoding:(NSStringEncoding *)enc error:(NSError **)error;
+- (NSComparisonResult)compare:(NSString *)string options:(NSStringCompareOptions)opts range:(NSRange)range locale:(id)locale;
+- (NSArray *)componentsSeparatedByCharactersInSet:(NSCharacterSet *)separator;
+- (NSString *)decomposedStringWithCanonicalMapping;
+- (NSString *)decomposedStringWithCompatibilityMapping;
+- (BOOL)getBytes:(void *)bytes maxLength:(NSUInteger)maxLength usedLength:(NSUInteger *)usedLength encoding:(NSStringEncoding)encoding options:(NSStringEncodingConversionOptions)opts range:(NSRange)range remainingRange:(NSRangePointer)leftover;
+- (void)getLineStart:(NSUInteger *)lineStart end:(NSUInteger *)end contentsEnd:(NSUInteger *)contentsEnd forRange:(NSRange)range;
+- (void)getParagraphStart:(NSUInteger *)paragraphStart end:(NSUInteger *)end contentsEnd:(NSUInteger *)contentsEnd forRange:(NSRange)range;
+- (id)initWithBytesNoCopy:(void *)bytes length:(NSUInteger)length encoding:(NSStringEncoding)encoding freeWhenDone:(BOOL)freeBuffer;
+- (id)initWithContentsOfFile:(NSString *)path encoding:(NSStringEncoding)encoding error:(NSError **)error;
+- (id)initWithContentsOfFile:(NSString *)path usedEncoding:(NSStringEncoding *)enc error:(NSError **)error;
+- (id)initWithContentsOfURL:(NSURL *)url encoding:(NSStringEncoding)encoding error:(NSError **)error;
+- (id)initWithContentsOfURL:(NSURL *)url usedEncoding:(NSStringEncoding *)enc error:(NSError **)error;
+- (id)initWithFormat:(NSString *)format locale:(id)locale arguments:(va_list)argList;
+- (id)initWithFormat:(NSString *)format locale:(id)locale;
+- (NSInteger)integerValue;
+- (NSRange)lineRangeForRange:(NSRange)range;
+- (NSComparisonResult)localizedCaseInsensitiveCompare:(NSString *)string;
+- (NSComparisonResult)localizedCompare:(NSString *)string;
+- (long long)longLongValue;
+- (NSUInteger)maximumLengthOfBytesUsingEncoding:(NSStringEncoding)enc;
+- (NSRange)paragraphRangeForRange:(NSRange)range;
+- (NSString *)precomposedStringWithCanonicalMapping;
+- (NSString *)precomposedStringWithCompatibilityMapping;
+- (NSRange)rangeOfCharacterFromSet:(NSCharacterSet *)aSet options:(NSStringCompareOptions)opts range:(NSRange)range;
+- (NSRange)rangeOfCharacterFromSet:(NSCharacterSet *)aSet options:(NSStringCompareOptions)opts;
+- (NSRange)rangeOfComposedCharacterSequenceAtIndex:(NSUInteger)index;
+- (NSRange)rangeOfComposedCharacterSequencesForRange:(NSRange)range;
+- (NSRange)rangeOfString:(NSString *)string options:(NSStringCompareOptions)opts range:(NSRange)range locale:(NSLocale *)locale;
+- (NSString *)stringByFoldingWithOptions:(NSStringCompareOptions)options locale:(NSLocale *)locale;
+- (NSString *)stringByReplacingCharactersInRange:(NSRange)range withString:(NSString *)replacement;
+- (NSString *)stringByReplacingOccurrencesOfString:(NSString *)target withString:(NSString *)replacement options:(NSStringCompareOptions)opts range:(NSRange)range;
+- (NSString *)stringByReplacingOccurrencesOfString:(NSString *)target withString:(NSString *)replacement;
+- (BOOL)writeToFile:(NSString *)path atomically:(BOOL)atomically encoding:(NSStringEncoding)encoding error:(NSError **)error;
+- (BOOL)writeToURL:(NSURL *)url atomically:(BOOL)atomically encoding:(NSStringEncoding)encoding error:(NSError **)error;
+#endif
+@end
+
+/* Property lists in the text format, and the strings file format. */
+@interface NSString (NSExtendedStringPropertyListParsing)
+- (id)propertyList;
+- (NSDictionary *)propertyListFromStringsFileFormat;
+@end
+
+/* The methods that use the default C string encoding. Use the methods
+ * that have an encoding argument in place of these. */
+@interface NSString (NSStringDeprecated)
+- (const char *)cString;
+- (const char *)lossyCString;
+- (unsigned)cStringLength;
+- (void)getCString:(char *)bytes;
+- (void)getCString:(char *)bytes maxLength:(unsigned)maxLength;
+- (void)getCString:(char *)bytes maxLength:(unsigned)maxLength range:(NSRange)aRange remainingRange:(NSRangePointer)leftoverRange;
+- (BOOL)writeToFile:(NSString *)path atomically:(BOOL)useAuxiliaryFile;
+- (BOOL)writeToURL:(NSURL *)url atomically:(BOOL)atomically;
+- (id)initWithContentsOfFile:(NSString *)path;
+- (id)initWithContentsOfURL:(NSURL *)url;
++ (id)stringWithContentsOfFile:(NSString *)path;
++ (id)stringWithContentsOfURL:(NSURL *)url;
+- (id)initWithCStringNoCopy:(char *)bytes length:(unsigned)length freeWhenDone:(BOOL)freeBuffer;
+- (id)initWithCString:(const char *)bytes length:(unsigned)length;
+- (id)initWithCString:(const char *)bytes;
 + (id)stringWithCString:(const char *)bytes length:(unsigned)length;
 + (id)stringWithCString:(const char *)bytes;
-+ (id)stringWithCString:(const char *)cString encoding:(NSStringEncoding)enc AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
-+ (id)stringWithContentsOfFile:(NSString *)path;
-- (BOOL)writeToFile:(NSString *)path atomically:(BOOL)useAuxiliaryFile;
 @end
 
 /* A string that can change after it is made. */
@@ -153,3 +241,8 @@ FOUNDATION_EXPORT NSString * const NSCharacterConversionException;
 
 @interface NSConstantString : NSSimpleCString
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The class reference that the string literals of the compiler use. */
+extern void *_NSConstantStringClassReference;
+#endif

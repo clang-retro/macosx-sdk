@@ -22,6 +22,9 @@
 #endif
 #define FOUNDATION_STATIC_INLINE static __inline__
 #define FOUNDATION_EXTERN_INLINE extern __inline__
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#define NS_INLINE static __inline__ __attribute__((always_inline))
+#endif
 
 #ifndef NS_REQUIRES_NIL_TERMINATION
 #define NS_REQUIRES_NIL_TERMINATION __attribute__((sentinel))

@@ -92,3 +92,13 @@ FOUNDATION_EXPORT NSString * const NSInvalidUnarchiveOperationException;
 @interface NSObject (NSKeyedUnarchiverObjectSubstitution)
 + (Class)classForKeyedUnarchiver;
 @end
+
+/* Keyed archives of points, sizes and rectangles. */
+@interface NSCoder (NSGeometryKeyedCoding)
+- (void)encodePoint:(NSPoint)point forKey:(NSString *)key;
+- (void)encodeSize:(NSSize)size forKey:(NSString *)key;
+- (void)encodeRect:(NSRect)rect forKey:(NSString *)key;
+- (NSPoint)decodePointForKey:(NSString *)key;
+- (NSSize)decodeSizeForKey:(NSString *)key;
+- (NSRect)decodeRectForKey:(NSString *)key;
+@end

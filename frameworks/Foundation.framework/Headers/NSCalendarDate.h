@@ -42,13 +42,23 @@
 - (void)setCalendarFormat:(NSString *)format;
 - (void)setTimeZone:(NSTimeZone *)aTimeZone;
 - (void)years:(NSInteger *)yp months:(NSInteger *)mop days:(NSInteger *)dp hours:(NSInteger *)hp minutes:(NSInteger *)mip seconds:(NSInteger *)sp sinceDate:(NSCalendarDate *)date;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (NSString *)description;
+#endif
+@end
+
+/* Dates from the words of a natural language, for example "next Tuesday". */
+@interface NSDate (NSNaturalLangage)
++ (id)dateWithNaturalLanguageString:(NSString *)string locale:(id)locale;
++ (id)dateWithNaturalLanguageString:(NSString *)string;
 @end
 
 @interface NSDate (NSCalendarDateExtras)
-+ (id)dateWithNaturalLanguageString:(NSString *)string locale:(id)locale;
-+ (id)dateWithNaturalLanguageString:(NSString *)string;
 + (id)dateWithString:(NSString *)aString;
 - (NSCalendarDate *)dateWithCalendarFormat:(NSString *)format timeZone:(NSTimeZone *)aTimeZone;
 - (NSString *)descriptionWithCalendarFormat:(NSString *)format timeZone:(NSTimeZone *)aTimeZone locale:(id)locale;
 - (id)initWithString:(NSString *)description;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (NSString *)descriptionWithLocale:(id)locale;
+#endif
 @end

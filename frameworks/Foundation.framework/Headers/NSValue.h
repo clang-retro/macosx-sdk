@@ -74,4 +74,12 @@
 + (NSNumber *)numberWithFloat:(float)value;
 + (NSNumber *)numberWithDouble:(double)value;
 + (NSNumber *)numberWithBool:(BOOL)value;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++ (NSNumber *)numberWithInteger:(NSInteger)value;
++ (NSNumber *)numberWithUnsignedInteger:(NSUInteger)value;
+- (id)initWithInteger:(NSInteger)value;
+- (id)initWithUnsignedInteger:(NSUInteger)value;
+- (NSInteger)integerValue;
+- (NSUInteger)unsignedIntegerValue;
+#endif
 @end

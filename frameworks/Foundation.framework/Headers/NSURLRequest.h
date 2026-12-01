@@ -7,13 +7,26 @@
 #import <Foundation/NSDate.h>
 
 @class NSData, NSDictionary, NSInputStream, NSString, NSURL;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSURLRequestInternal;
+#endif
 
 /* How a request uses the cache. */
 typedef enum {
 	NSURLRequestUseProtocolCachePolicy = 0,
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+	NSURLRequestReloadIgnoringLocalCacheData = 1,
+	NSURLRequestReloadIgnoringLocalAndRemoteCacheData = 4,
+	NSURLRequestReloadIgnoringCacheData = NSURLRequestReloadIgnoringLocalCacheData,
+#else
 	NSURLRequestReloadIgnoringCacheData = 1,
+#endif
 	NSURLRequestReturnCacheDataElseLoad = 2,
 	NSURLRequestReturnCacheDataDontLoad = 3
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+	,
+	NSURLRequestReloadRevalidatingCacheData = 5
+#endif
 } NSURLRequestCachePolicy;
 
 /* A request: a URL, a cache policy, a timeout and the HTTP fields. */

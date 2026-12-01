@@ -9,7 +9,11 @@
 @class NSString, NSData, NSIndexSet;
 
 /* An ordered list of objects that does not change after it is made. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@interface NSArray : NSObject <NSCopying, NSMutableCopying, NSCoding, NSFastEnumeration>
+#else
 @interface NSArray : NSObject <NSCopying, NSMutableCopying, NSCoding>
+#endif
 - (unsigned)count;
 - (id)objectAtIndex:(unsigned)index;
 @end
@@ -49,6 +53,18 @@
 - (id)initWithArray:(NSArray *)array;
 + (id)arrayWithContentsOfFile:(NSString *)path;
 - (id)initWithContentsOfFile:(NSString *)path;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++ (id)arrayWithContentsOfURL:(NSURL *)url;
+- (NSString *)descriptionWithLocale:(id)locale indent:(NSUInteger)indent;
+- (NSString *)descriptionWithLocale:(id)locale;
+- (NSUInteger)indexOfObjectIdenticalTo:(id)anObject inRange:(NSRange)range;
+- (id)initWithArray:(NSArray *)array copyItems:(BOOL)flag;
+- (id)initWithContentsOfURL:(NSURL *)url;
+- (NSArray *)objectsAtIndexes:(NSIndexSet *)indexes;
+- (NSData *)sortedArrayHint;
+- (NSArray *)sortedArrayUsingFunction:(NSInteger (*)(id, id, void *))function context:(void *)context hint:(NSData *)hint;
+- (BOOL)writeToURL:(NSURL *)url atomically:(BOOL)atomically;
+#endif
 @end
 
 /* An ordered list of objects that can change after it is made. */
@@ -77,4 +93,13 @@
 @interface NSMutableArray (NSMutableArrayCreation)
 + (id)arrayWithCapacity:(unsigned)numItems;
 - (id)initWithCapacity:(unsigned)numItems;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (void)insertObjects:(NSArray *)objects atIndexes:(NSIndexSet *)indexes;
+- (void)removeObjectIdenticalTo:(id)anObject inRange:(NSRange)range;
+- (void)removeObjectsAtIndexes:(NSIndexSet *)indexes;
+- (void)removeObjectsFromIndices:(NSUInteger *)indices numIndices:(NSUInteger)cnt;
+- (void)replaceObjectsAtIndexes:(NSIndexSet *)indexes withObjects:(NSArray *)objects;
+- (void)replaceObjectsInRange:(NSRange)range withObjectsFromArray:(NSArray *)array range:(NSRange)range2;
+- (void)replaceObjectsInRange:(NSRange)range withObjectsFromArray:(NSArray *)array;
+#endif
 @end

@@ -36,6 +36,13 @@
 - (BOOL)hasWritablePropertyForKey:(NSString *)key AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 @end
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The deprecated methods of a script class description. */
+@interface NSScriptClassDescription (NSDeprecated)
+- (BOOL)isReadOnlyKey:(NSString *)key;
+@end
+#endif
+
 /* The scripting class description methods of each object. */
 @interface NSObject (NSScriptClassDescription)
 - (FourCharCode)classCode;

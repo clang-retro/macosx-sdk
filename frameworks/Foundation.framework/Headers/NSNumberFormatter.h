@@ -190,4 +190,7 @@ typedef NSUInteger NSNumberFormatterRoundingMode;
 - (void)setAttributedStringForNotANumber:(NSAttributedString *)newAttributedString;
 - (NSDecimalNumberHandler *)roundingBehavior;
 - (void)setRoundingBehavior:(NSDecimalNumberHandler *)newRoundingBehavior;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (id)init;
+#endif
 @end

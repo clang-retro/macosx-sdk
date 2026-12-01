@@ -6,6 +6,9 @@
 #import <Foundation/NSObject.h>
 
 @class NSDictionary, NSString, NSURL, NSURLRequest;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSHTTPURLResponseInternal, NSURLResponseInternal;
+#endif
 
 #define NSURLResponseUnknownLength ((long long)-1)
 

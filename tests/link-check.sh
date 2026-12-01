@@ -51,6 +51,10 @@ for release in "$@"; do
     build "$arch" "$release" libsystem "$here/link/libsystem.c"
     build "$arch" "$release" objc "$here/link/objc.m" -framework Foundation -lobjc
     case $release in
+    10.[0-4]) ;;
+    *) build "$arch" "$release" foundation105 "$here/link/foundation105.m" -framework Foundation -lobjc ;;
+    esac
+    case $release in
     10.[0-5]) ;;
     *) build "$arch" "$release" dispatch "$here/link/dispatch.c" -fblocks ;;
     esac

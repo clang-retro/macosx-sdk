@@ -464,18 +464,6 @@ def fix_foundation(root):
         (r"^(typedef NSRect \*NSRectArray;\n)",
          r"\1\n#if __LP64__ || NS_BUILD_32_LIKE_64\n"
          "#define NSGEOMETRY_TYPES_SAME_AS_CGGEOMETRY_TYPES 1\n#endif\n"),
-        (r"\n#endif\s*\Z",
-         "\n/* Change between the Foundation and the CoreGraphics types. They\n"
-         " * have the same layout. */\n"
-         "#define _NS_CG_CONVERT(F, T, N) \\\n"
-         "\tFOUNDATION_STATIC_INLINE T N(F v) { union { F f; T t; } u; u.f = v; return u.t; }\n"
-         "_NS_CG_CONVERT(CGRect, NSRect, NSRectFromCGRect)\n"
-         "_NS_CG_CONVERT(NSRect, CGRect, NSRectToCGRect)\n"
-         "_NS_CG_CONVERT(CGPoint, NSPoint, NSPointFromCGPoint)\n"
-         "_NS_CG_CONVERT(NSPoint, CGPoint, NSPointToCGPoint)\n"
-         "_NS_CG_CONVERT(CGSize, NSSize, NSSizeFromCGSize)\n"
-         "_NS_CG_CONVERT(NSSize, CGSize, NSSizeToCGSize)\n"
-         "#undef _NS_CG_CONVERT\n\n#endif\n"),
     ])
 
 

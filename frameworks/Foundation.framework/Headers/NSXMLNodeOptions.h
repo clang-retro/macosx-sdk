@@ -34,8 +34,15 @@ enum {
 	NSXMLNodePreserveQuotes = (NSXMLNodeUseSingleQuotes | NSXMLNodeUseDoubleQuotes)
 };
 
-/* All of the preserve options. It is a macro because ISO C permits only
-   int values in an enum. */
+/* All of the preserve options. From 10.5 it is an enum value, as the
+   compilers of 10.5 permit unsigned values in an enum. Before 10.5 it is a
+   macro, because ISO C permits only int values in an enum. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+enum {
+	NSXMLNodePreserveAll = (NSXMLNodePreserveNamespaceOrder | NSXMLNodePreserveAttributeOrder | NSXMLNodePreserveEntities | NSXMLNodePreservePrefixes | NSXMLNodePreserveCDATA | NSXMLNodePreserveEmptyElements | NSXMLNodePreserveQuotes | NSXMLNodePreserveWhitespace | NSXMLNodePreserveDTD | NSXMLNodePreserveCharacterReferences | 0xFFF00000)
+};
+#else
 #define NSXMLNodePreserveAll 0xFFF0001EU
+#endif
 
 #endif

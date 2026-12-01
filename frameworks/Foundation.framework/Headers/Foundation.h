@@ -54,6 +54,7 @@
 #import <Foundation/NSValueTransformer.h>
 #import <Foundation/NSAffineTransform.h>
 #import <Foundation/NSError.h>
+#import <Foundation/FoundationErrors.h>
 #import <Foundation/NSHashTable.h>
 #import <Foundation/NSMapTable.h>
 #import <Foundation/NSPointerFunctions.h>

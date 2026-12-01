@@ -7,6 +7,9 @@
 #import <Foundation/NSObject.h>
 
 @class NSURLAuthenticationChallenge, NSURLCredential, NSURLProtectionSpace, NSURLResponse, NSError;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class NSURLAuthenticationChallengeInternal;
+#endif
 
 /* The methods that the sender of a challenge implements. */
 @protocol NSURLAuthenticationChallengeSender <NSObject>

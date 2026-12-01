@@ -162,4 +162,59 @@ FOUNDATION_EXPORT NSRect NSRectFromString(NSString *aString);
 - (NSRect)rectValue;
 @end
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#include <ApplicationServices/../Frameworks/CoreGraphics.framework/Headers/CGGeometry.h>
+
+/* NSRect and CGRect (and the point and size types) have the same memory
+ * layout. These functions change one type into the other. */
+
+/* Return the NSRect that has the same value as CGRECT. */
+FOUNDATION_STATIC_INLINE NSRect NSRectFromCGRect(CGRect cgrect)
+{
+	union { NSRect ns; CGRect cg; } u;
+	u.cg = cgrect;
+	return u.ns;
+}
+
+/* Return the CGRect that has the same value as NSRECT. */
+FOUNDATION_STATIC_INLINE CGRect NSRectToCGRect(NSRect nsrect)
+{
+	union { NSRect ns; CGRect cg; } u;
+	u.ns = nsrect;
+	return u.cg;
+}
+
+/* Return the NSPoint that has the same value as CGPOINT. */
+FOUNDATION_STATIC_INLINE NSPoint NSPointFromCGPoint(CGPoint cgpoint)
+{
+	union { NSPoint ns; CGPoint cg; } u;
+	u.cg = cgpoint;
+	return u.ns;
+}
+
+/* Return the CGPoint that has the same value as NSPOINT. */
+FOUNDATION_STATIC_INLINE CGPoint NSPointToCGPoint(NSPoint nspoint)
+{
+	union { NSPoint ns; CGPoint cg; } u;
+	u.ns = nspoint;
+	return u.cg;
+}
+
+/* Return the NSSize that has the same value as CGSIZE. */
+FOUNDATION_STATIC_INLINE NSSize NSSizeFromCGSize(CGSize cgsize)
+{
+	union { NSSize ns; CGSize cg; } u;
+	u.cg = cgsize;
+	return u.ns;
+}
+
+/* Return the CGSize that has the same value as NSSIZE. */
+FOUNDATION_STATIC_INLINE CGSize NSSizeToCGSize(NSSize nssize)
+{
+	union { NSSize ns; CGSize cg; } u;
+	u.ns = nssize;
+	return u.cg;
+}
+#endif
+
 #endif

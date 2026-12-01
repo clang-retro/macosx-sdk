@@ -61,21 +61,35 @@
 + (id)mutableCopyWithZone:(NSZone *)zone;
 + (Class)superclass;
 + (Class)class;
-+ (void)poseAsClass:(Class)aClass;
 + (BOOL)instancesRespondToSelector:(SEL)aSelector;
 + (BOOL)conformsToProtocol:(Protocol *)protocol;
 - (IMP)methodForSelector:(SEL)aSelector;
 + (IMP)instanceMethodForSelector:(SEL)aSelector;
-+ (int)version;
-+ (void)setVersion:(int)aVersion;
 - (void)doesNotRecognizeSelector:(SEL)aSelector;
 - (void)forwardInvocation:(NSInvocation *)anInvocation;
 - (NSMethodSignature *)methodSignatureForSelector:(SEL)aSelector;
 + (NSMethodSignature *)instanceMethodSignatureForSelector:(SEL)aSelector;
 + (NSString *)description;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++ (BOOL)isSubclassOfClass:(Class)aClass;
++ (BOOL)resolveClassMethod:(SEL)sel;
++ (BOOL)resolveInstanceMethod:(SEL)sel;
+- (void)finalize;
+#endif
+@end
+
+/* The methods that the archivers call. */
+@interface NSObject (NSCoderMethods)
++ (int)version;
++ (void)setVersion:(int)aVersion;
 - (Class)classForCoder;
 - (id)replacementObjectForCoder:(NSCoder *)aCoder;
 - (id)awakeAfterUsingCoder:(NSCoder *)aDecoder;
+@end
+
+/* The deprecated methods of NSObject. */
+@interface NSObject (NSDeprecatedMethods)
++ (void)poseAsClass:(Class)aClass;
 @end
 
 FOUNDATION_EXPORT id NSAllocateObject(Class aClass, unsigned extraBytes, NSZone *zone);

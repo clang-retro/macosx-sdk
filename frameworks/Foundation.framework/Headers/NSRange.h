@@ -2,7 +2,7 @@
  * NSRange.h: ranges of indexes.
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  */
-#import <Foundation/NSObjCRuntime.h>
+#import <Foundation/NSValue.h>
 
 @class NSString;
 
@@ -44,3 +44,9 @@ FOUNDATION_EXPORT NSRange NSUnionRange(NSRange range1, NSRange range2);
 FOUNDATION_EXPORT NSRange NSIntersectionRange(NSRange range1, NSRange range2);
 FOUNDATION_EXPORT NSString *NSStringFromRange(NSRange range);
 FOUNDATION_EXPORT NSRange NSRangeFromString(NSString *aString);
+
+/* NSValue objects that hold a range. */
+@interface NSValue (NSValueRangeExtensions)
++ (NSValue *)valueWithRange:(NSRange)range;
+- (NSRange)rangeValue;
+@end

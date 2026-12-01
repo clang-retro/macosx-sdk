@@ -22,6 +22,9 @@
 - (NSString *)predicateFormat;
 - (NSPredicate *)predicateWithSubstitutionVariables:(NSDictionary *)variables;
 - (BOOL)evaluateWithObject:(id)object;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (BOOL)evaluateWithObject:(id)object substitutionVariables:(NSDictionary *)bindings;
+#endif
 @end
 
 /* Filter an array with a predicate. */

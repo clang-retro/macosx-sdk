@@ -48,6 +48,9 @@ FOUNDATION_EXPORT NSString * const NSOldStyleException;
 @interface NSException (NSExceptionRaisingConveniences)
 + (void)raise:(NSString *)name format:(NSString *)format, ...;
 + (void)raise:(NSString *)name format:(NSString *)format arguments:(va_list)argList;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+- (NSArray *)callStackReturnAddresses;
+#endif
 @end
 
 /* The function that is called for an exception that no handler catches. */
