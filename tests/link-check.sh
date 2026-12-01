@@ -58,6 +58,11 @@ for release in "$@"; do
     10.[0-6]) ;;
     *) build "$arch" "$release" lion "$here/link/lion.c" -fblocks ;;
     esac
+    case $release in
+    10.[0-5]) ;;
+    *) build "$arch" "$release" instantmessage "$here/link/instantmessage.m" -framework InstantMessage \
+         -framework Foundation -lobjc ;;
+    esac
     build "$arch" "$release" corefoundation "$here/link/corefoundation.c" -framework CoreFoundation
     build "$arch" "$release" glut "$here/link/glut.c" -framework GLUT
     build "$arch" "$release" carbon "$here/link/carbon.c" -framework CoreServices

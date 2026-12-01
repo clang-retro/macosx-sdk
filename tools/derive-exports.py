@@ -18,6 +18,15 @@ Usage:
       OUT also gets the Intel-only symbols of INTEL_ONLY_10_4.
       Use this to make the Intel export file of 10.4 from the PowerPC
       file of 10.4 (BASE) and the Intel file of 10.5 (OTHER).
+  derive-exports.py private PREV CUR
+      Add to CUR each library that a library of CUR re-exports with
+      LC_REEXPORT_DYLIB, when CUR does not have it because it is a
+      private framework (the extraction reads only the public
+      libraries). The library gets the symbols that the re-exporting
+      library marks with "$ld$add$os10.N$" (they moved out of it) and
+      that the library of PREV with the same framework name exports,
+      with the versions of PREV. Use this for IMCore of 10.7, which
+      moved from Frameworks to PrivateFrameworks.
 """
 
 import os
@@ -161,12 +170,41 @@ def intersect(base_path, other_path, out_path):
     print("%s: %d libraries" % (out_path, len(out)))
 
 
+def private(prev_path, cur_path):
+    """Add to CUR the private libraries that its libraries re-export (see the usage)."""
+    prev, cur = exports.read(prev_path), exports.read(cur_path)
+    added = 0
+    for lib in list(cur.values()):
+        for target in lib.reexport_commands:
+            if target in cur:
+                continue
+            old = [o for n, o in prev.items() if library_key(n) == library_key(target)]
+            if len(old) != 1:
+                continue
+            new = exports.Library(target)
+            new.note = ("derived: the symbols that %s moved here, with the interface of the "
+                        "previous release" % library_key(lib.install_name))
+            new.current_version = old[0].current_version
+            new.compat_version = old[0].compat_version
+            new.twolevel = old[0].twolevel
+            for s in lib.symbols:
+                m = re.match(r"\$ld\$add\$os10\.\d+\$(.*)$", s)
+                if m and m.group(1) in old[0].symbols:
+                    new.symbols[m.group(1)] = old[0].symbols[m.group(1)]
+            cur[target] = new
+            added += 1
+    exports.write(cur_path, cur, ["Names and versions of the exported interface only. See docs/exports.md."])
+    print("%s: added %d libraries" % (cur_path, added))
+
+
 def main():
     """Run the subcommand that the command line names."""
     if len(sys.argv) == 5 and sys.argv[1] == "fill":
         fill(*sys.argv[2:])
     elif len(sys.argv) == 5 and sys.argv[1] == "intersect":
         intersect(*sys.argv[2:])
+    elif len(sys.argv) == 4 and sys.argv[1] == "private":
+        private(*sys.argv[2:])
     else:
         sys.exit(__doc__)
 

@@ -123,6 +123,11 @@ for release in "$@"; do
       ln -sf "../../System/Library/Frameworks/$fw.framework/Headers/$h" "$root/usr/include/$h"
     fi
   done
+  # The framework headers of 10.7 are those of 10.6. The APIs that 10.7
+  # removed (for example the NSL Manager) are not declared.
+  case $release in
+  10.7) python3 "$here/tools/removed-apis.py" "$root" 10.7 10.6 ;;
+  esac
   # Mac OS X 10.6 and later have x86_64 libraries for all frameworks.
   # Their headers get the LP64 types (NSInteger is long, CGFloat is
   # double, and others). The i386 types do not change.
