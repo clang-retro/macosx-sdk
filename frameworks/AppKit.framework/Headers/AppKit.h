@@ -140,6 +140,9 @@
 #import <AppKit/NSHelpManager.h>
 #import <AppKit/NSWorkspace.h>
 #import <AppKit/NSFileWrapper.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#import <AppKit/NSFileWrapperExtensions.h>
+#endif
 #import <AppKit/NSWindowController.h>
 #import <AppKit/NSDocument.h>
 #import <AppKit/NSPersistentDocument.h>

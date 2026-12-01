@@ -16,6 +16,11 @@
 - (void)useCredential:(NSURLCredential *)credential forAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge;
 - (void)continueWithoutCredentialForAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge;
 - (void)cancelAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@optional
+- (void)performDefaultHandlingForAuthenticationChallenge:(NSURLAuthenticationChallenge *)challenge;
+- (void)rejectProtectionSpaceAndContinueWithChallenge:(NSURLAuthenticationChallenge *)challenge;
+#endif
 @end
 
 /* A challenge: the protection space, the proposed credential and the failures. */

@@ -11,6 +11,9 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 
 @class NSString, NSArray, NSDictionary, NSTimeZone, NSOrthography, NSURL;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@class NSRegularExpression;
+#endif
 
 /* The kinds of text checking. */
 enum {
@@ -24,6 +27,12 @@ enum {
 	NSTextCheckingTypeDash = 1ULL << 7,
 	NSTextCheckingTypeReplacement = 1ULL << 8,
 	NSTextCheckingTypeCorrection = 1ULL << 9
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+	,
+	NSTextCheckingTypeRegularExpression = 1ULL << 10,
+	NSTextCheckingTypePhoneNumber = 1ULL << 11,
+	NSTextCheckingTypeTransitInformation = 1ULL << 12
+#endif
 };
 typedef uint64_t NSTextCheckingType;
 
@@ -51,6 +60,14 @@ typedef uint64_t NSTextCheckingTypes;
 @property (readonly) NSDictionary *addressComponents;
 @property (readonly) NSURL *URL;
 @property (readonly) NSString *replacementString;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@property (readonly) NSDictionary *components;
+@property (readonly) NSRegularExpression *regularExpression;
+@property (readonly) NSString *phoneNumber;
+@property (readonly) NSUInteger numberOfRanges;
+- (NSRange)rangeAtIndex:(NSUInteger)idx;
+- (NSTextCheckingResult *)resultByAdjustingRangesWithOffset:(NSInteger)offset;
+#endif
 @end
 
 /* The keys of the components of an address result. */
@@ -63,6 +80,11 @@ FOUNDATION_EXPORT NSString * const NSTextCheckingStateKey;
 FOUNDATION_EXPORT NSString * const NSTextCheckingZIPKey;
 FOUNDATION_EXPORT NSString * const NSTextCheckingCountryKey;
 FOUNDATION_EXPORT NSString * const NSTextCheckingPhoneKey;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The keys of the components of a transit information result. */
+FOUNDATION_EXPORT NSString * const NSTextCheckingAirlineKey;
+FOUNDATION_EXPORT NSString * const NSTextCheckingFlightKey;
+#endif
 
 /* Make the results of each kind. */
 @interface NSTextCheckingResult (NSTextCheckingResultCreation)
@@ -77,6 +99,11 @@ FOUNDATION_EXPORT NSString * const NSTextCheckingPhoneKey;
 + (NSTextCheckingResult *)dashCheckingResultWithRange:(NSRange)range replacementString:(NSString *)string;
 + (NSTextCheckingResult *)replacementCheckingResultWithRange:(NSRange)range replacementString:(NSString *)string;
 + (NSTextCheckingResult *)correctionCheckingResultWithRange:(NSRange)range replacementString:(NSString *)string;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
++ (NSTextCheckingResult *)regularExpressionCheckingResultWithRanges:(NSRangePointer)ranges count:(NSUInteger)count regularExpression:(NSRegularExpression *)regularExpression;
++ (NSTextCheckingResult *)phoneNumberCheckingResultWithRange:(NSRange)range phoneNumber:(NSString *)phoneNumber;
++ (NSTextCheckingResult *)transitInformationCheckingResultWithRange:(NSRange)range components:(NSDictionary *)components;
+#endif
 @end
 
 #endif

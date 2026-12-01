@@ -31,8 +31,11 @@ typedef enum {
 - (void)setCookies:(NSArray *)cookies forURL:(NSURL *)URL mainDocumentURL:(NSURL *)mainDocumentURL;
 - (NSHTTPCookieAcceptPolicy)cookieAcceptPolicy;
 - (void)setCookieAcceptPolicy:(NSHTTPCookieAcceptPolicy)cookieAcceptPolicy;
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 && MAC_OS_X_VERSION_MAX_ALLOWED < 1070
 - (id)initWithStorageLocation:(NSURL *)url;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (NSArray *)sortedCookiesUsingDescriptors:(NSArray *)sortOrder;
 #endif
 @end
 

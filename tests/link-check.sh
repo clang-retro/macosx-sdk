@@ -59,6 +59,10 @@ for release in "$@"; do
     *) build "$arch" "$release" foundation106 "$here/link/foundation106.m" -fblocks -framework Foundation -lobjc ;;
     esac
     case $release in
+    10.[0-6]) ;;
+    *) build "$arch" "$release" foundation107 "$here/link/foundation107.m" -fblocks -framework Foundation -lobjc ;;
+    esac
+    case $release in
     10.[0-5]) ;;
     *) build "$arch" "$release" dispatch "$here/link/dispatch.c" -fblocks ;;
     esac

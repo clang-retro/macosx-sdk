@@ -6,6 +6,9 @@
 #import <Foundation/NSArray.h>
 #import <Foundation/NSDictionary.h>
 #import <Foundation/NSSet.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#import <Foundation/NSOrderedSet.h>
+#endif
 
 @class NSError, NSString, NSMutableArray, NSMutableSet;
 
@@ -37,11 +40,17 @@ FOUNDATION_EXPORT NSString * const NSUnionOfSetsKeyValueOperator;
 - (void)setValue:(id)value forKey:(NSString *)key;
 - (BOOL)validateValue:(id *)ioValue forKey:(NSString *)inKey error:(NSError **)outError;
 - (NSMutableArray *)mutableArrayValueForKey:(NSString *)key;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (NSMutableOrderedSet *)mutableOrderedSetValueForKey:(NSString *)key;
+#endif
 - (NSMutableSet *)mutableSetValueForKey:(NSString *)key AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (id)valueForKeyPath:(NSString *)keyPath;
 - (void)setValue:(id)value forKeyPath:(NSString *)keyPath;
 - (BOOL)validateValue:(id *)ioValue forKeyPath:(NSString *)inKeyPath error:(NSError **)outError;
 - (NSMutableArray *)mutableArrayValueForKeyPath:(NSString *)keyPath;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (NSMutableOrderedSet *)mutableOrderedSetValueForKeyPath:(NSString *)keyPath;
+#endif
 - (NSMutableSet *)mutableSetValueForKeyPath:(NSString *)keyPath AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (id)valueForUndefinedKey:(NSString *)key;
 - (void)setValue:(id)value forUndefinedKey:(NSString *)key;
@@ -67,6 +76,13 @@ FOUNDATION_EXPORT NSString * const NSUnionOfSetsKeyValueOperator;
 - (id)valueForKey:(NSString *)key AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (void)setValue:(id)value forKey:(NSString *)key AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@interface NSOrderedSet (NSKeyValueCoding)
+- (id)valueForKey:(NSString *)key;
+- (void)setValue:(id)value forKey:(NSString *)key;
+@end
+#endif
 
 /* The methods of 10.0 to 10.2. Use the methods above in new programs. */
 @interface NSObject (NSDeprecatedKeyValueCoding)

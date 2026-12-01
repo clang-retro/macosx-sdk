@@ -41,6 +41,9 @@ typedef NSInteger NSTaskTerminationReason;
 - (int)processIdentifier;
 - (BOOL)isRunning;
 - (int)terminationStatus;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 && NS_BLOCKS_AVAILABLE
+@property (copy) void (^terminationHandler)(NSTask *);
+#endif
 @end
 
 @interface NSTask (NSTaskConveniences)

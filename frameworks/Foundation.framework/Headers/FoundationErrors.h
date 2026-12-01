@@ -27,6 +27,9 @@ enum {
 	NSFileWriteInvalidFileNameError = 514,
 	NSFileWriteInapplicableStringEncodingError = 517,
 	NSFileWriteUnsupportedSchemeError = 518,
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+	NSFileWriteFileExistsError = 516,
+#endif
 	NSFileWriteOutOfSpaceError = 640,
 
 	/* Errors of key-value validation. */

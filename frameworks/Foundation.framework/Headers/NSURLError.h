@@ -33,6 +33,12 @@ enum {
 	NSURLErrorCannotDecodeRawData = -1015,
 	NSURLErrorCannotDecodeContentData = -1016,
 	NSURLErrorCannotParseResponse = -1017,
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+	NSURLErrorInternationalRoamingOff = -1018,
+	NSURLErrorCallIsActive = -1019,
+	NSURLErrorDataNotAllowed = -1020,
+	NSURLErrorRequestBodyStreamExhausted = -1021,
+#endif
 	NSURLErrorFileDoesNotExist = -1100,
 	NSURLErrorFileIsDirectory = -1101,
 	NSURLErrorNoPermissionsToReadFile = -1102,

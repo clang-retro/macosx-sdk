@@ -1607,6 +1607,41 @@ On x86_64, `NSNotFound` is `NSIntegerMax` and the edges of
 A measurement of the 10.6 sysroot (i386 and x86_64) finds all names,
 types and values of the 10.6 SDK.
 
+## Foundation of 10.7
+
+The 10.7 additions are in blocks that only
+`MAC_OS_X_VERSION_MAX_ALLOWED >= 1070` sees. The 10.7 additions are:
+
+- New headers: `NSOrderedSet.h`, `NSRegularExpression.h`,
+  `NSJSONSerialization.h`, `NSLinguisticTagger.h`,
+  `NSFileCoordinator.h`, `NSFilePresenter.h`, `NSFileVersion.h`,
+  `NSFileWrapper.h` and `NSUbiquitousKeyValueStore.h`. New classes:
+  `NSDataDetector` and `NSFileSecurity`.
+- `NSFileWrapper` is in Foundation from 10.7. For 10.7 the AppKit
+  header `NSFileWrapper.h` includes the Foundation header and the new
+  AppKit header `NSFileWrapperExtensions.h` (the icon of a file
+  wrapper). For 10.6 and earlier the class stays in AppKit.
+- The delegate protocols `NSURLConnectionDelegate`,
+  `NSURLDownloadDelegate` and `NSFileManagerDelegate`. They replace the
+  informal categories, as the 10.6 protocols do.
+- The iCloud methods of `NSFileManager` and their keys, the new
+  resource keys of `NSURL`, the week units of `NSCalendar`,
+  `NSIntegralRectWithOptions` and the `NSAlignmentOptions` values.
+- `CFBridgingRetain` and `CFBridgingRelease` (inline functions; they
+  use the ARC casts when ARC is on).
+- `NS_RETURNS_INNER_POINTER`, `NS_RETURNS_NOT_RETAINED`, the ARC
+  macros, the `NS_AVAILABLE_MAC`, `NS_DEPRECATED` and iOS availability
+  macros, and the `NSFoundationVersionNumber10_6` macros.
+
+Foundation of 10.7 does not have some old debugging interfaces: most
+class methods of `NSAutoreleasePool (NSAutoreleasePoolDebugging)`,
+`NSHangOnUncaughtException`, `+[NSPort allocWithZone:]` and
+`-[NSHTTPCookieStorage initWithStorageLocation:]`. The 10.7 headers do
+not declare them.
+
+A measurement of the 10.7 sysroot (i386 and x86_64) finds all names,
+types and values of the 10.7 SDK.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

@@ -29,6 +29,18 @@ typedef enum {
 #endif
 } NSURLRequestCachePolicy;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The kind of network traffic of a request. */
+enum {
+	NSURLNetworkServiceTypeDefault = 0,
+	NSURLNetworkServiceTypeVoIP = 1,
+	NSURLNetworkServiceTypeVideo = 2,
+	NSURLNetworkServiceTypeBackground = 3,
+	NSURLNetworkServiceTypeVoice = 4
+};
+typedef NSUInteger NSURLRequestNetworkServiceType;
+#endif
+
 /* A request: a URL, a cache policy, a timeout and the HTTP fields. */
 @interface NSURLRequest : NSObject <NSCoding, NSCopying, NSMutableCopying> {
 @private
@@ -42,6 +54,9 @@ typedef enum {
 - (NSURLRequestCachePolicy)cachePolicy;
 - (NSTimeInterval)timeoutInterval;
 - (NSURL *)mainDocumentURL;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (NSURLRequestNetworkServiceType)networkServiceType;
+#endif
 @end
 
 /* A request that can change after it is made. */
@@ -50,6 +65,9 @@ typedef enum {
 - (void)setCachePolicy:(NSURLRequestCachePolicy)policy;
 - (void)setTimeoutInterval:(NSTimeInterval)seconds;
 - (void)setMainDocumentURL:(NSURL *)URL;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)setNetworkServiceType:(NSURLRequestNetworkServiceType)networkServiceType;
+#endif
 @end
 
 @interface NSURLRequest (NSHTTPURLRequest)
@@ -59,6 +77,9 @@ typedef enum {
 - (NSData *)HTTPBody;
 - (NSInputStream *)HTTPBodyStream AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (BOOL)HTTPShouldHandleCookies;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (BOOL)HTTPShouldUsePipelining;
+#endif
 @end
 
 @interface NSMutableURLRequest (NSMutableHTTPURLRequest)
@@ -69,4 +90,7 @@ typedef enum {
 - (void)setHTTPBody:(NSData *)data;
 - (void)setHTTPBodyStream:(NSInputStream *)inputStream AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (void)setHTTPShouldHandleCookies:(BOOL)should;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)setHTTPShouldUsePipelining:(BOOL)shouldUsePipelining;
+#endif
 @end

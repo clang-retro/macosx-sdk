@@ -11,7 +11,9 @@
 FOUNDATION_EXPORT BOOL NSDebugEnabled;
 FOUNDATION_EXPORT BOOL NSZombieEnabled;
 FOUNDATION_EXPORT BOOL NSDeallocateZombies;
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
 FOUNDATION_EXPORT BOOL NSHangOnUncaughtException;
+#endif
 FOUNDATION_EXPORT BOOL NSIsFreedObject(id anObject);
 
 /* The stack of the current thread. */
@@ -53,8 +55,10 @@ FOUNDATION_EXPORT void _NSAutoreleaseHighWaterLog(NSUInteger count);
 
 /* The autorelease pools of the current thread. */
 @interface NSAutoreleasePool (NSAutoreleasePoolDebugging)
-+ (void)enableRelease:(BOOL)enable;
 + (void)showPools;
+/* Foundation of 10.7 does not have these methods. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
++ (void)enableRelease:(BOOL)enable;
 + (void)resetTotalAutoreleasedObjects;
 + (NSUInteger)totalAutoreleasedObjects;
 + (void)enableFreedObjectCheck:(BOOL)enable;
@@ -64,6 +68,7 @@ FOUNDATION_EXPORT void _NSAutoreleaseHighWaterLog(NSUInteger count);
 + (void)setPoolCountHighWaterMark:(NSUInteger)count;
 + (NSUInteger)poolCountHighWaterResolution;
 + (void)setPoolCountHighWaterResolution:(NSUInteger)res;
+#endif
 @end
 
 /* The keys of the debugging defaults. */

@@ -28,6 +28,11 @@ typedef enum {
 @private
 	void *_retro_NSExpression_reserved[2];
 }
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
++ (NSExpression *)expressionWithFormat:(NSString *)expressionFormat argumentArray:(NSArray *)arguments;
++ (NSExpression *)expressionWithFormat:(NSString *)expressionFormat, ...;
++ (NSExpression *)expressionWithFormat:(NSString *)expressionFormat arguments:(va_list)argList;
+#endif
 + (NSExpression *)expressionForConstantValue:(id)obj;
 + (NSExpression *)expressionForEvaluatedObject;
 + (NSExpression *)expressionForVariable:(NSString *)string;

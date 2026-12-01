@@ -51,6 +51,10 @@ FOUNDATION_EXPORT NSString * const NSFileHandleNotificationMonitorModes;
 - (void)acceptConnectionInBackgroundAndNotify;
 - (void)waitForDataInBackgroundAndNotifyForModes:(NSArray *)modes;
 - (void)waitForDataInBackgroundAndNotify;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 && NS_BLOCKS_AVAILABLE
+@property (copy) void (^readabilityHandler)(NSFileHandle *);
+@property (copy) void (^writeabilityHandler)(NSFileHandle *);
+#endif
 @end
 
 @interface NSFileHandle (NSFileHandlePlatformSpecific)

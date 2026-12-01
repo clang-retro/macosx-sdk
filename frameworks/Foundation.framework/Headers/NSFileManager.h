@@ -101,6 +101,16 @@ typedef NSUInteger NSFileManagerItemReplacementOptions;
 - (NSArray *)mountedVolumeURLsIncludingResourceValuesForKeys:(NSArray *)keys options:(NSVolumeEnumerationOptions)opts;
 - (BOOL)replaceItemAtURL:(NSURL *)url withItemAtURL:(NSURL *)url2 backupItemName:(NSString *)string options:(NSFileManagerItemReplacementOptions)opts resultingItemURL:(NSURL **)resultingItemURL error:(NSError **)error;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (BOOL)createDirectoryAtURL:(NSURL *)url withIntermediateDirectories:(BOOL)createIntermediates attributes:(NSDictionary *)attributes error:(NSError **)error;
+- (BOOL)createSymbolicLinkAtURL:(NSURL *)url withDestinationURL:(NSURL *)destURL error:(NSError **)error;
+- (BOOL)setUbiquitous:(BOOL)flag itemAtURL:(NSURL *)url destinationURL:(NSURL *)destinationURL error:(NSError **)error;
+- (BOOL)isUbiquitousItemAtURL:(NSURL *)url;
+- (BOOL)startDownloadingUbiquitousItemAtURL:(NSURL *)url error:(NSError **)error;
+- (BOOL)evictUbiquitousItemAtURL:(NSURL *)url error:(NSError **)error;
+- (NSURL *)URLForUbiquityContainerIdentifier:(NSString *)containerIdentifier;
+- (NSURL *)URLForPublishingUbiquitousItemAtURL:(NSURL *)url expirationDate:(NSDate **)outDate error:(NSError **)error;
+#endif
 @end
 
 /* The methods that the handler of a copy, move, link or remove can implement. */
@@ -110,7 +120,12 @@ typedef NSUInteger NSFileManagerItemReplacementOptions;
 @end
 
 /* The methods that the delegate of a file manager can implement (10.5). */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@protocol NSFileManagerDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSFileManagerFileOperationAdditions)
+#endif
 - (BOOL)fileManager:(NSFileManager *)fileManager shouldCopyItemAtPath:(NSString *)srcPath toPath:(NSString *)dstPath;
 - (BOOL)fileManager:(NSFileManager *)fileManager shouldProceedAfterError:(NSError *)error copyingItemAtPath:(NSString *)srcPath toPath:(NSString *)dstPath;
 - (BOOL)fileManager:(NSFileManager *)fileManager shouldMoveItemAtPath:(NSString *)srcPath toPath:(NSString *)dstPath;
@@ -173,6 +188,14 @@ FOUNDATION_EXPORT NSString * const NSFileSystemSize;
 FOUNDATION_EXPORT NSString * const NSFileSystemFreeSize;
 FOUNDATION_EXPORT NSString * const NSFileSystemNodes;
 FOUNDATION_EXPORT NSString * const NSFileSystemFreeNodes;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The key and the values of the data protection of a file. */
+FOUNDATION_EXPORT NSString * const NSFileProtectionKey;
+FOUNDATION_EXPORT NSString * const NSFileProtectionNone;
+FOUNDATION_EXPORT NSString * const NSFileProtectionComplete;
+FOUNDATION_EXPORT NSString * const NSFileProtectionCompleteUnlessOpen;
+FOUNDATION_EXPORT NSString * const NSFileProtectionCompleteUntilFirstUserAuthentication;
+#endif
 
 /* The methods that read the values of an attribute dictionary. */
 @interface NSDictionary (NSFileAttributes)

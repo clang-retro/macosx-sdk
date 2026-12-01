@@ -17,7 +17,14 @@
 enum {
 	NSCaseInsensitivePredicateOption = 0x01,
 	NSDiacriticInsensitivePredicateOption = 0x02
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+	,
+	NSNormalizedPredicateOption = 0x04
+#endif
 };
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+typedef NSUInteger NSComparisonPredicateOptions;
+#endif
 
 /* How a comparison uses a collection on the left side. */
 typedef enum {

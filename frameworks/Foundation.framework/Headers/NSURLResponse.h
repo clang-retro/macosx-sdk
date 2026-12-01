@@ -33,4 +33,7 @@
 - (NSInteger)statusCode;
 - (NSDictionary *)allHeaderFields;
 + (NSString *)localizedStringForStatusCode:(NSInteger)statusCode;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (id)initWithURL:(NSURL *)url statusCode:(NSInteger)statusCode HTTPVersion:(NSString *)HTTPVersion headerFields:(NSDictionary *)headerFields;
+#endif
 @end

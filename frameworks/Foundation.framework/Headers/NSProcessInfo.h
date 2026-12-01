@@ -46,4 +46,10 @@ enum {
 - (void)enableSuddenTermination;
 - (NSTimeInterval)systemUptime;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)disableAutomaticTermination:(NSString *)reason;
+- (void)enableAutomaticTermination:(NSString *)reason;
+- (void)setAutomaticTerminationSupportEnabled:(BOOL)flag;
+- (BOOL)automaticTerminationSupportEnabled;
+#endif
 @end

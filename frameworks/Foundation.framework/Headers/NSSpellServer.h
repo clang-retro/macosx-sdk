@@ -51,6 +51,9 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 - (NSArray *)spellServer:(NSSpellServer *)sender checkString:(NSString *)stringToCheck offset:(NSUInteger)offset types:(NSTextCheckingTypes)types options:(NSDictionary *)opts orthography:(NSOrthography *)orthography wordCount:(NSInteger *)wordCount;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (void)spellServer:(NSSpellServer *)sender recordResponse:(NSUInteger)response toCorrection:(NSString *)correction forWord:(NSString *)word language:(NSString *)language;
+#endif
 @end
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050

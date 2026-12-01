@@ -46,6 +46,11 @@
 - (NSIndexSet *)indexesWithOptions:(NSEnumerationOptions)options passingTest:(BOOL (^)(NSUInteger, BOOL *))predicate;
 #endif
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 && NS_BLOCKS_AVAILABLE
+- (void)enumerateRangesUsingBlock:(void (^)(NSRange, BOOL *))block;
+- (void)enumerateRangesWithOptions:(NSEnumerationOptions)opts usingBlock:(void (^)(NSRange, BOOL *))block;
+- (void)enumerateRangesInRange:(NSRange)range options:(NSEnumerationOptions)opts usingBlock:(void (^)(NSRange, BOOL *))block;
+#endif
 @end
 
 /* A set of indexes that can change after it is made. */

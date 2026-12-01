@@ -17,6 +17,11 @@ enum {
 	NSURLBookmarkCreationPreferFileIDResolution = (1UL << 8),
 	NSURLBookmarkCreationMinimalBookmark = (1UL << 9),
 	NSURLBookmarkCreationSuitableForBookmarkFile = (1UL << 10)
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+	,
+	NSURLBookmarkCreationWithSecurityScope = (1UL << 11),
+	NSURLBookmarkCreationSecurityScopeAllowOnlyReadAccess = (1UL << 12)
+#endif
 };
 typedef NSUInteger NSURLBookmarkCreationOptions;
 
@@ -24,6 +29,10 @@ typedef NSUInteger NSURLBookmarkCreationOptions;
 enum {
 	NSURLBookmarkResolutionWithoutUI = (1UL << 8),
 	NSURLBookmarkResolutionWithoutMounting = (1UL << 9)
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+	,
+	NSURLBookmarkResolutionWithSecurityScope = (1UL << 10)
+#endif
 };
 typedef NSUInteger NSURLBookmarkResolutionOptions;
 
@@ -80,6 +89,10 @@ typedef NSUInteger NSURLBookmarkFileCreationOptions;
 - (NSData *)bookmarkDataWithOptions:(NSURLBookmarkCreationOptions)options includingResourceValuesForKeys:(NSArray *)keys relativeToURL:(NSURL *)url error:(NSError **)error;
 - (id)initByResolvingBookmarkData:(NSData *)data options:(NSURLBookmarkResolutionOptions)opts relativeToURL:(NSURL *)url bookmarkDataIsStale:(BOOL *)isStale error:(NSError **)error;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (BOOL)startAccessingSecurityScopedResource;
+- (void)stopAccessingSecurityScopedResource;
+#endif
 @end
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
@@ -87,6 +100,9 @@ typedef NSUInteger NSURLBookmarkFileCreationOptions;
 @interface NSURL (NSURLPathUtilities)
 + (NSURL *)fileURLWithPathComponents:(NSArray *)pathComponents;
 - (NSURL *)URLByAppendingPathComponent:(NSString *)pathComponent;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (NSURL *)URLByAppendingPathComponent:(NSString *)pathComponent isDirectory:(BOOL)isDirectory;
+#endif
 - (NSURL *)URLByAppendingPathExtension:(NSString *)pathExtension;
 - (NSURL *)URLByDeletingLastPathComponent;
 - (NSURL *)URLByDeletingPathExtension;
@@ -165,4 +181,72 @@ FOUNDATION_EXPORT NSString * const NSURLVolumeSupportsSparseFilesKey;
 FOUNDATION_EXPORT NSString * const NSURLVolumeSupportsZeroRunsKey;
 FOUNDATION_EXPORT NSString * const NSURLVolumeSupportsCaseSensitiveNamesKey;
 FOUNDATION_EXPORT NSString * const NSURLVolumeSupportsCasePreservedNamesKey;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* More keys of the resource values of a file system URL (10.7). */
+FOUNDATION_EXPORT NSString * const NSURLFileResourceIdentifierKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeIdentifierKey;
+FOUNDATION_EXPORT NSString * const NSURLPreferredIOBlockSizeKey;
+FOUNDATION_EXPORT NSString * const NSURLIsReadableKey;
+FOUNDATION_EXPORT NSString * const NSURLIsWritableKey;
+FOUNDATION_EXPORT NSString * const NSURLIsExecutableKey;
+FOUNDATION_EXPORT NSString * const NSURLFileSecurityKey;
+FOUNDATION_EXPORT NSString * const NSURLIsMountTriggerKey;
+FOUNDATION_EXPORT NSString * const NSURLFileResourceTypeKey;
+
+/* The values of NSURLFileResourceTypeKey. */
+FOUNDATION_EXPORT NSString * const NSURLFileResourceTypeNamedPipe;
+FOUNDATION_EXPORT NSString * const NSURLFileResourceTypeCharacterSpecial;
+FOUNDATION_EXPORT NSString * const NSURLFileResourceTypeDirectory;
+FOUNDATION_EXPORT NSString * const NSURLFileResourceTypeBlockSpecial;
+FOUNDATION_EXPORT NSString * const NSURLFileResourceTypeRegular;
+FOUNDATION_EXPORT NSString * const NSURLFileResourceTypeSymbolicLink;
+FOUNDATION_EXPORT NSString * const NSURLFileResourceTypeSocket;
+FOUNDATION_EXPORT NSString * const NSURLFileResourceTypeUnknown;
+
+/* The total sizes of a file, with all its forks and its metadata. */
+FOUNDATION_EXPORT NSString * const NSURLTotalFileSizeKey;
+FOUNDATION_EXPORT NSString * const NSURLTotalFileAllocatedSizeKey;
+
+/* More keys of the resource values of a volume. */
+FOUNDATION_EXPORT NSString * const NSURLVolumeSupportsRootDirectoryDatesKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeSupportsVolumeSizesKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeSupportsRenamingKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeSupportsAdvisoryFileLockingKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeSupportsExtendedSecurityKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeIsBrowsableKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeMaximumFileSizeKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeIsEjectableKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeIsRemovableKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeIsInternalKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeIsAutomountedKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeIsLocalKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeIsReadOnlyKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeCreationDateKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeURLForRemountingKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeUUIDStringKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeNameKey;
+FOUNDATION_EXPORT NSString * const NSURLVolumeLocalizedNameKey;
+
+/* The keys of the resource values of an item in iCloud storage. */
+FOUNDATION_EXPORT NSString * const NSURLIsUbiquitousItemKey;
+FOUNDATION_EXPORT NSString * const NSURLUbiquitousItemHasUnresolvedConflictsKey;
+FOUNDATION_EXPORT NSString * const NSURLUbiquitousItemIsDownloadedKey;
+FOUNDATION_EXPORT NSString * const NSURLUbiquitousItemIsDownloadingKey;
+FOUNDATION_EXPORT NSString * const NSURLUbiquitousItemIsUploadedKey;
+FOUNDATION_EXPORT NSString * const NSURLUbiquitousItemIsUploadingKey;
+FOUNDATION_EXPORT NSString * const NSURLUbiquitousItemPercentDownloadedKey;
+FOUNDATION_EXPORT NSString * const NSURLUbiquitousItemPercentUploadedKey;
+
+/* The key of the keys that a promise of resource values did not set. */
+FOUNDATION_EXPORT NSString * const NSURLKeysOfUnsetValuesKey;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The security information of a file: owner, group and access control
+ * list. The value of NSURLFileSecurityKey. It is toll-free bridged with
+ * CFFileSecurity. */
+@interface NSFileSecurity : NSObject <NSCopying, NSCoding>
+@end
 #endif

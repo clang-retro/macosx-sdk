@@ -21,4 +21,8 @@
 - (void)finalize AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (NSString *)description;
 + (BOOL)respondsToSelector:(SEL)aSelector;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+- (BOOL)allowsWeakReference UNAVAILABLE_ATTRIBUTE;
+- (BOOL)retainWeakReference UNAVAILABLE_ATTRIBUTE;
+#endif
 @end
