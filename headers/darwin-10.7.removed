@@ -1,0 +1,25 @@
+# Headers and folders of the older releases that Mac OS X 10.7 does not
+# have. build-sysroot.sh removes them from the 10.7 sysroot.
+# - The PowerPC folders of xnu and Libm: xnu-1699 has no PowerPC files.
+#   (mach-o/ppc of cctools stays.)
+# - float.h, stdarg.h and varargs.h: Libc-763 does not install them. The
+#   compiler gives float.h and stdarg.h.
+# - protocols/dumprestore.h: Libc-763 does not install it.
+# - The FastCGI headers: 10.7 does not have libfcgi.
+architecture/ppc
+dev/ppc
+libkern/ppc
+mach/ppc
+pexpert/ppc
+ppc
+float.h
+stdarg.h
+varargs.h
+protocols/dumprestore.h
+fastcgi.h
+fcgi_stdio.h
+fcgiapp.h
+fcgimisc.h
+fcgio.h
+fcgios.h
+fcgi_config.h

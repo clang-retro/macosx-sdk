@@ -1,0 +1,19 @@
+# Mach interface headers of Mac OS X 10.7, made by MIG from the .defs files
+# of xnu-1699.22.73 into include-10.7/. Columns as in mig.list.
+mach/clock.h	xnu-1699.22.73/libsyscall/mach/clock.defs	-
+mach/clock_priv.h	xnu-1699.22.73/libsyscall/mach/clock_priv.defs	-
+mach/clock_reply.h	xnu-1699.22.73/libsyscall/mach/clock_reply.defs	-
+mach/host_priv.h	xnu-1699.22.73/libsyscall/mach/host_priv.defs	-
+mach/host_security.h	xnu-1699.22.73/libsyscall/mach/host_security.defs	-
+mach/ledger.h	xnu-1699.22.73/libsyscall/mach/ledger.defs	-
+mach/lock_set.h	xnu-1699.22.73/libsyscall/mach/lock_set.defs	-
+mach/mach_host.h	xnu-1699.22.73/libsyscall/mach/mach_host.defs	-
+mach/mach_port.h	xnu-1699.22.73/libsyscall/mach/mach_port.defs	-
+mach/mach_vm.h	xnu-1699.22.73/libsyscall/mach/mach_vm.defs	-
+mach/processor.h	xnu-1699.22.73/libsyscall/mach/processor.defs	-
+mach/processor_set.h	xnu-1699.22.73/libsyscall/mach/processor_set.defs	-
+mach/vm_map.h	xnu-1699.22.73/libsyscall/mach/vm_map.defs	-
+mach/i386/task.h	xnu-1699.22.73/libsyscall/mach/task.defs	i386
+mach/i386/thread_act.h	xnu-1699.22.73/libsyscall/mach/thread_act.defs	i386
+mach/x86_64/task.h	xnu-1699.22.73/libsyscall/mach/task.defs	x86_64
+mach/x86_64/thread_act.h	xnu-1699.22.73/libsyscall/mach/thread_act.defs	x86_64

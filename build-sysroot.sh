@@ -30,6 +30,18 @@ for release in "$@"; do
   10.[0-5]) ;;
   *) cp -R "$here/include-10.6/." "$root/usr/include/" ;;
   esac
+  # The headers of Mac OS X 10.7 (Libc-763, xnu-1699, libdispatch-187.5)
+  # replace those of 10.6. The headers of headers/darwin-10.7.removed
+  # are not in 10.7.
+  case $release in
+  10.[0-6]) ;;
+  *)
+    cp -R "$here/include-10.7/." "$root/usr/include/"
+    grep -v '^#' "$here/headers/darwin-10.7.removed" | while read -r h; do
+      rm -rf "${root:?}/usr/include/$h"
+    done
+    ;;
+  esac
   # The libraries of headers/darwin-10.5.manifest (APR, Subversion, neon,
   # expat and others) are only in Mac OS X 10.5. The older sysroots do
   # not get their headers, and not the folders that only they use.

@@ -12,7 +12,8 @@ Some programs use only APIs that are not in the x86_64 libraries of
 On x86_64, `carbonsizes.c` checks the sizes of the 64-bit SDK of 10.6
 (`headers/carbon-lp64-sizes.txt`). `dispatch.c`
 uses blocks and Grand Central Dispatch, and is only built for 10.6 and
-later. The script does not
+later. `lion.c` uses the C library and dispatch functions that are new
+in 10.7, and is only built for 10.7. The script does not
 build them for x86_64 (`X86_64_SKIP`). The other programs put the calls
 of 32-bit-only APIs in `#if !__LP64__`.
 
