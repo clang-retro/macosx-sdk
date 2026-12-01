@@ -16,7 +16,7 @@ SYSROOTS=${SYSROOTS:-$PWD/sysroots}
 CLANG=${CLANG:-clang}
 LD=${LD:-$(command -v powerpc-apple-darwin8-ld)}
 OUT=${OUT:-$PWD/build/link-check}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7
 mkdir -p "$OUT"
 fails=0
 
@@ -45,7 +45,7 @@ build() {
 
 for release in "$@"; do
   arches=ppc
-  case $release in 10.4|10.5) arches="ppc i386" ;; 10.6) arches="i386 x86_64" ;; esac
+  case $release in 10.4|10.5) arches="ppc i386" ;; 10.6|10.7) arches="i386 x86_64" ;; esac
   for arch in $arches; do
     build "$arch" "$release" hello "$here/link/hello.c"
     build "$arch" "$release" libsystem "$here/link/libsystem.c"
