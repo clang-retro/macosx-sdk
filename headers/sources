@@ -80,3 +80,11 @@ libdispatch libdispatch-84.5
 # A third column gives the git repository when it is not in
 # apple-oss-distributions. SQLite is the public domain source of sqlite.org.
 sqlite version-3.1.3 https://github.com/sqlite/sqlite
+# The C library, kernel and dispatch headers of Mac OS X 10.7.0
+# (headers/darwin-10.7.manifest).
+Libc Libc-763.11
+xnu xnu-1699.22.73
+Libm Libm-2026
+Libinfo Libinfo-406.17
+launchd launchd-392.18
+libdispatch libdispatch-187.5

@@ -1406,10 +1406,50 @@ headers for LP64 as follows:
 All changes keep the i386 headers the same. The Carbon structs have the
 x86_64 layout of the 10.6 SDK (see [carbon.md](carbon.md)).
 
+## The C library and kernel headers of 10.7
+
+The 10.7 sysroot gets the C library, kernel, Mach and Grand Central
+Dispatch headers of Mac OS X 10.7. `install-headers.py` installs them
+into `include-10.7/`. `build-sysroot.sh` copies `include-10.6/` and then
+`include-10.7/` over `include/` for 10.7. The folder has:
+
+- The headers of `headers/darwin-10.7.manifest`, from Libc-763.11,
+  xnu-1699.22.73, Libm-2026, Libinfo-406.17, launchd-392.18 and
+  libdispatch-187.5 (the versions of Mac OS X 10.7.0). These are the
+  headers of the 10.6 manifest from the 10.7 projects, and the new
+  headers `stdint.h`, `dispatch/data.h` and `dispatch/io.h`. The
+  transform `xnu107` removes the kernel-only, private and iOS blocks,
+  as the xnu build does. The transform `libc107` removes the
+  `//Begin-Libc` blocks and the `UNIFDEF_` blocks, as the Libc build
+  does for Mac OS X.
+- `sys/_symbol_aliasing.h` and `sys/_posix_availability.h`. The xnu
+  build makes them with scripts of `bsd/sys`. `install-headers.py` runs
+  these scripts with the releases of Mac OS X 10.0 to 10.7 and iOS 2.0
+  to 5.0.
+- The MIG headers of `headers/mig-10.7.list`, from the `.defs` files of
+  xnu-1699.22.73.
+- Our own `Availability.h` and `AvailabilityInternal.h`
+  (`headers/own-10.7/`), with `__MAC_10_7` and the iOS versions to 5.0.
+  They have no Apple text.
+- The patches of `headers/patches-10.7/`: the RPC prototypes, as for
+  10.6, and the 10.7 macros of `AvailabilityMacros.h`.
+
+`build-sysroot.sh` removes the headers of `headers/darwin-10.7.removed`
+from the 10.7 sysroot: the PowerPC folders of xnu (xnu-1699 has no
+PowerPC files), `float.h`, `stdarg.h` and `varargs.h` (the compiler
+gives them), `protocols/dumprestore.h`, and the FastCGI headers (10.7
+does not have libfcgi).
+
+A declaration of 10.7 (for example `strndup`, `getline` and
+`dispatch_io_create`) is a weak import when the deployment target is
+earlier than 10.7, as in the 10.7 SDK.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or
 `MAC_OS_X_VERSION_MIN_REQUIRED` when that is larger. The patch
 `headers/patches/AvailabilityMacros.h.patch` makes this change. Thus a
 program for 10.4 does not see the declarations of 10.5. Set
-`-DMAC_OS_X_VERSION_MAX_ALLOWED=1050` to see them.
+`-DMAC_OS_X_VERSION_MAX_ALLOWED=1050` to see them. In the 10.7 sysroot,
+the default is 10.7 (1070), as in the 10.7 SDK, and the file has the
+10.7 macros (`headers/patches-10.7/AvailabilityMacros.h.patch`).
