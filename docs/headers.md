@@ -1444,6 +1444,17 @@ A declaration of 10.7 (for example `strndup`, `getline` and
 `dispatch_io_create`) is a weak import when the deployment target is
 earlier than 10.7, as in the 10.7 SDK.
 
+## The APIs that 10.7 removed
+
+The framework headers of the 10.7 sysroot are those of the 10.6
+sysroot. `build-sysroot.sh` runs `tools/removed-apis.py` on the 10.7
+sysroot before `lp64-headers.py`. An API was removed in 10.7 when a
+library of 10.6 exports its symbol (for i386 or x86_64), but no library
+of 10.7 exports it. The script removes the one-line declaration of each
+removed API, as the 10.7 SDK does not declare it. Examples are the NSL
+Manager (`NSLCore.h` and the NSL functions of CommonPanels) and
+`IOSpinLock`.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

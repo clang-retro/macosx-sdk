@@ -81,6 +81,14 @@ DiscRecordingContent into DiscRecording. `MERGED_IN_10_5` names the
   library is not in 10.5, the script uses the 10.5 library with the same
   framework name or library base name, if there is only one.
 
+- `private PREV CUR` adds the private libraries that a library of CUR
+  re-exports. The extraction reads only the public libraries. In 10.7,
+  InstantMessage re-exports IMCore, which moved from `Frameworks` to
+  `PrivateFrameworks`. The IMCore block gets the symbols that
+  InstantMessage marks with `$ld$add$os10.N$` (IMService and the
+  IMPerson keys) and that IMCore of 10.6 exports, with the versions of
+  10.6. The `note` line of the block says so.
+
 To make the files again:
 
     for v in 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7; do
@@ -92,6 +100,9 @@ To make the files again:
       ../tools/derive-exports.py fill $1/ppc.exports $2/ppc.exports $3/ppc.exports
     done
     ../tools/derive-exports.py intersect 10.4/ppc.exports 10.5/i386.exports 10.4/i386.exports
+    for a in i386 x86_64; do
+      ../tools/derive-exports.py private 10.6/$a.exports 10.7/$a.exports
+    done
     rm 10.6/ppc.exports
 
 The script leaves out the libraries of Java, PHP and Apache.
