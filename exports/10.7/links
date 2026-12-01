@@ -53,6 +53,8 @@ System/Library/Frameworks/AudioToolbox.framework/AudioToolbox -> Versions/Curren
 System/Library/Frameworks/AudioToolbox.framework/Versions/Current -> A
 System/Library/Frameworks/AudioUnit.framework/AudioUnit -> Versions/Current/AudioUnit
 System/Library/Frameworks/AudioUnit.framework/Versions/Current -> A
+System/Library/Frameworks/Automator.framework/Automator -> Versions/Current/Automator
+System/Library/Frameworks/Automator.framework/Versions/Current -> A
 System/Library/Frameworks/CalendarStore.framework/CalendarStore -> Versions/Current/CalendarStore
 System/Library/Frameworks/CalendarStore.framework/Versions/Current -> A
 System/Library/Frameworks/Carbon.framework/Carbon -> Versions/Current/Carbon

@@ -46,8 +46,8 @@ the releases came from these sources:
 | 10.1 to 10.3 | The install CDs: the base system at the root of the CD and the Essentials and BSD packages. |
 | 10.4 | An installed system (10.4, PowerPC). |
 | 10.5 | An installed system (10.5.4, PowerPC and Intel). |
-| 10.6 | The install DVD (10.6, build 10A432): the BaseSystem, Essentials and BSD packages. Only the Intel files (i386 and x86_64) are kept, because 10.6 does not run on PowerPC. |
-| 10.7 | The install image (10.7, build 11A511): the BaseSystemBinaries, Essentials and BSD packages (i386 and x86_64). |
+| 10.6 | The install DVD (10.6, build 10A432): the BaseSystem, Essentials, BSD and Automator packages. Only the Intel files (i386 and x86_64) are kept, because 10.6 does not run on PowerPC. |
+| 10.7 | The install image (10.7, build 11A511): the BaseSystemBinaries, Essentials, BSD and Automator packages (i386 and x86_64). |
 
 The extraction did not find the libraries that vecLib.framework of
 10.3 and 10.4 loads. The load commands were read on a 10.4 system, and
