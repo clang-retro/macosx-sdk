@@ -56,7 +56,9 @@ for release in "$@"; do
     esac
     case $release in
     10.[0-6]) ;;
-    *) build "$arch" "$release" lion "$here/link/lion.c" -fblocks ;;
+    *) build "$arch" "$release" lion "$here/link/lion.c" -fblocks
+       build "$arch" "$release" coremedia "$here/link/coremedia.c" -framework CoreMedia \
+         -framework CoreFoundation ;;
     esac
     case $release in
     10.[0-5]) ;;
