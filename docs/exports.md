@@ -47,6 +47,7 @@ the releases came from these sources:
 | 10.4 | An installed system (10.4, PowerPC). |
 | 10.5 | An installed system (10.5.4, PowerPC and Intel). |
 | 10.6 | The install DVD (10.6, build 10A432): the BaseSystem, Essentials and BSD packages. Only the Intel files (i386 and x86_64) are kept, because 10.6 does not run on PowerPC. |
+| 10.7 | The install image (10.7, build 11A511): the BaseSystemBinaries, Essentials and BSD packages (i386 and x86_64). |
 
 The extraction did not find the libraries that vecLib.framework of
 10.3 and 10.4 loads. The load commands were read on a 10.4 system, and
@@ -82,7 +83,7 @@ DiscRecordingContent into DiscRecording. `MERGED_IN_10_5` names the
 
 To make the files again:
 
-    for v in 10.0 10.1 10.2 10.3 10.4 10.5 10.6; do
+    for v in 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7; do
       tools/extract-exports.py /path/to/root-$v exports/$v
     done
     cd exports
