@@ -53,3 +53,15 @@ enum {
 	NSURLErrorDownloadDecodingFailedMidStream = -3006,
 	NSURLErrorDownloadDecodingFailedToComplete = -3007
 };
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The keys of the user information of an NSURLErrorDomain error. */
+FOUNDATION_EXPORT NSString * const NSURLErrorFailingURLErrorKey;
+FOUNDATION_EXPORT NSString * const NSURLErrorFailingURLStringErrorKey;
+FOUNDATION_EXPORT NSString * const NSURLErrorFailingURLPeerTrustErrorKey;
+
+/* The server asks for a client certificate. */
+enum {
+	NSURLErrorClientCertificateRequired = -1206
+};
+#endif

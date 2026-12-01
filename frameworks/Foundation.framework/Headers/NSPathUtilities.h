@@ -74,3 +74,18 @@ FOUNDATION_EXPORT NSArray *NSSearchPathForDirectoriesInDomains(NSSearchPathDirec
 - (NSUInteger)completePathIntoString:(NSString **)outputName caseSensitive:(BOOL)flag matchesIntoArray:(NSArray **)outputArray filterTypes:(NSArray *)filterTypes;
 - (NSArray *)stringsByAppendingPaths:(NSArray *)paths;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The directories that came with 10.6. */
+enum {
+	NSAutosavedInformationDirectory = 11,
+	NSInputMethodsDirectory = 16,
+	NSMoviesDirectory = 17,
+	NSMusicDirectory = 18,
+	NSPicturesDirectory = 19,
+	NSPrinterDescriptionDirectory = 20,
+	NSSharedPublicDirectory = 21,
+	NSPreferencePanesDirectory = 22,
+	NSItemReplacementDirectory = 99
+};
+#endif

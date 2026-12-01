@@ -45,4 +45,7 @@ FOUNDATION_EXPORT NSString * const NSHTTPCookiePort;
 - (NSString *)comment;
 - (NSURL *)commentURL;
 - (NSArray *)portList;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (BOOL)isHTTPOnly;
+#endif
 @end

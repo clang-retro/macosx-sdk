@@ -25,6 +25,11 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 - (BOOL)evaluateWithObject:(id)object substitutionVariables:(NSDictionary *)bindings;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if NS_BLOCKS_AVAILABLE
++ (NSPredicate *)predicateWithBlock:(BOOL (^)(id, NSDictionary *))block;
+#endif
+#endif
 @end
 
 /* Filter an array with a predicate. */

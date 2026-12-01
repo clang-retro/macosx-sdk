@@ -48,6 +48,14 @@
 - (NSSet *)setByAddingObjectsFromArray:(NSArray *)other;
 - (NSSet *)setByAddingObjectsFromSet:(NSSet *)other;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if NS_BLOCKS_AVAILABLE
+- (void)enumerateObjectsUsingBlock:(void (^)(id, BOOL *))block;
+- (void)enumerateObjectsWithOptions:(NSEnumerationOptions)options usingBlock:(void (^)(id, BOOL *))block;
+- (NSSet *)objectsPassingTest:(BOOL (^)(id, BOOL *))predicate;
+- (NSSet *)objectsWithOptions:(NSEnumerationOptions)options passingTest:(BOOL (^)(id, BOOL *))predicate;
+#endif
+#endif
 @end
 
 /* An unordered set of distinct objects that can change. */

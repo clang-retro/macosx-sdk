@@ -20,6 +20,13 @@
 #define FOUNDATION_EXPORT extern
 #define FOUNDATION_IMPORT extern
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if defined(__cplusplus)
+#define FOUNDATION_EXTERN extern "C"
+#else
+#define FOUNDATION_EXTERN extern
+#endif
+#endif
 #define FOUNDATION_STATIC_INLINE static __inline__
 #define FOUNDATION_EXTERN_INLINE extern __inline__
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
@@ -31,6 +38,26 @@
 #endif
 #ifndef NS_FORMAT_FUNCTION
 #define NS_FORMAT_FUNCTION(F, A)
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* A function or method that returns a format string from its argument A. */
+#ifndef NS_FORMAT_ARGUMENT
+#define NS_FORMAT_ARGUMENT(A) __attribute__ ((format_arg(A)))
+#endif
+
+/* A function or method that returns an object that the caller owns. */
+#ifndef NS_RETURNS_RETAINED
+#define NS_RETURNS_RETAINED __attribute__((ns_returns_retained))
+#endif
+
+/* Properties that are nonatomic only on iPhone OS. */
+#define NS_NONATOMIC_IPHONEONLY
+
+/* Blocks are available when the compiler supports them (-fblocks). */
+#if defined(__BLOCKS__) && !defined(NS_BLOCKS_AVAILABLE)
+#define NS_BLOCKS_AVAILABLE 1
+#endif
 #endif
 
 /* The availability macros of Mac OS X 10.7 and later: NS_AVAILABLE(10_7, NA)
@@ -60,7 +87,28 @@ typedef enum _NSComparisonResult {
 	NSOrderedDescending
 } NSComparisonResult;
 
-enum { NSNotFound = 0x7fffffff };
+enum { NSNotFound = NSIntegerMax };
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if NS_BLOCKS_AVAILABLE
+/* A block that compares two objects. */
+typedef NSComparisonResult (^NSComparator)(id obj1, id obj2);
+#endif
+
+/* Options for the methods that enumerate the objects of a collection with a block. */
+enum {
+	NSEnumerationConcurrent = (1UL << 0),
+	NSEnumerationReverse = (1UL << 1)
+};
+typedef NSUInteger NSEnumerationOptions;
+
+/* Options for the methods that sort with a block. */
+enum {
+	NSSortConcurrent = (1UL << 0),
+	NSSortStable = (1UL << 4)
+};
+typedef NSUInteger NSSortOptions;
+#endif
 
 @class NSString, Protocol;
 
@@ -105,6 +153,15 @@ FOUNDATION_EXPORT double NSFoundationVersionNumber;
 #define NSFoundationVersionNumber10_4_9 567.29
 #define NSFoundationVersionNumber10_4_10 567.29
 #define NSFoundationVersionNumber10_4_11 567.36
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#define NSFoundationVersionNumber10_5 677.00
+#define NSFoundationVersionNumber10_5_1 677.10
+#define NSFoundationVersionNumber10_5_2 677.15
+#define NSFoundationVersionNumber10_5_3 677.19
+#define NSFoundationVersionNumber10_5_4 677.19
+#define NSFoundationVersionNumber10_5_5 677.21
+#define NSFoundationVersionNumber10_5_6 677.22
+#endif
 
 FOUNDATION_EXPORT NSString *NSStringFromSelector(SEL aSelector);
 FOUNDATION_EXPORT SEL NSSelectorFromString(NSString *aSelectorName);

@@ -33,7 +33,12 @@ FOUNDATION_EXPORT NSString * const NSPortDidBecomeInvalidNotification;
 @end
 
 /* The method that the delegate of a port implements. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSPortDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSPortDelegateMethods)
+#endif
 - (void)handlePortMessage:(NSPortMessage *)message;
 @end
 
@@ -64,7 +69,12 @@ enum {
 @end
 
 /* The method that the delegate of a Mach port can implement. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSMachPortDelegate <NSPortDelegate>
+@optional
+#else
 @interface NSObject (NSMachPortDelegateMethods)
+#endif
 - (void)handleMachMessage:(void *)msg;
 @end
 

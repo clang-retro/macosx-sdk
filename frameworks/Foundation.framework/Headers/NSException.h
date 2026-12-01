@@ -51,6 +51,9 @@ FOUNDATION_EXPORT NSString * const NSOldStyleException;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 - (NSArray *)callStackReturnAddresses;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSArray *)callStackSymbols;
+#endif
 @end
 
 /* The function that is called for an exception that no handler catches. */
@@ -147,3 +150,8 @@ FOUNDATION_EXPORT NSException *_NSExceptionObjectFromHandler2(NSHandler2 *handle
 #define NSCAssert1(c, d, a1) _NSCAssertBody((c), (d), (a1), 0, 0, 0, 0)
 #define NSCAssert(c, d) _NSCAssertBody((c), (d), 0, 0, 0, 0, 0)
 #define NSCParameterAssert(c) _NSCAssertBody((c), @"Invalid parameter not satisfying: %s", #c, 0, 0, 0, 0)
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The key of the assertion handler in the dictionary of the thread. */
+FOUNDATION_EXPORT NSString * const NSAssertionHandlerKey;
+#endif

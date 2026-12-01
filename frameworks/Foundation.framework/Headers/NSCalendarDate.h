@@ -47,13 +47,19 @@
 #endif
 @end
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1060
 /* Dates from the words of a natural language, for example "next Tuesday". */
 @interface NSDate (NSNaturalLangage)
 + (id)dateWithNaturalLanguageString:(NSString *)string locale:(id)locale;
 + (id)dateWithNaturalLanguageString:(NSString *)string;
 @end
+#endif
 
 @interface NSDate (NSCalendarDateExtras)
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (id)dateWithNaturalLanguageString:(NSString *)string locale:(id)locale;
++ (id)dateWithNaturalLanguageString:(NSString *)string;
+#endif
 + (id)dateWithString:(NSString *)aString;
 - (NSCalendarDate *)dateWithCalendarFormat:(NSString *)format timeZone:(NSTimeZone *)aTimeZone;
 - (NSString *)descriptionWithCalendarFormat:(NSString *)format timeZone:(NSTimeZone *)aTimeZone locale:(id)locale;

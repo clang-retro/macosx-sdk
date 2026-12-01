@@ -33,6 +33,19 @@
 - (BOOL)containsIndexesInRange:(NSRange)range;
 - (BOOL)containsIndexes:(NSIndexSet *)indexSet;
 - (BOOL)intersectsIndexesInRange:(NSRange)range;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if NS_BLOCKS_AVAILABLE
+- (void)enumerateIndexesInRange:(NSRange)range options:(NSEnumerationOptions)opts usingBlock:(void (^)(NSUInteger, BOOL *))block;
+- (void)enumerateIndexesUsingBlock:(void (^)(NSUInteger, BOOL *))block;
+- (void)enumerateIndexesWithOptions:(NSEnumerationOptions)options usingBlock:(void (^)(NSUInteger, BOOL *))block;
+- (NSUInteger)indexInRange:(NSRange)range options:(NSEnumerationOptions)opts passingTest:(BOOL (^)(NSUInteger, BOOL *))predicate;
+- (NSUInteger)indexPassingTest:(BOOL (^)(NSUInteger, BOOL *))predicate;
+- (NSUInteger)indexWithOptions:(NSEnumerationOptions)options passingTest:(BOOL (^)(NSUInteger, BOOL *))predicate;
+- (NSIndexSet *)indexesInRange:(NSRange)range options:(NSEnumerationOptions)opts passingTest:(BOOL (^)(NSUInteger, BOOL *))predicate;
+- (NSIndexSet *)indexesPassingTest:(BOOL (^)(NSUInteger, BOOL *))predicate;
+- (NSIndexSet *)indexesWithOptions:(NSEnumerationOptions)options passingTest:(BOOL (^)(NSUInteger, BOOL *))predicate;
+#endif
+#endif
 @end
 
 /* A set of indexes that can change after it is made. */

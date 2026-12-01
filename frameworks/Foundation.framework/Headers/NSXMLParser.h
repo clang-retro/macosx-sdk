@@ -42,7 +42,12 @@
 @end
 
 /* The methods that the delegate of a parser can have. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSXMLParserDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSXMLParserDelegateEventAdditions)
+#endif
 - (void)parserDidStartDocument:(NSXMLParser *)parser;
 - (void)parserDidEndDocument:(NSXMLParser *)parser;
 - (void)parser:(NSXMLParser *)parser foundNotationDeclarationWithName:(NSString *)name publicID:(NSString *)publicID systemID:(NSString *)systemID;

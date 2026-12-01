@@ -109,4 +109,10 @@ typedef NSUInteger NSDateFormatterBehavior;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 - (id)init;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (NSString *)dateFormatFromTemplate:(NSString *)tmplate options:(NSUInteger)opts locale:(NSLocale *)locale;
++ (NSString *)localizedStringFromDate:(NSDate *)date dateStyle:(NSDateFormatterStyle)dateStyle timeStyle:(NSDateFormatterStyle)timeStyle;
+- (BOOL)doesRelativeDateFormatting;
+- (void)setDoesRelativeDateFormatting:(BOOL)flag;
+#endif
 @end

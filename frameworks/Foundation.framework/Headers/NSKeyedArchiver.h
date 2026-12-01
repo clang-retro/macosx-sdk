@@ -66,7 +66,12 @@ FOUNDATION_EXPORT NSString * const NSInvalidUnarchiveOperationException;
 @end
 
 /* The methods that the delegate of a keyed archiver can implement. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSKeyedArchiverDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSKeyedArchiverDelegate)
+#endif
 - (id)archiver:(NSKeyedArchiver *)archiver willEncodeObject:(id)object;
 - (void)archiver:(NSKeyedArchiver *)archiver didEncodeObject:(id)object;
 - (void)archiver:(NSKeyedArchiver *)archiver willReplaceObject:(id)object withObject:(id)newObject;
@@ -75,7 +80,12 @@ FOUNDATION_EXPORT NSString * const NSInvalidUnarchiveOperationException;
 @end
 
 /* The methods that the delegate of a keyed unarchiver can implement. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSKeyedUnarchiverDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSKeyedUnarchiverDelegate)
+#endif
 - (Class)unarchiver:(NSKeyedUnarchiver *)unarchiver cannotDecodeObjectOfClassName:(NSString *)name originalClasses:(NSArray *)classNames;
 - (id)unarchiver:(NSKeyedUnarchiver *)unarchiver didDecodeObject:(id)object;
 - (void)unarchiver:(NSKeyedUnarchiver *)unarchiver willReplaceObject:(id)object withObject:(id)newObject;

@@ -51,6 +51,10 @@ FOUNDATION_EXPORT NSString * const NSRegistrationDomain;
 - (BOOL)synchronize;
 - (BOOL)objectIsForcedForKey:(NSString *)key AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 - (BOOL)objectIsForcedForKey:(NSString *)key inDomain:(NSString *)domain AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSURL *)URLForKey:(NSString *)key;
+- (void)setURL:(NSURL *)url forKey:(NSString *)key;
+#endif
 @end
 
 FOUNDATION_EXPORT NSString * const NSUserDefaultsDidChangeNotification;

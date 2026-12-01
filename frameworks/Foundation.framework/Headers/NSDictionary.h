@@ -5,7 +5,7 @@
 #import <Foundation/NSObject.h>
 #import <Foundation/NSEnumerator.h>
 
-@class NSArray, NSString;
+@class NSArray, NSString, NSSet;
 
 /* A set of key and value pairs that does not change after it is made. */
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
@@ -52,6 +52,16 @@
 - (id)initWithContentsOfURL:(NSURL *)url;
 - (id)initWithDictionary:(NSDictionary *)dictionary copyItems:(BOOL)flag;
 - (BOOL)writeToURL:(NSURL *)url atomically:(BOOL)atomically;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if NS_BLOCKS_AVAILABLE
+- (void)enumerateKeysAndObjectsUsingBlock:(void (^)(id, id, BOOL *))block;
+- (void)enumerateKeysAndObjectsWithOptions:(NSEnumerationOptions)options usingBlock:(void (^)(id, id, BOOL *))block;
+- (NSSet *)keysOfEntriesPassingTest:(BOOL (^)(id, id, BOOL *))predicate;
+- (NSSet *)keysOfEntriesWithOptions:(NSEnumerationOptions)opts passingTest:(BOOL (^)(id, id, BOOL *))predicate;
+- (NSArray *)keysSortedByValueUsingComparator:(NSComparator)cmptr;
+- (NSArray *)keysSortedByValueWithOptions:(NSSortOptions)opts usingComparator:(NSComparator)cmptr;
+#endif
 #endif
 @end
 

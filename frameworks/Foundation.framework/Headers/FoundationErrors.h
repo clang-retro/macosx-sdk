@@ -61,3 +61,16 @@ enum {
 #endif
 
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Errors of the 10.6 file system and property list APIs. */
+enum {
+	NSFileWriteVolumeReadOnlyError = 642,
+	NSPropertyListReadCorruptError = 3840,
+	NSPropertyListReadUnknownVersionError = 3841,
+	NSPropertyListReadStreamError = 3842,
+	NSPropertyListWriteStreamError = 3851,
+	NSPropertyListErrorMinimum = 3840,
+	NSPropertyListErrorMaximum = 4095
+};
+#endif

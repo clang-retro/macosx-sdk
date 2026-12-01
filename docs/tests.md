@@ -15,7 +15,7 @@ uses blocks and Grand Central Dispatch, and is only built for 10.6 and
 later. `lion.c` uses the C library and dispatch functions that are new
 in 10.7, and is only built for 10.7. `coremedia.c` uses the Core Media
 functions of 10.7 (time, block buffer, format description, sample
-buffer and queues), and is only built for 10.7. `foundation105.m` uses the Foundation APIs of 10.5 (a `for ... in` loop, `NSRectFromCGRect`, the properties of `NSPointerFunctions` and the new `NSString` methods), and is built for 10.5 and later. `frameworks107.m` uses the
+buffer and queues), and is only built for 10.7. `foundation105.m` uses the Foundation APIs of 10.5 (a `for ... in` loop, `NSRectFromCGRect`, the properties of `NSPointerFunctions` and the new `NSString` methods), and is built for 10.5 and later. `foundation106.m` uses the Foundation APIs of 10.6 (blocks, `NSCache`, the resource keys of `NSURL` and the delegate protocols), and is built for 10.6 and later. `frameworks107.m` uses the
 other frameworks of 10.7 (AVFoundation, StoreKit, IMServicePlugIn, GSS,
 VideoDecodeAcceleration and CoreMediaIO), and is only built for 10.7. `instantmessage.m` uses IMService,
 which InstantMessage re-exports from IMCore from 10.6, and is only

@@ -57,6 +57,11 @@ FOUNDATION_EXPORT NSString * const NSFileHandleNotificationMonitorModes;
 - (id)initWithFileDescriptor:(int)fd closeOnDealloc:(BOOL)closeopt;
 - (id)initWithFileDescriptor:(int)fd;
 - (int)fileDescriptor;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (id)fileHandleForReadingFromURL:(NSURL *)url error:(NSError **)error;
++ (id)fileHandleForUpdatingURL:(NSURL *)url error:(NSError **)error;
++ (id)fileHandleForWritingToURL:(NSURL *)url error:(NSError **)error;
+#endif
 @end
 
 /* A pipe: a file handle to read from and a file handle to write to. */

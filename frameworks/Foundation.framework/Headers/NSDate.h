@@ -41,4 +41,14 @@ typedef double NSTimeInterval;
 - (id)initWithTimeIntervalSinceReferenceDate:(NSTimeInterval)secsToBeAdded;
 - (id)initWithTimeInterval:(NSTimeInterval)secsToBeAdded sinceDate:(NSDate *)anotherDate;
 - (id)initWithTimeIntervalSinceNow:(NSTimeInterval)secsToBeAddedToNow;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (id)dateWithTimeInterval:(NSTimeInterval)timeInterval sinceDate:(NSDate *)date;
+- (id)dateByAddingTimeInterval:(NSTimeInterval)ti;
+- (id)initWithTimeIntervalSince1970:(NSTimeInterval)ti;
+#endif
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The system posts this notification when the clock of the system changes. */
+FOUNDATION_EXPORT NSString * const NSSystemClockDidChangeNotification;
+#endif

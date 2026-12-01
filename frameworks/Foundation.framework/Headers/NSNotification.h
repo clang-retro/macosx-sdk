@@ -6,7 +6,7 @@
  */
 #import <Foundation/NSObject.h>
 
-@class NSString, NSDictionary;
+@class NSString, NSDictionary, NSOperationQueue;
 
 /* A notification: its name, the object that sent it and more facts. */
 @interface NSNotification : NSObject <NSCopying, NSCoding>
@@ -29,6 +29,9 @@
 }
 + (id)defaultCenter;
 - (void)addObserver:(id)observer selector:(SEL)aSelector name:(NSString *)aName object:(id)anObject;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 && NS_BLOCKS_AVAILABLE
+- (id)addObserverForName:(NSString *)name object:(id)obj queue:(NSOperationQueue *)queue usingBlock:(void (^)(NSNotification *))block;
+#endif
 - (void)postNotification:(NSNotification *)notification;
 - (void)postNotificationName:(NSString *)aName object:(id)anObject;
 - (void)postNotificationName:(NSString *)aName object:(id)anObject userInfo:(NSDictionary *)aUserInfo;

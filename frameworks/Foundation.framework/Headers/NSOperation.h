@@ -39,6 +39,15 @@ typedef NSInteger NSOperationQueuePriority;
 - (NSArray *)dependencies;
 - (NSOperationQueuePriority)queuePriority;
 - (void)setQueuePriority:(NSOperationQueuePriority)p;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if NS_BLOCKS_AVAILABLE
+- (void (^)(void))completionBlock;
+- (void)setCompletionBlock:(void (^)(void))block;
+#endif
+- (void)setThreadPriority:(double)threadPriority;
+- (double)threadPriority;
+- (void)waitUntilFinished;
+#endif
 @end
 
 /* An operation that sends an invocation. */
@@ -56,6 +65,19 @@ typedef NSInteger NSOperationQueuePriority;
 
 FOUNDATION_EXPORT NSString * const NSInvocationOperationVoidResultException;
 FOUNDATION_EXPORT NSString * const NSInvocationOperationCancelledException;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 && NS_BLOCKS_AVAILABLE
+/* An operation that runs one or more blocks. */
+@interface NSBlockOperation : NSOperation {
+@private
+	id _retro_block;
+	void *_retro_blockReserved;
+}
++ (id)blockOperationWithBlock:(void (^)(void))block;
+- (void)addExecutionBlock:(void (^)(void))block;
+- (NSArray *)executionBlocks;
+@end
+#endif
 
 /* The default maximum of operations that a queue runs at one time. */
 enum {
@@ -76,6 +98,17 @@ enum {
 - (BOOL)isSuspended;
 - (void)cancelAllOperations;
 - (void)waitUntilAllOperationsAreFinished;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (id)currentQueue;
++ (id)mainQueue;
+#if NS_BLOCKS_AVAILABLE
+- (void)addOperationWithBlock:(void (^)(void))block;
+#endif
+- (void)addOperations:(NSArray *)operations waitUntilFinished:(BOOL)flag;
+- (NSString *)name;
+- (NSUInteger)operationCount;
+- (void)setName:(NSString *)name;
+#endif
 @end
 
 #endif
