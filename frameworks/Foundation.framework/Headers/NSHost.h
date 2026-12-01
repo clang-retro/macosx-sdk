@@ -25,4 +25,7 @@
 - (NSArray *)names;
 - (NSString *)address;
 - (NSArray *)addresses;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSString *)localizedName;
+#endif
 @end

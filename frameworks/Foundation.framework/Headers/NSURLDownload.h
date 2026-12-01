@@ -41,4 +41,8 @@
 - (void)download:(NSURLDownload *)download didCreateDestination:(NSString *)path;
 - (void)downloadDidFinish:(NSURLDownload *)download;
 - (void)download:(NSURLDownload *)download didFailWithError:(NSError *)error;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (BOOL)download:(NSURLDownload *)download canAuthenticateAgainstProtectionSpace:(NSURLProtectionSpace *)protectionSpace;
+- (BOOL)downloadShouldUseCredentialStorage:(NSURLDownload *)download;
+#endif
 @end

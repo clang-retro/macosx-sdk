@@ -50,7 +50,12 @@
 @end
 
 /* The methods that the delegate of a query can have. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSMetadataQueryDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSMetadataQueryDelegate)
+#endif
 - (id)metadataQuery:(NSMetadataQuery *)query replacementObjectForResultObject:(NSMetadataItem *)result;
 - (id)metadataQuery:(NSMetadataQuery *)query replacementValueForAttribute:(NSString *)attrName value:(id)attrValue;
 @end

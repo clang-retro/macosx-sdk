@@ -121,6 +121,9 @@
 #import <Foundation/NSAppleScript.h>
 #import <Foundation/NSMetadata.h>
 #import <Foundation/NSOperation.h>
+#import <Foundation/NSCache.h>
+#import <Foundation/NSOrthography.h>
+#import <Foundation/NSTextCheckingResult.h>
 #import <Foundation/NSGarbageCollector.h>
 #import <Foundation/NSClassDescription.h>
 #import <Foundation/NSSpellServer.h>

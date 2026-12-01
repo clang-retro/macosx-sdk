@@ -41,4 +41,9 @@ enum {
 - (unsigned long long)physicalMemory AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 - (unsigned int)processorCount AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (unsigned int)activeProcessorCount AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (void)disableSuddenTermination;
+- (void)enableSuddenTermination;
+- (NSTimeInterval)systemUptime;
+#endif
 @end

@@ -6,7 +6,7 @@
 #import <Foundation/NSObject.h>
 #include <CoreFoundation/CFPropertyList.h>
 
-@class NSData, NSString;
+@class NSData, NSString, NSError, NSInputStream, NSOutputStream;
 
 /* How mutable the objects of a property list that is read are. */
 typedef enum {
@@ -22,6 +22,12 @@ typedef enum {
 	NSPropertyListBinaryFormat_v1_0 = kCFPropertyListBinaryFormat_v1_0
 } NSPropertyListFormat;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The options of the methods that read and write property lists. */
+typedef NSUInteger NSPropertyListReadOptions;
+typedef NSUInteger NSPropertyListWriteOptions;
+#endif
+
 /* Changes property lists to and from data. */
 @interface NSPropertyListSerialization : NSObject {
 	void *_retro_NSPropertyListSerialization_reserved[6];
@@ -29,4 +35,11 @@ typedef enum {
 + (BOOL)propertyList:(id)plist isValidForFormat:(NSPropertyListFormat)format;
 + (NSData *)dataFromPropertyList:(id)plist format:(NSPropertyListFormat)format errorDescription:(NSString **)errorString;
 + (id)propertyListFromData:(NSData *)data mutabilityOption:(NSPropertyListMutabilityOptions)opt format:(NSPropertyListFormat *)format errorDescription:(NSString **)errorString;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (NSData *)dataWithPropertyList:(id)propertyList format:(NSPropertyListFormat)format options:(NSPropertyListWriteOptions)opts error:(NSError **)error;
++ (id)propertyListWithData:(NSData *)data options:(NSPropertyListReadOptions)opts format:(NSPropertyListFormat *)format error:(NSError **)error;
++ (id)propertyListWithStream:(NSInputStream *)stream options:(NSPropertyListReadOptions)opts format:(NSPropertyListFormat *)format error:(NSError **)error;
++ (NSInteger)writePropertyList:(id)propertyList toStream:(NSOutputStream *)toStream format:(NSPropertyListFormat)format options:(NSPropertyListWriteOptions)opts error:(NSError **)error;
+#endif
 @end
+

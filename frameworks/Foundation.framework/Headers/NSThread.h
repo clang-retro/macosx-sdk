@@ -40,6 +40,9 @@
 - (void)cancel AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (void)start AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (void)main AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (NSArray *)callStackSymbols;
+#endif
 @end
 
 FOUNDATION_EXPORT NSString * const NSWillBecomeMultiThreadedNotification;

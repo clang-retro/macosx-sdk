@@ -1576,6 +1576,37 @@ enums do not have a typedef name, and the instance variables of the
 classes are not the same (`compare` shows these as different hashes).
 The next releases change these.
 
+## Foundation of 10.6
+
+The 10.6 additions are in blocks that only
+`MAC_OS_X_VERSION_MAX_ALLOWED >= 1060` sees. The methods that take a
+block are also in `#if NS_BLOCKS_AVAILABLE`, thus a compiler without
+blocks (`-fblocks`) can still use the headers. The 10.6 additions are:
+
+- New headers: `NSCache.h`, `NSOrthography.h` and
+  `NSTextCheckingResult.h`. New classes: `NSBlockOperation` and
+  `NSPurgeableData`, and the `NSDiscardableContent` protocol.
+- The methods that take a block or an `NSComparator` (for example
+  `enumerateObjectsUsingBlock:`), and the `NSEnumerationOptions`,
+  `NSSortOptions` and other option types.
+- The URL methods of `NSFileManager`, `NSBundle` and `NSFileHandle`,
+  the bookmark and resource value methods of `NSURL` and their keys,
+  and `NSURL (NSURLPathUtilities)`.
+- The certificate methods of `NSURLCredential` and
+  `NSURLProtectionSpace` (they use the Security types).
+- The delegate protocols. In 10.6 the informal delegate categories (for
+  example `NSObject (NSNetServiceDelegateMethods)`) became formal
+  protocols with optional methods (`NSNetServiceDelegate`). For 10.5 and
+  earlier the headers keep the categories.
+- `NS_BLOCKS_AVAILABLE`, `NS_RETURNS_RETAINED`, `NS_FORMAT_ARGUMENT`,
+  `FOUNDATION_EXTERN` and the `NSFoundationVersionNumber10_5` macros.
+
+On x86_64, `NSNotFound` is `NSIntegerMax` and the edges of
+`NSRectEdge` are the edges of CoreGraphics, as in the 10.6 SDK.
+
+A measurement of the 10.6 sysroot (i386 and x86_64) finds all names,
+types and values of the 10.6 SDK.
+
 ## AvailabilityMacros
 
 `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.4 (1040) by default, or

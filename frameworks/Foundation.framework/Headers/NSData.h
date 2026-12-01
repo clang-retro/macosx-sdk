@@ -20,6 +20,28 @@ enum {
 };
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Options for the methods that read a data object. */
+enum {
+	NSDataReadingMapped = 1UL << 0,
+	NSDataReadingUncached = 1UL << 1
+};
+typedef NSUInteger NSDataReadingOptions;
+
+/* Options for the methods that write a data object. */
+enum {
+	NSDataWritingAtomic = 1UL << 0
+};
+typedef NSUInteger NSDataWritingOptions;
+
+/* Options for rangeOfData:options:range:. */
+enum {
+	NSDataSearchBackwards = 1UL << 0,
+	NSDataSearchAnchored = 1UL << 1
+};
+typedef NSUInteger NSDataSearchOptions;
+#endif
+
 /* A buffer of bytes that does not change after it is made. */
 @interface NSData : NSObject <NSCopying, NSMutableCopying, NSCoding>
 - (unsigned)length;
@@ -50,20 +72,35 @@ enum {
 - (id)initWithData:(NSData *)data;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 + (id)dataWithContentsOfFile:(NSString *)path options:(NSUInteger)opts error:(NSError **)error;
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1060
 + (id)dataWithContentsOfMappedFile:(NSString *)path;
+#endif
 + (id)dataWithContentsOfURL:(NSURL *)url options:(NSUInteger)opts error:(NSError **)error;
 + (id)dataWithContentsOfURL:(NSURL *)url;
 - (id)initWithContentsOfFile:(NSString *)path options:(NSUInteger)opts error:(NSError **)error;
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1060
 - (id)initWithContentsOfMappedFile:(NSString *)path;
+#endif
 - (id)initWithContentsOfURL:(NSURL *)url options:(NSUInteger)opts error:(NSError **)error;
 - (id)initWithContentsOfURL:(NSURL *)url;
 - (BOOL)writeToFile:(NSString *)path options:(NSUInteger)opts error:(NSError **)error;
 - (BOOL)writeToURL:(NSURL *)url atomically:(BOOL)atomically;
 - (BOOL)writeToURL:(NSURL *)url options:(NSUInteger)opts error:(NSError **)error;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSRange)rangeOfData:(NSData *)data options:(NSDataSearchOptions)opts range:(NSRange)range;
+#endif
 @end
 
 /* A buffer of bytes that can change after it is made. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Use the reading options NSDataReadingMapped in place of these methods. */
+@interface NSData (NSDeprecated)
++ (id)dataWithContentsOfMappedFile:(NSString *)path;
+- (id)initWithContentsOfMappedFile:(NSString *)path;
+@end
+#endif
+
 @interface NSMutableData : NSData
 - (void *)mutableBytes;
 - (void)setLength:(unsigned)length;
@@ -87,3 +124,17 @@ enum {
 - (void)replaceBytesInRange:(NSRange)range withBytes:(const void *)bytes length:(NSUInteger)length;
 #endif
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+
+/* A mutable data object whose bytes the system can discard when they
+ * are not in use. */
+@interface NSPurgeableData : NSMutableData <NSDiscardableContent> {
+@private
+	NSUInteger _retro_length;
+	int32_t _retro_accessCount;
+	uint8_t _retro_private[32];
+	void *_retro_reserved;
+}
+@end
+#endif

@@ -20,7 +20,26 @@
 - (SEL)selector;
 - (NSComparisonResult)compareObject:(id)object1 toObject:(id)object2;
 - (id)reversedSortDescriptor;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (id)sortDescriptorWithKey:(NSString *)key ascending:(BOOL)flag selector:(SEL)aSelector;
++ (id)sortDescriptorWithKey:(NSString *)key ascending:(BOOL)flag;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if NS_BLOCKS_AVAILABLE
++ (id)sortDescriptorWithKey:(NSString *)key ascending:(BOOL)flag comparator:(NSComparator)cmptr;
+- (NSComparator)comparator;
+- (id)initWithKey:(NSString *)key ascending:(BOOL)flag comparator:(NSComparator)cmptr;
+#endif
+#endif
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@interface NSSet (NSSortDescriptorSorting)
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSArray *)sortedArrayUsingDescriptors:(NSArray *)descriptors;
+#endif
+@end
+#endif
 
 @interface NSArray (NSSortDescriptorSorting)
 - (NSArray *)sortedArrayUsingDescriptors:(NSArray *)sortDescriptors;

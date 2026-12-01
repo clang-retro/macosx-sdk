@@ -78,6 +78,22 @@ typedef NSUInteger NSStringEncodingConversionOptions;
 FOUNDATION_EXPORT NSString * const NSParseErrorException;
 FOUNDATION_EXPORT NSString * const NSCharacterConversionException;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Options for enumerateSubstringsInRange:options:usingBlock:. The low
+ * byte gives the kind of substring, the other bits change the walk. */
+enum {
+	NSStringEnumerationByLines = 0,
+	NSStringEnumerationByParagraphs = 1,
+	NSStringEnumerationByComposedCharacterSequences = 2,
+	NSStringEnumerationByWords = 3,
+	NSStringEnumerationBySentences = 4,
+	NSStringEnumerationReverse = 1UL << 8,
+	NSStringEnumerationSubstringNotRequired = 1UL << 9,
+	NSStringEnumerationLocalized = 1UL << 10
+};
+typedef NSUInteger NSStringEnumerationOptions;
+#endif
+
 /* An immutable string of Unicode characters. */
 @interface NSString : NSObject <NSCopying, NSMutableCopying, NSCoding>
 - (unsigned int)length;
@@ -213,6 +229,15 @@ FOUNDATION_EXPORT NSString * const NSCharacterConversionException;
 - (id)initWithCString:(const char *)bytes;
 + (id)stringWithCString:(const char *)bytes length:(unsigned)length;
 + (id)stringWithCString:(const char *)bytes;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSComparisonResult)localizedStandardCompare:(NSString *)string;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if NS_BLOCKS_AVAILABLE
+- (void)enumerateLinesUsingBlock:(void (^)(NSString *, BOOL *))block;
+- (void)enumerateSubstringsInRange:(NSRange)range options:(NSStringEnumerationOptions)opts usingBlock:(void (^)(NSString *, NSRange, NSRange, BOOL *))block;
+#endif
+#endif
 @end
 
 /* A string that can change after it is made. */
@@ -246,3 +271,4 @@ FOUNDATION_EXPORT NSString * const NSCharacterConversionException;
 /* The class reference that the string literals of the compiler use. */
 extern void *_NSConstantStringClassReference;
 #endif
+

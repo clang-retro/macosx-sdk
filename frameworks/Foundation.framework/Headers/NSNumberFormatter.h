@@ -193,4 +193,7 @@ typedef NSUInteger NSNumberFormatterRoundingMode;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 - (id)init;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (NSString *)localizedStringFromNumber:(NSNumber *)number numberStyle:(NSNumberFormatterStyle)numberStyle;
+#endif
 @end

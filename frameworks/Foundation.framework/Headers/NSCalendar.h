@@ -80,4 +80,15 @@ enum {
 - (void)setWeek:(NSInteger)v;
 - (void)setWeekday:(NSInteger)v;
 - (void)setWeekdayOrdinal:(NSInteger)v;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSInteger)quarter;
+- (void)setQuarter:(NSInteger)quarter;
+#endif
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The quarter unit of a calendar. */
+enum {
+	NSQuarterCalendarUnit = (1UL << 11)
+};
+#endif

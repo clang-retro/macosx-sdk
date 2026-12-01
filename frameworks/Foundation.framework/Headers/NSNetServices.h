@@ -97,7 +97,12 @@ typedef NSUInteger NSNetServiceOptions;
 @end
 
 /* The methods that the delegate of a net service can implement. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSNetServiceDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSNetServiceDelegateMethods)
+#endif
 - (void)netServiceWillPublish:(NSNetService *)sender;
 - (void)netServiceDidPublish:(NSNetService *)sender;
 - (void)netService:(NSNetService *)sender didNotPublish:(NSDictionary *)errorDict;
@@ -109,7 +114,12 @@ typedef NSUInteger NSNetServiceOptions;
 @end
 
 /* The methods that the delegate of a browser can implement. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSNetServiceBrowserDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSNetServiceBrowserDelegateMethods)
+#endif
 - (void)netServiceBrowserWillSearch:(NSNetServiceBrowser *)aNetServiceBrowser;
 - (void)netServiceBrowserDidStopSearch:(NSNetServiceBrowser *)aNetServiceBrowser;
 - (void)netServiceBrowser:(NSNetServiceBrowser *)aNetServiceBrowser didNotSearch:(NSDictionary *)errorDict;

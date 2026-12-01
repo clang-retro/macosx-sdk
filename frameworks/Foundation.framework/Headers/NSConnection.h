@@ -6,6 +6,7 @@
 #import <Foundation/NSObject.h>
 #import <Foundation/NSDate.h>
 
+@class NSDistantObjectRequest;
 @class NSArray, NSData, NSDictionary, NSDistantObject, NSException, NSMutableData,
 	NSPort, NSPortNameServer, NSRunLoop, NSString;
 
@@ -67,12 +68,20 @@ FOUNDATION_EXPORT NSString * const NSConnectionRequestsSent;
 @end
 
 /* The methods that the delegate of a connection can have. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSConnectionDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSConnectionDelegateMethods)
+#endif
 - (BOOL)makeNewConnection:(NSConnection *)conn sender:(NSConnection *)ancestor;
 - (BOOL)connection:(NSConnection *)ancestor shouldMakeNewConnection:(NSConnection *)conn;
 - (NSData *)authenticationDataForComponents:(NSArray *)components;
 - (BOOL)authenticateComponents:(NSArray *)components withData:(NSData *)signature;
 - (id)createConversationForConnection:(NSConnection *)conn;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (BOOL)connection:(NSConnection *)connection handleRequest:(NSDistantObjectRequest *)doreq;
+#endif
 @end
 
 /* A request that a connection receives. */
@@ -86,7 +95,9 @@ FOUNDATION_EXPORT NSString * const NSConnectionRequestsSent;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 /* The method that a delegate of a connection can implement to handle
  * each request itself. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1060
 @interface NSObject (NSDistantObjectRequestMethods)
 - (BOOL)connection:(NSConnection *)connection handleRequest:(NSDistantObjectRequest *)doreq;
 @end
+#endif
 #endif

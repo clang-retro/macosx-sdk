@@ -41,13 +41,23 @@ typedef struct _NSRect {
 typedef NSRect *NSRectPointer;
 typedef NSRect *NSRectArray;
 
-/* The edges of a rectangle, for NSDivideRect. */
+/* The edges of a rectangle, for NSDivideRect. On LP64 they are the
+ * edges of CoreGraphics. */
+#if __LP64__
+#include <ApplicationServices/../Frameworks/CoreGraphics.framework/Headers/CGGeometry.h>
+typedef NSUInteger NSRectEdge;
+#define NSMinXEdge CGRectMinXEdge
+#define NSMinYEdge CGRectMinYEdge
+#define NSMaxXEdge CGRectMaxXEdge
+#define NSMaxYEdge CGRectMaxYEdge
+#else
 typedef enum {
 	NSMinXEdge = 0,
 	NSMinYEdge = 1,
 	NSMaxXEdge = 2,
 	NSMaxYEdge = 3
 } NSRectEdge;
+#endif
 
 FOUNDATION_EXPORT const NSPoint NSZeroPoint;
 FOUNDATION_EXPORT const NSSize NSZeroSize;

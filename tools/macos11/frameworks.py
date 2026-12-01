@@ -416,9 +416,6 @@ def fix_foundation(root):
          "#define NSIntegerMax INT_MAX\n#define NSIntegerMin INT_MIN\n"
          "#define NSUIntegerMax UINT_MAX\n"
          "#endif\n#define NSINTEGER_DEFINED 1\n"),
-        (r"^enum \{ NSNotFound = 0x7fffffff \};",
-         "#if __LP64__\nstatic const NSInteger NSNotFound = NSIntegerMax;\n"
-         "#else\nenum { NSNotFound = 0x7fffffff };\n#endif"),
     ])
     # A long has 64 bits on LP64: the "Long" swaps swap 8 bytes, and a
     # swapped float has the 32 bits of an unsigned int.

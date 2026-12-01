@@ -16,6 +16,30 @@
 #define NSFoundationVersionWithFileManagerResourceForkSupport 412
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Options for mountedVolumeURLsIncludingResourceValuesForKeys:options:. */
+enum {
+	NSVolumeEnumerationSkipHiddenVolumes = 1UL << 1,
+	NSVolumeEnumerationProduceFileReferenceURLs = 1UL << 2
+};
+typedef NSUInteger NSVolumeEnumerationOptions;
+
+/* Options for the methods that enumerate the contents of a directory. */
+enum {
+	NSDirectoryEnumerationSkipsSubdirectoryDescendants = 1UL << 0,
+	NSDirectoryEnumerationSkipsPackageDescendants = 1UL << 1,
+	NSDirectoryEnumerationSkipsHiddenFiles = 1UL << 2
+};
+typedef NSUInteger NSDirectoryEnumerationOptions;
+
+/* Options for replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error:. */
+enum {
+	NSFileManagerItemReplacementUsingNewMetadataOnly = 1UL << 0,
+	NSFileManagerItemReplacementWithoutDeletingBackupItem = 1UL << 1
+};
+typedef NSUInteger NSFileManagerItemReplacementOptions;
+#endif
+
 /* Finds, makes, copies, moves and removes files. */
 @interface NSFileManager : NSObject
 + (NSFileManager *)defaultManager;
@@ -61,6 +85,22 @@
 - (BOOL)createFileAtPath:(NSString *)path contents:(NSData *)data attributes:(NSDictionary *)attr;
 - (const char *)fileSystemRepresentationWithPath:(NSString *)path;
 - (NSString *)stringWithFileSystemRepresentation:(const char *)str length:(NSUInteger)len;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSURL *)URLForDirectory:(NSSearchPathDirectory)directory inDomain:(NSSearchPathDomainMask)inDomain appropriateForURL:(NSURL *)url create:(BOOL)flag error:(NSError **)error;
+- (NSArray *)URLsForDirectory:(NSSearchPathDirectory)directory inDomains:(NSSearchPathDomainMask)inDomains;
+- (BOOL)copyItemAtURL:(NSURL *)url toURL:(NSURL *)url2 error:(NSError **)error;
+- (BOOL)linkItemAtURL:(NSURL *)url toURL:(NSURL *)url2 error:(NSError **)error;
+- (BOOL)moveItemAtURL:(NSURL *)url toURL:(NSURL *)url2 error:(NSError **)error;
+- (BOOL)removeItemAtURL:(NSURL *)url error:(NSError **)error;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSArray *)contentsOfDirectoryAtURL:(NSURL *)url includingPropertiesForKeys:(NSArray *)keys options:(NSDirectoryEnumerationOptions)opts error:(NSError **)error;
+#if NS_BLOCKS_AVAILABLE
+- (NSDirectoryEnumerator *)enumeratorAtURL:(NSURL *)url includingPropertiesForKeys:(NSArray *)keys options:(NSDirectoryEnumerationOptions)opts errorHandler:(BOOL (^)(NSURL *, NSError *))predicate;
+#endif
+- (NSArray *)mountedVolumeURLsIncludingResourceValuesForKeys:(NSArray *)keys options:(NSVolumeEnumerationOptions)opts;
+- (BOOL)replaceItemAtURL:(NSURL *)url withItemAtURL:(NSURL *)url2 backupItemName:(NSString *)string options:(NSFileManagerItemReplacementOptions)opts resultingItemURL:(NSURL **)resultingItemURL error:(NSError **)error;
+#endif
 @end
 
 /* The methods that the handler of a copy, move, link or remove can implement. */
@@ -79,6 +119,16 @@
 - (BOOL)fileManager:(NSFileManager *)fileManager shouldProceedAfterError:(NSError *)error linkingItemAtPath:(NSString *)srcPath toPath:(NSString *)dstPath;
 - (BOOL)fileManager:(NSFileManager *)fileManager shouldRemoveItemAtPath:(NSString *)path;
 - (BOOL)fileManager:(NSFileManager *)fileManager shouldProceedAfterError:(NSError *)error removingItemAtPath:(NSString *)path;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (BOOL)fileManager:(NSFileManager *)fileManager shouldCopyItemAtURL:(NSURL *)url toURL:(NSURL *)url2;
+- (BOOL)fileManager:(NSFileManager *)fileManager shouldLinkItemAtURL:(NSURL *)url toURL:(NSURL *)url2;
+- (BOOL)fileManager:(NSFileManager *)fileManager shouldMoveItemAtURL:(NSURL *)url toURL:(NSURL *)url2;
+- (BOOL)fileManager:(NSFileManager *)fileManager shouldProceedAfterError:(NSError *)error copyingItemAtURL:(NSURL *)url toURL:(NSURL *)url2;
+- (BOOL)fileManager:(NSFileManager *)fileManager shouldProceedAfterError:(NSError *)error linkingItemAtURL:(NSURL *)url toURL:(NSURL *)url2;
+- (BOOL)fileManager:(NSFileManager *)fileManager shouldProceedAfterError:(NSError *)error movingItemAtURL:(NSURL *)url toURL:(NSURL *)url2;
+- (BOOL)fileManager:(NSFileManager *)fileManager shouldProceedAfterError:(NSError *)error removingItemAtURL:(NSURL *)url;
+- (BOOL)fileManager:(NSFileManager *)fileManager shouldRemoveItemAtURL:(NSURL *)url;
+#endif
 @end
 
 /* Gives the paths of the files under a directory, one by one. */
@@ -86,6 +136,10 @@
 - (NSDictionary *)fileAttributes;
 - (NSDictionary *)directoryAttributes;
 - (void)skipDescendents;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSUInteger)level;
+- (void)skipDescendants;
+#endif
 @end
 
 /* The keys and the values of the attribute dictionary of a file. */
@@ -139,3 +193,4 @@ FOUNDATION_EXPORT NSString * const NSFileSystemFreeNodes;
 - (NSNumber *)fileOwnerAccountID;
 - (NSNumber *)fileGroupOwnerAccountID;
 @end
+

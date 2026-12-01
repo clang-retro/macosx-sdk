@@ -53,6 +53,18 @@ typedef NSInteger NSTimeZoneNameStyle;
 - (id)initWithName:(NSString *)tzName data:(NSData *)aData;
 + (id)timeZoneForSecondsFromGMT:(NSInteger)seconds;
 + (id)timeZoneWithAbbreviation:(NSString *)abbreviation;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (void)setAbbreviationDictionary:(NSDictionary *)dict;
++ (NSString *)timeZoneDataVersion;
+#endif
 @end
 
 FOUNDATION_EXPORT NSString * const NSSystemTimeZoneDidChangeNotification AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The generic names of a time zone, for example "Pacific Time". */
+enum {
+	NSTimeZoneNameStyleGeneric = 4,
+	NSTimeZoneNameStyleShortGeneric = 5
+};
+#endif

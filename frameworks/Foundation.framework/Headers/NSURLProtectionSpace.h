@@ -5,6 +5,9 @@
  * Written from the published Foundation documentation.
  */
 #import <Foundation/NSObject.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#include <Security/Security.h>
+#endif
 
 @class NSString;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
@@ -48,3 +51,21 @@ FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodNegotiate AVAILABLE_
 - (NSString *)protocol;
 - (NSString *)authenticationMethod;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The certificate authorities that a server accepts for a client certificate. */
+@interface NSURLProtectionSpace (NSClientCertificateSpace)
+- (NSArray *)distinguishedNames;
+@end
+
+/* The trust of a server, for the server trust authentication method. */
+@interface NSURLProtectionSpace (NSServerTrustValidationSpace)
+- (SecTrustRef)serverTrust;
+@end
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The authentication methods that use certificates. */
+FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodClientCertificate;
+FOUNDATION_EXPORT NSString * const NSURLAuthenticationMethodServerTrust;
+#endif

@@ -43,6 +43,9 @@ FOUNDATION_EXPORT NSString * const NSHelpAnchorErrorKey AVAILABLE_MAC_OS_X_VERSI
 - (NSString *)localizedRecoverySuggestion AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (NSArray *)localizedRecoveryOptions AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 - (id)recoveryAttempter AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSString *)helpAnchor;
+#endif
 @end
 
 /* The methods of an object that tries to recover from an error. */

@@ -92,6 +92,26 @@
 + (void)poseAsClass:(Class)aClass;
 @end
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* An object whose content the system can discard when memory is low.
+ * A client calls beginContentAccess before it uses the content, and
+ * endContentAccess after. */
+@protocol NSDiscardableContent
+@required
+- (BOOL)beginContentAccess;
+- (void)endContentAccess;
+- (void)discardContentIfPossible;
+- (BOOL)isContentDiscarded;
+@end
+
+@interface NSObject (NSDiscardableContentProxy)
+- (id)autoContentAccessingProxy;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (id)forwardingTargetForSelector:(SEL)selector;
+#endif
+@end
+#endif
+
 FOUNDATION_EXPORT id NSAllocateObject(Class aClass, unsigned extraBytes, NSZone *zone);
 FOUNDATION_EXPORT void NSDeallocateObject(id object);
 FOUNDATION_EXPORT id NSCopyObject(id object, unsigned extraBytes, NSZone *zone);

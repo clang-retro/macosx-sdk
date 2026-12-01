@@ -7,6 +7,15 @@
 
 @class NSString, NSArray, NSDictionary;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The reasons why a task ends. */
+enum {
+	NSTaskTerminationReasonExit = 1,
+	NSTaskTerminationReasonUncaughtSignal = 2
+};
+typedef NSInteger NSTaskTerminationReason;
+#endif
+
 /* A child process: its program, its arguments, its environment and its files. */
 @interface NSTask : NSObject
 - (id)init;
@@ -37,6 +46,10 @@
 @interface NSTask (NSTaskConveniences)
 + (NSTask *)launchedTaskWithLaunchPath:(NSString *)path arguments:(NSArray *)arguments;
 - (void)waitUntilExit;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSTaskTerminationReason)terminationReason;
+#endif
 @end
 
 FOUNDATION_EXPORT NSString * const NSTaskDidTerminateNotification;
+

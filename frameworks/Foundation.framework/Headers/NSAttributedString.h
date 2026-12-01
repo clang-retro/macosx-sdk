@@ -7,6 +7,15 @@
 #import <Foundation/NSString.h>
 #import <Foundation/NSDictionary.h>
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Options for the methods that enumerate the attributes of an attributed string. */
+enum {
+	NSAttributedStringEnumerationReverse = (1UL << 1),
+	NSAttributedStringEnumerationLongestEffectiveRangeNotRequired = (1UL << 20)
+};
+typedef NSUInteger NSAttributedStringEnumerationOptions;
+#endif
+
 /* A string, and a dictionary of attributes for each range of it. */
 @interface NSAttributedString : NSObject <NSCopying, NSMutableCopying, NSCoding>
 - (NSString *)string;
@@ -24,6 +33,12 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 - (id)attribute:(NSString *)attribute atIndex:(NSUInteger)index longestEffectiveRange:(NSRangePointer)rangeLimit inRange:(NSRange)range;
 - (NSDictionary *)attributesAtIndex:(NSUInteger)index longestEffectiveRange:(NSRangePointer)rangeLimit inRange:(NSRange)range;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if NS_BLOCKS_AVAILABLE
+- (void)enumerateAttribute:(NSString *)attrName inRange:(NSRange)range options:(NSAttributedStringEnumerationOptions)opts usingBlock:(void (^)(id, NSRange, BOOL *))block;
+- (void)enumerateAttributesInRange:(NSRange)range options:(NSAttributedStringEnumerationOptions)opts usingBlock:(void (^)(NSDictionary *, NSRange, BOOL *))block;
+#endif
 #endif
 @end
 
@@ -48,3 +63,4 @@
 - (void)replaceCharactersInRange:(NSRange)range withAttributedString:(NSAttributedString *)attrString;
 #endif
 @end
+

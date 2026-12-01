@@ -59,6 +59,25 @@
 + (NSArray *)preferredLocalizationsFromArray:(NSArray *)localizationsArray;
 + (NSArray *)preferredLocalizationsFromArray:(NSArray *)localizationsArray forPreferences:(NSArray *)preferencesArray AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 - (NSArray *)executableArchitectures AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (NSURL *)URLForResource:(NSString *)name withExtension:(NSString *)ext subdirectory:(NSString *)subpath inBundleWithURL:(NSURL *)url;
++ (NSArray *)URLsForResourcesWithExtension:(NSString *)ext subdirectory:(NSString *)subpath inBundleWithURL:(NSURL *)url;
++ (NSBundle *)bundleWithURL:(NSURL *)url;
+- (NSURL *)URLForAuxiliaryExecutable:(NSString *)executableName;
+- (NSURL *)URLForResource:(NSString *)name withExtension:(NSString *)ext subdirectory:(NSString *)subpath localization:(NSString *)localizationName;
+- (NSURL *)URLForResource:(NSString *)name withExtension:(NSString *)ext subdirectory:(NSString *)subpath;
+- (NSURL *)URLForResource:(NSString *)name withExtension:(NSString *)ext;
+- (NSArray *)URLsForResourcesWithExtension:(NSString *)ext subdirectory:(NSString *)subpath localization:(NSString *)localizationName;
+- (NSArray *)URLsForResourcesWithExtension:(NSString *)ext subdirectory:(NSString *)subpath;
+- (NSURL *)builtInPlugInsURL;
+- (NSURL *)bundleURL;
+- (NSURL *)executableURL;
+- (id)initWithURL:(NSURL *)url;
+- (NSURL *)privateFrameworksURL;
+- (NSURL *)resourceURL;
+- (NSURL *)sharedFrameworksURL;
+- (NSURL *)sharedSupportURL;
+#endif
 @end
 
 #define NSLocalizedString(key, comment) \

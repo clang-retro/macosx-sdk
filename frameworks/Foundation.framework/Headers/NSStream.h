@@ -65,6 +65,10 @@ typedef enum {
 - (id)initWithFileAtPath:(NSString *)path;
 + (id)inputStreamWithData:(NSData *)data;
 + (id)inputStreamWithFileAtPath:(NSString *)path;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (id)inputStreamWithURL:(NSURL *)url;
+- (id)initWithURL:(NSURL *)url;
+#endif
 @end
 
 @interface NSOutputStream (NSOutputStreamExtensions)
@@ -74,10 +78,19 @@ typedef enum {
 + (id)outputStreamToMemory;
 + (id)outputStreamToBuffer:(uint8_t *)buffer capacity:(NSUInteger)capacity;
 + (id)outputStreamToFileAtPath:(NSString *)path append:(BOOL)shouldAppend;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++ (id)outputStreamWithURL:(NSURL *)url append:(BOOL)flag;
+- (id)initWithURL:(NSURL *)url append:(BOOL)flag;
+#endif
 @end
 
 /* The method that the delegate of a stream implements. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@protocol NSStreamDelegate <NSObject>
+@optional
+#else
 @interface NSObject (NSStreamDelegateEventExtensions)
+#endif
 - (void)stream:(NSStream *)aStream handleEvent:(NSStreamEvent)eventCode;
 @end
 

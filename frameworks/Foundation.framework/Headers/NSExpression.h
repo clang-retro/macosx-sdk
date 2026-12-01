@@ -56,6 +56,19 @@ typedef enum {
 - (NSExpression *)rightExpression AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 - (id)expressionValueWithObject:(id)object context:(NSMutableDictionary *)context;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if NS_BLOCKS_AVAILABLE
++ (NSExpression *)expressionForBlock:(id (^)(id, NSArray *, NSMutableDictionary *))block arguments:(NSArray *)array;
+- (id (^)(id, NSArray *, NSMutableDictionary *))expressionBlock;
+#endif
+#endif
 @end
 
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* An expression that calls a block. */
+enum {
+	NSBlockExpressionType = 19
+};
 #endif
