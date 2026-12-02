@@ -80,6 +80,17 @@ typedef enum {
 	NSMiniControlSize
 } NSControlSize;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The style of the background behind a cell or a view (10.5). */
+enum {
+	NSBackgroundStyleLight = 0,
+	NSBackgroundStyleDark,
+	NSBackgroundStyleRaised,
+	NSBackgroundStyleLowered
+};
+typedef NSInteger NSBackgroundStyle;
+#endif
+
 /* An object that draws one value of a control: text or an image. */
 @interface NSCell : NSObject <NSCopying, NSCoding> {
 @private

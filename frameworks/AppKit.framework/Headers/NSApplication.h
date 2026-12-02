@@ -227,3 +227,12 @@ APPKIT_EXTERN int NSSetShowsServicesMenuItem(NSString *itemName, BOOL enabled);
 
 /* Start Cocoa in a Carbon application (10.2). Return YES on success. */
 APPKIT_EXTERN BOOL NSApplicationLoad(void) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Posted when the application finished restoring its windows (10.7). */
+APPKIT_EXTERN NSString *const NSApplicationDidFinishRestoringWindowsNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The keys of the userInfo of NSApplicationDidFinishLaunchingNotification (10.7). */
+APPKIT_EXTERN NSString *const NSApplicationLaunchIsDefaultLaunchKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+APPKIT_EXTERN NSString *const NSApplicationLaunchRemoteNotificationKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

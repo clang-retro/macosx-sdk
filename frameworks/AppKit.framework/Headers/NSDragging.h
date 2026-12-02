@@ -54,3 +54,40 @@ enum {
 - (void)draggedImage:(NSImage *)image movedTo:(NSPoint)screenPoint;
 - (BOOL)ignoreModifierKeysWhileDragging;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@class NSDraggingSession;
+
+/* How the dragged items group under the pointer (10.7). */
+enum {
+	NSDraggingFormationDefault = 0,
+	NSDraggingFormationNone,
+	NSDraggingFormationPile,
+	NSDraggingFormationList,
+	NSDraggingFormationStack
+};
+typedef NSInteger NSDraggingFormation;
+
+/* Where a drag goes: out of the application or in it (10.7). */
+enum {
+	NSDraggingContextOutsideApplication = 0,
+	NSDraggingContextWithinApplication
+};
+typedef NSInteger NSDraggingContext;
+
+/* The source of a dragging session (10.7). */
+@protocol NSDraggingSource <NSObject>
+@required
+/* Return the operations that the source permits in CONTEXT. */
+- (NSDragOperation)draggingSession:(NSDraggingSession *)session sourceOperationMaskForDraggingContext:(NSDraggingContext)context;
+@optional
+/* Tell the source that SESSION started at SCREENPOINT. */
+- (void)draggingSession:(NSDraggingSession *)session willBeginAtPoint:(NSPoint)screenPoint;
+/* Tell the source that SESSION moved to SCREENPOINT. */
+- (void)draggingSession:(NSDraggingSession *)session movedToPoint:(NSPoint)screenPoint;
+/* Tell the source that SESSION ended at SCREENPOINT with OPERATION. */
+- (void)draggingSession:(NSDraggingSession *)session endedAtPoint:(NSPoint)screenPoint operation:(NSDragOperation)operation;
+/* Return YES to ignore the modifier keys during SESSION. */
+- (BOOL)ignoreModifierKeysForDraggingSession:(NSDraggingSession *)session;
+@end
+#endif

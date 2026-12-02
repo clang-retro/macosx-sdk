@@ -67,3 +67,8 @@ typedef enum _NSScrollerArrow {
 - (void)setKnobProportion:(float)proportion AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (void)setFloatValue:(float)aFloat knobProportion:(float)proportion;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Posted when the preferred scroller style changes (10.7). */
+APPKIT_EXTERN NSString *const NSPreferredScrollerStyleDidChangeNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

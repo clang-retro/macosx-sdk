@@ -90,6 +90,7 @@ for release in "$@"; do
       build "$arch" "$release" accelerate107 "$here/link/accelerate107.c" -framework Accelerate
       build "$arch" "$release" qtkit107 "$here/link/qtkit107.m" -framework QTKit \
         -framework Foundation -lobjc
+      build "$arch" "$release" appkit107 "$here/link/appkit107.m" -framework Cocoa -lobjc
       ;;
     esac
     case $release in

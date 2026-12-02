@@ -96,6 +96,17 @@ enum {
 typedef unsigned long long NSAlignmentOptions;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The distances of the edges of a rectangle from the edges of an
+ * outer rectangle (10.7). */
+typedef struct {
+	float top;
+	float left;
+	float bottom;
+	float right;
+} NSEdgeInsets;
+#endif
+
 FOUNDATION_EXPORT const NSPoint NSZeroPoint;
 FOUNDATION_EXPORT const NSSize NSZeroSize;
 FOUNDATION_EXPORT const NSRect NSZeroRect;
@@ -128,6 +139,19 @@ FOUNDATION_STATIC_INLINE NSRect NSMakeRect(float x, float y, float w, float h)
 	r.size.height = h;
 	return r;
 }
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Return the edge insets with TOP, LEFT, BOTTOM and RIGHT (10.7). */
+FOUNDATION_STATIC_INLINE NSEdgeInsets NSEdgeInsetsMake(float top, float left, float bottom, float right)
+{
+	NSEdgeInsets e;
+	e.top = top;
+	e.left = left;
+	e.bottom = bottom;
+	e.right = right;
+	return e;
+}
+#endif
 
 /* Return the largest x coordinate of ARECT. */
 FOUNDATION_STATIC_INLINE float NSMaxX(NSRect aRect)

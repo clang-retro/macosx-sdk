@@ -122,3 +122,10 @@ APPKIT_EXTERN NSString *NSPrintFaxJob;
 - (void)updateFromPMPageFormat AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 - (void)updateFromPMPrintSettings AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The print settings keys of 10.6. */
+APPKIT_EXTERN NSString *const NSPrintSelectionOnly AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSPrintJobSavingURL AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSPrintJobSavingFileNameExtensionHidden AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif

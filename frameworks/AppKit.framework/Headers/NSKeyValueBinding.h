@@ -168,3 +168,8 @@ APPKIT_EXTERN NSString *NSValueTransformerBindingOption AVAILABLE_MAC_OS_X_VERSI
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 APPKIT_EXTERN NSString *NSContentPlacementTagBindingOption AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The binding of the positioning rectangle of a popover (10.7). */
+APPKIT_EXTERN NSString *const NSPositioningRectBinding AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

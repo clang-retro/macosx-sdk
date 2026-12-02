@@ -120,3 +120,34 @@ APPKIT_EXTERN NSString *NSDirectoryFileType;
 APPKIT_EXTERN NSString *NSApplicationFileType;
 APPKIT_EXTERN NSString *NSFilesystemFileType;
 APPKIT_EXTERN NSString *NSShellCommandFileType;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The notifications of the workspace notification center (10.6). */
+APPKIT_EXTERN NSString *const NSWorkspaceDidActivateApplicationNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceDidDeactivateApplicationNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceDidHideApplicationNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceDidUnhideApplicationNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceDidRenameVolumeNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceDidChangeFileLabelsNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceActiveSpaceDidChangeNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceScreensDidSleepNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceScreensDidWakeNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The keys of the userInfo of the workspace notifications (10.6). */
+APPKIT_EXTERN NSString *const NSWorkspaceApplicationKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceVolumeLocalizedNameKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceVolumeURLKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceVolumeOldLocalizedNameKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceVolumeOldURLKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The keys of the options of the desktop image methods (10.6). */
+APPKIT_EXTERN NSString *const NSWorkspaceDesktopImageScalingKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceDesktopImageAllowClippingKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceDesktopImageFillColorKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The keys of the configuration of the launch methods (10.6). */
+APPKIT_EXTERN NSString *const NSWorkspaceLaunchConfigurationAppleEvent AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceLaunchConfigurationArguments AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceLaunchConfigurationEnvironment AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWorkspaceLaunchConfigurationArchitecture AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
