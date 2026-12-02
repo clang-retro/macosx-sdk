@@ -120,7 +120,8 @@ typedef enum _CGLGlobalOption {
 	kCGLGOClearFormatCache = 502,
 	kCGLGORetainRenderers = 503,
 	kCGLGOResetLibrary = 504,
-	kCGLGOUseErrorHandler = 505
+	kCGLGOUseErrorHandler = 505,
+	kCGLGOUseBuildCache = 506
 } CGLGlobalOption;
 
 /* The results of the CGL functions. */

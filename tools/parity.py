@@ -153,9 +153,15 @@ ARCH_FLAGS = {
     ("vecLib", "ppc"): ["-maltivec"],
 }
 
+# For each framework, the groups of headers that go in a file of their
+# own, after the first header of the umbrella list (OpenGL.h).
+SEPARATE = {
+    "OpenGL": [["gl3.h"]],
+}
+
 UMBRELLAS = {
     "AppKit": ["AppKit.h", "psops.h"],
-    "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h", "CGLDevice.h"],
+    "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h", "CGLDevice.h", "CGLIOSurface.h"],
     "GLUT": ["glut.h", "tube.h", "glsmap.h"],
     "AGL": ["agl.h", "aglRenderers.h"],
     "AudioUnit": ["AudioUnit.h", "AudioUnitCarbonView.h"],
@@ -2410,6 +2416,17 @@ def main():
                 flags = LIB_FLAGS.get(name, [])
             flags = [f.replace("FW", fwroot) for f in flags]
             idents, iclasses, ok = declared(args.clang, root, includes, args.release, args.arch, flags)
+            for extra in SEPARATE.get(name, []):
+                # Headers that cannot go in one file with the others (gl3.h).
+                more = [h for h in includes[:1] + ["%s/%s" % (name, x) for x in extra]
+                        if os.path.exists(os.path.join(fwroot, name + ".framework", "Headers",
+                                                       h.split("/", 1)[1]))]
+                if len(more) > 1:
+                    m_idents, m_classes, m_ok = declared(args.clang, root, more, args.release,
+                                                         args.arch, flags)
+                    idents |= m_idents
+                    iclasses |= m_classes
+                    ok = ok and m_ok
             if kind == "lib" and name == "libSystem":
                 # The C library has no umbrella header: read every header.
                 idents |= raw_idents(INCLUDE)

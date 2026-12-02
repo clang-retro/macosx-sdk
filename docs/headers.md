@@ -930,9 +930,9 @@ the headers of HIToolbox can use them without a circular include.
 
 ## OpenGL and GLUT
 
-`tools/gen-gl.py` makes `gl.h`, `glext.h` and `gliDispatch.h` of the
-OpenGL framework. It reads the Khronos OpenGL API registry (`gl.xml`)
-and the names that libGL of 10.4 and 10.5 exports. Run it again when
+`tools/gen-gl.py` makes `gl.h`, `glext.h`, `gl3.h` and `gliDispatch.h`
+of the OpenGL framework. It reads the Khronos OpenGL API registry
+(`gl.xml`) and the names that libGL of 10.4 to 10.7 exports. Run it again when
 you change the script:
 
     python3 tools/gen-gl.py path/to/OpenGL-Registry/xml/gl.xml
@@ -944,14 +944,22 @@ that libGL exports. libGL of 10.4 exports OpenGL 2.0 without
 functions or more, with only the exported functions, and three Apple
 and ATI extensions that the registry does not have
 (`GL_APPLE_flush_render`, `GL_ATI_blend_equation_separate` and
-`GL_ATIX_pn_triangles`). A function that only libGL of 10.5 exports is
-in a block `#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`.
+`GL_ATIX_pn_triangles`). A function that libGL of 10.4 does not export
+is in a block `#if MAC_OS_X_VERSION_MAX_ALLOWED >= R` of the first
+release R that exports it. An extension that only 10.6 or 10.7 exports
+is in a block of that release.
+
+`gl3.h` (10.7) has the core profile of OpenGL 3.2, with the functions
+that libGL of 10.7 exports. A program includes `gl3.h` or `gl.h`, not
+both. `gl3.h` uses the base types of `OpenGL/gltypes.h` when
+`OpenGL.h` included it.
 On Mac OS X 10.4, `GLint`, `GLuint`, `GLsizei`, `GLenum` and
 `GLbitfield` are `long` types, as in the headers of Apple.
 
 The other OpenGL headers were written for this SDK: `glu.h` (from
 `include/GL/glu.h` of clang-retro/mac-sdk), `OpenGL.h` and the CGL
-headers. `CGLContext.h` declares the start of the CGL context: the
+headers. `CGLIOSurface.h` (10.6) declares `CGLTexImageIOSurface2D`.
+`CGLContext.h` declares the start of the CGL context: the
 renderer and its dispatch table. A program can call a renderer function
 directly, for example `ctx->disp.finish(ctx->rend)`.
 
