@@ -55,5 +55,6 @@
 #include <CarbonCore/UnicodeConverter.h>
 #include <CarbonCore/UnicodeUtilities.h>
 #include <CarbonCore/fp.h>
+#include <CarbonCore/DiskSpaceRecovery.h>
 
 #endif /* __CARBONCORE__ */

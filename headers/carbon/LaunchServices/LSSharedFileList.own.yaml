@@ -48,3 +48,4 @@
 - proto: OSStatus LSSharedFileListItemResolve(LSSharedFileListItemRef inItem, UInt32 inFlags, CFURLRef *outURL, FSRef *outRef)
 - proto: CFTypeRef LSSharedFileListItemCopyProperty(LSSharedFileListItemRef inItem, CFStringRef inPropertyName)
 - proto: OSStatus LSSharedFileListItemSetProperty(LSSharedFileListItemRef inItem, CFStringRef inPropertyName, CFTypeRef inPropertyData)
+- {variable: "const CFStringRef kLSSharedFileListLoginItemHidden", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1060"}

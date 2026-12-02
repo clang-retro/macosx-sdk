@@ -9,6 +9,9 @@
 
 #include <stddef.h>
 #include <Metadata/MDItem.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 && (!defined(__has_include) || __has_include(<dispatch/dispatch.h>))
+#include <dispatch/dispatch.h>
+#endif
 
 MD_BEGIN_C_DECLS
 
@@ -94,6 +97,25 @@ MD_EXPORT const CFStringRef kMDQueryResultContentRelevance AVAILABLE_MAC_OS_X_VE
 MD_EXPORT const CFStringRef kMDQueryScopeHome AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 MD_EXPORT const CFStringRef kMDQueryScopeComputer AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 MD_EXPORT const CFStringRef kMDQueryScopeNetwork AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The scopes of the indexed volumes only (10.6). */
+MD_EXPORT const CFStringRef kMDQueryScopeComputerIndexed AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+MD_EXPORT const CFStringRef kMDQueryScopeNetworkIndexed AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+MD_EXPORT const CFStringRef kMDQueryScopeAllIndexed AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+#if defined(DISPATCH_API_VERSION)
+/* Send the notifications of QUERY on the dispatch queue QUEUE, and not
+   on the run loop (10.6). */
+MD_EXPORT void MDQuerySetDispatchQueue(MDQueryRef query, dispatch_queue_t queue) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if defined(__BLOCKS__)
+/* Sort the results of QUERY with COMPARATOR. The arguments are the
+   values of the sort attributes of two results (10.6). */
+MD_EXPORT void MDQuerySetSortComparatorBlock(MDQueryRef query, CFComparisonResult (^comparator)(const CFTypeRef attrs1[], const CFTypeRef attrs2[])) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+#endif
 
 MD_END_C_DECLS
 

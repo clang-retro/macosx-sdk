@@ -110,6 +110,10 @@ extern CFTypeRef LSSharedFileListItemCopyProperty(LSSharedFileListItemRef inItem
 
 extern OSStatus LSSharedFileListItemSetProperty(LSSharedFileListItemRef inItem, CFStringRef inPropertyName, CFTypeRef inPropertyData) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern const CFStringRef kLSSharedFileListLoginItemHidden AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

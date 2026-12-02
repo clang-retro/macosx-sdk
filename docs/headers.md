@@ -1752,6 +1752,32 @@ that the earlier releases do not declare them:
 - PrintCore and SpeechSynthesis: the functions and keys of 10.6 and
   10.7 (definition files in `headers/carbon`).
 
+## CoreServices of 10.6 and 10.7
+
+The CoreServices interfaces of 10.6 and 10.7 are in
+`MAC_OS_X_VERSION_MAX_ALLOWED` blocks:
+
+- CFNetwork: `CFNetworkCopySystemProxySettings` and the
+  `kCFNetworkProxies` keys (10.6), the JavaScript proxy
+  auto-configuration (10.7) in `CFProxySupport.h`, the failing URL
+  keys (10.6) in `CFNetworkErrors.h`, and the network service types and
+  the authentication schemes of 10.7. `CFSocketStream.h` and
+  `CFHTTPMessage.h` come from CFNetwork-129: the patch
+  `CFNetwork-names-10.7.patch` changes them, and a dated comment marks
+  each change.
+- Metadata: `MDItemCreateWithURL` and the attributes of 10.6,
+  `MDItemsCreateWithURLs` and the attributes of 10.7, the indexed query
+  scopes and the dispatch queue and block functions of `MDQuery`, and
+  the labels of 10.7 (`MDLabel.h`).
+- SearchKit: the type identifier functions that 10.6 exports.
+- CarbonCore: `FSEventStreamSetDispatchQueue` (10.6) and the disk space
+  recovery (`DiskSpaceRecovery.h`, 10.7). `DiskSpaceRecovery.h` is
+  written by hand (`headers/own-frameworks`); the umbrella header
+  includes it (`HANDWRITTEN` of `tools/gen-carbon.py`).
+
+The Open Transport AppleTalk functions and some old parameter block
+calls of the File Manager are not declared.
+
 ## The other frameworks of 10.7
 
 These frameworks are new in Mac OS X 10.7. Their headers are written

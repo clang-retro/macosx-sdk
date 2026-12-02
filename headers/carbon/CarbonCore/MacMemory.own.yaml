@@ -9,3 +9,4 @@
 - proto: long PurgeSpaceTotal(void)
 - proto: long PurgeSpaceContiguous(void)
 - proto: void MoreMasterPointers(UInt32 inCount)
+- proto: GrowZoneUPP GetGrowZone(void)

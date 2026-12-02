@@ -14,3 +14,4 @@
 - proto: OSStatus MPSetTaskState(MPTaskID task, MPTaskStateKind kind, void *info)
 - proto: OSStatus MPGetNextCpuID(MPCoherenceID owningCoherenceID, MPCpuID *cpuID)
 - proto: OSStatus MPGetNextTaskID(MPProcessID owningProcessID, MPTaskID *taskID)
+- proto: void* MPRemoteCallCFM(MPRemoteProcedure remoteProc, void *parameter, MPRemoteContext context)

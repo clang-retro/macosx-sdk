@@ -45,3 +45,5 @@
 - proto: long dec2l(const decimal *d)
 - proto: double x80tod(const extended80 *x80)
 - proto: void dtox80(const double *x, extended80 *x80)
+- proto: void ldtox80(const long double *x, extended80 *x80)
+- proto: void x80told(const extended80 *x80, long double *x)

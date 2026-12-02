@@ -133,6 +133,14 @@ extern const CFStringRef kCFHTTPAuthenticationSchemeNTLM AVAILABLE_MAC_OS_X_VERS
 extern const CFStringRef kCFHTTPAuthenticationSchemeNegotiate AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 
+/*
+ * clang-retro macosx-sdk added these schemes of Mac OS X 10.7 on 2026-12-02.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern const CFStringRef kCFHTTPAuthenticationSchemeNegotiate2 AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern const CFStringRef kCFHTTPAuthenticationSchemeXMobileMeAuthToken AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 
 /*
  *  CFHTTPMessageRef

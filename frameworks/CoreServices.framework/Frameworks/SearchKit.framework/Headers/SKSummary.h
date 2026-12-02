@@ -26,6 +26,12 @@ extern CFStringRef SKSummaryCopyParagraphSummaryString(SKSummaryRef summary, CFI
 extern CFIndex SKSummaryGetSentenceSummaryInfo(SKSummaryRef summary, CFIndex numSentencesInSummary, CFIndex *outRankOrderOfSentences, CFIndex *outSentenceIndexOfSentences, CFIndex *outParagraphIndexOfSentences) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 extern CFIndex SKSummaryGetParagraphSummaryInfo(SKSummaryRef summary, CFIndex numParagraphsInSummary, CFIndex *outRankOrderOfParagraphs, CFIndex *outParagraphIndexOfParagraphs) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Return the Core Foundation type identifier of SKSummaryRef. The system
+   exports this function in 10.6 and later. */
+extern CFTypeID SKSummaryGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif
