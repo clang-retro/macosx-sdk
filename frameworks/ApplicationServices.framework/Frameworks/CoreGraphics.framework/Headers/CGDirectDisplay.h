@@ -125,6 +125,56 @@ CG_EXTERN void CGGetLastMouseDelta(CGMouseDelta *deltaX, CGMouseDelta *deltaY);
 CG_EXTERN boolean_t CGDisplayCanSetPalette(CGDirectDisplayID display);
 CG_EXTERN CGDisplayErr CGDisplaySetPalette(CGDirectDisplayID display, CGDirectPaletteRef palette);
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The display mode objects of Mac OS X 10.6 and later. */
+typedef struct CGDisplayMode *CGDisplayModeRef;
+
+/* Return the Core Foundation type identifier of CGDisplayModeRef. */
+CG_EXTERN CFTypeID CGDisplayModeGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return the current display mode of DISPLAY. */
+CG_EXTERN CGDisplayModeRef CGDisplayCopyDisplayMode(CGDirectDisplayID display) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return all the display modes of DISPLAY. OPTIONS is reserved; use NULL. */
+CG_EXTERN CFArrayRef CGDisplayCopyAllDisplayModes(CGDirectDisplayID display, CFDictionaryRef options) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Set the display mode of DISPLAY to MODE. OPTIONS is reserved; use NULL. */
+CG_EXTERN CGError CGDisplaySetDisplayMode(CGDirectDisplayID display, CGDisplayModeRef mode, CFDictionaryRef options) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return the width of MODE in pixels. */
+CG_EXTERN size_t CGDisplayModeGetWidth(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return the height of MODE in pixels. */
+CG_EXTERN size_t CGDisplayModeGetHeight(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return the pixel encoding of MODE (an IOKit pixel encoding string). */
+CG_EXTERN CFStringRef CGDisplayModeCopyPixelEncoding(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return the refresh rate of MODE in hertz, or 0 for a flat panel. */
+CG_EXTERN double CGDisplayModeGetRefreshRate(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return the IOKit flags of MODE. */
+CG_EXTERN uint32_t CGDisplayModeGetIOFlags(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return the IOKit display mode identifier of MODE. */
+CG_EXTERN int32_t CGDisplayModeGetIODisplayModeID(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return true when the desktop can use MODE. */
+CG_EXTERN bool CGDisplayModeIsUsableForDesktopGUI(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Retain MODE and return it. */
+CG_EXTERN CGDisplayModeRef CGDisplayModeRetain(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Release MODE. */
+CG_EXTERN void CGDisplayModeRelease(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return an image of the contents of DISPLAY. */
+CG_EXTERN CGImageRef CGDisplayCreateImage(CGDirectDisplayID displayID) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return an image of the part RECT of the contents of DISPLAY. */
+CG_EXTERN CGImageRef CGDisplayCreateImageForRect(CGDirectDisplayID display, CGRect rect) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

@@ -1694,6 +1694,26 @@ differences are macros of our own (`CM_AVAILABLE_10_7`) and the
 spelling of the body of `CMSimpleQueueGetFullness` (the result is the
 same).
 
+## ApplicationServices of 10.6 and 10.7
+
+The ApplicationServices headers are our own. They declare the
+interfaces of 10.6 and 10.7 in `MAC_OS_X_VERSION_MAX_ALLOWED` blocks, so
+that the earlier releases do not declare them:
+
+- CoreGraphics: the display mode objects (`CGDisplayModeRef`), the
+  display images, the path functions of 10.5 to 10.7,
+  `CGBitmapContextCreateWithData` and `CGColorSpaceCopyName`.
+- Core Text: the font manager (`CTFontManager.h` and
+  `CTFontManagerErrors.h`), the font descriptor attributes of 10.6, the
+  mutable font collections of 10.7, `CTFontDrawGlyphs`, the run advances
+  and the typesetter functions with an offset.
+- ImageIO: the PNG, IPTC and GIF property keys of 10.7.
+- ColorSync: the profile, transform, CMM and device interfaces of 10.7
+  (`ColorSyncProfile.h`, `ColorSyncTransform.h`, `ColorSyncCMM.h` and
+  `ColorSyncDevice.h`).
+- PrintCore and SpeechSynthesis: the functions and keys of 10.6 and
+  10.7 (definition files in `headers/carbon`).
+
 ## The other frameworks of 10.7
 
 These frameworks are new in Mac OS X 10.7. Their headers are written

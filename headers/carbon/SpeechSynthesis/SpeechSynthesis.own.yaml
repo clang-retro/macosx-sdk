@@ -152,3 +152,15 @@
 - variable: "const CFStringRef kSpeechErrorCallbackSpokenString"
 - variable: "const CFStringRef kSpeechErrorCallbackCharacterOffset"
 - include: "CoreFoundation/CoreFoundation.h"
+# Mac OS X 10.6: speech synthesizer modules that a URL names. Mac OS X
+# 10.7 exports the output and phoneme option properties.
+- {proto: "OSErr SpeechSynthesisRegisterModuleURL(CFURLRef url)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1060"}
+- {proto: "OSErr SpeechSynthesisUnregisterModuleURL(CFURLRef url)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1060"}
+- {variable: "const CFStringRef kSpeechOutputToExtAudioFileProperty", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1070"}
+- {variable: "const CFStringRef kSpeechOutputToAudioDeviceProperty", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1070"}
+- {variable: "const CFStringRef kSpeechPhonemeOptionsProperty", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1070"}
+# Mac OS X 10.7: the audio unit and the audio graph of a channel, and the
+# tune input mode.
+- {variable: "const CFStringRef kSpeechAudioUnitProperty", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1070"}
+- {variable: "const CFStringRef kSpeechAudioGraphProperty", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1070"}
+- {variable: "const CFStringRef kSpeechModeTune", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1070"}

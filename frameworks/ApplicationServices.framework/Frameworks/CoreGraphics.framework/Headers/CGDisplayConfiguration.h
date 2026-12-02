@@ -74,6 +74,11 @@ CG_EXTERN CGSize CGDisplayScreenSize(CGDirectDisplayID display) AVAILABLE_MAC_OS
 CG_EXTERN double CGDisplayRotation(CGDirectDisplayID display) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 CG_EXTERN CGColorSpaceRef CGDisplayCopyColorSpace(CGDirectDisplayID display) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Set the display mode of DISPLAY in the configuration CONFIG. OPTIONS is reserved; use NULL. */
+CG_EXTERN CGError CGConfigureDisplayWithDisplayMode(CGDisplayConfigRef config, CGDirectDisplayID display, CGDisplayModeRef mode, CFDictionaryRef options) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

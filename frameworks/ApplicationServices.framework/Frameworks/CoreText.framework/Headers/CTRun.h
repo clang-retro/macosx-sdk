@@ -38,6 +38,14 @@ CG_EXTERN CGRect CTRunGetImageBounds(CTRunRef run, CGContextRef context, CFRange
 CG_EXTERN CGAffineTransform CTRunGetTextMatrix(CTRunRef run) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 CG_EXTERN void CTRunDraw(CTRunRef run, CGContextRef context, CFRange range) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Copy the advances of the glyphs in RANGE of RUN to BUFFER. */
+CG_EXTERN void CTRunGetAdvances(CTRunRef run, CFRange range, CGSize buffer[]) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return a pointer to the advances of the glyphs of RUN, or NULL. */
+CG_EXTERN const CGSize *CTRunGetAdvancesPtr(CTRunRef run) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

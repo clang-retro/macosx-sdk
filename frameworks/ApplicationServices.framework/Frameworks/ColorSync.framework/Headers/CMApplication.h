@@ -445,6 +445,8 @@ extern CMError CWMatchPixMap(CMWorldRef cw, PixMap *myPixMap, CMBitmapCallBackUP
 
 extern CMError CWCheckPixMap(CMWorldRef cw, PixMap *myPixMap, CMBitmapCallBackUPP progressProc, void *refCon, BitMap *resultBitMap) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern CMError CMGetColorSyncVersion(UInt32 *version) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

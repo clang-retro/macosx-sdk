@@ -34,6 +34,21 @@ CG_EXTERN CFArrayRef CTFrameGetLines(CTFrameRef frame) AVAILABLE_MAC_OS_X_VERSIO
 CG_EXTERN void CTFrameGetLineOrigins(CTFrameRef frame, CFRange range, CGPoint origins[]) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 CG_EXTERN void CTFrameDraw(CTFrameRef frame, CGContextRef context) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The fill rules of the path of a frame. */
+enum {
+	kCTFramePathFillEvenOdd = 0,
+	kCTFramePathFillWindingNumber = 1
+};
+typedef uint32_t CTFramePathFillRule;
+
+/* The frame attributes of 10.7: the fill rule, the width, the clipping paths, and the path of a clipping path. */
+CG_EXTERN const CFStringRef kCTFramePathFillRuleAttributeName AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCTFramePathWidthAttributeName AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCTFrameClippingPathsAttributeName AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCTFramePathClippingPathAttributeName AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

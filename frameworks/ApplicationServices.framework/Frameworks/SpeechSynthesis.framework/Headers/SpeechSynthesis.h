@@ -294,6 +294,38 @@ extern const CFStringRef kSpeechErrorCallbackSpokenString AVAILABLE_MAC_OS_X_VER
 
 extern const CFStringRef kSpeechErrorCallbackCharacterOffset AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern OSErr SpeechSynthesisRegisterModuleURL(CFURLRef url) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern OSErr SpeechSynthesisUnregisterModuleURL(CFURLRef url) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern const CFStringRef kSpeechOutputToExtAudioFileProperty AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern const CFStringRef kSpeechOutputToAudioDeviceProperty AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern const CFStringRef kSpeechPhonemeOptionsProperty AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern const CFStringRef kSpeechAudioUnitProperty AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern const CFStringRef kSpeechAudioGraphProperty AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern const CFStringRef kSpeechModeTune AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 struct VoiceSpec {
     OSType creator;
     OSType id;

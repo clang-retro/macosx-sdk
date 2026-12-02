@@ -31,6 +31,9 @@ import yaml
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CARBON = os.path.join(HERE, "headers", "carbon")
 RELEASES = ["10.0", "10.1", "10.2", "10.3", "10.4", "10.5"]
+# The Intel-only releases whose exports give the availability of the
+# names that the earlier releases do not export.
+LATER_RELEASES = ["10.6", "10.7"]
 # The frameworks whose structs have the natural alignment in the 64-bit
 # headers of 10.6. The structs of the other frameworks have an
 # alignment of 2 bytes there.
@@ -129,6 +132,13 @@ MULTIVERSAL = ("\n * Parts of the definitions come from Multiversal Interfaces\n
                " * (LICENSES/COPYING.multiversal).")
 
 
+# The headers of a framework that we wrote by hand (not from definition
+# files). The umbrella header includes them after the made headers.
+HANDWRITTEN = {
+    "ColorSync": ["ColorSyncProfile", "ColorSyncTransform", "ColorSyncCMM", "ColorSyncDevice"],
+}
+
+
 def license_text(framework, name, imported):
     """Return the license comment of a header made from definitions."""
     # An umbrella header has no name. Its source is all the files of the
@@ -198,8 +208,9 @@ def words(text):
 def exported():
     """Return the first release whose exports have each C name."""
     first = {}
-    for rel in RELEASES:
-        with open(os.path.join(HERE, "exports", rel, "ppc.exports")) as f:
+    for rel in RELEASES + LATER_RELEASES:
+        arch = "ppc" if rel in RELEASES else "i386"
+        with open(os.path.join(HERE, "exports", rel, arch + ".exports")) as f:
             for line in f:
                 p = line.split()
                 if len(p) == 2 and p[0] in ("T", "D", "W") and p[1].startswith("_"):
@@ -728,7 +739,7 @@ class Generator:
         """Return the text of the umbrella header of the framework FW."""
         out = [license_text(fw, "", any(h.imported for h in self.headers if h.framework == fw)),
                "#ifndef %s" % guard(fw), "#define %s" % guard(fw), ""]
-        for n in DARWIN.get(fw, []) + names:
+        for n in DARWIN.get(fw, []) + names + HANDWRITTEN.get(fw, []):
             out.append("#include <%s/%s.h>" % (fw, n))
         out += ["", "#endif /* %s */" % guard(fw), ""]
         return "\n".join(out)

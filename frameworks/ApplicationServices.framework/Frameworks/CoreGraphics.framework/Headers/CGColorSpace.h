@@ -66,6 +66,14 @@ CG_EXTERN size_t CGColorSpaceGetColorTableCount(CGColorSpaceRef space) AVAILABLE
 CG_EXTERN void CGColorSpaceGetColorTable(CGColorSpaceRef space, uint8_t *table) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 CG_EXTERN CFDataRef CGColorSpaceCopyICCProfile(CGColorSpaceRef space) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The name of the generic gray color space with a gamma of 2.2. */
+CG_EXTERN const CFStringRef kCGColorSpaceGenericGrayGamma2_2 AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Return the name of the color space SPACE, or NULL when it has no name. */
+CG_EXTERN CFStringRef CGColorSpaceCopyName(CGColorSpaceRef space) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

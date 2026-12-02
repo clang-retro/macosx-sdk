@@ -84,6 +84,8 @@ for release in "$@"; do
         -framework Foundation -framework CoreFoundation -lobjc
       build "$arch" "$release" security106 "$here/link/security106.c" -framework Security \
         -framework CoreFoundation
+      build "$arch" "$release" appservices107 "$here/link/appservices107.c" \
+        -framework ApplicationServices -framework CoreFoundation
       ;;
     esac
     case $release in

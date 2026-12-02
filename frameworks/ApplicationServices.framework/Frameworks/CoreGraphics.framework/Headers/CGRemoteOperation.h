@@ -89,6 +89,9 @@ CG_EXTERN CGError CGSetLocalEventsSuppressionInterval(CFTimeInterval seconds);
 CG_EXTERN CGError CGEnableEventStateCombining(boolean_t doCombineState) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 CG_EXTERN CGError CGSetLocalEventsFilterDuringSuppressionState(CGEventFilterMask filter, CGEventSuppressionState state) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+/* The old spelling of CGSetLocalEventsFilterDuringSuppressionState. */
+CG_EXTERN CGError CGSetLocalEventsFilterDuringSupressionState(CGEventFilterMask filter, CGEventSuppressionState state) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 CG_EXTERN_C_END
 
 #endif

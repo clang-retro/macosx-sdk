@@ -15,5 +15,9 @@
 #include <ColorSync/CMICCProfile.h>
 #include <ColorSync/CMScriptingPlugin.h>
 #include <ColorSync/CMTypes.h>
+#include <ColorSync/ColorSyncProfile.h>
+#include <ColorSync/ColorSyncTransform.h>
+#include <ColorSync/ColorSyncCMM.h>
+#include <ColorSync/ColorSyncDevice.h>
 
 #endif /* __COLORSYNC__ */
