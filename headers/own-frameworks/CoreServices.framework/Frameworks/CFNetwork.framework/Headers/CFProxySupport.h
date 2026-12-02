@@ -57,6 +57,45 @@ extern const CFStringRef kCFProxyTypeAutoConfigurationURL AVAILABLE_MAC_OS_X_VER
 
 #endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Return the proxy settings of the system, in the format of the
+   SystemConfiguration proxy dictionary. The caller releases it (10.6). */
+extern CFDictionaryRef CFNetworkCopySystemProxySettings(void) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The keys of the proxy settings dictionary (10.6). */
+extern const CFStringRef kCFNetworkProxiesExceptionsList AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesExcludeSimpleHostnames AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesFTPEnable AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesFTPPassive AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesFTPPort AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesFTPProxy AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesGopherEnable AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesGopherPort AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesGopherProxy AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesHTTPEnable AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesHTTPPort AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesHTTPProxy AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesHTTPSEnable AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesHTTPSPort AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesHTTPSProxy AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesRTSPEnable AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesRTSPPort AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesRTSPProxy AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesSOCKSEnable AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesSOCKSPort AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesSOCKSProxy AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesProxyAutoConfigEnable AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesProxyAutoConfigURLString AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFNetworkProxiesProxyAutoDiscoveryEnable AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The key of a proxy auto-configuration script as JavaScript source,
+   and the proxy type that uses it (10.7). */
+extern const CFStringRef kCFProxyAutoConfigurationJavaScriptKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern const CFStringRef kCFProxyTypeAutoConfigurationJavaScript AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif
