@@ -155,7 +155,9 @@ UMBRELLAS = {
     "AudioUnit": ["AudioUnit.h", "AudioUnitCarbonView.h"],
     "Kerberos": ["Kerberos.h", "CredentialsCache2.h", "gssapi.h", "gssapi_krb5.h", "krb.h",
                  "KClient.h"],
-    "Python": ["Python.h"],
+    # The headers that Python.h does not include (pymactoolbox.h,
+    # structmember.h and others) are public too.
+    "Python": None,
     "Tcl": ["tcl.h"],
     "Tk": ["tk.h", "tkIntXlibDecls.h", "tkMacOSX.h"],
     "OpenAL": ["al.h", "alc.h", "alut.h"],
@@ -2201,8 +2203,20 @@ def use_sdk(sdk):
     return os.path.join(sdk, "System", "Library", "Frameworks")
 
 
-def make_tree(root, release="10.4"):
-    """Lay out the headers of the repository as a sysroot of RELEASE in ROOT."""
+def version_key(version):
+    """Return a sort key for a framework version such as "2.7" or "A"."""
+    return [int(x) if x.isdigit() else -1 for x in re.split(r"[.]", version)]
+
+
+def make_tree(root, release="10.4", versions=None):
+    """Lay out the headers of the repository as a sysroot of RELEASE in ROOT.
+
+    A framework of the repository with headers for each version
+    (NAME.framework/Versions/V/Headers, for example Python) gets the
+    headers of the latest version that VERSIONS (framework name -> set
+    of versions in the export file of the release) has, as the
+    Versions/Current link of the system selects.
+    """
     global INCLUDE
     INCLUDE = release_include(root, release)
     os.makedirs(os.path.join(root, "usr"))
@@ -2211,7 +2225,16 @@ def make_tree(root, release="10.4"):
     os.makedirs(fwroot)
     src = os.path.join(HERE, "frameworks")
     for fw in sorted(os.listdir(src)):
-        os.symlink(os.path.join(src, fw), os.path.join(fwroot, fw))
+        vdir = os.path.join(src, fw, "Versions")
+        if os.path.isdir(os.path.join(src, fw, "Headers")) or not os.path.isdir(vdir):
+            os.symlink(os.path.join(src, fw), os.path.join(fwroot, fw))
+            continue
+        have = [v for v in (versions or {}).get(fw[:-len(".framework")], ())
+                if os.path.isdir(os.path.join(vdir, v, "Headers"))]
+        if have:
+            os.makedirs(os.path.join(fwroot, fw))
+            os.symlink(os.path.join(vdir, max(have, key=version_key), "Headers"),
+                       os.path.join(fwroot, fw, "Headers"))
     return fwroot
 
 
@@ -2327,7 +2350,12 @@ def main():
             fwroot = use_sdk(args.sdk)
             root = args.sdk
         else:
-            fwroot = make_tree(tmp, args.release)
+            versions = {}
+            for lib in libs:
+                m = re.match(r"/System/Library/Frameworks/([^/]+)\.framework/Versions/([^/]+)/", lib)
+                if m:
+                    versions.setdefault(m.group(1), set()).add(m.group(2))
+            fwroot = make_tree(tmp, args.release, versions)
             root = tmp
         for (kind, name) in sorted(groups, key=lambda k: (k[0] != "framework", k[1].lower())):
             if only and name != only:

@@ -98,6 +98,19 @@ for release in "$@"; do
     cp -RL "$here/frameworks/$fw/Headers" "$dest/Versions/Current/Headers"
     ln -sf Versions/Current/Headers "$dest/Headers"
   done
+  # A framework with several versions (Python.framework) has headers for
+  # each version (frameworks/NAME.framework/Versions/V/Headers). They go
+  # to the versions that the release has. The Headers link at the top of
+  # the framework selects the headers of Versions/Current.
+  (cd "$here/frameworks" && find . -path './*.framework/Versions/*/Headers' -type d | sort) | while read -r h; do
+    v=${h#./}
+    v=${v%/Headers}
+    dest=$root/System/Library/Frameworks/$v
+    [ -d "$dest" ] || continue
+    rm -rf "$dest/Headers"
+    cp -RL "$here/frameworks/$v/Headers" "$dest/Headers"
+    ln -sfn Versions/Current/Headers "$root/System/Library/Frameworks/${v%%/Versions/*}/Headers"
+  done
   # Mac OS X 10.0 and 10.1 have no HIServices framework: HIToolbox has
   # the Process Manager, the Icon Services and the other HIServices
   # interfaces. Then the HIServices headers go into HIToolbox, and their

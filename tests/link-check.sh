@@ -67,6 +67,10 @@ for release in "$@"; do
     *) build "$arch" "$release" libsystem107 "$here/link/libsystem107.c" -fblocks ;;
     esac
     case $release in
+    10.[0-4]) ;;
+    *) build "$arch" "$release" python "$here/link/python.c" -framework Python ;;
+    esac
+    case $release in
     10.[0-5]) ;;
     *) build "$arch" "$release" dispatch "$here/link/dispatch.c" -fblocks ;;
     esac

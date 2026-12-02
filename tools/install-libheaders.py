@@ -536,6 +536,131 @@ def kerberos_patches(fwroot):
                         "-i", name], check=True)
 
 
+
+# The Python releases of Python.framework: (Darwin project, folder of the
+# project, version, tarball, Mac OS X release, Darwin version). The
+# headers of each version go to Python.framework/Versions/VERSION/Headers.
+PYTHONS = [
+    ("python-30", "", "2.5", "Python-2.5.1.tar.bz2", "10.5", "9"),
+    ("python-44", "2.6", "2.6", "Python-2.6.1.tar.bz2", "10.6", "10"),
+    ("python-57", "2.7", "2.7", "Python-2.7.1.tar.bz2", "10.7", "11"),
+]
+
+
+def ed(script, path):
+    """Run the ed SCRIPT on the file at PATH, as the Makefiles of the python project do."""
+    with open(script) as f:
+        subprocess.run(["ed", "-s", path], stdin=f, check=True, stdout=subprocess.DEVNULL)
+
+
+def fake_tools(work, darwin):
+    """Make uname and arch programs that answer as Mac OS X (Darwin DARWIN) on Intel.
+
+    The configure script of Python reads them to select the Mac OS X
+    settings. Return the folder of the programs.
+    """
+    bin_dir = os.path.join(work, "fakebin")
+    os.makedirs(bin_dir, exist_ok=True)
+    tools = {
+        "uname": "#!/bin/sh\ncase \"$1\" in\n-r) echo %s.0.0 ;;\n-m|-p) echo i386 ;;\n*) echo Darwin ;;\nesac\n"
+                 % darwin,
+        "arch": "#!/bin/sh\necho i386\n",
+    }
+    for name, text in tools.items():
+        path = os.path.join(bin_dir, name)
+        with open(path, "w") as f:
+            f.write(text)
+        os.chmod(path, 0o755)
+    return bin_dir
+
+
+def python_config(src, sysroot, work, release, darwin):
+    """Return the values of pyconfig.h on Mac OS X RELEASE (Darwin DARWIN), as a dict.
+
+    The script runs the configure script of Python 2.7.1 (python-57) for
+    Intel Mac OS X against the sysroot of the release (SYSROOT with the
+    release in its name). The configure scripts of Python 2.5 and 2.6
+    cannot run tests for another system; the one of 2.7 can, and it
+    tests the same names.
+    """
+    tree = unpack(os.path.join(src, "python-57"), "2.7", "Python-2.7.1.tar.bz2",
+                  os.path.join(work, "config-" + release))
+    # The script reads /usr/bin/arch; the fake arch program answers.
+    with open(os.path.join(tree, "configure")) as f:
+        text = f.read()
+    with open(os.path.join(tree, "configure"), "w") as f:
+        f.write(text.replace("`/usr/bin/arch`", "`arch`"))
+    root = os.path.join(os.path.dirname(sysroot), "macosx" + release)
+    arch = "i386" if release == "10.5" else "x86_64"
+    ld = shutil.which("powerpc-apple-darwin8-ld")
+    cc = "%s --target=%s-apple-macosx%s -isysroot %s -fuse-ld=%s" % (CLANG, arch, release, root, ld)
+    env = dict(os.environ, CC=cc, CPP=cc + " -E", CFLAGS="-O2", LDFLAGS="",
+               PATH=fake_tools(work, darwin) + os.pathsep + os.environ["PATH"])
+    # The answers of the tests that configure cannot run for another
+    # system, as on Mac OS X.
+    cache = ["ac_cv_file__dev_ptmx=yes", "ac_cv_file__dev_ptc=no",
+             "ac_cv_buggy_getaddrinfo=no", "ac_cv_have_chflags=yes",
+             "ac_cv_have_lchflags=yes", "ac_cv_have_long_long_format=yes",
+             "ac_cv_have_size_t_format=yes", "ac_cv_tanh_preserves_zero_sign=yes",
+             "ac_cv_broken_sem_getvalue=yes", "ac_cv_wchar_t_signed=yes",
+             "ac_cv_rshift_extends_sign=yes", "ac_cv_broken_nice=no",
+             "ac_cv_working_tzset=yes", "ac_cv_x87_double_rounding=no"]
+    p = subprocess.run(["./configure", "--host=%s-apple-darwin%s" % (arch, darwin),
+                        "--build=x86_64-pc-linux-gnu", "--enable-ipv6", "--with-threads",
+                        "--enable-framework=/System/Library/Frameworks", "--enable-toolbox-glue",
+                        "--with-system-ffi"] + cache,
+                       cwd=tree, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    if p.returncode:
+        sys.exit("configure of Python for %s failed:\n%s" % (release, p.stdout[-2000:]))
+    values = {}
+    with open(os.path.join(tree, "pyconfig.h")) as f:
+        for line in f:
+            m = re.match(r"#define (\w+) ?(.*)$", line.rstrip("\n"))
+            if m:
+                values[m.group(1)] = m.group(2)
+    # Names of the 2.5 and 2.6 templates that 2.7 does not test. Mac OS
+    # X has strerror, isinf and isnan.
+    values.update(HAVE_STRERROR="1", HAVE_ISINF="1", HAVE_ISNAN="1")
+    return values
+
+
+def python(src, sysroot, work, out):
+    """Python 2.5, 2.6 and 2.7: the headers of Python.framework (pyconfig.h from configure).
+
+    For each release, the script applies the ed scripts of its python
+    project to the headers and to pyconfig.h.in, writes pyconfig.h with
+    the values of python_config, and applies pyconfig.ed of the project.
+    pyconfig.ed makes the sizes of pyconfig.h depend on __LP64__, thus
+    one pyconfig.h is good for all processors.
+    """
+    fwroot = os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks", "Python.framework")
+    n = 0
+    for tag, sub, vers, tarball, release, darwin in PYTHONS:
+        fix = os.path.join(src, tag, sub, "fix")
+        tree = unpack(os.path.join(src, tag), sub or ".", tarball, os.path.join(work, vers))
+        for script, target in (("pymactoolbox.h.ed", "Include/pymactoolbox.h"),
+                               ("py_curses.h.ed", "Include/py_curses.h"),
+                               ("pyconfig.h.in.ed", "pyconfig.h.in")):
+            if os.path.exists(os.path.join(fix, script)):
+                ed(os.path.join(fix, script), os.path.join(tree, target))
+        values = python_config(src, sysroot, work, release, darwin)
+        # configure.in.ed of the python project of 10.5 and 10.6 adds
+        # _DARWIN_C_SOURCE; Python 2.7 has it.
+        values["_DARWIN_C_SOURCE"] = "1"
+        config = os.path.join(tree, "pyconfig.h")
+        config_header(os.path.join(tree, "pyconfig.h.in"), config, values)
+        ed(os.path.join(fix, "pyconfig.ed"), config)
+        dest = os.path.join(fwroot, "Versions", vers, "Headers")
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)
+        os.makedirs(dest)
+        n += install(tree, dest, [("pyconfig.h", "pyconfig.h")] +
+                     [(name, os.path.join("Include", name))
+                      for name in sorted(os.listdir(os.path.join(tree, "Include")))
+                      if name.endswith(".h")])
+    return n
+
+
 RECIPES = {
     "bsm": bsm,
     "bzip2": bzip2,
@@ -543,6 +668,7 @@ RECIPES = {
     "iodbc": iodbc,
     "kerberos": kerberos,
     "pam": pam,
+    "python": python,
     "sqlite": sqlite,
     "tidy": tidy,
     "curl": curl,
@@ -561,7 +687,7 @@ RECIPES = {
 # headers its configure script looks for.
 ORDER = ["zlib", "bzip2", "libiconv", "libxml2", "libxslt", "openssl", "curl",
          "ncurses", "libedit", "libpcap", "pam", "tidy", "iodbc", "cups", "bsm", "sqlite",
-         "openldap", "kerberos"]
+         "openldap", "kerberos", "python"]
 
 
 def main():

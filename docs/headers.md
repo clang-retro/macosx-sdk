@@ -1061,6 +1061,36 @@ of Mac OS X do not have the `loop` argument of other implementations.
 The headers do not declare `alSetInteger` and `alSetDouble`, which are
 not part of the published interface.
 
+## Python
+
+`Python.framework` has the headers of each Python version of the
+release: Python 2.5 (10.5), 2.6 (10.6) and 2.7 (10.7). They are in
+`frameworks/Python.framework/Versions/VERSION/Headers`. `build-sysroot.sh`
+copies the headers of each version into the versions that the release
+has, and the `Headers` link of the framework selects
+`Versions/Current`, as on Mac OS X. `tools/parity.py` measures the
+latest version of the release.
+
+`tools/install-libheaders.py python` makes the headers from the Darwin
+projects python-30 (Python 2.5.1), python-44 (2.6.1) and python-57
+(2.7.1):
+
+1. It unpacks the Python tarball of the project and applies the ed
+   scripts of the project to the headers (`pymactoolbox.h.ed`,
+   `py_curses.h.ed`) and to `pyconfig.h.in` (`pyconfig.h.in.ed`).
+2. It runs the configure script of Python 2.7.1 against the sysroot of
+   the release, for Intel. The configure scripts of 2.5 and 2.6 cannot
+   run their tests for another system. The script answers the tests
+   that need a Mac with the values of Mac OS X (for example
+   `ac_cv_have_long_long_format=yes`).
+3. It writes `pyconfig.h` from `pyconfig.h.in` of the version with
+   these values, and applies `pyconfig.ed` of the project.
+   `pyconfig.ed` makes the sizes depend on `__LP64__`, thus one
+   `pyconfig.h` is good for all processors. `_DARWIN_C_SOURCE` is
+   defined, as `configure.in.ed` of the project does.
+
+Programs include `<Python/Python.h>` and link with `-framework Python`.
+
 ## Tcl and Tk
 
 `frameworks/Tcl.framework/Headers` and `frameworks/Tk.framework/Headers`
