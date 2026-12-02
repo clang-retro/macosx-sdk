@@ -1082,6 +1082,47 @@ Programs include `<OpenDirectory/OpenDirectory.h>`. `build-sysroot.sh`
 puts `CFOpenDirectory.framework` in
 `OpenDirectory.framework/Versions/A/Frameworks`, as on Mac OS X.
 
+## CoreFoundation and Security of 10.6 and 10.7
+
+`CoreFoundation.framework` of 10.6 and 10.7 has the public headers of
+the Darwin projects CF-550.43 (10.6, in `Versions/A/Headers.10.6`) and
+CF-635.21 (10.7, in `Versions/A/Headers`). `Versions/A/Headers.10.5`
+is a link to the headers of 10.0 to 10.5 (CF-368.28). The open source
+CF build does not have all the public headers and declarations of
+Mac OS X. `tools/install-libheaders.py corefoundation` adds them:
+
+- The headers `CFAttributedString.h`, `CFFileDescriptor.h`,
+  `CFNotificationCenter.h` and `CFStringTokenizer.h` of
+  `headers/own-frameworks`, and `CFURLEnumerator.h` and (10.7)
+  `CFFileSecurity.h` of `headers/own-cf`. These are our own headers.
+- The includes of these headers and of `CFMachPort.h` in
+  `CoreFoundation.h`.
+- The include of `CarbonCore/MacTypes.h` in `CFBase.h`, for the Mac
+  types (for example `ItemCount`) that other frameworks use.
+- `CFPreferencesAppValueIsForced`, `CFURLCreateFromFSRef` and
+  `CFURLGetFSRef`.
+
+Each changed file has a notice. The `CFBase.h` of CF-550 and later has
+the LP64 types, so `tools/lp64-headers.py` does not change it.
+
+`Security.framework` of 10.6 and 10.7 has the public headers of the
+libsecurity projects of Security-36910 (10.6) and Security-55010 (10.7),
+in the same folders. The public headers are those that
+`Security.xcodeproj` marks as Public. Each header comes from the `lib`
+folder of the first project in `SECURITIES` that has it. The changes
+are:
+
+- 10.7: the transform headers come from Security-55179.1 (10.7.4). The
+  deprecations of 10.8 are removed.
+- 10.6: `SecItem.h` gets the item classes other than
+  `kSecClassInternetPassword`, and `SecCode.h` gets
+  `kSecGuestAttributeHash`, `kSecCodeInfoSource`, `kSecCodeInfoUnique`
+  and `kSecCodeSignerFlags`. `SecCodeHost.h` does not include the
+  private header `System/sys/codesign.h`.
+
+Each changed file has a notice. The code signing headers are not in
+`Security.h`. Programs include `<Security/CodeSigning.h>`.
+
 ## OpenCL, IOSurface and CGLDevice.h
 
 `OpenCL.framework` (10.6 and 10.7) has the OpenCL 1.0 headers on 10.6

@@ -976,10 +976,250 @@ def opendirectory(src, sysroot, work, out):
         f.write(text)
     return n + 1
 
+# The Security.framework headers of 10.6 and 10.7: (release, Security
+# project whose Security.xcodeproj names the public headers, projects
+# to search for each header in order). The 10.7 transform headers come
+# from libsecurity_transform of Security-55179.1 (10.8): the Darwin
+# sources have no libsecurity_transform project of 10.7.
+SECURITIES = [
+    ("10.6", "Security-36910", [
+        "libsecurity_keychain-36940", "libsecurity_codesigning-36924", "libsecurity_cssm-36064",
+        "libsecurity_asn1-36064", "libsecurity_ssl-36800", "libsecurity_authorization-36329",
+        "libsecurity_cms-36064", "libsecurity_smime-36873", "libsecurity_mds-36495",
+        "libsecurity_utilities-36984", "libsecurity_cdsa_utilities-36658",
+        "libsecurity_checkpw-36064", "libsecurity_manifest-36064", "libsecurity_sd_cspdl-35752"]),
+    ("10.7", "Security-55010", [
+        "libsecurity_keychain-55050.9", "libsecurity_codesigning-55037.15",
+        "libsecurity_cssm-55005.5", "libsecurity_asn1-55000.2", "libsecurity_ssl-55003",
+        "libsecurity_authorization-55000", "libsecurity_cms-55002.2", "libsecurity_smime-55004.3",
+        "libsecurity_mds-55000", "libsecurity_utilities-55030.3", "libsecurity_cdsa_utilities-55006",
+        "libsecurity_checkpw-55000", "libsecurity_manifest-55000", "libsecurity_sd_cspdl-55003",
+        "Security-55179.1/libsecurity_transform"]),
+]
+
+# The change to the 10.8 transform headers: the deprecation of 10.8 is
+# not in 10.7.
+SECURITY_108_NOTICE = """/*
+ * clang-retro macosx-sdk changed this file on 2026-12-02: the
+ * deprecations of Mac OS X 10.8 were removed (10.7 does not have them).
+ * The original file is %s of the Darwin sources.
+ */
+"""
+
+
+# The public declarations of 10.6 that the open source headers leave out:
+# (release, header, line after which they go, our declarations, what they are).
+SECURITY_PATCHES = [
+    ("10.6", "SecItem.h", "\textern const CFTypeRef kSecClassInternetPassword;\n",
+     "\t/* The other item classes: generic passwords, certificates, keys and identities. */\n"
+     "\textern const CFTypeRef kSecClassGenericPassword;\n"
+     "\textern const CFTypeRef kSecClassCertificate;\n"
+     "\textern const CFTypeRef kSecClassKey;\n"
+     "\textern const CFTypeRef kSecClassIdentity;\n",
+     "kSecClassGenericPassword, kSecClassCertificate, kSecClassKey and kSecClassIdentity"),
+    ("10.6", "SecCode.h", "extern const CFStringRef kSecGuestAttributePid;\n",
+     "/* The guest attribute that has the hash of the code directory of a guest. */\n"
+     "extern const CFStringRef kSecGuestAttributeHash;\n",
+     "kSecGuestAttributeHash"),
+    ("10.6", "SecCode.h", "extern const CFStringRef kSecCodeInfoStatus;\t\t/* Dynamic */\n",
+     "/* The signing information keys of the source, the unique hash and the signer flags. */\n"
+     "extern const CFStringRef kSecCodeInfoSource;\n"
+     "extern const CFStringRef kSecCodeInfoUnique;\n"
+     "extern const CFStringRef kSecCodeSignerFlags;\n",
+     "kSecCodeInfoSource, kSecCodeInfoUnique and kSecCodeSignerFlags"),
+]
+
+# The changes of 10.6 that replace text: (release, header, old text, new
+# text, what changed). SecCodeHost.h of 10.6 includes a private header of
+# the System framework, but uses no name of it.
+SECURITY_REPLACES = [
+    ("10.6", "SecCodeHost.h", "#include <System/sys/codesign.h>\n", "",
+     "the include of the private header System/sys/codesign.h was removed"),
+]
+
+# The notice of a header that SECURITY_PATCHES changes.
+SECURITY_PATCH_NOTICE = """/*
+ * clang-retro macosx-sdk changed this file on 2026-12-02: the public
+ * declarations that the open source header leaves out (%s) were added.
+ * The original file is %s of the Darwin sources.
+ */
+"""
+
+
+# The notice of a header that SECURITY_REPLACES changes.
+SECURITY_REPLACE_NOTICE = """/*
+ * clang-retro macosx-sdk changed this file on 2026-12-02: %s.
+ * The original file is %s of the Darwin sources.
+ */
+"""
+
+
+def security_public(src, tag):
+    """Return the public headers of Security.framework that Security.xcodeproj of TAG names."""
+    with open(os.path.join(src, tag, "Security.xcodeproj", "project.pbxproj")) as f:
+        text = f.read()
+    return sorted(set(re.findall(
+        r"/\* (\w+\.h) in Headers \*/ = \{isa = PBXBuildFile; fileRef = \w+ /\* [^*]* \*/; "
+        r"settings = \{ATTRIBUTES = \(Public", text)))
+
+
+def security(src, sysroot, work, out):
+    """Security.framework of 10.6 and 10.7: the public headers of the libsecurity projects.
+
+    The headers of 10.7 go to Security.framework/Versions/A/Headers, those
+    of 10.6 to Versions/A/Headers.10.6. Versions/A/Headers.10.5 is a link
+    to the Headers folder of the framework (the headers of 10.0 to 10.5).
+    Each header comes from lib/ of the first project of SECURITIES that
+    has it, without change, except the 10.8 deprecations of the transform
+    headers of 10.7 and the changes of SECURITY_PATCHES and SECURITY_REPLACES.
+    """
+    vdir = os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks", "Security.framework",
+                        "Versions", "A")
+    n = 0
+    for release, tag, projects in SECURITIES:
+        dest = os.path.join(vdir, "Headers" if release == SECURITIES[-1][0] else "Headers." + release)
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)
+        os.makedirs(dest)
+        for h in security_public(src, tag):
+            source = next((os.path.join(p, "lib", h) for p in projects
+                           if os.path.exists(os.path.join(src, p, "lib", h))), None)
+            if source is None:
+                sys.exit("Security %s: no project has %s" % (release, h))
+            with open(os.path.join(src, source), encoding="latin-1") as f:
+                text = f.read()
+            if "BUT_DEPRECATED_IN_MAC_OS_X_VERSION_10_8" in text:
+                text = SECURITY_108_NOTICE % source + text.replace(
+                    "_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_10_8", "")
+            whats = []
+            for r, name, anchor, decls, what in SECURITY_PATCHES:
+                if (r, name) == (release, h):
+                    assert anchor in text, (h, anchor)
+                    text = text.replace(anchor, anchor + decls)
+                    whats.append(what)
+            if whats:
+                text = SECURITY_PATCH_NOTICE % ("; ".join(whats), source) + text
+            for r, name, old, repl, what in SECURITY_REPLACES:
+                if (r, name) == (release, h):
+                    assert old in text, (h, old)
+                    text = (SECURITY_REPLACE_NOTICE % (what, source) +
+                            text.replace(old, repl))
+            with open(os.path.join(dest, h), "w", encoding="latin-1") as f:
+                f.write(text)
+            n += 1
+    link = os.path.join(vdir, "Headers.10.5")
+    if not os.path.islink(link):
+        os.symlink(os.path.join("..", "..", "Headers"), link)
+    return n
+
+# CoreFoundation of 10.6 and 10.7: (release, CF project, our own headers).
+COREFOUNDATIONS = [("10.6", "CF-550.43", ["CFURLEnumerator.h"]),
+                   ("10.7", "CF-635.21", ["CFURLEnumerator.h", "CFFileSecurity.h"])]
+
+# The public headers of CoreFoundation.framework that the CF project has.
+CF_PUBLIC = ["CFArray.h", "CFBag.h", "CFBase.h", "CFBinaryHeap.h", "CFBitVector.h", "CFBundle.h",
+             "CFByteOrder.h", "CFCalendar.h", "CFCharacterSet.h", "CFData.h", "CFDate.h",
+             "CFDateFormatter.h", "CFDictionary.h", "CFError.h", "CFLocale.h", "CFMachPort.h",
+             "CFMessagePort.h", "CFNumber.h", "CFNumberFormatter.h", "CFPlugIn.h", "CFPlugInCOM.h",
+             "CFPreferences.h", "CFPropertyList.h", "CFRunLoop.h", "CFSet.h", "CFSocket.h",
+             "CFStream.h", "CFString.h", "CFStringEncodingExt.h", "CFTimeZone.h", "CFTree.h",
+             "CFURL.h", "CFURLAccess.h", "CFUUID.h", "CFUserNotification.h", "CFXMLNode.h",
+             "CFXMLParser.h", "CoreFoundation.h"]
+
+# The public headers that the CF project does not have (CF-Lite leaves
+# them out). They are our own headers of headers/own-frameworks.
+CF_OWN = ["CFAttributedString.h", "CFFileDescriptor.h", "CFNotificationCenter.h",
+          "CFStringTokenizer.h"]
+
+# The public declarations that the CF project leaves out:
+# (header, text before which they go, our declarations, what they are).
+CF_PATCHES = [
+    ("CFBase.h", "#if !defined(__MACTYPES__)\n",
+     "#if defined(__MACH__) && !(TARGET_OS_EMBEDDED || TARGET_OS_IPHONE)\n"
+     "#include <CarbonCore/MacTypes.h>\n"
+     "#endif\n\n",
+     "the include of CarbonCore/MacTypes.h (ItemCount and the other Mac types)"),
+    ("CFPreferences.h", "CF_EXTERN_C_END\n",
+     "/* Return true when the administrator forced the value of KEY for APPLICATIONID. */\n"
+     "CF_EXPORT\n"
+     "Boolean CFPreferencesAppValueIsForced(CFStringRef key, CFStringRef applicationID);\n\n",
+     "CFPreferencesAppValueIsForced"),
+    ("CFURL.h", "CF_EXTERN_C_END\n",
+     "#if TARGET_OS_MAC && !(TARGET_OS_EMBEDDED || TARGET_OS_IPHONE)\n"
+     "struct FSRef;\n\n"
+     "/* Make a file URL from the Carbon file reference FSREF. */\n"
+     "CF_EXPORT\n"
+     "CFURLRef CFURLCreateFromFSRef(CFAllocatorRef allocator, const struct FSRef *fsRef);\n\n"
+     "/* Get the Carbon file reference of the file URL RELATIVEURL. */\n"
+     "CF_EXPORT\n"
+     "Boolean CFURLGetFSRef(CFURLRef relativeURL, struct FSRef *fsRef);\n"
+     "#endif\n\n",
+     "CFURLCreateFromFSRef and CFURLGetFSRef"),
+]
+
+CF_NOTICE = """/*
+ * clang-retro macosx-sdk changed this file on 2026-12-02: %s
+ * The original file is %s of the Darwin sources.
+ */
+"""
+
+
+def corefoundation(src, sysroot, work, out):
+    """CoreFoundation of 10.6 and 10.7: the public headers of CF-550.43 and CF-635.21.
+
+    The headers of 10.7 go to CoreFoundation.framework/Versions/A/Headers,
+    those of 10.6 to Versions/A/Headers.10.6. Versions/A/Headers.10.5 is
+    a link to the Headers folder of the framework (10.0 to 10.5). The CF
+    project is the open source build, which leaves out some public
+    headers and declarations. The headers are our own (CF_OWN of
+    headers/own-frameworks, and the headers of headers/own-cf), and
+    CoreFoundation.h gets their includes. The declarations are CF_PATCHES.
+    """
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    vdir = os.path.join(here, "frameworks", "CoreFoundation.framework", "Versions", "A")
+    own = os.path.join(here, "headers", "own-frameworks", "CoreFoundation.framework", "Headers")
+    n = 0
+    for release, tag, extra in COREFOUNDATIONS:
+        dest = os.path.join(vdir, "Headers" if release == COREFOUNDATIONS[-1][0] else "Headers." + release)
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)
+        n += install(os.path.join(src, tag), dest, [(h, h) for h in CF_PUBLIC])
+        n += install(own, dest, [(h, h) for h in CF_OWN])
+        n += install(os.path.join(here, "headers", "own-cf"), dest, [(h, h) for h in extra])
+        changes = {}
+        umbrella = os.path.join(dest, "CoreFoundation.h")
+        with open(umbrella) as f:
+            text = f.read()
+        added = [h for h in CF_OWN + extra + ["CFMachPort.h"]
+                 if "<CoreFoundation/%s>" % h not in text]
+        block = ("#if (TARGET_OS_MAC && !(TARGET_OS_EMBEDDED || TARGET_OS_IPHONE))\n" +
+                 "".join("#include <CoreFoundation/%s>\n" % h for h in added) + "#endif\n\n")
+        end = "#endif /* ! __COREFOUNDATION_COREFOUNDATION__ */"
+        assert end in text
+        changes["CoreFoundation.h"] = (text.replace(end, block + end),
+                                       "the includes of the public headers that\n"
+                                       " * the open source CF build leaves out (%s) were added."
+                                       % ", ".join(added))
+        for name, anchor, decls, what in CF_PATCHES:
+            with open(os.path.join(dest, name)) as f:
+                text = f.read()
+            i = text.rindex(anchor) if anchor.startswith("CF_EXTERN") else text.index(anchor)
+            changes[name] = (text[:i] + decls + text[i:],
+                             "the public declarations that the\n * open source CF build "
+                             "leaves out (%s) were added." % what)
+        for name, (text, what) in changes.items():
+            with open(os.path.join(dest, name), "w") as f:
+                f.write(CF_NOTICE % (what, tag + "/" + name) + text)
+    link = os.path.join(vdir, "Headers.10.5")
+    if not os.path.islink(link):
+        os.symlink(os.path.join("..", "..", "Headers"), link)
+    return n
+
 
 RECIPES = {
     "bsm": bsm,
     "bzip2": bzip2,
+    "corefoundation": corefoundation,
     "cups": cups,
     "iodbc": iodbc,
     "kerberos": kerberos,
@@ -988,6 +1228,7 @@ RECIPES = {
     "ruby": ruby,
     "tcl": tcl,
     "tcl84": tcl84,
+    "security": security,
     "sqlite": sqlite,
     "tidy": tidy,
     "curl": curl,
@@ -1008,7 +1249,7 @@ RECIPES = {
 # headers its configure script looks for.
 ORDER = ["zlib", "bzip2", "libiconv", "libxml2", "libxslt", "openssl", "curl",
          "ncurses", "libedit", "libpcap", "pam", "tidy", "iodbc", "cups", "bsm", "sqlite",
-         "openldap", "kerberos", "python", "ruby", "tcl84", "tcl", "opencl", "opendirectory"]
+         "openldap", "kerberos", "python", "ruby", "tcl84", "tcl", "opencl", "opendirectory", "corefoundation", "security"]
 
 
 def main():

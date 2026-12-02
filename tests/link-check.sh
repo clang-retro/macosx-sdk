@@ -82,6 +82,8 @@ for release in "$@"; do
         -framework IOSurface -framework CoreFoundation
       build "$arch" "$release" opendirectory "$here/link/opendirectory.m" -framework OpenDirectory \
         -framework Foundation -framework CoreFoundation -lobjc
+      build "$arch" "$release" security106 "$here/link/security106.c" -framework Security \
+        -framework CoreFoundation
       ;;
     esac
     case $release in
