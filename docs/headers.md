@@ -1091,6 +1091,39 @@ projects python-30 (Python 2.5.1), python-44 (2.6.1) and python-57
 
 Programs include `<Python/Python.h>` and link with `-framework Python`.
 
+## Ruby
+
+`Ruby.framework` has the headers of Ruby 1.8: Ruby 1.8.6 in 10.5 and
+Ruby 1.8.7 in 10.6 and 10.7. All three releases have one framework
+version, `1.8`, but the headers are not the same. The headers of 10.7
+are in `frameworks/Ruby.framework/Versions/1.8/Headers`. The headers of
+an older release R are in `Versions/1.8/Headers.R`. A release takes the
+first `Headers.R` that is not older than it, and else `Headers`.
+`build-sysroot.sh` and `tools/parity.py` use the same rule.
+
+`tools/install-libheaders.py ruby` makes the headers from the Darwin
+projects ruby-67.6 (Ruby 1.8.6-p287, 10.5), ruby-75.3 (1.8.7-p174,
+10.6) and ruby-79 (1.8.7-p249, 10.7):
+
+1. It copies the `ruby` folder of the project. This folder has the
+   patches of the project and `dtrace.h`.
+2. It runs the configure script of the project against the sysroot of
+   the release, with the options of the Makefile of the project. The
+   script answers the tests that need a Mac with the values of Mac OS
+   X: the stack grows down, and the binaries are not ELF.
+3. It applies `fix_config.ed` of the project to `config.h`. The sizes
+   of `long`, `void *` and `time_t` then depend on `__LP64__`, thus one
+   `config.h` is good for all processors.
+4. It writes `dlconfig.h` as `ext/dl/extconf.rb` does. The project
+   builds for several processors, thus the preprocessor tests of
+   `extconf.rb` fail, and only the default types are set.
+5. It installs the headers that the project installs: the headers of
+   the top folder, `config.h`, `digest.h`, `dl.h` and `dlconfig.h`.
+
+Programs include `<Ruby/ruby.h>` and link with `-framework Ruby`.
+Extensions give `-I` with the `Headers` folder, because `dl.h` includes
+`<ruby.h>`.
+
 ## Tcl and Tk
 
 Tcl.framework and Tk.framework have the headers of each Tcl and Tk

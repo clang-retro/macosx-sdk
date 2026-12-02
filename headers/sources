@@ -100,6 +100,11 @@ cctools cctools-806
 python python-30
 python python-44
 python python-57
+# Ruby.framework of Mac OS X 10.5, 10.6 and 10.7 (Ruby 1.8.6-p287,
+# 1.8.7-p174 and 1.8.7-p249; tools/install-libheaders.py ruby).
+ruby ruby-67.6
+ruby ruby-75.3
+ruby ruby-79
 # Tcl and Tk 8.4.7 of Mac OS X 10.4 and 10.5, and 8.5.9 of 10.7
 # (tools/install-libheaders.py tcl84 and tcl).
 tcl tcl-64

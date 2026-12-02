@@ -101,14 +101,25 @@ for release in "$@"; do
   # A framework with several versions (Python.framework) has headers for
   # each version (frameworks/NAME.framework/Versions/V/Headers). They go
   # to the versions that the release has. The Headers link at the top of
-  # the framework selects the headers of Versions/Current.
+  # the framework selects the headers of Versions/Current. A version can
+  # also have Headers.R folders: Headers.R has the headers of the
+  # releases up to R (Ruby 1.8.6 of 10.5 in Ruby.framework/Versions/1.8/
+  # Headers.10.5). A release takes the first Headers.R that is not older
+  # than it, and else Headers.
   (cd "$here/frameworks" && find . -path './*.framework/Versions/*/Headers' -type d | sort) | while read -r h; do
     v=${h#./}
     v=${v%/Headers}
     dest=$root/System/Library/Frameworks/$v
     [ -d "$dest" ] || continue
+    pick=Headers
+    for r in $(cd "$here/frameworks/$v" && ls -d Headers.* 2>/dev/null | sed 's/^Headers\.//' | sort -t. -k1,1n -k2,2n); do
+      if [ "$(printf '%s\n%s\n' "$release" "$r" | sort -t. -k1,1n -k2,2n | head -1)" = "$release" ]; then
+        pick=Headers.$r
+        break
+      fi
+    done
     rm -rf "$dest/Headers"
-    cp -RL "$here/frameworks/$v/Headers" "$dest/Headers"
+    cp -RL "$here/frameworks/$v/$pick" "$dest/Headers"
     ln -sfn Versions/Current/Headers "$root/System/Library/Frameworks/${v%%/Versions/*}/Headers"
   done
   # Mac OS X 10.0 and 10.1 have no HIServices framework: HIToolbox has

@@ -744,6 +744,87 @@ def tcl(src, sysroot, work, out):
         n += install(tree, dest, pairs)
     return n
 
+# The Ruby releases of Ruby.framework: (Darwin project, Mac OS X release,
+# Darwin version). All are Ruby 1.8 (1.8.6 in 10.5, 1.8.7 in 10.6 and
+# 10.7). The headers of the latest release go to
+# Ruby.framework/Versions/1.8/Headers, those of an older release R to
+# Versions/1.8/Headers.R (build-sysroot.sh selects them).
+RUBIES = [
+    ("ruby-67.6", "10.5", "9"),
+    ("ruby-75.3", "10.6", "10"),
+    ("ruby-79", "10.7", "11"),
+]
+
+# The answers of the configure tests of Ruby that cannot run for another
+# system, as on Mac OS X (Intel and PowerPC): the stack grows down and
+# the binaries are Mach-O, not ELF. The other cache values are those of
+# the Makefile of the ruby project.
+RUBY_CACHE = ["ac_cv_func_getcontext=no", "ac_cv_func_setcontext=no",
+              "ac_cv_func_setpgrp_void=yes", "rb_cv_stack_grow_dir=-1",
+              "rb_cv_binary_elf=no"]
+
+
+def ruby_dlconfig():
+    """Return the text of dlconfig.h that ext/dl/extconf.rb of Ruby 1.8 writes on Mac OS X.
+
+    extconf.rb selects the stack emulation (USE_DLSTACK) and its types
+    (char, short, long, double and float). It adds int and void * only
+    when its preprocessor tests pass. The ruby project builds for
+    several processors (several -arch options), and the preprocessor
+    cannot run with several -arch options, thus the tests fail.
+    """
+    lines = ["#define MAX_ARG           0", "#define MAX_CALLBACK 10", "#define CALLBACK_TYPES 8",
+             "#define USE_DLSTACK"]
+    lines += ["#define WITH_TYPE_%s" % t for t in ("CHAR", "SHORT", "LONG", "DOUBLE", "FLOAT")]
+    for name in ("HAVE_DLFCN_H", "HAVE_DLERROR"):
+        lines += ["#if !defined(%s)" % name, "# define %s" % name, "#endif"]
+    return "#ifndef DLCONFIG_H\n#define DLCONFIG_H\n%s\n\n#endif /* DLCONFIG_H */\n" % "\n".join(lines)
+
+
+def ruby(src, sysroot, work, out):
+    """Ruby 1.8.6 and 1.8.7: the headers of Ruby.framework/Versions/1.8 (config.h from configure).
+
+    The source of each ruby project (its ruby folder) has the patches of
+    the project. The headers are those that the project installs: the
+    headers of the top folder, config.h, and digest.h, dl.h and
+    dlconfig.h of the extensions. config.h comes from the configure
+    script of the project, run against the sysroot of the release, and
+    then from fix_config.ed of the project (the sizes depend on __LP64__).
+    """
+    fwroot = os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks", "Ruby.framework")
+    ld = shutil.which("powerpc-apple-darwin8-ld")
+    n = 0
+    for tag, release, darwin in RUBIES:
+        tree = os.path.join(work, tag)
+        shutil.copytree(os.path.join(src, tag, "ruby"), tree, symlinks=True)
+        root = os.path.join(os.path.dirname(sysroot), "macosx" + release)
+        arch = "i386" if release == "10.5" else "x86_64"
+        cc = "%s --target=%s-apple-macosx%s -isysroot %s -fuse-ld=%s" % (CLANG, arch, release, root, ld)
+        env = dict(os.environ, CC=cc, CPP=cc + " -E", CFLAGS="-O2", LDFLAGS="")
+        host = "%s-apple-darwin%s" % (arch, darwin)
+        p = subprocess.run(["./configure", "--host=" + host, "--target=%s.0" % host,
+                            "--build=x86_64-pc-linux-gnu", "--enable-pthread", "--enable-shared",
+                            "--prefix=/System/Library/Frameworks/Ruby.framework/Versions/1.8/usr",
+                            "--with-sitedir=/Library/Ruby/Site"] + RUBY_CACHE,
+                           cwd=tree, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        if p.returncode:
+            sys.exit("configure of Ruby for %s failed:\n%s" % (release, p.stdout[-2000:]))
+        config = os.path.join(tree, "config.h")
+        ed(os.path.join(src, tag, "patches", "fix_config.ed"), config)
+        with open(config) as f:
+            text = f.read()
+        with open(config, "w") as f:
+            f.write(re.sub(r"#define alloca alloca", "", text))
+        with open(os.path.join(tree, "dlconfig.h"), "w") as f:
+            f.write(ruby_dlconfig())
+        name = "Headers" if release == RUBIES[-1][1] else "Headers." + release
+        dest = os.path.join(fwroot, "Versions", "1.8", name)
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)
+        n += install(tree, dest, [(h, h) for h in sorted(os.listdir(tree)) if h.endswith(".h")] +
+                     [("digest.h", "ext/digest/digest.h"), ("dl.h", "ext/dl/dl.h")])
+    return n
+
 
 RECIPES = {
     "bsm": bsm,
@@ -753,6 +834,7 @@ RECIPES = {
     "kerberos": kerberos,
     "pam": pam,
     "python": python,
+    "ruby": ruby,
     "tcl": tcl,
     "tcl84": tcl84,
     "sqlite": sqlite,
@@ -773,7 +855,7 @@ RECIPES = {
 # headers its configure script looks for.
 ORDER = ["zlib", "bzip2", "libiconv", "libxml2", "libxslt", "openssl", "curl",
          "ncurses", "libedit", "libpcap", "pam", "tidy", "iodbc", "cups", "bsm", "sqlite",
-         "openldap", "kerberos", "python", "tcl84", "tcl"]
+         "openldap", "kerberos", "python", "ruby", "tcl84", "tcl"]
 
 
 def main():
