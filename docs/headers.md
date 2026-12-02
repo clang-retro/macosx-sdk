@@ -979,8 +979,12 @@ map functions of that framework.
 were written for this SDK. `cblas.h` is written from the CBLAS
 interface of the BLAS Technical Forum standard. `clapack.h` is made by
 `tools/gen-clapack.py` from `clapack.h` of CLAPACK 3.2.1 (netlib), and
-it is under the LAPACK license (`LICENSES/LAPACK.txt`). The other
-headers are written from the published vecLib documentation. Accelerate (10.3 and
+it is under the LAPACK license (`LICENSES/LAPACK.txt`). The functions
+that only 10.6 or 10.7 exports (LAPACK 3.1 and 3.2) are in blocks of
+`MAC_OS_X_VERSION_MAX_ALLOWED`. The other
+headers are written from the published vecLib documentation. `vForce.h`,
+`vDSP.h` and the vImage `Conversion.h` declare the functions of 10.7 in
+`#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070` blocks. Accelerate (10.3 and
 later) has vecLib as a sub-framework.
 `frameworks/Accelerate.framework/Frameworks/vecLib.framework/Headers`
 is a link to the same headers, and `build-sysroot.sh` copies the files
@@ -1412,6 +1416,12 @@ documentation. `QTKit.h` includes `QTTime.h`, `QTTimeRange.h`,
 `QTSampleBuffer.h` and `QTCompressionOptions.h`). The names that only
 QTKit of 10.5 exports are in blocks
 `#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`.
+
+QTKit of 10.6 adds media types and movie attributes. QTKit of 10.7 adds
+the metadata items (`QTMetadataItem.h`) and the export sessions
+(`QTExportOptions.h` and `QTExportSession.h`). These names are in
+blocks of 1060 and 1070. The instance sizes of the 10.7 classes were not
+measured: do not make subclasses of them.
 
 The QTKit classes hold an array `_retro_<class>_reserved` in place of
 their instance variables. Its size gives each class the instance size

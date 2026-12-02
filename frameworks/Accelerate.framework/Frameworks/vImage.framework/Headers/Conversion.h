@@ -78,6 +78,39 @@ extern vImage_Error vImageFlatten_ARGB8888ToRGB888(const vImage_Buffer *argb8888
 extern vImage_Error vImageFlatten_ARGBFFFFToRGBFFF(const vImage_Buffer *argbFFFFSrc, const vImage_Buffer *rgbFFFdest, Pixel_FFFF backgroundColor, bool isImagePremultiplied, vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 extern vImage_Error vImagePNGDecompressionFilter(const vImage_Buffer *buffer, vImagePixelCount startScanline, vImagePixelCount scanlineCount, uint32_t bitsPerPixel, uint32_t filterType, vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Interleave three Planar8 buffers and the constant ALPHA into an XRGB8888 buffer. (10.7 and later) */
+extern vImage_Error vImageConvert_Planar8ToXRGB8888(Pixel_8 alpha, const vImage_Buffer *red, const vImage_Buffer *green, const vImage_Buffer *blue, const vImage_Buffer *dest, vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Interleave three Planar8 buffers and the constant ALPHA into a BGRX8888 buffer. (10.7 and later) */
+extern vImage_Error vImageConvert_Planar8ToBGRX8888(const vImage_Buffer *blue, const vImage_Buffer *green, const vImage_Buffer *red, Pixel_8 alpha, const vImage_Buffer *dest, vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Interleave three PlanarF buffers and the constant ALPHA into an XRGBFFFF buffer. (10.7 and later) */
+extern vImage_Error vImageConvert_PlanarFToXRGBFFFF(Pixel_F alpha, const vImage_Buffer *red, const vImage_Buffer *green, const vImage_Buffer *blue, const vImage_Buffer *dest, vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Interleave three PlanarF buffers and the constant ALPHA into a BGRXFFFF buffer. (10.7 and later) */
+extern vImage_Error vImageConvert_PlanarFToBGRXFFFF(const vImage_Buffer *blue, const vImage_Buffer *green, const vImage_Buffer *red, Pixel_F alpha, const vImage_Buffer *dest, vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Convert three PlanarF buffers (each channel from minFloat to maxFloat) and the constant ALPHA into an XRGB8888 buffer. (10.7 and later) */
+extern vImage_Error vImageConvert_PlanarFToXRGB8888(Pixel_8 alpha, const vImage_Buffer *red, const vImage_Buffer *green, const vImage_Buffer *blue, const vImage_Buffer *dest, const Pixel_F maxFloat[3], const Pixel_F minFloat[3], vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Convert three PlanarF buffers (each channel from minFloat to maxFloat) and the constant ALPHA into a BGRX8888 buffer. (10.7 and later) */
+extern vImage_Error vImageConvert_PlanarFToBGRX8888(const vImage_Buffer *blue, const vImage_Buffer *green, const vImage_Buffer *red, Pixel_8 alpha, const vImage_Buffer *dest, const Pixel_F maxFloat[3], const Pixel_F minFloat[3], vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Convert three Planar8 buffers (0 to 255 become minFloat to maxFloat) and the constant ALPHA into an XRGBFFFF buffer. (10.7 and later) */
+extern vImage_Error vImageConvert_Planar8ToXRGBFFFF(Pixel_F alpha, const vImage_Buffer *red, const vImage_Buffer *green, const vImage_Buffer *blue, const vImage_Buffer *dest, const Pixel_F maxFloat[3], const Pixel_F minFloat[3], vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Convert three Planar8 buffers (0 to 255 become minFloat to maxFloat) and the constant ALPHA into a BGRXFFFF buffer. (10.7 and later) */
+extern vImage_Error vImageConvert_Planar8ToBGRXFFFF(const vImage_Buffer *blue, const vImage_Buffer *green, const vImage_Buffer *red, Pixel_F alpha, const vImage_Buffer *dest, const Pixel_F maxFloat[3], const Pixel_F minFloat[3], vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Convert four Planar8 buffers (0 to 255 become minFloat to maxFloat) into an ARGBFFFF buffer. (10.7 and later) */
+extern vImage_Error vImageConvert_Planar8ToARGBFFFF(const vImage_Buffer *alpha, const vImage_Buffer *red, const vImage_Buffer *green, const vImage_Buffer *blue, const vImage_Buffer *dest, const Pixel_F maxFloat[4], const Pixel_F minFloat[4], vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Convert four PlanarF buffers (each channel from minFloat to maxFloat) into an ARGB8888 buffer. (10.7 and later) */
+extern vImage_Error vImageConvert_PlanarFToARGB8888(const vImage_Buffer *alpha, const vImage_Buffer *red, const vImage_Buffer *green, const vImage_Buffer *blue, const vImage_Buffer *dest, const Pixel_FFFF maxFloat, const Pixel_FFFF minFloat, vImage_Flags flags) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+#endif
+
 #ifdef __cplusplus
 }
 #endif

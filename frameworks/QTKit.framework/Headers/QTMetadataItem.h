@@ -1,0 +1,257 @@
+/*
+ * QTMetadataItem.h: the metadata items of a movie or a track, and their
+ * key spaces and keys. Mac OS X 10.7 and later.
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
+ * Written from the published QTKit documentation.
+ */
+#import <Foundation/Foundation.h>
+#import <QTKit/QTKitDefines.h>
+#import <QTKit/QTTime.h>
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+
+/* The key spaces of metadata. */
+QTKIT_EXTERN NSString *const QTMetadataKeySpaceCommon AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataKeySpaceID3 AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataKeySpaceQuickTimeMetadata AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataKeySpaceQuickTimeUserData AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataKeySpaceiTunes AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The formats of metadata. */
+QTKIT_EXTERN NSString *const QTMetadataFormatID3Metadata AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataFormatQuickTimeMetadata AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataFormatQuickTimeUserData AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataFormatiTunesMetadata AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The common keys, which the key spaces share. */
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyAlbumName AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyArtist AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyArtwork AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyAuthor AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyComment AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyContributor AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyCopyrights AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyCreationDate AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyCreator AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyDescription AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyFormat AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyIdentifier AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyLanguage AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyLastModifiedDate AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyLocation AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyMake AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyModel AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyPublisher AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyRelation AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeySoftware AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeySource AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeySubject AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyTitle AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataCommonKeyType AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The keys of QuickTime user data. */
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyAlbum AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyArranger AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyArtist AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyAuthor AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyChapter AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyComment AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyComposer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyCopyright AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyCreationDate AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyCredits AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyDescription AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyDirector AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyDisclaimer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyEncodedBy AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyFullName AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyGenre AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyHostComputer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyInformation AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyKeywords AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyLocationISO6709 AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyMake AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyModel AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyOriginalArtist AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyOriginalFormat AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyOriginalSource AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyPerformers AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyPhonogramRights AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyProducer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyProduct AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyPublisher AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeySoftware AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeySpecialPlaybackRequirements AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyTrack AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyTrackName AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyURLLink AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyWarning AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeUserDataKeyWriter AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The keys of ISO user data. */
+QTKIT_EXTERN NSString *const QTMetadataISOUserDataKeyCopyright AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The keys of 3GP user data. */
+QTKIT_EXTERN NSString *const QTMetadata3GPUserDataKeyAuthor AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadata3GPUserDataKeyCopyright AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadata3GPUserDataKeyDescription AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadata3GPUserDataKeyGenre AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadata3GPUserDataKeyLocation AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadata3GPUserDataKeyPerformer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadata3GPUserDataKeyRecordingYear AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadata3GPUserDataKeyTitle AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The keys of QuickTime metadata. */
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyAlbum AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyArranger AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyArtist AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyArtwork AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyAuthor AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyComment AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyComposer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyCopyright AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyCreationDate AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyCredits AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyDescription AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyDirector AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyDisplayName AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyEncodedBy AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyGenre AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyInformation AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyKeywords AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyLocationISO6709 AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyMake AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyModel AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyOriginalArtist AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyPerformer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyPhonogramRights AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyProducer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyPublisher AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeySoftware AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyYear AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataQuickTimeMetadataKeyiXML AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The keys of iTunes metadata. */
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyAccountKind AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyAcknowledgement AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyAlbum AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyAlbumArtist AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyAppleID AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyArranger AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyArtDirector AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyArtist AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyArtistID AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyAuthor AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyBeatsPerMin AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyComposer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyConductor AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyContentRating AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyCopyright AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyCoverArt AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyCredits AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyDescription AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyDirector AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyDiscCompilation AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyDiscNumber AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyEQ AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyEncodedBy AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyEncodingTool AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyExecProducer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyGenreID AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyGrouping AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyLinerNotes AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyLyrics AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyOnlineExtras AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyOriginalArtist AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyPerformer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyPhonogramRights AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyPlaylistID AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyPredefinedGenre AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyProducer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyPublisher AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyRecordCompany AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyReleaseDate AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeySoloist AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeySongID AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeySongName AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeySoundEngineer AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyThanks AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyTrackNumber AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyTrackSubTitle AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyUserComment AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+QTKIT_EXTERN NSString *const QTMetadataiTunesMetadataKeyUserGenre AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* A metadata item: a key in a key space, and its value. */
+@interface QTMetadataItem : NSObject <NSCopying, NSMutableCopying>
+{
+@private
+	void *_reserved;
+}
+
+/* Return the items of ARRAY that have KEY in KEYSPACE (nil: all key spaces). */
++ (NSArray *)metadataItemsFromArray:(NSArray *)array withKey:(id)key keySpace:(NSString *)keySpace;
+
+/* Return the items of ARRAY that have the locale LOCALE. */
++ (NSArray *)metadataItemsFromArray:(NSArray *)array withLocale:(NSLocale *)locale;
+
+/* Return the key of the item. */
+- (id<NSObject, NSCopying>)key;
+
+/* Return the key space of the item. */
+- (NSString *)keySpace;
+
+/* Return the common key of the item, or nil. */
+- (NSString *)commonKey;
+
+/* Return the locale of the item, or nil. */
+- (NSLocale *)locale;
+
+/* Return the time of the item in its media. */
+- (QTTime)time;
+
+/* Return the value of the item. */
+- (id<NSObject, NSCopying>)value;
+
+/* Return the other attributes of the item. */
+- (NSDictionary *)extraAttributes;
+
+/* Return the value of the item as a string, or nil. */
+- (NSString *)stringValue;
+
+/* Return the value of the item as a number, or nil. */
+- (NSNumber *)numberValue;
+
+/* Return the value of the item as a date, or nil. */
+- (NSDate *)dateValue;
+
+/* Return the value of the item as data, or nil. */
+- (NSData *)dataValue;
+@end
+
+/* A metadata item that can change. */
+@interface QTMutableMetadataItem : QTMetadataItem
+{
+@private
+	void *_mutableReserved;
+}
+
+/* Set the key of the item. */
+- (void)setKey:(id<NSObject, NSCopying>)key;
+
+/* Set the key space of the item. */
+- (void)setKeySpace:(NSString *)keySpace;
+
+/* Set the locale of the item. */
+- (void)setLocale:(NSLocale *)locale;
+
+/* Set the time of the item. */
+- (void)setTime:(QTTime)time;
+
+/* Set the value of the item. */
+- (void)setValue:(id<NSObject, NSCopying>)value;
+
+/* Set the other attributes of the item. */
+- (void)setExtraAttributes:(NSDictionary *)extraAttributes;
+@end
+
+#endif

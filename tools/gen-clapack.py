@@ -12,7 +12,8 @@ frameworks/vecLib.framework/Headers/clapack.h with these changes:
 
   - It keeps only the functions that a release of Mac OS X exports, and
     gives each one the availability of the first release that exports
-    it.
+    it. The functions of 10.6 and 10.7 are in a block of
+    MAC_OS_X_VERSION_MAX_ALLOWED.
   - It adds the functions of EXTRA. vecLib exports them, but CLAPACK
     3.2.1 does not have them, because LAPACK removed them after
     LAPACK 3.0.
@@ -29,7 +30,12 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import exports  # noqa: E402
 
 OUT = os.path.join(ROOT, "frameworks", "vecLib.framework", "Headers", "clapack.h")
-RELEASES = ["10.0", "10.1", "10.2", "10.3", "10.4", "10.5"]
+RELEASES = ["10.0", "10.1", "10.2", "10.3", "10.4", "10.5", "10.6", "10.7"]
+
+# The releases whose functions are in a block of
+# MAC_OS_X_VERSION_MAX_ALLOWED: the AvailabilityMacros.h of the earlier
+# releases does not define their availability macros.
+GUARDED = {"10.6": "1060", "10.7": "1070"}
 
 # The f2c type names of CLAPACK, and the vecLib names that replace them.
 TYPES = {
@@ -108,7 +114,8 @@ def first_releases():
     """Return a map from each exported LAPACK or BLAS name to its first release."""
     first = {}
     for r in RELEASES:
-        path = os.path.join(ROOT, "exports", r, "ppc.exports")
+        arch = "i386" if r in GUARDED else "ppc"
+        path = os.path.join(ROOT, "exports", r, arch + ".exports")
         for lib in exports.read(path).values():
             name = lib.install_name
             if not (name.endswith("/libLAPACK.dylib") or name.endswith("/libBLAS.dylib")
@@ -150,7 +157,10 @@ def main():
         # f2c gives a Fortran subroutine the return type int. Keep it.
         r = first[name]
         avail = "" if r == "10.0" else " AVAILABLE_MAC_OS_X_VERSION_%s_AND_LATER" % r.replace(".", "_")
-        lines.append("%s %s(%s)%s;" % (retype(ret), name, retype(args), avail))
+        decl = "%s %s(%s)%s;" % (retype(ret), name, retype(args), avail)
+        if r in GUARDED:
+            decl = "#if MAC_OS_X_VERSION_MAX_ALLOWED >= %s\n%s\n#endif" % (GUARDED[r], decl)
+        lines.append(decl)
         kept += 1
     lines.append(TAIL)
     with open(OUT, "w") as f:

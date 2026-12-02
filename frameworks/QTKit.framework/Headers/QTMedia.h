@@ -22,6 +22,11 @@ QTKIT_EXTERN NSString *const QTMediaTypeMusic;
 QTKIT_EXTERN NSString *const QTMediaTypeTimeCode;
 QTKIT_EXTERN NSString *const QTMediaTypeSprite;
 QTKIT_EXTERN NSString *const QTMediaTypeFlash;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The media types of 10.6: closed captions and subtitles. */
+QTKIT_EXTERN NSString *const QTMediaTypeClosedCaption AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QTKIT_EXTERN NSString *const QTMediaTypeSubtitle AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 QTKIT_EXTERN NSString *const QTMediaTypeMovie;
 QTKIT_EXTERN NSString *const QTMediaTypeTween;
 QTKIT_EXTERN NSString *const QTMediaType3D;

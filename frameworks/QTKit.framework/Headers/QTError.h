@@ -19,6 +19,10 @@ QTKIT_EXTERN NSString *const QTErrorExcludingDeviceKey AVAILABLE_MAC_OS_X_VERSIO
 QTKIT_EXTERN NSString *const QTErrorTimeKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 QTKIT_EXTERN NSString *const QTErrorFileSizeKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 QTKIT_EXTERN NSString *const QTErrorRecordingSuccesfullyFinishedKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The key of 10.7 with the correct spelling. */
+QTKIT_EXTERN NSString *const QTErrorRecordingSuccessfullyFinishedKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
 
 /* The error codes of QTKitErrorDomain. */
 enum {

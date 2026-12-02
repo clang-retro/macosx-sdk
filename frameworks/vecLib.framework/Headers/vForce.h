@@ -113,6 +113,46 @@ void vvfmodf(float *z, const float *y, const float *x, const int *n) VF_AVAIL;
 void vvremainderf(float *z, const float *y, const float *x, const int *n) VF_AVAIL;
 /* z[i] = nextafterf(y[i], x[i]). */
 void vvnextafterf(float *z, const float *y, const float *x, const int *n) VF_AVAIL;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* y[i] = 2 to the power x[i] (10.7 and later). */
+void vvexp2(double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = exp(x[i]) - 1 (10.7 and later). */
+void vvexpm1(double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = log(1 + x[i]) (10.7 and later). */
+void vvlog1p(double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = the base-2 logarithm of x[i] (10.7 and later). */
+void vvlog2(double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = the exponent of x[i] (10.7 and later). */
+void vvlogb(double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = the absolute value of x[i] (10.7 and later). */
+void vvfabs(double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = sin(pi * x[i]) (10.7 and later). */
+void vvsinpi(double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = cos(pi * x[i]) (10.7 and later). */
+void vvcospi(double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = tan(pi * x[i]) (10.7 and later). */
+void vvtanpi(double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = 2 to the power x[i] (10.7 and later). */
+void vvexp2f(float *y, const float *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = the base-2 logarithm of x[i] (10.7 and later). */
+void vvlog2f(float *y, const float *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = the absolute value of x[i] (10.7 and later). */
+void vvfabsf(float *y, const float *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = sin(pi * x[i]) (10.7 and later). */
+void vvsinpif(float *y, const float *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = cos(pi * x[i]) (10.7 and later). */
+void vvcospif(float *y, const float *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* y[i] = tan(pi * x[i]) (10.7 and later). */
+void vvtanpif(float *y, const float *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* z[i] = copysign(y[i], x[i]) (10.7 and later). */
+void vvcopysign(double *z, const double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* z[i] = fmod(y[i], x[i]) (10.7 and later). */
+void vvfmod(double *z, const double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* z[i] = remainder(y[i], x[i]) (10.7 and later). */
+void vvremainder(double *z, const double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* z[i] = nextafter(y[i], x[i]) (10.7 and later). */
+void vvnextafter(double *z, const double *y, const double *x, const int *n) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
 #undef VF_AVAIL
 #endif
 

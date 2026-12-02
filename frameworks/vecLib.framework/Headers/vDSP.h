@@ -576,6 +576,68 @@ void zvmulD(DSPDoubleSplitComplex *A, vDSP_Stride IA, DSPDoubleSplitComplex *B, 
 void zvsub(DSPSplitComplex *A, vDSP_Stride IA, DSPSplitComplex *B, vDSP_Stride IB, DSPSplitComplex *C, vDSP_Stride IC, vDSP_Length N);
 void zvsubD(DSPDoubleSplitComplex *A, vDSP_Stride IA, DSPDoubleSplitComplex *B, vDSP_Stride IB, DSPDoubleSplitComplex *C, vDSP_Stride IC, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Make the setup of a complex-to-complex DFT of LENGTH points. PREVIOUS is a setup to share data with, or NULL. */
+vDSP_DFT_Setup vDSP_DFT_zop_CreateSetup(vDSP_DFT_Setup Previous, vDSP_Length Length, vDSP_DFT_Direction Direction) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Make the setup of a real-to-complex DFT of LENGTH points. PREVIOUS is a setup to share data with, or NULL. */
+vDSP_DFT_Setup vDSP_DFT_zrop_CreateSetup(vDSP_DFT_Setup Previous, vDSP_Length Length, vDSP_DFT_Direction Direction) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Do the DFT of SETUP on the input Ir, Ii (real and imaginary parts) into the output Or, Oi. */
+void vDSP_DFT_Execute(const struct vDSP_DFT_SetupStruct *Setup, const float *Ir, const float *Ii, float *Or, float *Oi) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The dot products of A0 and of A1 with B: C0 and C1. */
+void vDSP_dotpr2(const float *A0, vDSP_Stride IA0, const float *A1, vDSP_Stride IA1, const float *B, vDSP_Stride IB, float *C0, float *C1, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The dot product of A and B in the fixed-point format 1.15. */
+void vDSP_dotpr_s1_15(const short *A, vDSP_Stride IA, const short *B, vDSP_Stride IB, short *C, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The dot products of A0 and of A1 with B in the fixed-point format 1.15. */
+void vDSP_dotpr2_s1_15(const short *A0, vDSP_Stride IA0, const short *A1, vDSP_Stride IA1, const short *B, vDSP_Stride IB, short *C0, short *C1, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The dot product of A and B in the fixed-point format 8.24. */
+void vDSP_dotpr_s8_24(const int *A, vDSP_Stride IA, const int *B, vDSP_Stride IB, int *C, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The dot products of A0 and of A1 with B in the fixed-point format 8.24. */
+void vDSP_dotpr2_s8_24(const int *A0, vDSP_Stride IA0, const int *A1, vDSP_Stride IA1, const int *B, vDSP_Stride IB, int *C0, int *C1, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O[i] = I[i] * (*Start + i * *Step). *Start gets the next ramp value. */
+void vDSP_vrampmul(const float *I, vDSP_Stride IS, float *Start, const float *Step, float *O, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O[i] += I[i] * (*Start + i * *Step). *Start gets the next ramp value. */
+void vDSP_vrampmuladd(const float *I, vDSP_Stride IS, float *Start, const float *Step, float *O, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O0[i] = I0[i] * r and O1[i] = I1[i] * r, with the ramp r = *Start + i * *Step. */
+void vDSP_vrampmul2(const float *I0, const float *I1, vDSP_Stride IS, float *Start, const float *Step, float *O0, float *O1, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O0[i] += I0[i] * r and O1[i] += I1[i] * r, with the ramp r = *Start + i * *Step. */
+void vDSP_vrampmuladd2(const float *I0, const float *I1, vDSP_Stride IS, float *Start, const float *Step, float *O0, float *O1, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O[i] = I[i] * (*Start + i * *Step) in the fixed-point format 1.15. *Start gets the next ramp value. */
+void vDSP_vrampmul_s1_15(const short *I, vDSP_Stride IS, short *Start, const short *Step, short *O, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O[i] += I[i] * (*Start + i * *Step) in the fixed-point format 1.15. *Start gets the next ramp value. */
+void vDSP_vrampmuladd_s1_15(const short *I, vDSP_Stride IS, short *Start, const short *Step, short *O, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O0[i] = I0[i] * r and O1[i] = I1[i] * r, with the ramp r = *Start + i * *Step in the fixed-point format 1.15. */
+void vDSP_vrampmul2_s1_15(const short *I0, const short *I1, vDSP_Stride IS, short *Start, const short *Step, short *O0, short *O1, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O0[i] += I0[i] * r and O1[i] += I1[i] * r, with the ramp r = *Start + i * *Step in the fixed-point format 1.15. */
+void vDSP_vrampmuladd2_s1_15(const short *I0, const short *I1, vDSP_Stride IS, short *Start, const short *Step, short *O0, short *O1, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O[i] = I[i] * (*Start + i * *Step) in the fixed-point format 8.24. *Start gets the next ramp value. */
+void vDSP_vrampmul_s8_24(const int *I, vDSP_Stride IS, int *Start, const int *Step, int *O, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O[i] += I[i] * (*Start + i * *Step) in the fixed-point format 8.24. *Start gets the next ramp value. */
+void vDSP_vrampmuladd_s8_24(const int *I, vDSP_Stride IS, int *Start, const int *Step, int *O, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O0[i] = I0[i] * r and O1[i] = I1[i] * r, with the ramp r = *Start + i * *Step in the fixed-point format 8.24. */
+void vDSP_vrampmul2_s8_24(const int *I0, const int *I1, vDSP_Stride IS, int *Start, const int *Step, int *O0, int *O1, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* O0[i] += I0[i] * r and O1[i] += I1[i] * r, with the ramp r = *Start + i * *Step in the fixed-point format 8.24. */
+void vDSP_vrampmuladd2_s8_24(const int *I0, const int *I1, vDSP_Stride IS, int *Start, const int *Step, int *O0, int *O1, vDSP_Stride OS, vDSP_Length N) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif
