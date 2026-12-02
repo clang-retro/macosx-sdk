@@ -661,6 +661,90 @@ def python(src, sysroot, work, out):
     return n
 
 
+def tcl84(src, sysroot, work, out):
+    """Tcl and Tk 8.4.7 (tcl-64): the headers of Versions/8.4 of Tcl.framework and Tk.framework.
+
+    The script applies tcl.diff and tk.diff of the project, as its
+    Makefiles do, and installs the headers that they install: the public
+    headers in Headers (with tclArch.h of tcl.diff), and the private
+    headers in Headers/tcl-private and Headers/tk-private. tclPort.h gets
+    the include path change of the Makefile. tkMacOSX.h stays our own
+    file (docs/headers.md tells why); the script does not replace it.
+    """
+    fwroot = os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")
+    proj = os.path.join(src, "tcl-64")
+    trees = {}
+    for name in ("tcl", "tk"):
+        tree = unpack(proj, name, name + ".tar.gz", os.path.join(work, name))
+        with open(os.path.join(proj, name, name + ".diff")) as f:
+            subprocess.run(["patch", "-s", "-f", "-p0", "--no-backup-if-mismatch", "-d", tree],
+                           stdin=f, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        trees[name] = tree
+    port = os.path.join(trees["tcl"], "generic", "tclPort.h")
+    with open(port) as f:
+        text = f.read()
+    with open(port, "w") as f:
+        f.write(re.sub(r"\.\./unix/(tclUnixPort\.h)", r"\1", text))
+    layout = {
+        "Tcl": (trees["tcl"], [(h, "generic/" + h) for h in (
+            "tcl.h", "tclDecls.h", "tclPlatDecls.h", "tclArch.h")] +
+            [("tcl-private/" + h, "generic/" + h) for h in (
+                "tclInt.h", "tclIntDecls.h", "tclIntPlatDecls.h", "tclMath.h", "tclPort.h",
+                "tclCompile.h")] +
+            [("tcl-private/tclUnixPort.h", "unix/tclUnixPort.h")]),
+        "Tk": (trees["tk"], [(h, "generic/" + h) for h in (
+            "tk.h", "tkDecls.h", "tkPlatDecls.h", "tkIntXlibDecls.h")] +
+            [("tk-private/" + h, "generic/" + h) for h in (
+                "tkInt.h", "tkIntDecls.h", "tkIntPlatDecls.h", "tkPort.h", "default.h", "tkFont.h")] +
+            [("tk-private/" + h, "macosx/" + h) for h in (
+                "tkMacOSXInt.h", "tkMacOSXPort.h", "tkMacOSXDefault.h")] +
+            [("X11/" + os.path.basename(h), "xlib/X11/" + os.path.basename(h))
+             for h in sorted(glob.glob(os.path.join(trees["tk"], "xlib", "X11", "*.h")))]),
+    }
+    n = 0
+    for name, (tree, pairs) in layout.items():
+        dest = os.path.join(fwroot, name + ".framework", "Versions", "8.4", "Headers")
+        n += install(tree, dest, pairs)
+    return n
+
+
+def tcl(src, sysroot, work, out):
+    """Tcl and Tk 8.5.9 (tcl-95): the headers of Versions/8.5 of Tcl.framework and Tk.framework.
+
+    The headers are those that the Makefiles of the tcl project install:
+    the public headers in Headers, and the private headers in
+    Headers/tcl-private and Headers/tk-private. Tk also has the Xlib
+    headers of xlib/X11 in Headers/X11. No header is changed.
+    """
+    fwroot = os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")
+    tcl_src = os.path.join(src, "tcl-95", "tcl", "tcl")
+    tk_src = os.path.join(src, "tcl-95", "tk", "tk")
+    layout = {
+        "Tcl": (tcl_src, [(h, "generic/" + h) for h in (
+            "tcl.h", "tclDecls.h", "tclPlatDecls.h", "tclTomMath.h", "tclTomMathDecls.h")] +
+            [("tcl-private/" + h, "generic/" + h) for h in (
+                "tclInt.h", "tclIntDecls.h", "tclIntPlatDecls.h", "tclPort.h", "tclCompile.h")] +
+            [("tcl-private/tclUnixPort.h", "unix/tclUnixPort.h")]),
+        "Tk": (tk_src, [(h, "generic/" + h) for h in (
+            "tk.h", "tkDecls.h", "tkPlatDecls.h", "tkIntXlibDecls.h")] +
+            [("tkMacOSX.h", "macosx/tkMacOSX.h")] +
+            [("tk-private/" + h, "generic/" + h) for h in (
+                "tkInt.h", "tkIntDecls.h", "tkIntPlatDecls.h", "tkPort.h", "default.h", "tkFont.h")] +
+            [("tk-private/" + h, "generic/ttk/" + h) for h in ("ttkDecls.h", "ttkTheme.h")] +
+            [("tk-private/" + h, "macosx/" + h) for h in (
+                "tkMacOSXInt.h", "tkMacOSXPort.h", "tkMacOSXDefault.h")] +
+            [("X11/" + os.path.basename(h), "xlib/X11/" + os.path.basename(h))
+             for h in sorted(glob.glob(os.path.join(tk_src, "xlib", "X11", "*.h")))]),
+    }
+    n = 0
+    for name, (tree, pairs) in layout.items():
+        dest = os.path.join(fwroot, name + ".framework", "Versions", "8.5", "Headers")
+        if os.path.isdir(dest):
+            shutil.rmtree(dest)
+        n += install(tree, dest, pairs)
+    return n
+
+
 RECIPES = {
     "bsm": bsm,
     "bzip2": bzip2,
@@ -669,6 +753,8 @@ RECIPES = {
     "kerberos": kerberos,
     "pam": pam,
     "python": python,
+    "tcl": tcl,
+    "tcl84": tcl84,
     "sqlite": sqlite,
     "tidy": tidy,
     "curl": curl,
@@ -687,7 +773,7 @@ RECIPES = {
 # headers its configure script looks for.
 ORDER = ["zlib", "bzip2", "libiconv", "libxml2", "libxslt", "openssl", "curl",
          "ncurses", "libedit", "libpcap", "pam", "tidy", "iodbc", "cups", "bsm", "sqlite",
-         "openldap", "kerberos", "python"]
+         "openldap", "kerberos", "python", "tcl84", "tcl"]
 
 
 def main():

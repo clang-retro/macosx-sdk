@@ -6,6 +6,10 @@
 #include <tcl.h>
 #ifdef HAVE_TK
 #include <tk.h>
+#if TK_MAJOR_VERSION == 8 && TK_MINOR_VERSION >= 5
+/* tkMacOSX.h of Tk 8.5 uses TkRegion of the private header tkInt.h. */
+typedef struct TkRegion_ *TkRegion;
+#endif
 #include <tkMacOSX.h>
 #endif
 

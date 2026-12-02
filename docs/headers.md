@@ -1093,18 +1093,26 @@ Programs include `<Python/Python.h>` and link with `-framework Python`.
 
 ## Tcl and Tk
 
-`frameworks/Tcl.framework/Headers` and `frameworks/Tk.framework/Headers`
-hold the public headers of Tcl and Tk 8.4.7, the version of Mac OS X
-10.4 and 10.5. They are copied without change from the Tcl and Tk
-source releases (`generic/` and `xlib/X11/`). Mac OS X 10.3 has Tcl
-8.4 and no Tk.
+Tcl.framework and Tk.framework have the headers of each Tcl and Tk
+version, in `frameworks/NAME.framework/Versions/VERSION/Headers`. As for
+Python, `build-sysroot.sh` copies them into the versions that the
+release has, and the `Headers` link selects `Versions/Current`:
+
+| Version | Releases | Source |
+| --- | --- | --- |
+| 8.4 | 10.3 to 10.7 (current version of 10.3 to 10.5) | Tcl and Tk 8.4.7 of the Darwin project tcl-64 (Mac OS X 10.5), with `tcl.diff` and `tk.diff` of the project (`tools/install-libheaders.py tcl84`) |
+| 8.5 | 10.6 and 10.7 (current version) | Tcl and Tk 8.5.9 of the Darwin project tcl-95 (Mac OS X 10.7), without change (`tools/install-libheaders.py tcl`). Mac OS X 10.6 has 8.5.7; the SDK uses 8.5.9 for both. |
+
+Mac OS X 10.3 has Tcl 8.4 and no Tk. The scripts install the headers
+that the Makefiles of the tcl project install:
 
 | Header | Contents |
 | --- | --- |
-| `tcl.h`, `tclDecls.h`, `tclPlatDecls.h` | The Tcl interface. |
+| `tcl.h`, `tclDecls.h`, `tclPlatDecls.h` | The Tcl interface. 8.4 also has `tclArch.h` (from `tcl.diff`), 8.5 has `tclTomMath.h` and `tclTomMathDecls.h`. |
 | `tk.h`, `tkDecls.h`, `tkPlatDecls.h` | The Tk interface. |
 | `X11/*.h`, `tkIntXlibDecls.h` | The Xlib subset that Tk for Mac OS X uses. |
-| `tkMacOSX.h` | The Aqua interface of Tk: the embedding callback types and the `MAC_OSX_TK` functions of `tkPlatDecls.h`. Written for this SDK. |
+| `tkMacOSX.h` | The Aqua interface of Tk: the embedding callback types and the `MAC_OSX_TK` functions of `tkPlatDecls.h`. For 8.4, written for this SDK (see below). For 8.5, the file of the Tk sources. |
+| `tcl-private/*.h`, `tk-private/*.h` | The private headers of Tcl and Tk (`tclInt.h`, `tkInt.h` and others), for extensions. Apple's SDK has them in the same folders. |
 
 The headers include each other by their short names (`<tcl.h>`,
 `<X11/Xlib.h>`). Thus a program gives `-I` options for the two Headers
@@ -1119,14 +1127,22 @@ Tcl and Tk headers (`tcl.h`, `tclDecls.h`, `tclPlatDecls.h`, `tk.h`,
 `tkDecls.h`, `tkPlatDecls.h` and `tkIntXlibDecls.h`). `build-sysroot.sh`
 makes the links only for a release that has the framework.
 
-The `tkMacOSX.h` of the Tk sources includes the private header
-`tkInt.h`. Thus the SDK has its own `tkMacOSX.h`. It includes
+The `tkMacOSX.h` of the Tk 8.4.7 sources includes the private header
+`tkInt.h`. Thus the SDK has its own `tkMacOSX.h` for 8.4. It includes
 `<Carbon/Carbon.h>` and `tk.h`, declares `TkWindow` as an incomplete
 type (when `tkInt.h` is not included), and defines the five
 `Tk_MacOSXEmbed...Proc` types. Then it includes `tkPlatDecls.h`.
 A program that includes `tk.h` and `Carbon.h` must define `MAC_OSX_TK`
 or include `tkMacOSX.h` first. If not, the X11 `Cursor` type of `tk.h`
 and the QuickDraw `Cursor` type have the same name.
+
+The `tkMacOSX.h` of Tk 8.5 uses the type `TkRegion` of `tkInt.h`. A
+program includes `tk-private/tkInt.h` first, or declares
+`typedef struct TkRegion_ *TkRegion;`, as in Apple's SDK.
+
+The private headers need the values that `tclConfig.sh` and
+`tkConfig.sh` give to extensions (for example `HAVE_UNISTD_H` and
+`HAVE_LIMITS_H`) and `-I` options for the private folders.
 
 ## CoreMIDI
 
