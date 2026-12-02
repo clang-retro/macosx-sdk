@@ -161,6 +161,22 @@ typedef enum {
 	QTMovieOperationEndPhase = movieProgressClose
 } QTMovieOperationPhase;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The attributes and notification of 10.6: open the movie for playback
+ * only, open it asynchronously as required, the error of a failed load,
+ * and the change of the natural size. */
+QTKIT_EXTERN NSString *const QTMovieOpenForPlaybackAttribute AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QTKIT_EXTERN NSString *const QTMovieOpenAsyncRequiredAttribute AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QTKIT_EXTERN NSString *const QTMovieLoadStateErrorAttribute AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QTKIT_EXTERN NSString *const QTMovieNaturalSizeDidChangeNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The key of the frame image attributes for a session of many frame images. */
+QTKIT_EXTERN NSString *const QTMovieFrameImageSessionMode AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The exception when an initialization purpose does not permit the operation. */
+QTKIT_EXTERN NSString *const QTDisallowedForInitializationPurposeException AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 /* The values of QTMovieLoadStateAttribute. */
 enum {
 	QTMovieLoadStateError = -1L,

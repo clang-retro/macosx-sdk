@@ -31,3 +31,6 @@
 #import <QTKit/QTCaptureAudioPreviewOutput.h>
 #import <QTKit/QTCaptureView.h>
 #import <QTKit/QTCaptureLayer.h>
+#import <QTKit/QTMetadataItem.h>
+#import <QTKit/QTExportOptions.h>
+#import <QTKit/QTExportSession.h>
