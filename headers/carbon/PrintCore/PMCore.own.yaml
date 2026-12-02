@@ -195,3 +195,12 @@
 - proto: OSStatus PMPostScriptData(Ptr psPtr, Size len)
 - proto: OSStatus PMPostScriptFile(FSSpec *psFile)
 - proto: OSStatus PMSetIdleProc(PMIdleUPP idleProc)
+# Mac OS X 10.5 and 10.6: the generic printer, the paper name, printer
+# commands, and the old functions that write and read flattened objects.
+- proto: OSStatus PMCreateGenericPrinter(PMPrinter *printer)
+- proto: OSStatus PMPaperGetName(PMPaper paper, CFStringRef *paperName)
+- {proto: "OSStatus PMPrinterSendCommand(PMPrinter printer, CFStringRef commandString, CFStringRef jobTitle, CFDictionaryRef options)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1060"}
+- proto: OSStatus PMFlattenPageFormatToURL(PMPageFormat pageFormat, CFURLRef flattenFileURL)
+- proto: OSStatus PMFlattenPrintSettingsToURL(PMPrintSettings printSettings, CFURLRef flattenFileURL)
+- proto: OSStatus PMUnflattenPageFormatWithURL(CFURLRef unflattenFileURL, PMPageFormat *pageFormat)
+- proto: OSStatus PMUnflattenPrintSettingsWithURL(CFURLRef unflattenFileURL, PMPrintSettings *printSettings)

@@ -408,6 +408,22 @@ extern OSStatus PMPostScriptFile(FSSpec *psFile) AVAILABLE_MAC_OS_X_VERSION_10_0
 
 extern OSStatus PMSetIdleProc(PMIdleUPP idleProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern OSStatus PMCreateGenericPrinter(PMPrinter *printer) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSStatus PMPaperGetName(PMPaper paper, CFStringRef *paperName) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern OSStatus PMPrinterSendCommand(PMPrinter printer, CFStringRef commandString, CFStringRef jobTitle, CFDictionaryRef options) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+extern OSStatus PMFlattenPageFormatToURL(PMPageFormat pageFormat, CFURLRef flattenFileURL) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus PMFlattenPrintSettingsToURL(PMPrintSettings printSettings, CFURLRef flattenFileURL) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus PMUnflattenPageFormatWithURL(CFURLRef unflattenFileURL, PMPageFormat *pageFormat) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus PMUnflattenPrintSettingsWithURL(CFURLRef unflattenFileURL, PMPrintSettings *printSettings) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

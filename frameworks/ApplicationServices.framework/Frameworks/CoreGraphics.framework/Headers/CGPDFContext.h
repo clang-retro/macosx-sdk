@@ -45,6 +45,11 @@ CG_EXTERN const CFStringRef kCGPDFXRegistryName AVAILABLE_MAC_OS_X_VERSION_10_4_
 CG_EXTERN const CFStringRef kCGPDFXInfo AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN const CFStringRef kCGPDFXDestinationOutputProfile AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Add the XMP data METADATA to the PDF document of CONTEXT. */
+CG_EXTERN void CGPDFContextAddDocumentMetadata(CGContextRef context, CFDataRef metadata) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

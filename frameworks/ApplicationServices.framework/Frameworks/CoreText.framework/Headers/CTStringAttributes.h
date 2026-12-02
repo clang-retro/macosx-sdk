@@ -43,6 +43,13 @@ enum {
 };
 typedef int32_t CTUnderlineStyleModifiers;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The attributes of 10.6: the stroke width (a percentage of the font size), the stroke color and the underline color. */
+CG_EXTERN const CFStringRef kCTStrokeWidthAttributeName AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+CG_EXTERN const CFStringRef kCTStrokeColorAttributeName AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+CG_EXTERN const CFStringRef kCTUnderlineColorAttributeName AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

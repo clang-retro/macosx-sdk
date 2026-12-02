@@ -215,6 +215,27 @@ CG_EXTERN CFArrayRef CTFontCopyAvailableTables(CTFontRef font, CTFontTableOption
 CG_EXTERN CFDataRef CTFontCopyTable(CTFontRef font, CTFontTableTag table, CTFontTableOptions options) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 CG_EXTERN CFIndex CTFontGetLigatureCaretPositions(CTFontRef font, CGGlyph glyph, CGFloat positions[], CFIndex maxPositions) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The options of CTFontCreateWithNameAndOptions and CTFontCreateWithFontDescriptorAndOptions. */
+enum {
+	kCTFontOptionsDefault = 0,
+	kCTFontOptionsPreventAutoActivation = 1 << 0,
+	kCTFontOptionsPreferSystemFont = 1 << 2
+};
+typedef CFOptionFlags CTFontOptions;
+
+/* Make the font NAME of SIZE, changed by MATRIX (it can be NULL), with OPTIONS. */
+CG_EXTERN CTFontRef CTFontCreateWithNameAndOptions(CFStringRef name, CGFloat size, const CGAffineTransform *matrix, CTFontOptions options) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Make the font of DESCRIPTOR of SIZE, changed by MATRIX (it can be NULL), with OPTIONS. */
+CG_EXTERN CTFontRef CTFontCreateWithFontDescriptorAndOptions(CTFontDescriptorRef descriptor, CGFloat size, const CGAffineTransform *matrix, CTFontOptions options) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Draw COUNT glyphs of FONT at POSITIONS in CONTEXT. */
+CG_EXTERN void CTFontDrawGlyphs(CTFontRef font, const CGGlyph glyphs[], const CGPoint positions[], size_t count, CGContextRef context) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

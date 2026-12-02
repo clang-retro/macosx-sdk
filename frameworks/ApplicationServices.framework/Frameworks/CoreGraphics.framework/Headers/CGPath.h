@@ -75,6 +75,36 @@ typedef void (*CGPathApplierFunction)(void *info, const CGPathElement *element);
 
 CG_EXTERN void CGPathApply(CGPathRef path, void *info, CGPathApplierFunction function) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* Return a path that is the rectangle RECT, changed by TRANSFORM (it can be NULL). */
+CG_EXTERN CGPathRef CGPathCreateWithRect(CGRect rect, const CGAffineTransform *transform) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Return the smallest rectangle that has all the points of PATH, without the control points. */
+CG_EXTERN CGRect CGPathGetPathBoundingBox(CGPathRef path) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Return a path that is the ellipse in RECT, changed by TRANSFORM (it can be NULL). */
+CG_EXTERN CGPathRef CGPathCreateWithEllipseInRect(CGRect rect, const CGAffineTransform *transform) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Return a copy of PATH, changed by TRANSFORM. */
+CG_EXTERN CGPathRef CGPathCreateCopyByTransformingPath(CGPathRef path, const CGAffineTransform *transform) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Return a mutable copy of PATH, changed by TRANSFORM. */
+CG_EXTERN CGMutablePathRef CGPathCreateMutableCopyByTransformingPath(CGPathRef path, const CGAffineTransform *transform) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Return the dashed form of PATH with the dash pattern LENGTHS (COUNT values) that starts at PHASE. */
+CG_EXTERN CGPathRef CGPathCreateCopyByDashingPath(CGPathRef path, const CGAffineTransform *transform, CGFloat phase, const CGFloat *lengths, size_t count) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Return the outline of PATH when it is stroked with the given line width, cap, join and miter limit. */
+CG_EXTERN CGPathRef CGPathCreateCopyByStrokingPath(CGPathRef path, const CGAffineTransform *transform, CGFloat lineWidth, CGLineCap lineCap, CGLineJoin lineJoin, CGFloat miterLimit) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Add to PATH an arc of center (X, Y) and RADIUS, from STARTANGLE through the angle DELTA. */
+CG_EXTERN void CGPathAddRelativeArc(CGMutablePathRef path, const CGAffineTransform *matrix, CGFloat x, CGFloat y, CGFloat radius, CGFloat startAngle, CGFloat delta) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

@@ -312,6 +312,33 @@ CG_EXTERN const CFStringRef kCGImagePropertyMakerNikonShutterCount AVAILABLE_MAC
 CG_EXTERN const CFStringRef kCGImagePropertyMakerNikonWhiteBalanceMode AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 #endif /* MAC_OS_X_VERSION_10_5 */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The GIF delay time of 10.7 that is not clamped to the minimum delay. */
+CG_EXTERN const CFStringRef kCGImagePropertyGIFUnclampedDelayTime AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The PNG text keys of 10.7. */
+CG_EXTERN const CFStringRef kCGImagePropertyPNGAuthor AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyPNGCopyright AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyPNGCreationTime AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyPNGDescription AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyPNGModificationTime AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyPNGSoftware AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyPNGTitle AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The IPTC keys of 10.7: the scene, the rights usage terms and the contact information of the creator. */
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCScene AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCRightsUsageTerms AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCCreatorContactInfo AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCContactInfoCity AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCContactInfoCountry AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCContactInfoAddress AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCContactInfoPostalCode AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCContactInfoStateProvince AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCContactInfoEmails AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCContactInfoPhones AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CG_EXTERN const CFStringRef kCGImagePropertyIPTCContactInfoWebURLs AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

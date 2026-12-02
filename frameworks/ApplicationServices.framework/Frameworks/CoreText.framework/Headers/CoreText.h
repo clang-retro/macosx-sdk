@@ -9,6 +9,7 @@
 #include <CoreText/CTFont.h>
 #include <CoreText/CTFontCollection.h>
 #include <CoreText/CTFontDescriptor.h>
+#include <CoreText/CTFontManager.h>
 #include <CoreText/CTFontTraits.h>
 #include <CoreText/CTFrame.h>
 #include <CoreText/CTFramesetter.h>

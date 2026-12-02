@@ -22,6 +22,14 @@ CG_EXTERN CGImageAlphaInfo CGBitmapContextGetAlphaInfo(CGContextRef c) AVAILABLE
 CG_EXTERN CGBitmapInfo CGBitmapContextGetBitmapInfo(CGContextRef c) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN CGImageRef CGBitmapContextCreateImage(CGContextRef c) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The function that releases the data of a bitmap context. */
+typedef void (*CGBitmapContextReleaseDataCallback)(void *releaseInfo, void *data);
+
+/* Make a bitmap context as CGBitmapContextCreate does. When the context is released, it calls RELEASECALLBACK with RELEASEINFO and DATA. */
+CG_EXTERN CGContextRef CGBitmapContextCreateWithData(void *data, size_t width, size_t height, size_t bitsPerComponent, size_t bytesPerRow, CGColorSpaceRef space, CGBitmapInfo bitmapInfo, CGBitmapContextReleaseDataCallback releaseCallback, void *releaseInfo) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

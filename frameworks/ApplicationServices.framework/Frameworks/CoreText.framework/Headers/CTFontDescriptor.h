@@ -54,6 +54,37 @@ CG_EXTERN CFDictionaryRef CTFontDescriptorCopyAttributes(CTFontDescriptorRef des
 CG_EXTERN CFTypeRef CTFontDescriptorCopyAttribute(CTFontDescriptorRef descriptor, CFStringRef attribute) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 CG_EXTERN CFTypeRef CTFontDescriptorCopyLocalizedAttribute(CTFontDescriptorRef descriptor, CFStringRef attribute, CFStringRef *language) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The attributes of 10.6: the URL of the font file, whether the font is enabled, its format, its registration scope and its priority. */
+CG_EXTERN const CFStringRef kCTFontURLAttribute AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+CG_EXTERN const CFStringRef kCTFontEnabledAttribute AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+CG_EXTERN const CFStringRef kCTFontFormatAttribute AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+CG_EXTERN const CFStringRef kCTFontRegistrationScopeAttribute AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+CG_EXTERN const CFStringRef kCTFontPriorityAttribute AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The values of kCTFontFormatAttribute. */
+enum {
+	kCTFontFormatUnrecognized = 0,
+	kCTFontFormatOpenTypePostScript = 1,
+	kCTFontFormatOpenTypeTrueType = 2,
+	kCTFontFormatTrueType = 3,
+	kCTFontFormatPostScript = 4,
+	kCTFontFormatBitmap = 5
+};
+typedef uint32_t CTFontFormat;
+
+/* The values of kCTFontPriorityAttribute. */
+enum {
+	kCTFontPrioritySystem = 10000,
+	kCTFontPriorityNetwork = 20000,
+	kCTFontPriorityComputer = 30000,
+	kCTFontPriorityUser = 40000,
+	kCTFontPriorityDynamic = 50000,
+	kCTFontPriorityProcess = 60000
+};
+typedef uint32_t CTFontPriority;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

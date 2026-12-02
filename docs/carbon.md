@@ -113,11 +113,20 @@ the script does these steps:
    `DisposeXUPP` and `InvokeXUPP`, the script declares them.
 6. It gives each function the availability macro of the first release
    whose exports have it (`AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER`).
+   For a name that only 10.6 or 10.7 exports, it uses the i386 exports
+   of that release. Put such a name in an `if:` condition, for example
+   `if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1060"`, so that the earlier
+   releases do not declare it.
 7. ISO C permits only `int` values in an enum. The script writes a
    larger constant (such as `0xFFFFFFFF`) as a macro after the enum.
 
 The script stops with an error if no release exports a function of the
 definitions. This finds wrong names.
+
+Some headers of a framework are written by hand, not from definition
+files (`HANDWRITTEN` in `tools/gen-carbon.py`, for example the ColorSync
+headers of 10.7). The script does not change them, and the umbrella
+header includes them after the headers that it makes.
 
 The script also writes:
 

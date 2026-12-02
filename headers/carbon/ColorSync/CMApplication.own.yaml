@@ -223,3 +223,5 @@
 - proto: CMError NCMUseProfileComment(CMProfileRef prof, UInt32 flags)
 - proto: CMError CWMatchPixMap(CMWorldRef cw, PixMap *myPixMap, CMBitmapCallBackUPP progressProc, void *refCon)
 - proto: CMError CWCheckPixMap(CMWorldRef cw, PixMap *myPixMap, CMBitmapCallBackUPP progressProc, void *refCon, BitMap *resultBitMap)
+# The version of ColorSync.
+- proto: CMError CMGetColorSyncVersion(UInt32 *version)

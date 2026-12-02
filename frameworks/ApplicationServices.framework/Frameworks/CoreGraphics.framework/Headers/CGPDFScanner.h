@@ -25,6 +25,9 @@ CG_EXTERN bool CGPDFScannerPopArray(CGPDFScannerRef scanner, CGPDFArrayRef *valu
 CG_EXTERN bool CGPDFScannerPopDictionary(CGPDFScannerRef scanner, CGPDFDictionaryRef *value) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN bool CGPDFScannerPopStream(CGPDFScannerRef scanner, CGPDFStreamRef *value) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+/* Retain SCANNER and return it. */
+CG_EXTERN CGPDFScannerRef CGPDFScannerRetain(CGPDFScannerRef scanner) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 CG_EXTERN_C_END
 
 #endif
