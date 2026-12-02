@@ -24,6 +24,7 @@ script does not need a built sysroot or the stub libraries.
 
 import argparse
 import glob
+import json
 import os
 import re
 import shutil
@@ -2076,6 +2077,32 @@ def private_names(name, cnames, classes, idents, iclasses, table):
                 (kept if n in idents else out).setdefault(n, reason)
     return out, kept
 
+def apple_declared(release):
+    """Return the set of exported names that Apple's SDK of RELEASE declares, or None.
+
+    The file exports/RELEASE/declared is a measurement of Apple's SDK
+    (--sdk and --declared, refer to docs/parity.md). It has one name on
+    each line, with "@" before an Objective-C class.
+    """
+    path = os.path.join(HERE, "exports", release, "declared")
+    if not os.path.exists(path):
+        return None
+    with open(path) as f:
+        return {line.strip() for line in f if line.strip()}
+
+
+def measured_private(cnames, classes, idents, iclasses, ref):
+    """Return the names that no header declares and that REF does not have.
+
+    These names are private: Apple's SDK does not declare them. The
+    result is a dict: C name or "@class" -> reason.
+    """
+    reason = "Apple's SDK does not declare it (exports/RELEASE/declared)."
+    out = {n: reason for n in cnames - idents if n not in ref}
+    out.update({"@" + c: reason for c in classes - iclasses if "@" + c not in ref})
+    return out
+
+
 def lib_includes(name):
     """Return the headers of the /usr/lib library NAME that exist in include/.
 
@@ -2167,6 +2194,13 @@ def release_include(root, release):
     return inc
 
 
+def use_sdk(sdk):
+    """Measure the headers of the SDK at SDK. Return its Frameworks folder."""
+    global INCLUDE
+    INCLUDE = os.path.join(sdk, "usr", "include")
+    return os.path.join(sdk, "System", "Library", "Frameworks")
+
+
 def make_tree(root, release="10.4"):
     """Lay out the headers of the repository as a sysroot of RELEASE in ROOT."""
     global INCLUDE
@@ -2222,9 +2256,18 @@ def raw_idents(top):
     for dp, _, files in os.walk(top):
         for f in files:
             if f.endswith(".h"):
-                with open(os.path.join(dp, f), errors="replace") as fh:
-                    out |= set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", fh.read()))
+                # An SDK can have links to headers that it does not have.
+                out |= raw_idents_file(os.path.join(dp, f))
     return out
+
+
+def raw_idents_file(path):
+    """Return the identifiers in the text of the header at PATH, or an empty set."""
+    try:
+        with open(path, errors="replace") as fh:
+            return set(re.findall(r"[A-Za-z_][A-Za-z0-9_]*", fh.read()))
+    except OSError:
+        return set()
 
 
 def pct(have, total):
@@ -2245,8 +2288,13 @@ def main():
     ap.add_argument("--private", metavar="FRAMEWORK", nargs="?", const="",
                     help="print the private names that the public parity excludes "
                          "(all frameworks when FRAMEWORK is not given)")
+    ap.add_argument("--sdk", metavar="SYSROOT",
+                    help="measure the headers of the SDK at SYSROOT, not the headers of this repository")
+    ap.add_argument("--declared", metavar="OUT.json",
+                    help="write the exported names that the headers declare, for each framework and library")
     args = ap.parse_args()
     only = args.missing or args.private or None
+    names_out = {}
 
     libs = exports.read(os.path.join(HERE, "exports", args.release, args.arch + ".exports"))
     groups = {}
@@ -2258,16 +2306,29 @@ def main():
             base = lib_base(name)
             if base in NO_HEADERS:
                 continue
+            # From 10.7, libSystem re-exports the libraries of
+            # /usr/lib/system. Programs link libSystem and the C headers
+            # declare their interface, thus they count as libSystem.
+            if name.startswith("/usr/lib/system/"):
+                base = "libSystem"
             key = ("lib", base)
         else:
             continue
         groups.setdefault(key, set()).update(lib.symbols)
 
     table = compile_private()
+    # With a measurement of Apple's SDK, the private names are the names
+    # that it does not declare, and the patterns are not used.
+    ref = None if args.sdk or args.declared else apple_declared(args.release)
     tmp = tempfile.mkdtemp(prefix="parity-")
     rows = []
     try:
-        fwroot = make_tree(tmp, args.release)
+        if args.sdk:
+            fwroot = use_sdk(args.sdk)
+            root = args.sdk
+        else:
+            fwroot = make_tree(tmp, args.release)
+            root = tmp
         for (kind, name) in sorted(groups, key=lambda k: (k[0] != "framework", k[1].lower())):
             if only and name != only:
                 continue
@@ -2279,12 +2340,30 @@ def main():
                 includes = lib_includes(name)
                 flags = LIB_FLAGS.get(name, [])
             flags = [f.replace("FW", fwroot) for f in flags]
-            idents, iclasses, ok = declared(args.clang, tmp, includes, args.release, args.arch, flags)
+            idents, iclasses, ok = declared(args.clang, root, includes, args.release, args.arch, flags)
             if kind == "lib" and name == "libSystem":
                 # The C library has no umbrella header: read every header.
                 idents |= raw_idents(INCLUDE)
                 ok = True
-            priv, kept = private_names(name, cnames, classes, idents, iclasses, table)
+            if args.declared:
+                # The names in the text of the headers, also those that
+                # the umbrella header does not include.
+                if kind == "framework":
+                    text = raw_idents(os.path.join(fwroot, name + ".framework"))
+                else:
+                    text = set()
+                    for h in includes:
+                        text |= raw_idents_file(os.path.join(INCLUDE, h))
+                text |= idents
+                label = name + (".framework" if kind == "framework" else "")
+                names_out[label] = {
+                    "declared": sorted((cnames & idents) | {"@" + c for c in classes & iclasses}),
+                    "text": sorted((cnames & text) | {"@" + c for c in classes & text}),
+                }
+            if ref is not None:
+                priv, kept = measured_private(cnames, classes, idents, iclasses, ref), {}
+            else:
+                priv, kept = private_names(name, cnames, classes, idents, iclasses, table)
             have = len(cnames & idents) + len(classes & iclasses)
             total = len(cnames) + len(classes)
             rows.append((kind, name, bool(includes), ok, total, have, len(priv)))
@@ -2306,6 +2385,10 @@ def main():
                         print("%s\t%s" % (n, kept[n]))
     finally:
         shutil.rmtree(tmp)
+    if args.declared:
+        with open(args.declared, "w") as f:
+            json.dump({"release": args.release, "arch": args.arch, "names": names_out}, f,
+                      indent=0, sort_keys=True)
     if only is not None or args.private is not None:
         return
 
