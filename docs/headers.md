@@ -1061,6 +1061,27 @@ of Mac OS X do not have the `loop` argument of other implementations.
 The headers do not declare `alSetInteger` and `alSetDouble`, which are
 not part of the published interface.
 
+## OpenDirectory
+
+`OpenDirectory.framework` (10.6 and 10.7) and the framework in it,
+`CFOpenDirectory.framework`, have the public headers of the Darwin
+projects OpenDirectory-57.1 (10.6, in `Versions/A/Headers.10.6`) and
+OpenDirectory-144 (10.7, in `Versions/A/Headers`). The public headers
+are those that `OpenDirectory.xcodeproj` marks as Public. The files are
+not changed, except `CFOpenDirectoryConstants.h` of 10.7.
+
+The OpenDirectory-144 build copies `CFOpenDirectoryConstants.h` from
+another project, which is not in the Darwin sources.
+`tools/install-libheaders.py opendirectory` makes it from the types,
+errors and constants headers of OpenDirectory-57.1, with a notice. It
+adds the declarations of the constants that 10.7 adds: the exported
+`kOD` names of 10.7 that `exports/10.7/declared` has and that the other
+10.7 headers do not declare.
+
+Programs include `<OpenDirectory/OpenDirectory.h>`. `build-sysroot.sh`
+puts `CFOpenDirectory.framework` in
+`OpenDirectory.framework/Versions/A/Frameworks`, as on Mac OS X.
+
 ## OpenCL, IOSurface and CGLDevice.h
 
 `OpenCL.framework` (10.6 and 10.7) has the OpenCL 1.0 headers on 10.6

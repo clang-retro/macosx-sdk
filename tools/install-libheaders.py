@@ -876,6 +876,106 @@ def opencl(src, sysroot, work, out):
             n += 1
     return n
 
+# The OpenDirectory projects: (Mac OS X release, Darwin project).
+OPENDIRECTORIES = [("10.6", "OpenDirectory-57.1"), ("10.7", "OpenDirectory-144")]
+
+# The public headers of the projects (the Public headers of the targets
+# of OpenDirectory.xcodeproj): (framework, folder of the project, names).
+OPENDIRECTORY_HEADERS = {
+    "10.6": [("OpenDirectory", "", ["OpenDirectory.h", "NSOpenDirectory.h"]),
+             ("CFOpenDirectory", "", ["CFOpenDirectory.h", "CFOpenDirectoryConstants.h",
+                                      "CFOpenDirectoryErrors.h", "CFOpenDirectoryTypes.h"])],
+    "10.7": [("OpenDirectory", "Framework", ["OpenDirectory.h", "NSOpenDirectory.h", "ODSession.h",
+                                             "ODNode.h", "ODRecord.h", "ODQuery.h"]),
+             ("CFOpenDirectory", "Core", ["CFOpenDirectory.h", "CFODContext.h", "CFODNode.h",
+                                          "CFODQuery.h", "CFODRecord.h", "CFODSession.h"])],
+}
+
+# The headers of OpenDirectory-57.1 that make CFOpenDirectoryConstants.h of 10.7.
+OPENDIRECTORY_CONCAT = ["CFOpenDirectoryTypes.h", "CFOpenDirectoryErrors.h", "CFOpenDirectoryConstants.h"]
+
+OPENDIRECTORY_NOTICE = """/*
+ * clang-retro macosx-sdk made this file on 2026-12-02 from
+ * CFOpenDirectoryTypes.h, CFOpenDirectoryErrors.h and
+ * CFOpenDirectoryConstants.h of OpenDirectory-57.1 of the Darwin sources,
+ * without change. It added the includes of <dispatch/dispatch.h> and
+ * <CoreFoundation/CoreFoundation.h> (CFOpenDirectory.h of 10.6 has
+ * them), and the declarations of the constants that Mac OS X 10.7 adds
+ * (the names come from the exports of 10.7). The
+ * OpenDirectory-144 build copies this file from another project, which
+ * is not in the Darwin sources.
+ */
+"""
+
+
+def opendirectory_107_names(src, here):
+    """Return the constants of CFOpenDirectory 10.7 that the 10.6 headers do not declare.
+
+    They are the exported kODAttributeType, kODRecordType and
+    kODAuthenticationType names of 10.7 that Apple's SDK declares
+    (exports/10.7/declared) and that the 10.7 headers do not declare:
+    the public headers of OpenDirectory-144 and the headers of
+    OPENDIRECTORY_CONCAT (the names in their comments do not count).
+    """
+    exported = set()
+    lib = None
+    with open(os.path.join(here, "exports", "10.7", "x86_64.exports")) as f:
+        for line in f:
+            if line.startswith("library "):
+                lib = line.split()[1]
+            elif lib and lib.endswith("/CFOpenDirectory") and re.match(r"[A-Z] _kOD", line):
+                exported.add(line.split()[1][1:])
+    with open(os.path.join(here, "exports", "10.7", "declared")) as f:
+        apple = {line.strip() for line in f}
+    paths = [os.path.join(src, "OpenDirectory-144", folder, h)
+             for _, folder, headers in OPENDIRECTORY_HEADERS["10.7"] for h in headers]
+    paths += [os.path.join(src, "OpenDirectory-57.1", h) for h in OPENDIRECTORY_CONCAT]
+    known = set()
+    for path in paths:
+        with open(path, encoding="latin-1") as f:
+            code = re.sub(r"/\*.*?\*/|//[^\n]*", "", f.read(), flags=re.S)
+        known |= set(re.findall(r"\bkOD\w+", code))
+    return sorted(n for n in exported & apple - known
+                  if re.match(r"kOD(AttributeType|RecordType|AuthenticationType|SessionProxy)", n))
+
+
+def opendirectory(src, sysroot, work, out):
+    """OpenDirectory and CFOpenDirectory of 10.6 and 10.7: the public headers of the OpenDirectory projects.
+
+    10.6 gets the headers of OpenDirectory-57.1 (Versions/A/Headers.10.6),
+    10.7 those of OpenDirectory-144 (Versions/A/Headers), without change.
+    The 10.7 build copies CFOpenDirectoryConstants.h from another
+    project. The recipe makes it from the types, errors and constants
+    headers of OpenDirectory-57.1, and adds the constants that 10.7 adds.
+    """
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    fw = os.path.join(here, "frameworks", "OpenDirectory.framework", "Versions", "A")
+    dirs = {"OpenDirectory": fw,
+            "CFOpenDirectory": os.path.join(fw, "Frameworks", "CFOpenDirectory.framework", "Versions", "A")}
+    n = 0
+    for release, tag in OPENDIRECTORIES:
+        name = "Headers" if release == OPENDIRECTORIES[-1][0] else "Headers." + release
+        for framework, folder, headers in OPENDIRECTORY_HEADERS[release]:
+            dest = os.path.join(dirs[framework], name)
+            if os.path.isdir(dest):
+                shutil.rmtree(dest)
+            n += install(os.path.join(src, tag, folder), dest, [(h, h) for h in headers])
+    old = os.path.join(src, "OpenDirectory-57.1")
+    text = OPENDIRECTORY_NOTICE + "#include <dispatch/dispatch.h>\n#include <CoreFoundation/CoreFoundation.h>\n\n"
+    for h in OPENDIRECTORY_CONCAT:
+        with open(os.path.join(old, h), encoding="latin-1") as f:
+            text += f.read() + "\n"
+    text += "#ifndef __CFOPENDIRECTORYCONSTANTS_107_H\n#define __CFOPENDIRECTORYCONSTANTS_107_H\n\n"
+    text += "/* The constants that Mac OS X 10.7 adds. */\n"
+    for c in opendirectory_107_names(src, here):
+        kind = re.match(r"kOD(AttributeType|RecordType|AuthenticationType|SessionProxy)", c).group(1)
+        ctype = "CFStringRef" if kind == "SessionProxy" else "OD" + kind
+        text += "CF_EXPORT\nconst %s %s __OSX_AVAILABLE_STARTING(__MAC_10_7, __IPHONE_NA);\n" % (ctype, c)
+    text += "\n#endif\n"
+    with open(os.path.join(dirs["CFOpenDirectory"], "Headers", "CFOpenDirectoryConstants.h"), "w") as f:
+        f.write(text)
+    return n + 1
+
 
 RECIPES = {
     "bsm": bsm,
@@ -898,6 +998,7 @@ RECIPES = {
     "libxslt": libxslt,
     "ncurses": ncurses,
     "opencl": opencl,
+    "opendirectory": opendirectory,
     "openldap": openldap,
     "openssl": openssl,
     "zlib": zlib,
@@ -907,7 +1008,7 @@ RECIPES = {
 # headers its configure script looks for.
 ORDER = ["zlib", "bzip2", "libiconv", "libxml2", "libxslt", "openssl", "curl",
          "ncurses", "libedit", "libpcap", "pam", "tidy", "iodbc", "cups", "bsm", "sqlite",
-         "openldap", "kerberos", "python", "ruby", "tcl84", "tcl", "opencl"]
+         "openldap", "kerberos", "python", "ruby", "tcl84", "tcl", "opencl", "opendirectory"]
 
 
 def main():

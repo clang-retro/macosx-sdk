@@ -2262,9 +2262,16 @@ def make_tree(root, release="10.4", versions=None):
         have = [v for v in (versions or {}).get(fw[:-len(".framework")], ())
                 if os.path.isdir(os.path.join(vdir, v, "Headers"))]
         if have:
+            vpath = os.path.join(vdir, max(have, key=version_key))
             os.makedirs(os.path.join(fwroot, fw))
-            os.symlink(release_headers(os.path.join(vdir, max(have, key=version_key)), release),
-                       os.path.join(fwroot, fw, "Headers"))
+            os.symlink(release_headers(vpath, release), os.path.join(fwroot, fw, "Headers"))
+            # The frameworks in the umbrella framework (CFOpenDirectory in
+            # OpenDirectory) have the same layout.
+            for sub in sorted(glob.glob(os.path.join(vpath, "Frameworks", "*.framework",
+                                                     "Versions", "A"))):
+                sdir = os.path.join(fwroot, fw, "Frameworks", sub.split(os.sep)[-3])
+                os.makedirs(sdir)
+                os.symlink(release_headers(sub, release), os.path.join(sdir, "Headers"))
     return fwroot
 
 
