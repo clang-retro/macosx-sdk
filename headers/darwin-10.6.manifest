@@ -576,3 +576,11 @@ xlocale/_string.h	Libc-594.1.4/include/xlocale/_string.h	libc106
 xlocale/_time.h	Libc-594.1.4/include/xlocale/_time.h	libc106
 xlocale/_wchar.h	Libc-594.1.4/include/xlocale/_wchar.h	libc106
 xlocale/_wctype.h	Libc-594.1.4/include/xlocale/_wctype.h	libc106
+libproc.h	Libc-594.1.4/darwin/libproc.h	libc106
+spawn.h	Libc-594.1.4/include/spawn.h	libc106
+sys/proc_info.h	xnu-1456.1.26/bsd/sys/proc_info.h	xnu106
+libunwind.h	libunwind-30/include/libunwind.h	copy
+vproc.h	launchd-328/launchd/src/vproc.h	copy
+notify.h	Libnotify-80/notify.h	copy
+notify_keys.h	Libnotify-80/notify_keys.h	copy
+sys/spawn.h	xnu-1456.1.26/bsd/sys/spawn.h	xnu106

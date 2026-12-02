@@ -1369,8 +1369,14 @@ folder has:
 - The MIG headers of `headers/mig-10.6.list`, from the `.defs` files
   of xnu-1456.1.26 (with `mach/x86_64/task.h` and
   `mach/x86_64/thread_act.h`).
-- Our own `Block.h`, `Availability.h` and `AvailabilityInternal.h`
-  (`headers/own-10.6/`). They have no Apple text.
+- `libproc.h`, `spawn.h`, `sys/spawn.h`, `sys/proc_info.h` and
+  `vproc.h` from the same projects, `libunwind.h` from libunwind-30,
+  and `notify.h` and `notify_keys.h` from Libnotify-80 (with
+  `notify_register_dispatch`).
+- Our own `Block.h`, `Availability.h`, `AvailabilityInternal.h`,
+  `cache.h` and `cache_callbacks.h` (`headers/own-10.6/`). They have no
+  Apple text. The two libcache headers are written from the cache(3)
+  and cache_callbacks(3) documentation.
 - The patches of `headers/patches-10.6/` (the RPC prototypes and the
   `bool` type of `yp_prot.h`, as for 10.4 and 10.5).
 
@@ -1428,9 +1434,18 @@ into `include-10.7/`. `build-sysroot.sh` copies `include-10.6/` and then
   to 5.0.
 - The MIG headers of `headers/mig-10.7.list`, from the `.defs` files of
   xnu-1699.22.73.
+- The 10.7 versions of `libproc.h`, `spawn.h`, `sys/spawn.h`,
+  `sys/proc_info.h`, `vproc.h`, `libunwind.h`, `notify.h` and
+  `notify_keys.h`, and these headers of other projects:
+  `CommonCrypto/*.h` from CommonCrypto-55010 (with
+  `CommonKeyDerivation.h` and `CommonSymmetricKeywrap.h`), `dns_sd.h`
+  from mDNSResponder-320.10 and `mach-o/getsect.h` from cctools-806.
 - Our own `Availability.h` and `AvailabilityInternal.h`
-  (`headers/own-10.7/`), with `__MAC_10_7` and the iOS versions to 5.0.
-  They have no Apple text.
+  (`headers/own-10.7/`), with `__MAC_10_7` and the iOS versions to 5.0,
+  and the XPC headers `xpc/xpc.h`, `xpc/base.h` and
+  `xpc/connection.h`. They have no Apple text. The XPC headers are
+  written from the published XPC Services documentation; libxpc has no
+  Darwin source project for 10.7.
 - The patches of `headers/patches-10.7/`: the RPC prototypes, as for
   10.6, and the 10.7 macros of `AvailabilityMacros.h`.
 
