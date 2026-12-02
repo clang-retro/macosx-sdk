@@ -48,6 +48,10 @@ libiconv libiconv-13.2
 libxml2 libxml2-16
 libxslt libxslt-8.4.3
 OpenSSL OpenSSL-26.2
+# OpenSSL 0.9.8l of 10.6 and 0.9.8r of 10.7 (headers/darwin-10.6.manifest
+# and darwin-10.7.manifest).
+OpenSSL098 OpenSSL098-32
+OpenSSL098 OpenSSL098-35.1
 curl curl-28.0.3
 ncurses ncurses-15
 libedit libedit-5.1

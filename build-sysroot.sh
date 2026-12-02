@@ -26,9 +26,15 @@ for release in "$@"; do
   cp -R "$here/include" "$root/usr/include"
   # The C library, kernel, Mach and dispatch headers of Mac OS X 10.6
   # (Libc-594, xnu-1456, libdispatch-84.5) replace those of 10.4 and 10.5.
+  # The headers of headers/darwin-10.6.removed are not in 10.6 and later.
   case $release in
   10.[0-5]) ;;
-  *) cp -R "$here/include-10.6/." "$root/usr/include/" ;;
+  *)
+    cp -R "$here/include-10.6/." "$root/usr/include/"
+    grep -v '^#' "$here/headers/darwin-10.6.removed" | while read -r h; do
+      rm -rf "${root:?}/usr/include/$h"
+    done
+    ;;
   esac
   # The headers of Mac OS X 10.7 (Libc-763, xnu-1699, libdispatch-187.5)
   # replace those of 10.6. The headers of headers/darwin-10.7.removed

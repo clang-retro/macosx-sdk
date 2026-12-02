@@ -2187,7 +2187,8 @@ def release_include(root, release):
     Mac OS X 10.0 to 10.5 use include/. For 10.6 and 10.7, the script
     copies include/ and then the headers of include-10.6/ and
     include-10.7/ over it, and removes the headers of
-    headers/darwin-10.7.removed, as build-sysroot.sh does.
+    headers/darwin-10.6.removed (10.6 and 10.7) and
+    headers/darwin-10.7.removed (10.7), as build-sysroot.sh does.
     """
     if release not in ("10.6", "10.7"):
         return os.path.join(HERE, "include")
@@ -2196,8 +2197,8 @@ def release_include(root, release):
     over = ["include-10.6"] + (["include-10.7"] if release == "10.7" else [])
     for d in over:
         shutil.copytree(os.path.join(HERE, d), inc, symlinks=True, dirs_exist_ok=True)
-    if release == "10.7":
-        with open(os.path.join(HERE, "headers", "darwin-10.7.removed")) as f:
+    for rel in ["10.6"] + (["10.7"] if release == "10.7" else []):
+        with open(os.path.join(HERE, "headers", "darwin-%s.removed" % rel)) as f:
             for line in f:
                 h = line.strip()
                 if not h or h.startswith("#"):

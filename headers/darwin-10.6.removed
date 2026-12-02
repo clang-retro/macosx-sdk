@@ -1,0 +1,8 @@
+# Headers of the older releases that Mac OS X 10.6 and later do not
+# have. build-sysroot.sh removes them from the 10.6 and 10.7 sysroots.
+# - The FIPS and IDEA headers of OpenSSL 0.9.7: the OpenSSL098 project
+#   of 10.6 and 10.7 does not install them.
+openssl/fips.h
+openssl/fips_rand.h
+openssl/fips_sha.h
+openssl/idea.h

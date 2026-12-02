@@ -430,7 +430,7 @@ blocks.
 | libiconv 1.9 | libiconv-13.2 | `iconv.h`, `libcharset.h`, `localcharset.h` |
 | libxml2 2.6.16 | libxml2-16 | `libxml2/libxml/` |
 | libxslt 1.1.12 | libxslt-8.4.3 | `libxslt/`, `libexslt/` |
-| OpenSSL 0.9.7i | OpenSSL-26.2 | `openssl/` |
+| OpenSSL 0.9.7i | OpenSSL-26.2 | `openssl/` (10.6 and 10.7 have OpenSSL 0.9.8, see below) |
 | curl 7.13.1 | curl-28.0.3 | `curl/` |
 | ncurses 5.4 | ncurses-15 | `curses.h`, `ncurses.h`, `term.h`, `form.h`, `menu.h`, `panel.h` and others |
 | libedit 2.6.9 | libedit-5.1 | `histedit.h`, `readline/` |
@@ -1458,8 +1458,16 @@ folder has:
   and cache_callbacks(3) documentation.
 - The patches of `headers/patches-10.6/` (the RPC prototypes and the
   `bool` type of `yp_prot.h`, as for 10.4 and 10.5).
+- The OpenSSL 0.9.8 headers (`openssl/`): 0.9.8l from OpenSSL098-32 for
+  10.6, and 0.9.8r from OpenSSL098-35.1 in `include-10.7/` for 10.7.
+  They are the headers that the Copy Headers phases of
+  `openssl.xcodeproj` install. `opensslconf.h` is the file of the
+  project, made for Mac OS X.
 
-The headers of 10.4 and 10.5 that 10.6 does not change stay. With the
+The headers of 10.4 and 10.5 that 10.6 does not change stay, except
+the headers of `headers/darwin-10.6.removed`: `build-sysroot.sh` removes
+them from the 10.6 and 10.7 sysroots (the FIPS and IDEA headers of
+OpenSSL 0.9.7). With the
 10.6 headers, a deployment target of 10.6 uses the 64-bit inode
 (`$INODE64`) and UNIX 2003 symbol names, as on Mac OS X 10.6. Some
 headers of xnu-1456 do not compile alone (for example `sys/proc.h`),

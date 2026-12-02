@@ -76,6 +76,10 @@ for release in "$@"; do
     esac
     case $release in
     10.[0-5]) ;;
+    *) build "$arch" "$release" openssl098 "$here/link/openssl098.c" -lssl -lcrypto ;;
+    esac
+    case $release in
+    10.[0-5]) ;;
     *) build "$arch" "$release" dispatch "$here/link/dispatch.c" -fblocks ;;
     esac
     case $release in
