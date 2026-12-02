@@ -11,7 +11,9 @@
 #include <CoreFoundation/CoreFoundation.h>
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#if !defined(__has_include) || __has_include(<dispatch/dispatch.h>)
 #include <dispatch/dispatch.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -23,7 +25,7 @@ enum {
 };
 typedef int CSDiskSpaceRecoveryOptions;
 
-#if defined(__BLOCKS__)
+#if defined(__BLOCKS__) && defined(DISPATCH_API_VERSION)
 /* The block that the system calls when the recovery ends. SUCCEEDED
    tells if the volume has the space now, BYTESFREE is the free space
    and ERROR is the error, or NULL. */
