@@ -84,6 +84,19 @@ extern unsigned long CGLGetPBufferRetainCount(CGLPBufferObj pbuffer) AVAILABLE_M
 extern CGLPixelFormatObj CGLGetPixelFormat(CGLContextObj ctx) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Set the library option PNAME to the value at PARAMS (10.6 and later). */
+extern CGLError CGLSetGlobalOption(CGLGlobalOption pname, const long *params) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Get the value of the library option PNAME into PARAMS (10.6 and later). */
+extern CGLError CGLGetGlobalOption(CGLGlobalOption pname, long *params) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Make the context full-screen on the displays of the OpenGL display mask DISPLAY_MASK (10.7 and later). */
+extern CGLError CGLSetFullScreenOnDisplay(CGLContextObj ctx, unsigned long display_mask) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif
