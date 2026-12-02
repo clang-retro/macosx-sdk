@@ -135,6 +135,7 @@ FLAGS = {
     # The private headers of Tcl and Tk need the include paths and the
     # configure values that tclConfig.sh and tkConfig.sh give to
     # extensions (HAVE_UNISTD_H, HAVE_LIMITS_H).
+    "Ruby": ["-IFW/Ruby.framework/Headers"],
     "Tcl": ["-DMAC_OSX_TCL", "-DHAVE_UNISTD_H=1", "-DHAVE_LIMITS_H=1",
             "-IFW/Tcl.framework/Headers", "-IFW/Tcl.framework/Headers/tcl-private"],
     "Tk": ["-DMAC_OSX_TCL", "-DMAC_OSX_TK", "-DHAVE_UNISTD_H=1", "-DHAVE_LIMITS_H=1",
@@ -165,6 +166,10 @@ UMBRELLAS = {
     "Python": None,
     # Tcl 8.5 has private headers in Headers/tcl-private, Tk 8.5 in
     # Headers/tk-private. They are in Apple's SDK.
+    # The headers of Ruby need ruby.h before them. dl.h includes
+    # <ruby.h> and <dlconfig.h>, as extensions do with -I of the headers.
+    "Ruby": ["ruby.h", "rubyio.h", "rubysig.h", "re.h", "env.h", "node.h", "util.h",
+             "version.h", "dln.h", "dtrace.h", "digest.h", "dl.h"],
     "Tcl": ["tcl.h", "tclTomMath.h", "tcl-private/tclInt.h", "tcl-private/tclCompile.h"],
     "Tk": ["tk.h", "tkIntXlibDecls.h", "tkMacOSX.h", "tk-private/tkInt.h", "tk-private/tkFont.h",
            "tk-private/ttkTheme.h", "tk-private/tkMacOSXInt.h", "tk-private/default.h"],
@@ -2217,6 +2222,21 @@ def version_key(version):
     return [int(x) if x.isdigit() else -1 for x in re.split(r"[.]", version)]
 
 
+def release_headers(vdir, release):
+    """Return the headers folder of the framework version VDIR for RELEASE.
+
+    A Headers.R folder has the headers of the releases up to R (as
+    build-sysroot.sh selects them). The release takes the first Headers.R
+    that is not older than it, and else Headers.
+    """
+    olds = sorted((version_key(d[len("Headers."):]), d) for d in os.listdir(vdir)
+                  if d.startswith("Headers."))
+    for key, d in olds:
+        if version_key(release) <= key:
+            return os.path.join(vdir, d)
+    return os.path.join(vdir, "Headers")
+
+
 def make_tree(root, release="10.4", versions=None):
     """Lay out the headers of the repository as a sysroot of RELEASE in ROOT.
 
@@ -2242,7 +2262,7 @@ def make_tree(root, release="10.4", versions=None):
                 if os.path.isdir(os.path.join(vdir, v, "Headers"))]
         if have:
             os.makedirs(os.path.join(fwroot, fw))
-            os.symlink(os.path.join(vdir, max(have, key=version_key), "Headers"),
+            os.symlink(release_headers(os.path.join(vdir, max(have, key=version_key)), release),
                        os.path.join(fwroot, fw, "Headers"))
     return fwroot
 

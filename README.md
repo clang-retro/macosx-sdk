@@ -9,7 +9,7 @@ supports PowerPC on 10.0 to 10.5, 32-bit Intel on 10.4 to 10.7, and
 64-bit Intel on 10.6 and 10.7. Programs link with stub libraries and operate with
 the libraries of the system. You can redistribute all of its files.
 
-Completeness: 88% ([per release](docs/completeness.md))
+Completeness: 89% ([per release](docs/completeness.md))
 
 ## Quick start
 
