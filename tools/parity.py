@@ -132,9 +132,14 @@ FLAGS = {
     # headers are in ApplicationServices in frameworks/ (build-sysroot.sh
     # moves them). With this flag, CoreServices.h finds and counts them.
     "CoreServices": ["-FFW/ApplicationServices.framework/Frameworks"],
-    "Tcl": ["-DMAC_OSX_TCL", "-IFW/Tcl.framework/Headers"],
-    "Tk": ["-DMAC_OSX_TCL", "-DMAC_OSX_TK", "-IFW/Tcl.framework/Headers",
-           "-IFW/Tk.framework/Headers"],
+    # The private headers of Tcl and Tk need the include paths and the
+    # configure values that tclConfig.sh and tkConfig.sh give to
+    # extensions (HAVE_UNISTD_H, HAVE_LIMITS_H).
+    "Tcl": ["-DMAC_OSX_TCL", "-DHAVE_UNISTD_H=1", "-DHAVE_LIMITS_H=1",
+            "-IFW/Tcl.framework/Headers", "-IFW/Tcl.framework/Headers/tcl-private"],
+    "Tk": ["-DMAC_OSX_TCL", "-DMAC_OSX_TK", "-DHAVE_UNISTD_H=1", "-DHAVE_LIMITS_H=1",
+           "-IFW/Tcl.framework/Headers", "-IFW/Tcl.framework/Headers/tcl-private",
+           "-IFW/Tk.framework/Headers", "-IFW/Tk.framework/Headers/tk-private"],
     # The deprecated calls of krb5.h and KerberosLogin.h are public, but
     # the headers show them only when the program asks for them.
     "Kerberos": ["-DKRB5_DEPRECATED=1", "-DKERBEROSLOGIN_DEPRECATED"],
@@ -158,8 +163,11 @@ UMBRELLAS = {
     # The headers that Python.h does not include (pymactoolbox.h,
     # structmember.h and others) are public too.
     "Python": None,
-    "Tcl": ["tcl.h"],
-    "Tk": ["tk.h", "tkIntXlibDecls.h", "tkMacOSX.h"],
+    # Tcl 8.5 has private headers in Headers/tcl-private, Tk 8.5 in
+    # Headers/tk-private. They are in Apple's SDK.
+    "Tcl": ["tcl.h", "tclTomMath.h", "tcl-private/tclInt.h", "tcl-private/tclCompile.h"],
+    "Tk": ["tk.h", "tkIntXlibDecls.h", "tkMacOSX.h", "tk-private/tkInt.h", "tk-private/tkFont.h",
+           "tk-private/ttkTheme.h", "tk-private/tkMacOSXInt.h", "tk-private/default.h"],
     "OpenAL": ["al.h", "alc.h", "alut.h"],
     "LDAP": ["ldap.h", "lber.h", "ldap_schema.h", "ldap_utf8.h"],
     "PCSC": ["winscard.h", "wintypes.h", "musclecard.h"],
@@ -2118,8 +2126,9 @@ def lib_includes(name):
     for h in USR_LIB_HEADERS.get(name, []):
         m = re.match(r"([^/]+)\.framework/(.+)$", h)
         if m:
-            if os.path.exists(os.path.join(HERE, "frameworks", m.group(1) + ".framework",
-                                           "Headers", m.group(2))):
+            fw = os.path.join(HERE, "frameworks", m.group(1) + ".framework")
+            if (os.path.exists(os.path.join(fw, "Headers", m.group(2))) or
+                    glob.glob(os.path.join(fw, "Versions", "*", "Headers", m.group(2)))):
                 out.append("%s/%s" % m.groups())
         elif h.endswith("/*"):
             folder = h[:-2]

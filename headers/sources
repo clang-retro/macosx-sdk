@@ -100,3 +100,7 @@ cctools cctools-806
 python python-30
 python python-44
 python python-57
+# Tcl and Tk 8.4.7 of Mac OS X 10.4 and 10.5, and 8.5.9 of 10.7
+# (tools/install-libheaders.py tcl84 and tcl).
+tcl tcl-64
+tcl tcl-95
