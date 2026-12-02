@@ -117,3 +117,40 @@ OpenDirectory OpenDirectory-144
 # (tools/install-libheaders.py tcl84 and tcl).
 tcl tcl-64
 tcl tcl-95
+# CoreFoundation.framework of Mac OS X 10.6 and 10.7
+# (tools/install-libheaders.py corefoundation).
+CF CF-550.43
+CF CF-635.21
+# Security.framework of Mac OS X 10.6 and 10.7 (tools/install-libheaders.py
+# security): the Security project and its libsecurity projects.
+Security Security-36910
+libsecurity_keychain libsecurity_keychain-36940
+libsecurity_codesigning libsecurity_codesigning-36924
+libsecurity_cssm libsecurity_cssm-36064
+libsecurity_asn1 libsecurity_asn1-36064
+libsecurity_ssl libsecurity_ssl-36800
+libsecurity_authorization libsecurity_authorization-36329
+libsecurity_cms libsecurity_cms-36064
+libsecurity_smime libsecurity_smime-36873
+libsecurity_mds libsecurity_mds-36495
+libsecurity_utilities libsecurity_utilities-36984
+libsecurity_cdsa_utilities libsecurity_cdsa_utilities-36658
+libsecurity_checkpw libsecurity_checkpw-36064
+libsecurity_manifest libsecurity_manifest-36064
+libsecurity_sd_cspdl libsecurity_sd_cspdl-35752
+Security Security-55010
+libsecurity_keychain libsecurity_keychain-55050.9
+libsecurity_codesigning libsecurity_codesigning-55037.15
+libsecurity_cssm libsecurity_cssm-55005.5
+libsecurity_asn1 libsecurity_asn1-55000.2
+libsecurity_ssl libsecurity_ssl-55003
+libsecurity_authorization libsecurity_authorization-55000
+libsecurity_cms libsecurity_cms-55002.2
+libsecurity_smime libsecurity_smime-55004.3
+libsecurity_mds libsecurity_mds-55000
+libsecurity_utilities libsecurity_utilities-55030.3
+libsecurity_cdsa_utilities libsecurity_cdsa_utilities-55006
+libsecurity_checkpw libsecurity_checkpw-55000
+libsecurity_manifest libsecurity_manifest-55000
+libsecurity_sd_cspdl libsecurity_sd_cspdl-55003
+Security Security-55179.1

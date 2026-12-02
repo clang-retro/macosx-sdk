@@ -192,7 +192,11 @@ UMBRELLAS = {
                  "SecCmsDecoder.h", "SecCmsDigestContext.h", "SecCmsDigestedData.h",
                  "SecCmsEncoder.h", "SecCmsEncryptedData.h", "SecCmsEnvelopedData.h",
                  "SecCmsMessage.h", "SecCmsRecipientInfo.h", "SecCmsSignedData.h",
-                 "SecCmsSignerInfo.h", "SecSMIME.h"],
+                 "SecCmsSignerInfo.h", "SecSMIME.h",
+                 # Public headers that the Security.h of 10.6 or 10.7 does not include.
+                 "CodeSigning.h", "SecItem.h", "CMSDecoder.h", "CMSEncoder.h",
+                 "SecAsn1Templates.h", "SecCodeHost.h", "SecureDownload.h", "SecRandom.h", "SecTask.h",
+                 "SecTransformReadTransform.h"],
     "SecurityFoundation": ["SFAuthorization.h"],
     "SecurityInterface": ["SFAuthorizationView.h", "SFCertificatePanel.h",
                           "SFCertificateTrustPanel.h", "SFCertificateView.h",
@@ -2256,7 +2260,7 @@ def make_tree(root, release="10.4", versions=None):
     src = os.path.join(HERE, "frameworks")
     for fw in sorted(os.listdir(src)):
         vdir = os.path.join(src, fw, "Versions")
-        if os.path.isdir(os.path.join(src, fw, "Headers")) or not os.path.isdir(vdir):
+        if not glob.glob(os.path.join(vdir, "*", "Headers")):
             os.symlink(os.path.join(src, fw), os.path.join(fwroot, fw))
             continue
         have = [v for v in (versions or {}).get(fw[:-len(".framework")], ())

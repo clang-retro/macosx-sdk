@@ -115,6 +115,15 @@ def fix_pragmas(text):
 
 def fix_base_types(root):
     """Make the base types of CoreFoundation, CoreGraphics and Foundation LP64 types."""
+    # The CFBase.h of CF-550 and later (Mac OS X 10.6 and later) has the
+    # LP64 types already. Do not change it.
+    if "typedef unsigned long CFTypeID;" not in read(framework_header(root, "CoreFoundation/CFBase.h")):
+        fix_cf_base_types(root)
+    fix_cg_base_types(root)
+
+
+def fix_cf_base_types(root):
+    """Make the base types of a CF-368 CFBase.h LP64 types."""
     edit(root, "CoreFoundation/CFBase.h", [
         (r"^#if defined\(__ppc64__\)\ntypedef UInt32 CFTypeID;\ntypedef UInt64 CFOptionFlags;\n"
          r"typedef UInt32 CFHashCode;\ntypedef SInt64 CFIndex;\n#else",
@@ -131,6 +140,10 @@ def fix_base_types(root):
          "    typedef unsigned long           UInt32;\n    typedef signed long             SInt32;\n"
          "#endif\n"),
     ])
+
+
+def fix_cg_base_types(root):
+    """Make CGFloat a double type on LP64."""
     edit(root, "CoreGraphics/CGBase.h", [
         (r"^typedef float CGFloat;\n#define CGFLOAT_DEFINED 1\n#define CGFLOAT_IS_DOUBLE 0\n"
          r"#define CGFLOAT_MIN FLT_MIN\n#define CGFLOAT_MAX FLT_MAX\n",
