@@ -34,6 +34,43 @@ of all frameworks and libraries.
 The target is that the headers declare all of the documented interface.
 The CI job writes the table to the summary of each run.
 
+## Measured private names
+
+For Mac OS X 10.5, 10.6 and 10.7, a measurement of Apple's SDK gives
+the private names. The file `exports/RELEASE/declared` lists the
+exported names that the headers of Apple's SDK contain, one name on
+each line. An Objective-C class has `@` before its name. When this file
+is present, these rules apply:
+
+- An exported name is private when no header of this SDK declares it
+  and the file does not have it.
+- The patterns of [Private names](#private-names) are not used.
+
+The file has only names. These names are also in the export files. To
+make the file again, run these commands on a computer that has Apple's
+SDK, then join the names of the architectures:
+
+    python3 tools/parity.py --clang CLANG --release 10.7 --arch i386 \
+        --sdk MacOSX10.7.sdk --declared declared-10.7-i386.json
+    python3 tools/parity.py --clang CLANG --release 10.7 --arch x86_64 \
+        --sdk MacOSX10.7.sdk --declared declared-10.7-x86_64.json
+
+`--sdk` measures the headers of the SDK in SYSROOT. `--declared` writes,
+for each framework and library, the exported names that the headers
+declare ("declared") and the exported names that the text of all of
+its headers contains ("text"). The file `declared` holds the "text"
+names. Thus a name that is only in a header that the umbrella header
+does not include is public too.
+
+The 10.5 file has the names of i386 only. The clang of the measurement
+cannot compile for PowerPC Darwin. The ppc measurement of 10.5 uses the
+same file.
+
+From Mac OS X 10.7, `libSystem` re-exports the libraries of
+`/usr/lib/system` (`libsystem_c`, `libsystem_kernel`, `libdispatch` and
+others). Programs link `libSystem`, thus the script counts these
+libraries as `libSystem`.
+
 ## Private names
 
 `PRIVATE` in `tools/parity.py` is a table of name patterns. Each pattern
