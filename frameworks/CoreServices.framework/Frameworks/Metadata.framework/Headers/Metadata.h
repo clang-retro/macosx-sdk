@@ -10,5 +10,6 @@
 #include <Metadata/MDItem.h>
 #include <Metadata/MDQuery.h>
 #include <Metadata/MDSchema.h>
+#include <Metadata/MDLabel.h>
 
 #endif /* __METADATA__ */

@@ -71,3 +71,4 @@
 - proto: "void FSEventStreamStop(FSEventStreamRef streamRef)"
 - proto: "void FSEventStreamShow(ConstFSEventStreamRef streamRef)"
 - proto: "CFStringRef FSEventStreamCopyDescription(ConstFSEventStreamRef streamRef)"
+- {proto: "void FSEventStreamSetDispatchQueue(FSEventStreamRef streamRef, struct dispatch_queue_s *q)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1060"}

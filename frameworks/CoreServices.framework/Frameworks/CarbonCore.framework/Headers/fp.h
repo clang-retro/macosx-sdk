@@ -86,6 +86,10 @@ extern double x80tod(const extended80 *x80) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_
 
 extern void dtox80(const double *x, extended80 *x80) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern void ldtox80(const long double *x, extended80 *x80) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern void x80told(const extended80 *x80, long double *x) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

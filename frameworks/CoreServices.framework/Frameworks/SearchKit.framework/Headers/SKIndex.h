@@ -88,6 +88,14 @@ extern void SKIndexCopyInfoForDocumentIDs(SKIndexRef inIndex, CFIndex inCount, S
 /* Load the text extractor plug-ins of the system (PDF, HTML, RTF and others). */
 extern void SKLoadDefaultExtractorPlugIns(void) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Return the Core Foundation type identifiers of SKIndexRef and of
+   SKIndexDocumentIteratorRef. The system
+   exports these functions in 10.6 and later. */
+extern CFTypeID SKIndexGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern CFTypeID SKIndexDocumentIteratorGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

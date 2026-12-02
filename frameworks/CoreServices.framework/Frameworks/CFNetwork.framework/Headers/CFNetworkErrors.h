@@ -65,6 +65,13 @@ extern const CFStringRef kCFFTPStatusCodeKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND
 
 #endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The user info keys of the URL that failed, as a CFURL and as a
+   string (10.6). */
+extern const CFStringRef kCFURLErrorFailingURLErrorKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kCFURLErrorFailingURLStringErrorKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

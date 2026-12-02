@@ -136,6 +136,7 @@ MULTIVERSAL = ("\n * Parts of the definitions come from Multiversal Interfaces\n
 # files). The umbrella header includes them after the made headers.
 HANDWRITTEN = {
     "ColorSync": ["ColorSyncProfile", "ColorSyncTransform", "ColorSyncCMM", "ColorSyncDevice"],
+    "CarbonCore": ["DiskSpaceRecovery"],
 }
 
 

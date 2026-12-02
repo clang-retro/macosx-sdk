@@ -107,6 +107,10 @@ extern void FSEventStreamShow(ConstFSEventStreamRef streamRef) AVAILABLE_MAC_OS_
 
 extern CFStringRef FSEventStreamCopyDescription(ConstFSEventStreamRef streamRef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern void FSEventStreamSetDispatchQueue(FSEventStreamRef streamRef, struct dispatch_queue_s *q) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

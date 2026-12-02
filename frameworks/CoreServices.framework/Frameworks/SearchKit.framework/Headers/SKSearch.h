@@ -55,6 +55,14 @@ extern CFIndex SKSearchResultsGetCount(SKSearchResultsRef inSearchResults) AVAIL
 extern CFIndex SKSearchResultsGetInfoInRange(SKSearchResultsRef inSearchResults, CFRange inRange, SKDocumentRef *outDocumentsArray, SKIndexRef *outIndexesArray, float *outScoresArray) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 extern CFArrayRef SKSearchResultsCopyMatchingTerms(SKSearchResultsRef inSearchResults, CFIndex inItem) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Return the Core Foundation type identifiers of SKSearchGroupRef and
+   of SKSearchResultsRef. The system
+   exports these functions in 10.6 and later. */
+extern CFTypeID SKSearchGroupGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern CFTypeID SKSearchResultsGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

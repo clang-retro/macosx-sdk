@@ -53,6 +53,8 @@ extern GrowZoneUPP NewGrowZoneUPP(GrowZoneProcPtr userRoutine) AVAILABLE_MAC_OS_
 extern void DisposeGrowZoneUPP(GrowZoneUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern SInt32 InvokeGrowZoneUPP(Size, GrowZoneUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern GrowZoneUPP GetGrowZone(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 #if !__LP64__
 struct Zone {
     Ptr bkLim;

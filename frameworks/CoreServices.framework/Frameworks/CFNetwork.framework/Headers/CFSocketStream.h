@@ -795,6 +795,19 @@ extern const CFStringRef kCFStreamPropertyProxyLocalBypass           AVAILABLE_M
     #pragma enumsalwaysint reset
 #endif
 
+/*
+ * clang-retro macosx-sdk added these names of Mac OS X 10.7 on 2026-12-02.
+ * kCFStreamNetworkServiceType is the stream property of the network
+ * service type of the traffic. The other names are its values.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern const CFStringRef kCFStreamNetworkServiceType AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern const CFStringRef kCFStreamNetworkServiceTypeVoIP AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern const CFStringRef kCFStreamNetworkServiceTypeVideo AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern const CFStringRef kCFStreamNetworkServiceTypeBackground AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern const CFStringRef kCFStreamNetworkServiceTypeVoice AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

@@ -50,6 +50,12 @@ typedef struct OpaqueMPProcessID *MPProcessID;
 
 extern OSStatus MPGetNextTaskID(MPProcessID owningProcessID, MPTaskID *taskID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+typedef UInt8 MPRemoteContext;
+
+typedef void* (*MPRemoteProcedure)(void *parameter);
+
+extern void* MPRemoteCallCFM(MPRemoteProcedure remoteProc, void *parameter, MPRemoteContext context) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 typedef struct OpaqueMPOpaqueID *MPOpaqueID;
 
 typedef struct OpaqueMPQueueID *MPQueueID;
@@ -84,15 +90,11 @@ typedef UInt32 MPExceptionKind;
 
 typedef UInt32 MPDebuggerLevel;
 
-typedef UInt8 MPRemoteContext;
-
 typedef ItemCount TaskStorageIndex;
 
 typedef LogicalAddress TaskStorageValue;
 
 typedef OSStatus (*TaskProc)(void *parameter);
-
-typedef void* (*MPRemoteProcedure)(void *parameter);
 
 enum {
     kDurationImmediate = 0,
