@@ -199,3 +199,8 @@ APPKIT_EXTERN NSString *NSTableViewSelectionDidChangeNotification;
 APPKIT_EXTERN NSString *NSTableViewColumnDidMoveNotification;
 APPKIT_EXTERN NSString *NSTableViewColumnDidResizeNotification;
 APPKIT_EXTERN NSString *NSTableViewSelectionIsChangingNotification;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The key of the row view in the nib of a view-based table (10.7). */
+APPKIT_EXTERN NSString *const NSTableViewRowViewKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

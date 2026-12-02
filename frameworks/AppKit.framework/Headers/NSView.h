@@ -164,3 +164,13 @@ APPKIT_EXTERN NSString *NSViewGlobalFrameDidChangeNotification AVAILABLE_MAC_OS_
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 APPKIT_EXTERN NSString *NSViewDidUpdateTrackingAreasNotification AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The full screen mode option for the presentation options (10.6). */
+APPKIT_EXTERN NSString *const NSFullScreenModeApplicationPresentationOptions AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The key and values of the presentation type of a definition (10.6). */
+APPKIT_EXTERN NSString *const NSDefinitionPresentationTypeKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSDefinitionPresentationTypeOverlay AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSDefinitionPresentationTypeDictionaryApplication AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif

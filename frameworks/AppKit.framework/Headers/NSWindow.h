@@ -166,3 +166,23 @@ APPKIT_EXTERN NSString *NSWindowWillMoveNotification;
 APPKIT_EXTERN NSString *NSWindowWillBeginSheetNotification AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 APPKIT_EXTERN NSString *NSWindowDidEndSheetNotification AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 APPKIT_EXTERN NSString *NSWindowDidChangeScreenProfileNotification AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Posted before and after a live resize of a window (10.6). */
+APPKIT_EXTERN NSString *const NSWindowWillStartLiveResizeNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSWindowDidEndLiveResizeNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Posted when a window enters or exits full screen mode (10.7). */
+APPKIT_EXTERN NSString *const NSWindowWillEnterFullScreenNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+APPKIT_EXTERN NSString *const NSWindowDidEnterFullScreenNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+APPKIT_EXTERN NSString *const NSWindowWillExitFullScreenNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+APPKIT_EXTERN NSString *const NSWindowDidExitFullScreenNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Posted when a window enters or exits the version browser (10.7). */
+APPKIT_EXTERN NSString *const NSWindowWillEnterVersionBrowserNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+APPKIT_EXTERN NSString *const NSWindowDidEnterVersionBrowserNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+APPKIT_EXTERN NSString *const NSWindowWillExitVersionBrowserNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+APPKIT_EXTERN NSString *const NSWindowDidExitVersionBrowserNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

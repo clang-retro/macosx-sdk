@@ -35,3 +35,9 @@
 
 /* Posted when the registry of image representation classes changes. */
 APPKIT_EXTERN NSString *NSImageRepRegistryDidChangeNotification;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The keys of the hints dictionary of the drawing methods (10.6). */
+APPKIT_EXTERN NSString *const NSImageHintCTM AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSImageHintInterpolation AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif

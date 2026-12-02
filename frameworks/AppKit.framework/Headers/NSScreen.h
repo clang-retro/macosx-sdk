@@ -22,3 +22,8 @@
 - (NSDictionary *)deviceDescription;
 - (float)userSpaceScaleFactor AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Posted when the color space of a screen changes (10.6). */
+APPKIT_EXTERN NSString *const NSScreenColorSpaceDidChangeNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif

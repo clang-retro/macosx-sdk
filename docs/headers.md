@@ -687,6 +687,26 @@ methods of the application, documents, windows and text storage are in
 
 `NSErrors.h` has the names of the exceptions of the Application Kit.
 
+AppKit of 10.6 adds these classes: `NSRunningApplication` (a running
+application and its activation), `NSPasteboardItem` (with the
+`NSPasteboardWriting` and `NSPasteboardReading` protocols and the new
+methods of `NSPasteboard`), `NSTextInputContext`, `NSTouch` and
+`NSOpenGLLayer`. AppKit of 10.7 adds `NSPopover`,
+`NSLayoutConstraint` (Auto Layout, with the constraint methods of
+`NSView` and `NSWindow`), `NSDraggingItem`, `NSDraggingImageComponent`,
+`NSDraggingSession` (with the `NSDraggingSource` protocol),
+`NSTableRowView`, `NSTableCellView` and `NSTextFinder`. The constants
+of 10.6 and 10.7 (accessibility names, image names, pasteboard types,
+workspace notifications and the other keys) are in the headers of their
+classes. All of these names are in blocks of 1060 and 1070.
+`NSGeometry.h` of Foundation has `NSEdgeInsets` (10.7).
+
+These classes hold an array `_retro_<class>_reserved` in place of their
+instance variables. The instance sizes of the 10.6 and 10.7 classes
+were not measured. On i386, do not make subclasses of them. On x86_64
+the runtime moves the instance variables of a subclass, so subclasses
+are safe there.
+
 The 32-bit Objective-C runtime keeps the instance variables of a class
 at fixed offsets. A subclass puts its instance variables after the
 instance variables of its superclass. Thus each header must give the

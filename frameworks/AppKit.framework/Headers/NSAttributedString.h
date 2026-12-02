@@ -187,3 +187,23 @@ APPKIT_EXTERN NSString *NSTextEncodingNameDocumentOption AVAILABLE_MAC_OS_X_VERS
 APPKIT_EXTERN NSString *NSCocoaVersionDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 APPKIT_EXTERN NSString *NSConvertedDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 APPKIT_EXTERN NSString *NSDocumentTypeDocumentOption AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The writing direction attribute: an array of NSNumber (10.6). */
+APPKIT_EXTERN NSString *const NSWritingDirectionAttributeName AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The document attributes and options of 10.6. */
+APPKIT_EXTERN NSString *const NSCategoryDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSFileTypeDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+APPKIT_EXTERN NSString *const NSFileTypeDocumentOption AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The vertical glyph form attribute: an NSNumber (10.7). */
+APPKIT_EXTERN NSString *const NSVerticalGlyphFormAttributeName AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The text layout sections document attribute and the keys of one section (10.7). */
+APPKIT_EXTERN NSString *const NSTextLayoutSectionsAttribute AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+APPKIT_EXTERN NSString *const NSTextLayoutSectionOrientation AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+APPKIT_EXTERN NSString *const NSTextLayoutSectionRange AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

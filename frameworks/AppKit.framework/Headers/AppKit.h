@@ -195,3 +195,19 @@
 #import <AppKit/NSWindowScripting.h>
 #import <AppKit/NSTextStorageScripting.h>
 #import <AppKit/NSErrors.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#import <AppKit/NSRunningApplication.h>
+#import <AppKit/NSPasteboardItem.h>
+#import <AppKit/NSTextInputContext.h>
+#import <AppKit/NSTouch.h>
+#import <AppKit/NSOpenGLLayer.h>
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#import <AppKit/NSPopover.h>
+#import <AppKit/NSLayoutConstraint.h>
+#import <AppKit/NSDraggingItem.h>
+#import <AppKit/NSDraggingSession.h>
+#import <AppKit/NSTableRowView.h>
+#import <AppKit/NSTableCellView.h>
+#import <AppKit/NSTextFinder.h>
+#endif
