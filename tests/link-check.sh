@@ -76,7 +76,11 @@ for release in "$@"; do
     esac
     case $release in
     10.[0-5]) ;;
-    *) build "$arch" "$release" openssl098 "$here/link/openssl098.c" -lssl -lcrypto ;;
+    *)
+      build "$arch" "$release" openssl098 "$here/link/openssl098.c" -lssl -lcrypto
+      build "$arch" "$release" opencl "$here/link/opencl.c" -framework OpenCL -framework OpenGL \
+        -framework IOSurface -framework CoreFoundation
+      ;;
     esac
     case $release in
     10.[0-5]) ;;

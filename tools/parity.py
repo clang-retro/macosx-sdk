@@ -155,7 +155,7 @@ ARCH_FLAGS = {
 
 UMBRELLAS = {
     "AppKit": ["AppKit.h", "psops.h"],
-    "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h"],
+    "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h", "CGLDevice.h"],
     "GLUT": ["glut.h", "tube.h", "glsmap.h"],
     "AGL": ["agl.h", "aglRenderers.h"],
     "AudioUnit": ["AudioUnit.h", "AudioUnitCarbonView.h"],

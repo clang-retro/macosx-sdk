@@ -825,6 +825,57 @@ def ruby(src, sysroot, work, out):
                      [("digest.h", "ext/digest/digest.h"), ("dl.h", "ext/dl/dl.h")])
     return n
 
+# The Khronos OpenCL headers: (Mac OS X release, commit of
+# https://github.com/KhronosGroup/OpenCL-Headers). The commits are the
+# snapshots of the OpenCL 1.0 headers (10.6) and 1.1 headers (10.7).
+KHRONOS_OPENCL = "https://github.com/KhronosGroup/OpenCL-Headers"
+OPENCLS = [
+    ("10.6", "2694e17bbe506ad7c6d28300b9a0b033e956a85a"),
+    ("10.7", "ee68f1652c096d21fdaf99e0a0b7291fedd1bf25"),
+]
+
+
+def khronos_file(src, commit, name):
+    """Return the text of the file NAME of the Khronos OpenCL-Headers COMMIT.
+
+    The commit is fetched into SRC/OpenCL-Headers-COMMIT when it is not
+    there.
+    """
+    repo = os.path.join(src, "OpenCL-Headers-" + commit[:12])
+    if not os.path.isdir(repo):
+        subprocess.run(["git", "init", "-q", repo], check=True)
+        subprocess.run(["git", "-C", repo, "fetch", "-q", "--depth", "1", KHRONOS_OPENCL, commit],
+                       check=True)
+    return subprocess.run(["git", "-C", repo, "show", "%s:%s" % (commit, name)], check=True,
+                          stdout=subprocess.PIPE, text=True).stdout
+
+
+def opencl(src, sysroot, work, out):
+    """OpenCL 1.0 and 1.1: the Khronos headers of OpenCL.framework/Versions/A.
+
+    The headers of 10.7 go to Versions/A/Headers, those of 10.6 to
+    Versions/A/Headers.10.6. They are cl.h, cl_gl.h and opencl.h of the
+    Khronos snapshot of the version, without change. cl_ext.h and
+    cl_platform.h are the files of OpenCL 1.1 for both releases: cl_ext.h
+    has the Mac OS X extensions (cl_APPLE_SetMemObjectDestructor and
+    cl_APPLE_ContextLoggingFunctions) of 10.6, and the 1.0 file does
+    not. It needs the extension macros of the 1.1 cl_platform.h. cl_gl_ext.h (the Mac OS X extensions with OpenGL) and gcl.h are
+    our own files in the same folders; the recipe does not change them.
+    """
+    vdir = os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks", "OpenCL.framework",
+                        "Versions", "A")
+    n = 0
+    for release, commit in OPENCLS:
+        dest = os.path.join(vdir, "Headers" if release == OPENCLS[-1][0] else "Headers." + release)
+        os.makedirs(dest, exist_ok=True)
+        for name in ("cl.h", "cl_platform.h", "cl_gl.h", "opencl.h", "cl_ext.h"):
+            latest = name in ("cl_ext.h", "cl_platform.h")
+            text = khronos_file(src, OPENCLS[-1][1] if latest else commit, name)
+            with open(os.path.join(dest, name), "w") as f:
+                f.write(text)
+            n += 1
+    return n
+
 
 RECIPES = {
     "bsm": bsm,
@@ -846,6 +897,7 @@ RECIPES = {
     "libxml2": libxml2,
     "libxslt": libxslt,
     "ncurses": ncurses,
+    "opencl": opencl,
     "openldap": openldap,
     "openssl": openssl,
     "zlib": zlib,
@@ -855,7 +907,7 @@ RECIPES = {
 # headers its configure script looks for.
 ORDER = ["zlib", "bzip2", "libiconv", "libxml2", "libxslt", "openssl", "curl",
          "ncurses", "libedit", "libpcap", "pam", "tidy", "iodbc", "cups", "bsm", "sqlite",
-         "openldap", "kerberos", "python", "ruby", "tcl84", "tcl"]
+         "openldap", "kerberos", "python", "ruby", "tcl84", "tcl", "opencl"]
 
 
 def main():
