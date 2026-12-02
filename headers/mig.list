@@ -50,3 +50,4 @@ servers/netname.h	Libc-391.5.22/mach/servers/netname.defs	-
 ../frameworks/Kernel.framework/Headers/mach/memory_object_default_server.h	xnu-792.25.20/osfmk/mach/memory_object_default.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1 -sheader	xnukernel
 ../frameworks/Kernel.framework/Headers/mach/notify_server.h	xnu-792.25.20/osfmk/mach/notify.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1 -sheader	xnukernel
 ../frameworks/Kernel.framework/Headers/default_pager/default_pager_object.h	xnu-792.25.20/osfmk/default_pager/default_pager_object.defs	-	-DAPPLE -DNeXT -DKERNEL -DKERNEL_PRIVATE -DXNU_KERNEL_PRIVATE -DPRIVATE -D__MACHO__=1	xnukernel
+mach/exc.h	Libc-391.5.22/mach/exc.defs	-

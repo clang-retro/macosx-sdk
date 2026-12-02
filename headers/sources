@@ -88,3 +88,10 @@ Libm Libm-2026
 Libinfo Libinfo-406.17
 launchd launchd-392.18
 libdispatch libdispatch-187.5
+# More headers of the C library of Mac OS X 10.6 and 10.7
+# (headers/darwin-10.6.manifest and darwin-10.7.manifest).
+libunwind libunwind-30
+Libnotify Libnotify-80
+CommonCrypto CommonCrypto-55010
+mDNSResponder mDNSResponder-320.10
+cctools cctools-806
