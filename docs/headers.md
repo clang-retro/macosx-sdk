@@ -1061,6 +1061,60 @@ of Mac OS X do not have the `loop` argument of other implementations.
 The headers do not declare `alSetInteger` and `alSetDouble`, which are
 not part of the published interface.
 
+## OpenDirectory
+
+`OpenDirectory.framework` (10.6 and 10.7) and the framework in it,
+`CFOpenDirectory.framework`, have the public headers of the Darwin
+projects OpenDirectory-57.1 (10.6, in `Versions/A/Headers.10.6`) and
+OpenDirectory-144 (10.7, in `Versions/A/Headers`). The public headers
+are those that `OpenDirectory.xcodeproj` marks as Public. The files are
+not changed, except `CFOpenDirectoryConstants.h` of 10.7.
+
+The OpenDirectory-144 build copies `CFOpenDirectoryConstants.h` from
+another project, which is not in the Darwin sources.
+`tools/install-libheaders.py opendirectory` makes it from the types,
+errors and constants headers of OpenDirectory-57.1, with a notice. It
+adds the declarations of the constants that 10.7 adds: the exported
+`kOD` names of 10.7 that `exports/10.7/declared` has and that the other
+10.7 headers do not declare.
+
+Programs include `<OpenDirectory/OpenDirectory.h>`. `build-sysroot.sh`
+puts `CFOpenDirectory.framework` in
+`OpenDirectory.framework/Versions/A/Frameworks`, as on Mac OS X.
+
+## OpenCL, IOSurface and CGLDevice.h
+
+`OpenCL.framework` (10.6 and 10.7) has the OpenCL 1.0 headers on 10.6
+and the OpenCL 1.1 headers on 10.7. The headers of 10.7 are in
+`frameworks/OpenCL.framework/Versions/A/Headers`, the headers of 10.6
+in `Versions/A/Headers.10.6` (see Ruby for this rule).
+
+`tools/install-libheaders.py opencl` installs the Khronos files from the
+snapshots of the OpenCL 1.0 and 1.1 headers in
+https://github.com/KhronosGroup/OpenCL-Headers. The files are not
+changed. `cl.h`, `cl_gl.h` and `opencl.h` come from the snapshot of
+the version. `cl_ext.h` and `cl_platform.h` come from the 1.1 snapshot
+for both releases, because only the 1.1 `cl_ext.h` has the Mac OS X
+extensions of 10.6 (`clSetMemObjectDestructorAPPLE` and the logging
+functions).
+
+These files are our own, written from the OpenCL documentation of Mac
+OS X:
+
+- `cl_gl_ext.h`: the `cl_APPLE_gl_sharing` extension
+  (`CL_CONTEXT_PROPERTY_USE_CGL_SHAREGROUP_APPLE`,
+  `clGetGLContextInfoAPPLE`), and on 10.7 `clCreateEventFromGLsyncKHR`.
+- `gcl.h` (10.7): the Grand Central Dispatch interface of OpenCL
+  (`gcl_create_dispatch_queue`, `gcl_malloc`, `gcl_create_image` and the
+  other documented functions). The functions that only the code that
+  Xcode makes from `.cl` files calls (`gclExecKernelAPPLE` and others)
+  are not declared, because they are not documented.
+- `IOSurface.framework` (`IOSurface.h`, `IOSurfaceAPI.h`,
+  `IOSurfaceBase.h`): the IOSurface interface of 10.6, and the use
+  count and XPC functions of 10.7 in `MAC_OS_X_VERSION_MAX_ALLOWED >=
+  1070` blocks.
+- `OpenGL.framework/Headers/CGLDevice.h`: `CGLGetShareGroup` (10.6).
+
 ## Python
 
 `Python.framework` has the headers of each Python version of the

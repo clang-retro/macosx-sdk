@@ -109,6 +109,10 @@ python python-57
 ruby ruby-67.6
 ruby ruby-75.3
 ruby ruby-79
+# OpenDirectory.framework of Mac OS X 10.6 and 10.7
+# (tools/install-libheaders.py opendirectory).
+OpenDirectory OpenDirectory-57.1
+OpenDirectory OpenDirectory-144
 # Tcl and Tk 8.4.7 of Mac OS X 10.4 and 10.5, and 8.5.9 of 10.7
 # (tools/install-libheaders.py tcl84 and tcl).
 tcl tcl-64

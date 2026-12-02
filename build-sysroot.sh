@@ -126,7 +126,7 @@ for release in "$@"; do
     done
     rm -rf "$dest/Headers"
     cp -RL "$here/frameworks/$v/$pick" "$dest/Headers"
-    ln -sfn Versions/Current/Headers "$root/System/Library/Frameworks/${v%%/Versions/*}/Headers"
+    ln -sfn Versions/Current/Headers "$root/System/Library/Frameworks/${v%/Versions/*}/Headers"
   done
   # Mac OS X 10.0 and 10.1 have no HIServices framework: HIToolbox has
   # the Process Manager, the Icon Services and the other HIServices
