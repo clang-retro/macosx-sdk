@@ -1849,6 +1849,22 @@ of their instance variables. On i386, do not make subclasses of them.
 Not declared: the headset, SCO audio and RFCOMM audio classes, and
 `IOBluetoothDeviceRequestAuthentication`.
 
+## Core Location and Service Management
+
+These frameworks came with Mac OS X 10.6. Only the sysroots of 10.6 and
+later get them.
+
+- Core Location: `CLLocation`, `CLLocationManager` and its delegate
+  protocol, the accuracies and the error codes. Mac OS X 10.7 adds
+  `CLHeading`, `CLRegion`, the region monitoring, the authorization
+  status and the coordinate functions.
+- Service Management: the launchd job functions, `SMJobBless` and its
+  keys and rights, and the error domains. Mac OS X 10.7 adds
+  `SMLoginItemSetEnabled`.
+
+The classes of Core Location hold an array `_retro_<class>_reserved` in
+place of their instance variables.
+
 ## The other frameworks of 10.7
 
 These frameworks are new in Mac OS X 10.7. Their headers are written
