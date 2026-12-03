@@ -37,3 +37,15 @@ extern NSString *const kCIInputBoostShadowAmountKey AVAILABLE_MAC_OS_X_VERSION_1
 extern NSString *const kCIInputBiasKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The output key of the native size of the image (10.6). */
+extern NSString *const kCIOutputNativeSizeKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The input keys of the noise reduction amount and of a filter that
+   works in linear space (10.7). */
+extern NSString *const kCIInputNoiseReductionAmountKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern NSString *const kCIInputLinearSpaceFilter AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

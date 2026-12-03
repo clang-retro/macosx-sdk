@@ -22,5 +22,9 @@
 #import <QuartzCore/CIPlugInInterface.h>
 #import <QuartzCore/CIFilterGenerator.h>
 #import <QuartzCore/CIRAWFilter.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#import <QuartzCore/CIFeature.h>
+#import <QuartzCore/CIDetector.h>
+#endif
 
 #endif

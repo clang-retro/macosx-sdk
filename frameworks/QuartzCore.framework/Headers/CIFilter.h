@@ -98,6 +98,7 @@ extern NSString *kCIInputRadiusKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern NSString *kCIInputAngleKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern NSString *kCIInputWidthKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern NSString *kCIInputSharpnessKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern NSString *kCIInputRefractionKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern NSString *kCIInputIntensityKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern NSString *kCIInputEVKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern NSString *kCIInputSaturationKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
@@ -145,3 +146,8 @@ extern NSString *kCIInputExtentKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 + (NSString *)localizedDescriptionForFilterName:(NSString *)filterName;
 + (NSURL *)localizedReferenceDocumentationForFilterName:(NSString *)filterName;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The key of the filter attributes that lists the active keys (10.7). */
+extern NSString *const kCIActiveKeys AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

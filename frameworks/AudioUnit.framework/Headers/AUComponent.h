@@ -206,6 +206,20 @@ enum {
 	kAudioUnitRemovePropertyListenerWithUserDataSelect = 0x0012
 };
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Process the audio of IODATA in place, for an offline effect unit
+   (10.7). */
+extern OSStatus AudioUnitProcess(AudioUnit inUnit, AudioUnitRenderActionFlags *ioActionFlags, const AudioTimeStamp *inTimeStamp, UInt32 inNumberFrames, AudioBufferList *ioData) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Process more than one input buffer list into more than one output
+   buffer list (10.7). */
+extern OSStatus AudioUnitProcessMultiple(AudioUnit inUnit, AudioUnitRenderActionFlags *ioActionFlags, const AudioTimeStamp *inTimeStamp, UInt32 inNumberFrames, UInt32 inNumberInputBufferLists, const AudioBufferList **inInputBufferLists, UInt32 inNumberOutputBufferLists, AudioBufferList **ioOutputBufferLists) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Render packets of a compressed format, with their descriptions and
+   metadata (10.7). */
+extern OSStatus AudioUnitComplexRender(AudioUnit inUnit, AudioUnitRenderActionFlags *ioActionFlags, const AudioTimeStamp *inTimeStamp, UInt32 inOutputBusNumber, UInt32 inNumberOfPackets, UInt32 *outNumberOfPackets, AudioStreamPacketDescription *outPacketDescriptions, AudioBufferList *ioData, void *outMetadata, UInt32 *outMetadataByteSize) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

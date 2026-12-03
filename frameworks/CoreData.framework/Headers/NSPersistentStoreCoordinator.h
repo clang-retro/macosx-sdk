@@ -73,3 +73,37 @@ COREDATA_EXTERN NSString * const NSPersistentStoreOSCompatibility AVAILABLE_MAC_
 - (BOOL)setURL:(NSURL *)url forPersistentStore:(NSPersistentStore *)store AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The options of -addPersistentStoreWithType:configuration:URL:options:error:
+   of 10.6: infer the mapping model of a migration, and vacuum an SQLite
+   store only on request. */
+COREDATA_EXTERN NSString * const NSInferMappingModelAutomaticallyOption AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+COREDATA_EXTERN NSString * const NSSQLiteManualVacuumOption AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The options of the external records of an SQLite store (10.6), and
+   the values of NSExternalRecordsFileFormatOption. */
+COREDATA_EXTERN NSString * const NSExternalRecordsDirectoryOption AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+COREDATA_EXTERN NSString * const NSExternalRecordExtensionOption AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+COREDATA_EXTERN NSString * const NSExternalRecordsFileFormatOption AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+COREDATA_EXTERN NSString * const NSXMLExternalRecordType AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+COREDATA_EXTERN NSString * const NSBinaryExternalRecordType AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The keys of the dictionary that +elementsDerivedFromExternalRecordURL:
+   returns (10.6). */
+COREDATA_EXTERN NSString * const NSEntityNameInPathKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+COREDATA_EXTERN NSString * const NSStoreUUIDInPathKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+COREDATA_EXTERN NSString * const NSStorePathKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+COREDATA_EXTERN NSString * const NSModelPathKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+COREDATA_EXTERN NSString * const NSObjectURIKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The options of a store in iCloud: the name and the URL of the
+   ubiquitous content (10.7). */
+COREDATA_EXTERN NSString * const NSPersistentStoreUbiquitousContentNameKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+COREDATA_EXTERN NSString * const NSPersistentStoreUbiquitousContentURLKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Posted when the coordinator imported changes from iCloud (10.7). */
+COREDATA_EXTERN NSString * const NSPersistentStoreDidImportUbiquitousContentChangesNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

@@ -9,6 +9,7 @@
 
 #include <QuickLook/QLBase.h>
 #include <QuickLook/QLThumbnailImage.h>
+#include <QuickLook/QLThumbnail.h>
 #include <QuickLook/QLGenerator.h>
 
 #endif /* __QUICKLOOK__ */

@@ -29,3 +29,8 @@ CA_EXTERN NSString *const kCAMediaTimingFunctionEaseOut AVAILABLE_MAC_OS_X_VERSI
 CA_EXTERN NSString *const kCAMediaTimingFunctionEaseInEaseOut AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The timing function of the implicit animations (10.6). */
+CA_EXTERN NSString *const kCAMediaTimingFunctionDefault AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif

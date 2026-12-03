@@ -1778,6 +1778,34 @@ The CoreServices interfaces of 10.6 and 10.7 are in
 The Open Transport AppleTalk functions and some old parameter block
 calls of the File Manager are not declared.
 
+## Other frameworks of 10.6 and 10.7
+
+These interfaces are in `MAC_OS_X_VERSION_MAX_ALLOWED` blocks of 1060
+and 1070:
+
+- QuartzCore: the layers of 10.6 (`CAShapeLayer`, `CAGradientLayer`,
+  `CAReplicatorLayer`, `CATransformLayer`, `CAEmitterLayer` and
+  `CAEmitterCell`), `CAValueFunction`, the transaction properties of
+  10.6, the cubic animation modes of 10.7, and the face detector of
+  10.7 (`CIDetector.h` and `CIFeature.h`).
+- Quick Look: the thumbnail objects (`QLThumbnail.h`) and the generator
+  functions and keys of 10.6.
+- Core Audio: the block listeners and the block IO procedures of 10.7.
+- AudioUnit: the audio components (`AudioComponent.h`, 10.6) and the
+  offline processing and codec functions of 10.7.
+- Core Data: `NSExpressionDescription` and the store options of 10.6;
+  the incremental stores, the store requests, the merge policies and
+  the iCloud keys of 10.7.
+- OSA Kit: `OSALanguageInstance` and the error keys of 10.6. Input
+  Method Kit and PreferencePanes: their new keys.
+
+The new classes hold an array `_retro_<class>_reserved` in place of
+their instance variables. Their instance sizes were not measured: on
+i386, do not make subclasses of them. The new Core Animation layers have
+no instance variables of their own, as on Mac OS X. The plug-in
+interface of the Core Audio hardware (`AudioHardwarePlugIn.h`) is not
+declared.
+
 ## The other frameworks of 10.7
 
 These frameworks are new in Mac OS X 10.7. Their headers are written

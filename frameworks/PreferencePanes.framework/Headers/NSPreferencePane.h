@@ -69,3 +69,11 @@ extern NSString *NSPreferencePaneCancelUnselectNotification;
 /* Change the help menu of System Preferences (Mac OS X 10.3 and later). */
 - (void)updateHelpMenuWithArray:(NSArray *)inArrayOfMenuItems;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The keys of the help menu items of a preference pane (10.7). The
+   kNSPrefPaneHelpMenu macros above have the same values. */
+extern NSString * const NSPrefPaneHelpMenuInfoPListKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern NSString * const NSPrefPaneHelpMenuTitleKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern NSString * const NSPrefPaneHelpMenuAnchorKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

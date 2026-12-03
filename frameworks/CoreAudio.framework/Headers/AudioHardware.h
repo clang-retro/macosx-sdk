@@ -16,6 +16,9 @@
 
 #include <AvailabilityMacros.h>
 #include <CoreAudio/CoreAudioTypes.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 && (!defined(__has_include) || __has_include(<dispatch/dispatch.h>))
+#include <dispatch/dispatch.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -319,6 +322,23 @@ extern OSStatus AudioStreamGetProperty(AudioStreamID inStream, UInt32 inChannel,
 extern OSStatus AudioStreamSetProperty(AudioStreamID inStream, const AudioTimeStamp *inWhen, UInt32 inChannel, AudioDevicePropertyID inPropertyID, UInt32 inPropertyDataSize, const void *inPropertyData) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 extern OSStatus AudioStreamAddPropertyListener(AudioStreamID inStream, UInt32 inChannel, AudioDevicePropertyID inPropertyID, AudioStreamPropertyListenerProc inProc, void *inClientData) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 extern OSStatus AudioStreamRemovePropertyListener(AudioStreamID inStream, UInt32 inChannel, AudioDevicePropertyID inPropertyID, AudioStreamPropertyListenerProc inProc) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 && defined(__BLOCKS__) && defined(DISPATCH_API_VERSION)
+/* The block that receives the changed properties of an object (10.7). */
+typedef void (^AudioObjectPropertyListenerBlock)(UInt32 inNumberAddresses, const AudioObjectPropertyAddress inAddresses[]);
+
+/* Add and remove a block that runs on INDISPATCHQUEUE when the property
+   INADDRESS of INOBJECTID changes (10.7). */
+extern OSStatus AudioObjectAddPropertyListenerBlock(AudioObjectID inObjectID, const AudioObjectPropertyAddress *inAddress, dispatch_queue_t inDispatchQueue, AudioObjectPropertyListenerBlock inListener) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern OSStatus AudioObjectRemovePropertyListenerBlock(AudioObjectID inObjectID, const AudioObjectPropertyAddress *inAddress, dispatch_queue_t inDispatchQueue, AudioObjectPropertyListenerBlock inListener) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The block of the IO cycle of a device (10.7). */
+typedef void (^AudioDeviceIOBlock)(const AudioTimeStamp *inNow, const AudioBufferList *inInputData, const AudioTimeStamp *inInputTime, AudioBufferList *outOutputData, const AudioTimeStamp *inOutputTime);
+
+/* Make an IO procedure of INDEVICE from the block INIOBLOCK, which runs
+   on INDISPATCHQUEUE, or on the IO thread when the queue is NULL (10.7). */
+extern OSStatus AudioDeviceCreateIOProcIDWithBlock(AudioDeviceIOProcID *outIOProcID, AudioObjectID inDevice, dispatch_queue_t inDispatchQueue, AudioDeviceIOBlock inIOBlock) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
 
 #ifdef __cplusplus
 }

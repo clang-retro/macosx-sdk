@@ -6,3 +6,4 @@
 #import <OSAKit/OSAScript.h>
 #import <OSAKit/OSAScriptController.h>
 #import <OSAKit/OSAScriptView.h>
+#import <OSAKit/OSALanguageInstance.h>

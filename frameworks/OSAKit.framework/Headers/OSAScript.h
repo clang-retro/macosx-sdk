@@ -15,6 +15,19 @@ extern NSString * const OSAScriptErrorAppName;
 extern NSString * const OSAScriptErrorBriefMessage;
 extern NSString * const OSAScriptErrorRange;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The keys of the error information dictionaries of 10.6. */
+extern NSString * const OSAScriptErrorMessageKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern NSString * const OSAScriptErrorBriefMessageKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern NSString * const OSAScriptErrorNumberKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern NSString * const OSAScriptErrorPartialResultKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern NSString * const OSAScriptErrorOffendingObjectKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern NSString * const OSAScriptErrorExpectedTypeKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern NSString * const OSAScriptErrorAppAddressKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern NSString * const OSAScriptErrorAppNameKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern NSString * const OSAScriptErrorRangeKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 /* The storage types of writeToURL:ofType:error:. */
 extern NSString * const OSAStorageScriptType;
 extern NSString * const OSAStorageScriptBundleType;

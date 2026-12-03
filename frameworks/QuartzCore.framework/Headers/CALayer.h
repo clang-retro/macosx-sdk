@@ -218,3 +218,8 @@ CA_EXTERN NSString *const kCAOnOrderOut AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATE
 CA_EXTERN NSString *const kCATransition AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The trilinear filter of minificationFilter: it uses mipmaps (10.6). */
+CA_EXTERN NSString *const kCAFilterTrilinear AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
