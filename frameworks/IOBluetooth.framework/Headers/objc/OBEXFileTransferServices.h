@@ -190,7 +190,9 @@ extern OBEXError OBEXFileTransferServicesAbort(OBEXFileTransferServicesRef inRef
                                      finalPath:(NSString *)inPath;
 - (void)fileTransferServicesRetrieveFolderListingComplete:(OBEXFileTransferServices *)inServices
                                                     error:(OBEXError)inError listing:(NSArray *)inListing;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 - (void)fileTransferServicesFilePreparationComplete:(OBEXFileTransferServices *)inServices error:(OBEXError)inError;
+#endif
 - (void)fileTransferServicesSendFileProgress:(OBEXFileTransferServices *)inServices
                                 transferProgress:(NSDictionary *)inProgressDescription;
 - (void)fileTransferServicesSendFileComplete:(OBEXFileTransferServices *)inServices error:(OBEXError)inError;

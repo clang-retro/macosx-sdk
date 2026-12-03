@@ -65,7 +65,8 @@
 - (IOReturn)writeSync:(void *)data length:(UInt16)length;
 - (IOReturn)setDelegate:(id)channelDelegate;
 #endif
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040 && (MAC_OS_X_VERSION_MAX_ALLOWED < 1050 || MAC_OS_X_VERSION_MAX_ALLOWED >= 1060)
+/* The 10.5 SDK does not declare these methods. */
 - (IOReturn)setDelegate:(id)channelDelegate withConfiguration:(NSDictionary *)channelConfiguration;
 #endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
