@@ -40,6 +40,7 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 #import <IOBluetooth/objc/IOBluetoothDevicePair.h>
 #import <IOBluetooth/objc/NSDictionaryOBEXExtensions.h>
+#import <IOBluetooth/objc/CBCentralManager.h>
 #import <IOBluetooth/objc/IOBluetoothHandsFree.h>
 #import <IOBluetooth/objc/IOBluetoothHandsFreeDevice.h>
 #import <IOBluetooth/objc/IOBluetoothHandsFreeAudioGateway.h>

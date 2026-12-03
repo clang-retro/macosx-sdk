@@ -1890,6 +1890,11 @@ The Objective-C interface follows the releases:
   `delegate` and `setDelegate:` methods.
 - Before 10.7, the coding methods are declared one by one. In 10.7,
   the classes conform to `NSCoding`.
+- The 10.7 headers declare the Core Bluetooth classes
+  (`CBCentralManager`, `CBPeripheral`, `CBService`, `CBCharacteristic`,
+  `CBDescriptor` and `CBUUID`), their delegate protocols, the error
+  codes and the keys. The 10.7 libraries do not export them, so a
+  program cannot link with them.
 
 The audio and hands-free classes hold an array `_retro_<class>_reserved`
 in place of their instance variables. On i386, do not make subclasses of

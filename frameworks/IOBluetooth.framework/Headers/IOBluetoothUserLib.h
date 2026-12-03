@@ -466,9 +466,8 @@ extern IOReturn IOBluetoothDeviceInquiryStop(IOBluetoothDeviceInquiryRef inquiry
 /* The local host controller. */
 /* The callbacks of the asynchronous reads of the local host controller.
    Each one gets the refCon of the read, the HCI status and the value. */
-typedef void (*IOBluetoothReadNameCallback)(void *userRefCon, BluetoothHCIStatus status, const BluetoothDeviceName name);
-typedef void (*IOBluetoothReadAddressCallback)(void *userRefCon, BluetoothHCIStatus status,
-                                               const BluetoothDeviceAddress *address);
+typedef void (*IOBluetoothReadNameCallback)(void *userRefCon, OSStatus status, BluetoothDeviceName *name);
+typedef void (*IOBluetoothReadAddressCallback)(void *userRefCon, OSStatus status, BluetoothDeviceAddress *address);
 typedef void (*IOBluetoothReadLocalVersionInformationCallback)(void *userRefCon, BluetoothHCIStatus status,
                                                                BluetoothHCIVersionInfo *versionInfo);
 typedef void (*IOBluetoothReadLocalSupportedFeaturesCallback)(void *userRefCon, BluetoothHCIStatus status,
