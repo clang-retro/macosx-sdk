@@ -606,6 +606,15 @@ IOFBMemoryCopy( void * blitterRef,
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
+ * IODisplayForFramebuffer, which the Mac OS X 10.7 SDK declares.
+ */
+#include <AvailabilityMacros.h>
+
+/* Give the display service of the framebuffer FRAMEBUFFER. */
+io_service_t IODisplayForFramebuffer(io_service_t framebuffer, IOOptionBits options);
+
 #ifdef __cplusplus
 }
 #endif

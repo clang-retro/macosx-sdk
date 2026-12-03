@@ -7,3 +7,4 @@
 #import <AddressBook/AddressBook.h>
 #import <AddressBook/ABPeoplePickerView.h>
 #import <AddressBook/ABActions.h>
+#import <AddressBook/ABPersonView.h>

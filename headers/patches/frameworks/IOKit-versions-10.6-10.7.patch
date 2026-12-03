@@ -1,0 +1,287 @@
+--- a/IOKit.framework/Headers/IOKitLib.h
++++ b/IOKit.framework/Headers/IOKitLib.h
+@@ -1324,6 +1324,40 @@
+ 
+ /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
++ * the registry entry ID, retain count and dispatch queue functions
++ * of Mac OS X 10.6, which the Mac OS X 10.6 SDK declares.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++
++/* Give the registry entry ID of the registry entry ENTRY in ENTRYID. */
++kern_return_t IORegistryEntryGetRegistryEntryID(io_registry_entry_t entry, uint64_t *entryID)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++/* Make a matching dictionary for the registry entry with the ID ENTRYID. */
++CFMutableDictionaryRef IORegistryEntryIDMatching(uint64_t entryID)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++/* Give the kernel retain count of the object OBJECT. */
++uint32_t IOObjectGetKernelRetainCount(io_object_t object)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++/* Give the user retain count of the object OBJECT. */
++uint32_t IOObjectGetUserRetainCount(io_object_t object)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++#if !defined(__has_include) || __has_include(<dispatch/dispatch.h>)
++#include <dispatch/dispatch.h>
++#endif
++#if defined(DISPATCH_API_VERSION)
++/* Send the notifications of the port NOTIFY on the dispatch queue QUEUE. */
++void IONotificationPortSetDispatchQueue(IONotificationPortRef notify, dispatch_queue_t queue)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++#endif
++
++#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 */
++
+ #ifdef __cplusplus
+ }
+ #endif
+--- a/IOKit.framework/Headers/pwr_mgt/IOPMLib.h
++++ b/IOKit.framework/Headers/pwr_mgt/IOPMLib.h
+@@ -277,6 +277,97 @@
+ #endif /* MAC_OS_X_VERSION_10_5 */
+ 
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
++ * the power assertion and system load advisory functions of
++ * Mac OS X 10.6 and 10.7, which the Mac OS X 10.6 and 10.7 SDKs declare.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++
++/* An assertion that prevents idle sleep (the name of Mac OS X 10.6). */
++#define kIOPMAssertionTypePreventUserIdleSystemSleep    CFSTR("PreventUserIdleSystemSleep")
++/* An assertion that prevents idle display sleep. */
++#define kIOPMAssertionTypePreventUserIdleDisplaySleep   CFSTR("PreventUserIdleDisplaySleep")
++/* An assertion that prevents idle display sleep (old name). */
++#define kIOPMAssertionTypeNoDisplaySleep                CFSTR("NoDisplaySleepAssertion")
++
++/* Make an assertion of type ASSERTIONTYPE with the name ASSERTIONNAME. */
++IOReturn IOPMAssertionCreateWithName(CFStringRef AssertionType, IOPMAssertionLevel AssertionLevel,
++                                     CFStringRef AssertionName, IOPMAssertionID *AssertionID)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++/* The levels of the system load advisory. */
++enum {
++    kIOSystemLoadAdvisoryLevelBad   = 1,
++    kIOSystemLoadAdvisoryLevelOK    = 2,
++    kIOSystemLoadAdvisoryLevelGreat = 3
++};
++typedef int IOSystemLoadAdvisoryLevel;
++
++/* The notification that the system load advisory changed. */
++#define kIOSystemLoadAdvisoryNotifyName         "com.apple.system.powermanagement.SystemLoadAdvisory"
++/* The keys of the dictionary of IOCopySystemLoadAdvisoryDetailed. */
++#define kIOSystemLoadAdvisoryUserLevelKey       CFSTR("UserLevel")
++#define kIOSystemLoadAdvisoryBatteryLevelKey    CFSTR("BatteryLevel")
++#define kIOSystemLoadAdvisoryThermalLevelKey    CFSTR("ThermalLevel")
++#define kIOSystemLoadAdvisoryCombinedLevelKey   CFSTR("CombinedLevel")
++
++/* Give the combined system load advisory level. */
++IOSystemLoadAdvisoryLevel IOGetSystemLoadAdvisory(void)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++/* Give the system load advisory levels in a dictionary. */
++CFDictionaryRef IOCopySystemLoadAdvisoryDetailed(void)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 */
++
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
++
++/* The keys of the properties of an assertion. */
++#define kIOPMAssertionTimeoutKey                    CFSTR("TimeoutSeconds")
++#define kIOPMAssertionTimeoutActionKey              CFSTR("TimeoutAction")
++#define kIOPMAssertionTimeoutActionLog              CFSTR("TimeoutActionLog")
++#define kIOPMAssertionTimeoutActionTurnOff          CFSTR("TimeoutActionTurnOff")
++#define kIOPMAssertionTimeoutActionRelease          CFSTR("TimeoutActionRelease")
++#define kIOPMAssertionRetainCountKey                CFSTR("RetainCount")
++#define kIOPMAssertionNameKey                       CFSTR("AssertName")
++#define kIOPMAssertionDetailsKey                    CFSTR("Details")
++#define kIOPMAssertionHumanReadableReasonKey        CFSTR("HumanReadableReason")
++#define kIOPMAssertionLocalizationBundlePathKey     CFSTR("BundlePath")
++#define kIOPMAssertionFrameworkIDKey                CFSTR("FrameworkBundleID")
++#define kIOPMAssertionPlugInIDKey                   CFSTR("PlugInBundleID")
++#define kIOPMAssertionTypeKey                       CFSTR("AssertType")
++#define kIOPMAssertionLevelKey                      CFSTR("AssertLevel")
++
++/* Make an assertion with a description and an optional timeout. */
++IOReturn IOPMAssertionCreateWithDescription(CFStringRef AssertionType, CFStringRef Name,
++                                            CFStringRef Details, CFStringRef HumanReadableReason,
++                                            CFStringRef LocalizationBundlePath,
++                                            CFTimeInterval Timeout, CFStringRef TimeoutAction,
++                                            IOPMAssertionID *AssertionID)
++    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
++
++/* Make an assertion from the properties in ASSERTIONPROPERTIES. */
++IOReturn IOPMAssertionCreateWithProperties(CFDictionaryRef AssertionProperties,
++                                           IOPMAssertionID *AssertionID)
++    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
++
++/* Increment the retain count of the assertion THEASSERTION. */
++void IOPMAssertionRetain(IOPMAssertionID theAssertion)
++    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
++
++/* Give a copy of the properties of the assertion THEASSERTION. */
++CFDictionaryRef IOPMAssertionCopyProperties(IOPMAssertionID theAssertion)
++    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
++
++/* Set the property THEPROPERTY of the assertion THEASSERTION to VALUE. */
++IOReturn IOPMAssertionSetProperty(IOPMAssertionID theAssertion, CFStringRef theProperty,
++                                  CFTypeRef theValue)
++    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
++
++#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 */
++
+ #ifdef __cplusplus
+ }
+ #endif
+--- a/IOKit.framework/Headers/ps/IOPowerSources.h
++++ b/IOKit.framework/Headers/ps/IOPowerSources.h
+@@ -83,4 +83,52 @@
+ */
+ CFRunLoopSourceRef IOPSNotificationCreateRunLoopSource(IOPowerSourceCallbackType, void *);
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
++ * the power adapter, battery warning and time remaining functions
++ * of Mac OS X 10.6 and 10.7, which the Mac OS X 10.6 and 10.7 SDKs declare.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++
++/* The notification that the battery warning level changed. */
++#define kIOPSNotifyLowBattery   "com.apple.system.powersources.lowbattery"
++
++/* The battery warning levels. */
++typedef enum {
++    kIOPSLowBatteryWarningNone  = 1,
++    kIOPSLowBatteryWarningEarly = 2,
++    kIOPSLowBatteryWarningFinal = 3
++} IOPSLowBatteryWarningLevel;
++
++/* Give the battery warning level of the system. */
++IOPSLowBatteryWarningLevel IOPSGetBatteryWarningLevel(void)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++/* Give the details of the external power adapter, or NULL. */
++CFDictionaryRef IOPSCopyExternalPowerAdapterDetails(void)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 */
++
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
++
++/* The notification that the time remaining estimate changed. */
++#define kIOPSTimeRemainingNotificationKey   "com.apple.system.powersources.timeremaining"
++
++/* The time remaining is not known. */
++#define kIOPSTimeRemainingUnknown           ((CFTimeInterval)-1.0)
++/* The system is on external power. */
++#define kIOPSTimeRemainingUnlimited         ((CFTimeInterval)-2.0)
++
++/* Give the estimated time in seconds until the system has no power. */
++CFTimeInterval IOPSGetTimeRemainingEstimate(void)
++    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
++
++/* Give the type of the power source that supplies power in SNAPSHOT. */
++CFStringRef IOPSGetProvidingPowerSourceType(CFTypeRef snapshot)
++    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
++
++#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 */
++
+ #endif /* _IOKIT_IOPOWERSOURCES_H */
+--- a/IOKit.framework/Headers/kext/KextManager.h
++++ b/IOKit.framework/Headers/kext/KextManager.h
+@@ -11,6 +11,39 @@
+     CFAllocatorRef allocator,
+     CFStringRef    bundleIdentifier);
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
++ * the load, unload and information functions of Mac OS X 10.6 and
++ * 10.7, which the Mac OS X 10.6 and 10.7 SDKs declare.
++ */
++#include <AvailabilityMacros.h>
++#include <libkern/OSReturn.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++
++/* Load the kext with the bundle identifier KEXTIDENTIFIER. */
++OSReturn KextManagerLoadKextWithIdentifier(CFStringRef kextIdentifier,
++                                           CFArrayRef dependencyKextAndFolderURLs)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++/* Load the kext at the URL KEXTURL. */
++OSReturn KextManagerLoadKextWithURL(CFURLRef kextURL, CFArrayRef dependencyKextAndFolderURLs)
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 */
++
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
++
++/* Unload the kext with the bundle identifier KEXTIDENTIFIER. */
++OSReturn KextManagerUnloadKextWithIdentifier(CFStringRef kextIdentifier)
++    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
++
++/* Give information about the loaded kexts with the identifiers in
++ * KEXTIDENTIFIERS (all when NULL), with the keys in INFOKEYS. */
++CFDictionaryRef KextManagerCopyLoadedKextInfo(CFArrayRef kextIdentifiers, CFArrayRef infoKeys)
++    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
++
++#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 */
++
+ #ifdef __cplusplus
+ }
+ #endif
+--- a/IOKit.framework/Headers/hidsystem/IOHIDLib.h
++++ b/IOKit.framework/Headers/hidsystem/IOHIDLib.h
+@@ -115,5 +115,26 @@
+ 
+ /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
++ * the modifier lock state functions of Mac OS X 10.6, which the
++ * Mac OS X 10.6 SDK declares.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++
++/* Give the state of the modifier lock SELECTOR (1 is caps lock and
++ * 2 is num lock) in STATE. */
++extern kern_return_t
++IOHIDGetModifierLockState( io_connect_t handle, int selector, bool *state )
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++/* Set the state of the modifier lock SELECTOR to STATE. */
++extern kern_return_t
++IOHIDSetModifierLockState( io_connect_t handle, int selector, bool state )
++    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++
++#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 */
++
+ #endif /* ! _IOKIT_IOHIDLIB_H */
+ 
+--- a/IOKit.framework/Headers/graphics/IOGraphicsLib.h
++++ b/IOKit.framework/Headers/graphics/IOGraphicsLib.h
+@@ -606,6 +606,15 @@
+ 
+ /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
++ * IODisplayForFramebuffer, which the Mac OS X 10.7 SDK declares.
++ */
++#include <AvailabilityMacros.h>
++
++/* Give the display service of the framebuffer FRAMEBUFFER. */
++io_service_t IODisplayForFramebuffer(io_service_t framebuffer, IOOptionBits options);
++
+ #ifdef __cplusplus
+ }
+ #endif

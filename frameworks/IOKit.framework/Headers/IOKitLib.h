@@ -1324,6 +1324,40 @@ IOCompatibiltyNumber(
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
+ * the registry entry ID, retain count and dispatch queue functions
+ * of Mac OS X 10.6, which the Mac OS X 10.6 SDK declares.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+
+/* Give the registry entry ID of the registry entry ENTRY in ENTRYID. */
+kern_return_t IORegistryEntryGetRegistryEntryID(io_registry_entry_t entry, uint64_t *entryID)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Make a matching dictionary for the registry entry with the ID ENTRYID. */
+CFMutableDictionaryRef IORegistryEntryIDMatching(uint64_t entryID)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Give the kernel retain count of the object OBJECT. */
+uint32_t IOObjectGetKernelRetainCount(io_object_t object)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Give the user retain count of the object OBJECT. */
+uint32_t IOObjectGetUserRetainCount(io_object_t object)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+#if !defined(__has_include) || __has_include(<dispatch/dispatch.h>)
+#include <dispatch/dispatch.h>
+#endif
+#if defined(DISPATCH_API_VERSION)
+/* Send the notifications of the port NOTIFY on the dispatch queue QUEUE. */
+void IONotificationPortSetDispatchQueue(IONotificationPortRef notify, dispatch_queue_t queue)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 */
+
 #ifdef __cplusplus
 }
 #endif

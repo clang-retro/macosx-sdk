@@ -1806,6 +1806,29 @@ no instance variables of their own, as on Mac OS X. The plug-in
 interface of the Core Audio hardware (`AudioHardwarePlugIn.h`) is not
 declared.
 
+## IOKit and AddressBook of 10.6 and 10.7
+
+These interfaces are in `MAC_OS_X_VERSION_MAX_ALLOWED` blocks of 1060
+and 1070:
+
+- IOKit: the registry entry IDs, the retain counts and the dispatch
+  queue of a notification port (`IOKitLib.h`); the named assertions and
+  the system load advisory of 10.6 and the assertion properties of 10.7
+  (`IOPMLib.h`); the battery warning level, the power adapter details
+  and the time remaining estimate (`IOPowerSources.h`); the load,
+  unload and information functions of `KextManager.h`; the modifier
+  lock state (`IOHIDLib.h`); `IOHIDDeviceGetService`,
+  `IOHIDManagerSaveToPropertyDomain` and `IODisplayForFramebuffer`.
+- AddressBook: the iPhone label of 10.6; the date components, instant
+  message and social profile properties of 10.7 with their keys and
+  services; the MobileMe label, the error domain and `ABPersonView`.
+
+The IOKit headers are Darwin open source. The patch
+`headers/patches/frameworks/IOKit-versions-10.6-10.7.patch` adds these
+functions. Not declared: `IOAccelCreateSurface`, `IOFBSetVirtualBounds`,
+`IOMakeMatching`, `IOPSCreatePowerSource` and the System Configuration
+functions that IOKit exports.
+
 ## The other frameworks of 10.7
 
 These frameworks are new in Mac OS X 10.7. Their headers are written

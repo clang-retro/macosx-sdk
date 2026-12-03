@@ -128,6 +128,56 @@ extern AB_STRING ABLocalizedPropertyOrLabel(AB_STRING propertyOrLabel);
 /* The same for C programs: the caller releases the string. */
 extern CFStringRef ABCopyLocalizedPropertyOrLabel(CFStringRef labelOrProperty);
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The label of an iPhone number (10.6). */
+extern AB_STRING const kABPhoneiPhoneLabel AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The properties of 10.7: the birthday and the other dates as
+   NSDateComponents, the instant message accounts and the social
+   profiles (multi-value dictionaries). */
+extern AB_STRING const kABBirthdayComponentsProperty AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABOtherDateComponentsProperty AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageProperty AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABSocialProfileProperty AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The keys of a kABInstantMessageProperty dictionary and the values of
+   kABInstantMessageServiceKey. */
+extern AB_STRING const kABInstantMessageUsernameKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceAIM AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceFacebook AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceGaduGadu AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceGoogleTalk AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceICQ AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceJabber AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceMSN AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceQQ AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceSkype AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABInstantMessageServiceYahoo AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The keys of a kABSocialProfileProperty dictionary and the values of
+   kABSocialProfileServiceKey. */
+extern AB_STRING const kABSocialProfileURLKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABSocialProfileUsernameKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABSocialProfileUserIdentifierKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABSocialProfileServiceKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABSocialProfileServiceTwitter AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABSocialProfileServiceFacebook AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABSocialProfileServiceLinkedIn AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABSocialProfileServiceFlickr AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const kABSocialProfileServiceMySpace AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The label of a MobileMe address (10.7). */
+extern AB_STRING const kABMobileMeLabel AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* The error domain of the Address Book, and the user info key of the
+   identifiers of the multi-values of an error (10.7). */
+extern AB_STRING const ABAddressBookErrorDomain AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern AB_STRING const ABMultiValueIdentifiersErrorKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

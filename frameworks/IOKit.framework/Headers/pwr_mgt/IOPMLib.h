@@ -277,6 +277,97 @@ IOReturn IOPMGetThermalWarningLevel(uint32_t *thermalLevel)
 #endif /* MAC_OS_X_VERSION_10_5 */
 
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
+ * the power assertion and system load advisory functions of
+ * Mac OS X 10.6 and 10.7, which the Mac OS X 10.6 and 10.7 SDKs declare.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+
+/* An assertion that prevents idle sleep (the name of Mac OS X 10.6). */
+#define kIOPMAssertionTypePreventUserIdleSystemSleep    CFSTR("PreventUserIdleSystemSleep")
+/* An assertion that prevents idle display sleep. */
+#define kIOPMAssertionTypePreventUserIdleDisplaySleep   CFSTR("PreventUserIdleDisplaySleep")
+/* An assertion that prevents idle display sleep (old name). */
+#define kIOPMAssertionTypeNoDisplaySleep                CFSTR("NoDisplaySleepAssertion")
+
+/* Make an assertion of type ASSERTIONTYPE with the name ASSERTIONNAME. */
+IOReturn IOPMAssertionCreateWithName(CFStringRef AssertionType, IOPMAssertionLevel AssertionLevel,
+                                     CFStringRef AssertionName, IOPMAssertionID *AssertionID)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The levels of the system load advisory. */
+enum {
+    kIOSystemLoadAdvisoryLevelBad   = 1,
+    kIOSystemLoadAdvisoryLevelOK    = 2,
+    kIOSystemLoadAdvisoryLevelGreat = 3
+};
+typedef int IOSystemLoadAdvisoryLevel;
+
+/* The notification that the system load advisory changed. */
+#define kIOSystemLoadAdvisoryNotifyName         "com.apple.system.powermanagement.SystemLoadAdvisory"
+/* The keys of the dictionary of IOCopySystemLoadAdvisoryDetailed. */
+#define kIOSystemLoadAdvisoryUserLevelKey       CFSTR("UserLevel")
+#define kIOSystemLoadAdvisoryBatteryLevelKey    CFSTR("BatteryLevel")
+#define kIOSystemLoadAdvisoryThermalLevelKey    CFSTR("ThermalLevel")
+#define kIOSystemLoadAdvisoryCombinedLevelKey   CFSTR("CombinedLevel")
+
+/* Give the combined system load advisory level. */
+IOSystemLoadAdvisoryLevel IOGetSystemLoadAdvisory(void)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Give the system load advisory levels in a dictionary. */
+CFDictionaryRef IOCopySystemLoadAdvisoryDetailed(void)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 */
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+
+/* The keys of the properties of an assertion. */
+#define kIOPMAssertionTimeoutKey                    CFSTR("TimeoutSeconds")
+#define kIOPMAssertionTimeoutActionKey              CFSTR("TimeoutAction")
+#define kIOPMAssertionTimeoutActionLog              CFSTR("TimeoutActionLog")
+#define kIOPMAssertionTimeoutActionTurnOff          CFSTR("TimeoutActionTurnOff")
+#define kIOPMAssertionTimeoutActionRelease          CFSTR("TimeoutActionRelease")
+#define kIOPMAssertionRetainCountKey                CFSTR("RetainCount")
+#define kIOPMAssertionNameKey                       CFSTR("AssertName")
+#define kIOPMAssertionDetailsKey                    CFSTR("Details")
+#define kIOPMAssertionHumanReadableReasonKey        CFSTR("HumanReadableReason")
+#define kIOPMAssertionLocalizationBundlePathKey     CFSTR("BundlePath")
+#define kIOPMAssertionFrameworkIDKey                CFSTR("FrameworkBundleID")
+#define kIOPMAssertionPlugInIDKey                   CFSTR("PlugInBundleID")
+#define kIOPMAssertionTypeKey                       CFSTR("AssertType")
+#define kIOPMAssertionLevelKey                      CFSTR("AssertLevel")
+
+/* Make an assertion with a description and an optional timeout. */
+IOReturn IOPMAssertionCreateWithDescription(CFStringRef AssertionType, CFStringRef Name,
+                                            CFStringRef Details, CFStringRef HumanReadableReason,
+                                            CFStringRef LocalizationBundlePath,
+                                            CFTimeInterval Timeout, CFStringRef TimeoutAction,
+                                            IOPMAssertionID *AssertionID)
+    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Make an assertion from the properties in ASSERTIONPROPERTIES. */
+IOReturn IOPMAssertionCreateWithProperties(CFDictionaryRef AssertionProperties,
+                                           IOPMAssertionID *AssertionID)
+    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Increment the retain count of the assertion THEASSERTION. */
+void IOPMAssertionRetain(IOPMAssertionID theAssertion)
+    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Give a copy of the properties of the assertion THEASSERTION. */
+CFDictionaryRef IOPMAssertionCopyProperties(IOPMAssertionID theAssertion)
+    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Set the property THEPROPERTY of the assertion THEASSERTION to VALUE. */
+IOReturn IOPMAssertionSetProperty(IOPMAssertionID theAssertion, CFStringRef theProperty,
+                                  CFTypeRef theValue)
+    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 */
+
 #ifdef __cplusplus
 }
 #endif
