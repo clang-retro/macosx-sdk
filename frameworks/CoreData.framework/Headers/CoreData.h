@@ -26,3 +26,13 @@
 #import <CoreData/NSMappingModel.h>
 #import <CoreData/NSMigrationManager.h>
 #import <CoreData/NSPropertyMapping.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#import <CoreData/NSExpressionDescription.h>
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#import <CoreData/NSPersistentStoreRequest.h>
+#import <CoreData/NSSaveChangesRequest.h>
+#import <CoreData/NSIncrementalStoreNode.h>
+#import <CoreData/NSIncrementalStore.h>
+#import <CoreData/NSMergePolicy.h>
+#endif

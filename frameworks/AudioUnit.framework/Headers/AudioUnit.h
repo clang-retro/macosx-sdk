@@ -5,6 +5,7 @@
 #ifndef __AudioUnit_h__
 #define __AudioUnit_h__
 
+#include <AudioUnit/AudioComponent.h>
 #include <AudioUnit/AUComponent.h>
 #include <AudioUnit/AudioOutputUnit.h>
 #include <AudioUnit/MusicDevice.h>

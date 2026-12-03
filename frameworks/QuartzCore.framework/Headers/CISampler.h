@@ -31,3 +31,8 @@ extern NSString *kCISamplerWrapBlack;
 extern NSString *kCISamplerWrapClamp;
 extern NSString *kCISamplerFilterNearest;
 extern NSString *kCISamplerFilterLinear;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The key of the color space of a sampler: a CGColorSpaceRef (10.5). */
+extern NSString *kCISamplerColorSpace AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif

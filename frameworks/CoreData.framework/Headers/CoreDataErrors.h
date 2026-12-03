@@ -65,3 +65,9 @@ enum {
 	NSEntityMigrationPolicyError = 134170,
 	NSSQLiteError = 134180
 };
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The key of the user info of an error: the save conflicts, an array of
+   NSMergeConflict (10.7). */
+COREDATA_EXTERN NSString * const NSPersistentStoreSaveConflictsErrorKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

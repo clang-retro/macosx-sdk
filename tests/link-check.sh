@@ -92,6 +92,9 @@ for release in "$@"; do
         -framework Foundation -lobjc
       build "$arch" "$release" appkit107 "$here/link/appkit107.m" -framework Cocoa -lobjc
       build "$arch" "$release" coreservices107 "$here/link/coreservices107.c" -framework CoreServices
+      build "$arch" "$release" frameworks106 "$here/link/frameworks106.m" -framework QuartzCore \
+        -framework QuickLook -framework CoreAudio -framework AudioUnit -framework CoreData \
+        -framework OSAKit -framework InputMethodKit -framework PreferencePanes -framework Cocoa -lobjc
       ;;
     esac
     case $release in

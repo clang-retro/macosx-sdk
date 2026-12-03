@@ -106,6 +106,16 @@ enum {
 	kAudioCodecResetSelect = 0x0008
 };
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Give the input packets of IOBUFFERLIST to INCODEC. OUTBYTESCONSUMED
+   gets the number of bytes that the codec took (10.7). */
+extern OSStatus AudioCodecAppendInputBufferList(AudioCodec inCodec, const AudioBufferList *ioBufferList, UInt32 *ioNumberPackets, const AudioStreamPacketDescription *inPacketDescription, UInt32 *outBytesConsumed) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Get output packets from INCODEC into IOBUFFERLIST. OUTSTATUS gets the
+   state of the codec (10.7). */
+extern OSStatus AudioCodecProduceOutputBufferList(AudioCodec inCodec, AudioBufferList *ioBufferList, UInt32 *ioNumberPackets, AudioStreamPacketDescription *outPacketDescription, UInt32 *outStatus) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

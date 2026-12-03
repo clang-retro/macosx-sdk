@@ -86,6 +86,49 @@ QL_EXPORT const CFStringRef kQLPreviewPropertyAttachmentDataKey;
 /* The URL scheme with which HTML content refers to the attachments. */
 QL_EXPORT const CFStringRef kQLPreviewContentIDScheme;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Attach an object to the request, with CALLBACKS to retain and release
+   it, and get the object back (10.6). */
+QL_EXPORT const void *QLThumbnailRequestGetDocumentObject(QLThumbnailRequestRef thumbnail) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QL_EXPORT void QLThumbnailRequestSetDocumentObject(QLThumbnailRequestRef thumbnail, const void *object,
+    const CFArrayCallBacks *callbacks) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QL_EXPORT const void *QLPreviewRequestGetDocumentObject(QLPreviewRequestRef preview) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QL_EXPORT void QLPreviewRequestSetDocumentObject(QLPreviewRequestRef preview, const void *object,
+    const CFArrayCallBacks *callbacks) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Give the thumbnail as a preview: data or a file of the type
+   contentTypeUTI, which Quick Look draws as a thumbnail (10.6). */
+QL_EXPORT void QLThumbnailRequestSetThumbnailWithDataRepresentation(QLThumbnailRequestRef thumbnail,
+    CFDataRef data, CFStringRef contentTypeUTI, CFDictionaryRef previewProperties,
+    CFDictionaryRef properties) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QL_EXPORT void QLThumbnailRequestSetThumbnailWithURLRepresentation(QLThumbnailRequestRef thumbnail,
+    CFURLRef url, CFStringRef contentTypeUTI, CFDictionaryRef previewProperties,
+    CFDictionaryRef properties) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The properties of a thumbnail: the file name extension to show on it,
+   a badge image, and the bundle path of the resources (10.6). */
+QL_EXPORT const CFStringRef kQLThumbnailPropertyExtensionKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QL_EXPORT const CFStringRef kQLThumbnailPropertyBadgeImageKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QL_EXPORT const CFStringRef kQLThumbnailPropertyBaseBundlePathKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The preview properties of 10.6: the bundle path of the resources, the
+   cursor, and the style of a PDF preview. */
+QL_EXPORT const CFStringRef kQLPreviewPropertyBaseBundlePathKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QL_EXPORT const CFStringRef kQLPreviewPropertyCursorKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+QL_EXPORT const CFStringRef kQLPreviewPropertyPDFStyleKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* The values of kQLPreviewPropertyPDFStyleKey. */
+enum {
+    kQLPreviewPDFStandardStyle = 0,
+    kQLPreviewPDFPagesWithThumbnailsOnRightStyle = 3,
+    kQLPreviewPDFPagesWithThumbnailsOnLeftStyle = 4
+};
+typedef unsigned int QLPreviewPDFStyle;
+
+/* The option of the cursor of the preview (10.6). */
+QL_EXPORT const CFStringRef kQLPreviewOptionCursorKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 QL_EXTERN_C_END
 
 #endif /* __QLGENERATOR__ */

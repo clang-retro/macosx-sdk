@@ -25,6 +25,12 @@ enum {
 /* An attribute key: an NSNumber from 0.0 to 1.0. */
 extern NSString *const IMKCandidatesOpacityAttributeName;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* An attribute key: an NSNumber with a BOOL. When YES, the candidate
+   window sends key events to the input method server first (10.6). */
+extern NSString *const IMKCandidatesSendServerKeyEventFirst AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 @interface IMKCandidates : NSResponder {
 @private
     id _private;

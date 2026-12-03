@@ -21,5 +21,14 @@
 #import <QuartzCore/CATiledLayer.h>
 #import <QuartzCore/CATransaction.h>
 #import <QuartzCore/CARenderer.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#import <QuartzCore/CAShapeLayer.h>
+#import <QuartzCore/CAGradientLayer.h>
+#import <QuartzCore/CAReplicatorLayer.h>
+#import <QuartzCore/CATransformLayer.h>
+#import <QuartzCore/CAEmitterCell.h>
+#import <QuartzCore/CAEmitterLayer.h>
+#import <QuartzCore/CAValueFunction.h>
+#endif
 
 #endif

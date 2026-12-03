@@ -109,3 +109,10 @@ CA_EXTERN NSString *const kCATransitionFromBottom AVAILABLE_MAC_OS_X_VERSION_10_
 @end
 
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The calculation modes of 10.7 for keyframe animations: Catmull-Rom
+   splines, and splines at a constant speed. */
+CA_EXTERN NSString *const kCAAnimationCubic AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+CA_EXTERN NSString *const kCAAnimationCubicPaced AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
