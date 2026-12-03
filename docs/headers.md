@@ -1852,6 +1852,23 @@ and 1070:
   and PDU status values, the indicator, call and SMS keys, and
   `IOBluetoothLaunchHandsFreeAgent` (in `IOBluetoothUtilities.h`).
 
+`Bluetooth.h` and `BluetoothAssignedNumbers.h` declare the full set of
+names and values of 10.5, 10.6 and 10.7:
+
+- The baseband, HCI, L2CAP, RFCOMM, SDP, AMP and LE security manager
+  types and constants, and the HCI event mask bits.
+- The HCI event and parameter structures. Each structure has the size,
+  the alignment and the member offsets of the measured SDK. A structure
+  name is declared as `typedef struct X X;` before the structure.
+- The class of device fields, the L2CAP PSMs, the SDP UUIDs and
+  attribute identifiers, the LMP and HCI versions and the company
+  identifiers.
+
+The integer types use the Carbon names (`UInt8`) before 10.7 and the
+C99 names (`uint8_t`) in 10.7. In 10.5, the HCI request and operation
+identifiers are opaque pointers. In 10.6 and later, they are 32-bit
+integers.
+
 The audio and hands-free classes hold an array `_retro_<class>_reserved`
 in place of their instance variables. On i386, do not make subclasses of
 them. Not declared: `IOBluetoothDeviceRequestAuthentication`.
