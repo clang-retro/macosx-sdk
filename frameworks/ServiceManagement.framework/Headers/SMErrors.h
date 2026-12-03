@@ -26,7 +26,9 @@ enum {
     kSMErrorAuthorizationFailure,
     kSMErrorToolNotValid,
     kSMErrorJobNotFound,
-    kSMErrorServiceUnavailable
+    kSMErrorServiceUnavailable,
+    kSMErrorJobPlistNotFound,
+    kSMErrorJobMustBeEnabled
 };
 
 #if defined(__cplusplus)

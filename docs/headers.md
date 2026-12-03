@@ -1834,6 +1834,13 @@ functions that IOKit exports.
 These interfaces are in `MAC_OS_X_VERSION_MAX_ALLOWED` blocks of 1060
 and 1070:
 
+- The audio classes of 10.6: `IOBluetoothRFCOMMAudioController` and its
+  delegate protocol, `IOBluetoothHeadsetDevice` and
+  `IOBluetoothHandsFreeGateway` with the `kBluetoothHandsFreeFeature`
+  masks. In 10.6, the delegate messages are an `NSObject` category. In
+  10.7, they are the `IOBluetoothRFCOMMAudioDelegate` protocol.
+- The `Handsfree` spelling of the SDP UUID names before 10.7, and the
+  `HandsFree` spelling in 10.7.
 - The notifications of the host controller power (10.6) and of the
   L2CAP channels (10.7).
 - `IOBluetoothIgnoreHIDDevice` and `IOBluetoothRemoveIgnoredHIDDevice`
@@ -1841,13 +1848,13 @@ and 1070:
   others).
 - The Hands-Free Profile of 10.7: `IOBluetoothHandsFree`,
   `IOBluetoothHandsFreeDevice` and `IOBluetoothHandsFreeAudioGateway`,
-  their feature masks, the indicator, call and SMS keys, and
-  `IOBluetoothLaunchHandsFreeAgent`.
+  their properties and delegate protocols, the feature masks, the SMS
+  and PDU status values, the indicator, call and SMS keys, and
+  `IOBluetoothLaunchHandsFreeAgent` (in `IOBluetoothUtilities.h`).
 
-The hands-free classes hold an array `_retro_<class>_reserved` in place
-of their instance variables. On i386, do not make subclasses of them.
-Not declared: the headset, SCO audio and RFCOMM audio classes, and
-`IOBluetoothDeviceRequestAuthentication`.
+The audio and hands-free classes hold an array `_retro_<class>_reserved`
+in place of their instance variables. On i386, do not make subclasses of
+them. Not declared: `IOBluetoothDeviceRequestAuthentication`.
 
 ## Core Location and Service Management
 
@@ -1862,8 +1869,27 @@ later get them.
   keys and rights, and the error domains. Mac OS X 10.7 adds
   `SMLoginItemSetEnabled`.
 
-The classes of Core Location hold an array `_retro_<class>_reserved` in
-place of their instance variables.
+Like the headers of Apple, `CLLocation`, `CLHeading` and `CLRegion`
+show no instance variables. In 10.7, `CLLocationManager` holds an array
+`_retro_CLLocationManager_reserved`. The properties are atomic in 10.6
+and nonatomic in 10.7.
+
+## Image Capture Core
+
+Image Capture Core came with Mac OS X 10.6. Only the sysroots of 10.6
+and later get it. It has the device browser, the cameras and their
+items, the scanners, their functional units and features, the error
+codes and the keys. Mac OS X 10.7 adds `ICScannerBandData`, the
+location descriptions and the sidecar files.
+
+The headers have the names of Apple's headers: `ICCommonConstants.h`
+has the error codes and the EXIF orientations, and
+`ICScannerFunctionalUnits.h` has the functional units and their
+features. The classes use declared properties. The items that came with
+10.7 are in `MAC_OS_X_VERSION_MAX_ALLOWED` blocks of 1070.
+
+The classes hold an array `_retro_<class>_reserved` in place of their
+instance variables. On i386, do not make subclasses of them.
 
 ## The other frameworks of 10.7
 

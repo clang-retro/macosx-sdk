@@ -14,6 +14,7 @@
 
 /* An audio gateway for a remote hands-free device. */
 @interface IOBluetoothHandsFreeAudioGateway : IOBluetoothHandsFree {
+@private
 	void *_retro_IOBluetoothHandsFreeAudioGateway_reserved[4];
 }
 /* Make an audio gateway for the remote hands-free device DEVICE. */
@@ -30,7 +31,8 @@
 @end
 
 /* The messages that the delegate of an audio gateway can get. */
-@interface NSObject (IOBluetoothHandsFreeAudioGatewayDelegate)
+@protocol IOBluetoothHandsFreeAudioGatewayDelegate
+@optional
 - (void)handsFree:(IOBluetoothHandsFreeAudioGateway *)device hangup:(NSNumber *)hangup;
 - (void)handsFree:(IOBluetoothHandsFreeAudioGateway *)device redial:(NSNumber *)redial;
 @end

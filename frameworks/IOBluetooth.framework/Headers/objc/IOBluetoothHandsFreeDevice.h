@@ -14,18 +14,35 @@
 
 /* A hands-free device that controls the calls of a remote phone. */
 @interface IOBluetoothHandsFreeDevice : IOBluetoothHandsFree {
+@private
 	void *_retro_IOBluetoothHandsFreeDevice_reserved[4];
 }
 /* Make a hands-free device for the remote phone DEVICE. */
 - (id)initWithDevice:(IOBluetoothDevice *)device delegate:(id)delegate;
+/* Send the AT command ATCOMMAND, and wait TIMEOUT seconds for the
+ * response. Then send SELECTOR to TARGET. */
+- (void)sendATCommand:(NSString *)atCommand timeout:(float)timeout selector:(SEL)selector target:(id)target;
 /* Dial the number ANUMBER, or the number at MEMORYLOCATION, or the last number. */
 - (void)dialNumber:(NSString *)aNumber;
 - (void)memoryDial:(int)memoryLocation;
 - (void)redial;
 /* End the current call. */
 - (void)endCall;
-/* Accept the incoming call. */
+/* Accept the incoming call, on the computer or on the phone. */
 - (void)acceptCall;
+- (void)acceptCallOnPhone;
+/* Hold the active calls, and accept the held or waiting call. */
+- (void)holdCall;
+/* Release the held calls, or the active calls, or the call INDEX. */
+- (void)releaseHeldCalls;
+- (void)releaseActiveCalls;
+- (void)releaseCall:(int)index;
+/* Hold all the calls, but not the call INDEX. */
+- (void)placeAllOthersOnHold:(int)index;
+/* Add a held call to the conversation. */
+- (void)addHeldCall;
+/* Connect the two calls and disconnect the computer from them. */
+- (void)callTransfer;
 /* Send the DTMF tone CHARACTER. */
 - (void)sendDTMF:(NSString *)character;
 /* Move the audio of the call to the computer or to the phone. */
@@ -41,7 +58,8 @@
 @end
 
 /* The messages that the delegate of a hands-free device can get. */
-@interface NSObject (IOBluetoothHandsFreeDeviceDelegate)
+@protocol IOBluetoothHandsFreeDeviceDelegate <IOBluetoothHandsFreeDelegate>
+@optional
 - (void)handsFree:(IOBluetoothHandsFreeDevice *)device isServiceAvailable:(NSNumber *)isServiceAvailable;
 - (void)handsFree:(IOBluetoothHandsFreeDevice *)device isCallActive:(NSNumber *)isCallActive;
 - (void)handsFree:(IOBluetoothHandsFreeDevice *)device callSetupMode:(NSNumber *)callSetupMode;
@@ -49,8 +67,6 @@
 - (void)handsFree:(IOBluetoothHandsFreeDevice *)device signalStrength:(NSNumber *)signalStrength;
 - (void)handsFree:(IOBluetoothHandsFreeDevice *)device isRoaming:(NSNumber *)isRoaming;
 - (void)handsFree:(IOBluetoothHandsFreeDevice *)device batteryCharge:(NSNumber *)batteryCharge;
-- (void)handsFree:(IOBluetoothHandsFreeDevice *)device incomingCallFrom:(NSString *)number;
-- (void)handsFree:(IOBluetoothHandsFreeDevice *)device ringAttempt:(NSNumber *)ringAttempt;
 - (void)handsFree:(IOBluetoothHandsFreeDevice *)device currentCall:(NSDictionary *)currentCall;
 - (void)handsFree:(IOBluetoothHandsFreeDevice *)device subscriberNumber:(NSString *)subscriberNumber;
 - (void)handsFree:(IOBluetoothHandsFreeDevice *)device incomingSMS:(NSDictionary *)sms;

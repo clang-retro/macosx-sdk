@@ -2,7 +2,9 @@
  * bluetooth.m: include the IOBluetooth and IOBluetoothUI umbrella
  * headers, call C functions of devices, SDP, channels and OBEX, and
  * send messages to the Objective-C classes, so that the program links
- * against the stubs of both frameworks (Mac OS X 10.2 and later).
+ * against the stubs of both frameworks (Mac OS X 10.2 and later). On
+ * Mac OS X 10.6 and later, also use the headset and hands-free audio
+ * gateway classes.
  */
 #import <Foundation/Foundation.h>
 #import <IOBluetooth/IOBluetooth.h>
@@ -69,6 +71,11 @@ int main(void)
 	(void)IOBluetoothCFStringFromDeviceAddress(&address);
 	(void)IOBluetoothAddSCOAudioDevice;
 	(void)IOBluetoothRemoveSCOAudioDevice;
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
+	(void)[IOBluetoothRFCOMMAudioController class];
+	(void)[IOBluetoothHeadsetDevice class];
+	(void)[IOBluetoothHandsFreeGateway class];
 #endif
 	[pool release];
 	return 0;
