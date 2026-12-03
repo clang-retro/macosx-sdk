@@ -29,6 +29,11 @@ extern IOReturn IOBluetoothNSStringToDeviceAddress(NSString *inNameString, Bluet
 extern Boolean IOBluetoothIsFileAppleDesignatedPIMData(NSString *inFileName);
 /* Return a file name that is not used in the folder inPath. */
 extern NSString *IOBluetoothGetUniqueFileNameAndPath(NSString *inName, NSString *inPath);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Start the hands-free agent for the device with the address
+ * DEVICEADDRESSSTRING. */
+extern Boolean IOBluetoothLaunchHandsFreeAgent(NSString *deviceAddressString) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
 #endif
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040

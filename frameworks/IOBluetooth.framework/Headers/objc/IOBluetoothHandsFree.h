@@ -27,10 +27,9 @@ enum {
 	IOBluetoothHandsFreeDeviceFeatureVoiceRecognition     = (1 << 3),
 	IOBluetoothHandsFreeDeviceFeatureRemoteVolumeControl  = (1 << 4),
 	IOBluetoothHandsFreeDeviceFeatureEnhancedCallStatus   = (1 << 5),
-	IOBluetoothHandsFreeDeviceFeatureEnhancedCallControl  = (1 << 6),
-	IOBluetoothHandsFreeDeviceFeatureCodecNegotiation     = (1 << 7)
+	IOBluetoothHandsFreeDeviceFeatureEnhancedCallControl  = (1 << 6)
 };
-typedef uint32_t IOBluetoothHandsFreeDeviceFeatures;
+typedef NSUInteger IOBluetoothHandsFreeDeviceFeatures;
 
 /* The features of a hands-free audio gateway. */
 enum {
@@ -43,10 +42,9 @@ enum {
 	IOBluetoothHandsFreeAudioGatewayFeatureRejectCallCapability     = (1 << 5),
 	IOBluetoothHandsFreeAudioGatewayFeatureEnhancedCallStatus       = (1 << 6),
 	IOBluetoothHandsFreeAudioGatewayFeatureEnhancedCallControl      = (1 << 7),
-	IOBluetoothHandsFreeAudioGatewayFeatureExtendedErrorResultCodes = (1 << 8),
-	IOBluetoothHandsFreeAudioGatewayFeatureCodecNegotiation         = (1 << 9)
+	IOBluetoothHandsFreeAudioGatewayFeatureExtendedErrorResultCodes = (1 << 8)
 };
-typedef uint32_t IOBluetoothHandsFreeAudioGatewayFeatures;
+typedef NSUInteger IOBluetoothHandsFreeAudioGatewayFeatures;
 
 /* The call hold modes of a hands-free audio gateway. */
 enum {
@@ -58,14 +56,32 @@ enum {
 	IOBluetoothHandsFreeCallHoldMode3    = (1 << 5),
 	IOBluetoothHandsFreeCallHoldMode4    = (1 << 6)
 };
-typedef uint32_t IOBluetoothHandsFreeCallHoldModes;
+typedef NSUInteger IOBluetoothHandsFreeCallHoldModes;
 
 /* The SMS modes of a hands-free audio gateway. */
 enum {
 	IOBluetoothSMSModePDU  = 0,
 	IOBluetoothSMSModeText = 1
 };
-typedef uint8_t IOBluetoothSMSMode;
+typedef NSUInteger IOBluetoothSMSMode;
+
+/* The SMS services of a hands-free audio gateway. */
+enum {
+	IOBluetoothHandsFreePhase2SMSSupport              = (1 << 0),
+	IOBluetoothHandsFreePhase2pSMSSupport             = (1 << 1),
+	IOBluetoothHandsFreeManufactureSpecificSMSSupport = (1 << 2)
+};
+typedef NSUInteger IOBluetoothHandsFreeSMSSupport;
+
+/* The status of an SMS message in PDU mode. */
+enum {
+	IOBluetoothHandsFreePDUStatusRecUnread = 0,
+	IOBluetoothHandsFreePDUStatusRecRead   = 1,
+	IOBluetoothHandsFreePDUStatusStoUnsent = 2,
+	IOBluetoothHandsFreePDUStatusStoSent   = 3,
+	IOBluetoothHandsFreePDUStatusAll       = 4
+};
+typedef NSUInteger IOBluetoothHandsFreePDUMessageStatus;
 
 /* The keys of the indicators. */
 extern NSString * const IOBluetoothHandsFreeIndicatorService;
@@ -99,40 +115,42 @@ extern NSString * const IOBluetoothPDUTimestamp;
 extern NSString * const IOBluetoothPDUEncoding;
 extern NSString * const IOBluetoothPDUUserData;
 
+@class IOBluetoothSCOAudioDevice;
+@protocol IOBluetoothHandsFreeDelegate;
+
 /* The base class of the hands-free device and the hands-free audio
  * gateway. Do not make an instance of this class. */
 @interface IOBluetoothHandsFree : NSObject {
+@private
 	void *_retro_IOBluetoothHandsFree_reserved[16];
 }
-/* Make an object for the remote device DEVICE. */
-- (id)initWithDevice:(IOBluetoothDevice *)device delegate:(id)inDelegate;
-/* The remote device. */
-- (IOBluetoothDevice *)device;
-/* The delegate, which gets the messages of IOBluetoothHandsFreeDelegate. */
-- (id)delegate;
-- (void)setDelegate:(id)delegate;
 /* The local supported features. */
-- (uint32_t)supportedFeatures;
-- (void)setSupportedFeatures:(uint32_t)features;
+@property(assign) uint32_t supportedFeatures;
+/* The input volume (0.0 to 1.0) and its mute state. */
+@property(assign) float inputVolume;
+@property(assign, getter=isInputMuted) BOOL inputMuted;
+/* The output volume (0.0 to 1.0) and its mute state. */
+@property(assign) float outputVolume;
+@property(assign, getter=isOutputMuted) BOOL outputMuted;
+/* The remote device. */
+@property(readonly, retain) IOBluetoothDevice *device;
 /* The features, SMS services and call hold modes of the remote device. */
-- (uint32_t)deviceSupportedFeatures;
-- (uint32_t)deviceSupportedSMSServices;
-- (uint32_t)deviceCallHoldModes;
+@property(readonly) uint32_t deviceSupportedFeatures;
+@property(readonly) uint32_t deviceSupportedSMSServices;
+@property(readonly) uint32_t deviceCallHoldModes;
 /* The SMS mode, and whether SMS is enabled. */
-- (IOBluetoothSMSMode)SMSMode;
-- (BOOL)isSMSEnabled;
-/* The input and output volumes (0.0 to 1.0) and their mute states. */
-- (float)inputVolume;
-- (void)setInputVolume:(float)volume;
-- (BOOL)isInputMuted;
-- (void)setInputMuted:(BOOL)muted;
-- (float)outputVolume;
-- (void)setOutputVolume:(float)volume;
-- (BOOL)isOutputMuted;
-- (void)setOutputMuted:(BOOL)muted;
+@property(readonly) IOBluetoothSMSMode SMSMode;
+@property(readonly, getter=isSMSEnabled) BOOL SMSEnabled;
+/* The SCO audio device of the connection. */
+@property(readonly, retain) IOBluetoothSCOAudioDevice *scoAudioDevice;
+/* The delegate. */
+@property(assign) id<IOBluetoothHandsFreeDelegate> delegate;
+
 /* Give, and set, the value of the indicator INDICATORNAME. */
 - (int)indicator:(NSString *)indicatorName;
 - (void)setIndicator:(NSString *)indicatorName value:(int)indicatorValue;
+/* Make an object for the remote device DEVICE. */
+- (id)initWithDevice:(IOBluetoothDevice *)device delegate:(id<IOBluetoothHandsFreeDelegate>)inDelegate;
 /* Open and close the service level connection. */
 - (void)connect;
 - (BOOL)isConnected;
@@ -144,29 +162,33 @@ extern NSString * const IOBluetoothPDUUserData;
 @end
 
 /* The messages that the delegate of a hands-free object can get. */
-@interface NSObject (IOBluetoothHandsFreeDelegate)
+@protocol IOBluetoothHandsFreeDelegate <NSObject>
+@optional
+/* The service level connection opened or closed, with the status STATUS. */
 - (void)handsFree:(IOBluetoothHandsFree *)device connected:(NSNumber *)status;
 - (void)handsFree:(IOBluetoothHandsFree *)device disconnected:(NSNumber *)status;
+/* The SCO audio connection opened or closed, with the status STATUS. */
 - (void)handsFree:(IOBluetoothHandsFree *)device scoConnectionOpened:(NSNumber *)status;
 - (void)handsFree:(IOBluetoothHandsFree *)device scoConnectionClosed:(NSNumber *)status;
 @end
 
-/* The hands-free records of a remote device. */
+/* The hands-free records and drivers of a remote device. */
 @interface IOBluetoothDevice (HandsFreeDeviceAdditions)
+/* The audio gateway record and driver of the device. */
 - (IOBluetoothSDPServiceRecord *)handsFreeAudioGatewayServiceRecord;
 - (BOOL)isHandsFreeAudioGateway;
+- (NSString *)handsFreeAudioGatewayDriverID;
+/* The hands-free device record and driver of the device. */
 - (IOBluetoothSDPServiceRecord *)handsFreeDeviceServiceRecord;
 - (BOOL)isHandsFreeDevice;
+- (NSString *)handsFreeDeviceDriverID;
 @end
 
 /* The hands-free features of a service record. */
-@interface IOBluetoothSDPServiceRecord (HandsFreeAdditions)
-- (uint32_t)handsFreeSupportedFeatures;
+@interface IOBluetoothSDPServiceRecord (HandsFreeSDPServiceRecordAdditions)
+/* Give the supported features of the record. */
+- (uint16_t)handsFreeSupportedFeatures;
 @end
-
-/* Start the hands-free agent for the device with the address
- * DEVICEADDRESSSTRING. */
-extern BOOL IOBluetoothLaunchHandsFreeAgent(NSString *deviceAddressString);
 
 #endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 */
 

@@ -7,6 +7,14 @@
 #import <Foundation/Foundation.h>
 #import <AvailabilityMacros.h>
 
+/* The 10.7 headers mark these properties nonatomic. The 10.6 headers
+ * use the default (atomic). */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#define _RETRO_CL_NONATOMIC , nonatomic
+#else
+#define _RETRO_CL_NONATOMIC
+#endif
+
 /* A latitude or longitude in degrees (WGS 84). */
 typedef double CLLocationDegrees;
 /* An accuracy in meters. */
@@ -57,10 +65,7 @@ CLLocationCoordinate2D CLLocationCoordinate2DMake(CLLocationDegrees latitude, CL
 #endif
 
 /* A location. */
-@interface CLLocation : NSObject <NSCopying, NSCoding> {
-@private
-	id _retro_CLLocation_reserved[1];
-}
+@interface CLLocation : NSObject <NSCopying, NSCoding>
 /* Make a location at LATITUDE and LONGITUDE. */
 - (id)initWithLatitude:(CLLocationDegrees)latitude longitude:(CLLocationDegrees)longitude;
 /* Make a location with all its values. */
@@ -76,17 +81,15 @@ CLLocationCoordinate2D CLLocationCoordinate2DMake(CLLocationDegrees latitude, CL
 #endif
 /* The coordinate, the altitude and their accuracies. A negative
  * accuracy tells that the value is not valid. */
-- (CLLocationCoordinate2D)coordinate;
-- (CLLocationDistance)altitude;
-- (CLLocationAccuracy)horizontalAccuracy;
-- (CLLocationAccuracy)verticalAccuracy;
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@property(readonly _RETRO_CL_NONATOMIC) CLLocationCoordinate2D coordinate;
+@property(readonly _RETRO_CL_NONATOMIC) CLLocationDistance altitude;
+@property(readonly _RETRO_CL_NONATOMIC) CLLocationAccuracy horizontalAccuracy;
+@property(readonly _RETRO_CL_NONATOMIC) CLLocationAccuracy verticalAccuracy;
 /* The course and the speed. A negative value is not valid. */
-- (CLLocationDirection)course AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
-- (CLLocationSpeed)speed AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
-#endif
+@property(readonly _RETRO_CL_NONATOMIC) CLLocationDirection course;
+@property(readonly _RETRO_CL_NONATOMIC) CLLocationSpeed speed;
 /* The time of the location. */
-- (NSDate *)timestamp;
+@property(readonly _RETRO_CL_NONATOMIC) NSDate *timestamp;
 /* A description of the location. */
 - (NSString *)description;
 /* Give the distance to the location LOCATION. */
@@ -94,3 +97,5 @@ CLLocationCoordinate2D CLLocationCoordinate2DMake(CLLocationDegrees latitude, CL
 /* The old name of distanceFromLocation:. */
 - (CLLocationDistance)getDistanceFrom:(const CLLocation *)location;
 @end
+
+#undef _RETRO_CL_NONATOMIC

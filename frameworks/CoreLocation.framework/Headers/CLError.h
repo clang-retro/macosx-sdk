@@ -5,6 +5,7 @@
  */
 #import <AvailabilityMacros.h>
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 /* The error codes of the domain kCLErrorDomain. */
 typedef enum {
 	kCLErrorLocationUnknown = 0,
@@ -13,5 +14,14 @@ typedef enum {
 	kCLErrorHeadingFailure,
 	kCLErrorRegionMonitoringDenied,
 	kCLErrorRegionMonitoringFailure,
-	kCLErrorRegionMonitoringSetupDelayed
+	kCLErrorRegionMonitoringSetupDelayed,
+	kCLErrorGeocodeFoundNoResult,
+	kCLErrorGeocodeCanceled
 } CLError;
+#else
+/* The error codes of the domain kCLErrorDomain (Mac OS X 10.6). */
+enum {
+	kCLErrorLocationUnknown = 0,
+	kCLErrorDenied
+};
+#endif

@@ -9,18 +9,15 @@
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 
 /* A circular region. */
-@interface CLRegion : NSObject <NSCopying, NSCoding> {
-@private
-	id _retro_CLRegion_reserved[1];
-}
+@interface CLRegion : NSObject <NSCopying, NSCoding>
 /* Make a region with the center CENTER, the radius RADIUS (meters) and
  * the identifier IDENTIFIER. */
 - (id)initCircularRegionWithCenter:(CLLocationCoordinate2D)center radius:(CLLocationDistance)radius
                         identifier:(NSString *)identifier;
 /* The center, the radius and the identifier. */
-- (CLLocationCoordinate2D)center;
-- (CLLocationDistance)radius;
-- (NSString *)identifier;
+@property(readonly, nonatomic) CLLocationCoordinate2D center;
+@property(readonly, nonatomic) CLLocationDistance radius;
+@property(readonly, nonatomic) NSString *identifier;
 /* Tell if the region contains COORDINATE. */
 - (BOOL)containsCoordinate:(CLLocationCoordinate2D)coordinate;
 @end

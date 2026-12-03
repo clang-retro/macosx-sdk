@@ -9,6 +9,8 @@
 #ifndef __IOBLUETOOTH_BLUETOOTHASSIGNEDNUMBERS_H__
 #define __IOBLUETOOTH_BLUETOOTHASSIGNEDNUMBERS_H__
 
+#include <AvailabilityMacros.h>
+
 /* The major service classes (bits 13 to 23 of the class of device). */
 enum {
 	kBluetoothServiceClassMajorLimitedDiscoverableMode = 0x001,
@@ -189,8 +191,14 @@ enum {
 	kBluetoothSDPUUID16ServiceClassImagingResponder = 0x111B,
 	kBluetoothSDPUUID16ServiceClassImagingAutomaticArchive = 0x111C,
 	kBluetoothSDPUUID16ServiceClassImagingReferencedObjects = 0x111D,
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 	kBluetoothSDPUUID16ServiceClassHandsFree = 0x111E,
 	kBluetoothSDPUUID16ServiceClassHandsFreeAudioGateway = 0x111F,
+#else
+	/* Mac OS X 10.6 and earlier spell these names with "Handsfree". */
+	kBluetoothSDPUUID16ServiceClassHandsfree = 0x111E,
+	kBluetoothSDPUUID16ServiceClassHandsfreeAudioGateway = 0x111F,
+#endif
 	kBluetoothSDPUUID16ServiceClassDirectPrintingReferenceObjectsService = 0x1120,
 	kBluetoothSDPUUID16ServiceClassReflectedUI = 0x1121,
 	kBluetoothSDPUUID16ServiceClassBasicPrinting = 0x1122,
@@ -205,6 +213,9 @@ enum {
 	kBluetoothSDPUUID16ServiceClassUDI_TA = 0x112B,
 	kBluetoothSDPUUID16ServiceClassAudioVideo = 0x112C,
 	kBluetoothSDPUUID16ServiceClassSIM_Access = 0x112D,
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+	kBluetoothSDPUUID16ServiceClassHeadset_HS = 0x1131,
+#endif
 	kBluetoothSDPUUID16ServiceClassPnPInformation = 0x1200,
 	kBluetoothSDPUUID16ServiceClassGenericNetworking = 0x1201,
 	kBluetoothSDPUUID16ServiceClassGenericFileTransfer = 0x1202,

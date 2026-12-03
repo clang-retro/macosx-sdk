@@ -16,20 +16,17 @@ typedef double CLHeadingComponentValue;
 extern const CLLocationDegrees kCLHeadingFilterNone AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 
 /* A heading. */
-@interface CLHeading : NSObject <NSCopying, NSCoding> {
-@private
-	id _retro_CLHeading_reserved[1];
-}
+@interface CLHeading : NSObject <NSCopying, NSCoding>
 /* The heading from magnetic north and from true north, and its accuracy. */
-- (CLLocationDirection)magneticHeading;
-- (CLLocationDirection)trueHeading;
-- (CLLocationDirection)headingAccuracy;
+@property(readonly, nonatomic) CLLocationDirection magneticHeading;
+@property(readonly, nonatomic) CLLocationDirection trueHeading;
+@property(readonly, nonatomic) CLLocationDirection headingAccuracy;
 /* The values of the magnetic field on the three axes. */
-- (CLHeadingComponentValue)x;
-- (CLHeadingComponentValue)y;
-- (CLHeadingComponentValue)z;
+@property(readonly, nonatomic) CLHeadingComponentValue x;
+@property(readonly, nonatomic) CLHeadingComponentValue y;
+@property(readonly, nonatomic) CLHeadingComponentValue z;
 /* The time of the heading. */
-- (NSDate *)timestamp;
+@property(readonly, nonatomic) NSDate *timestamp;
 /* A description of the heading. */
 - (NSString *)description;
 @end
