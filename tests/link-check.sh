@@ -95,6 +95,8 @@ for release in "$@"; do
       build "$arch" "$release" frameworks106 "$here/link/frameworks106.m" -framework QuartzCore \
         -framework QuickLook -framework CoreAudio -framework AudioUnit -framework CoreData \
         -framework OSAKit -framework InputMethodKit -framework PreferencePanes -framework Cocoa -lobjc
+      build "$arch" "$release" bluetooth107 "$here/link/bluetooth107.m" -framework IOBluetooth \
+        -framework Foundation -lobjc
       build "$arch" "$release" iokit107 "$here/link/iokit107.c" -framework IOKit \
         -framework CoreFoundation
       build "$arch" "$release" addressbook107 "$here/link/addressbook107.m" -framework AddressBook \

@@ -403,6 +403,13 @@ extern IOReturn IOBluetoothLocalDeviceGetPowerState(BluetoothHCIPowerState *powe
 /* The version of the framework and of the local host controller. */
 extern IOReturn IOBluetoothGetVersion(NumVersion *outLibVersion, BluetoothHCIVersionInfo *outHardwareVersion);
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Tell the system not to connect the HID device DEVICE automatically. */
+extern void IOBluetoothIgnoreHIDDevice(IOBluetoothDeviceRef device) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+/* Remove DEVICE from the list of ignored HID devices. */
+extern void IOBluetoothRemoveIgnoredHIDDevice(IOBluetoothDeviceRef device) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

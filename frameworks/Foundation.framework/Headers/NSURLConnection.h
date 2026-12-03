@@ -5,7 +5,7 @@
  */
 #import <Foundation/NSObject.h>
 
-@class NSCachedURLResponse, NSData, NSError, NSURLAuthenticationChallenge, NSURLRequest, NSURLResponse, NSRunLoop, NSString;
+@class NSCachedURLResponse, NSData, NSError, NSURLAuthenticationChallenge, NSURLRequest, NSURLResponse, NSRunLoop, NSString, NSURLProtectionSpace, NSInputStream;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 @class NSURLConnectionInternal;
 #endif

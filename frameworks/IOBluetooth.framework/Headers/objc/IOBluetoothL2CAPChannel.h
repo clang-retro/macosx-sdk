@@ -6,7 +6,7 @@
 #import <Foundation/NSObject.h>
 #import <IOBluetooth/objc/IOBluetoothObject.h>
 
-@class NSDictionary, IOBluetoothDevice, IOBluetoothUserNotification;
+@class NSDictionary, NSString, IOBluetoothDevice, IOBluetoothUserNotification;
 
 /* An L2CAP channel. The delegate gets the messages of
    IOBluetoothL2CAPChannelDelegate. */
@@ -54,3 +54,10 @@
                            status:(IOReturn)error;
 - (void)l2capChannelQueueSpaceAvailable:(IOBluetoothL2CAPChannel *)l2capChannel;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The notifications that an L2CAP channel was published (opened) or
+ * terminated (closed). The object is the channel. */
+extern NSString * const IOBluetoothL2CAPChannelPublishedNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern NSString * const IOBluetoothL2CAPChannelTerminatedNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif

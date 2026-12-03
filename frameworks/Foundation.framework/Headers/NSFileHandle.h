@@ -6,7 +6,7 @@
 #import <Foundation/NSObject.h>
 #import <Foundation/NSRange.h>
 
-@class NSString, NSData, NSArray;
+@class NSString, NSData, NSArray, NSURL, NSError;
 
 /* An object that reads and writes a file descriptor. */
 @interface NSFileHandle : NSObject

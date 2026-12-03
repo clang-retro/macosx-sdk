@@ -44,6 +44,18 @@ extern long IOBluetoothPackDataList(void *ioBuffer, const char *inFormat, va_lis
 extern long IOBluetoothUnpackData(long inBufferSize, const void *inBuffer, const char *inFormat, ...);
 extern long IOBluetoothUnpackDataList(long inBufferSize, const void *inBuffer, const char *inFormat, va_list inArgs);
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* The old names of the pack and unpack functions. Use the names with
+ * the IOBluetooth prefix. */
+extern long PackData(void *ioBuffer, const char *inFormat, ...) DEPRECATED_IN_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern long PackDataList(void *ioBuffer, const char *inFormat, va_list inArgs)
+    DEPRECATED_IN_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern long UnpackData(long inBufferSize, const void *inBuffer, const char *inFormat, ...)
+    DEPRECATED_IN_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern long UnpackDataList(long inBufferSize, const void *inBuffer, const char *inFormat, va_list inArgs)
+    DEPRECATED_IN_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030
 /* The number of IORegistry entries of a class, and of HID devices. */
 extern int IOBluetoothFindNumberOfRegistryEntriesOfClassName(const char *deviceType);

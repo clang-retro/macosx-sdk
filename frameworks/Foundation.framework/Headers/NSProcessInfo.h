@@ -4,6 +4,7 @@
  * Foundation documentation.
  */
 #import <Foundation/NSObject.h>
+#import <Foundation/NSDate.h>
 
 @class NSArray, NSString, NSDictionary;
 
