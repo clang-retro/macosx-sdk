@@ -118,13 +118,13 @@ struct OBEXTransportEvent {
 - (BOOL)hasOpenOBEXConnection;
 - (void)setEventCallback:(OBEXSessionEventCallback)inEventCallback;
 - (void)setEventRefCon:(void *)inRefCon;
-- (void)setEventSelector:(SEL)inEventSelector target:(id)inEventSelectorTarget refCon:(void *)inUserRefCon;
+- (void)setEventSelector:(SEL)inEventSelector target:(id)inEventSelectorTarget refCon:(id)inUserRefCon;
 
 /* The interface to the transport, for subclasses. */
 - (void)serverHandleIncomingData:(OBEXTransportEvent *)event;
 - (void)clientHandleIncomingData:(OBEXTransportEvent *)event;
 - (OBEXError)sendDataToTransport:(void *)inDataToSend dataLength:(size_t)inDataLength;
 - (OBEXError)openTransportConnection:(SEL)inSelector selectorTarget:(id)inTarget refCon:(void *)inUserRefCon;
-- (BOOL)hasOpenTransportConnection;
+- (Boolean)hasOpenTransportConnection;
 - (OBEXError)closeTransportConnection;
 @end

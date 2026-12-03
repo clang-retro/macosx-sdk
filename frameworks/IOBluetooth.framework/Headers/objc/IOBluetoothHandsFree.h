@@ -12,11 +12,9 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 
-#import <Foundation/NSObject.h>
 #import <IOBluetooth/objc/IOBluetoothDevice.h>
 #import <IOBluetooth/objc/IOBluetoothSDPServiceRecord.h>
 
-@class NSString, NSNumber, NSDictionary, NSArray;
 
 /* The features of a hands-free device. */
 enum {

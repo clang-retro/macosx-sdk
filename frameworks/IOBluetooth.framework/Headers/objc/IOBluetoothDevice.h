@@ -5,12 +5,11 @@
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  * Written from the published IOBluetooth documentation.
  */
-#import <Foundation/NSObject.h>
+#import <Foundation/Foundation.h>
 #import <IOBluetooth/objc/IOBluetoothObject.h>
 
-@class NSArray, NSDate, NSDictionary, NSString;
-@class IOBluetoothL2CAPChannel, IOBluetoothRFCOMMChannel, IOBluetoothSDPServiceRecord, IOBluetoothSDPUUID;
-@class IOBluetoothUserNotification;
+@class IOBluetoothDevice, IOBluetoothL2CAPChannel, IOBluetoothRFCOMMChannel, IOBluetoothSDPServiceRecord, IOBluetoothSDPUUID;
+@class IOBluetoothUserNotification, IOBluetoothRFCOMMConnection;
 
 /* A remote device. */
 /* The names of the notifications of a device. */
@@ -19,9 +18,31 @@
 #define kIOBluetoothDeviceNameChangedNotification @"IOBluetoothDeviceNameChanged"
 #define kIOBluetoothDeviceServicesChangedNotification @"IOBluetoothDeviceServicesChanged"
 
+/* The messages that a target of the asynchronous methods gets. */
+@protocol IOBluetoothDeviceAsyncCallbacks
+- (void)remoteNameRequestComplete:(IOBluetoothDevice *)device status:(IOReturn)status;
+- (void)connectionComplete:(IOBluetoothDevice *)device status:(IOReturn)status;
+- (void)sdpQueryComplete:(IOBluetoothDevice *)device status:(IOReturn)status;
+@end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@interface IOBluetoothDevice : IOBluetoothObject <NSCoding> {
+#else
 @interface IOBluetoothDevice : IOBluetoothObject {
+#endif
 	void *_retro_IOBluetoothDevice_reserved[15];
 }
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
+- (id)initWithCoder:(NSCoder *)coder;
+- (void)encodeWithCoder:(NSCoder *)coder;
+- (NSString *)description;
+- (BOOL)isEqual:(id)cmpObject;
+#endif
+- (id)awakeAfterUsingCoder:(NSCoder *)coder;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
++ (IOBluetoothDevice *)deviceWithAddress:(const BluetoothDeviceAddress *)address;
++ (IOBluetoothDevice *)deviceWithAddressString:(NSString *)address;
+#endif
 + (IOBluetoothUserNotification *)registerForConnectNotifications:(id)observer selector:(SEL)inSelector;
 - (IOBluetoothUserNotification *)registerForDisconnectNotification:(id)observer selector:(SEL)inSelector;
 + (IOBluetoothDevice *)withAddress:(const BluetoothDeviceAddress *)address;
@@ -97,16 +118,39 @@
 - (BOOL)isFavorite;
 - (IOReturn)addToFavorites;
 - (IOReturn)removeFromFavorites;
-+ (NSArray *)recentDevices:(UInt32)numDevices;
-- (NSDate *)getRecentAccessDate;
++ (NSArray *)recentDevices:(unsigned long)numDevices;
+- (NSDate *)recentAccessDate;
 + (NSArray *)pairedDevices;
 - (BOOL)isPaired;
 #endif
-@end
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (IOReturn)setSupervisionTimeout:(UInt16)timeout;
 
-/* The messages that a target of the asynchronous methods gets. */
-@interface NSObject (IOBluetoothDeviceAsyncCallbacks)
-- (void)remoteNameRequestComplete:(IOBluetoothDevice *)device status:(IOReturn)status;
-- (void)connectionComplete:(IOBluetoothDevice *)device status:(IOReturn)status;
-- (void)sdpQueryComplete:(IOBluetoothDevice *)device status:(IOReturn)status;
+/* The name of the device, and the name or else the address. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@property (readonly, copy) NSString *name;
+#else
+@property (readonly) NSString *name;
+#endif
+@property (readonly) NSString *nameOrAddress;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The properties of 10.7. */
+@property (readonly, retain) NSDate *lastNameUpdate;
+@property (readonly) NSString *addressString;
+@property (readonly) BluetoothClassOfDevice classOfDevice;
+@property (readonly) BluetoothServiceClassMajor serviceClassMajor;
+@property (readonly) BluetoothDeviceClassMajor deviceClassMajor;
+@property (readonly) BluetoothDeviceClassMinor deviceClassMinor;
+@property (assign, readonly) BluetoothConnectionHandle connectionHandle;
+@property (readonly, retain) NSArray *services;
+
+/* The signal strength of the connection, and the raw value of the
+   controller. */
+- (BluetoothHCIRSSIValue)RSSI;
+- (BluetoothHCIRSSIValue)rawRSSI;
+
+/* Make an SDP query for the services with the UUIDs in UUIDARRAY. */
+- (IOReturn)performSDPQuery:(id)target uuids:(NSArray *)uuidArray;
+#endif
 @end

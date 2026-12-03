@@ -3,7 +3,7 @@
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  * Written from the published IOBluetooth documentation.
  */
-#import <Foundation/NSData.h>
+#import <Foundation/Foundation.h>
 #import <IOBluetooth/Bluetooth.h>
 #import <IOBluetooth/IOBluetoothUserLib.h>
 
@@ -21,4 +21,21 @@
 - (IOBluetoothSDPUUIDRef)getSDPUUIDRef;
 - (IOBluetoothSDPUUID *)getUUIDWithLength:(unsigned)newLength;
 - (BOOL)isEqualToUUID:(IOBluetoothSDPUUID *)otherUUID;
+- (Class)classForCoder;
+- (Class)classForArchiver;
+- (Class)classForPortCoder;
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
+/* The NSData primitives. */
+- (id)initWithBytes:(const void *)bytes length:(unsigned int)length;
+- (id)initWithData:(NSData *)data;
+- (const void *)bytes;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+- (NSUInteger)length;
+#else
+- (unsigned int)length;
+#endif
+- (BOOL)isEqualToData:(NSData *)other;
+- (id)initWithCoder:(NSCoder *)coder;
+- (void)encodeWithCoder:(NSCoder *)coder;
+#endif
 @end

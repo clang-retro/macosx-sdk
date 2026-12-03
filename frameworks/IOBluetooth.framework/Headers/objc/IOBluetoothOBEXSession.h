@@ -6,11 +6,16 @@
  */
 #import <IOBluetooth/objc/OBEXSession.h>
 #import <IOBluetooth/OBEXBluetooth.h>
+#import <IOBluetooth/objc/IOBluetoothRFCOMMChannel.h>
 
 @class IOBluetoothDevice, IOBluetoothRFCOMMChannel, IOBluetoothSDPServiceRecord;
 
 /* An OBEX session with a Bluetooth transport. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+@interface IOBluetoothOBEXSession : OBEXSession <IOBluetoothRFCOMMChannelDelegate> {
+#else
 @interface IOBluetoothOBEXSession : OBEXSession {
+#endif
 	void *_retro_IOBluetoothOBEXSession_reserved[13];
 }
 + (IOBluetoothOBEXSession *)withSDPServiceRecord:(IOBluetoothSDPServiceRecord *)inSDPServiceRecord;
@@ -32,7 +37,13 @@
 - (void)restartTransmission;
 - (BOOL)isSessionTargetAMac;
 - (void)setOpenTransportConnectionAsyncSelector:(SEL)inSelector target:(id)inSelectorTarget
-                                         refCon:(void *)inUserRefCon;
+                                         refCon:(id)inUserRefCon;
 - (void)setOBEXSessionOpenConnectionCallback:(IOBluetoothOBEXSessionOpenConnectionCallback)inCallback
                                       refCon:(void *)inUserRefCon;
+
+/* The transport methods of OBEXSession, for the RFCOMM channel. */
+- (OBEXError)sendDataToTransport:(void *)inDataToSend dataLength:(size_t)inDataLength;
+- (OBEXError)openTransportConnection:(SEL)inSelector selectorTarget:(id)inTarget refCon:(void *)inUserRefCon;
+- (BOOL)hasOpenTransportConnection;
+- (OBEXError)closeTransportConnection;
 @end

@@ -1874,6 +1874,23 @@ C99 names (`uint8_t`) in 10.7. In 10.5, the HCI request and operation
 identifiers are opaque pointers. In 10.6 and later, they are 32-bit
 integers.
 
+The Objective-C interface follows the releases:
+
+- The delegate messages of devices, L2CAP channels and RFCOMM channels
+  are protocols (`IOBluetoothDeviceAsyncCallbacks` and the others) in
+  all releases. The delegate messages of device inquiries and pairing
+  are protocols from 10.7. Before 10.7, the inquiry messages are an
+  `NSObject` category.
+- `IOBluetoothHostController` and its delegate category are in 10.6
+  and later. `IOBluetoothDevicePair` and the OBEX header category of
+  `NSMutableDictionary` are in 10.7 and later.
+- 10.6 adds the `name` and `nameOrAddress` properties of a device and
+  the `device` and `attributes` properties of a service record. 10.7
+  adds the other properties, and the `delegate` properties replace the
+  `delegate` and `setDelegate:` methods.
+- Before 10.7, the coding methods are declared one by one. In 10.7,
+  the classes conform to `NSCoding`.
+
 The audio and hands-free classes hold an array `_retro_<class>_reserved`
 in place of their instance variables. On i386, do not make subclasses of
 them.

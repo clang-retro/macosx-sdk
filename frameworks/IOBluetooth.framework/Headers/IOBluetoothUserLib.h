@@ -154,6 +154,14 @@ struct IOBluetoothDeviceSearchAttributes {
 	IOBluetoothDeviceSearchDeviceAttributes *attributeList;
 };
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The kinds of devices that a device inquiry looks for. */
+typedef UInt32 IOBluetoothDeviceSearchTypes;
+enum {
+	kIOBluetoothDeviceSearchClassic = 1
+};
+#endif
+
 /* The callbacks. */
 typedef void (*IOBluetoothUserNotificationCallback)(void *userRefCon, IOBluetoothUserNotificationRef inRef,
                                                     IOBluetoothObjectRef objectRef);
@@ -398,7 +406,11 @@ extern BluetoothSDPDataElementTypeDescriptor IOBluetoothSDPDataElementGetTypeDes
 	IOBluetoothSDPDataElementRef dataElement);
 extern BluetoothSDPDataElementSizeDescriptor IOBluetoothSDPDataElementGetSizeDescriptor(
 	IOBluetoothSDPDataElementRef dataElement);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern uint32_t IOBluetoothSDPDataElementGetSize(IOBluetoothSDPDataElementRef dataElement);
+#else
 extern UInt32 IOBluetoothSDPDataElementGetSize(IOBluetoothSDPDataElementRef dataElement);
+#endif
 extern CFNumberRef IOBluetoothSDPDataElementGetNumberValue(IOBluetoothSDPDataElementRef dataElement);
 extern CFDataRef IOBluetoothSDPDataElementGetDataValue(IOBluetoothSDPDataElementRef dataElement);
 extern CFStringRef IOBluetoothSDPDataElementGetStringValue(IOBluetoothSDPDataElementRef dataElement);

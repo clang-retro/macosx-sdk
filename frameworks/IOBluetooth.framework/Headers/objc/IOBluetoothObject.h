@@ -16,7 +16,7 @@
 /* The name of the exception when a target does not respond to its callback selector. */
 #define kBluetoothTargetDoesNotRespondToCallbackExceptionName @"BluetoothTargetDoesNotRespondToCallbackException"
 
-@interface IOBluetoothObject : NSObject <NSCopying> {
+@interface IOBluetoothObject : NSObject {
 	void *_retro_IOBluetoothObject_reserved[3];
 }
 @end

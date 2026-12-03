@@ -10,9 +10,17 @@
 @class IOBluetoothSDPDataElement;
 
 /* An SDP service attribute. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 @interface IOBluetoothSDPServiceAttribute : NSObject <NSCoding> {
+#else
+@interface IOBluetoothSDPServiceAttribute : NSObject {
+#endif
 	void *_retro_IOBluetoothSDPServiceAttribute_reserved[4];
 }
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
+- (id)initWithCoder:(NSCoder *)coder;
+- (void)encodeWithCoder:(NSCoder *)coder;
+#endif
 + (IOBluetoothSDPServiceAttribute *)withID:(BluetoothSDPServiceAttributeID)newAttributeID
                      attributeElementValue:(NSObject *)attributeElementValue;
 + (IOBluetoothSDPServiceAttribute *)withID:(BluetoothSDPServiceAttributeID)newAttributeID

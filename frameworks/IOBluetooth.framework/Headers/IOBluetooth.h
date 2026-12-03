@@ -31,16 +31,15 @@
 #import <IOBluetooth/objc/IOBluetoothDeviceInquiry.h>
 #import <IOBluetooth/objc/OBEXFileTransferServices.h>
 #endif
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
-#import <IOBluetooth/objc/IOBluetoothDevicePair.h>
-#import <IOBluetooth/objc/IOBluetoothHostController.h>
-#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#import <IOBluetooth/objc/IOBluetoothHostController.h>
 #import <IOBluetooth/objc/IOBluetoothRFCOMMAudioController.h>
 #import <IOBluetooth/objc/IOBluetoothHeadsetDevice.h>
 #import <IOBluetooth/objc/IOBluetoothHandsFreeGateway.h>
 #endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#import <IOBluetooth/objc/IOBluetoothDevicePair.h>
+#import <IOBluetooth/objc/NSDictionaryOBEXExtensions.h>
 #import <IOBluetooth/objc/IOBluetoothHandsFree.h>
 #import <IOBluetooth/objc/IOBluetoothHandsFreeDevice.h>
 #import <IOBluetooth/objc/IOBluetoothHandsFreeAudioGateway.h>
