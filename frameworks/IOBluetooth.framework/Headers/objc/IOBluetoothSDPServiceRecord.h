@@ -22,8 +22,11 @@
 - (id)initWithCoder:(NSCoder *)coder;
 - (void)encodeWithCoder:(NSCoder *)coder;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1050 || MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The 10.5 SDK does not declare these methods. */
 + (IOBluetoothSDPServiceRecord *)withServiceDictionary:(NSDictionary *)serviceDict device:(IOBluetoothDevice *)device;
 - (id)initWithServiceDictionary:(NSDictionary *)serviceDict device:(IOBluetoothDevice *)device;
+#endif
 + (IOBluetoothSDPServiceRecord *)withSDPServiceRecordRef:(IOBluetoothSDPServiceRecordRef)sdpServiceRecordRef;
 - (IOBluetoothSDPServiceRecordRef)getSDPServiceRecordRef;
 - (IOBluetoothDevice *)getDevice;
