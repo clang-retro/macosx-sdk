@@ -1891,6 +1891,25 @@ features. The classes use declared properties. The items that came with
 The classes hold an array `_retro_<class>_reserved` in place of their
 instance variables. On i386, do not make subclasses of them.
 
+## Core WLAN
+
+Core WLAN came with Mac OS X 10.6. Only the sysroots of 10.6 and later
+get it.
+
+- Core WLAN 1.0 (10.6): `CWGlobals.h` has the types, the error codes
+  and the keys. `CWInterface`, `CWConfiguration`, `CWNetwork`,
+  `CWWirelessProfile` and `CW8021XProfile` have declared properties.
+- Core WLAN 2.0 (10.7): `CoreWLANTypes.h`, `CoreWLANConstants.h`,
+  `CoreWLANUtil.h`, `CWChannel`, `CWNetworkProfile`,
+  `CWMutableConfiguration` and `CWMutableNetworkProfile`. The
+  interfaces of 1.0 are in `Deprecated` categories. In 10.7, the
+  operating mode and security mode values of 1.0 change, as in the
+  SDK of 10.7.
+
+`CWMergeNetworks` is declared, but the 10.7 library does not export it.
+The 10.7 classes hold an array `_retro_<class>_reserved` in place of
+their instance variables. The 10.6 classes show no instance variables.
+
 ## The other frameworks of 10.7
 
 These frameworks are new in Mac OS X 10.7. Their headers are written
