@@ -14,7 +14,7 @@
 #include <IOBluetooth/Bluetooth.h>
 
 #ifdef __OBJC__
-@class NSString;
+#import <Foundation/Foundation.h>
 #endif
 
 #ifdef __cplusplus

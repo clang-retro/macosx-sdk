@@ -12,6 +12,9 @@
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 
+/* The audio play-through controller of a hands-free device. It is private. */
+@class CAPlayThroughController;
+
 /* A hands-free device that controls the calls of a remote phone. */
 @interface IOBluetoothHandsFreeDevice : IOBluetoothHandsFree {
 @private

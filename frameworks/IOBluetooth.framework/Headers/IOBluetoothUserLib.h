@@ -154,6 +154,14 @@ struct IOBluetoothDeviceSearchAttributes {
 	IOBluetoothDeviceSearchDeviceAttributes *attributeList;
 };
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The kinds of devices that a device inquiry looks for. */
+typedef UInt32 IOBluetoothDeviceSearchTypes;
+enum {
+	kIOBluetoothDeviceSearchClassic = 1
+};
+#endif
+
 /* The callbacks. */
 typedef void (*IOBluetoothUserNotificationCallback)(void *userRefCon, IOBluetoothUserNotificationRef inRef,
                                                     IOBluetoothObjectRef objectRef);
@@ -398,7 +406,11 @@ extern BluetoothSDPDataElementTypeDescriptor IOBluetoothSDPDataElementGetTypeDes
 	IOBluetoothSDPDataElementRef dataElement);
 extern BluetoothSDPDataElementSizeDescriptor IOBluetoothSDPDataElementGetSizeDescriptor(
 	IOBluetoothSDPDataElementRef dataElement);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern uint32_t IOBluetoothSDPDataElementGetSize(IOBluetoothSDPDataElementRef dataElement);
+#else
 extern UInt32 IOBluetoothSDPDataElementGetSize(IOBluetoothSDPDataElementRef dataElement);
+#endif
 extern CFNumberRef IOBluetoothSDPDataElementGetNumberValue(IOBluetoothSDPDataElementRef dataElement);
 extern CFDataRef IOBluetoothSDPDataElementGetDataValue(IOBluetoothSDPDataElementRef dataElement);
 extern CFStringRef IOBluetoothSDPDataElementGetStringValue(IOBluetoothSDPDataElementRef dataElement);
@@ -454,9 +466,8 @@ extern IOReturn IOBluetoothDeviceInquiryStop(IOBluetoothDeviceInquiryRef inquiry
 /* The local host controller. */
 /* The callbacks of the asynchronous reads of the local host controller.
    Each one gets the refCon of the read, the HCI status and the value. */
-typedef void (*IOBluetoothReadNameCallback)(void *userRefCon, BluetoothHCIStatus status, const BluetoothDeviceName name);
-typedef void (*IOBluetoothReadAddressCallback)(void *userRefCon, BluetoothHCIStatus status,
-                                               const BluetoothDeviceAddress *address);
+typedef void (*IOBluetoothReadNameCallback)(void *userRefCon, OSStatus status, BluetoothDeviceName *name);
+typedef void (*IOBluetoothReadAddressCallback)(void *userRefCon, OSStatus status, BluetoothDeviceAddress *address);
 typedef void (*IOBluetoothReadLocalVersionInformationCallback)(void *userRefCon, BluetoothHCIStatus status,
                                                                BluetoothHCIVersionInfo *versionInfo);
 typedef void (*IOBluetoothReadLocalSupportedFeaturesCallback)(void *userRefCon, BluetoothHCIStatus status,

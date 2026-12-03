@@ -4,10 +4,10 @@
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  * Written from the published IOBluetooth documentation.
  */
-#import <Foundation/NSObject.h>
+#import <Foundation/Foundation.h>
 #import <IOBluetooth/OBEX.h>
 
-@class NSArray, NSData, NSDictionary, NSString, IOBluetoothOBEXSession;
+@class IOBluetoothOBEXSession, OBEXFileTransferServices;
 
 /* The keys of the progress dictionaries. */
 extern CFStringRef kFTSProgressBytesTransferredKey;
@@ -149,10 +149,15 @@ extern OBEXError OBEXFileTransferServicesAbort(OBEXFileTransferServicesRef inRef
 @interface OBEXFileTransferServices : NSObject {
 	void *_retro_OBEXFileTransferServices_reserved[20];
 }
-+ (id)withOBEXSession:(IOBluetoothOBEXSession *)inOBEXSession;
++ (OBEXFileTransferServices *)withOBEXSession:(IOBluetoothOBEXSession *)inOBEXSession;
 - (id)initWithOBEXSession:(IOBluetoothOBEXSession *)inOBEXSession;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The object that gets the messages of OBEXFileTransferServicesDelegate. */
+@property (assign) id delegate;
+#else
 - (id)delegate;
 - (void)setDelegate:(id)inDelegate;
+#endif
 - (NSString *)currentPath;
 - (BOOL)isBusy;
 - (BOOL)isConnected;

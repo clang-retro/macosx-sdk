@@ -117,6 +117,11 @@ typedef unsigned long IOBluetoothObjectID;
 
 #define kIOBluetoothObjectIDNULL ((IOBluetoothObjectID)0)
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Declare an exported variable or function of IOBluetooth. */
+#define IOBLUETOOTH_EXPORT extern
+#endif
+
 /* Make an IOBluetooth error code from the number RETURN. */
 #define iokit_bluetooth_err(return) (sys_iokit|sub_iokit_bluetooth|return)
 
