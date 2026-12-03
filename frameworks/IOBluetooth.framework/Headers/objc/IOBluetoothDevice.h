@@ -13,6 +13,12 @@
 @class IOBluetoothUserNotification;
 
 /* A remote device. */
+/* The names of the notifications of a device. */
+#define kIOBluetoothDeviceNotificationNameConnected @"IOBluetoothDeviceConnected"
+#define kIOBluetoothDeviceNotificationNameDisconnected @"IOBluetoothDeviceDisconnected"
+#define kIOBluetoothDeviceNameChangedNotification @"IOBluetoothDeviceNameChanged"
+#define kIOBluetoothDeviceServicesChangedNotification @"IOBluetoothDeviceServicesChanged"
+
 @interface IOBluetoothDevice : IOBluetoothObject {
 	void *_retro_IOBluetoothDevice_reserved[15];
 }

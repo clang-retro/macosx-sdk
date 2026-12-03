@@ -13,6 +13,9 @@
 #import <IOBluetooth/IOBluetoothUserLib.h>
 
 /* The superclass of IOBluetoothDevice and of the channel classes. */
+/* The name of the exception when a target does not respond to its callback selector. */
+#define kBluetoothTargetDoesNotRespondToCallbackExceptionName @"BluetoothTargetDoesNotRespondToCallbackException"
+
 @interface IOBluetoothObject : NSObject <NSCopying> {
 	void *_retro_IOBluetoothObject_reserved[3];
 }

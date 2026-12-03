@@ -12,6 +12,7 @@
 #include <AvailabilityMacros.h>
 #include <CoreFoundation/CoreFoundation.h>
 #include <IOKit/IOReturn.h>
+#include <IOKit/IOTypes.h>
 #include <IOBluetooth/Bluetooth.h>
 #include <IOBluetooth/IOBluetoothTypes.h>
 
@@ -19,18 +20,19 @@
 extern "C" {
 #endif
 
-/* The opaque references of the C interface. Each one is an
-   IOBluetoothObjectRef, and IOBluetoothObjectRetain and
+/* The opaque references of the C interface. Each one (except the
+   inquiry reference) points to the same opaque type as
+   IOBluetoothObjectRef. IOBluetoothObjectRetain and
    IOBluetoothObjectRelease manage its life. */
 typedef struct OpaqueIOBluetoothObjectRef *IOBluetoothObjectRef;
-typedef IOBluetoothObjectRef IOBluetoothDeviceRef;
-typedef IOBluetoothObjectRef IOBluetoothL2CAPChannelRef;
-typedef IOBluetoothObjectRef IOBluetoothRFCOMMChannelRef;
-typedef IOBluetoothObjectRef IOBluetoothSDPServiceRecordRef;
-typedef IOBluetoothObjectRef IOBluetoothSDPUUIDRef;
-typedef IOBluetoothObjectRef IOBluetoothSDPDataElementRef;
-typedef IOBluetoothObjectRef IOBluetoothUserNotificationRef;
-typedef IOBluetoothObjectRef IOBluetoothDeviceInquiryRef;
+typedef struct OpaqueIOBluetoothObjectRef *IOBluetoothDeviceRef;
+typedef struct OpaqueIOBluetoothObjectRef *IOBluetoothL2CAPChannelRef;
+typedef struct OpaqueIOBluetoothObjectRef *IOBluetoothRFCOMMChannelRef;
+typedef struct OpaqueIOBluetoothObjectRef *IOBluetoothSDPServiceRecordRef;
+typedef struct OpaqueIOBluetoothObjectRef *IOBluetoothSDPUUIDRef;
+typedef struct OpaqueIOBluetoothObjectRef *IOBluetoothSDPDataElementRef;
+typedef struct OpaqueIOBluetoothObjectRef *IOBluetoothUserNotificationRef;
+typedef struct OpaqueIOBluetoothDeviceInquiryRef *IOBluetoothDeviceInquiryRef;
 
 /* The direction of the channels that a channel open notification reports. */
 typedef enum IOBluetoothUserNotificationChannelDirection {
@@ -94,11 +96,69 @@ typedef struct IOBluetoothRFCOMMChannelEvent {
 	IOReturn status;
 } IOBluetoothRFCOMMChannelEvent;
 
+/* The values of the callback arguments when there is no callback. */
+#define kNoNotifyProc NULL
+#define kNoUserRefCon NULL
+
+/* The largest number of RFCOMM channels on each side of a connection. */
+#define kMaxChannelIDPerSide 31
+
+/* Return TRUE when CHANNEL is a valid RFCOMM channel identifier (1 to 30). */
+#define RFCOMM_CHANNEL_ID_IS_VALID(CHANNEL) (( CHANNEL >= 1 ) && ( CHANNEL <= 30 ))
+
+/* The largest length of a string of the transport information. */
+#define kInfoStringMaxLength 25
+
+/* Return TRUE when _pduID is an SDP request or response. */
+#define IS_REQUEST_PDU(_pduID) ( ( _pduID == kBluetoothSDPPDUIDServiceSearchRequest ) || ( _pduID == kBluetoothSDPPDUIDServiceAttributeRequest ) || ( _pduID == kBluetoothSDPPDUIDServiceSearchAttributeRequest ) )
+#define IS_RESPONSE_PDU(_pduID) ( ( _pduID == kBluetoothSDPPDUIDErrorResponse ) || ( _pduID == kBluetoothSDPPDUIDServiceSearchResponse ) || ( _pduID == kBluetoothSDPPDUIDServiceAttributeResponse ) || ( _pduID == kBluetoothSDPPDUIDServiceSearchAttributeResponse ) )
+
+/* The old names of the RFCOMM channel events. */
+typedef IOBluetoothRFCOMMChannelEventType IOBluetoothRFCOMMEvent;
+enum {
+	kIOBluetoothRFCOMMNewDataEvent = 0,
+	kIOBluetoothRFCOMMFlowControlChangedEvent = 1,
+	kIOBluetoothRFCOMMChannelTerminatedEvent = 2
+};
+
+/* The flow control states of an RFCOMM channel. */
+typedef enum IOBluetoothRFCOMMFlowControlStatus {
+	kIOBluetoothRFCOMMChannelFlowControlStatusIsOff = 0,
+	kIOBluetoothRFCOMMChannelFlowControlStatusIsOn = 1
+} IOBluetoothRFCOMMFlowControlStatus;
+
+/* The options of a device search. */
+typedef UInt32 IOBluetoothDeviceSearchOptions;
+enum {
+	kSearchOptionsNone = 0,
+	kSearchOptionsAlwaysStartInquiry = 1 << 0,
+	kSearchOptionsDiscardCachedResults = 1 << 1
+};
+
+/* The attributes of a device that a device search looks for. */
+typedef struct IOBluetoothDeviceSearchDeviceAttributes IOBluetoothDeviceSearchDeviceAttributes;
+struct IOBluetoothDeviceSearchDeviceAttributes {
+	BluetoothDeviceAddress address;
+	BluetoothDeviceName name;
+	BluetoothServiceClassMajor serviceClassMajor;
+	BluetoothDeviceClassMajor deviceClassMajor;
+	BluetoothDeviceClassMinor deviceClassMinor;
+};
+
+/* The parameters of a device search. */
+typedef struct IOBluetoothDeviceSearchAttributes IOBluetoothDeviceSearchAttributes;
+struct IOBluetoothDeviceSearchAttributes {
+	IOBluetoothDeviceSearchOptions options;
+	IOItemCount maxResults;
+	IOItemCount deviceAttributeCount;
+	IOBluetoothDeviceSearchDeviceAttributes *attributeList;
+};
+
 /* The callbacks. */
 typedef void (*IOBluetoothUserNotificationCallback)(void *userRefCon, IOBluetoothUserNotificationRef inRef,
                                                     IOBluetoothObjectRef objectRef);
 typedef void (*IOBluetoothRemoteNameRequestCallback)(void *userRefCon, IOBluetoothDeviceRef deviceRef,
-                                                     const BluetoothDeviceName name, IOReturn status);
+                                                     IOReturn status);
 typedef void (*IOBluetoothCreateConnectionCallback)(void *userRefCon, IOBluetoothDeviceRef deviceRef,
                                                     IOReturn status);
 typedef void (*IOBluetoothSDPQueryCallback)(void *userRefCon, IOBluetoothDeviceRef deviceRef, IOReturn status);
@@ -133,7 +193,7 @@ extern IOBluetoothUserNotificationRef IOBluetoothRegisterForFilteredRFCOMMChanne
 	IOBluetoothUserNotificationChannelDirection inDirection);
 
 /* Remote devices. */
-extern IOBluetoothDeviceRef IOBluetoothDeviceCreateWithAddress(const BluetoothDeviceAddress *bdAddr);
+extern IOBluetoothDeviceRef IOBluetoothDeviceCreateWithAddress(BluetoothDeviceAddress *bdAddr);
 extern IOReturn IOBluetoothDeviceOpenConnection(IOBluetoothDeviceRef btDevice,
                                                 IOBluetoothCreateConnectionCallback callback, void *refCon);
 extern IOReturn IOBluetoothDeviceCloseConnection(IOBluetoothDeviceRef btDevice);
@@ -155,6 +215,16 @@ extern BluetoothPageScanMode IOBluetoothDeviceGetPageScanMode(IOBluetoothDeviceR
 extern BluetoothClockOffset IOBluetoothDeviceGetClockOffset(IOBluetoothDeviceRef device);
 extern CFDateRef IOBluetoothDeviceGetLastInquiryUpdate(IOBluetoothDeviceRef device);
 extern Boolean IOBluetoothDeviceIsConnected(IOBluetoothDeviceRef device);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+/* Start the authentication of the baseband connection to a device. */
+extern IOReturn IOBluetoothDeviceRequestAuthentication(IOBluetoothDeviceRef device);
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* Return TRUE when the local device has a link key for the device. */
+extern Boolean IOBluetoothDeviceIsPaired(IOBluetoothDeviceRef device);
+/* Set the link supervision timeout of the connection to a device, in slots. */
+extern IOReturn IOBluetoothSetSupervisionTimeout(IOBluetoothDeviceRef device, UInt16 timeout);
+#endif
 extern BluetoothConnectionHandle IOBluetoothDeviceGetConnectionHandle(IOBluetoothDeviceRef device);
 extern BluetoothLinkType IOBluetoothDeviceGetLinkType(IOBluetoothDeviceRef device);
 extern BluetoothHCIEncryptionMode IOBluetoothDeviceGetEncryptionMode(IOBluetoothDeviceRef device);
@@ -164,11 +234,15 @@ extern CFArrayRef IOBluetoothDeviceGetServices(IOBluetoothDeviceRef device);
 extern CFDateRef IOBluetoothDeviceGetLastServicesUpdate(IOBluetoothDeviceRef device);
 extern IOBluetoothSDPServiceRecordRef IOBluetoothDeviceGetServiceRecordForUUID(IOBluetoothDeviceRef device,
                                                                               IOBluetoothSDPUUIDRef uuidRef);
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
 extern IOReturn IOBluetoothDeviceOpenL2CAPChannel(IOBluetoothDeviceRef btDevice, BluetoothL2CAPPSM psm,
                                                   Boolean findExisting, IOBluetoothL2CAPChannelRef *newChannel);
 extern IOReturn IOBluetoothDeviceOpenRFCOMMChannel(IOBluetoothDeviceRef btDevice, BluetoothRFCOMMChannelID channelID,
                                                    IOBluetoothRFCOMMChannelRef *rfcommChannel);
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1050
 extern CFArrayRef IOBluetoothGetPairedDevices(void);
+#endif
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030
 extern IOReturn IOBluetoothDeviceOpenConnectionWithOptions(IOBluetoothDeviceRef btDevice,
@@ -190,16 +264,16 @@ extern IOReturn IOBluetoothDeviceOpenRFCOMMChannelSync(IOBluetoothDeviceRef btDe
 extern IOReturn IOBluetoothDeviceOpenRFCOMMChannelAsync(IOBluetoothDeviceRef btDevice,
 	IOBluetoothRFCOMMChannelRef *newChannel, BluetoothRFCOMMChannelID channelID,
 	IOBluetoothRFCOMMChannelIncomingEventListener eventListener, void *refcon);
-extern CFArrayRef IOBluetoothFavoriteDevices(void);
+extern CFArrayRef IOBluetoothFavoriteDevices();
 extern Boolean IOBluetoothDeviceIsFavorite(IOBluetoothDeviceRef device);
 extern IOReturn IOBluetoothDeviceAddToFavorites(IOBluetoothDeviceRef device);
 extern IOReturn IOBluetoothDeviceRemoveFromFavorites(IOBluetoothDeviceRef device);
-extern CFArrayRef IOBluetoothRecentDevices(UInt32 numDevices);
+extern CFArrayRef IOBluetoothRecentDevices(unsigned long numDevices);
 extern CFDateRef IOBluetoothDeviceGetRecentAccessDate(IOBluetoothDeviceRef device);
-extern CFArrayRef IOBluetoothPairedDevices(void);
+extern CFArrayRef IOBluetoothPairedDevices();
 #endif
 
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040 && MAC_OS_X_VERSION_MAX_ALLOWED < 1050
 extern IOReturn IOBluetoothDeviceOpenL2CAPChannelSyncWithConfiguration(IOBluetoothDeviceRef btDevice,
 	IOBluetoothL2CAPChannelRef *newChannel, BluetoothL2CAPPSM withPSM,
 	IOBluetoothL2CAPChannelIncomingEventListener eventListener, void *refcon, CFDictionaryRef channelConfiguration);
@@ -214,7 +288,9 @@ extern IOBluetoothObjectID IOBluetoothL2CAPChannelGetObjectID(IOBluetoothL2CAPCh
 extern IOReturn IOBluetoothL2CAPChannelCloseChannel(IOBluetoothL2CAPChannelRef l2capChannel);
 extern IOReturn IOBluetoothL2CAPChannelRequestRemoteMTU(IOBluetoothL2CAPChannelRef l2capChannel,
                                                         BluetoothL2CAPMTU remoteMTU);
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
 extern IOReturn IOBluetoothL2CAPChannelWrite(IOBluetoothL2CAPChannelRef l2capChannel, void *data, UInt16 length);
+#endif
 extern IOReturn IOBluetoothL2CAPChannelRegisterIncomingDataListener(IOBluetoothL2CAPChannelRef l2capChannel,
 	IOBluetoothL2CAPChannelIncomingDataListener listener, void *refCon);
 extern IOBluetoothUserNotificationRef IOBluetoothL2CAPChannelRegisterForChannelCloseNotification(
@@ -233,7 +309,7 @@ extern IOReturn IOBluetoothL2CAPChannelWriteSync(IOBluetoothL2CAPChannelRef l2ca
 extern IOReturn IOBluetoothL2CAPChannelRegisterIncomingEventListener(IOBluetoothL2CAPChannelRef l2capChannel,
 	IOBluetoothL2CAPChannelIncomingEventListener listener, void *refCon);
 #endif
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040 && MAC_OS_X_VERSION_MAX_ALLOWED < 1050
 extern IOReturn IOBluetoothL2CAPChannelRegisterIncomingEventListenerWithConfiguration(
 	IOBluetoothL2CAPChannelRef l2capChannel, IOBluetoothL2CAPChannelIncomingEventListener listener, void *refCon,
 	CFDictionaryRef channelConfiguration);
@@ -246,21 +322,27 @@ extern IOReturn IOBluetoothRFCOMMChannelCloseChannel(IOBluetoothRFCOMMChannelRef
 extern Boolean IOBluetoothRFCOMMChannelIsOpen(IOBluetoothRFCOMMChannelRef rfcommChannel);
 extern BluetoothRFCOMMMTU IOBluetoothRFCOMMChannelGetMTU(IOBluetoothRFCOMMChannelRef rfcommChannel);
 extern Boolean IOBluetoothRFCOMMChannelIsTransmissionPaused(IOBluetoothRFCOMMChannelRef rfcommChannel);
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
 extern IOReturn IOBluetoothRFCOMMChannelWrite(IOBluetoothRFCOMMChannelRef rfcommChannel, void *data, UInt16 length,
                                               Boolean sleepFlag);
 extern IOReturn IOBluetoothRFCOMMChannelWriteSimple(IOBluetoothRFCOMMChannelRef rfcommChannel, void *data,
                                                     UInt16 length, Boolean sleepFlag, UInt32 *numBytesSent);
+#endif
 extern IOReturn IOBluetoothRFCOMMSetSerialParameters(IOBluetoothRFCOMMChannelRef rfcommChannel, UInt32 speed,
                                                      UInt8 nBits, BluetoothRFCOMMParityType parity, UInt8 bitStop);
 extern IOReturn IOBluetoothRFCOMMSendRemoteLineStatus(IOBluetoothRFCOMMChannelRef rfcommChannel,
                                                       BluetoothRFCOMMLineStatus lineStatus);
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
 extern IOReturn IOBluetoothRFCOMMChannelRegisterIncomingDataListener(IOBluetoothRFCOMMChannelRef rfcommChannel,
 	IOBluetoothRFCOMMChannelIncomingDataListener listener, void *refCon);
+#endif
 extern IOReturn IOBluetoothRFCOMMChannelRegisterIncomingEventListener(IOBluetoothRFCOMMChannelRef rfcommChannel,
 	IOBluetoothRFCOMMChannelIncomingEventListener listener, void *refCon);
 extern BluetoothRFCOMMChannelID IOBluetoothRFCOMMChannelGetChannelID(IOBluetoothRFCOMMChannelRef rfcommChannel);
 extern Boolean IOBluetoothRFCOMMChannelIsIncoming(IOBluetoothRFCOMMChannelRef rfcommChannel);
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1050
 extern Boolean IOBluetoothRFCOMMChannelIsInitiatorLocal(IOBluetoothRFCOMMChannelRef rfcommChannel);
+#endif
 extern IOBluetoothDeviceRef IOBluetoothRFCOMMChannelGetDevice(IOBluetoothRFCOMMChannelRef rfcommChannel);
 extern IOBluetoothUserNotificationRef IOBluetoothRFCOMMChannelRegisterForChannelCloseNotification(
 	IOBluetoothRFCOMMChannelRef inChannel, IOBluetoothUserNotificationCallback callback, void *inRefCon);
@@ -353,7 +435,7 @@ extern IOReturn IOBluetoothDeviceInquirySetCompleteCallback(IOBluetoothDeviceInq
 	IOBluetoothDeviceInquiryCompleteCallback callback);
 extern void *IOBluetoothDeviceInquiryGetUserRefCon(IOBluetoothDeviceInquiryRef inquiryRef);
 extern IOReturn IOBluetoothDeviceInquirySetUserRefCon(IOBluetoothDeviceInquiryRef inquiryRef, void *inUserRefCon);
-extern IOReturn IOBluetoothDeviceInquirySetInquiryLength(IOBluetoothDeviceInquiryRef inquiryRef, uint8_t seconds);
+extern IOReturn IOBluetoothDeviceInquirySetInquiryLength(IOBluetoothDeviceInquiryRef inquiryRef, int8_t seconds);
 extern uint8_t IOBluetoothDeviceInquiryGetInquiryLength(IOBluetoothDeviceInquiryRef inquiryRef);
 extern IOReturn IOBluetoothDeviceInquirySetSearchCriteria(IOBluetoothDeviceInquiryRef inquiryRef,
 	BluetoothServiceClassMajor inServiceClassMajor, BluetoothDeviceClassMajor inMajorDeviceClass,
@@ -370,31 +452,61 @@ extern IOReturn IOBluetoothDeviceInquiryStop(IOBluetoothDeviceInquiryRef inquiry
 #endif
 
 /* The local host controller. */
-extern Boolean IOBluetoothLocalDeviceAvailable(void);
-extern IOReturn IOBluetoothLocalDeviceReadSupportedFeatures(BluetoothHCISupportedFeatures *outFeatures,
-                                                            BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadName(BluetoothDeviceName outName,
-                                               BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadAddress(BluetoothDeviceAddress *outAddress,
-                                                  BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadVersionInformation(BluetoothHCIVersionInfo *outVersionInfo,
-                                                             BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadClassOfDevice(BluetoothClassOfDevice *outClassOfDevice,
-                                                        BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadAuthenticationEnable(BluetoothHCIAuthenticationEnable *outAuthenticationState,
-                                                               BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadEncryptionMode(BluetoothHCIEncryptionMode *outEncryptionState,
-                                                         BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadConnectionAcceptTimeout(
-	BluetoothHCIConnectionAcceptTimeout *outConnectionAcceptTimeout, BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadPageTimeout(BluetoothHCIPageTimeout *outPageTimeout,
-                                                      BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadScanEnable(BluetoothHCIPageScanEnableState *outState,
-                                                     BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadPageScanMode(BluetoothHCIPageScanMode *outPageScanMode,
-                                                       BluetoothHCIRequestCallbackInfo *inCallbackInfo);
-extern IOReturn IOBluetoothLocalDeviceReadPageScanPeriodMode(BluetoothHCIPageScanPeriodMode *outPageScanPeriodMode,
-                                                             BluetoothHCIRequestCallbackInfo *inCallbackInfo);
+/* The callbacks of the asynchronous reads of the local host controller.
+   Each one gets the refCon of the read, the HCI status and the value. */
+typedef void (*IOBluetoothReadNameCallback)(void *userRefCon, BluetoothHCIStatus status, const BluetoothDeviceName name);
+typedef void (*IOBluetoothReadAddressCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                               const BluetoothDeviceAddress *address);
+typedef void (*IOBluetoothReadLocalVersionInformationCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                                               BluetoothHCIVersionInfo *versionInfo);
+typedef void (*IOBluetoothReadLocalSupportedFeaturesCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                                              BluetoothHCISupportedFeatures *features);
+typedef void (*IOBluetoothReadClassOfDeviceCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                                     BluetoothClassOfDevice classOfDevice);
+typedef void (*IOBluetoothReadAuthenticationEnableCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                                            BluetoothHCIAuthenticationEnable authenticationEnable);
+typedef void (*IOBluetoothReadEncryptionModeCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                                      BluetoothHCIEncryptionMode encryptionMode);
+typedef void (*IOBluetoothReadConnectionAcceptTimeoutCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                                               BluetoothHCIConnectionAcceptTimeout timeout);
+typedef void (*IOBluetoothReadPageTimeoutCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                                   BluetoothHCIPageTimeout pageTimeout);
+typedef void (*IOBluetoothReadPageScanEnableCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                                      BluetoothHCIPageScanMode scanEnable);
+typedef void (*IOBluetoothReadPageScanModeCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                                    BluetoothHCIPageScanMode pageScanMode);
+typedef void (*IOBluetoothReadPageScanPeriodModeCallback)(void *userRefCon, BluetoothHCIStatus status,
+                                                          BluetoothHCIPageScanPeriodMode pageScanPeriodMode);
+
+extern Boolean IOBluetoothLocalDeviceAvailable();
+/* Read a value of the local host controller. When inCallback is NULL,
+   the function waits for the value and writes it to the out argument.
+   Otherwise, the function returns at once and inCallback gets the
+   value. */
+extern IOReturn IOBluetoothLocalDeviceReadSupportedFeatures(BluetoothHCISupportedFeatures *outFeatures, IOBluetoothReadLocalSupportedFeaturesCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadName(BluetoothDeviceName outName, IOBluetoothReadNameCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadAddress(BluetoothDeviceAddress *outAddress, IOBluetoothReadAddressCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadVersionInformation(BluetoothHCIVersionInfo *outVersionInfo, IOBluetoothReadLocalVersionInformationCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadClassOfDevice(BluetoothClassOfDevice *outClassOfDevice, IOBluetoothReadClassOfDeviceCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadAuthenticationEnable(BluetoothHCIAuthenticationEnable *outAuthenticationState, IOBluetoothReadAuthenticationEnableCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadEncryptionMode(BluetoothHCIEncryptionMode *outEncryptionState, IOBluetoothReadEncryptionModeCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadConnectionAcceptTimeout(BluetoothHCIConnectionAcceptTimeout *outConnectionAcceptTimeout, IOBluetoothReadConnectionAcceptTimeoutCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadPageTimeout(BluetoothHCIPageTimeout *outPageTimeout, IOBluetoothReadPageTimeoutCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadScanEnable(BluetoothHCIPageScanMode *outState, IOBluetoothReadPageScanEnableCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadPageScanMode(BluetoothHCIPageScanMode *outPageScanMode, IOBluetoothReadPageScanModeCallback inCallback,
+	void *inUserRefCon, void *inReserved);
+extern IOReturn IOBluetoothLocalDeviceReadPageScanPeriodMode(BluetoothHCIPageScanPeriodMode *outPageScanPeriodMode, IOBluetoothReadPageScanPeriodModeCallback inCallback,
+	void *inUserRefCon, void *inReserved);
 extern IOReturn IOBluetoothLocalDeviceGetDiscoverable(Boolean *outDiscoverableStatus);
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030
 extern IOReturn IOBluetoothLocalDeviceGetPowerState(BluetoothHCIPowerState *powerState);

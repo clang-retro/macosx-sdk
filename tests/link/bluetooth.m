@@ -68,7 +68,9 @@ int main(void)
 	(void)[IOBluetoothDeviceInquiry class];
 	(void)[OBEXFileTransferServices class];
 	(void)[IOBluetoothObjectPushUIController class];
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1050
 	(void)IOBluetoothCFStringFromDeviceAddress(&address);
+#endif
 	(void)IOBluetoothAddSCOAudioDevice;
 	(void)IOBluetoothRemoveSCOAudioDevice;
 #endif

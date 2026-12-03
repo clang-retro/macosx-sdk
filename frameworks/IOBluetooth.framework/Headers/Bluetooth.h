@@ -2625,6 +2625,13 @@ struct BluetoothUserPasskeyNotification {
 #endif
 #define kBluetoothHCIEventMaskAll64Bit 0xFFFFFFFFFFFFFFFFLL
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The limits of the LE security manager protocol. */
+#define kBluetoothLESMPTimeout 30
+#define kBluetoothLESMPMinEncryptionKeySize 7
+#define kBluetoothLESMPMaxEncryptionKeySize 16
+#endif
+
 /*
  * Get the major device class from the class of device value inCOD.
  */
