@@ -83,4 +83,52 @@ CFDictionaryRef IOPSGetPowerSourceDescription(CFTypeRef blob, CFTypeRef ps);
 */
 CFRunLoopSourceRef IOPSNotificationCreateRunLoopSource(IOPowerSourceCallbackType, void *);
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
+ * the power adapter, battery warning and time remaining functions
+ * of Mac OS X 10.6 and 10.7, which the Mac OS X 10.6 and 10.7 SDKs declare.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+
+/* The notification that the battery warning level changed. */
+#define kIOPSNotifyLowBattery   "com.apple.system.powersources.lowbattery"
+
+/* The battery warning levels. */
+typedef enum {
+    kIOPSLowBatteryWarningNone  = 1,
+    kIOPSLowBatteryWarningEarly = 2,
+    kIOPSLowBatteryWarningFinal = 3
+} IOPSLowBatteryWarningLevel;
+
+/* Give the battery warning level of the system. */
+IOPSLowBatteryWarningLevel IOPSGetBatteryWarningLevel(void)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Give the details of the external power adapter, or NULL. */
+CFDictionaryRef IOPSCopyExternalPowerAdapterDetails(void)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 */
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+
+/* The notification that the time remaining estimate changed. */
+#define kIOPSTimeRemainingNotificationKey   "com.apple.system.powersources.timeremaining"
+
+/* The time remaining is not known. */
+#define kIOPSTimeRemainingUnknown           ((CFTimeInterval)-1.0)
+/* The system is on external power. */
+#define kIOPSTimeRemainingUnlimited         ((CFTimeInterval)-2.0)
+
+/* Give the estimated time in seconds until the system has no power. */
+CFTimeInterval IOPSGetTimeRemainingEstimate(void)
+    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+/* Give the type of the power source that supplies power in SNAPSHOT. */
+CFStringRef IOPSGetProvidingPowerSourceType(CFTypeRef snapshot)
+    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 */
+
 #endif /* _IOKIT_IOPOWERSOURCES_H */

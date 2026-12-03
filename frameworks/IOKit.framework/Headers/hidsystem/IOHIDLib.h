@@ -115,5 +115,26 @@ IOHIDSetCFTypeParameter( io_connect_t handle, CFStringRef key,
 
 /* * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * */
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-03: it adds
+ * the modifier lock state functions of Mac OS X 10.6, which the
+ * Mac OS X 10.6 SDK declares.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+
+/* Give the state of the modifier lock SELECTOR (1 is caps lock and
+ * 2 is num lock) in STATE. */
+extern kern_return_t
+IOHIDGetModifierLockState( io_connect_t handle, int selector, bool *state )
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+/* Set the state of the modifier lock SELECTOR to STATE. */
+extern kern_return_t
+IOHIDSetModifierLockState( io_connect_t handle, int selector, bool state )
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 */
+
 #endif /* ! _IOKIT_IOHIDLIB_H */
 

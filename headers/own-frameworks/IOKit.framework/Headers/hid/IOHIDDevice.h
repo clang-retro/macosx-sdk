@@ -120,6 +120,12 @@ IOReturn IOHIDDeviceGetReportWithCallback(IOHIDDeviceRef device, IOHIDReportType
                                           IOHIDReportCallback callback, void *context)
     AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Give the IOService object of the device DEVICE. */
+io_service_t IOHIDDeviceGetService(IOHIDDeviceRef device)
+    AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 __END_DECLS
 
 #endif /* MAC_OS_X_VERSION_10_5 */

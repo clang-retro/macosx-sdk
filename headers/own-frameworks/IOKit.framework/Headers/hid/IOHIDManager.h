@@ -77,6 +77,24 @@ void IOHIDManagerSetInputValueMatching(IOHIDManagerRef manager, CFDictionaryRef 
 void IOHIDManagerSetInputValueMatchingMultiple(IOHIDManagerRef manager, CFArrayRef multiple)
     AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The options of a HID manager for its persistent properties. */
+enum {
+    kIOHIDManagerOptionNone                   = 0x0,
+    kIOHIDManagerOptionUsePersistentProperties = 0x1,
+    kIOHIDManagerOptionDoNotLoadProperties    = 0x2,
+    kIOHIDManagerOptionDoNotSaveProperties    = 0x4
+};
+typedef uint32_t IOHIDManagerOptions;
+
+/* Save the properties of the manager MANAGER and of its devices to the
+ * preferences domain of APPLICATIONID, USERNAME and HOSTNAME. */
+void IOHIDManagerSaveToPropertyDomain(IOHIDManagerRef manager, CFStringRef applicationID,
+                                      CFStringRef userName, CFStringRef hostName,
+                                      IOOptionBits options)
+    AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 __END_DECLS
 
 #endif /* MAC_OS_X_VERSION_10_5 */
