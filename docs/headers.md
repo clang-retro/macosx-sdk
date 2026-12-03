@@ -1191,7 +1191,8 @@ OS X:
 ## Python
 
 `Python.framework` has the headers of each Python version of the
-release: Python 2.5 (10.5), 2.6 (10.6) and 2.7 (10.7). They are in
+release: Python 2.3 (10.3 and later), 2.5 (10.5), 2.6 (10.6) and 2.7
+(10.7). They are in
 `frameworks/Python.framework/Versions/VERSION/Headers`. `build-sysroot.sh`
 copies the headers of each version into the versions that the release
 has, and the `Headers` link of the framework selects
@@ -1199,8 +1200,8 @@ has, and the `Headers` link of the framework selects
 latest version of the release.
 
 `tools/install-libheaders.py python` makes the headers from the Darwin
-projects python-30 (Python 2.5.1), python-44 (2.6.1) and python-57
-(2.7.1):
+projects python-16 (Python 2.3.5), python-30 (2.5.1), python-44 (2.6.1)
+and python-57 (2.7.1):
 
 1. It unpacks the Python tarball of the project and applies the ed
    scripts of the project to the headers (`pymactoolbox.h.ed`,
@@ -1215,6 +1216,10 @@ projects python-30 (Python 2.5.1), python-44 (2.6.1) and python-57
    `pyconfig.ed` makes the sizes depend on `__LP64__`, thus one
    `pyconfig.h` is good for all processors. `_DARWIN_C_SOURCE` is
    defined, as `configure.in.ed` of the project does.
+   Python 2.3 has only 32-bit processors, and its `pyconfig.ed`
+   selects the byte order with `__BIG_ENDIAN__`. The script also sets
+   the names of the 2.3 template that 2.7 does not test
+   (`HAVE_LIMITS_H`, `WITH_UNIVERSAL_NEWLINES` and others).
 
 Programs include `<Python/Python.h>` and link with `-framework Python`.
 

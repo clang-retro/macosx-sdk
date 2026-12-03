@@ -62,9 +62,10 @@ its headers contains ("text"). The file `declared` holds the "text"
 names. Thus a name that is only in a header that the umbrella header
 does not include is public too.
 
-The 10.5 file has the names of i386 only. The clang of the measurement
-cannot compile for PowerPC Darwin. The ppc measurement of 10.5 uses the
-same file.
+The 10.4 and 10.5 files have the names of i386 only. The clang of the
+measurement cannot compile for PowerPC Darwin. The ppc measurements of
+10.4 and 10.5 use the same files. The 10.4 file is a measurement of the
+10.4u SDK.
 
 From Mac OS X 10.7, `libSystem` re-exports the libraries of
 `/usr/lib/system` (`libsystem_c`, `libsystem_kernel`, `libdispatch` and
@@ -445,102 +446,102 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 <!-- parity table start -->
 | Framework or library | Headers | Exported | Declared | Parity | Private | Public parity |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| Accelerate.framework | yes | 7075 | 2566 | 36% | 4500 | 99% |
+| Accelerate.framework | yes | 7075 | 2566 | 36% | 4492 | 99% |
 | AddressBook.framework | yes | 363 | 191 | 52% | 172 | 100% |
-| AGL.framework | yes | 71 | 42 | 59% | 4 | 62% |
-| AppKit.framework | yes | 2477 | 1475 | 59% | 1000 | 99% |
+| AGL.framework | yes | 71 | 42 | 59% | 9 | 67% |
+| AppKit.framework | yes | 2477 | 1475 | 59% | 985 | 98% |
 | AppKitScripting.framework | no | 2 | 0 | 0% | 2 | - |
 | AppleScriptKit.framework | yes | 120 | 2 | 1% | 118 | 100% |
-| AppleShareClient.framework | no | 14 | 0 | 0% | 0 | 0% |
-| AppleShareClientCore.framework | no | 44 | 0 | 0% | 0 | 0% |
-| AppleTalk.framework | yes | 104 | 40 | 38% | 39 | 61% |
-| ApplicationServices.framework | yes | 7247 | 2825 | 38% | 3258 | 70% |
-| AudioToolbox.framework | yes | 259 | 218 | 84% | 41 | 100% |
+| AppleShareClient.framework | no | 14 | 0 | 0% | 4 | 0% |
+| AppleShareClientCore.framework | no | 44 | 0 | 0% | 39 | 0% |
+| AppleTalk.framework | yes | 104 | 40 | 38% | 64 | 100% |
+| ApplicationServices.framework | yes | 7247 | 2833 | 39% | 4359 | 98% |
+| AudioToolbox.framework | yes | 259 | 218 | 84% | 38 | 98% |
 | AudioUnit.framework | yes | 35 | 32 | 91% | 0 | 91% |
 | Automator.framework | yes | 83 | 3 | 3% | 80 | 100% |
-| Carbon.framework | yes | 3516 | 2642 | 75% | 500 | 87% |
+| Carbon.framework | yes | 3516 | 2642 | 75% | 840 | 98% |
 | Cocoa.framework | yes | 2 | 0 | 0% | 2 | - |
-| CoreAudio.framework | yes | 54 | 40 | 74% | 0 | 74% |
+| CoreAudio.framework | yes | 54 | 40 | 74% | 3 | 78% |
 | CoreAudioKit.framework | yes | 1 | 1 | 100% | 0 | 100% |
-| CoreData.framework | yes | 46 | 44 | 95% | 1 | 97% |
+| CoreData.framework | yes | 46 | 44 | 95% | 2 | 100% |
 | CoreFoundation.framework | yes | 1046 | 866 | 82% | 180 | 100% |
-| CoreMIDI.framework | yes | 127 | 113 | 88% | 12 | 98% |
-| CoreMIDIServer.framework | yes | 128 | 124 | 96% | 0 | 96% |
-| CoreServices.framework | yes | 3064 | 2119 | 69% | 607 | 86% |
+| CoreMIDI.framework | yes | 127 | 113 | 88% | 13 | 99% |
+| CoreMIDIServer.framework | yes | 128 | 124 | 96% | 4 | 100% |
+| CoreServices.framework | yes | 3064 | 2123 | 69% | 880 | 97% |
 | DirectoryService.framework | yes | 95 | 95 | 100% | 0 | 100% |
 | DiscRecording.framework | yes | 867 | 694 | 80% | 173 | 100% |
 | DiscRecordingUI.framework | yes | 28 | 25 | 89% | 3 | 100% |
 | DiskArbitration.framework | yes | 131 | 78 | 59% | 53 | 100% |
-| DrawSprocket.framework | yes | 36 | 34 | 94% | 0 | 94% |
-| DVComponentGlue.framework | no | 25 | 0 | 0% | 0 | 0% |
-| DVDPlayback.framework | yes | 200 | 113 | 56% | 83 | 96% |
+| DrawSprocket.framework | yes | 36 | 34 | 94% | 2 | 100% |
+| DVComponentGlue.framework | no | 25 | 0 | 0% | 4 | 0% |
+| DVDPlayback.framework | yes | 200 | 113 | 56% | 84 | 97% |
 | ExceptionHandling.framework | yes | 5 | 5 | 100% | 0 | 100% |
 | ForceFeedback.framework | yes | 20 | 20 | 100% | 0 | 100% |
-| Foundation.framework | yes | 984 | 583 | 59% | 401 | 100% |
+| Foundation.framework | yes | 984 | 583 | 59% | 383 | 97% |
 | FWAUserLib.framework | no | 83 | 0 | 0% | 0 | 0% |
-| GLUT.framework | yes | 189 | 188 | 99% | 1 | 100% |
-| ICADevices.framework | no | 176 | 0 | 0% | 29 | 0% |
+| GLUT.framework | yes | 189 | 188 | 99% | 0 | 99% |
+| ICADevices.framework | no | 176 | 0 | 0% | 134 | 0% |
 | InstallerPlugins.framework | yes | 9 | 6 | 66% | 3 | 100% |
 | InstantMessage.framework | yes | 150 | 23 | 15% | 127 | 100% |
-| IOBluetooth.framework | yes | 1056 | 264 | 25% | 792 | 100% |
-| IOBluetoothUI.framework | yes | 29 | 14 | 48% | 13 | 87% |
-| IOKit.framework | yes | 601 | 306 | 50% | 291 | 98% |
-| JavaEmbedding.framework | no | 26 | 0 | 0% | 0 | 0% |
-| Kerberos.framework | yes | 588 | 549 | 93% | 39 | 100% |
+| IOBluetooth.framework | yes | 1056 | 297 | 28% | 751 | 97% |
+| IOBluetoothUI.framework | yes | 29 | 14 | 48% | 15 | 100% |
+| IOKit.framework | yes | 601 | 307 | 51% | 291 | 99% |
+| JavaEmbedding.framework | no | 26 | 0 | 0% | 26 | - |
+| Kerberos.framework | yes | 588 | 549 | 93% | 36 | 99% |
 | LDAP.framework | yes | 217 | 217 | 100% | 0 | 100% |
-| Message.framework | yes | 406 | 6 | 1% | 400 | 100% |
+| Message.framework | yes | 406 | 6 | 1% | 399 | 85% |
 | OpenAL.framework | yes | 77 | 75 | 97% | 2 | 100% |
-| OpenGL.framework | yes | 1471 | 963 | 65% | 508 | 100% |
-| OSAKit.framework | yes | 111 | 14 | 12% | 97 | 100% |
+| OpenGL.framework | yes | 1471 | 963 | 65% | 494 | 98% |
+| OSAKit.framework | yes | 111 | 14 | 12% | 93 | 77% |
 | PCSC.framework | yes | 149 | 60 | 40% | 89 | 100% |
 | PreferencePanes.framework | yes | 86 | 3 | 3% | 83 | 100% |
-| Python.framework | no | 909 | 0 | 0% | 0 | 0% |
-| QTKit.framework | yes | 355 | 169 | 47% | 181 | 97% |
-| Quartz.framework | yes | 353 | 64 | 18% | 288 | 98% |
-| QuartzCore.framework | yes | 531 | 244 | 45% | 285 | 99% |
-| QuickTime.framework | yes | 4457 | 2553 | 57% | 1091 | 75% |
+| Python.framework | yes | 909 | 803 | 88% | 102 | 99% |
+| QTKit.framework | yes | 355 | 169 | 47% | 183 | 98% |
+| Quartz.framework | yes | 353 | 64 | 18% | 269 | 76% |
+| QuartzCore.framework | yes | 531 | 244 | 45% | 286 | 99% |
+| QuickTime.framework | yes | 4457 | 2553 | 57% | 1748 | 94% |
 | ScreenSaver.framework | yes | 31 | 3 | 9% | 28 | 100% |
 | Scripting.framework | no | 2 | 0 | 0% | 2 | - |
-| Security.framework | yes | 1073 | 954 | 88% | 108 | 98% |
+| Security.framework | yes | 1073 | 954 | 88% | 118 | 99% |
 | SecurityFoundation.framework | yes | 16 | 1 | 6% | 15 | 100% |
-| SecurityInterface.framework | yes | 22 | 7 | 31% | 15 | 100% |
+| SecurityInterface.framework | yes | 22 | 7 | 31% | 14 | 87% |
 | SyncServices.framework | yes | 440 | 32 | 7% | 408 | 100% |
-| SystemConfiguration.framework | yes | 486 | 400 | 82% | 83 | 99% |
-| Tcl.framework | yes | 970 | 501 | 51% | 441 | 94% |
-| Tk.framework | yes | 924 | 376 | 40% | 520 | 93% |
+| SystemConfiguration.framework | yes | 486 | 400 | 82% | 86 | 100% |
+| Tcl.framework | yes | 970 | 897 | 92% | 73 | 100% |
+| Tk.framework | yes | 924 | 665 | 71% | 258 | 99% |
 | TWAIN.framework | yes | 1 | 1 | 100% | 0 | 100% |
 | vecLib.framework | yes | 1 | 0 | 0% | 1 | - |
 | WebKit.framework | yes | 238 | 131 | 55% | 107 | 100% |
-| XgridFoundation.framework | yes | 248 | 49 | 19% | 199 | 100% |
-| libbsm | yes | 97 | 90 | 92% | 0 | 92% |
+| XgridFoundation.framework | yes | 248 | 49 | 19% | 188 | 81% |
+| libbsm | yes | 97 | 90 | 92% | 7 | 100% |
 | libbz2 | yes | 35 | 24 | 68% | 11 | 100% |
 | libcharset | yes | 3 | 2 | 66% | 1 | 100% |
-| libcrypto | yes | 2681 | 2423 | 90% | 0 | 90% |
+| libcrypto | yes | 2681 | 2423 | 90% | 219 | 98% |
 | libcups | yes | 147 | 146 | 99% | 1 | 100% |
 | libcupsimage | yes | 48 | 6 | 12% | 42 | 100% |
 | libcurl | yes | 213 | 46 | 21% | 167 | 100% |
-| libedit | yes | 111 | 100 | 90% | 9 | 98% |
+| libedit | yes | 111 | 100 | 90% | 11 | 100% |
 | libexslt | yes | 13 | 13 | 100% | 0 | 100% |
 | libform | yes | 80 | 80 | 100% | 0 | 100% |
-| libiconv | yes | 16 | 7 | 43% | 9 | 100% |
-| libiodbc | yes | 150 | 149 | 99% | 0 | 99% |
+| libiconv | yes | 16 | 7 | 43% | 6 | 70% |
+| libiodbc | yes | 150 | 149 | 99% | 1 | 100% |
 | libiodbcinst | yes | 29 | 28 | 96% | 1 | 100% |
 | libipsec | yes | 4 | 4 | 100% | 0 | 100% |
 | libmenu | yes | 64 | 64 | 100% | 0 | 100% |
 | libncurses | yes | 422 | 421 | 99% | 1 | 100% |
-| libobjc | yes | 128 | 99 | 77% | 26 | 97% |
-| libpam | yes | 39 | 38 | 97% | 1 | 100% |
+| libobjc | yes | 128 | 99 | 77% | 29 | 100% |
+| libpam | yes | 39 | 38 | 97% | 0 | 97% |
 | libpanel | yes | 15 | 15 | 100% | 0 | 100% |
-| libpcap | yes | 140 | 55 | 39% | 85 | 100% |
+| libpcap | yes | 140 | 55 | 39% | 84 | 98% |
 | libresolv | yes | 176 | 133 | 75% | 43 | 100% |
 | libsasl2 | yes | 60 | 58 | 96% | 2 | 100% |
 | libsqlite3 | yes | 469 | 94 | 20% | 375 | 100% |
-| libssl | yes | 326 | 195 | 59% | 130 | 99% |
-| libSystem | yes | 2753 | 2347 | 85% | 406 | 100% |
-| libtcl8 | yes | 795 | 418 | 52% | 350 | 93% |
-| libtidy | yes | 312 | 291 | 93% | 0 | 93% |
-| libxml2 | yes | 1564 | 1541 | 98% | 0 | 98% |
-| libxslt | yes | 228 | 225 | 98% | 0 | 98% |
+| libssl | yes | 326 | 195 | 59% | 127 | 97% |
+| libSystem | yes | 2753 | 2350 | 85% | 399 | 99% |
+| libtcl8 | yes | 795 | 418 | 52% | 375 | 99% |
+| libtidy | yes | 312 | 291 | 93% | 21 | 100% |
+| libxml2 | yes | 1564 | 1541 | 98% | 23 | 100% |
+| libxslt | yes | 228 | 225 | 98% | 3 | 100% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 32326 | 57% | 19135 | 87% |
+| **All** | | 55919 | 33863 | 60% | 21366 | 98% |
 <!-- parity table end -->
