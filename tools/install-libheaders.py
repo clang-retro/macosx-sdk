@@ -541,6 +541,7 @@ def kerberos_patches(fwroot):
 # project, version, tarball, Mac OS X release, Darwin version). The
 # headers of each version go to Python.framework/Versions/VERSION/Headers.
 PYTHONS = [
+    ("python-16", "", "2.3", "Python-2.3.5.tar.bz2", "10.4", "8"),
     ("python-30", "", "2.5", "Python-2.5.1.tar.bz2", "10.5", "9"),
     ("python-44", "2.6", "2.6", "Python-2.6.1.tar.bz2", "10.6", "10"),
     ("python-57", "2.7", "2.7", "Python-2.7.1.tar.bz2", "10.7", "11"),
@@ -591,7 +592,7 @@ def python_config(src, sysroot, work, release, darwin):
     with open(os.path.join(tree, "configure"), "w") as f:
         f.write(text.replace("`/usr/bin/arch`", "`arch`"))
     root = os.path.join(os.path.dirname(sysroot), "macosx" + release)
-    arch = "i386" if release == "10.5" else "x86_64"
+    arch = "i386" if release in ("10.4", "10.5") else "x86_64"
     ld = shutil.which("powerpc-apple-darwin8-ld")
     cc = "%s --target=%s-apple-macosx%s -isysroot %s -fuse-ld=%s" % (CLANG, arch, release, root, ld)
     env = dict(os.environ, CC=cc, CPP=cc + " -E", CFLAGS="-O2", LDFLAGS="",
@@ -625,13 +626,15 @@ def python_config(src, sysroot, work, release, darwin):
 
 
 def python(src, sysroot, work, out):
-    """Python 2.5, 2.6 and 2.7: the headers of Python.framework (pyconfig.h from configure).
+    """Python 2.3, 2.5, 2.6 and 2.7: the headers of Python.framework (pyconfig.h from configure).
 
     For each release, the script applies the ed scripts of its python
     project to the headers and to pyconfig.h.in, writes pyconfig.h with
     the values of python_config, and applies pyconfig.ed of the project.
     pyconfig.ed makes the sizes of pyconfig.h depend on __LP64__, thus
-    one pyconfig.h is good for all processors.
+    one pyconfig.h is good for all processors. Python 2.3 (python-16 of
+    10.4) has only 32-bit processors; its pyconfig.ed selects the byte
+    order with __BIG_ENDIAN__.
     """
     fwroot = os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks", "Python.framework")
     n = 0
@@ -647,6 +650,12 @@ def python(src, sysroot, work, out):
         # configure.in.ed of the python project of 10.5 and 10.6 adds
         # _DARWIN_C_SOURCE; Python 2.7 has it.
         values["_DARWIN_C_SOURCE"] = "1"
+        if vers == "2.3":
+            # Names of the 2.3 template that 2.7 does not test. Mac OS X
+            # has these headers and strptime, and 2.3 has universal
+            # newlines by default.
+            values.update(HAVE_LIMITS_H="1", HAVE_LOCALE_H="1", HAVE_STDARG_H="1",
+                          HAVE_STDDEF_H="1", HAVE_STRPTIME="1", WITH_UNIVERSAL_NEWLINES="1")
         config = os.path.join(tree, "pyconfig.h")
         config_header(os.path.join(tree, "pyconfig.h.in"), config, values)
         ed(os.path.join(fix, "pyconfig.ed"), config)
@@ -798,7 +807,7 @@ def ruby(src, sysroot, work, out):
         tree = os.path.join(work, tag)
         shutil.copytree(os.path.join(src, tag, "ruby"), tree, symlinks=True)
         root = os.path.join(os.path.dirname(sysroot), "macosx" + release)
-        arch = "i386" if release == "10.5" else "x86_64"
+        arch = "i386" if release in ("10.4", "10.5") else "x86_64"
         cc = "%s --target=%s-apple-macosx%s -isysroot %s -fuse-ld=%s" % (CLANG, arch, release, root, ld)
         env = dict(os.environ, CC=cc, CPP=cc + " -E", CFLAGS="-O2", LDFLAGS="")
         host = "%s-apple-darwin%s" % (arch, darwin)

@@ -99,8 +99,9 @@ Libnotify Libnotify-80
 CommonCrypto CommonCrypto-55010
 mDNSResponder mDNSResponder-320.10
 cctools cctools-806
-# Python.framework of Mac OS X 10.5, 10.6 and 10.7 (Python 2.5.1, 2.6.1 and
-# 2.7.1; tools/install-libheaders.py python).
+# Python.framework of Mac OS X 10.4, 10.5, 10.6 and 10.7 (Python 2.3.5,
+# 2.5.1, 2.6.1 and 2.7.1; tools/install-libheaders.py python).
+python python-16
 python python-30
 python python-44
 python python-57

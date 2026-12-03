@@ -495,7 +495,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | OSAKit.framework | yes | 111 | 14 | 12% | 93 | 77% |
 | PCSC.framework | yes | 149 | 60 | 40% | 89 | 100% |
 | PreferencePanes.framework | yes | 86 | 3 | 3% | 83 | 100% |
-| Python.framework | no | 909 | 0 | 0% | 102 | 0% |
+| Python.framework | yes | 909 | 803 | 88% | 102 | 99% |
 | QTKit.framework | yes | 355 | 169 | 47% | 183 | 98% |
 | Quartz.framework | yes | 353 | 64 | 18% | 269 | 76% |
 | QuartzCore.framework | yes | 531 | 244 | 45% | 286 | 99% |
@@ -543,5 +543,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 23 | 100% |
 | libxslt | yes | 228 | 225 | 98% | 3 | 100% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 33060 | 59% | 21366 | 95% |
+| **All** | | 55919 | 33863 | 60% | 21366 | 98% |
 <!-- parity table end -->
