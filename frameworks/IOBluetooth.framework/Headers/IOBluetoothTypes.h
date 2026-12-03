@@ -1,27 +1,129 @@
 /*
- * IOBluetoothTypes.h: the object identifiers and the error codes of the
- * IOBluetooth framework.
+ * IOBluetoothTypes.h: the object identifiers, the error codes and the
+ * version macros of the IOBluetooth framework.
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  * Written from the published IOBluetooth documentation.
  */
 #ifndef __IOBLUETOOTH_IOBLUETOOTHTYPES_H__
 #define __IOBLUETOOTH_IOBLUETOOTHTYPES_H__
 
+#include <AvailabilityMacros.h>
 #include <IOKit/IOReturn.h>
+
+/* The Mac OS X versions that came with the first Bluetooth releases. */
+#define MAC_OS_X_VERSION_10_2_1 1021
+#define MAC_OS_X_VERSION_10_2_2 1022
+#define MAC_OS_X_VERSION_10_2_3 1023
+#define MAC_OS_X_VERSION_10_2_4 1024
+#define MAC_OS_X_VERSION_10_2_5 1025
+#define MAC_OS_X_VERSION_10_2_6 1026
+#define MAC_OS_X_VERSION_10_2_7 1027
+
+/* The versions of the Bluetooth software. */
+#define BLUETOOTH_VERSION_1_0 10000
+#define BLUETOOTH_VERSION_1_0_0 BLUETOOTH_VERSION_1_0
+#define BLUETOOTH_VERSION_1_0_1 10001
+#define BLUETOOTH_VERSION_1_1 10100
+#define BLUETOOTH_VERSION_1_1_0 BLUETOOTH_VERSION_1_1
+#define BLUETOOTH_VERSION_1_2 10200
+#define BLUETOOTH_VERSION_1_2_0 BLUETOOTH_VERSION_1_2
+#define BLUETOOTH_VERSION_1_2_1 10201
+#define BLUETOOTH_VERSION_1_3 10300
+#define BLUETOOTH_VERSION_1_3_0 BLUETOOTH_VERSION_1_3
+#define BLUETOOTH_VERSION_1_3_1 10301
+#define BLUETOOTH_VERSION_1_6 10600
+#define BLUETOOTH_VERSION_1_6_0 BLUETOOTH_VERSION_1_6
+#define BLUETOOTH_VERSION_1_6_3 10603
+#define BLUETOOTH_VERSION_2_0 20000
+#define BLUETOOTH_VERSION_2_0_0 BLUETOOTH_VERSION_2_0
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#define BLUETOOTH_VERSION_2_1 20100
+#define BLUETOOTH_VERSION_2_1_0 BLUETOOTH_VERSION_2_1
+#define BLUETOOTH_VERSION_2_1_1 20101
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#define BLUETOOTH_VERSION_2_5 20500
+#define BLUETOOTH_VERSION_2_5_0 BLUETOOTH_VERSION_2_5
+#endif
+
+/*
+ * The current version, and the default oldest and newest versions that
+ * a program can use. Define BLUETOOTH_VERSION_MIN_REQUIRED or
+ * BLUETOOTH_VERSION_MAX_ALLOWED before this header to change them.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#define BLUETOOTH_VERSION_CURRENT BLUETOOTH_VERSION_2_5
+#ifndef BLUETOOTH_VERSION_MIN_REQUIRED
+#define BLUETOOTH_VERSION_MIN_REQUIRED BLUETOOTH_VERSION_CURRENT
+#endif
+#ifndef BLUETOOTH_VERSION_MAX_ALLOWED
+#define BLUETOOTH_VERSION_MAX_ALLOWED BLUETOOTH_VERSION_CURRENT
+#endif
+#elif MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#define BLUETOOTH_VERSION_CURRENT BLUETOOTH_VERSION_2_1_1
+#ifndef BLUETOOTH_VERSION_MIN_REQUIRED
+#define BLUETOOTH_VERSION_MIN_REQUIRED BLUETOOTH_VERSION_1_3_1
+#endif
+#ifndef BLUETOOTH_VERSION_MAX_ALLOWED
+#define BLUETOOTH_VERSION_MAX_ALLOWED BLUETOOTH_VERSION_2_1_1
+#endif
+#else
+#define BLUETOOTH_VERSION_CURRENT BLUETOOTH_VERSION_2_0_0
+#ifndef BLUETOOTH_VERSION_MIN_REQUIRED
+#define BLUETOOTH_VERSION_MIN_REQUIRED BLUETOOTH_VERSION_1_3_1
+#endif
+#ifndef BLUETOOTH_VERSION_MAX_ALLOWED
+#define BLUETOOTH_VERSION_MAX_ALLOWED BLUETOOTH_VERSION_1_3_1
+#endif
+#endif
+
+/* Mark a declaration that came with a Bluetooth version. */
+#define AVAILABLE_BLUETOOTH_VERSION_1_0_1_AND_LATER
+#define AVAILABLE_BLUETOOTH_VERSION_1_1_AND_LATER
+#define AVAILABLE_BLUETOOTH_VERSION_1_2_AND_LATER
+#define AVAILABLE_BLUETOOTH_VERSION_1_2_1_AND_LATER
+#define AVAILABLE_BLUETOOTH_VERSION_1_3_AND_LATER
+#define AVAILABLE_BLUETOOTH_VERSION_1_3_1_AND_LATER
+#if BLUETOOTH_VERSION_MAX_ALLOWED < BLUETOOTH_VERSION_1_6
+#define AVAILABLE_BLUETOOTH_VERSION_1_6_AND_LATER UNAVAILABLE_ATTRIBUTE
+#elif BLUETOOTH_VERSION_MIN_REQUIRED < BLUETOOTH_VERSION_1_6
+#define AVAILABLE_BLUETOOTH_VERSION_1_6_AND_LATER WEAK_IMPORT_ATTRIBUTE
+#else
+#define AVAILABLE_BLUETOOTH_VERSION_1_6_AND_LATER
+#endif
+#if BLUETOOTH_VERSION_MAX_ALLOWED < BLUETOOTH_VERSION_1_6_3
+#define AVAILABLE_BLUETOOTH_VERSION_1_6_3_AND_LATER UNAVAILABLE_ATTRIBUTE
+#elif BLUETOOTH_VERSION_MIN_REQUIRED < BLUETOOTH_VERSION_1_6_3
+#define AVAILABLE_BLUETOOTH_VERSION_1_6_3_AND_LATER WEAK_IMPORT_ATTRIBUTE
+#else
+#define AVAILABLE_BLUETOOTH_VERSION_1_6_3_AND_LATER
+#endif
+#if BLUETOOTH_VERSION_MAX_ALLOWED < BLUETOOTH_VERSION_2_0
+#define AVAILABLE_BLUETOOTH_VERSION_2_0_AND_LATER UNAVAILABLE_ATTRIBUTE
+#elif BLUETOOTH_VERSION_MIN_REQUIRED < BLUETOOTH_VERSION_2_0
+#define AVAILABLE_BLUETOOTH_VERSION_2_0_AND_LATER WEAK_IMPORT_ATTRIBUTE
+#else
+#define AVAILABLE_BLUETOOTH_VERSION_2_0_AND_LATER
+#endif
+
+/* Mark a declaration that a Bluetooth version deprecates. */
+#define DEPRECATED_IN_BLUETOOTH_VERSION_2_0_AND_LATER DEPRECATED_ATTRIBUTE
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#define DEPRECATED_IN_BLUETOOTH_VERSION_2_2_AND_LATER DEPRECATED_ATTRIBUTE
+#endif
 
 /* The identifier of a Bluetooth object (a channel) in the kernel. */
 typedef unsigned long IOBluetoothObjectID;
 
-enum {
-	kIOBluetoothObjectIDNULL = 0
-};
+#define kIOBluetoothObjectIDNULL ((IOBluetoothObjectID)0)
+
+/* Make an IOBluetooth error code from the number RETURN. */
+#define iokit_bluetooth_err(return) (sys_iokit|sub_iokit_bluetooth|return)
 
 /* The IOBluetooth error codes. */
-enum {
-	kIOBluetoothDeviceResetError = iokit_family_err(sub_iokit_bluetooth, 1),
-	kIOBluetoothConnectionAlreadyExists = iokit_family_err(sub_iokit_bluetooth, 2),
-	kIOBluetoothNoHCIController = iokit_family_err(sub_iokit_bluetooth, 3),
-	kIOBluetoothHCIPowerStatesNotSupported = iokit_family_err(sub_iokit_bluetooth, 4)
-};
+#define kIOBluetoothDeviceResetError iokit_bluetooth_err(1)
+#define kIOBluetoothConnectionAlreadyExists iokit_bluetooth_err(2)
+#define kIOBluetoothNoHCIController iokit_bluetooth_err(3)
+#define kIOBluetoothHCIPowerStatesNotSupported iokit_bluetooth_err(4)
 
 #endif

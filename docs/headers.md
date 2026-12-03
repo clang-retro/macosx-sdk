@@ -1844,8 +1844,13 @@ and 1070:
 - The notifications of the host controller power (10.6) and of the
   L2CAP channels (10.7).
 - `IOBluetoothIgnoreHIDDevice` and `IOBluetoothRemoveIgnoredHIDDevice`
-  (10.6), and the old names of the pack functions (`PackData` and
-  others).
+  (10.6).
+- The OBEX 1.3 header identifiers, session operations and session
+  parameter tags (10.6).
+- The C interface of the OBEX file transfer services
+  (`OBEXFileTransferServicesCreateWithSession` and others) is only in
+  10.4 to 10.6. 10.7 removes it, and also removes the C functions that
+  open, write and listen on L2CAP and RFCOMM channels.
 - The Hands-Free Profile of 10.7: `IOBluetoothHandsFree`,
   `IOBluetoothHandsFreeDevice` and `IOBluetoothHandsFreeAudioGateway`,
   their properties and delegate protocols, the feature masks, the SMS
@@ -1871,7 +1876,14 @@ integers.
 
 The audio and hands-free classes hold an array `_retro_<class>_reserved`
 in place of their instance variables. On i386, do not make subclasses of
-them. Not declared: `IOBluetoothDeviceRequestAuthentication`.
+them.
+
+The functions `IOBluetoothCFStringFromDeviceAddress`,
+`IOBluetoothGetPairedDevices`, the L2CAP functions with a configuration
+dictionary and the OBEX image headers are only in the 10.4 headers.
+The libraries of later releases export them, but the SDKs do not
+declare them. `IOBluetoothDeviceIsPaired` is declared from 10.5, but
+no library exports it.
 
 ## Core Location and Service Management
 

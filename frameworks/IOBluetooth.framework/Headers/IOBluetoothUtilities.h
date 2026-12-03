@@ -36,7 +36,7 @@ extern Boolean IOBluetoothLaunchHandsFreeAgent(NSString *deviceAddressString) AV
 #endif
 #endif
 
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040 && MAC_OS_X_VERSION_MAX_ALLOWED < 1050
 extern CFStringRef IOBluetoothCFStringFromDeviceAddress(const BluetoothDeviceAddress *deviceAddress);
 extern IOReturn IOBluetoothCFStringToDeviceAddress(CFStringRef inNameString, BluetoothDeviceAddress *outDeviceAddress);
 extern Boolean IOBluetoothIsFileAppleDesignatedPIMDataAtCFStringPath(CFStringRef inFileName);
@@ -46,28 +46,17 @@ extern CFStringRef IOBluetoothGetUniqueFileNameAndWithCFStringPath(CFStringRef i
 /* Pack values into a buffer, and unpack them, with a format string. */
 extern long IOBluetoothPackData(void *ioBuffer, const char *inFormat, ...);
 extern long IOBluetoothPackDataList(void *ioBuffer, const char *inFormat, va_list inArgs);
-extern long IOBluetoothUnpackData(long inBufferSize, const void *inBuffer, const char *inFormat, ...);
-extern long IOBluetoothUnpackDataList(long inBufferSize, const void *inBuffer, const char *inFormat, va_list inArgs);
+extern long IOBluetoothUnpackData(ByteCount inBufferSize, const void *inBuffer, const char *inFormat, ...);
+extern long IOBluetoothUnpackDataList(ByteCount inBufferSize, const void *inBuffer, const char *inFormat, va_list inArgs);
 
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
-/* The old names of the pack and unpack functions. Use the names with
- * the IOBluetooth prefix. */
-extern long PackData(void *ioBuffer, const char *inFormat, ...) DEPRECATED_IN_MAC_OS_X_VERSION_10_5_AND_LATER;
-extern long PackDataList(void *ioBuffer, const char *inFormat, va_list inArgs)
-    DEPRECATED_IN_MAC_OS_X_VERSION_10_5_AND_LATER;
-extern long UnpackData(long inBufferSize, const void *inBuffer, const char *inFormat, ...)
-    DEPRECATED_IN_MAC_OS_X_VERSION_10_5_AND_LATER;
-extern long UnpackDataList(long inBufferSize, const void *inBuffer, const char *inFormat, va_list inArgs)
-    DEPRECATED_IN_MAC_OS_X_VERSION_10_5_AND_LATER;
-#endif
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030
 /* The number of IORegistry entries of a class, and of HID devices. */
-extern int IOBluetoothFindNumberOfRegistryEntriesOfClassName(const char *deviceType);
-extern int IOBluetoothNumberOfAvailableHIDDevices(void);
-extern int IOBluetoothNumberOfPointingHIDDevices(void);
-extern int IOBluetoothNumberOfKeyboardHIDDevices(void);
-extern int IOBluetoothNumberOfTabletHIDDevices(void);
+extern long IOBluetoothFindNumberOfRegistryEntriesOfClassName(const char *deviceType);
+extern long IOBluetoothNumberOfAvailableHIDDevices();
+extern long IOBluetoothNumberOfPointingHIDDevices();
+extern long IOBluetoothNumberOfKeyboardHIDDevices();
+extern long IOBluetoothNumberOfTabletHIDDevices();
 #endif
 
 #ifdef __cplusplus

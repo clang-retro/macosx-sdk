@@ -8,18 +8,22 @@
 #import <IOBluetooth/OBEX.h>
 
 /* The events that a transport gives to its session. */
-typedef UInt32 OBEXTransportEventType;
+/* The private data of an OBEX session. */
+typedef struct OpaquePrivOBEXSessionData *PrivOBEXSessionDataRef;
+
+typedef uint32_t OBEXTransportEventType;
 enum {
-	kOBEXTransportEventTypeDataReceived = 0x44617452, /* 'DatR' */
-	kOBEXTransportEventTypeStatus = 0x53746174        /* 'Stat' */
+	kOBEXTransportEventTypeDataReceived = 0x44617441, /* 'DatA' */
+	kOBEXTransportEventTypeStatus = 0x53746154        /* 'StaT' */
 };
 
-typedef struct OBEXTransportEvent {
+typedef struct OBEXTransportEvent OBEXTransportEvent;
+struct OBEXTransportEvent {
 	OBEXTransportEventType type;
 	OBEXError status;
 	void *dataPtr;
 	size_t dataLength;
-} OBEXTransportEvent;
+};
 
 /* An OBEX session. The event selector has the form
    - (void)handleSessionEvent:(const OBEXSessionEvent *)event. */

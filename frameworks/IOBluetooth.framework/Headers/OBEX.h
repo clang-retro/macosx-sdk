@@ -18,12 +18,12 @@ extern "C" {
 #endif
 
 typedef int32_t OBEXError;
-typedef UInt8 OBEXHeaderIdentifier;
-typedef UInt8 OBEXVersion;
-typedef UInt8 OBEXFlags;
-typedef UInt8 OBEXOpCode;
-typedef UInt8 OBEXConstants;
-typedef UInt16 OBEXMaxPacketLength;
+typedef uint8_t OBEXHeaderIdentifier;
+typedef uint8_t OBEXVersion;
+typedef uint8_t OBEXFlags;
+typedef uint8_t OBEXOpCode;
+typedef uint8_t OBEXConstants;
+typedef uint16_t OBEXMaxPacketLength;
 
 /* An OBEX session of the C interface. */
 typedef struct OpaqueOBEXSessionRef *OBEXSessionRef;
@@ -41,7 +41,10 @@ enum {
 	kOBEXTimeoutError = -21855,
 	kOBEXBadRequestError = -21856,
 	kOBEXCancelledError = -21857,
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 	kOBEXForbiddenError = -21858,
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 	kOBEXUnauthorizedError = -21859,
 	kOBEXNotAcceptableError = -21860,
 	kOBEXConflictError = -21861,
@@ -49,6 +52,7 @@ enum {
 	kOBEXNotFoundError = -21863,
 	kOBEXNotImplementedError = -21864,
 	kOBEXPreconditionFailedError = -21865,
+#endif
 	kOBEXSessionBusyError = -21875,
 	kOBEXSessionNotConnectedError = -21876,
 	kOBEXSessionBadRequestError = -21877,
@@ -81,8 +85,27 @@ enum {
 	kOBEXHeaderIDCount = 0xC0,
 	kOBEXHeaderIDLength = 0xC3,
 	kOBEXHeaderIDTime4Byte = 0xC4,
-	kOBEXHeaderIDConnectionID = 0xCB
+	kOBEXHeaderIDConnectionID = 0xCB,
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+	kOBEXHeaderIDOBEX13WANUUID = 0x50,
+	kOBEXHeaderIDOBEX13ObjectClass = 0x51,
+	kOBEXHeaderIDOBEX13SessionParameters = 0x52,
+	kOBEXHeaderIDOBEX13SessionSequenceNumber = 0x93,
+	kOBEXHeaderIDOBEX13CreatorID = 0xCF,
+#endif
 };
+
+/* Test the encoding (bits 6 and 7) of an OBEX header identifier. */
+#define GET_HEADER_ID_IS_NULL_TERMINATED_UNICODE_TEXT(HEADER_ID) ( (HEADER_ID & 0xC0) == 0x00 )
+#define GET_HEADER_ID_IS_BYTE_SEQUENCE(HEADER_ID) ( (HEADER_ID & 0xC0) == 0x40 )
+#define GET_HEADER_ID_IS_1_BYTE_QUANTITY(HEADER_ID) ( (HEADER_ID & 0xC0) == 0x80 )
+#define GET_HEADER_ID_IS_4_BYTE_QUANTITY(HEADER_ID) ( (HEADER_ID & 0xC0) == 0xC0 )
+
+/* Set the encoding (bits 6 and 7) of an OBEX header identifier. */
+#define SET_HEADER_ID_IS_NULL_TERMINATED_UNICODE_TEXT(HEADER_ID) ( (HEADER_ID & 0x3F) )
+#define SET_HEADER_ID_IS_BYTE_SEQUENCE(HEADER_ID) ( (HEADER_ID & 0x3F) | 0x40 )
+#define SET_HEADER_ID_IS_1_BYTE_QUANTITY(HEADER_ID) ( (HEADER_ID & 0x3F) | 0x80 )
+#define SET_HEADER_ID_IS_4_BYTE_QUANTITY(HEADER_ID) ( (HEADER_ID & 0x3F) | 0xC0 )
 
 /* The OBEX operation codes. */
 enum {
@@ -102,8 +125,85 @@ enum {
 	kOBEXOpCodeUserDefinedEnd = 0x1F
 };
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The operations of the OBEX 1.3 session command. */
+enum {
+	kOBEXOpCodeCreateSession = 0x00,
+	kOBEXOpCodeCloseSession = 0x01,
+	kOBEXOpCodeSuspendSession = 0x02,
+	kOBEXOpCodeResumeSession = 0x03,
+	kOBEXOpCodeSetTimeout = 0x04
+};
+
+/* The tags of the OBEX 1.3 session parameters header. */
+enum {
+	kOBEXSessionParameterTagDeviceAddress = 0x00,
+	kOBEXSessionParameterTagNonce = 0x01,
+	kOBEXSessionParameterTagSessionID = 0x02,
+	kOBEXSessionParameterTagNextSequenceNumber = 0x03,
+	kOBEXSessionParameterTagTimeout = 0x04,
+	kOBEXSessionParameterTagSessionOpcode = 0x05
+};
+#endif
+
+/* The flags of the connect command. */
+enum {
+	kOBEXConnectFlagNone = 0,
+	kOBEXConnectFlagSupportMultipleItLMPConnections = 1 << 0,
+	kOBEXConnectFlag1Reserved = 1 << 1,
+	kOBEXConnectFlag2Reserved = 1 << 2,
+	kOBEXConnectFlag3Reserved = 1 << 3,
+	kOBEXConnectFlag4Reserved = 1 << 4,
+	kOBEXConnectFlag5Reserved = 1 << 5,
+	kOBEXConnectFlag6Reserved = 1 << 6,
+	kOBEXConnectFlag7Reserved = 1 << 7
+};
+
+/* The flags of the put command. */
+enum {
+	kOBEXPutFlagNone = 0,
+	kOBEXPutFlagGoToParentDirFirst = 1 << 0,
+	kOBEXPutFlagDontCreateDirectory = 1 << 1,
+	kOBEXPutFlag2Reserved = 1 << 2,
+	kOBEXPutFlag3Reserved = 1 << 3,
+	kOBEXPutFlag4Reserved = 1 << 4,
+	kOBEXPutFlag5Reserved = 1 << 5,
+	kOBEXPutFlag6Reserved = 1 << 6,
+	kOBEXPutFlag7Reserved = 1 << 7
+};
+
+/* The flags of the nonce of an authentication challenge. */
+enum {
+	kOBEXNonceFlagNone = 0,
+	kOBEXNonceFlagSendUserIDInResponse = 1 << 0,
+	kOBEXNonceFlagAccessModeReadOnly = 1 << 1,
+	kOBEXNonceFlag2Reserved = 1 << 2,
+	kOBEXNonceFlag3Reserved = 1 << 3,
+	kOBEXNonceFlag4Reserved = 1 << 4,
+	kOBEXNonceFlag5Reserved = 1 << 5,
+	kOBEXNonceFlag6Reserved = 1 << 6,
+	kOBEXNonceFlag7Reserved = 1 << 7
+};
+
+/* The character sets of an authentication realm. */
+enum {
+	kOBEXRealmASCII = 0x00,
+	kOBEXRealmISO88591 = 0x01,
+	kOBEXRealmISO88592 = 0x02,
+	kOBEXRealmISO88593 = 0x03,
+	kOBEXRealmISO88594 = 0x04,
+	kOBEXRealmISO88595 = 0x05,
+	kOBEXRealmISO88596 = 0x06,
+	kOBEXRealmISO88597 = 0x07,
+	kOBEXRealmISO88598 = 0x08,
+	kOBEXRealmISO88599 = 0x09,
+	kOBEXRealmUNICODE = 0xFF
+};
+
 /* The OBEX response codes, without and with the final bit. */
 enum {
+	kOBEXResponseCodeReservedRangeStart = 0x00,
+	kOBEXResponseCodeReservedRangeEnd = 0x0F,
 	kOBEXResponseCodeContinue = 0x10,
 	kOBEXResponseCodeContinueWithFinalBit = 0x90,
 	kOBEXResponseCodeSuccess = 0x20,
@@ -155,7 +255,7 @@ enum {
 	kOBEXResponseCodeGone = 0x4A,
 	kOBEXResponseCodeGoneWithFinalBit = 0xCA,
 	kOBEXResponseCodeLengthRequired = 0x4B,
-	kOBEXResponseCodeLengthRequiredWithFinalBit = 0xCB,
+	kOBEXResponseCodeLengthRequiredFinalBit = 0xCB,
 	kOBEXResponseCodePreconditionFailed = 0x4C,
 	kOBEXResponseCodePreconditionFailedWithFinalBit = 0xCC,
 	kOBEXResponseCodeRequestedEntityTooLarge = 0x4D,
@@ -182,40 +282,51 @@ enum {
 	kOBEXResponseCodeDatabaseLockedWithFinalBit = 0xE1
 };
 
+/* Test and remove the final bit (bit 7) of an OBEX response code. */
+#define IS_RESPONSE_CODE_FINAL_BIT_SET(RESPONSE_CODE) ( RESPONSE_CODE >> 7 )
+#define STRIP_RESPONSE_CODE_FINAL_BIT(RESPONSE_CODE) ( RESPONSE_CODE & 0x7F )
+
+/* The character set and encoding strings of the vCard and vEvent functions. */
+#define kCharsetStringISO88591 "CHARSET=ISO-8859-1"
+#define kCharsetStringUTF8 "UTF-8"
+#define kEncodingStringQuotedPrintable "QUOTED-PRINTABLE"
+#define kEncodingStringBase64 "BASE-64"
+#define kEncodingString8Bit "8BIT"
+
 /* The OBEX version of this implementation. */
 enum {
 	kOBEXVersion10 = 0x10
 };
 
 /* The keys of the header dictionaries of OBEXGetHeaders and OBEXHeadersToBytes. */
-extern const CFStringRef kOBEXHeaderIDKeyName;
-extern const CFStringRef kOBEXHeaderIDKeyType;
-extern const CFStringRef kOBEXHeaderIDKeyDescription;
-extern const CFStringRef kOBEXHeaderIDKeyTimeISO;
-extern const CFStringRef kOBEXHeaderIDKeyTime4Byte;
-extern const CFStringRef kOBEXHeaderIDKeyTarget;
-extern const CFStringRef kOBEXHeaderIDKeyHTTP;
-extern const CFStringRef kOBEXHeaderIDKeyBody;
-extern const CFStringRef kOBEXHeaderIDKeyEndOfBody;
-extern const CFStringRef kOBEXHeaderIDKeyWho;
-extern const CFStringRef kOBEXHeaderIDKeyAppParameters;
-extern const CFStringRef kOBEXHeaderIDKeyAuthorizationChallenge;
-extern const CFStringRef kOBEXHeaderIDKeyAuthorizationResponse;
-extern const CFStringRef kOBEXHeaderIDKeyObjectClass;
-extern const CFStringRef kOBEXHeaderIDKeyCount;
-extern const CFStringRef kOBEXHeaderIDKeyLength;
-extern const CFStringRef kOBEXHeaderIDKeyConnectionID;
-extern const CFStringRef kOBEXHeaderIDKeyUnknownUnicodeText;
-extern const CFStringRef kOBEXHeaderIDKeyUnknownByteSequence;
-extern const CFStringRef kOBEXHeaderIDKeyUnknown1ByteQuantity;
-extern const CFStringRef kOBEXHeaderIDKeyUnknown4ByteQuantity;
+extern CFStringRef kOBEXHeaderIDKeyName;
+extern CFStringRef kOBEXHeaderIDKeyType;
+extern CFStringRef kOBEXHeaderIDKeyDescription;
+extern CFStringRef kOBEXHeaderIDKeyTimeISO;
+extern CFStringRef kOBEXHeaderIDKeyTime4Byte;
+extern CFStringRef kOBEXHeaderIDKeyTarget;
+extern CFStringRef kOBEXHeaderIDKeyHTTP;
+extern CFStringRef kOBEXHeaderIDKeyBody;
+extern CFStringRef kOBEXHeaderIDKeyEndOfBody;
+extern CFStringRef kOBEXHeaderIDKeyWho;
+extern CFStringRef kOBEXHeaderIDKeyAppParameters;
+extern CFStringRef kOBEXHeaderIDKeyAuthorizationChallenge;
+extern CFStringRef kOBEXHeaderIDKeyAuthorizationResponse;
+extern CFStringRef kOBEXHeaderIDKeyObjectClass;
+extern CFStringRef kOBEXHeaderIDKeyCount;
+extern CFStringRef kOBEXHeaderIDKeyLength;
+extern CFStringRef kOBEXHeaderIDKeyConnectionID;
+extern CFStringRef kOBEXHeaderIDKeyUnknownUnicodeText;
+extern CFStringRef kOBEXHeaderIDKeyUnknownByteSequence;
+extern CFStringRef kOBEXHeaderIDKeyUnknown1ByteQuantity;
+extern CFStringRef kOBEXHeaderIDKeyUnknown4ByteQuantity;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030
-extern const CFStringRef kOBEXHeaderIDKeyByteSequence;
-extern const CFStringRef kOBEXHeaderIDKeyUserDefined;
+extern CFStringRef kOBEXHeaderIDKeyByteSequence;
+extern CFStringRef kOBEXHeaderIDKeyUserDefined;
 #endif
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
-extern const CFStringRef kOBEXHeaderIDKeyImgHandle;
-extern const CFStringRef kOBEXHeaderIDKeyImgDescriptor;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040 && MAC_OS_X_VERSION_MAX_ALLOWED < 1050
+extern CFStringRef kOBEXHeaderIDKeyImgHandle;
+extern CFStringRef kOBEXHeaderIDKeyImgDescriptor;
 #endif
 
 /* Make a dictionary from the headers of a packet, and a packet from a dictionary. */
@@ -255,7 +366,7 @@ extern OBEXError OBEXAddAuthorizationResponseHeader(const void *inHeaderData, ui
 extern OBEXError OBEXAddUserDefinedHeader(const void *inHeaderData, uint32_t inHeaderDataLength,
                                           CFMutableDictionaryRef dictRef);
 #endif
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040 && MAC_OS_X_VERSION_MAX_ALLOWED < 1050
 extern OBEXError OBEXAddImageHandleHeader(CFStringRef type, CFMutableDictionaryRef dictRef);
 extern OBEXError OBEXAddImageDescriptorHeader(const void *inHeaderData, uint32_t inHeaderDataLength,
                                               CFMutableDictionaryRef dictRef);
@@ -284,7 +395,7 @@ extern CFDataRef OBEXCreateVEvent(const char *inCharset, uint32_t inCharsetLengt
 	const char *inLocation, uint32_t inLocationLength, const char *inXIRMCLUID, uint32_t inXIRMCLUIDLength);
 
 /* The events of an OBEX session. */
-typedef UInt32 OBEXSessionEventType;
+typedef uint32_t OBEXSessionEventType;
 enum {
 	kOBEXSessionEventTypeConnectCommandResponseReceived = 0x4F434543,    /* 'OCEC' */
 	kOBEXSessionEventTypeDisconnectCommandResponseReceived = 0x4F434544, /* 'OCED' */
@@ -302,92 +413,106 @@ enum {
 };
 
 /* The data of the events: responses that a client gets. */
-typedef struct OBEXConnectCommandResponseData {
+typedef struct OBEXConnectCommandResponseData OBEXConnectCommandResponseData;
+struct OBEXConnectCommandResponseData {
 	OBEXOpCode serverResponseOpCode;
 	void *headerDataPtr;
 	size_t headerDataLength;
 	OBEXMaxPacketLength maxPacketSize;
 	OBEXVersion version;
 	OBEXFlags flags;
-} OBEXConnectCommandResponseData;
+};
 
-typedef struct OBEXDisconnectCommandResponseData {
+typedef struct OBEXDisconnectCommandResponseData OBEXDisconnectCommandResponseData;
+struct OBEXDisconnectCommandResponseData {
 	OBEXOpCode serverResponseOpCode;
 	void *headerDataPtr;
 	size_t headerDataLength;
-} OBEXDisconnectCommandResponseData;
+};
 
-typedef struct OBEXPutCommandResponseData {
+typedef struct OBEXPutCommandResponseData OBEXPutCommandResponseData;
+struct OBEXPutCommandResponseData {
 	OBEXOpCode serverResponseOpCode;
 	void *headerDataPtr;
 	size_t headerDataLength;
-} OBEXPutCommandResponseData;
+};
 
-typedef struct OBEXGetCommandResponseData {
+typedef struct OBEXGetCommandResponseData OBEXGetCommandResponseData;
+struct OBEXGetCommandResponseData {
 	OBEXOpCode serverResponseOpCode;
 	void *headerDataPtr;
 	size_t headerDataLength;
-} OBEXGetCommandResponseData;
+};
 
-typedef struct OBEXSetPathCommandResponseData {
+typedef struct OBEXSetPathCommandResponseData OBEXSetPathCommandResponseData;
+struct OBEXSetPathCommandResponseData {
 	OBEXOpCode serverResponseOpCode;
 	void *headerDataPtr;
 	size_t headerDataLength;
 	OBEXFlags flags;
 	OBEXConstants constants;
-} OBEXSetPathCommandResponseData;
+};
 
-typedef struct OBEXAbortCommandResponseData {
+typedef struct OBEXAbortCommandResponseData OBEXAbortCommandResponseData;
+struct OBEXAbortCommandResponseData {
 	OBEXOpCode serverResponseOpCode;
 	void *headerDataPtr;
 	size_t headerDataLength;
-} OBEXAbortCommandResponseData;
+};
 
 /* The data of the events: commands that a server gets. */
-typedef struct OBEXConnectCommandData {
+typedef struct OBEXConnectCommandData OBEXConnectCommandData;
+struct OBEXConnectCommandData {
 	void *headerDataPtr;
 	size_t headerDataLength;
 	OBEXMaxPacketLength maxPacketSize;
 	OBEXVersion version;
 	OBEXFlags flags;
-} OBEXConnectCommandData;
+};
 
-typedef struct OBEXDisconnectCommandData {
+typedef struct OBEXDisconnectCommandData OBEXDisconnectCommandData;
+struct OBEXDisconnectCommandData {
 	void *headerDataPtr;
 	size_t headerDataLength;
-} OBEXDisconnectCommandData;
+};
 
-typedef struct OBEXPutCommandData {
+typedef struct OBEXPutCommandData OBEXPutCommandData;
+struct OBEXPutCommandData {
 	void *headerDataPtr;
 	size_t headerDataLength;
 	size_t bodyDataLeftToSend;
-} OBEXPutCommandData;
+};
 
-typedef struct OBEXGetCommandData {
+typedef struct OBEXGetCommandData OBEXGetCommandData;
+struct OBEXGetCommandData {
 	void *headerDataPtr;
 	size_t headerDataLength;
-} OBEXGetCommandData;
+};
 
-typedef struct OBEXSetPathCommandData {
+typedef struct OBEXSetPathCommandData OBEXSetPathCommandData;
+struct OBEXSetPathCommandData {
 	void *headerDataPtr;
 	size_t headerDataLength;
 	OBEXFlags flags;
 	OBEXConstants constants;
-} OBEXSetPathCommandData;
+};
 
-typedef struct OBEXAbortCommandData {
+typedef struct OBEXAbortCommandData OBEXAbortCommandData;
+struct OBEXAbortCommandData {
 	void *headerDataPtr;
 	size_t headerDataLength;
-} OBEXAbortCommandData;
+};
 
-typedef struct OBEXErrorData {
+typedef struct OBEXErrorData OBEXErrorData;
+struct OBEXErrorData {
 	OBEXError error;
 	void *dataPtr;
 	size_t dataLength;
-} OBEXErrorData;
+};
 
 /* An event of an OBEX session. */
-typedef struct OBEXSessionEvent {
+typedef struct OBEXSessionEvent OBEXSessionEvent;
+struct OBEXSessionEvent {
 	OBEXSessionEventType type;
 	OBEXSessionRef session;
 	void *refCon;
@@ -409,7 +534,7 @@ typedef struct OBEXSessionEvent {
 		OBEXAbortCommandData abortCommandData;
 		OBEXErrorData errorData;
 	} u;
-} OBEXSessionEvent;
+};
 
 typedef void (*OBEXSessionEventCallback)(const OBEXSessionEvent *event);
 

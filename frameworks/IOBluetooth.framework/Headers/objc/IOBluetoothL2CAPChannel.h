@@ -10,6 +10,10 @@
 
 /* An L2CAP channel. The delegate gets the messages of
    IOBluetoothL2CAPChannelDelegate. */
+/* The keys of the configuration dictionary of an L2CAP channel. */
+#define kIOBluetoothL2CAPChannelMaxAllowedIncomingMTU @"MaxAllowedIncomingMTU"
+#define kIOBluetoothL2CAPChannelDesiredOutgoingMTU @"DesiredOutgoingMTU"
+
 @interface IOBluetoothL2CAPChannel : IOBluetoothObject {
 	void *_retro_IOBluetoothL2CAPChannel_reserved[13];
 }

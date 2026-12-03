@@ -11,6 +11,9 @@
 
 /* A device inquiry. The delegate gets the messages of
    IOBluetoothDeviceInquiryDelegate. */
+/* The name of the notification that the information of a found device changed. */
+#define kIOBluetoothDeviceInquiryInfoChangedNotification @"IOBluetoothDeviceInquiryInfoChanged"
+
 @interface IOBluetoothDeviceInquiry : NSObject {
 	void *_retro_IOBluetoothDeviceInquiry_reserved[16];
 }

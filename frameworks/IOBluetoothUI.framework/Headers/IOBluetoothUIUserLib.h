@@ -18,30 +18,7 @@
 extern "C" {
 #endif
 
-/* The options of a device search. */
-typedef UInt32 IOBluetoothDeviceSearchOptions;
-enum {
-	kSearchOptionsNone = 0,
-	kSearchOptionsAlwaysStartInquiry = (1L << 0),
-	kSearchOptionsDiscardCachedResults = (1L << 1)
-};
-
-/* The attributes of one device that a search looks for. */
-typedef struct IOBluetoothDeviceSearchDeviceAttributes {
-	BluetoothDeviceAddress address;
-	BluetoothDeviceName name;
-	BluetoothServiceClassMajor serviceClassMajor;
-	BluetoothDeviceClassMajor deviceClassMajor;
-	BluetoothDeviceClassMinor deviceClassMinor;
-} IOBluetoothDeviceSearchDeviceAttributes;
-
-/* The attributes of a device search. */
-typedef struct IOBluetoothDeviceSearchAttributes {
-	IOBluetoothDeviceSearchOptions options;
-	IOItemCount maxResults;
-	IOItemCount deviceAttributeCount;
-	IOBluetoothDeviceSearchDeviceAttributes *attributeList;
-} IOBluetoothDeviceSearchAttributes;
+/* The device search types are in <IOBluetooth/IOBluetoothUserLib.h>. */
 
 /* The options of the service browser. */
 typedef UInt32 IOBluetoothServiceBrowserControllerOptions;
