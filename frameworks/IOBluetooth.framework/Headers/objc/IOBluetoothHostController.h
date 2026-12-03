@@ -23,3 +23,9 @@
 - (NSString *)addressAsString;
 - (NSString *)nameAsString;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The notifications that the local host controller was powered on or off. */
+extern NSString * const IOBluetoothHostControllerPoweredOnNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern NSString * const IOBluetoothHostControllerPoweredOffNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif

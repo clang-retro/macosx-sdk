@@ -5,8 +5,9 @@
  */
 #import <Foundation/NSObject.h>
 #import <Foundation/NSRange.h>
+#import <Foundation/NSTextCheckingResult.h>
 
-@class NSArray, NSString;
+@class NSArray, NSString, NSDictionary, NSOrthography;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 @protocol NSSpellServerDelegate;
 #endif

@@ -5,7 +5,7 @@
 #import <Foundation/NSObject.h>
 #import <Foundation/NSRange.h>
 
-@class NSString;
+@class NSString, NSError, NSURL;
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 /* Options for the methods that read a data object from a file or a URL. */

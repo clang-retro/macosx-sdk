@@ -1829,6 +1829,26 @@ functions. Not declared: `IOAccelCreateSurface`, `IOFBSetVirtualBounds`,
 `IOMakeMatching`, `IOPSCreatePowerSource` and the System Configuration
 functions that IOKit exports.
 
+## IOBluetooth of 10.6 and 10.7
+
+These interfaces are in `MAC_OS_X_VERSION_MAX_ALLOWED` blocks of 1060
+and 1070:
+
+- The notifications of the host controller power (10.6) and of the
+  L2CAP channels (10.7).
+- `IOBluetoothIgnoreHIDDevice` and `IOBluetoothRemoveIgnoredHIDDevice`
+  (10.6), and the old names of the pack functions (`PackData` and
+  others).
+- The Hands-Free Profile of 10.7: `IOBluetoothHandsFree`,
+  `IOBluetoothHandsFreeDevice` and `IOBluetoothHandsFreeAudioGateway`,
+  their feature masks, the indicator, call and SMS keys, and
+  `IOBluetoothLaunchHandsFreeAgent`.
+
+The hands-free classes hold an array `_retro_<class>_reserved` in place
+of their instance variables. On i386, do not make subclasses of them.
+Not declared: the headset, SCO audio and RFCOMM audio classes, and
+`IOBluetoothDeviceRequestAuthentication`.
+
 ## The other frameworks of 10.7
 
 These frameworks are new in Mac OS X 10.7. Their headers are written

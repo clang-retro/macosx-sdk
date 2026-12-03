@@ -6,7 +6,7 @@
  */
 #import <Foundation/NSObject.h>
 
-@class NSData, NSError, NSString, NSURLAuthenticationChallenge, NSURLRequest, NSURLResponse;
+@class NSData, NSError, NSString, NSURLAuthenticationChallenge, NSURLRequest, NSURLResponse, NSURLProtectionSpace;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 @class NSURLDownloadInternal;
 #endif

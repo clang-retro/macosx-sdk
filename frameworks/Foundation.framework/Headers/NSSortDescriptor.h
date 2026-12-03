@@ -4,6 +4,7 @@
  * Written from the published Foundation documentation.
  */
 #import <Foundation/NSArray.h>
+#import <Foundation/NSSet.h>
 
 /* A key, an order and a selector that compare two objects. */
 @interface NSSortDescriptor : NSObject <NSCoding, NSCopying> {

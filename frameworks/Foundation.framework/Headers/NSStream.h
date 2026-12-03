@@ -5,7 +5,7 @@
  */
 #import <Foundation/NSObject.h>
 
-@class NSData, NSDictionary, NSError, NSHost, NSInputStream, NSOutputStream, NSRunLoop, NSString;
+@class NSData, NSDictionary, NSError, NSHost, NSInputStream, NSOutputStream, NSRunLoop, NSString, NSURL;
 
 /* The states of a stream. */
 typedef enum {

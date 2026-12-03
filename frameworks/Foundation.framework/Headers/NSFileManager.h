@@ -8,6 +8,7 @@
 #include <CoreFoundation/CFBase.h>
 #import <Foundation/NSEnumerator.h>
 #import <Foundation/NSDictionary.h>
+#import <Foundation/NSPathUtilities.h>
 
 @class NSArray, NSData, NSDate, NSDirectoryEnumerator, NSError, NSNumber, NSString;
 

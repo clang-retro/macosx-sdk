@@ -5,7 +5,7 @@
 #import <Foundation/NSObject.h>
 #import <Foundation/NSEnumerator.h>
 
-@class NSArray, NSString, NSSet;
+@class NSArray, NSString, NSSet, NSURL, NSError;
 
 /* A set of key and value pairs that does not change after it is made. */
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050

@@ -6,7 +6,7 @@
 #import <Foundation/NSRange.h>
 #import <Foundation/NSEnumerator.h>
 
-@class NSString, NSData, NSIndexSet;
+@class NSString, NSData, NSIndexSet, NSURL, NSError;
 
 /* An ordered list of objects that does not change after it is made. */
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050

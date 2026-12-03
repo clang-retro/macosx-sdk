@@ -35,6 +35,11 @@
 #import <IOBluetooth/objc/IOBluetoothDevicePair.h>
 #import <IOBluetooth/objc/IOBluetoothHostController.h>
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#import <IOBluetooth/objc/IOBluetoothHandsFree.h>
+#import <IOBluetooth/objc/IOBluetoothHandsFreeDevice.h>
+#import <IOBluetooth/objc/IOBluetoothHandsFreeAudioGateway.h>
+#endif
 #endif
 
 #endif
