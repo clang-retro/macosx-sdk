@@ -1,5 +1,4 @@
 @List
-@Message
 @NSActionCell
 @NSAffineTransform
 @NSAppleEventDescriptor
@@ -65,7 +64,6 @@
 @NSException
 @NSExceptionHandler
 @NSExistsCommand
-@NSFileAttributes
 @NSFileHandle
 @NSFileManager
 @NSFileWrapper
@@ -88,7 +86,6 @@
 @NSInputManager
 @NSInputServer
 @NSInvocation
-@NSKeyBindingManager
 @NSLayoutManager
 @NSLock
 @NSLogicalTest
@@ -104,7 +101,6 @@
 @NSMessagePortNameServer
 @NSMethodSignature
 @NSMiddleSpecifier
-@NSMouseTracker
 @NSMoveCommand
 @NSMovie
 @NSMovieView
@@ -165,7 +161,6 @@
 @NSRulerMarker
 @NSRulerView
 @NSRunLoop
-@NSRunStorage
 @NSSavePanel
 @NSScanner
 @NSScreen
@@ -190,7 +185,6 @@
 @NSSliderCell
 @NSSocketPort
 @NSSocketPortNameServer
-@NSSortedArray
 @NSSound
 @NSSpecifierTest
 @NSSpellChecker
@@ -200,12 +194,9 @@
 @NSStatusItem
 @NSStepper
 @NSStepperCell
-@NSStorage
 @NSString
-@NSSurface
 @NSTabView
 @NSTabViewItem
-@NSTabWell
 @NSTableColumn
 @NSTableHeaderCell
 @NSTableHeaderView
@@ -225,7 +216,6 @@
 @NSTimer
 @NSToolbar
 @NSToolbarItem
-@NSToolbarItemViewer
 @NSTypesetter
 @NSURL
 @NSURLHandle
@@ -242,7 +232,6 @@
 @Protocol
 @ScreenSaverDefaults
 @ScreenSaverView
-@_NSSparseArray
 AEBuildAppleEvent
 AEBuildDesc
 AEBuildParameters
@@ -384,7 +373,6 @@ ATSFontGetFontFamilyResource
 ATSFontGetGeneration
 ATSFontGetHorizontalMetrics
 ATSFontGetName
-ATSFontGetNativeCurveType
 ATSFontGetPostScriptName
 ATSFontGetTable
 ATSFontGetTableDirectory
@@ -978,7 +966,6 @@ CFNotificationCenterGetTypeID
 CFNotificationCenterPostNotification
 CFNotificationCenterRemoveEveryObserver
 CFNotificationCenterRemoveObserver
-CFNotificationCenterSetSuspended
 CFNumberCompare
 CFNumberCreate
 CFNumberGetByteSize
@@ -2110,7 +2097,6 @@ CalcMask
 CalcMenuSize
 CalcVis
 CalcVisBehind
-CallComponent
 CallComponentCanDo
 CallComponentClose
 CallComponentDispatch
@@ -2188,7 +2174,6 @@ ClockSetTimeBase
 ClockStartStopChanged
 ClockTimeChanged
 CloneCollection
-CloneMenu
 CloneWindow
 CloseComponent
 CloseComponentResFile
@@ -2405,7 +2390,6 @@ CurveLengthToPoint
 CurveNewPath
 CurvePathPointToLength
 CurveSetPathPoint
-CustomGetFilePreview
 CutMovieSelection
 DA
 DC
@@ -3538,7 +3522,6 @@ GetApplicationDockTileMenu
 GetApplicationEventTarget
 GetApplicationScript
 GetApplicationTextEncoding
-GetAuxiliaryControlRecord
 GetAvailableWindowAttributes
 GetAvailableWindowPositioningBounds
 GetBackColor
@@ -3566,7 +3549,6 @@ GetCallBackType
 GetCaretTime
 GetCatInfoNoName
 GetClip
-GetClockTime
 GetCodecInfo
 GetCodecNameList
 GetCollectionDefaultAttributes
@@ -4705,7 +4687,6 @@ IOConnectTrap4
 IOConnectTrap5
 IOConnectTrap6
 IOConnectUnmapMemory
-IOCreateDisplayInfoDictionary
 IOCreatePlugInInterfaceForService
 IOCreateReceivePort
 IODataQueueAllocateNotificationPort
@@ -4784,7 +4765,6 @@ IOIteratorNext
 IOIteratorReset
 IOKitGetBusyState
 IOKitWaitQuiet
-IOMakeMatching
 IOMapMemory
 IOMasterPort
 IONetworkClose
@@ -5947,7 +5927,6 @@ MIDISetupRemoveDevice
 MIDISetupRemoveExternalDevice
 MIDISetupToData
 MIDISourceCreate
-MKGetTimeBaseInfo
 MPAllocate
 MPAllocateAligned
 MPAllocateTaskStorageIndex
@@ -6290,9 +6269,6 @@ MusicSequenceReverse
 MusicSequenceSaveSMF
 MusicSequenceSetAUGraph
 MusicSequenceSetMIDIEndpoint
-MusicSetController
-MusicSetInstrument
-MusicSetInstrumentNumber
 MusicSetKnob
 MusicSetMIDIProc
 MusicSetMasterTune
@@ -6353,12 +6329,10 @@ NASaveMusicConfiguration
 NASendMIDI
 NASetAtomicInstrument
 NASetController
-NASetInstrument
 NASetInstrumentNumber
 NASetInstrumentNumberInterruptSafe
 NASetKnob
 NASetNoteChannelBalance
-NASetNoteChannelInstrument
 NASetNoteChannelSoundLocalization
 NASetNoteChannelVolume
 NAStuffToneDescription
@@ -6380,7 +6354,6 @@ NDR_record
 NL
 NMInstall
 NMRemove
-NO
 NONL
 NPickColor
 NS
@@ -7102,7 +7075,6 @@ NSZoneFromPointer
 NSZoneMalloc
 NSZoneName
 NSZoneRealloc
-NULL
 NXAllocErrorData
 NXCombineCpuSubtypes
 NXCompareHashTables
@@ -7558,7 +7530,6 @@ NewWindow
 NewWindowDefUPP
 NewWindowPaintUPP
 NewWindowTitleDrawingUPP
-Nil
 NoPurgePixels
 NormalizeThemeDrawingState
 NoteAlert
@@ -9084,8 +9055,6 @@ SCardTransmit
 SDOT
 SE
 SF
-SFGetFilePreview
-SFPGetFilePreview
 SGAddExtendedFrameReference
 SGAddExtendedMovieData
 SGAddFrame
@@ -9834,7 +9803,6 @@ SizeDialogItem
 SizeJavaControl
 SizeWindow
 SkewMatrix
-Sleep
 SleepQInstall
 SleepQRemove
 SlopeFromAngle
@@ -9922,7 +9890,6 @@ SpriteWorldHitTest
 SpriteWorldIdle
 StackSpace
 StandardAlert
-StandardGetFilePreview
 StandardGlyphs
 StartMovie
 StdArc
@@ -10514,7 +10481,6 @@ XS
 XT
 XX
 XorRgn
-YES
 YieldToAnyThread
 YieldToThread
 ZoomRects
@@ -10588,9 +10554,6 @@ atol
 authnone_create
 authunix_create
 authunix_create_default
-bb_disable_bluebox
-bb_enable_bluebox
-bb_settaskenv
 bcmp
 bcopy
 bind
@@ -10764,11 +10727,7 @@ des_3ecb_encrypt
 des_cbc_cksum
 des_cbc_encrypt
 des_cblock_print_file
-des_check_key_parity
-des_crypt
 des_ecb_encrypt
-des_fcrypt
-des_fixup_key_parity
 des_generate_random_block
 des_init_random_number_generator
 des_is_weak_key
@@ -10778,8 +10737,6 @@ des_pcbc_encrypt
 des_quad_cksum
 des_random_key
 des_read_password
-des_read_pw_string
-des_set_key
 des_set_random_generator_seed
 des_set_sequence_number
 des_string_to_key
@@ -10787,7 +10744,6 @@ dest_all_tkts
 dest_tkt
 destroy_fftsetup
 devname
-diagCall
 difftime
 disable_bluebox
 div
@@ -11051,8 +11007,6 @@ getegid
 getenv
 geteuid
 getfh
-getfnum
-getfontname
 getfsent
 getfsfile
 getfsspec
@@ -11516,8 +11470,6 @@ glRotated
 glRotatef
 glSampleCoverage
 glSampleCoverageARB
-glSamplePass
-glSamplePassARB
 glScaled
 glScalef
 glScissor
@@ -12739,11 +12691,6 @@ mig_reply_setup
 mig_strncpy
 mincore
 minherit
-mk_timer_arm
-mk_timer_cancel
-mk_timer_create
-mk_timer_destroy
-mk_wait_until
 mkdir
 mkfifo
 mknod
@@ -12870,7 +12817,6 @@ nibind_ping_1
 nibind_register_1
 nibind_unregister_1
 nice
-nil
 nl
 nlist
 nocbreak
@@ -13391,7 +13337,6 @@ sys_nerr
 sys_siglist
 sys_signame
 syscall
-syscall_thread_switch
 sysconf
 sysctl
 sysctlbyname
@@ -13731,11 +13676,6 @@ vm_upl_map
 vm_upl_unmap
 vm_wire
 vm_write
-vmm_dispatch
-vmm_get_features
-vmm_get_version
-vmm_init_context
-vmm_stop_vm
 vmul
 vnextafterf
 vpowf
