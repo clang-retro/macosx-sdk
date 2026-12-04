@@ -36,7 +36,7 @@ The CI job writes the table to the summary of each run.
 
 ## Measured private names
 
-For Mac OS X 10.5, 10.6 and 10.7, a measurement of Apple's SDK gives
+For each release from Mac OS X 10.0 to 10.7, a measurement of Apple's SDK gives
 the private names. The file `exports/RELEASE/declared` lists the
 exported names that the headers of Apple's SDK contain, one name on
 each line. An Objective-C class has `@` before its name. When this file
@@ -66,6 +66,12 @@ The 10.4 and 10.5 files have the names of i386 only. The clang of the
 measurement cannot compile for PowerPC Darwin. The ppc measurements of
 10.4 and 10.5 use the same files. The 10.4 file is a measurement of the
 10.4u SDK.
+
+The files of 10.0 to 10.3 are measurements of the ppc SDKs of these
+releases (`MacOSX10.3.9.sdk`, `MacOSX10.2.8.sdk`, and the headers of
+the 10.0 and 10.1 Developer Tools). Most of these headers do not
+compile with the clang of the measurement, thus these files hold only
+the "text" names.
 
 From Mac OS X 10.7, `libSystem` re-exports the libraries of
 `/usr/lib/system` (`libsystem_c`, `libsystem_kernel`, `libdispatch` and

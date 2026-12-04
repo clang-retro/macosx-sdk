@@ -17,10 +17,8 @@ steps:
 2. It collects the C functions, the variables and the Objective-C
    classes that each public framework and library exports.
 3. It removes the private names. These are the names that Apple's SDK
-   does not declare. For 10.5 to 10.7, a measurement of Apple's SDK
+   does not declare. For each release, a measurement of Apple's SDK
    gives them (refer to [Parity](parity.md#measured-private-names)).
-   For 10.0 to 10.4, patterns give them (refer to
-   [Parity](parity.md#private-names)).
 4. It preprocesses the headers of each framework and library with clang,
    for the release and the architecture, and counts the names that the
    headers declare.
@@ -69,14 +67,14 @@ The script uses the same headers as `build-sysroot.sh`:
 <!-- completeness table start -->
 | Release | Architecture | Public names | Declared | Completeness |
 | --- | --- | ---: | ---: | ---: |
-| 10.0 | ppc | 21012 | 15230 | 72% |
-| **10.0** | all | 21012 | 15230 | **72%** |
-| 10.1 | ppc | 19699 | 16391 | 83% |
-| **10.1** | all | 19699 | 16391 | **83%** |
-| 10.2 | ppc | 24253 | 21181 | 87% |
-| **10.2** | all | 24253 | 21181 | **87%** |
-| 10.3 | ppc | 30715 | 27660 | 90% |
-| **10.3** | all | 30715 | 27660 | **90%** |
+| 10.0 | ppc | 15571 | 15230 | 97% |
+| **10.0** | all | 15571 | 15230 | **97%** |
+| 10.1 | ppc | 17020 | 16391 | 96% |
+| **10.1** | all | 17020 | 16391 | **96%** |
+| 10.2 | ppc | 21657 | 21181 | 97% |
+| **10.2** | all | 21657 | 21181 | **97%** |
+| 10.3 | ppc | 27989 | 27660 | 98% |
+| **10.3** | all | 27989 | 27660 | **98%** |
 | 10.4 | i386 | 33921 | 33655 | 99% |
 | 10.4 | ppc | 34553 | 34270 | 99% |
 | **10.4** | all | 68474 | 67925 | **99%** |
@@ -89,5 +87,5 @@ The script uses the same headers as `build-sysroot.sh`:
 | 10.7 | i386 | 45644 | 44037 | 96% |
 | 10.7 | x86_64 | 37606 | 36210 | 96% |
 | **10.7** | all | 83250 | 80247 | **96%** |
-| **All** | all | 406514 | 383521 | **94%** |
+| **All** | all | 393072 | 383521 | **97%** |
 <!-- completeness table end -->
