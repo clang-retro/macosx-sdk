@@ -30,5 +30,9 @@
 #import <QuartzCore/CAEmitterLayer.h>
 #import <QuartzCore/CAValueFunction.h>
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#import <QuartzCore/CARemoteLayerServer.h>
+#import <QuartzCore/CARemoteLayerClient.h>
+#endif
 
 #endif

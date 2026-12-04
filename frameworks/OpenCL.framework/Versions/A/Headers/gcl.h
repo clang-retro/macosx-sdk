@@ -114,6 +114,14 @@ extern double gcl_stop_timer(cl_timer t) __OSX_AVAILABLE_STARTING(__MAC_10_7, __
 /* Return the OpenCL context of the dispatch queues of OpenCL. */
 extern cl_context gcl_get_context(void) __OSX_AVAILABLE_STARTING(__MAC_10_7, __IPHONE_NA);
 
+/* The type of an image object (a cl_mem_object_type value, for example CL_MEM_OBJECT_IMAGE2D). */
+typedef cl_mem_object_type cl_image_type;
+
+/* Get the image formats of IMAGE_TYPE that DEVICE_ID supports: at most NUM_ENTRIES into IMAGE_FORMATS, and their number into NUM_IMAGE_FORMATS. */
+extern void gcl_get_supported_image_formats(cl_device_id device_id, cl_image_type image_type,
+    unsigned int num_entries, cl_image_format *image_formats, unsigned int *num_image_formats)
+    __OSX_AVAILABLE_STARTING(__MAC_10_7, __IPHONE_NA);
+
 /* Return the OpenCL device of the dispatch queue QUEUE. */
 extern cl_device_id gcl_get_device_id_with_dispatch_queue(dispatch_queue_t queue)
     __OSX_AVAILABLE_STARTING(__MAC_10_7, __IPHONE_NA);

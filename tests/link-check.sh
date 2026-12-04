@@ -316,13 +316,16 @@ for release in "$@"; do
     case $release in
     10.[5-7])
       netfs=; case $release in 10.[67]) netfs="-framework NetFS" ;; esac
+      opencl=; case $release in 10.7) opencl="-framework OpenCL" ;; esac
       build "$arch" "$release" gaps105 "$here/link/gaps105.c" -framework FWAUserLib \
         -framework IOKit -framework Kerberos -framework CoreMIDI -framework Accelerate \
         -framework CoreVideo -framework ICADevices -framework JavaScriptCore -framework DirectoryService \
         -framework AudioToolbox $netfs -framework SystemConfiguration -framework PCSC -framework DVDPlayback \
-        -framework OpenGL -framework AppleShareClientCore -framework Carbon -framework CoreFoundation
+        -framework OpenGL -framework AppleShareClientCore -framework DiskArbitration -framework QuickLook \
+        $opencl -framework Carbon -framework CoreFoundation
+      jfe=; case $release in 10.5) jfe="-framework JavaFrameEmbedding" ;; esac
       build "$arch" "$release" gaps105objc "$here/link/gaps105objc.m" -framework RubyCocoa \
-        -framework IOBluetoothUI -framework IOBluetooth -framework Cocoa -lobjc
+        -framework IOBluetoothUI -framework IOBluetooth -framework QuartzCore $jfe -framework Cocoa -lobjc
       build "$arch" "$release" carbon105 "$here/link/carbon105.c" -framework Carbon -framework QuickTime \
         -framework ApplicationServices -framework CoreServices -framework CoreFoundation ;;
     esac

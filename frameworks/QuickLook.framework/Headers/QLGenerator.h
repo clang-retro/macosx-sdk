@@ -66,6 +66,10 @@ QL_EXPORT void QLPreviewRequestSetDataRepresentation(QLPreviewRequestRef preview
     CFStringRef contentTypeUTI, CFDictionaryRef properties);
 QL_EXPORT void QLPreviewRequestSetURLRepresentation(QLPreviewRequestRef preview, CFURLRef url,
     CFStringRef contentTypeUTI, CFDictionaryRef properties);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060
+/* Give the preview as web content (10.5 only; use the data representation with the HTML type later). */
+QL_EXPORT void QLPreviewRequestSetWebContent(QLPreviewRequestRef preview, CFDataRef data, CFDictionaryRef properties);
+#endif
 /* Draw the preview into a bitmap or a PDF context, then give it with
    FlushContext. */
 QL_EXPORT CGContextRef QLPreviewRequestCreateContext(QLPreviewRequestRef preview, CGSize size,

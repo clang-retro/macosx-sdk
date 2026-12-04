@@ -1292,12 +1292,16 @@ OS X:
 
 - `cl_gl_ext.h`: the `cl_APPLE_gl_sharing` extension
   (`CL_CONTEXT_PROPERTY_USE_CGL_SHAREGROUP_APPLE`,
-  `clGetGLContextInfoAPPLE`), and on 10.7 `clCreateEventFromGLsyncKHR`.
+  `clGetGLContextInfoAPPLE`), and on 10.7 `clCreateEventFromGLsyncKHR`,
+  `clCreateImageFromIOSurface2DAPPLE` and `clSetKernelArgByNameAPPLE`
+  (Mac OS X declares the last one in `cl_ext.h`, which is the Khronos
+  file here).
 - `gcl.h` (10.7): the Grand Central Dispatch interface of OpenCL
-  (`gcl_create_dispatch_queue`, `gcl_malloc`, `gcl_create_image` and the
-  other documented functions). The functions that only the code that
-  Xcode makes from `.cl` files calls (`gclExecKernelAPPLE` and others)
-  are not declared, because they are not documented.
+  (`gcl_create_dispatch_queue`, `gcl_malloc`, `gcl_create_image`,
+  `gcl_get_supported_image_formats` and the other documented functions).
+- `gcl_priv.h` (10.7): the functions that only the code that Xcode makes
+  from `.cl` files calls (`gclExecKernelAPPLE` and others), as in Mac
+  OS X.
 - `IOSurface.framework` (`IOSurface.h`, `IOSurfaceAPI.h`,
   `IOSurfaceBase.h`): the IOSurface interface of 10.6, and the use
   count and XPC functions of 10.7 in `MAC_OS_X_VERSION_MAX_ALLOWED >=
@@ -1665,6 +1669,7 @@ that exports it.
 | SyncServices (10.4 and later) | `SyncServices.h`, `ISync*.h`, `SyncServicesErrors.h` | `ISyncManager`, `ISyncClient`, `ISyncSession`, `ISyncChange`, `ISyncRecordSnapshot`, the filters, the exceptions and the client types. Mac OS X 10.5 adds `ISyncSessionDriver` and its data source and delegate methods, `ISyncRecordReference`, the `ISyncUIHelper` and `ISyncConflictPropertyType` protocols and the error codes. These names are not there because they are private: the names of the entities, attributes, relationships and enumeration values of the Apple schemas (`ISyncEntity_*`, `ISyncAttribute_*`, `ISyncRelationship_*`, `ISyncEnumValue_*`), the keys of the schema and client description files, the sync plan, conflict, truth pusher and airbag keys, the `ISD*` engine and the concrete classes. |
 | ScreenSaver (10.0 and later) | `ScreenSaver.h`, `ScreenSaverView.h`, `ScreenSaverDefaults.h` | `ScreenSaverView`, `ScreenSaverDefaults` and the inline functions `SSRandomIntBetween`, `SSRandomFloatBetween`, `SSRandomPointForSizeWithinRect` and `SSCenteredRectInRect`. |
 | ExceptionHandling (10.0 and later) | `ExceptionHandling.h`, `NSExceptionHandler.h` | `NSExceptionHandler`, its delegate methods and masks, and `NSExceptionHandlerResume`. |
+| JavaFrameEmbedding (10.5) | `JavaFrameView.h` | `JavaFrameView`, a Cocoa view that shows a `java.awt.Frame`. |
 | JavaScriptCore (10.4 and later) | `JavaScriptCore.h`, `JavaScript.h` and the `JS*.h` headers | The C interface of the JavaScript engine: contexts, values, objects, classes and strings. From 10.6: the context groups and `JSObjectMakeArray`, `Date`, `Error` and `RegExp`. From 10.7: the JSON functions. |
 | Message (10.0 and later) | `Message.h`, `NSMailDelivery.h` | `NSMailDelivery` and the format and protocol names. |
 | NetFS (10.6 and later) | `NetFSPlugin.h`, `NetFSUtil.h` | The helper functions of a network file system plug-in (`NetFS_CreateInterface`, `NetFSQueryInterface` and the reference count functions), and `NetFSCFStringtoCString`. |
@@ -1707,6 +1712,8 @@ and `pwr_mgt/IOPMLib.h`).
 functions and `kSCNetworkInterfaceTypeIPSec` of 10.6, and gives
 `SCError` a prototype from 10.6.
 `IOKit-versions-10.7-graphics.patch` adds `IOFBSetVirtualBounds` (10.7).
+`DiskArbitration-releases-10.7.patch` adds `DASessionSetDispatchQueue`
+(10.7).
 
 ## The C library and kernel headers of 10.6
 

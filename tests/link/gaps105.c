@@ -24,6 +24,12 @@
 #include <IOKit/graphics/IOGraphicsLib.h>
 #include <AppleShareClientCore/afpHLMount.h>
 #include <Carbon/Carbon.h>
+#include <DiskArbitration/DiskArbitration.h>
+#include <QuickLook/QuickLook.h>
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
+#include <OpenCL/opencl.h>
+#include <OpenCL/gcl_priv.h>
+#endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
 #include <NetFS/NetFSPlugin.h>
 #include <NetFS/NetFSUtil.h>
@@ -141,6 +147,7 @@ int main(void)
 			(void *)IconRefToHIShape,
 #if MAC_OS_X_VERSION_MIN_REQUIRED < 1060
 			(void *)PMTicketCopyKeys,
+			(void *)QLPreviewRequestSetWebContent,
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
 			(void *)JSContextGroupCreate,
@@ -180,6 +187,13 @@ int main(void)
 			(void *)PMPrinterCreatePaperInfoListForMenu,
 			(void *)&kAXAutocorrectedTextAttribute,
 			(void *)vImagePremultipliedAlphaBlend_BGRA8888,
+			(void *)DASessionSetDispatchQueue,
+			(void *)clSetKernelArgByNameAPPLE,
+			(void *)clCreateImageFromIOSurface2DAPPLE,
+			(void *)gcl_get_supported_image_formats,
+			(void *)gclExecKernelAPPLE,
+			(void *)gclSetKernelArgSamplerAPPLE,
+			(void *)gclRegisterBlockKernelMap,
 #endif
 		};
 

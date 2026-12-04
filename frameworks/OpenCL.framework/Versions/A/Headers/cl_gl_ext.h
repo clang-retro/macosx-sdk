@@ -14,6 +14,10 @@ extern "C" {
 #endif
 
 #include <OpenCL/cl_gl.h>
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#include <IOSurface/IOSurface.h>
+#endif
 
 /* cl_APPLE_gl_sharing: the context property that gives the CGL share group. */
 #define cl_APPLE_gl_sharing 1
@@ -44,6 +48,21 @@ clGetGLContextInfoAPPLE(cl_context context, void *platform_gl_ctx,
 /* Make an event in CONTEXT that completes when the OpenGL sync object SYNC is signaled. */
 extern CL_API_ENTRY cl_event CL_API_CALL
 clCreateEventFromGLsyncKHR(cl_context context, cl_GLsync sync, cl_int *errcode_ret) CL_EXT_SUFFIX__VERSION_1_1;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Make a 2D image object in CONTEXT from the IOSurface IOSURFACE, with the format IMAGE_FORMAT (10.7 and later). */
+extern CL_API_ENTRY cl_mem CL_API_CALL
+clCreateImageFromIOSurface2DAPPLE(cl_context /* context */, cl_mem_flags /* flags */,
+                                  const cl_image_format * /* image_format */, size_t /* image_width */,
+                                  size_t /* image_height */, IOSurfaceRef /* iosurface */,
+                                  cl_int * /* errcode_ret */) CL_EXT_SUFFIX__VERSION_1_1;
+
+/* Set the kernel argument ARG_NAME of KERNEL to ARG_VALUE (ARG_SIZE bytes) (10.7 and later). Mac OS X
+   declares this function in cl_ext.h; cl_ext.h here is the Khronos file without change. */
+extern CL_API_ENTRY cl_int CL_API_CALL
+clSetKernelArgByNameAPPLE(cl_kernel /* kernel */, const char * /* arg_name */, size_t /* arg_size */,
+                          const void * /* arg_value */) CL_EXT_SUFFIX__VERSION_1_1;
+#endif
 
 #ifdef __cplusplus
 }

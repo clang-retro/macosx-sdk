@@ -77,6 +77,23 @@ extern void DASessionScheduleWithRunLoop( DASessionRef session, CFRunLoopRef run
 
 extern void DASessionUnscheduleFromRunLoop( DASessionRef session, CFRunLoopRef runLoop, CFStringRef runLoopMode );
 
+/*
+ * clang-retro macosx-sdk added this function of Mac OS X 10.7 on
+ * 2026-12-04, written from the published Disk Arbitration documentation.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#include <dispatch/dispatch.h>
+
+/*!
+ * @function   DASessionSetDispatchQueue
+ * @abstract   Schedules the session on a dispatch queue, or unschedules it when queue is NULL.
+ * @param      session The session.
+ * @param      queue   The dispatch queue.
+ */
+
+extern void DASessionSetDispatchQueue( DASessionRef session, dispatch_queue_t queue );
+#endif
+
 /*!
  * @typedef   DAApprovalSessionRef
  * Type of a reference to DAApprovalSession instances.
