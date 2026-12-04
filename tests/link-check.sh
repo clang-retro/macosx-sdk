@@ -305,6 +305,10 @@ for release in "$@"; do
     10.1) build "$arch" "$release" early101 "$here/link/early101.c" -framework Kerberos -framework PCSC ;;
     esac
     case $release in
+    10.[4-7]) build "$arch" "$release" gaps104 "$here/link/gaps104.c" -framework CoreServices \
+        -framework DVDPlayback -framework Carbon -framework vecLib ;;
+    esac
+    case $release in
     10.4|10.5)
       build "$arch" "$release" devicemodules "$here/link/devicemodules.c" -framework FWAUserLib \
         -framework ICADevices -framework DVComponentGlue -framework AGL -framework OpenGL \

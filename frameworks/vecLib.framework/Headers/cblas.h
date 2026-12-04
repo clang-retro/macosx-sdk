@@ -206,6 +206,11 @@ void SetBLASParamErrorProc(BLASParamErrorProc ErrorProc);
 void cblas_xerbla(int p, const char *rout, const char *form, ...) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 void cblas_errprn(int ierr, int info, char *form, ...) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
+/* Releases the memory that the BLAS uses for the threads of the caller (Mac OS X 10.4 and later). */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+void ATLU_DestroyThreadMemory() AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

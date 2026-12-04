@@ -181,6 +181,7 @@ CHECK(FSVolumeInfoParam, 72);
 #else
 CHECK(XCInfoPBRec, 52);
 CHECK(XVolumeParam, 138);
+CHECK(FSRangeLockParam, 46);
 CHECK(FSRefForkIOParam, 54);
 CHECK(FSPermissionInfo, 16);
 CHECK(CSParam, 76);

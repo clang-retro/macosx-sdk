@@ -35,6 +35,7 @@ extern "C" {
 typedef struct FSFileOperationClientContext FSFileOperationClientContext;
 typedef struct XCInfoPBRec XCInfoPBRec;
 typedef struct XVolumeParam XVolumeParam;
+typedef struct FSRangeLockParam FSRangeLockParam;
 typedef struct FSRefForkIOParam FSRefForkIOParam;
 typedef struct FSPermissionInfo FSPermissionInfo;
 typedef struct CSParam CSParam;
@@ -431,6 +432,38 @@ typedef XVolumeParam *XVolumeParamPtr;
 extern OSErr PBXGetVolInfoSync(XVolumeParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr PBXGetVolInfoAsync(XVolumeParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+struct FSRangeLockParam {
+    QElemPtr qLink;
+    short qType;
+    short ioTrap;
+    Ptr ioCmdAddr;
+    IOCompletionUPP ioCompletion;
+    volatile OSErr ioResult;
+    SInt16 forkRefNum;
+    UInt64 requestCount;
+    UInt16 positionMode;
+    SInt64 positionOffset;
+    UInt64 rangeStart;
+};
+
+typedef FSRangeLockParam *FSRangeLockParamPtr;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+extern OSStatus PBXLockRangeSync(FSRangeLockParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+extern OSStatus PBXLockRangeAsync(FSRangeLockParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+extern OSStatus PBXUnlockRangeSync(FSRangeLockParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+extern OSStatus PBXUnlockRangeAsync(FSRangeLockParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+#endif
 
 struct FSRefForkIOParam {
     QElemPtr qLink;
