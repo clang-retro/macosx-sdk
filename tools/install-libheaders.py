@@ -82,7 +82,7 @@ def subst(source, dest, values):
     """Write SOURCE to DEST with each @NAME@ replaced by VALUES[NAME], as configure does."""
     with open(source) as f:
         text = f.read()
-    text = re.sub(r"@([A-Z_]+)@", lambda m: values[m.group(1)], text)
+    text = re.sub(r"@([A-Z_][A-Z0-9_]*)@", lambda m: values[m.group(1)], text)
     with open(dest, "w") as f:
         f.write(text)
 
@@ -149,7 +149,36 @@ def libxml2(src, sysroot, work, out):
     names = makefile_list(tree, "include/libxml/Makefile.am", "xmlinc_HEADERS")
     names += makefile_list(tree, "include/libxml/Makefile.am", "nodist_xmlinc_HEADERS")
     names = sorted(set(names) | {"xmlversion.h"})
-    return install(tree, out, [("libxml2/libxml/" + n, "include/libxml/" + n) for n in names])
+    n = install(tree, out, [("libxml2/libxml/" + n, "include/libxml/" + n) for n in names])
+    return n + libxml2_273(src, release_out(out, "10.6"))
+
+
+def libxml2_273(src, out):
+    """libxml2 2.7.3 (libxml2-21.15.1, Mac OS X 10.6 and 10.7): libxml2/libxml/*.h.
+
+    The project has the source with the changes of Apple. Its Makefile
+    gives --with-iconv=no and --with-icu=yes to configure. The other
+    features have the values that configure gives by default on Mac OS
+    X (no memory debug, no run debug, no trio, ".so" modules). The
+    function writes xmlversion.h with these values, as configure does.
+    """
+    tree = os.path.join(src, "libxml2-21.15.1", "libxml2")
+    values = {"VERSION": "2.7.3", "LIBXML_VERSION_NUMBER": "20703",
+              "LIBXML_VERSION_EXTRA": "", "MODULE_EXTENSION": ".so"}
+    for name in ("C14N", "CATALOG", "DEBUG", "DOCB", "FTP", "HTML", "HTTP", "ICU",
+                 "ISO8859X", "LEGACY", "MODULES", "OUTPUT", "PATTERN", "PUSH", "READER",
+                 "REGEXPS", "SAX1", "SCHEMAS", "SCHEMATRON", "THREADS", "TREE", "VALID",
+                 "WRITER", "XINCLUDE", "XPATH", "XPTR", "ZLIB"):
+        values["WITH_" + name] = "1"
+    for name in ("ICONV", "MEM_DEBUG", "RUN_DEBUG", "TRIO"):
+        values["WITH_" + name] = "0"
+    dest = os.path.join(out, "libxml2", "libxml")
+    os.makedirs(dest, exist_ok=True)
+    subst(os.path.join(tree, "include", "libxml", "xmlversion.h.in"),
+          os.path.join(dest, "xmlversion.h"), values)
+    names = makefile_list(tree, "include/libxml/Makefile.am", "xmlinc_HEADERS")
+    return 1 + install(tree, out, [("libxml2/libxml/" + n, "include/libxml/" + n)
+                                   for n in sorted(set(names)) if n != "xmlversion.h"])
 
 
 def bzip2(src, sysroot, work, out):
@@ -188,7 +217,33 @@ def libxslt(src, sysroot, work, out):
         names += makefile_list(tree, folder + "/Makefile.am", "nodist_" + var)
         for n in sorted(set(n for n in names if n.endswith(".h"))):
             pairs.append((folder + "/" + n, folder + "/" + n))
-    return install(tree, out, pairs)
+    return install(tree, out, pairs) + libxslt_1124(src, release_out(out, "10.6"))
+
+
+def libxslt_1124(src, out):
+    """libxslt 1.1.24 (libxslt-10.10, Mac OS X 10.6 and 10.7): libxslt/*.h and libexslt/*.h.
+
+    The project has the source with the changes of Apple. The function
+    makes the config headers with the values that configure gives on
+    Mac OS X with the flags of the Makefile (--without-python): the
+    debugger, the debug messages and the dlopen modules, but no
+    libgcrypt.
+    """
+    tree = os.path.join(src, "libxslt-10.10", "libxslt")
+    values = {"VERSION": "1.1.24", "LIBXSLT_VERSION_NUMBER": "10124",
+              "LIBEXSLT_VERSION_NUMBER": "813", "LIBXSLT_VERSION_EXTRA": "",
+              "LIBEXSLT_VERSION_EXTRA": "", "WITH_DEBUGGER": "1", "WITH_MEM_DEBUG": "0",
+              "WITH_TRIO": "0", "WITH_XSLT_DEBUG": "1", "WITH_CRYPTO": "0", "WITH_MODULES": "1",
+              "LIBXSLT_DEFAULT_PLUGINS_PATH": "/usr/lib/libxslt-plugins"}
+    pairs = []
+    for folder, var in (("libxslt", "xsltinc_HEADERS"), ("libexslt", "exsltinc_HEADERS")):
+        os.makedirs(os.path.join(out, folder), exist_ok=True)
+        config = folder.replace("lib", "") + "config.h"
+        subst(os.path.join(tree, folder, config + ".in"), os.path.join(out, folder, config), values)
+        names = makefile_list(tree, folder + "/Makefile.am", var)
+        for n in sorted(set(n for n in names if n.endswith(".h") and n != config)):
+            pairs.append((folder + "/" + n, folder + "/" + n))
+    return install(tree, out, pairs) + 2
 
 
 def openssl(src, sysroot, work, out):
