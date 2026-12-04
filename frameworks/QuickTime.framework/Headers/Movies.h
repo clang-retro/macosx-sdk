@@ -16,6 +16,7 @@
 #include <AvailabilityMacros.h>
 #include <Carbon/Carbon.h>
 #include <QuickTime/ImageCompression.h>
+#include <CoreAudio/CoreAudioTypes.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -33,6 +34,8 @@ typedef struct QTAtomSpec QTAtomSpec;
 typedef struct QTErrorReplacementRecord QTErrorReplacementRecord;
 typedef struct QTBandwidthUsageRecord QTBandwidthUsageRecord;
 typedef struct QTScheduledBandwidthUsageRecord QTScheduledBandwidthUsageRecord;
+typedef struct QTScheduledBandwidthRecord QTScheduledBandwidthRecord;
+typedef struct QTRuntimeSpriteDescStruct QTRuntimeSpriteDescStruct;
 typedef struct TrackRecord TrackRecord;
 typedef struct MediaRecord MediaRecord;
 typedef struct UserDataRecord UserDataRecord;
@@ -1485,6 +1488,231 @@ extern OSErr RemoveTrackApertureModeDimensions(Track track) AVAILABLE_MAC_OS_X_V
 
 extern OSErr SetTrackApertureModeDimensionsUsingSampleDescription(Track track, SampleDescriptionHandle sampleDesc) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+typedef FourCharCode QTSoundDescriptionKind;
+
+enum {
+    kQTSoundDescriptionKind_Movie_Version1 = 'mvv1',
+    kQTSoundDescriptionKind_Movie_Version2 = 'mvv2',
+    kQTSoundDescriptionKind_Movie_LowestPossibleVersion = 'mvlo',
+    kQTSoundDescriptionKind_Movie_AnyVersion = 'mvny',
+};
+
+extern OSStatus QTSoundDescriptionCreate(AudioStreamBasicDescription *inASBD, AudioChannelLayout *inLayout, ByteCount inLayoutSize, void *inMagicCookie, ByteCount inMagicCookieSize, QTSoundDescriptionKind inRequestedKind, SoundDescriptionHandle *outSoundDesc) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSoundDescriptionConvert(QTSoundDescriptionKind fromKind, SoundDescriptionHandle fromDescription, QTSoundDescriptionKind toKind, SoundDescriptionHandle *toDescription) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSoundDescriptionGetPropertyInfo(SoundDescriptionHandle inDesc, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSoundDescriptionGetProperty(SoundDescriptionHandle inDesc, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus QTSoundDescriptionSetProperty(SoundDescriptionHandle inDesc, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+typedef UInt32 QTSampleTableAttribute;
+
+extern OSStatus QTSampleTableGetNextAttributeChange(QTSampleTableRef sampleTable, SInt64 startSampleNum, QTSampleTableAttribute attribute, SInt64 *sampleNumOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSErr ITextAddString(QTAtomContainer container, QTAtom parentAtom, RegionCode theRegionCode, ConstStr255Param theString) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ITextRemoveString(QTAtomContainer container, QTAtom parentAtom, RegionCode theRegionCode, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr ITextGetString(QTAtomContainer container, QTAtom parentAtom, RegionCode requestedRegion, RegionCode *foundRegion, StringPtr theString) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr MovieSearchText(Movie theMovie, Ptr text, long size, long searchFlags, Track *searchTrack, TimeValue *searchTime, long *searchOffset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTDoTweenPtr(QTTweener tween, TimeValue atTime, Ptr result, long resultSize) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern OSErr QTParseTextHREF(char *href, SInt32 hrefLen, QTAtomContainer inContainer, QTAtomContainer *outContainer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTGetConnectionSpeedFromPrefs(long *pConnectionSpeed) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+#if !__LP64__
+struct QTScheduledBandwidthRecord {
+    long recordSize;
+    long priority;
+    long dataRate;
+    CompTimeValue startTime;
+    CompTimeValue duration;
+    CompTimeValue prerollDuration;
+    TimeScale scale;
+    TimeBase base;
+};
+#endif
+
+typedef QTScheduledBandwidthRecord *QTScheduledBandwidthPtr;
+
+extern OSErr QTScheduledBandwidthRequest(QTScheduledBandwidthPtr scheduleRec, QTBandwidthNotificationUPP notificationCallback, void *refcon, QTScheduledBandwidthReference *sbr, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTScheduledBandwidthRelease(QTScheduledBandwidthReference sbr, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef struct OpaqueQTMLMutex *QTMLMutex;
+
+extern QTMLMutex QTMLCreateMutex(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void QTMLDestroyMutex(QTMLMutex mu) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void QTMLGrabMutex(QTMLMutex mu) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean QTMLTryGrabMutex(QTMLMutex mu) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void QTMLReturnMutex(QTMLMutex mu) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void QTMLYieldCPU(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void QTMLYieldCPUTime(long milliSecs, unsigned long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CheckQuickTimeRegistration(void *registrationKey, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult VideoMediaResetStatistics(MediaHandler mh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult VideoMediaGetStatistics(MediaHandler mh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult VideoMediaGetStallCount(MediaHandler mh, unsigned long *stalls) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult VideoMediaSetCodecParameter(MediaHandler mh, CodecType cType, OSType parameterID, long parameterChangeSeed, void *dataPtr, long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult VideoMediaGetCodecParameter(MediaHandler mh, CodecType cType, OSType parameterID, Handle outParameterData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSErr (*TextMediaProcPtr)(Handle, Movie, SInt16*, SInt32);
+typedef TextMediaProcPtr TextMediaUPP;
+extern TextMediaUPP NewTextMediaUPP(TextMediaProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeTextMediaUPP(TextMediaUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeTextMediaUPP(Handle, Movie, SInt16*, SInt32, TextMediaUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaSetTextProc(MediaHandler mh, TextMediaUPP TextProc, long refcon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaAddTextSample(MediaHandler mh, Ptr text, unsigned long size, short fontNumber, short fontSize, Style textFace, RGBColor *textColor, RGBColor *backColor, short textJustification, Rect *textBox, long displayFlags, TimeValue scrollDelay, short hiliteStart, short hiliteEnd, RGBColor *rgbHiliteColor, TimeValue duration, TimeValue *sampleTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaAddTESample(MediaHandler mh, TEHandle hTE, RGBColor *backColor, short textJustification, Rect *textBox, long displayFlags, TimeValue scrollDelay, short hiliteStart, short hiliteEnd, RGBColor *rgbHiliteColor, TimeValue duration, TimeValue *sampleTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaAddHiliteSample(MediaHandler mh, short hiliteStart, short hiliteEnd, RGBColor *rgbHiliteColor, TimeValue duration, TimeValue *sampleTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef TextDescription **TextDescriptionHandle;
+
+extern ComponentResult TextMediaDrawRaw(MediaHandler mh, GWorldPtr gw, GDHandle gd, void *data, long dataSize, TextDescriptionHandle tdh) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaSetTextProperty(MediaHandler mh, TimeValue atMediaTime, long propertyType, void *data, long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaRawSetup(MediaHandler mh, GWorldPtr gw, GDHandle gd, void *data, long dataSize, TextDescriptionHandle tdh, TimeValue sampleDuration) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaRawIdle(MediaHandler mh, GWorldPtr gw, GDHandle gd, TimeValue sampleTime, long flagsIn, long *flagsOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaGetTextProperty(MediaHandler mh, TimeValue atMediaTime, long propertyType, void *data, long dataSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaFindNextText(MediaHandler mh, Ptr text, long size, short findFlags, TimeValue startTime, TimeValue *foundTime, TimeValue *foundDuration, long *offset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaHiliteTextSample(MediaHandler mh, TimeValue sampleTime, short hiliteStart, short hiliteEnd, RGBColor *rgbHiliteColor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextMediaSetTextSampleData(MediaHandler mh, void *data, OSType dataType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+#if !__LP64__
+struct QTRuntimeSpriteDescStruct {
+    long version;
+    QTAtomID spriteID;
+    short imageIndex;
+    MatrixRecord matrix;
+    short visible;
+    short layer;
+    ModifierTrackGraphicsModeRecord graphicsMode;
+    QTAtomID actionHandlingSpriteID;
+};
+#endif
+
+typedef QTRuntimeSpriteDescStruct *QTRuntimeSpriteDescPtr;
+
+extern ComponentResult SpriteMediaSetProperty(MediaHandler mh, short spriteIndex, long propertyType, void *propertyValue) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaGetProperty(MediaHandler mh, short spriteIndex, long propertyType, void *propertyValue) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaHitTestSprites(MediaHandler mh, long flags, Point loc, short *spriteHitIndex) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaCountSprites(MediaHandler mh, short *numSprites) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaCountImages(MediaHandler mh, short *numImages) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaGetIndImageDescription(MediaHandler mh, short imageIndex, ImageDescriptionHandle imageDescription) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaGetDisplayedSampleNumber(MediaHandler mh, long *sampleNum) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaGetSpriteName(MediaHandler mh, QTAtomID spriteID, Str255 spriteName) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaGetImageName(MediaHandler mh, short imageIndex, Str255 imageName) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaSetSpriteProperty(MediaHandler mh, QTAtomID spriteID, long propertyType, void *propertyValue) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaGetSpriteProperty(MediaHandler mh, QTAtomID spriteID, long propertyType, void *propertyValue) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaHitTestAllSprites(MediaHandler mh, long flags, Point loc, QTAtomID *spriteHitID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaHitTestOneSprite(MediaHandler mh, QTAtomID spriteID, long flags, Point loc, Boolean *wasHit) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaSpriteIndexToID(MediaHandler mh, short spriteIndex, QTAtomID *spriteID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaSpriteIDToIndex(MediaHandler mh, QTAtomID spriteID, short *spriteIndex) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaGetSpriteActionsForQTEvent(MediaHandler mh, QTEventRecordPtr event, QTAtomID spriteID, QTAtomContainer *container, QTAtom *atom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaSetActionVariable(MediaHandler mh, QTAtomID variableID, const float *value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaGetActionVariable(MediaHandler mh, QTAtomID variableID, float *value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaGetIndImageProperty(MediaHandler mh, short imageIndex, long imagePropertyType, void *imagePropertyValue) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaNewSprite(MediaHandler mh, QTRuntimeSpriteDescPtr newSpriteDesc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaDisposeSprite(MediaHandler mh, QTAtomID spriteID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaSetActionVariableToString(MediaHandler mh, QTAtomID variableID, Ptr theCString) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaGetActionVariableAsString(MediaHandler mh, QTAtomID variableID, Handle *theCString) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SpriteMediaNewImage(MediaHandler mh, Handle dataRef, OSType dataRefType, QTAtomID desiredID) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult SpriteMediaDisposeImage(MediaHandler mh, short imageIndex) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult SpriteMediaImageIndexToID(MediaHandler mh, short imageIndex, QTAtomID *imageID) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult SpriteMediaImageIDToIndex(MediaHandler mh, QTAtomID imageID, short *imageIndex) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+extern ComponentResult FlashMediaSetPan(MediaHandler mh, short xPercent, short yPercent) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaSetZoom(MediaHandler mh, short factor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaSetZoomRect(MediaHandler mh, long left, long top, long right, long bottom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaGetRefConBounds(MediaHandler mh, long refCon, long *left, long *top, long *right, long *bottom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaGetRefConID(MediaHandler mh, long refCon, long *refConID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaIDToRefCon(MediaHandler mh, long refConID, long *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaGetDisplayedFrameNumber(MediaHandler mh, long *flashFrameNumber) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaFrameNumberToMovieTime(MediaHandler mh, long flashFrameNumber, TimeValue *movieTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaFrameLabelToMovieTime(MediaHandler mh, Ptr theLabel, TimeValue *movieTime) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaGetFlashVariable(MediaHandler mh, char *path, char *name, Handle *theVariableCStringOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaSetFlashVariable(MediaHandler mh, char *path, char *name, char *value, Boolean updateFocus) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaDoButtonActions(MediaHandler mh, char *path, long buttonID, long transition) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult FlashMediaGetSupportedSwfVersion(MediaHandler mh, unsigned char *swfVersion) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieMediaGetChildDoMCActionCallback(MediaHandler mh, DoMCActionUPP *doMCActionCallbackProc, long *refcon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieMediaGetDoMCActionCallback(MediaHandler mh, DoMCActionUPP *doMCActionCallbackProc, long *refcon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieMediaGetCurrentMovieProperty(MediaHandler mh, OSType whichProperty, void *value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieMediaGetCurrentTrackProperty(MediaHandler mh, long trackID, OSType whichProperty, void *value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieMediaGetChildMovieDataReference(MediaHandler mh, QTAtomID dataRefID, short dataRefIndex, OSType *dataRefType, Handle *dataRef, QTAtomID *dataRefIDOut, short *dataRefIndexOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieMediaSetChildMovieDataReference(MediaHandler mh, QTAtomID dataRefID, OSType dataRefType, Handle dataRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MovieMediaLoadChildMovieFromDataReference(MediaHandler mh, QTAtomID dataRefID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 extern OSErr EnterMovies(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern void ExitMovies(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
@@ -1592,8 +1820,6 @@ struct TextDescription {
 };
 
 typedef TextDescription *TextDescriptionPtr;
-
-typedef TextDescription **TextDescriptionHandle;
 
 enum {
     dfDontDisplay = 1,
@@ -2196,12 +2422,6 @@ enum {
     txtProcDontDisplay = 1,
     txtProcDoDisplay = 2,
 };
-
-typedef OSErr (*TextMediaProcPtr)(Handle, Movie, SInt16*, SInt32);
-typedef TextMediaProcPtr TextMediaUPP;
-extern TextMediaUPP NewTextMediaUPP(TextMediaProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void DisposeTextMediaUPP(TextMediaUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern OSErr InvokeTextMediaUPP(Handle, Movie, SInt16*, SInt32, TextMediaUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 enum {
     findTextEdgeOK = 1,

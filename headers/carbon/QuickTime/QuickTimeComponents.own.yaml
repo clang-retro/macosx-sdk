@@ -488,6 +488,39 @@
 - proto: "void QTDisposeTween(QTTweener tween)"
 - proto: "OSErr QTDoTween(QTTweener tween, TimeValue atTime, Handle result, long *resultSize, TweenerDataUPP tweenDataProc, void *tweenDataRefCon)"
 
+# -- Curve utilities of the tween and effect components ------------------
+
+- struct:
+    name: gxPoint
+    members:
+    - {name: x, type: Fixed}
+    - {name: y, type: Fixed}
+- struct:
+    name: gxPath
+    members:
+    - {name: vectors, type: long}
+    - {name: "controlBits[1]", type: long}
+    - {name: "vector[1]", type: gxPoint}
+- struct:
+    name: gxPaths
+    members:
+    - {name: contours, type: long}
+    - {name: "contour[1]", type: gxPath}
+- proto: "ComponentResult CurveAddAtomToVectorStream(ComponentInstance effect, OSType atomType, Size atomSize, void *pAtomData, Handle vectorStream)"
+- proto: "ComponentResult CurveAddPathAtomToVectorStream(ComponentInstance effect, Handle pathData, Handle vectorStream)"
+- proto: "ComponentResult CurveAddZeroAtomToVectorStream(ComponentInstance effect, Handle vectorStream)"
+- proto: "ComponentResult CurveGetAtomDataFromVectorStream(ComponentInstance effect, Handle vectorStream, long atomType, long *dataSize, Ptr *dataPtr)"
+- proto: "ComponentResult CurveCreateVectorStream(ComponentInstance effect, Handle *pStream)"
+- proto: "ComponentResult CurveCountPointsInPath(ComponentInstance effect, gxPaths *aPath, unsigned long contourIndex, unsigned long *pCount)"
+- proto: "ComponentResult CurveGetLength(ComponentInstance effect, gxPaths *target, long index, wide *wideLength)"
+- proto: "ComponentResult CurveLengthToPoint(ComponentInstance effect, gxPaths *target, long index, Fixed length, FixedPoint *location, FixedPoint *tangent)"
+- proto: "ComponentResult CurveNewPath(ComponentInstance effect, Handle *pPath)"
+- proto: "ComponentResult CurveGetNearestPathPoint(ComponentInstance effect, gxPaths *aPath, FixedPoint *thePoint, unsigned long *contourIndex, unsigned long *pointIndex, Fixed *theDelta)"
+- proto: "ComponentResult CurvePathPointToLength(ComponentInstance ci, gxPaths *aPath, Fixed startDist, Fixed endDist, FixedPoint *thePoint, Fixed *pLength)"
+- proto: "ComponentResult CurveInsertPointIntoPath(ComponentInstance effect, gxPoint *aPoint, Handle thePath, unsigned long contourIndex, unsigned long pointIndex, Boolean ptIsOnPath)"
+- proto: "ComponentResult CurveGetPathPoint(ComponentInstance effect, gxPaths *aPath, unsigned long contourIndex, unsigned long pointIndex, gxPoint *thePoint, Boolean *ptIsOnPath)"
+- proto: "ComponentResult CurveSetPathPoint(ComponentInstance effect, gxPaths *aPath, unsigned long contourIndex, unsigned long pointIndex, gxPoint *thePoint, Boolean ptIsOnPath)"
+
 # -- Video output components ---------------------------------------------
 
 - typedef: {name: QTVideoOutputComponent, type: ComponentInstance}
@@ -575,6 +608,11 @@
 - proto: "ComponentResult SGSetJustification(SGChannel c, short just)"
 - proto: "ComponentResult SGGetTextReturnToSpaceValue(SGChannel c, short *rettospace)"
 - proto: "ComponentResult SGSetTextReturnToSpaceValue(SGChannel c, short rettospace)"
+
+# The instrument of a sound channel of the sequence grabber.
+- include: "QuickTime/QuickTimeMusic.h"
+- proto: "ComponentResult SGGetInstrument(SGChannel c, ToneDescription *td)"
+- proto: "ComponentResult SGSetInstrument(SGChannel c, ToneDescription *td)"
 
 # -- Video digitizers (QuickTime 3 to 7) ---------------------------------
 

@@ -17,6 +17,8 @@
 #include <Carbon/Carbon.h>
 #include <QuickTime/ImageCompression.h>
 #include <QuickTime/Movies.h>
+#include <QuickTime/QuickTimeMusic.h>
+#include <QuickTime/QuickTimeMusic.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -36,6 +38,9 @@ typedef struct TimeCodeDef TimeCodeDef;
 typedef struct TimeCodeDescription TimeCodeDescription;
 typedef struct TCTextOptions TCTextOptions;
 typedef struct TweenRecord TweenRecord;
+typedef struct gxPoint gxPoint;
+typedef struct gxPath gxPath;
+typedef struct gxPaths gxPaths;
 typedef struct SeqGrabExtendedFrameInfo SeqGrabExtendedFrameInfo;
 typedef struct seqGrabFrameInfo seqGrabFrameInfo;
 typedef struct SGDeviceName SGDeviceName;
@@ -919,6 +924,56 @@ extern void QTDisposeTween(QTTweener tween) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_
 
 extern OSErr QTDoTween(QTTweener tween, TimeValue atTime, Handle result, long *resultSize, TweenerDataUPP tweenDataProc, void *tweenDataRefCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if !__LP64__
+struct gxPoint {
+    Fixed x;
+    Fixed y;
+};
+#endif
+
+#if !__LP64__
+struct gxPath {
+    long vectors;
+    long controlBits[1];
+    gxPoint vector[1];
+};
+#endif
+
+#if !__LP64__
+struct gxPaths {
+    long contours;
+    gxPath contour[1];
+};
+#endif
+
+extern ComponentResult CurveAddAtomToVectorStream(ComponentInstance effect, OSType atomType, Size atomSize, void *pAtomData, Handle vectorStream) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveAddPathAtomToVectorStream(ComponentInstance effect, Handle pathData, Handle vectorStream) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveAddZeroAtomToVectorStream(ComponentInstance effect, Handle vectorStream) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveGetAtomDataFromVectorStream(ComponentInstance effect, Handle vectorStream, long atomType, long *dataSize, Ptr *dataPtr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveCreateVectorStream(ComponentInstance effect, Handle *pStream) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveCountPointsInPath(ComponentInstance effect, gxPaths *aPath, unsigned long contourIndex, unsigned long *pCount) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveGetLength(ComponentInstance effect, gxPaths *target, long index, wide *wideLength) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveLengthToPoint(ComponentInstance effect, gxPaths *target, long index, Fixed length, FixedPoint *location, FixedPoint *tangent) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveNewPath(ComponentInstance effect, Handle *pPath) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveGetNearestPathPoint(ComponentInstance effect, gxPaths *aPath, FixedPoint *thePoint, unsigned long *contourIndex, unsigned long *pointIndex, Fixed *theDelta) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurvePathPointToLength(ComponentInstance ci, gxPaths *aPath, Fixed startDist, Fixed endDist, FixedPoint *thePoint, Fixed *pLength) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveInsertPointIntoPath(ComponentInstance effect, gxPoint *aPoint, Handle thePath, unsigned long contourIndex, unsigned long pointIndex, Boolean ptIsOnPath) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveGetPathPoint(ComponentInstance effect, gxPaths *aPath, unsigned long contourIndex, unsigned long pointIndex, gxPoint *thePoint, Boolean *ptIsOnPath) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CurveSetPathPoint(ComponentInstance effect, gxPaths *aPath, unsigned long contourIndex, unsigned long pointIndex, gxPoint *thePoint, Boolean ptIsOnPath) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 typedef ComponentInstance QTVideoOutputComponent;
 
 extern ComponentResult QTVideoOutputGetDisplayModeList(QTVideoOutputComponent vo, QTAtomContainer *outputs) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
@@ -1083,6 +1138,10 @@ extern ComponentResult SGSetJustification(SGChannel c, short just) AVAILABLE_MAC
 extern ComponentResult SGGetTextReturnToSpaceValue(SGChannel c, short *rettospace) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern ComponentResult SGSetTextReturnToSpaceValue(SGChannel c, short rettospace) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGGetInstrument(SGChannel c, ToneDescription *td) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult SGSetInstrument(SGChannel c, ToneDescription *td) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 typedef ComponentInstance VideoDigitizerComponent;
 

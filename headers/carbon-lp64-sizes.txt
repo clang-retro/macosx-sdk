@@ -185,6 +185,9 @@ FVector 4
 FXInfo 16
 GDevice 94
 GetVolParmsInfoBuffer 44
+gxPath -
+gxPaths -
+gxPoint -
 HDQueueElement -
 HFileInfo -
 HFileParam -
@@ -311,6 +314,8 @@ QTEventRecord -
 QTMIDIPort -
 QTMIDIPortList -
 QTNewMoviePropertyElement -
+QTRuntimeSpriteDescStruct -
+QTScheduledBandwidthRecord -
 QTUUID -
 QTVRAreaOfInterest -
 QTVRCursorRecord -

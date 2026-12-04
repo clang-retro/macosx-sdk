@@ -443,3 +443,31 @@
 - proto: "OSErr QTPhotoSetRestartInterval(ComponentInstance codec, unsigned short restartInterval)"
 - proto: "OSErr QTPhotoDefineHuffmanTable(ComponentInstance codec, short componentNumber, Boolean isDC, unsigned char *lengthCounts, unsigned char *values)"
 - proto: "OSErr QTPhotoDefineQuantizationTable(ComponentInstance codec, short componentNumber, unsigned char *table)"
+
+# -- Fixed-point and 64-bit math utilities -------------------------------
+
+- proto: "void CompAdd(wide *src, wide *dst)"
+- proto: "void CompSub(wide *src, wide *dst)"
+- proto: "void CompNeg(wide *dst)"
+- proto: "void CompShift(wide *src, short shift)"
+- proto: "void CompMul(long src1, long src2, wide *dst)"
+- proto: "long CompDiv(wide *numerator, long denominator, long *remainder)"
+- proto: "void CompFixMul(wide *compSrc, Fixed fixSrc, wide *compDst)"
+- proto: "void CompMulDiv(wide *co, long mul, long divisor)"
+- proto: "void CompMulDivTrunc(wide *co, long mul, long divisor, long *remainder)"
+- proto: "long CompCompare(const wide *a, const wide *minusb)"
+- proto: "unsigned long CompSquareRoot(const wide *src)"
+- proto: "Fixed FixMulDiv(Fixed src, Fixed mul, Fixed divisor)"
+- proto: "Fixed UnsignedFixMulDiv(Fixed src, Fixed mul, Fixed divisor)"
+- proto: "Fract FracSinCos(Fixed degree, Fract *cosOut)"
+- proto: "Fixed FixExp2(Fixed src)"
+- proto: "Fixed FixLog2(Fixed src)"
+- proto: "Fixed FixPow(Fixed base, Fixed exp)"
+
+# -- Graphics device scaling, matrices and sequence progress ---------------
+
+- proto: "OSErr GDHasScale(GDHandle gdh, short depth, Fixed *scale)"
+- proto: "OSErr GDGetScale(GDHandle gdh, Fixed *scale, short *flags)"
+- proto: "OSErr GDSetScale(GDHandle gdh, Fixed scale, short flags)"
+- proto: "OSErr QuadToQuadMatrix(const Fixed *source, const Fixed *dest, MatrixRecord *map)"
+- proto: "OSErr SetSequenceProgressProc(ImageSequence seqID, ICMProgressProcRecord *progressProc)"
