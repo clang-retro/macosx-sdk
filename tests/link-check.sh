@@ -284,6 +284,9 @@ for release in "$@"; do
          -framework DrawSprocket -framework TWAIN -framework Carbon $hw ;;
     esac
     case $release in
+    10.0|10.1|10.2|10.3) build "$arch" "$release" early "$here/link/early.c" ;;
+    esac
+    case $release in
     10.4|10.5)
       build "$arch" "$release" devicemodules "$here/link/devicemodules.c" -framework FWAUserLib \
         -framework ICADevices -framework DVComponentGlue -framework AGL -framework OpenGL \

@@ -391,11 +391,14 @@ netinet6/ipsec.h	xnu-792.25.20/bsd/netinet6/ipsec.h	xnu
 netinet6/nd6.h	xnu-792.25.20/bsd/netinet6/nd6.h	xnu
 netinet6/pim6.h	xnu-792.25.20/bsd/netinet6/pim6.h	copy
 netinet6/raw_ip6.h	xnu-792.25.20/bsd/netinet6/raw_ip6.h	copy
+netinfo/_lu_types.h	Libinfo-129.4/lookup.subproj/_lu_types.x	rpcgen
 netinfo/ni.h	Libinfo-222.4.12/netinfo.subproj/ni.h	copy
 netinfo/ni_prot.h	Libinfo-222.4.12/netinfo.subproj/ni_prot.x	rpcgen
 netinfo/ni_util.h	Libinfo-222.4.12/netinfo.subproj/ni_util.h	copy
 netinfo/nibind_prot.h	Libinfo-222.4.12/netinfo.subproj/nibind_prot.x	rpcgen
+netiso/iso.h	xnu-201.19/bsd/netiso/iso.h	xnu
 netkey/keysock.h	xnu-792.25.20/bsd/netkey/keysock.h	xnu
+netns/ns.h	xnu-201.19/bsd/netns/ns.h	xnu
 nfs/krpc.h	xnu-792.25.20/bsd/nfs/krpc.h	copy
 nfs/nfs.h	xnu-792.25.20/bsd/nfs/nfs.h	xnu
 nfs/nfs_lock.h	xnu-792.25.20/bsd/nfs/nfs_lock.h	xnu
@@ -544,6 +547,7 @@ sys/kern_control.h	xnu-792.25.20/bsd/sys/kern_control.h	xnu
 sys/kern_event.h	xnu-792.25.20/bsd/sys/kern_event.h	xnu
 sys/kernel.h	xnu-792.25.20/bsd/sys/kernel.h	xnu
 sys/kernel_types.h	xnu-792.25.20/bsd/sys/kernel_types.h	copy
+sys/ktrace.h	xnu-517.12.7/bsd/sys/ktrace.h	xnu
 sys/loadable_fs.h	xnu-792.25.20/bsd/sys/loadable_fs.h	copy
 sys/lock.h	xnu-792.25.20/bsd/sys/lock.h	xnu
 sys/lockf.h	xnu-792.25.20/bsd/sys/lockf.h	copy

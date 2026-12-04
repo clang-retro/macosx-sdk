@@ -24,6 +24,17 @@ for release in "$@"; do
   sh "$here/crt/build.sh" "$release" "$root"
   mkdir -p "$root/usr"
   cp -R "$here/include" "$root/usr/include"
+  # Each SDK of Apple sets the default of MAC_OS_X_VERSION_MAX_ALLOWED to
+  # its own release. The headers of 10.0 to 10.4 are the same, thus the
+  # sysroots of 10.0 to 10.3 change the default from 10.4 to their release.
+  case $release in
+  10.[0-3])
+    v=$(echo "$release" | tr . _)
+    sed -i.bak "s/#define MAC_OS_X_VERSION_MAX_ALLOWED MAC_OS_X_VERSION_10_4$/#define MAC_OS_X_VERSION_MAX_ALLOWED MAC_OS_X_VERSION_$v/" \
+      "$root/usr/include/AvailabilityMacros.h"
+    rm -f "$root/usr/include/AvailabilityMacros.h.bak"
+    ;;
+  esac
   # The C library, kernel, Mach and dispatch headers of Mac OS X 10.6
   # (Libc-594, xnu-1456, libdispatch-84.5) replace those of 10.4 and 10.5.
   # The headers of headers/darwin-10.6.removed are not in 10.6 and later.

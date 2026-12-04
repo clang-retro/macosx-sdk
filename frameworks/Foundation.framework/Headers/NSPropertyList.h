@@ -15,7 +15,8 @@ typedef enum {
 	NSPropertyListMutableContainersAndLeaves = kCFPropertyListMutableContainersAndLeaves
 } NSPropertyListMutabilityOptions;
 
-/* The formats of a property list. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020
+/* The formats of a property list (Mac OS X 10.2 and later). */
 typedef enum {
 	NSPropertyListOpenStepFormat = kCFPropertyListOpenStepFormat,
 	NSPropertyListXMLFormat_v1_0 = kCFPropertyListXMLFormat_v1_0,
@@ -42,4 +43,5 @@ typedef NSUInteger NSPropertyListWriteOptions;
 + (NSInteger)writePropertyList:(id)propertyList toStream:(NSOutputStream *)toStream format:(NSPropertyListFormat)format options:(NSPropertyListWriteOptions)opts error:(NSError **)error;
 #endif
 @end
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 */
 

@@ -461,6 +461,19 @@ kern_return_t vm_purgable_control
 	int *state
 );
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the routines
+ * that Mac OS X 10.0 to 10.3 declare here (xnu-517) were added for these
+ * releases.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1040
+extern kern_return_t vm_region_object_create(vm_map_t target_task, vm_size_t size,
+	mach_port_t *region_object);
+extern kern_return_t vm_upl_map(vm_map_t target_task, upl_t upl, vm_address_t *address);
+extern kern_return_t vm_upl_unmap(vm_map_t target_task, upl_t upl);
+#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
+
 __END_DECLS
 
 /********************** Caution **************************/

@@ -123,6 +123,40 @@ extern kern_return_t map_fd(
 #endif	/* !defined(__LP64__) */
 
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the traps that
+ * Mac OS X 10.0 to 10.3 declare (xnu-517 mach_traps.h) were added for
+ * these releases.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1040
+extern mach_port_name_t mach_reply_port(void);
+extern mach_port_name_t thread_self_trap(void);
+extern mach_port_name_t host_self_trap(void);
+extern kern_return_t semaphore_signal_trap(mach_port_name_t signal_name);
+extern kern_return_t semaphore_signal_all_trap(mach_port_name_t signal_name);
+extern kern_return_t semaphore_signal_thread_trap(mach_port_name_t signal_name,
+				mach_port_name_t thread_name);
+extern kern_return_t semaphore_wait_trap(mach_port_name_t wait_name);
+extern kern_return_t semaphore_timedwait_trap(mach_port_name_t wait_name,
+				unsigned int sec, clock_res_t nsec);
+extern kern_return_t semaphore_wait_signal_trap(mach_port_name_t wait_name,
+				mach_port_name_t signal_name);
+extern kern_return_t semaphore_timedwait_signal_trap(mach_port_name_t wait_name,
+				mach_port_name_t signal_name, unsigned int sec,
+				clock_res_t nsec);
+extern kern_return_t init_process(void);
+extern kern_return_t macx_swapon(char *name, int flags, int size, int priority);
+extern kern_return_t macx_swapoff(char *name, int flags);
+extern kern_return_t macx_triggers(int hi_water, int low_water, int flags,
+				mach_port_t alert_port);
+extern kern_return_t macx_backing_store_suspend(boolean_t suspend);
+extern kern_return_t macx_backing_store_recovery(int pid);
+extern kern_return_t clock_sleep_trap(mach_port_name_t clock_name,
+				sleep_type_t sleep_type, int sleep_sec, int sleep_nsec,
+				mach_timespec_t *wakeup_time);
+#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
+
 __END_DECLS
 
 #endif	/* _MACH_MACH_TRAPS_H_ */

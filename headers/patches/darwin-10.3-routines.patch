@@ -1,0 +1,173 @@
+--- a/mach/mach_traps.h
++++ b/mach/mach_traps.h
+@@ -123,6 +123,40 @@
+ #endif	/* !defined(__LP64__) */
+ 
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the traps that
++ * Mac OS X 10.0 to 10.3 declare (xnu-517 mach_traps.h) were added for
++ * these releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1040
++extern mach_port_name_t mach_reply_port(void);
++extern mach_port_name_t thread_self_trap(void);
++extern mach_port_name_t host_self_trap(void);
++extern kern_return_t semaphore_signal_trap(mach_port_name_t signal_name);
++extern kern_return_t semaphore_signal_all_trap(mach_port_name_t signal_name);
++extern kern_return_t semaphore_signal_thread_trap(mach_port_name_t signal_name,
++				mach_port_name_t thread_name);
++extern kern_return_t semaphore_wait_trap(mach_port_name_t wait_name);
++extern kern_return_t semaphore_timedwait_trap(mach_port_name_t wait_name,
++				unsigned int sec, clock_res_t nsec);
++extern kern_return_t semaphore_wait_signal_trap(mach_port_name_t wait_name,
++				mach_port_name_t signal_name);
++extern kern_return_t semaphore_timedwait_signal_trap(mach_port_name_t wait_name,
++				mach_port_name_t signal_name, unsigned int sec,
++				clock_res_t nsec);
++extern kern_return_t init_process(void);
++extern kern_return_t macx_swapon(char *name, int flags, int size, int priority);
++extern kern_return_t macx_swapoff(char *name, int flags);
++extern kern_return_t macx_triggers(int hi_water, int low_water, int flags,
++				mach_port_t alert_port);
++extern kern_return_t macx_backing_store_suspend(boolean_t suspend);
++extern kern_return_t macx_backing_store_recovery(int pid);
++extern kern_return_t clock_sleep_trap(mach_port_name_t clock_name,
++				sleep_type_t sleep_type, int sleep_sec, int sleep_nsec,
++				mach_timespec_t *wakeup_time);
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
++
+ __END_DECLS
+ 
+ #endif	/* _MACH_MACH_TRAPS_H_ */
+--- a/mach/message.h
++++ b/mach/message.h
+@@ -656,6 +656,25 @@
+ __BEGIN_DECLS
+ 
+ /*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the trap of
++ * mach_msg_overwrite that Mac OS X 10.0 to 10.3 declare (xnu-517) was
++ * added for these releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1040
++extern mach_msg_return_t	mach_msg_overwrite_trap(
++					mach_msg_header_t *msg,
++					mach_msg_option_t option,
++					mach_msg_size_t send_size,
++					mach_msg_size_t rcv_size,
++					mach_port_name_t rcv_name,
++					mach_msg_timeout_t timeout,
++					mach_port_name_t notify,
++					mach_msg_header_t *rcv_msg,
++					mach_msg_size_t rcv_limit);
++#endif
++
++/*
+  *	Routine:	mach_msg_overwrite
+  *	Purpose:
+  *		Send and/or receive a message.  If the message operation
+--- a/mach/vm_map.h
++++ b/mach/vm_map.h
+@@ -461,6 +461,19 @@
+ 	int *state
+ );
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the routines
++ * that Mac OS X 10.0 to 10.3 declare here (xnu-517) were added for these
++ * releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1040
++extern kern_return_t vm_region_object_create(vm_map_t target_task, vm_size_t size,
++	mach_port_t *region_object);
++extern kern_return_t vm_upl_map(vm_map_t target_task, upl_t upl, vm_address_t *address);
++extern kern_return_t vm_upl_unmap(vm_map_t target_task, upl_t upl);
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
++
+ __END_DECLS
+ 
+ /********************** Caution **************************/
+--- a/mach/host_priv.h
++++ b/mach/host_priv.h
+@@ -391,6 +391,17 @@
+ 	UNDServerRef *server
+ );
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the routines
++ * that Mac OS X 10.0 to 10.3 declare here (xnu-517) were added for these
++ * releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1040
++extern kern_return_t task_swappable(host_priv_t host_priv, task_t target_task,
++	boolean_t make_swappable);
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
++
+ __END_DECLS
+ 
+ /********************** Caution **************************/
+--- a/mach/ppc/task.h
++++ b/mach/ppc/task.h
+@@ -484,6 +484,17 @@
+ 	boolean_t change
+ );
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the routines
++ * that Mac OS X 10.0 to 10.3 declare here (xnu-517) were added for these
++ * releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1040
++extern kern_return_t kernel_task_create(task_t target_task, vm_offset_t map_base,
++	vm_size_t map_size, task_t *child_task);
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
++
+ __END_DECLS
+ 
+ /********************** Caution **************************/
+--- a/mach/i386/task.h
++++ b/mach/i386/task.h
+@@ -484,6 +484,17 @@
+ 	boolean_t change
+ );
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the routines
++ * that Mac OS X 10.0 to 10.3 declare here (xnu-517) were added for these
++ * releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1040
++extern kern_return_t kernel_task_create(task_t target_task, vm_offset_t map_base,
++	vm_size_t map_size, task_t *child_task);
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
++
+ __END_DECLS
+ 
+ /********************** Caution **************************/
+--- a/sys/event.h
++++ b/sys/event.h
+@@ -195,6 +195,17 @@
+ int     kevent(int kq, const struct kevent *changelist, int nchanges,
+ 		    struct kevent *eventlist, int nevents,
+ 		    const struct timespec *timeout);
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the port set
++ * functions that Mac OS X 10.3 declares (xnu-517) were added for 10.3.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030 && MAC_OS_X_VERSION_MAX_ALLOWED < 1040
++#include <mach/port.h>
++mach_port_t	kqueue_portset_np(int kq);
++int	kqueue_from_portset_np(mach_port_t portset);
++#endif
++
+ __END_DECLS
+ 
+ 
