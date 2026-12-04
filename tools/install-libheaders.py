@@ -314,6 +314,32 @@ def ncurses(src, sysroot, work, out):
     pairs += [("ncurses.h", "include/curses.h")]
     pairs += [("eti.h", "menu/eti.h"), ("form.h", "form/form.h"), ("menu.h", "menu/menu.h"),
               ("panel.h", "panel/panel.h")]
+    n = install(tree, out, pairs)
+    return n + ncurses_57(src, sysroot, work, release_out(out, "10.6"))
+
+
+def ncurses_57(src, sysroot, work, out):
+    """ncurses 5.7 (ncurses-27, Mac OS X 10.6 and 10.7): the same headers as ncurses 5.4.
+
+    The function applies the patches of the Makefile (Patches), and runs
+    configure with the flags of the Makefile (--disable-mixed-case and
+    Configure_Flags).
+    """
+    tag = "ncurses-27"
+    tree = unpack(src, tag, "ncurses-5.7.tar.gz", os.path.join(work, "5.7"))
+    patch(src, tag, tree, ["make.diff", "hex.diff", "dynamic-no-pic.diff", "wgetbkgrnd.diff",
+                           "ungetch_guard.diff", "opaque_fix.diff", "supress_usr_lib.diff"])
+    configure(tree, sysroot, "--disable-dependency-tracking", "--disable-mixed-case",
+              "--with-shared", "--without-normal", "--without-debug", "--enable-termcap",
+              "--enable-widec", "--with-abi-version=5.4", "--without-cxx-binding",
+              "--without-cxx", "--without-ada", out=out)
+    subprocess.run(["make", "-C", "include"], cwd=tree, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    pairs = [(n, "include/" + n) for n in
+             ("curses.h", "ncurses_dll.h", "term.h", "termcap.h", "unctrl.h")]
+    pairs += [("ncurses.h", "include/curses.h")]
+    pairs += [("eti.h", "menu/eti.h"), ("form.h", "form/form.h"), ("menu.h", "menu/menu.h"),
+              ("panel.h", "panel/panel.h")]
     return install(tree, out, pairs)
 
 

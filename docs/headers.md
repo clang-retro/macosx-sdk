@@ -289,6 +289,11 @@ does. `headers/patches-10.7/bsm-libbsm.h.patch` adds the functions of
 the audit session flags of 10.7 (`audit_get_sflags`, `au_sflagstostr`
 and others), which OpenBSM 1.1 does not have.
 
+Mac OS X 10.7 also has zlib 1.2.5 (zlib-37.2) and the libiconv of
+libiconv-30. This libiconv exports `iconv`, `iconv_open` and the other
+names without the `lib` prefix, thus its `iconv.h` does not rename them.
+`headers/darwin-10.7.manifest` copies these headers.
+
 Use the headers as the projects tell:
 
 - APR and Subversion: give `-I$SDK/usr/include/apr-1` (the output of
@@ -621,6 +626,7 @@ and 10.7, then `include-libs-10.7/` for 10.7.
 | libxml2 | 2.7.3 | 2.7.3 | libxml2-21.15.1 (Darwin project) |
 | libxslt | 1.1.24 | 1.1.24 | libxslt-10.10 (Darwin project) |
 | CUPS | 1.4.6 (cups-218.28) | 1.5.4 (cups-297.11) | Darwin projects |
+| ncurses | 5.7 (ncurses-27) | same | Darwin project |
 
 The SQLite recipe makes `sqlite3.h` as the Makefile of each version
 does. For 3.7, it does what `tool/mksqlite3h.tcl` does: it adds the

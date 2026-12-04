@@ -185,3 +185,9 @@ OpenBSM OpenBSM-21
 # cups, include-libs-10.6/ and include-libs-10.7/).
 cups cups-218.28
 cups cups-297.11
+# zlib 1.2.5 and libiconv 1.11 (with iconv in place of libiconv) of
+# Mac OS X 10.7 (tools/install-libheaders.py zlib and libiconv).
+zlib zlib-37.2
+libiconv libiconv-30
+# ncurses 5.7 of Mac OS X 10.6 and 10.7 (headers/darwin-10.6.manifest).
+ncurses ncurses-27

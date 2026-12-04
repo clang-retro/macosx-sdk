@@ -737,3 +737,8 @@ subversion-1/svn_wc.h	subversion-52/subversion/subversion/include/svn_wc.h	copy
 subversion-1/svn_xml.h	subversion-52/subversion/subversion/include/svn_xml.h	copy
 # libbsm.h of OpenBSM 1.1; headers/patches-10.7/bsm-libbsm.h.patch adds the session flags of 10.7.
 bsm/libbsm.h	OpenBSM-21/openbsm/bsm/libbsm.h	copy
+# zlib 1.2.5 (zlib-37.2) and libiconv 1.11 with the iconv names (libiconv-30) of Mac OS X 10.7.
+zlib.h	zlib-37.2/zlib/zlib.h	copy
+zconf.h	zlib-37.2/zlib/zconf.h	copy
+iconv.h	libiconv-30/install/iconv.h	copy
+localcharset.h	libiconv-30/install/localcharset.h	copy
