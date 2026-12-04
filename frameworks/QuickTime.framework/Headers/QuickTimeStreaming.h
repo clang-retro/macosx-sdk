@@ -215,9 +215,9 @@ extern OSErr QTSPresGetIndSourcer(QTSPresentation inPresentation, QTSStream inSt
 
 extern OSErr QTSNewSourcer(void *params, const QTAtomContainer inSourcerSettings, SInt32 inFlags, ComponentInstance *outSourcer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSErr QTSPresGetActiveSegment(QTSPresentation inPresentation, QTSStream inStream, TimeValue *outStartTime, TimeValue *outDuration) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr QTSPresGetActiveSegment(QTSPresentation inPresentation, QTSStream inStream, TimeValue64 *outStartTime, TimeValue64 *outDuration) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSErr QTSPresSetActiveSegment(QTSPresentation inPresentation, QTSStream inStream, TimeValue inStartTime, TimeValue inDuration) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr QTSPresSetActiveSegment(QTSPresentation inPresentation, QTSStream inStream, const TimeValue64 *inStartTime, const TimeValue64 *inDuration) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr QTSPresInvalidateRegion(QTSPresentation inPresentation, RgnHandle inRegion) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -261,11 +261,13 @@ extern OSErr InitializeQTS(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr TerminateQTS(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern void * QTSAllocMemPtr(UInt32 inByteCount, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+typedef struct OpaqueQTSMemPtr *QTSMemPtr;
 
-extern void QTSReleaseMemPtr(void *inMemPtr, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern QTSMemPtr QTSAllocMemPtr(UInt32 inByteCount, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSErr QTSAllocBuffer(SInt32 inSize, SInt32 inFlags, QTSStreamBuffer **outStreamBuffer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void QTSReleaseMemPtr(QTSMemPtr inMemPtr, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern QTSStreamBuffer * QTSAllocBuffer(SInt32 inSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr QTSDuplicateMessage(QTSStreamBuffer *inMessage, SInt32 inFlags, QTSStreamBuffer **outDuplicatedMessage) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -457,7 +459,7 @@ extern QTSPanelFilterUPP NewQTSPanelFilterUPP(QTSPanelFilterProcPtr userRoutine)
 extern void DisposeQTSPanelFilterUPP(QTSPanelFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 extern Boolean InvokeQTSPanelFilterUPP(QTSPanelFilterParams *inParams, void *inRefCon, QTSPanelFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 
-extern OSErr QTSPresSettingsDialogWithFilters(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags, OSType *inSettingsType, UInt32 inNumSettingsTypes, Str255 inTitle, Handle inPictHandle, QTSPanelFilterUPP inPanelFilterProc, void *inPanelFilterProcRefCon) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+extern OSErr QTSPresSettingsDialogWithFilters(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags, QTSModalFilterUPP inFilterProc, void *inFilterProcRefCon, QTSPanelFilterUPP inPanelFilterProc, void *inPanelFilterProcRefCon) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 
 extern OSErr QTSPresGetSettingsAsText(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags, OSType inSettingsType, Handle *outText, QTSPanelFilterUPP inPanelFilterProc, void *inPanelFilterProcRefCon) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 
@@ -483,7 +485,7 @@ extern OSErr QTSInsertStatistic(QTAtomContainer inContainer, QTAtom inParentAtom
 
 extern OSErr QTSInsertStatisticName(QTAtomContainer inContainer, QTAtom inParentAtom, OSType inStatType, const char *inStatName, UInt32 inStatNameLength) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSErr QTSInsertStatisticUnits(QTAtomContainer inContainer, QTAtom inParentAtom, OSType inStatType, const char *inUnitsName, UInt32 inUnitsNameLength) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr QTSInsertStatisticUnits(QTAtomContainer inContainer, QTAtom inParentAtom, OSType inStatType, OSType inUnitsType, const char *inUnitsName, UInt32 inUnitsNameLength) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 typedef struct QTSTransportPref QTSTransportPref;
 

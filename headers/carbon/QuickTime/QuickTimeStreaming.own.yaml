@@ -108,8 +108,8 @@
 - proto: "OSErr QTSPresGetIndSourcer(QTSPresentation inPresentation, QTSStream inStream, UInt32 inIndex, ComponentInstance *outSourcer)"
 - proto: "OSErr QTSNewSourcer(void *params, const QTAtomContainer inSourcerSettings, SInt32 inFlags, ComponentInstance *outSourcer)"
 
-- proto: "OSErr QTSPresGetActiveSegment(QTSPresentation inPresentation, QTSStream inStream, TimeValue *outStartTime, TimeValue *outDuration)"
-- proto: "OSErr QTSPresSetActiveSegment(QTSPresentation inPresentation, QTSStream inStream, TimeValue inStartTime, TimeValue inDuration)"
+- proto: "OSErr QTSPresGetActiveSegment(QTSPresentation inPresentation, QTSStream inStream, TimeValue64 *outStartTime, TimeValue64 *outDuration)"
+- proto: "OSErr QTSPresSetActiveSegment(QTSPresentation inPresentation, QTSStream inStream, const TimeValue64 *inStartTime, const TimeValue64 *inDuration)"
 - proto: "OSErr QTSPresInvalidateRegion(QTSPresentation inPresentation, RgnHandle inRegion)"
 - proto: "OSErr QTSPresPreview(QTSPresentation inPresentation, QTSStream inStream, const TimeValue64 *inTimeValue, Fixed inRate, SInt32 inFlags)"
 
@@ -136,9 +136,10 @@
 
 - proto: "OSErr InitializeQTS(void)"
 - proto: "OSErr TerminateQTS(void)"
-- proto: "void *QTSAllocMemPtr(UInt32 inByteCount, SInt32 inFlags)"
-- proto: "void QTSReleaseMemPtr(void *inMemPtr, SInt32 inFlags)"
-- proto: "OSErr QTSAllocBuffer(SInt32 inSize, SInt32 inFlags, QTSStreamBuffer **outStreamBuffer)"
+- typedef: {name: QTSMemPtr, type: struct OpaqueQTSMemPtr*}
+- proto: "QTSMemPtr QTSAllocMemPtr(UInt32 inByteCount, SInt32 inFlags)"
+- proto: "void QTSReleaseMemPtr(QTSMemPtr inMemPtr, SInt32 inFlags)"
+- proto: "QTSStreamBuffer *QTSAllocBuffer(SInt32 inSize)"
 - proto: "OSErr QTSDuplicateMessage(QTSStreamBuffer *inMessage, SInt32 inFlags, QTSStreamBuffer **outDuplicatedMessage)"
 - proto: "OSErr QTSSetNetworkAppName(const char *inAppName, SInt32 inFlags)"
 - proto: "OSErr QTSGetNetworkAppName(SInt32 inFlags, char **outCStringPtr)"
@@ -250,7 +251,7 @@
 
 - typedef: {name: QTSPanelFilterParams, type: struct QTSPanelFilterParams}
 - callback: "Boolean QTSPanelFilterProcPtr(QTSPanelFilterParams *inParams, void *inRefCon)"
-- proto: "OSErr QTSPresSettingsDialogWithFilters(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags, OSType *inSettingsType, UInt32 inNumSettingsTypes, Str255 inTitle, Handle inPictHandle, QTSPanelFilterUPP inPanelFilterProc, void *inPanelFilterProcRefCon)"
+- proto: "OSErr QTSPresSettingsDialogWithFilters(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags, QTSModalFilterUPP inFilterProc, void *inFilterProcRefCon, QTSPanelFilterUPP inPanelFilterProc, void *inPanelFilterProcRefCon)"
 - proto: "OSErr QTSPresGetSettingsAsText(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags, OSType inSettingsType, Handle *outText, QTSPanelFilterUPP inPanelFilterProc, void *inPanelFilterProcRefCon)"
 - proto: "ComponentResult RTPMPGetSettingsAsText(RTPMediaPacketizer rtpm, Handle *text)"
 
@@ -267,7 +268,7 @@
 
 - proto: "OSErr QTSInsertStatistic(QTAtomContainer inContainer, QTAtom inParentAtom, OSType inStatType, void *inStatData, UInt32 inStatDataLength, OSType inStatDataFormat, SInt32 inFlags)"
 - proto: "OSErr QTSInsertStatisticName(QTAtomContainer inContainer, QTAtom inParentAtom, OSType inStatType, const char *inStatName, UInt32 inStatNameLength)"
-- proto: "OSErr QTSInsertStatisticUnits(QTAtomContainer inContainer, QTAtom inParentAtom, OSType inStatType, const char *inUnitsName, UInt32 inUnitsNameLength)"
+- proto: "OSErr QTSInsertStatisticUnits(QTAtomContainer inContainer, QTAtom inParentAtom, OSType inStatType, OSType inUnitsType, const char *inUnitsName, UInt32 inUnitsNameLength)"
 
 # -- Streaming preferences ---------------------------------------------
 

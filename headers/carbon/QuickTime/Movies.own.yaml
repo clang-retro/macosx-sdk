@@ -848,19 +848,20 @@
 # -- Sound descriptions (QuickTime 7) ----------------------------------
 
 - include: "CoreAudio/CoreAudioTypes.h"
-- typedef: {name: QTSoundDescriptionKind, type: UInt32}
+- typedef: {name: QTSoundDescriptionKind, type: FourCharCode}
 - enum:
     values:
-    - {name: kQTSoundDescriptionKind_Movie_Version0, value: "'mvv0'"}
     - {name: kQTSoundDescriptionKind_Movie_Version1, value: "'mvv1'"}
     - {name: kQTSoundDescriptionKind_Movie_Version2, value: "'mvv2'"}
-    - {name: kQTSoundDescriptionKind_Movie_LowestPossibleVersion, value: "'lpv0'"}
+    - {name: kQTSoundDescriptionKind_Movie_LowestPossibleVersion, value: "'mvlo'"}
+    - {name: kQTSoundDescriptionKind_Movie_AnyVersion, value: "'mvny'"}
 - proto: "OSStatus QTSoundDescriptionCreate(AudioStreamBasicDescription *inASBD, AudioChannelLayout *inLayout, ByteCount inLayoutSize, void *inMagicCookie, ByteCount inMagicCookieSize, QTSoundDescriptionKind inRequestedKind, SoundDescriptionHandle *outSoundDesc)"
 - proto: "OSStatus QTSoundDescriptionConvert(QTSoundDescriptionKind fromKind, SoundDescriptionHandle fromDescription, QTSoundDescriptionKind toKind, SoundDescriptionHandle *toDescription)"
 - proto: "OSStatus QTSoundDescriptionGetPropertyInfo(SoundDescriptionHandle inDesc, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
 - proto: "OSStatus QTSoundDescriptionGetProperty(SoundDescriptionHandle inDesc, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
 - proto: "OSStatus QTSoundDescriptionSetProperty(SoundDescriptionHandle inDesc, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress)"
-- proto: "OSErr QTSampleTableGetNextAttributeChange(QTSampleTableRef sampleTable, SInt64 startSampleNum, Boolean forwards, SInt64 *sampleNumOut)"
+- typedef: {name: QTSampleTableAttribute, type: UInt32}
+- proto: "OSStatus QTSampleTableGetNextAttributeChange(QTSampleTableRef sampleTable, SInt64 startSampleNum, QTSampleTableAttribute attribute, SInt64 *sampleNumOut)"
 
 # -- Text, tweens and HREF utilities -------------------------------------
 
@@ -869,13 +870,13 @@
 - proto: "OSErr ITextGetString(QTAtomContainer container, QTAtom parentAtom, RegionCode requestedRegion, RegionCode *foundRegion, StringPtr theString)"
 - proto: "OSErr MovieSearchText(Movie theMovie, Ptr text, long size, long searchFlags, Track *searchTrack, TimeValue *searchTime, long *searchOffset)"
 - proto: "OSErr QTDoTweenPtr(QTTweener tween, TimeValue atTime, Ptr result, long resultSize)"
-- proto: "OSErr QTParseTextHREF(char *href, SInt32 hrefLen, QTAtomContainer *outContainer)"
+- proto: "OSErr QTParseTextHREF(char *href, SInt32 hrefLen, QTAtomContainer inContainer, QTAtomContainer *outContainer)"
 - proto: "OSErr QTGetConnectionSpeedFromPrefs(long *pConnectionSpeed)"
 
 # -- Scheduled bandwidth -------------------------------------------------
 
 - struct:
-    name: QTScheduledBandwidthRequestRecord
+    name: QTScheduledBandwidthRecord
     members:
     - {name: recordSize, type: long}
     - {name: priority, type: long}
@@ -885,8 +886,8 @@
     - {name: prerollDuration, type: CompTimeValue}
     - {name: scale, type: TimeScale}
     - {name: base, type: TimeBase}
-- typedef: {name: QTScheduledBandwidthRequestPtr, type: QTScheduledBandwidthRequestRecord*}
-- proto: "OSErr QTScheduledBandwidthRequest(QTScheduledBandwidthRequestPtr scheduleRec, QTBandwidthNotificationUPP notificationCallback, void *refcon, QTScheduledBandwidthReference *sbr, long flags)"
+- typedef: {name: QTScheduledBandwidthPtr, type: QTScheduledBandwidthRecord*}
+- proto: "OSErr QTScheduledBandwidthRequest(QTScheduledBandwidthPtr scheduleRec, QTBandwidthNotificationUPP notificationCallback, void *refcon, QTScheduledBandwidthReference *sbr, long flags)"
 - proto: "OSErr QTScheduledBandwidthRelease(QTScheduledBandwidthReference sbr, long flags)"
 
 # -- QuickTime Media Layer services ------------------------------------
@@ -980,7 +981,7 @@
 - proto: "ComponentResult FlashMediaGetFlashVariable(MediaHandler mh, char *path, char *name, Handle *theVariableCStringOut)"
 - proto: "ComponentResult FlashMediaSetFlashVariable(MediaHandler mh, char *path, char *name, char *value, Boolean updateFocus)"
 - proto: "ComponentResult FlashMediaDoButtonActions(MediaHandler mh, char *path, long buttonID, long transition)"
-- proto: "ComponentResult FlashMediaGetSupportedSwfVersion(MediaHandler mh, UInt8 *swfVersion)"
+- proto: "ComponentResult FlashMediaGetSupportedSwfVersion(MediaHandler mh, unsigned char *swfVersion)"
 
 # -- The movie media handler -------------------------------------------
 

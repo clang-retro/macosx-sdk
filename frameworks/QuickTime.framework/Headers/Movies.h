@@ -34,7 +34,7 @@ typedef struct QTAtomSpec QTAtomSpec;
 typedef struct QTErrorReplacementRecord QTErrorReplacementRecord;
 typedef struct QTBandwidthUsageRecord QTBandwidthUsageRecord;
 typedef struct QTScheduledBandwidthUsageRecord QTScheduledBandwidthUsageRecord;
-typedef struct QTScheduledBandwidthRequestRecord QTScheduledBandwidthRequestRecord;
+typedef struct QTScheduledBandwidthRecord QTScheduledBandwidthRecord;
 typedef struct QTRuntimeSpriteDescStruct QTRuntimeSpriteDescStruct;
 typedef struct TrackRecord TrackRecord;
 typedef struct MediaRecord MediaRecord;
@@ -1488,13 +1488,13 @@ extern OSErr RemoveTrackApertureModeDimensions(Track track) AVAILABLE_MAC_OS_X_V
 
 extern OSErr SetTrackApertureModeDimensionsUsingSampleDescription(Track track, SampleDescriptionHandle sampleDesc) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
-typedef UInt32 QTSoundDescriptionKind;
+typedef FourCharCode QTSoundDescriptionKind;
 
 enum {
-    kQTSoundDescriptionKind_Movie_Version0 = 'mvv0',
     kQTSoundDescriptionKind_Movie_Version1 = 'mvv1',
     kQTSoundDescriptionKind_Movie_Version2 = 'mvv2',
-    kQTSoundDescriptionKind_Movie_LowestPossibleVersion = 'lpv0',
+    kQTSoundDescriptionKind_Movie_LowestPossibleVersion = 'mvlo',
+    kQTSoundDescriptionKind_Movie_AnyVersion = 'mvny',
 };
 
 extern OSStatus QTSoundDescriptionCreate(AudioStreamBasicDescription *inASBD, AudioChannelLayout *inLayout, ByteCount inLayoutSize, void *inMagicCookie, ByteCount inMagicCookieSize, QTSoundDescriptionKind inRequestedKind, SoundDescriptionHandle *outSoundDesc) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
@@ -1507,7 +1507,9 @@ extern OSStatus QTSoundDescriptionGetProperty(SoundDescriptionHandle inDesc, QTP
 
 extern OSStatus QTSoundDescriptionSetProperty(SoundDescriptionHandle inDesc, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
-extern OSErr QTSampleTableGetNextAttributeChange(QTSampleTableRef sampleTable, SInt64 startSampleNum, Boolean forwards, SInt64 *sampleNumOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+typedef UInt32 QTSampleTableAttribute;
+
+extern OSStatus QTSampleTableGetNextAttributeChange(QTSampleTableRef sampleTable, SInt64 startSampleNum, QTSampleTableAttribute attribute, SInt64 *sampleNumOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 extern OSErr ITextAddString(QTAtomContainer container, QTAtom parentAtom, RegionCode theRegionCode, ConstStr255Param theString) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -1519,12 +1521,12 @@ extern OSErr MovieSearchText(Movie theMovie, Ptr text, long size, long searchFla
 
 extern OSErr QTDoTweenPtr(QTTweener tween, TimeValue atTime, Ptr result, long resultSize) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
-extern OSErr QTParseTextHREF(char *href, SInt32 hrefLen, QTAtomContainer *outContainer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr QTParseTextHREF(char *href, SInt32 hrefLen, QTAtomContainer inContainer, QTAtomContainer *outContainer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr QTGetConnectionSpeedFromPrefs(long *pConnectionSpeed) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 #if !__LP64__
-struct QTScheduledBandwidthRequestRecord {
+struct QTScheduledBandwidthRecord {
     long recordSize;
     long priority;
     long dataRate;
@@ -1536,9 +1538,9 @@ struct QTScheduledBandwidthRequestRecord {
 };
 #endif
 
-typedef QTScheduledBandwidthRequestRecord *QTScheduledBandwidthRequestPtr;
+typedef QTScheduledBandwidthRecord *QTScheduledBandwidthPtr;
 
-extern OSErr QTScheduledBandwidthRequest(QTScheduledBandwidthRequestPtr scheduleRec, QTBandwidthNotificationUPP notificationCallback, void *refcon, QTScheduledBandwidthReference *sbr, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr QTScheduledBandwidthRequest(QTScheduledBandwidthPtr scheduleRec, QTBandwidthNotificationUPP notificationCallback, void *refcon, QTScheduledBandwidthReference *sbr, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr QTScheduledBandwidthRelease(QTScheduledBandwidthReference sbr, long flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -1695,7 +1697,7 @@ extern ComponentResult FlashMediaSetFlashVariable(MediaHandler mh, char *path, c
 
 extern ComponentResult FlashMediaDoButtonActions(MediaHandler mh, char *path, long buttonID, long transition) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern ComponentResult FlashMediaGetSupportedSwfVersion(MediaHandler mh, UInt8 *swfVersion) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern ComponentResult FlashMediaGetSupportedSwfVersion(MediaHandler mh, unsigned char *swfVersion) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern ComponentResult MovieMediaGetChildDoMCActionCallback(MediaHandler mh, DoMCActionUPP *doMCActionCallbackProc, long *refcon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
