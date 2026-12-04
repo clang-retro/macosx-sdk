@@ -285,6 +285,11 @@ for release in "$@"; do
     esac
     case $release in
     10.4|10.5)
+      build "$arch" "$release" devicemodules "$here/link/devicemodules.c" -framework FWAUserLib \
+        -framework ICADevices -framework Carbon ;;
+    esac
+    case $release in
+    10.4|10.5)
       ak="-framework CoreAudioKit -framework AudioUnit -framework Cocoa -lobjc"
       [ "$release" = 10.5 ] && ak="$ak -framework Collaboration -framework InputMethodKit"
       build "$arch" "$release" audiokit "$here/link/audiokit.m" $ak ;;

@@ -8,5 +8,7 @@
 #define __IMAGECAPTURE__
 
 #include <ImageCapture/ICAApplication.h>
+#include <ImageCapture/ICADevice.h>
+#include <ImageCapture/ICACamera.h>
 
 #endif /* __IMAGECAPTURE__ */
