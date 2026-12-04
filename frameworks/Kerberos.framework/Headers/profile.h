@@ -163,6 +163,20 @@ long KRB5_CALLCONV profile_add_relation
 	(profile_t profile, const char **names, 
 		   const char *new_value);
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the FSSpec
+ * functions of Mac OS X 10.1 were added for 10.1.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+#include <CoreServices/CoreServices.h>
+long KRB5_CALLCONV FSp_profile_init
+	(const FSSpec* files, profile_t *ret_profile);
+
+long KRB5_CALLCONV FSp_profile_init_path
+	(const FSSpec* files, profile_t *ret_profile);
+#endif
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

@@ -45,4 +45,11 @@
 #include <Kerberos/KClientCompat.h>
 #include <Kerberos/KClientDeprecated.h>
 
+/* Mac OS X 10.0 and 10.1 have the KerberosSupport and KerberosPreferences subframeworks. */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+#include <KerberosSupport/KerberosSupport.h>
+#include <KerberosPreferences/KerberosPreferences.h>
+#endif
+
 #endif /* __KERBEROS__ */

@@ -145,6 +145,26 @@ interface only for the releases that have it:
   (`sys/event.h`), when `MAC_OS_X_VERSION_MAX_ALLOWED` is less than 1040.
 - `NSPropertyList.h` and `NSKeyedArchiver.h` declare the property list
   formats and the keyed archives only from 10.2.
+- `IOBluetoothUserLib.h` declares
+  `IOBluetoothDeviceRequestAuthentication` for all releases, because
+  10.2 has it.
+- `Kerberos-old-releases.patch` adds the Kerberos functions that 10.1
+  and 10.2 declare and that 10.3 or 10.4 removed (`profile.h`, `krb.h`,
+  `des.h`, `krb5.h`). For 10.1, `Kerberos.h` also includes the
+  KerberosSupport and KerberosPreferences frameworks (MoreFiles, the
+  FSSpec path functions, the Mach server functions and the preference
+  file functions). Only the 10.1 sysroot has these two frameworks.
+- `debuglog.h`, `sys_generic.h` and `winscard_msg.h` of PCSC declare
+  the internal functions of PC/SC Lite that only the 10.1 headers have.
+  For a later release, these headers declare nothing.
+- `Files.h` of CarbonCore declares `CSParam`, the AppleShare volume
+  mount records (`AFPVolMountInfo`, `AFPXVolMountInfo`) and the bits of
+  `vMAttrib` that MoreFiles uses.
+
+`tools/parity.py` also sets `MAC_OS_X_VERSION_MAX_ALLOWED` to the
+release for 10.0 to 10.3. For 10.1 and 10.2, the schema keys of
+SystemConfiguration are `CFSTR` macros, as in the 10.4 SDK of Apple.
+The script thus counts the macro names of SystemConfiguration.
 
 Some headers of 10.0 to 10.3 are not in 10.4. They come from older
 Darwin projects: `netinfo/_lu_types.h` (Libinfo-129.4),

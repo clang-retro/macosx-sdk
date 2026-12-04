@@ -1,0 +1,198 @@
+--- a/Kerberos.framework/Headers/profile.h
++++ b/Kerberos.framework/Headers/profile.h
+@@ -163,6 +163,20 @@
+ 	(profile_t profile, const char **names, 
+ 		   const char *new_value);
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the FSSpec
++ * functions of Mac OS X 10.1 were added for 10.1.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
++#include <CoreServices/CoreServices.h>
++long KRB5_CALLCONV FSp_profile_init
++	(const FSSpec* files, profile_t *ret_profile);
++
++long KRB5_CALLCONV FSp_profile_init_path
++	(const FSSpec* files, profile_t *ret_profile);
++#endif
++
+ #ifdef __cplusplus
+ }
+ #endif /* __cplusplus */
+--- a/Kerberos.framework/Headers/krb.h
++++ b/Kerberos.framework/Headers/krb.h
+@@ -784,4 +784,30 @@
+ 
+ KRBINT_END_DECLS
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the functions
++ * of Mac OS X 10.1 and 10.2 that this header declared then were added
++ * for these releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1030
++#include <CoreServices/CoreServices.h>
++int KRB5_CALLCONV decomp_ticket
++	(KTEXT, unsigned char *, char *, char *, char *, UInt32 *,
++	 unsigned char *, int *, UInt32 *, char *, char *, des_cblock,
++	 des_key_schedule);
++int KRB5_CALLCONV krb_get_num_cred (void);
++int KRB5_CALLCONV krb_get_nth_cred (char *, char *, char *, int);
++int KRB5_CALLCONV krb_delete_cred (char *, char *, char *);
++int KRB5_CALLCONV dest_all_tkts (void);
++#endif
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
++int KRB5_CALLCONV FSp_krb_get_svc_in_tkt
++	(char *, char *, char *, char *, char *, int, const FSSpec *);
++int KRB5_CALLCONV FSp_read_service_key
++	(char *, char *, char *, int, const FSSpec *, char *);
++int KRB5_CALLCONV FSp_put_svc_key
++	(const FSSpec *, char *, char *, char *, int, char *);
++#endif
++
+ #endif	/* KRB_DEFS */
+--- a/Kerberos.framework/Headers/des.h
++++ b/Kerberos.framework/Headers/des.h
+@@ -189,6 +189,29 @@
+ #	pragma options align=reset
+ #endif
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the functions
++ * of Mac OS X 10.1 and 10.2 that this header declared then were added
++ * for these releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1030
++void des_3cbc_encrypt(des_cblock *in, des_cblock *out, long length,
++	des_key_schedule ks1, des_key_schedule ks2, des_key_schedule ks3,
++	des_cblock ivec, int encrypt);
++void des_3ecb_encrypt(des_cblock *in, des_cblock *out,
++	des_key_schedule ks1, des_key_schedule ks2, des_key_schedule ks3,
++	int encrypt);
++int make_key_sched(des_cblock *key, des_key_schedule schedule);
++void des_set_random_generator_seed(des_cblock key);
++void des_set_sequence_number(des_cblock new_sequence_number);
++void des_generate_random_block(des_cblock block);
++int des_read_pw_string(char *s, int max, char *prompt, int verify);
++char *des_crypt(const char *buf, const char *salt);
++char *des_fcrypt(const char *buf, const char *salt, char *ret);
++int des_set_key(des_cblock *key, des_key_schedule schedule);
++#endif
++
+ KRBINT_END_DECLS
+ 
+ #endif /* KRB5INT_CRYPTO_DES_INT */
+--- a/Kerberos.framework/Headers/krb5.h
++++ b/Kerberos.framework/Headers/krb5.h
+@@ -2914,6 +2914,93 @@
+ 	(krb5_context context);
+ 
+ /*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the functions
++ * of Mac OS X 10.1 (Kerberos for Macintosh 3.5) that krb5.h declared
++ * then and that are not above were added for 10.1.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
++typedef struct _krb5_rc_ops krb5_rc_ops;
++typedef struct _krb5_kt_ops krb5_kt_ops;
++typedef struct _krb5_safe krb5_safe;
++typedef struct _krb5_priv krb5_priv;
++typedef struct _krb5_priv_enc_part krb5_priv_enc_part;
++
++krb5_error_code KRB5_CALLCONV krb5_rc_default
++	(krb5_context, krb5_rcache *);
++krb5_error_code KRB5_CALLCONV krb5_rc_register_type
++	(krb5_context, krb5_rc_ops *);
++krb5_error_code KRB5_CALLCONV krb5_rc_resolve_type
++	(krb5_context, krb5_rcache *, char *);
++krb5_error_code KRB5_CALLCONV krb5_rc_resolve_full
++	(krb5_context, krb5_rcache *, char *);
++char * KRB5_CALLCONV krb5_rc_get_type
++	(krb5_context, krb5_rcache);
++char * KRB5_CALLCONV krb5_rc_default_type
++	(krb5_context);
++char * KRB5_CALLCONV krb5_rc_default_name
++	(krb5_context);
++krb5_error_code KRB5_CALLCONV krb5_decrypt_tkt_part
++	(krb5_context, const krb5_keyblock *, krb5_ticket *);
++krb5_error_code KRB5_CALLCONV krb5_copy_addr
++	(krb5_context, const krb5_address *, krb5_address **);
++krb5_error_code KRB5_CALLCONV krb5_kt_register
++	(krb5_context, krb5_kt_ops *);
++krb5_error_code KRB5_CALLCONV krb5_kt_free_entry
++	(krb5_context, krb5_keytab_entry *);
++unsigned int KRB5_CALLCONV krb5_get_notification_message
++	(void);
++void KRB5_CALLCONV krb5_free_authenticator_contents
++	(krb5_context, krb5_authenticator *);
++void KRB5_CALLCONV krb5_free_address
++	(krb5_context, krb5_address *);
++void KRB5_CALLCONV krb5_free_enc_tkt_part
++	(krb5_context, krb5_enc_tkt_part *);
++void KRB5_CALLCONV krb5_free_tickets
++	(krb5_context, krb5_ticket **);
++void KRB5_CALLCONV krb5_free_kdc_req
++	(krb5_context, krb5_kdc_req *);
++void KRB5_CALLCONV krb5_free_kdc_rep
++	(krb5_context, krb5_kdc_rep *);
++void KRB5_CALLCONV krb5_free_last_req
++	(krb5_context, krb5_last_req_entry **);
++void KRB5_CALLCONV krb5_free_enc_kdc_rep_part
++	(krb5_context, krb5_enc_kdc_rep_part *);
++void KRB5_CALLCONV krb5_free_ap_req
++	(krb5_context, krb5_ap_req *);
++void KRB5_CALLCONV krb5_free_ap_rep
++	(krb5_context, krb5_ap_rep *);
++void KRB5_CALLCONV krb5_free_safe
++	(krb5_context, krb5_safe *);
++void KRB5_CALLCONV krb5_free_priv
++	(krb5_context, krb5_priv *);
++void KRB5_CALLCONV krb5_free_priv_enc_part
++	(krb5_context, krb5_priv_enc_part *);
++void KRB5_CALLCONV krb5_free_cred
++	(krb5_context, krb5_cred *);
++void KRB5_CALLCONV krb5_free_cred_enc_part
++	(krb5_context, krb5_cred_enc_part *);
++void KRB5_CALLCONV krb5_free_pa_data
++	(krb5_context, krb5_pa_data **);
++void KRB5_CALLCONV krb5_free_tkt_authent
++	(krb5_context, krb5_tkt_authent *);
++void KRB5_CALLCONV krb5_free_pwd_data
++	(krb5_context, krb5_pwd_data *);
++void KRB5_CALLCONV krb5_free_pwd_sequences
++	(krb5_context, passwd_phrase_element **);
++krb5_error_code KRB5_CALLCONV krb5_cc_register
++	(krb5_context, krb5_cc_ops *, krb5_boolean);
++krb5_error_code KRB5_CALLCONV krb5_auth_con_set_req_cksumtype
++	(krb5_context, krb5_auth_context, krb5_cksumtype);
++krb5_error_code KRB5_CALLCONV krb5_auth_con_set_safe_cksumtype
++	(krb5_context, krb5_auth_context, krb5_cksumtype);
++krb5_error_code KRB5_CALLCONV krb5_auth_con_setivector
++	(krb5_context, krb5_auth_context, krb5_pointer);
++krb5_error_code KRB5_CALLCONV krb5_auth_con_getivector
++	(krb5_context, krb5_auth_context, krb5_pointer *);
++#endif
++
++/*
+  * clang-retro macosx-sdk changed this file on 2026-11-30: the functions
+  * of Kerberos for Macintosh 6.0 (Mac OS X 10.5) that krb5.h declares and
+  * that are not above were added. They are visible when
+--- a/Kerberos.framework/Headers/Kerberos.h
++++ b/Kerberos.framework/Headers/Kerberos.h
+@@ -45,4 +45,11 @@
+ #include <Kerberos/KClientCompat.h>
+ #include <Kerberos/KClientDeprecated.h>
+ 
++/* Mac OS X 10.0 and 10.1 have the KerberosSupport and KerberosPreferences subframeworks. */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
++#include <KerberosSupport/KerberosSupport.h>
++#include <KerberosPreferences/KerberosPreferences.h>
++#endif
++
+ #endif /* __KERBEROS__ */
