@@ -108,6 +108,10 @@ extern OSStatus AudioConverterGetProperty(AudioConverterRef inAudioConverter, Au
 extern OSStatus AudioConverterSetProperty(AudioConverterRef inAudioConverter, AudioConverterPropertyID inPropertyID, UInt32 inPropertyDataSize, const void *inPropertyData) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 extern OSStatus AudioConverterFillBuffer(AudioConverterRef inAudioConverter, AudioConverterInputDataProc inInputDataProc, void *inInputDataProcUserData, UInt32 *ioOutputDataSize, void *outOutputData) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 extern OSStatus AudioConverterConvertBuffer(AudioConverterRef inAudioConverter, UInt32 inInputDataSize, const void *inInputData, UInt32 *ioOutputDataSize, void *outOutputData) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Convert inNumberPCMFrames frames of linear PCM audio from inInputData to outOutputData. */
+extern OSStatus AudioConverterConvertComplexBuffer(AudioConverterRef inAudioConverter, UInt32 inNumberPCMFrames, const AudioBufferList *inInputData, AudioBufferList *outOutputData) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
 extern OSStatus AudioConverterFillComplexBuffer(AudioConverterRef inAudioConverter, AudioConverterComplexInputDataProc inInputDataProc, void *inInputDataProcUserData, UInt32 *ioOutputDataPacketSize, AudioBufferList *outOutputData, AudioStreamPacketDescription *outPacketDescription) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 #ifdef __cplusplus

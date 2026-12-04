@@ -11,10 +11,14 @@
 #ifndef __cplusplus
 #include <stdbool.h>
 #endif
+#include <AvailabilityMacros.h>
 
 /* The JavaScript types. */
 typedef const struct OpaqueJSContext *JSContextRef;
 typedef struct OpaqueJSContext *JSGlobalContextRef;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+typedef const struct OpaqueJSContextGroup *JSContextGroupRef;
+#endif
 typedef struct OpaqueJSString *JSStringRef;
 typedef struct OpaqueJSClass *JSClassRef;
 typedef struct OpaqueJSPropertyNameArray *JSPropertyNameArrayRef;

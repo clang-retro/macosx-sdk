@@ -36,6 +36,17 @@ CV_EXPORT CFDictionaryRef CVPixelBufferPoolGetPixelBufferAttributes(CVPixelBuffe
 CV_EXPORT CVReturn CVPixelBufferPoolCreatePixelBuffer(CFAllocatorRef allocator,
     CVPixelBufferPoolRef pixelBufferPool, CVPixelBufferRef *pixelBufferOut) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* The number of buffers above which the pool does not allocate (10.7 and later). */
+CV_EXPORT const CFStringRef kCVPixelBufferPoolAllocationThresholdKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* The notification that a pool sends when a buffer becomes free. */
+CV_EXPORT const CFStringRef kCVPixelBufferPoolFreeBufferNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* Make a pixel buffer from the pool, with the auxiliary attributes auxAttributes. */
+CV_EXPORT CVReturn CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(CFAllocatorRef allocator,
+    CVPixelBufferPoolRef pixelBufferPool, CFDictionaryRef auxAttributes,
+    CVPixelBufferRef *pixelBufferOut) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

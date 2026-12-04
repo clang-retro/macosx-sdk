@@ -9,6 +9,9 @@
 #include <AvailabilityMacros.h>
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreAudio/CoreAudioTypes.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 && defined(__BLOCKS__)
+#include <dispatch/dispatch.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -97,6 +100,45 @@ extern OSStatus AudioQueueDispose(AudioQueueRef inAQ, Boolean inImmediate) AVAIL
 extern OSStatus AudioQueueAllocateBuffer(AudioQueueRef inAQ, UInt32 inBufferByteSize, AudioQueueBufferRef *outBuffer) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern OSStatus AudioQueueFreeBuffer(AudioQueueRef inAQ, AudioQueueBufferRef inBuffer) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern OSStatus AudioQueueEnqueueBuffer(AudioQueueRef inAQ, AudioQueueBufferRef inBuffer, UInt32 inNumPacketDescs, const AudioStreamPacketDescription *inPacketDescs) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#if defined(__BLOCKS__)
+/* The blocks that a queue calls on a dispatch queue when it has used an output buffer or filled an input buffer. */
+typedef void (^AudioQueueOutputCallbackBlock)(AudioQueueRef inAQ, AudioQueueBufferRef inBuffer);
+typedef void (^AudioQueueInputCallbackBlock)(AudioQueueRef inAQ, AudioQueueBufferRef inBuffer, const AudioTimeStamp *inStartTime, UInt32 inNumberPacketDescriptions, const AudioStreamPacketDescription *inPacketDescs);
+
+/* Make an output queue that calls inCallbackBlock on inCallbackDispatchQueue. */
+extern OSStatus AudioQueueNewOutputWithDispatchQueue(AudioQueueRef *outAQ, const AudioStreamBasicDescription *inFormat, UInt32 inFlags, dispatch_queue_t inCallbackDispatchQueue, AudioQueueOutputCallbackBlock inCallbackBlock) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+/* Make an input queue that calls inCallbackBlock on inCallbackDispatchQueue. */
+extern OSStatus AudioQueueNewInputWithDispatchQueue(AudioQueueRef *outAQ, const AudioStreamBasicDescription *inFormat, UInt32 inFlags, dispatch_queue_t inCallbackDispatchQueue, AudioQueueInputCallbackBlock inCallbackBlock) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+/* Allocate a buffer with space for inNumberPacketDescriptions packet descriptions. */
+extern OSStatus AudioQueueAllocateBufferWithPacketDescriptions(AudioQueueRef inAQ, UInt32 inBufferByteSize, UInt32 inNumberPacketDescriptions, AudioQueueBufferRef *outBuffer) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* A processing tap of a queue. */
+typedef struct OpaqueAudioQueueProcessingTap *AudioQueueProcessingTapRef;
+
+/* The flags of a processing tap. */
+enum {
+	kAudioQueueProcessingTap_PreEffects = (1 << 0),
+	kAudioQueueProcessingTap_PostEffects = (1 << 1),
+	kAudioQueueProcessingTap_Siphon = (1 << 2),
+	kAudioQueueProcessingTap_StartOfStream = (1 << 8),
+	kAudioQueueProcessingTap_EndOfStream = (1 << 9)
+};
+
+/* The function that a processing tap calls to process the audio of the queue. */
+typedef void (*AudioQueueProcessingTapCallback)(void *inClientData, AudioQueueProcessingTapRef inAQTap, UInt32 inNumberFrames, AudioTimeStamp *ioTimeStamp, UInt32 *ioFlags, UInt32 *outNumberFrames, AudioBufferList *ioData);
+
+/* Make a processing tap on the queue inAQ. */
+extern OSStatus AudioQueueProcessingTapNew(AudioQueueRef inAQ, AudioQueueProcessingTapCallback inCallback, void *inClientData, UInt32 inFlags, UInt32 *outMaxFrames, AudioStreamBasicDescription *outProcessingFormat, AudioQueueProcessingTapRef *outAQTap) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* Remove and release the processing tap. */
+extern OSStatus AudioQueueProcessingTapDispose(AudioQueueProcessingTapRef inAQTap) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* Get the source audio of the tap. Call this only from the tap callback. */
+extern OSStatus AudioQueueProcessingTapGetSourceAudio(AudioQueueProcessingTapRef inAQTap, UInt32 inNumberFrames, AudioTimeStamp *ioTimeStamp, UInt32 *outFlags, UInt32 *outNumberFrames, AudioBufferList *ioData) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 extern OSStatus AudioQueueEnqueueBufferWithParameters(AudioQueueRef inAQ, AudioQueueBufferRef inBuffer, UInt32 inNumPacketDescs, const AudioStreamPacketDescription *inPacketDescs, UInt32 inTrimFramesAtStart, UInt32 inTrimFramesAtEnd, UInt32 inNumParamValues, const AudioQueueParameterEvent *inParamValues, const AudioTimeStamp *inStartTime, AudioTimeStamp *outActualStartTime) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern OSStatus AudioQueueStart(AudioQueueRef inAQ, const AudioTimeStamp *inStartTime) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern OSStatus AudioQueuePrime(AudioQueueRef inAQ, UInt32 inNumberOfFramesToPrepare, UInt32 *outNumberOfFramesPrepared) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;

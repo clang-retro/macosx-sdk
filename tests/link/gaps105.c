@@ -2,14 +2,25 @@
  * gaps105.c: call the functions that the headers of Mac OS X 10.5 to
  * 10.7 declare to close the gaps of the parity measurement (the FireWire
  * audio functions of 10.5, the Kerberos functions of 10.5 and 10.6, the
- * MIDI driver functions of CoreMIDI and the LAPACK 3.1.1 routines of
- * 10.6, and others), so that the program links against the stubs of these
- * frameworks.
+ * MIDI driver functions of CoreMIDI, the LAPACK 3.1.1 routines and the
+ * IOSurface pixel buffers of 10.6, the Image Capture device module
+ * functions, JavaScriptCore, Directory Service, NetFS, Audio Toolbox
+ * and others), so that the program links against the stubs of
+ * these frameworks.
  */
 #include <FWAUserLib/FWAUserLib.h>
 #include <Kerberos/Kerberos.h>
 #include <CoreMIDI/MIDIDriver.h>
 #include <Accelerate/Accelerate.h>
+#include <CoreVideo/CoreVideo.h>
+#include <ICADevices/ICADevices.h>
+#include <JavaScriptCore/JavaScriptCore.h>
+#include <DirectoryService/DirectoryService.h>
+#include <AudioToolbox/AudioToolbox.h>
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
+#include <NetFS/NetFSPlugin.h>
+#include <NetFS/NetFSUtil.h>
+#endif
 
 /* Return 0 when the calls succeed or fail cleanly. */
 int main(void)
@@ -47,12 +58,21 @@ int main(void)
 		void *midi[] = {
 			(void *)MIDIDeviceCreate, (void *)MIDIDeviceListGetDevice,
 			(void *)MIDIEndpointSetRefCons, (void *)MIDIGetDriverIORunLoop,
-			(void *)MIDIDriverEnableMonitoring
+			(void *)MIDIDriverEnableMonitoring,
+			(void *)CVPixelBufferGetIOSurface, (void *)CVPixelBufferCreateWithIOSurface
 		};
+
+		if (kCVPixelBufferIOSurfacePropertiesKey == NULL || kCVImageBufferICCProfileKey == NULL)
+			return 1;
 
 		if (midi[0] == NULL)
 			return 1;
 	}
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
+	if (CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(NULL, NULL, NULL, NULL) == 0 &&
+	    kCVPixelFormatContainsAlpha == NULL)
+		return 1;
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060 && MAC_OS_X_VERSION_MAX_ALLOWED < 1070
 	{
@@ -82,5 +102,61 @@ int main(void)
 			return 1;
 	}
 #endif
+	{
+		/* The functions that camera and scanner modules share. */
+		void *ica[] = {
+			(void *)ICDSendNotification,
+			(void *)ICDSendNotificationAndWaitForReply,
+			(void *)ICDAddImageInfoToNotificationDictionary,
+			(void *)ICDCreateICAThumbnailFromIconRef,
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
+			(void *)ICDAddBandInfoToNotificationDictionary,
+			(void *)ICDCreateColorSpace,
+			(void *)&ICLoggingLevelMask,
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
+			(void *)&kICUTTypeRaw,
+#endif
+		};
+
+		if (ica[0] == NULL)
+			return 1;
+	}
+	{
+		/* JavaScriptCore, Directory Service, NetFS and Audio Toolbox. */
+		void *more[] = {
+			(void *)dsGetNextAttributeEntry,
+			(void *)dsGetNextAttributeValue,
+			(void *)dsAppendAuthBufferWithAuthorityAttribute,
+			(void *)dsAppendAuthBufferWithAuthorityStrings,
+			(void *)dsServiceInformationAllocate,
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
+			(void *)JSContextGroupCreate,
+			(void *)JSGlobalContextCreateInGroup,
+			(void *)JSContextGetGroup,
+			(void *)JSObjectMakeArray,
+			(void *)JSObjectMakeRegExp,
+			(void *)NetFS_CreateInterface,
+			(void *)NetFSQueryInterface,
+			(void *)NetFSInterface_Release,
+			(void *)NetFSCFStringtoCString,
+			(void *)AudioFileReadPacketData,
+			(void *)AudioFileComponentReadPacketData,
+			(void *)AudioQueueAllocateBufferWithPacketDescriptions,
+			(void *)AudioQueueNewOutputWithDispatchQueue,
+			(void *)AUEventListenerCreateWithDispatchQueue,
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
+			(void *)JSValueMakeFromJSONString,
+			(void *)JSValueCreateJSONString,
+			(void *)AudioConverterConvertComplexBuffer,
+			(void *)AudioQueueProcessingTapNew,
+			(void *)AudioQueueProcessingTapGetSourceAudio,
+#endif
+		};
+
+		if (more[0] == NULL)
+			return 1;
+	}
 	return 0;
 }

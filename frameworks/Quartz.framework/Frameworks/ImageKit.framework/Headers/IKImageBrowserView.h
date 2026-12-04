@@ -21,6 +21,9 @@ extern NSString * const IKImageBrowserQCCompositionPathRepresentationType;
 extern NSString * const IKImageBrowserQuickLookPathRepresentationType;
 extern NSString * const IKImageBrowserIconRefRepresentationType;
 extern NSString * const IKImageBrowserIconRefPathRepresentationType;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern NSString * const IKImageBrowserPDFPageRepresentationType;
+#endif
 
 /* The keys of -setValue:forKey: for the colors and text attributes. */
 extern NSString * const IKImageBrowserBackgroundColorKey;
@@ -35,6 +38,10 @@ extern NSString * const IKImageBrowserGroupRangeKey;
 extern NSString * const IKImageBrowserGroupBackgroundColorKey;
 extern NSString * const IKImageBrowserGroupTitleKey;
 extern NSString * const IKImageBrowserGroupStyleKey;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern NSString * const IKImageBrowserGroupHeaderLayer;
+extern NSString * const IKImageBrowserGroupFooterLayer;
+#endif
 
 /* The styles of the cells. */
 enum {
@@ -115,6 +122,16 @@ typedef enum {
 - (void)collapseGroupAtIndex:(NSUInteger)index;
 - (BOOL)isGroupExpandedAtIndex:(NSUInteger)index;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+@class IKImageBrowserCell;
+
+/* The cells of the view (Mac OS X 10.6 and later). */
+@interface IKImageBrowserView (IKImageBrowserViewCells)
+- (IKImageBrowserCell *)newCellForRepresentedItem:(id)anItem;
+- (IKImageBrowserCell *)cellForItemAtIndex:(NSUInteger)index;
+@end
+#endif
 
 /* The methods of the data source. */
 @interface NSObject (IKImageBrowserDataSource)

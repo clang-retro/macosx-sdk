@@ -104,6 +104,14 @@ JS_EXPORT JSObjectRef JSObjectMakeFunction(JSContextRef ctx, JSStringRef name, u
     const JSStringRef parameterNames[], JSStringRef body, JSStringRef sourceURL,
     int startingLineNumber, JSValueRef *exception);
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Make an Array, a Date, an Error or a RegExp object, as the constructor does with the arguments. */
+JS_EXPORT JSObjectRef JSObjectMakeArray(JSContextRef ctx, size_t argumentCount, const JSValueRef arguments[], JSValueRef *exception) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+JS_EXPORT JSObjectRef JSObjectMakeDate(JSContextRef ctx, size_t argumentCount, const JSValueRef arguments[], JSValueRef *exception) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+JS_EXPORT JSObjectRef JSObjectMakeError(JSContextRef ctx, size_t argumentCount, const JSValueRef arguments[], JSValueRef *exception) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+JS_EXPORT JSObjectRef JSObjectMakeRegExp(JSContextRef ctx, size_t argumentCount, const JSValueRef arguments[], JSValueRef *exception) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 JS_EXPORT JSValueRef JSObjectGetPrototype(JSContextRef ctx, JSObjectRef object);
 JS_EXPORT void JSObjectSetPrototype(JSContextRef ctx, JSObjectRef object, JSValueRef value);
 JS_EXPORT bool JSObjectHasProperty(JSContextRef ctx, JSObjectRef object, JSStringRef propertyName);

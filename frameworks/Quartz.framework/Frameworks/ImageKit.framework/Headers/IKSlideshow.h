@@ -17,6 +17,10 @@ extern NSString * const IKSlideshowStartIndex;
 extern NSString * const IKSlideshowPDFDisplayBox;
 extern NSString * const IKSlideshowPDFDisplayMode;
 extern NSString * const IKSlideshowPDFDisplaysAsBook;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern NSString * const IKSlideshowScreen;
+extern NSString * const IKSlideshowAudioFile;
+#endif
 
 /* The applications to which a slideshow item can be exported. */
 extern NSString * const IK_iPhotoBundleIdentifier;

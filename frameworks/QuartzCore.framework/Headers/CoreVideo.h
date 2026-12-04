@@ -12,6 +12,7 @@
 #include <QuartzCore/CVBuffer.h>
 #include <QuartzCore/CVImageBuffer.h>
 #include <QuartzCore/CVPixelBuffer.h>
+#include <QuartzCore/CVPixelBufferIOSurface.h>
 #include <QuartzCore/CVPixelBufferPool.h>
 #include <QuartzCore/CVPixelFormatDescription.h>
 #include <QuartzCore/CVOpenGLBuffer.h>

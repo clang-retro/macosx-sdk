@@ -36,6 +36,15 @@
 
 #include <AvailabilityMacros.h>
 #include <DirectoryService/DirServicesTypes.h>
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: Core
+ * Foundation gives UInt32 and SInt32 to the functions of 10.5, and
+ * dsGetNextAttributeEntry and dsGetNextAttributeValue (10.5) are added
+ * below, written from the published Directory Service documentation.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#include <CoreFoundation/CoreFoundation.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -337,6 +346,33 @@ tDirStatus	dsGetAttributeValue			(	tDirNodeReference		inDirNodeReference,
 											unsigned long			inAttributeValueIndex,
 											tAttributeValueListRef	inAttributeValueListRef,
 											tAttributeValueEntryPtr	*outAttributeValue		);
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/*!
+ * @function dsGetNextAttributeEntry
+ * @discussion Get the next attribute entry from a buffer. inOutAttributeOffset
+ *    keeps the position in the buffer between the calls (Mac OS X 10.5 and later).
+ */
+tDirStatus	dsGetNextAttributeEntry	(	tDirNodeReference		inDirNodeReference,
+										tDataBufferPtr			inOutDataBuffer,
+										tAttributeListRef		inAttributeListRef,
+										UInt32					inAttributeInfoIndex,
+										SInt32					*inOutAttributeOffset,
+										tAttributeValueListRef	*outAttributeValueListRef,
+										tAttributeEntryPtr		*outAttributeInfoPtr			);
+
+/*!
+ * @function dsGetNextAttributeValue
+ * @discussion Get the next attribute value from a buffer. inOutAttributeValueOffset
+ *    keeps the position in the buffer between the calls (Mac OS X 10.5 and later).
+ */
+tDirStatus	dsGetNextAttributeValue	(	tDirNodeReference		inDirNodeReference,
+										tDataBufferPtr			inOutDataBuffer,
+										UInt32					inAttributeValueIndex,
+										SInt32					*inOutAttributeValueOffset,
+										tAttributeValueListRef	inAttributeValueListRef,
+										tAttributeValueEntryPtr	*outAttributeValue		);
+#endif
 
 /*!
  * @function dsCloseAttributeList

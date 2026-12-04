@@ -46,6 +46,13 @@ JS_EXPORT JSValueRef JSValueMakeBoolean(JSContextRef ctx, bool boolean);
 JS_EXPORT JSValueRef JSValueMakeNumber(JSContextRef ctx, double number);
 JS_EXPORT JSValueRef JSValueMakeString(JSContextRef ctx, JSStringRef string);
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Parse the JSON text STRING. Return NULL when the text is not valid JSON. */
+JS_EXPORT JSValueRef JSValueMakeFromJSONString(JSContextRef ctx, JSStringRef string) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+/* Return the JSON text of VALUE, with INDENT spaces of indentation for each level. */
+JS_EXPORT JSStringRef JSValueCreateJSONString(JSContextRef ctx, JSValueRef value, unsigned indent, JSValueRef *exception) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 JS_EXPORT bool JSValueToBoolean(JSContextRef ctx, JSValueRef value);
 JS_EXPORT double JSValueToNumber(JSContextRef ctx, JSValueRef value, JSValueRef *exception);
 JS_EXPORT JSStringRef JSValueToStringCopy(JSContextRef ctx, JSValueRef value, JSValueRef *exception);

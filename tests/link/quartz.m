@@ -2,7 +2,8 @@
  * quartz.m: open a PDF document and make a Quartz Composer view, so
  * that the program links against the stubs of the Quartz framework
  * (PDF Kit and Quartz Composer, Mac OS X 10.4 and later; Image Kit and
- * Quartz Filters, 10.5 and later).
+ * Quartz Filters, 10.5 and later; the device views and Quick Look UI,
+ * 10.6 and later).
  */
 #import <Quartz/Quartz.h>
 
@@ -54,8 +55,33 @@ int main(void)
 		(void)IKFilterBrowserShowPreview;
 		(void)IKPictureTakerAllowsEditingKey;
 		(void)kQuartzFilterManagerDidAddFilterNotification;
+		(void)IKPictureTakerShowEmptyPictureKey;
+		(void)IKPictureTakerShowAddressBookPicture;
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1070
+		(void)[IKImagePicker imagePicker];
+#endif
 		[browser release];
 	}
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
+	{
+		/* The device views, the browser cells and Quick Look UI of 10.6. */
+		(void)[IKCameraDeviceView class];
+		(void)[IKDeviceBrowserView class];
+		(void)[IKScannerDeviceView class];
+		(void)[IKImageBrowserCell class];
+		(void)IKImageBrowserCellSelectionLayer;
+		(void)IKImageBrowserGroupHeaderLayer;
+		(void)IKImageBrowserPDFPageRepresentationType;
+		(void)IKPictureTakerRemainOpenAfterValidateKey;
+		(void)IKSlideshowScreen;
+		if ([QLPreviewPanel sharedPreviewPanelExists])
+			[[QLPreviewPanel sharedPreviewPanel] reloadData];
+	}
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
+	(void)[QLPreviewView class];
+	(void)QCPlugInAttributeExamplesKey;
 #endif
 	[note release];
 	[qcView release];

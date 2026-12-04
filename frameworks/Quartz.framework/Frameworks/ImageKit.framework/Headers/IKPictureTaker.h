@@ -17,6 +17,11 @@ extern NSString * const IKPictureTakerInformationalTextKey;
 extern NSString * const IKPictureTakerImageTransformsKey;
 extern NSString * const IKPictureTakerOutputImageMaxSizeKey;
 extern NSString * const IKPictureTakerCropAreaSizeKey;
+extern NSString * const IKPictureTakerShowAddressBookPictureKey;
+extern NSString * const IKPictureTakerShowEmptyPictureKey;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern NSString * const IKPictureTakerRemainOpenAfterValidateKey;
+#endif
 
 @interface IKPictureTaker : NSPanel
 {

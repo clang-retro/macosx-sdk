@@ -1505,8 +1505,9 @@ documentation.
 | `MusicPlayer.h` | The music player, sequences, tracks, events and event iterators. |
 
 Each function has the availability of the first release that exports
-it. The SDK does not have `AudioFileComponent.h` (the interface of audio
-file plug-ins) or `CAFFile.h`. The headers do not declare the render
+it. `AudioQueue.h` has the dispatch queue functions of 10.6 (with
+blocks) and the processing taps of 10.7. `AudioFileComponent.h` has the
+interface of audio file plug-ins. The SDK does not have `CAFFile.h`. The headers do not declare the render
 notification functions of the version 1 Audio Unit interface.
 
 ## Core Video, Core Image and Core Animation (QuartzCore)
@@ -1524,6 +1525,7 @@ published documentation.
 | `CVHostTime.h` | The host clock. |
 | `CVBuffer.h`, `CVImageBuffer.h` | Buffers, image buffers and their attachments. |
 | `CVPixelBuffer.h`, `CVPixelBufferPool.h` | Pixel buffers, the pixel formats and pools of pixel buffers. |
+| `CVPixelBufferIOSurface.h` | The pixel buffers that an IOSurface backs (10.6 and later). If the sysroot has no IOSurface framework, `IOSurfaceRef` is an incomplete struct pointer. |
 | `CVPixelFormatDescription.h` | The descriptions of the pixel formats. |
 | `CVOpenGLBuffer.h`, `CVOpenGLBufferPool.h` | OpenGL pixel buffers and their pools. |
 | `CVOpenGLTexture.h`, `CVOpenGLTextureCache.h` | OpenGL textures and texture caches. |
@@ -1653,12 +1655,14 @@ that exports it.
 | IOBluetooth, IOBluetoothUI (10.2 and later) | `IOBluetooth.h`, `Bluetooth.h`, `OBEX.h`, the `objc/` headers and `IOBluetoothUI.h` | The Bluetooth types and assigned numbers, the C interface, the device, inquiry, L2CAP, RFCOMM, SDP and OBEX classes, and the device selector, pairing, service browser and object push panels. |
 | PreferencePanes (10.1 and later) | `PreferencePanes.h`, `NSPreferencePane.h` | The `NSPreferencePane` class. |
 | WebKit (10.3 and later) | `WebKit.h`, `DOM.h`, `CarbonUtils.h`, `HIWebView.h` and the `Web*.h` and `DOM*.h` headers | `WebView`, `WebFrame`, `WebFrameView`, `WebDataSource`, `WebPreferences`, the history and back-forward list, downloads, the UI, frame load, resource load, policy and editing delegates, plug-ins, `WebScriptObject` and the error codes. The DOM classes (Core, HTML, Range, CSS, style sheets, events, traversal and views) are for 10.4 and later. On 10.4 a DOM method with more than one argument has unnamed arguments (`insertBefore::`); the named forms are for 10.5. |
-| Quartz (10.4 and later) | `Quartz.h`, and `PDFKit.h` and `QuartzComposer.h` in `Quartz.framework/Frameworks` | PDF Kit: `PDFDocument`, `PDFPage`, `PDFView`, `PDFSelection`, `PDFOutline`, `PDFDestination`, `PDFBorder`, the annotations and the actions (`PDFThumbnailView` and the form widgets of 10.5). Quartz Composer: `QCView`, `QCRenderer`, `QCPatchController`, and from 10.5 `QCComposition`, `QCCompositionRepository`, the picker and parameter views and `QCPlugIn`. Include `<Quartz/Quartz.h>`. `QCCompositionLayer`, ImageKit and QuartzFilters are not there yet. |
+| Quartz (10.4 and later) | `Quartz.h`, and `PDFKit.h` and `QuartzComposer.h` in `Quartz.framework/Frameworks` | PDF Kit: `PDFDocument`, `PDFPage`, `PDFView`, `PDFSelection`, `PDFOutline`, `PDFDestination`, `PDFBorder`, the annotations and the actions (`PDFThumbnailView` and the form widgets of 10.5). Quartz Composer: `QCView`, `QCRenderer`, `QCPatchController`, and from 10.5 `QCComposition`, `QCCompositionRepository`, the picker and parameter views and `QCPlugIn`. Image Kit (10.5): the image browser, image view, edit panel, picture taker, slideshow and filter browser, and `ImageKitDeprecated.h`. From 10.6: `IKImageBrowserCell`, `IKCameraDeviceView`, `IKDeviceBrowserView` and `IKScannerDeviceView`. Quick Look UI: `QLPreviewPanel` (10.6) and `QLPreviewView` (10.7). Quartz Filters and `QCCompositionLayer` (10.5). Include `<Quartz/Quartz.h>`. The classes of 10.6 and 10.7 have reserved instance variables: do not make a subclass of them on i386. |
 | CoreData (10.4 and later) | `CoreData.h` and the `NS*.h` headers | The managed objects, contexts, models, entity and property descriptions, fetch requests, the persistent store coordinator, the store types, options and notifications, and the error codes. The atomic stores and the migration classes are for 10.5. |
 | SyncServices (10.4 and later) | `SyncServices.h`, `ISync*.h`, `SyncServicesErrors.h` | `ISyncManager`, `ISyncClient`, `ISyncSession`, `ISyncChange`, `ISyncRecordSnapshot`, the filters, the exceptions and the client types. Mac OS X 10.5 adds `ISyncSessionDriver` and its data source and delegate methods, `ISyncRecordReference`, the `ISyncUIHelper` and `ISyncConflictPropertyType` protocols and the error codes. These names are not there because they are private: the names of the entities, attributes, relationships and enumeration values of the Apple schemas (`ISyncEntity_*`, `ISyncAttribute_*`, `ISyncRelationship_*`, `ISyncEnumValue_*`), the keys of the schema and client description files, the sync plan, conflict, truth pusher and airbag keys, the `ISD*` engine and the concrete classes. |
 | ScreenSaver (10.0 and later) | `ScreenSaver.h`, `ScreenSaverView.h`, `ScreenSaverDefaults.h` | `ScreenSaverView`, `ScreenSaverDefaults` and the inline functions `SSRandomIntBetween`, `SSRandomFloatBetween`, `SSRandomPointForSizeWithinRect` and `SSCenteredRectInRect`. |
 | ExceptionHandling (10.0 and later) | `ExceptionHandling.h`, `NSExceptionHandler.h` | `NSExceptionHandler`, its delegate methods and masks, and `NSExceptionHandlerResume`. |
+| JavaScriptCore (10.4 and later) | `JavaScriptCore.h`, `JavaScript.h` and the `JS*.h` headers | The C interface of the JavaScript engine: contexts, values, objects, classes and strings. From 10.6: the context groups and `JSObjectMakeArray`, `Date`, `Error` and `RegExp`. From 10.7: the JSON functions. |
 | Message (10.0 and later) | `Message.h`, `NSMailDelivery.h` | `NSMailDelivery` and the format and protocol names. |
+| NetFS (10.6 and later) | `NetFSPlugin.h`, `NetFSUtil.h` | The helper functions of a network file system plug-in (`NetFS_CreateInterface`, `NetFSQueryInterface` and the reference count functions), and `NetFSCFStringtoCString`. |
 | InstantMessage (10.4 and later) | `InstantMessage.h`, `IMService.h`, `IMAVManager.h` | `IMService`, the status values, notifications and keys, and `IMAVManager` with the video data source methods (10.5). |
 | XgridFoundation (10.4 and later) | `XgridFoundation.h` and the `XG*.h` headers | Connections, authenticators, the controller, grids and jobs, action monitors, files and downloads, and the job specification keys. |
 | Automator (10.4 and later) | `Automator.h`, `AM*.h`, `AutomatorErrors.h` | `AMAction`, `AMBundleAction`, `AMAppleScriptAction`, and from 10.5 `AMShellScriptAction`, `AMWorkflow`, `AMWorkflowController` and `AMWorkflowView`. |
@@ -1671,7 +1675,7 @@ that exports it.
 | ForceFeedback (10.3 and later) | `ForceFeedback.h`, `ForceFeedbackConstants.h` | Devices, effects, their parameters and the constants. The UUIDs of the effect types are not there yet. |
 | TWAIN (10.2 and later) | `TWAIN.h` | `DSM_Entry` and the basic TWAIN types only. |
 | FWAUserLib (10.2 and later) | `AppleFWAudioUserLib.h`, `AppleFWAudioUserClientCommon.h`, `FWAUserLib.h` | The FireWire audio user library: devices, register access and AV/C commands, MIDI and isochronous streams, and virtual devices with their engines, streams and MIDI plugs. In C the header includes `<stdbool.h>` for the `bool` parameters. `FWAUserLib.h` adds the functions of 10.5: audio plugs, MIDI device nubs, plug channels and properties, and the connections to a service or to a local interface. |
-| ICADevices (10.3 and later) | `ICD_CameraCalls.h`, `ICD_ScannerCalls.h` | The interface of Image Capture camera and scanner modules: the callback tables, `ICD_main`, `ICD_ScannerMain` and the connect, disconnect and notification functions. |
+| ICADevices (10.3 and later) | `ICADevices.h`, `ICD_CameraCalls.h`, `ICD_ScannerCalls.h` | The interface of Image Capture camera and scanner modules: the callback tables, `ICD_main`, `ICD_ScannerMain` and the connect, disconnect and notification functions. From 10.5: `ICDSendNotification` and the image information of a notification. From 10.7: the band information, `ICDCreateColorSpace` and the logging levels. |
 | CoreAudioKit (10.4 and later) | `CoreAudioKit.h`, `AUGenericView.h`, `AUPannerView.h` | `AUGenericView`, and `AUPannerView` (10.5). |
 | Collaboration (10.5) | `Collaboration.h`, `CBIdentity.h`, `CBIdentityAuthority.h`, `CBIdentityPicker.h` | Identities, users, groups, the identity authorities and the identity picker. |
 | InputMethodKit (10.5) | `InputMethodKit.h`, `IMKServer.h`, `IMKInputController.h`, `IMKCandidates.h` | The input method server, the input controller and its protocols, and the candidate window. |
@@ -1688,7 +1692,8 @@ instance size of the class on 10.4 and 10.5 systems.
 
 `headers/patches/frameworks` adds the functions of 10.5 to the Darwin
 headers of PCSC (`winscard.h`), DiskArbitration (`DADisk.h`),
-DirectoryService (`DirServicesUtils.h`) and IOKit (`IODataQueueClient.h`
+DirectoryService (`DirServicesUtils.h`, and `DirServices.h` in
+`DirectoryService-releases-10.5.patch`) and IOKit (`IODataQueueClient.h`
 and `pwr_mgt/IOPMLib.h`).
 
 ## The C library and kernel headers of 10.6

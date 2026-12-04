@@ -54,6 +54,15 @@ CV_EXPORT CFArrayRef CVPixelFormatDescriptionArrayCreateWithAllPixelFormatTypes(
 CV_EXPORT void CVPixelFormatDescriptionRegisterDescriptionWithPixelFormatType(CFDictionaryRef description,
     OSType pixelFormat) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The value of a black block of the pixel format (10.6 and later). */
+CV_EXPORT const CFStringRef kCVPixelFormatBlackBlock AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* True when the pixel format has an alpha channel (10.7 and later). */
+CV_EXPORT const CFStringRef kCVPixelFormatContainsAlpha AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif
