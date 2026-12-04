@@ -361,7 +361,9 @@ def iodbc(src, sysroot, work, out):
 
 
 def cups(src, sysroot, work, out):
-    """CUPS 1.1: cups/*.h (HEADERS of cups/Makefile, and raster.h of filter/).
+    """CUPS 1.1, 1.4 (10.6) and 1.5 (10.7): cups/*.h (HEADERS of cups/Makefile).
+
+    CUPS 1.1 has raster.h in filter/.
 
     The Makefile of filter/ also installs image.h, but that header
     includes the config.h of the build, so it is not installed here.
@@ -370,7 +372,14 @@ def cups(src, sysroot, work, out):
     names = makefile_list(tree, "cups/Makefile", "HEADERS")
     pairs = [("cups/" + n, "cups/" + n) for n in names]
     pairs += [("cups/raster.h", "filter/raster.h")]
-    return install(tree, out, pairs)
+    n = install(tree, out, pairs)
+    # CUPS 1.4 (10.6) and 1.5 (10.7) have raster.h in cups/, and their
+    # Makefiles install the HEADERS of cups/Makefile.
+    for tag, release in (("cups-218.28", "10.6"), ("cups-297.11", "10.7")):
+        tree = os.path.join(src, tag, "cups")
+        names = makefile_list(tree, "cups/Makefile", "HEADERS")
+        n += install(tree, release_out(out, release), [("cups/" + x, "cups/" + x) for x in names])
+    return n
 
 
 def bsm(src, sysroot, work, out):

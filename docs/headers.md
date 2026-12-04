@@ -618,8 +618,9 @@ and 10.7, then `include-libs-10.7/` for 10.7.
 | Library | 10.6 | 10.7 | Source |
 | --- | --- | --- | --- |
 | SQLite | 3.6.12 | 3.7.5 | sqlite.org (public domain) |
-| libxml2 | 2.7.3 | 2.7.3 | libxml2-21.15.1 |
-| libxslt | 1.1.24 | 1.1.24 | libxslt-10.10 |
+| libxml2 | 2.7.3 | 2.7.3 | libxml2-21.15.1 (Darwin project) |
+| libxslt | 1.1.24 | 1.1.24 | libxslt-10.10 (Darwin project) |
+| CUPS | 1.4.6 (cups-218.28) | 1.5.4 (cups-297.11) | Darwin projects |
 
 The SQLite recipe makes `sqlite3.h` as the Makefile of each version
 does. For 3.7, it does what `tool/mksqlite3h.tcl` does: it adds the
