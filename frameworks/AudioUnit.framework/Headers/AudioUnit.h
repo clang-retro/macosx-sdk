@@ -11,5 +11,6 @@
 #include <AudioUnit/MusicDevice.h>
 #include <AudioUnit/AudioUnitProperties.h>
 #include <AudioUnit/AudioCodec.h>
+#include <AudioUnit/AUNTComponent.h>
 
 #endif

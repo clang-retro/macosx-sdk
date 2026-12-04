@@ -139,6 +139,8 @@ System/Library/Frameworks/IOBluetoothUI.framework/IOBluetoothUI -> Versions/Curr
 System/Library/Frameworks/IOBluetoothUI.framework/Versions/Current -> A
 System/Library/Frameworks/IOKit.framework/IOKit -> Versions/Current/IOKit
 System/Library/Frameworks/IOKit.framework/Versions/Current -> A
+System/Library/Frameworks/JavaEmbedding.framework/JavaEmbedding -> Versions/Current/JavaEmbedding
+System/Library/Frameworks/JavaEmbedding.framework/Versions/Current -> A
 System/Library/Frameworks/Kerberos.framework/Kerberos -> Versions/Current/Kerberos
 System/Library/Frameworks/Kerberos.framework/Servers -> Versions/Current/Servers
 System/Library/Frameworks/Kerberos.framework/Support -> Versions/Current/Support

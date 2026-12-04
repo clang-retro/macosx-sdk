@@ -6,7 +6,8 @@
  * Part of clang-retro macosx-sdk. Taken from include/GL/glu.h of
  * clang-retro/mac-sdk, which is written from the GLU 1.3 specification;
  * the values are those of the specification. Only this comment, the
- * include of gl.h and the GLAPI and APIENTRY macros are changed.
+ * include of gl.h and the GLAPI and APIENTRY macros are changed, and
+ * gluDeleteNurbsTessellatorEXT of Mac OS X 10.0 is added.
  * SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
  */
 #ifndef __glu_h__
@@ -14,6 +15,7 @@
 #define __GLU_H__
 
 #include <OpenGL/gl.h>
+#include <AvailabilityMacros.h>
 
 #ifndef GLAPI
 #define GLAPI extern
@@ -232,6 +234,10 @@ GLAPI void GLAPIENTRY gluEndCurve(GLUnurbs *nurb);
 GLAPI void GLAPIENTRY gluEndSurface(GLUnurbs *nurb);
 GLAPI void GLAPIENTRY gluEndTrim(GLUnurbs *nurb);
 GLAPI void GLAPIENTRY gluDeleteNurbsRenderer(GLUnurbs *nurb);
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+/* Deletes a NURBS tessellator object (Mac OS X 10.0 only). */
+GLAPI void GLAPIENTRY gluDeleteNurbsTessellatorEXT(GLUnurbs *nurb);
+#endif
 GLAPI GLUnurbs *GLAPIENTRY gluNewNurbsRenderer(void);
 GLAPI void GLAPIENTRY gluGetNurbsProperty(GLUnurbs *nurb, GLenum property, GLfloat *data);
 GLAPI void GLAPIENTRY gluNurbsProperty(GLUnurbs *nurb, GLenum property, GLfloat value);

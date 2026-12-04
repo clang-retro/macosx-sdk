@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+#
+# The location of a fragment in a bundle, and the locator of the
+# initialization routine of a fragment in the System 7 format.
+- struct:
+    name: CFragCFBundleLocator
+    members:
+    - {name: fragmentBundle, type: CFBundleRef}
+    - {name: offset, type: UInt32}
+    - {name: length, type: UInt32}
+- struct:
+    name: CFragSystem7Locator
+    members:
+    - {name: where, type: SInt32}
+    - name: u
+      union:
+      - {name: onDisk, type: DiskFragment}
+      - {name: inMemory, type: MemFragment}
+      - {name: inSegs, type: SegmentedFragment}
+      - {name: inBundle, type: CFragCFBundleLocator}
+- typedef: {name: CFragSystem7LocatorPtr, type: CFragSystem7Locator *}
+# Mac OS X 10.1: change the locator of a fragment in a bundle to the
+# locator of the file of the bundle.
+- proto: "OSErr ConvertBundlePreLocator(CFragSystem7LocatorPtr initBlockLocator)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1010"

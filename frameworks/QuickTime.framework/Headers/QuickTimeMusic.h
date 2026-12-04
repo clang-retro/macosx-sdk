@@ -35,6 +35,10 @@ typedef struct MusicMIDIPacket MusicMIDIPacket;
 typedef struct QTMIDIPort QTMIDIPort;
 typedef struct QTMIDIPortList QTMIDIPortList;
 typedef struct TuneStatus TuneStatus;
+typedef struct GCInstrumentData GCInstrumentData;
+typedef struct GCPart GCPart;
+typedef struct GenericKnobDescription GenericKnobDescription;
+typedef struct GenericKnobDescriptionList GenericKnobDescriptionList;
 
 enum {
     kMusicComponentType = 'musi',
@@ -553,6 +557,62 @@ extern ComponentResult MusicGetDrumKnobDescriptionObsolete(MusicComponent mc, lo
 extern ComponentResult MusicGetKnobDescriptionObsolete(MusicComponent mc, long knobIndex, void *mkd) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern ComponentResult QTMIDIUseReceivePort(QTMIDIComponent ci, long portIndex, MusicMIDIReadHookUPP readHook, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+#if !__LP64__
+struct GCInstrumentData {
+    ToneDescription tone;
+    long knobCount;
+    long knob[1];
+};
+#endif
+
+#if !__LP64__
+struct GCPart {
+    long hwInstrumentNumber;
+    short controller[128];
+    long volume;
+    long polyphony;
+    long midiChannel;
+    GCInstrumentData id;
+};
+#endif
+
+#if !__LP64__
+struct GenericKnobDescription {
+    KnobDescription kd;
+    long hw1;
+    long hw2;
+    long hw3;
+    long settingsID;
+};
+#endif
+
+#if !__LP64__
+struct GenericKnobDescriptionList {
+    long knobCount;
+    GenericKnobDescription knob[1];
+};
+#endif
+
+typedef GenericKnobDescriptionList *GenericKnobDescriptionListPtr;
+
+typedef GenericKnobDescriptionListPtr *GenericKnobDescriptionListHandle;
+
+extern ComponentResult MusicGenericGetPart(MusicComponent mc, long partNumber, GCPart **part) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MusicGenericGetKnobList(MusicComponent mc, long knobType, GenericKnobDescriptionListHandle *gkdlH) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MusicDerivedSetKnob(MusicComponent mc, long knobType, long knobNumber, long knobValue, long partNumber, GCPart *p, GenericKnobDescription *gkd) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MusicDerivedSetPart(MusicComponent mc, long partNumber, GCPart *p) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MusicDerivedSetInstrument(MusicComponent mc, long partNumber, GCPart *p) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MusicDerivedSetPartInstrumentNumber(MusicComponent mc, long partNumber, GCPart *p) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MusicDerivedSetMIDI(MusicComponent mc, MusicMIDISendUPP midiProc, long refcon, long midiChannel) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult MusicDerivedStorePartInstrument(MusicComponent mc, long partNumber, GCPart *p, long instrumentNumber) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 #pragma options align=reset
 

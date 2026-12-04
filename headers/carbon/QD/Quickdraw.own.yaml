@@ -259,3 +259,23 @@
 - proto: "void SetPalette(WindowRef dstWindow, PaletteHandle srcPalette, Boolean cUpdates)"
 - proto: "void NSetPalette(WindowRef dstWindow, PaletteHandle srcPalette, short nCUpdates)"
 - proto: "void DisposePalette(PaletteHandle srcPalette)"
+# A custom transfer procedure of a port (Mac OS X 10.0 to 10.6): the
+# port calls it to combine the source and destination pixels.
+- struct:
+    name: CustomXFerRec
+    members:
+    - {name: version, type: UInt32}
+    - {name: srcPixels, type: void*}
+    - {name: destPixels, type: void*}
+    - {name: resultPixels, type: void*}
+    - {name: refCon, type: UInt32}
+    - {name: pixelSize, type: UInt32}
+    - {name: pixelCount, type: UInt32}
+    - {name: firstPixelHV, type: Point}
+    - {name: destBounds, type: Rect}
+- typedef: {name: CustomXFerRecPtr, type: CustomXFerRec*}
+- callback: "void CustomXFerProcPtr(CustomXFerRecPtr info)"
+- proto: "OSErr GetPortCustomXFerProc(CGrafPtr port, CustomXFerProcPtr *proc, UInt32 *flags, UInt32 *refCon)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1070"
+- proto: "OSErr SetPortCustomXFerProc(CGrafPtr port, CustomXFerProcPtr proc, UInt32 flags, UInt32 refCon)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1070"

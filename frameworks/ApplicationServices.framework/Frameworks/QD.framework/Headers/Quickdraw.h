@@ -32,6 +32,7 @@ typedef struct OpenCPicParams OpenCPicParams;
 typedef struct CommonSpec CommonSpec;
 typedef struct FontSpec FontSpec;
 typedef struct PictInfo PictInfo;
+typedef struct CustomXFerRec CustomXFerRec;
 typedef struct BitMap BitMap;
 typedef struct Pattern Pattern;
 typedef struct Cursor Cursor;
@@ -1154,6 +1155,31 @@ extern void SetPalette(WindowRef dstWindow, PaletteHandle srcPalette, Boolean cU
 extern void NSetPalette(WindowRef dstWindow, PaletteHandle srcPalette, short nCUpdates) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern void DisposePalette(PaletteHandle srcPalette) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+struct CustomXFerRec {
+    UInt32 version;
+    void *srcPixels;
+    void *destPixels;
+    void *resultPixels;
+    UInt32 refCon;
+    UInt32 pixelSize;
+    UInt32 pixelCount;
+    Point firstPixelHV;
+    Rect destBounds;
+};
+
+typedef CustomXFerRec *CustomXFerRecPtr;
+
+typedef void (*CustomXFerProcPtr)(CustomXFerRecPtr info);
+typedef CustomXFerProcPtr CustomXFerUPP;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
+extern OSErr GetPortCustomXFerProc(CGrafPtr port, CustomXFerProcPtr *proc, UInt32 *flags, UInt32 *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
+extern OSErr SetPortCustomXFerProc(CGrafPtr port, CustomXFerProcPtr proc, UInt32 flags, UInt32 refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
 
 typedef unsigned short SmallFract;
 

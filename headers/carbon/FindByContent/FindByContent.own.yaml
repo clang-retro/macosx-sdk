@@ -60,3 +60,11 @@
 - proto: OSErr FBCIndexItemsInLanguages(FSSpecArrayPtr theItems, UInt32 itemCount, UInt32 languageHighBits, UInt32 languageLowBits)
 - proto: OSErr FBCFindIndexFileFolderForFolder(const FSRef *inFolder, FSRef *outFolder)
 - proto: OSErr FBCDeleteIndexFileForFolder(const FSRef *folder)
+# Mac OS X 10.2 and 10.3: a search by example with a progress callback,
+# and the summary of a CFString.
+- proto: "OSErr FBCBlindExampleSearchWithCallback(const FSSpec examples[], UInt32 numExamples, const FSSpec targetDirs[], UInt32 numTargets, UInt32 maxHits, UInt32 maxHitWords, Boolean allIndexes, Boolean includeRemote, FBCSearchSession *theSession, FBCCallbackUPP callback, void *callbackData, FBCHitTestUPP userHitTest, void *userHitTestData)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1040"
+- proto: "OSStatus FBCSummarizeCFString(CFStringRef inString, CFStringRef *outString, UInt32 *numSentences)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1040"
+- proto: "OSStatus FBCGetSummarySentences(FBCSummaryRef summary, CFStringRef *outString, UInt32 *numSentences, Boolean paragraphs)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1040"

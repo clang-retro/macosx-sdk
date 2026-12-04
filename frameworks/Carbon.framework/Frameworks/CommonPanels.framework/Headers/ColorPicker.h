@@ -171,7 +171,27 @@ struct CalibratorInfo {
     Boolean isGood;
 };
 
-extern Boolean CMCalibrateDisplay(CalibratorInfo *theInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+typedef Boolean (*CanCalibrateProcPtr)(CMDisplayIDType displayID, Str255 errMessage);
+typedef CanCalibrateProcPtr CanCalibrateUPP;
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1030
+extern CanCalibrateUPP NewCanCalibrateUPP(CanCalibrateProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeCanCalibrateUPP(CanCalibrateUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern Boolean InvokeCanCalibrateUPP(CMDisplayIDType displayID, Str255 errMessage, CanCalibrateUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
+typedef OSErr (*CalibrateProcPtr)(CalibratorInfo *theInfo);
+typedef CalibrateProcPtr CalibrateUPP;
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1030
+extern CalibrateUPP NewCalibrateUPP(CalibrateProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeCalibrateUPP(CalibrateUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSErr InvokeCalibrateUPP(CalibratorInfo *theInfo, CalibrateUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
+enum {
+    kCalibratorNamePrefix = 'cali',
+};
+
+extern OSErr CMCalibrateDisplay(CalibratorInfo *theInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 #pragma options align=reset
 

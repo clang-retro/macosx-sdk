@@ -76,6 +76,15 @@ extern OSStatus AUGraphConnectNodeInput(AUGraph inGraph, AUNode inSourceNode, UI
 extern OSStatus AUGraphSetNodeInputCallback(AUGraph inGraph, AUNode inDestNode, UInt32 inDestInputNumber, const AURenderCallbackStruct *inInputCallback) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern OSStatus AUGraphDisconnectNodeInput(AUGraph inGraph, AUNode inDestNode, UInt32 inDestInputNumber) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 extern OSStatus AUGraphClearConnections(AUGraph inGraph);
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1010 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060
+/* Sets a render notification of the first audio unit interface (AUNTComponent.h) on the output unit of the graph. */
+extern OSStatus AUGraphSetRenderNotification(AUGraph inGraph, AudioUnitRenderCallback inCallback, void *inRefCon) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020
+/* Removes a render notification that AUGraphSetRenderNotification set. */
+extern OSStatus AUGraphRemoveRenderNotification(AUGraph inGraph, AudioUnitRenderCallback inCallback, void *inRefCon) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#endif
+#endif
 extern OSStatus AUGraphGetNumberOfInteractions(AUGraph inGraph, UInt32 *outNumInteractions) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern OSStatus AUGraphGetInteractionInfo(AUGraph inGraph, UInt32 inInteractionIndex, AUNodeInteraction *outInteraction) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern OSStatus AUGraphCountNodeInteractions(AUGraph inGraph, AUNode inNode, UInt32 *outNumInteractions) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;

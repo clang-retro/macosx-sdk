@@ -246,6 +246,10 @@ extern CGEventRef CopyEventCGEvent(EventRef inEvent) AVAILABLE_MAC_OS_X_VERSION_
 extern OSStatus CreateEventWithCGEvent(CFAllocatorRef inAllocator, CGEventRef inEvent, EventAttributes inAttributes, EventRef *outEvent) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030
+extern OSStatus InstallIdleTimer(EventLoopRef inEventLoop, EventTimerInterval inDelay, EventTimerInterval inInterval, EventLoopTimerUPP inTimerProc, void *inTimerData, EventLoopTimerRef *outTimer) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

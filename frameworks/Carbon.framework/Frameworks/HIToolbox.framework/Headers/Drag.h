@@ -84,6 +84,18 @@ extern OSStatus SetStandardDropLocation(DragRef theDrag, StandardDropLocation lo
 
 extern OSStatus GetStandardDropLocation(DragRef theDrag, StandardDropLocation *outDropLocation) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+extern OSErr SetDragImageWithAlpha(DragRef theDrag, PixMapHandle imagePix, PixMapHandle maskPix, Point imageOffsetPt, DragImageFlags theImageFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+extern OSErr GetDragRegion(DragRef ref, RgnHandle region, Point *offset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+extern OSErr SetDragRegion(DragRef ref, RgnHandle region, const Point *offset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
 typedef UInt32 DragItemRef;
 
 typedef OSType FlavorType;

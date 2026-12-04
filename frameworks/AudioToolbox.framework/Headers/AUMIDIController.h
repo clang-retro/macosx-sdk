@@ -25,6 +25,8 @@ extern OSStatus AUMIDIControllerUnmapAudioUnit(AUMIDIControllerRef inController,
 extern OSStatus AUMIDIControllerExportXMLNames(AUMIDIControllerRef inController, CFURLRef *outXMLFileURL) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 extern OSStatus AUMIDIControllerConnectSource(AUMIDIControllerRef inController, MIDIEndpointRef inSource) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 extern OSStatus AUMIDIControllerDisconnectSource(AUMIDIControllerRef inController, MIDIEndpointRef inSource) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+/* Sends the MIDI packets of INMIDIPACKETLIST to the audio units of the controller, as if they came from a source. */
+extern OSStatus AUMIDIControllerHandleMIDI(AUMIDIControllerRef inController, const MIDIPacketList *inMIDIPacketList) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 #ifdef __cplusplus
 }

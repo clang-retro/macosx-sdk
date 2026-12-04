@@ -136,3 +136,39 @@
     - {name: hours, type: UInt16}
     - {name: minutes, type: UInt16}
     - {name: seconds, type: UInt16}
+# The video card gamma tag ('vcgt'): a table or a formula for the
+# gamma of the video card.
+- enum:
+    values:
+    - {name: cmVideoCardGammaTag, value: "'vcgt'"}
+- enum:
+    values:
+    - {name: cmVideoCardGammaTableType, value: 0}
+    - {name: cmVideoCardGammaFormulaType, value: 1}
+- struct:
+    name: CMVideoCardGammaTable
+    members:
+    - {name: channels, type: UInt16}
+    - {name: entryCount, type: UInt16}
+    - {name: entrySize, type: UInt16}
+    - {name: data, type: "char[1]"}
+- struct:
+    name: CMVideoCardGammaFormula
+    members:
+    - {name: redGamma, type: Fixed}
+    - {name: redMin, type: Fixed}
+    - {name: redMax, type: Fixed}
+    - {name: greenGamma, type: Fixed}
+    - {name: greenMin, type: Fixed}
+    - {name: greenMax, type: Fixed}
+    - {name: blueGamma, type: Fixed}
+    - {name: blueMin, type: Fixed}
+    - {name: blueMax, type: Fixed}
+- struct:
+    name: CMVideoCardGamma
+    members:
+    - {name: tagType, type: UInt32}
+    - name: u
+      union:
+      - {name: table, type: CMVideoCardGammaTable}
+      - {name: formula, type: CMVideoCardGammaFormula}

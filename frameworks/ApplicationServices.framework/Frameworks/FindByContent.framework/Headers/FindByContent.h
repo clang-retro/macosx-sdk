@@ -128,6 +128,18 @@ extern OSErr FBCFindIndexFileFolderForFolder(const FSRef *inFolder, FSRef *outFo
 
 extern OSErr FBCDeleteIndexFileForFolder(const FSRef *folder) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1040
+extern OSErr FBCBlindExampleSearchWithCallback(const FSSpec examples[], UInt32 numExamples, const FSSpec targetDirs[], UInt32 numTargets, UInt32 maxHits, UInt32 maxHitWords, Boolean allIndexes, Boolean includeRemote, FBCSearchSession *theSession, FBCCallbackUPP callback, void *callbackData, FBCHitTestUPP userHitTest, void *userHitTestData) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1040
+extern OSStatus FBCSummarizeCFString(CFStringRef inString, CFStringRef *outString, UInt32 *numSentences) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1040
+extern OSStatus FBCGetSummarySentences(FBCSummaryRef summary, CFStringRef *outString, UInt32 *numSentences, Boolean paragraphs) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

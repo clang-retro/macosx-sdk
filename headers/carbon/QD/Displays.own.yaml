@@ -17,3 +17,26 @@
 - callback: void DMDisplayListIteratorProcPtr(void *userData, DMListIndexType itemIndex, DisplayListEntryPtr displaymodeInfo)
 - proto: OSErr DMGetIndexedDisplayModeFromList(DMListType panelListID, DMListIndexType itemIndex, UInt32 reserved, DMDisplayModeListIteratorUPP listIterator, void *userData)
 - proto: OSErr DMGetIndexedComponentFromList(DMListType panelListID, DMListIndexType itemIndex, UInt32 reserved, DMComponentListIteratorUPP listIterator, void *userData)
+# The display mode and the power state of a display (Mac OS X 10.0 to
+# 10.6). VDSwitchInfoRec and VDPowerStateRec are the structs of the
+# video driver interface (IOKit/ndrvsupport/IOMacOSVideo.h). They are
+# incomplete here: the functions get only pointers to them.
+- struct: {name: VDSwitchInfoRec}
+- typedef: {name: VDSwitchInfoPtr, type: VDSwitchInfoRec*}
+- struct: {name: VDPowerStateRec}
+- typedef: {name: AVPowerStatePtr, type: VDPowerStateRec*}
+- struct:
+    name: AVLocationRec
+    members:
+    - {name: locationConstant, type: unsigned long}
+- typedef: {name: DMModalFilterUPP, type: void*}
+- proto: "OSErr DMGetGraphicInfoByAVID(AVIDType theID, PicHandle *theAVPcit, Handle *theAVIconSuite, AVLocationRec *theAVLocation)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1070"
+- proto: "OSErr DMGetAVPowerState(AVIDType theID, AVPowerStatePtr getPowerState, unsigned long reserved1)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1070"
+- proto: "OSErr DMSetAVPowerState(AVIDType theID, AVPowerStatePtr setPowerState, unsigned long powerFlags, Handle displayState)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1070"
+- proto: "OSErr DMGetDisplayMode(GDHandle theDevice, VDSwitchInfoPtr switchInfo)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1070"
+- proto: "OSErr DMConfirmConfiguration(DMModalFilterUPP filterProc, UInt32 confirmFlags, UInt32 reserved, Handle displayState)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1070"

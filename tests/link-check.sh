@@ -287,7 +287,18 @@ for release in "$@"; do
     10.0|10.1|10.2|10.3) build "$arch" "$release" early "$here/link/early.c" -framework IOKit ;;
     esac
     case $release in
-    10.2) build "$arch" "$release" openssl096 "$here/link/openssl096.c" -lssl -lcrypto ;;
+    10.0|10.1|10.2) build "$arch" "$release" openssl096 "$here/link/openssl096.c" -lssl -lcrypto ;;
+    esac
+    case $release in
+    10.0) build "$arch" "$release" earlyfw "$here/link/earlyfw.c" -framework Carbon -framework OpenGL \
+        -framework GLUT -framework vecLib -framework CoreAudio -framework AudioUnit \
+        -framework AudioToolbox -framework QuickTime -framework AppleShareClient \
+        -framework AppleShareClientCore -framework CoreMIDI -framework IOKit -framework CoreFoundation \
+        "$SYSROOTS/macosx10.0/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/libGLU.dylib" ;;
+    10.1|10.2|10.3) build "$arch" "$release" earlyfw "$here/link/earlyfw.c" -framework Carbon \
+        -framework OpenGL -framework GLUT -framework vecLib -framework CoreAudio -framework AudioUnit \
+        -framework AudioToolbox -framework QuickTime -framework AppleShareClient \
+        -framework AppleShareClientCore -framework CoreMIDI -framework IOKit -framework JavaEmbedding ;;
     esac
     case $release in
     10.1) build "$arch" "$release" early101 "$here/link/early101.c" -framework Kerberos -framework PCSC ;;

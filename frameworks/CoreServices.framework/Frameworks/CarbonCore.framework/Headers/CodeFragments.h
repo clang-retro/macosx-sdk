@@ -23,6 +23,8 @@ extern "C" {
 
 #pragma options align=mac68k
 
+typedef struct CFragCFBundleLocator CFragCFBundleLocator;
+typedef struct CFragSystem7Locator CFragSystem7Locator;
 typedef struct cfrg_resource_t cfrg_resource_t;
 typedef struct cfir_t cfir_t;
 typedef struct MemFragment MemFragment;
@@ -32,6 +34,57 @@ typedef struct FragmentLocator FragmentLocator;
 typedef struct InitBlock InitBlock;
 typedef struct CFragConnection CFragConnection;
 typedef struct CFragClosure CFragClosure;
+
+struct CFragCFBundleLocator {
+    CFBundleRef fragmentBundle;
+    UInt32 offset;
+    UInt32 length;
+};
+
+#if !__LP64__
+struct DiskFragment {
+    FSSpecPtr fileSpec;
+    UInt32 offset;
+    UInt32 length;
+};
+#endif
+
+#if !__LP64__
+struct MemFragment {
+    Ptr address;
+    UInt32 length;
+    Boolean inPlace;
+    UInt8 reservedA;
+    UInt16 reservedB;
+};
+#endif
+
+#if !__LP64__
+struct SegmentedFragment {
+    FSSpecPtr fileSpec;
+    OSType rsrcType;
+    SInt16 rsrcID;
+    UInt16 reservedA;
+};
+#endif
+
+#if !__LP64__
+struct CFragSystem7Locator {
+    SInt32 where;
+    union {
+        DiskFragment onDisk;
+        MemFragment inMemory;
+        SegmentedFragment inSegs;
+        CFragCFBundleLocator inBundle;
+    } u;
+};
+#endif
+
+typedef CFragSystem7Locator *CFragSystem7LocatorPtr;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1010
+extern OSErr ConvertBundlePreLocator(CFragSystem7LocatorPtr initBlockLocator) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+#endif
 
 #if !__LP64__
 struct cfrg_resource_t {
@@ -100,33 +153,6 @@ enum {
 };
 
 typedef UInt32 LoadFlags;
-
-#if !__LP64__
-struct MemFragment {
-    Ptr address;
-    UInt32 length;
-    Boolean inPlace;
-    UInt8 reservedA;
-    UInt16 reservedB;
-};
-#endif
-
-#if !__LP64__
-struct DiskFragment {
-    FSSpecPtr fileSpec;
-    UInt32 offset;
-    UInt32 length;
-};
-#endif
-
-#if !__LP64__
-struct SegmentedFragment {
-    FSSpecPtr fileSpec;
-    OSType rsrcType;
-    SInt16 rsrcID;
-    UInt16 reservedA;
-};
-#endif
 
 #if !__LP64__
 struct FragmentLocator {

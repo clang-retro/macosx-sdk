@@ -74,6 +74,10 @@ extern OSStatus KLGetCurrentKeyboardLayout(KeyboardLayoutRef *oKeyboardLayout) A
 
 extern OSStatus KLSetCurrentKeyboardLayout(KeyboardLayoutRef iKeyboardLayout) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030
+extern OSStatus KLGetIndexedKeyboardLayout(CFIndex iIndex, KeyboardLayoutRef *oKeyboardLayout) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

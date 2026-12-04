@@ -453,3 +453,8 @@
       - {name: v1, type: DataBrowserAccessibilityItemInfoV1}
 - proto: AXUIElementRef AXUIElementCreateWithDataBrowserAndItemInfo(ControlRef inDataBrowser, const DataBrowserAccessibilityItemInfo *inInfo)
 - proto: OSStatus AXUIElementGetDataBrowserItemInfo(AXUIElementRef inElement, ControlRef inDataBrowser, UInt32 inDesiredInfoVersion, DataBrowserAccessibilityItemInfo *outInfo)
+# Mac OS X 10.0: the menu of an item of a data browser.
+- proto: "OSStatus SetDataBrowserItemDataMenu(DataBrowserItemDataRef itemData, MenuRef theData)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1010"
+- proto: "OSStatus GetDataBrowserItemDataMenu(DataBrowserItemDataRef itemData, MenuRef *theData)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1010"

@@ -166,6 +166,10 @@ extern const CFStringRef kMIDIPropertyDeviceID;
 extern const CFStringRef kMIDIPropertyDisplayName AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 extern const CFStringRef kMIDIPropertyDriverDeviceEditorApp AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 extern const CFStringRef kMIDIPropertyDriverOwner AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020
+/* A driver bundle that sets this key ("MIDIDriverUsesSerial") to YES uses serial ports. */
+extern const CFStringRef kMIDIDriverPropertyUsesSerial AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#endif
 extern const CFStringRef kMIDIPropertyDriverVersion AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 extern const CFStringRef kMIDIPropertyFactoryPatchNameFile AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 extern const CFStringRef kMIDIPropertyImage AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
