@@ -81,7 +81,16 @@ extern void DASessionUnscheduleFromRunLoop( DASessionRef session, CFRunLoopRef r
  * clang-retro macosx-sdk added this function of Mac OS X 10.7 on
  * 2026-12-04, written from the published Disk Arbitration documentation.
  */
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070 && defined(__has_include)
+#if __has_include(<dispatch/dispatch.h>)
+#define _RETRO_DA_DISPATCH 1
+#endif
+#elif MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#define _RETRO_DA_DISPATCH 1
+#endif
+
+/* A sysroot that has no dispatch headers does not declare this function. */
+#ifdef _RETRO_DA_DISPATCH
 #include <dispatch/dispatch.h>
 
 /*!
