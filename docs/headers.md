@@ -597,7 +597,24 @@ The patch also adds the AD-IF-RELEVANT functions of 10.5 to
 `gssapi_krb5.h`.
 
 CI runs the script after it builds the sysroots and compares the result
-with `include/`.
+with `include/`, `include-libs-10.6/` and `include-libs-10.7/`.
+
+### The libraries that are newer in 10.6 and 10.7
+
+Mac OS X 10.6 and 10.7 have newer versions of some libraries. For these,
+the script installs the headers of each version, not patches with
+`MAC_OS_X_VERSION_MAX_ALLOWED` blocks. The headers of 10.6 go into
+`include-libs-10.6/`, and those of 10.7 into `include-libs-10.7/`.
+`build-sysroot.sh` copies `include-libs-10.6/` over `include/` for 10.6
+and 10.7, then `include-libs-10.7/` for 10.7.
+
+| Library | 10.6 | 10.7 | Source |
+| --- | --- | --- | --- |
+| SQLite | 3.6.12 | 3.7.5 | sqlite.org (public domain) |
+
+The SQLite recipe makes `sqlite3.h` as the Makefile of each version
+does. For 3.7, it does what `tool/mksqlite3h.tcl` does: it adds the
+source identifier and `SQLITE_API`, and appends `sqlite3rtree.h`.
 
 The headers of two more libraries need no configure step.
 `headers/darwin.manifest` copies them from their Darwin projects without

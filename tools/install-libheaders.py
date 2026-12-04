@@ -324,17 +324,81 @@ def bsm(src, sysroot, work, out):
     return install(tree, out, [("bsm/" + n, n) for n in ("libbsm.h", "audit_uevents.h")])
 
 
-def sqlite(src, sysroot, work, out):
-    """SQLite 3.1.3: sqlite3.h, made from src/sqlite.h.in as its Makefile does."""
-    tree = os.path.join(src, "version-3.1.3")
+def release_out(out, release):
+    """Return the folder for the library headers of RELEASE.
+
+    RELEASE None is the folder OUT (include/, the headers of 10.4 and
+    10.5). The headers of a library that is newer in Mac OS X 10.6 or
+    10.7 go into OUT/../include-libs-10.6 or include-libs-10.7.
+    build-sysroot.sh copies these folders over include/ for the sysroot
+    of the release and of the later releases.
+    """
+    if release is None:
+        return out
+    return os.path.join(os.path.dirname(os.path.abspath(out)), "include-libs-" + release)
+
+
+# The SQLite of each release: the tag of the sqlite.org source (in
+# headers/sources) and the release (None: include/, for 10.4 and 10.5).
+SQLITES = [("version-3.1.3", None), ("version-3.6.12", "10.6"), ("version-3.7.5", "10.7")]
+
+
+def sqlite_header(tree):
+    """Return sqlite3.h of the SQLite source TREE, made as its Makefile makes it.
+
+    SQLite 3.6 and earlier replace --VERS-- and --VERSION-NUMBER-- in
+    src/sqlite.h.in with sed. SQLite 3.7 uses tool/mksqlite3h.tcl: it
+    also replaces --SOURCE-ID-- with the date and the check-in of the
+    manifest, puts SQLITE_API before each declaration, and appends
+    ext/rtree/sqlite3rtree.h without its include of sqlite3.h. This
+    function does the same in Python.
+    """
     with open(os.path.join(tree, "VERSION")) as f:
         version = f.read().strip()
-    number = "%d%03d%03d" % tuple(int(x) for x in version.split("."))
+    number = "%d%03d%03d" % tuple(int(x) for x in version.split(".")[:3])
     with open(os.path.join(tree, "src", "sqlite.h.in")) as f:
-        text = f.read().replace("--VERS--", version).replace("--VERSION-NUMBER--", number)
-    with open(os.path.join(out, "sqlite3.h"), "w") as f:
-        f.write(text)
-    return 1
+        text = f.read()
+    if not os.path.exists(os.path.join(tree, "tool", "mksqlite3h.tcl")):
+        return text.replace("--VERS--", version).replace("--VERSION-NUMBER--", number)
+    with open(os.path.join(tree, "manifest.uuid")) as f:
+        uuid = f.read().strip()
+    with open(os.path.join(tree, "manifest")) as f:
+        date = re.search(r"^D (2[-0-9T:]+)", f.read(), re.M).group(1).replace("T", " ")
+    with open(os.path.join(tree, "ext", "rtree", "sqlite3rtree.h")) as f:
+        text += f.read()
+    varpattern = re.compile(r"^[a-zA-Z][a-zA-Z_0-9 *]+sqlite3_[_a-zA-Z0-9]+(\[|;| =)")
+    declpattern = re.compile(r"^ *[a-zA-Z][a-zA-Z_0-9 ]+ \**sqlite3_[_a-zA-Z0-9]+\(")
+    lines = text.split("\n")
+    if lines[-1] == "":
+        lines.pop()
+    result = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        if re.search(r"#include.*<sqlite3\.h>", line):
+            continue
+        line = line.replace("--VERS--", version, 1).replace("--VERSION-NUMBER--", number, 1)
+        line = line.replace("--SOURCE-ID--", "%s %s" % (date, uuid), 1)
+        if "define SQLITE_EXTERN extern" in line:
+            result += [line, lines[i], "", "#ifndef SQLITE_API", "# define SQLITE_API", "#endif"]
+            i += 1
+            line = ""
+        if ((varpattern.search(line) and not re.match(r"^ *typedef", line))
+                or declpattern.search(line)):
+            line = "SQLITE_API " + line
+        result.append(line)
+    return "\n".join(result) + "\n"
+
+
+def sqlite(src, sysroot, work, out):
+    """SQLite 3.1.3 (10.4 and 10.5), 3.6.12 (10.6) and 3.7.5 (10.7): sqlite3.h."""
+    for tag, release in SQLITES:
+        dest = release_out(out, release)
+        os.makedirs(dest, exist_ok=True)
+        with open(os.path.join(dest, "sqlite3.h"), "w") as f:
+            f.write(sqlite_header(os.path.join(src, tag)))
+    return len(SQLITES)
 
 
 def config_header(source, dest, values):
