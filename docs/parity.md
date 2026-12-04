@@ -71,7 +71,15 @@ The files of 10.0 to 10.3 are measurements of the ppc SDKs of these
 releases (`MacOSX10.3.9.sdk`, `MacOSX10.2.8.sdk`, and the headers of
 the 10.0 and 10.1 Developer Tools). Most of these headers do not
 compile with the clang of the measurement, thus these files hold only
-the "text" names.
+the "text" names, with these names removed:
+
+- Names that are only in a comment, in disabled code (`#if 0`) or in
+  a forward declaration.
+- Names that Apple's headers define only as a macro. A macro is not a
+  declaration that the measurement can find.
+- Names that only the headers of a different library declare (for
+  example the OpenSSL names that `AppleShareClientCore` of 10.2 also
+  exports).
 
 From Mac OS X 10.7, `libSystem` re-exports the libraries of
 `/usr/lib/system` (`libsystem_c`, `libsystem_kernel`, `libdispatch` and

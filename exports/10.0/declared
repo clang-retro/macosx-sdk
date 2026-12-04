@@ -1,5 +1,4 @@
 @List
-@Message
 @NSActionCell
 @NSAffineTransform
 @NSAppleEventDescriptor
@@ -65,7 +64,6 @@
 @NSException
 @NSExceptionHandler
 @NSExistsCommand
-@NSFileAttributes
 @NSFileHandle
 @NSFileManager
 @NSFileWrapper
@@ -88,7 +86,6 @@
 @NSInputManager
 @NSInputServer
 @NSInvocation
-@NSKeyBindingManager
 @NSLayoutManager
 @NSLock
 @NSLogicalTest
@@ -104,7 +101,6 @@
 @NSMessagePortNameServer
 @NSMethodSignature
 @NSMiddleSpecifier
-@NSMouseTracker
 @NSMoveCommand
 @NSMovie
 @NSMovieView
@@ -164,7 +160,6 @@
 @NSRulerMarker
 @NSRulerView
 @NSRunLoop
-@NSRunStorage
 @NSSavePanel
 @NSScanner
 @NSScreen
@@ -189,7 +184,6 @@
 @NSSliderCell
 @NSSocketPort
 @NSSocketPortNameServer
-@NSSortedArray
 @NSSound
 @NSSpecifierTest
 @NSSpellChecker
@@ -199,11 +193,9 @@
 @NSStatusItem
 @NSStepper
 @NSStepperCell
-@NSStorage
 @NSString
 @NSTabView
 @NSTabViewItem
-@NSTabWell
 @NSTableColumn
 @NSTableHeaderCell
 @NSTableHeaderView
@@ -223,7 +215,6 @@
 @NSTimer
 @NSToolbar
 @NSToolbarItem
-@NSToolbarItemViewer
 @NSTypesetter
 @NSURL
 @NSURLHandle
@@ -240,7 +231,6 @@
 @Protocol
 @ScreenSaverDefaults
 @ScreenSaverView
-@_NSSparseArray
 AEBuildAppleEvent
 AEBuildDesc
 AEBuildParameters
@@ -382,7 +372,6 @@ ATSFontGetFontFamilyResource
 ATSFontGetGeneration
 ATSFontGetHorizontalMetrics
 ATSFontGetName
-ATSFontGetNativeCurveType
 ATSFontGetPostScriptName
 ATSFontGetTable
 ATSFontGetTableDirectory
@@ -621,11 +610,9 @@ AudioUnitGetProperty
 AudioUnitGetPropertyInfo
 AudioUnitInitialize
 AudioUnitRemovePropertyListener
-AudioUnitRenderSlice
 AudioUnitReset
 AudioUnitSetParameter
 AudioUnitSetProperty
-AudioUnitSetRenderNotification
 AudioUnitUninitialize
 AuthorizationCopyInfo
 AuthorizationCopyPrivilegedReference
@@ -929,7 +916,6 @@ CFNotificationCenterGetTypeID
 CFNotificationCenterPostNotification
 CFNotificationCenterRemoveEveryObserver
 CFNotificationCenterRemoveObserver
-CFNotificationCenterSetSuspended
 CFNumberCompare
 CFNumberCreate
 CFNumberGetByteSize
@@ -2012,7 +1998,6 @@ CalcMask
 CalcMenuSize
 CalcVis
 CalcVisBehind
-CallComponent
 CallComponentCanDo
 CallComponentClose
 CallComponentDispatch
@@ -2079,7 +2064,6 @@ ClockSetTimeBase
 ClockStartStopChanged
 ClockTimeChanged
 CloneCollection
-CloneMenu
 CloneWindow
 CloseComponent
 CloseComponentResFile
@@ -2285,7 +2269,6 @@ CurveLengthToPoint
 CurveNewPath
 CurvePathPointToLength
 CurveSetPathPoint
-CustomGetFilePreview
 CutMovieSelection
 DA
 DC
@@ -3293,8 +3276,6 @@ FreeMem
 FrontNonFloatingWindow
 FrontWindow
 FullProcessorSpeed
-GDBShowMenuInfo
-GDBShowMenuList
 GDGetScale
 GDHasScale
 GDSetScale
@@ -3312,7 +3293,6 @@ GetAppFont
 GetApplicationEventTarget
 GetApplicationScript
 GetApplicationTextEncoding
-GetAuxiliaryControlRecord
 GetAvailableWindowPositioningBounds
 GetBackColor
 GetBatteryTimes
@@ -3337,7 +3317,6 @@ GetCallBackTimeBase
 GetCallBackType
 GetCaretTime
 GetClip
-GetClockTime
 GetCodecInfo
 GetCodecNameList
 GetCollectionDefaultAttributes
@@ -4143,30 +4122,6 @@ HDelete
 HGetFInfo
 HGetState
 HGetVol
-HIDCloseReportDescriptor
-HIDGetButtonCapabilities
-HIDGetButtons
-HIDGetButtonsOnPage
-HIDGetCapabilities
-HIDGetCollectionNodes
-HIDGetNextButtonInfo
-HIDGetNextUsageValueInfo
-HIDGetReportLength
-HIDGetScaledUsageValue
-HIDGetSpecificButtonCapabilities
-HIDGetSpecificValueCapabilities
-HIDGetUsageValue
-HIDGetUsageValueArray
-HIDGetValueCapabilities
-HIDInitReport
-HIDMaxUsageListLength
-HIDOpenReportDescriptor
-HIDSetButton
-HIDSetButtons
-HIDSetScaledUsageValue
-HIDSetUsageValue
-HIDSetUsageValueArray
-HIDUsageListDifference
 HLock
 HLockHi
 HMAreHelpTagsDisplayed
@@ -4437,7 +4392,6 @@ IOConnectTrap4
 IOConnectTrap5
 IOConnectTrap6
 IOConnectUnmapMemory
-IOCreateDisplayInfoDictionary
 IOCreatePlugInInterfaceForService
 IOCreateReceivePort
 IODataQueueAllocateNotificationPort
@@ -4503,7 +4457,6 @@ IOIteratorNext
 IOIteratorReset
 IOKitGetBusyState
 IOKitWaitQuiet
-IOMakeMatching
 IOMapMemory
 IOMasterPort
 IONetworkClose
@@ -5226,7 +5179,6 @@ LMGetBufTgFNum
 LMGetCPUFlag
 LMGetCurApName
 LMGetCurApRefNum
-LMGetCurMap
 LMGetCurPageOption
 LMGetCurPitch
 LMGetCurStackBase
@@ -5234,7 +5186,6 @@ LMGetCursorNew
 LMGetDefltStack
 LMGetDeviceList
 LMGetDiskFormatingHFSDefaults
-LMGetFScaleDisable
 LMGetFinderName
 LMGetFractEnable
 LMGetGZMoveHnd
@@ -5282,8 +5233,6 @@ LMGetTheMenu
 LMGetTmpResLoad
 LMGetToExtFS
 LMGetToolScratch
-LMGetTopMapHndl
-LMGetUTableBase
 LMGetWidthListHand
 LMGetWidthPtr
 LMGetWidthTabHandle
@@ -5297,10 +5246,8 @@ LMSetBufTgFBkNum
 LMSetBufTgFFlg
 LMSetBufTgFNum
 LMSetCPUFlag
-LMSetCrsrBusy
 LMSetCurApName
 LMSetCurApRefNum
-LMSetCurMap
 LMSetCurPageOption
 LMSetCurPitch
 LMSetCurStackBase
@@ -5308,7 +5255,6 @@ LMSetCursorNew
 LMSetDefltStack
 LMSetDeviceList
 LMSetDiskFormatingHFSDefaults
-LMSetFScaleDisable
 LMSetFinderName
 LMSetFractEnable
 LMSetGZMoveHnd
@@ -5334,8 +5280,6 @@ LMSetMinusOne
 LMSetOneOne
 LMSetPrintErr
 LMSetQDColors
-LMSetROMFont0
-LMSetROMMapInsert
 LMSetResErr
 LMSetResLoad
 LMSetRndSeed
@@ -5357,7 +5301,6 @@ LMSetTheGDevice
 LMSetTmpResLoad
 LMSetToExtFS
 LMSetToolScratch
-LMSetTopMapHndl
 LMSetWidthListHand
 LMSetWidthPtr
 LMSetWidthTabHandle
@@ -5520,7 +5463,6 @@ MIDISetupGetCurrent
 MIDISetupInstall
 MIDISetupToData
 MIDISourceCreate
-MKGetTimeBaseInfo
 MPAllocate
 MPAllocateAligned
 MPAllocateTaskStorageIndex
@@ -5579,7 +5521,6 @@ MPWaitOnQueue
 MPWaitOnSemaphore
 MPYield
 MS
-MacRegionToNativeRegion
 MakeDataExecutable
 MakeFilePreview
 MakeITable
@@ -5862,9 +5803,6 @@ MusicSequenceNewTrack
 MusicSequenceReverse
 MusicSequenceSaveSMF
 MusicSequenceSetAUGraph
-MusicSetController
-MusicSetInstrument
-MusicSetInstrumentNumber
 MusicSetKnob
 MusicSetMIDIProc
 MusicSetMasterTune
@@ -5925,12 +5863,10 @@ NASendMIDI
 NASetAtomicInstrument
 NASetController
 NASetDefaultMIDIInput
-NASetInstrument
 NASetInstrumentNumber
 NASetInstrumentNumberInterruptSafe
 NASetKnob
 NASetNoteChannelBalance
-NASetNoteChannelInstrument
 NASetNoteChannelSoundLocalization
 NASetNoteChannelVolume
 NAStuffToneDescription
@@ -5953,7 +5889,6 @@ NDR_record
 NL
 NMInstall
 NMRemove
-NO
 NONL
 NPickColor
 NS
@@ -6660,7 +6595,6 @@ NSZoneFromPointer
 NSZoneMalloc
 NSZoneName
 NSZoneRealloc
-NULL
 NXAllocErrorData
 NXCombineCpuSubtypes
 NXCompareHashTables
@@ -6715,7 +6649,6 @@ NXZoneMalloc
 NXZoneRealloc
 NanosecondsToAbsolute
 NanosecondsToDuration
-NativeRegionToMacRegion
 NavAskDiscardChanges
 NavAskSaveChanges
 NavChooseFile
@@ -7122,7 +7055,6 @@ NewWindowDefUPP
 NewWindowPaintUPP
 NewWindowTitleDrawingUPP
 New_DataBrowserItemNotificationUPP
-Nil
 NoPurgePixels
 NormalizeThemeDrawingState
 NoteAlert
@@ -8535,8 +8467,6 @@ SCSetTestImagePixMap
 SDOT
 SE
 SF
-SFGetFilePreview
-SFPGetFilePreview
 SGAddExtendedFrameReference
 SGAddExtendedMovieData
 SGAddFrame
@@ -9218,7 +9148,6 @@ SizeControl
 SizeDialogItem
 SizeWindow
 SkewMatrix
-Sleep
 SleepQInstall
 SleepQRemove
 SlopeFromAngle
@@ -9306,7 +9235,6 @@ SpriteWorldHitTest
 SpriteWorldIdle
 StackSpace
 StandardAlert
-StandardGetFilePreview
 StandardGlyphs
 StartMovie
 StdArc
@@ -9720,7 +9648,6 @@ UpdateIconRef
 UpdateInvalidMenuItems
 UpdateMovie
 UpdateMovieResource
-UpdatePort
 UpdateResFile
 UpdateStandardFontMenu
 UpdateSystemActivity
@@ -9884,7 +9811,6 @@ XS
 XT
 XX
 XorRgn
-YES
 YieldToAnyThread
 YieldToThread
 ZoomRects
@@ -9957,9 +9883,6 @@ atol
 authnone_create
 authunix_create
 authunix_create_default
-bb_disable_bluebox
-bb_enable_bluebox
-bb_settaskenv
 bcmp
 bcopy
 bind
@@ -10105,7 +10028,6 @@ deltapoint
 delwin
 destroy_fftsetup
 devname
-diagCall
 difftime
 disable_bluebox
 div
@@ -10375,8 +10297,6 @@ getegid
 getenv
 geteuid
 getfh
-getfnum
-getfontname
 getfsent
 getfsfile
 getfsspec
@@ -11083,7 +11003,6 @@ glutWireTeapot
 glutWireTetrahedron
 glutWireTorus
 gmtime
-group
 group_from_gid
 gzclose
 gzdopen
@@ -11503,11 +11422,6 @@ mig_reply_setup
 mig_strncpy
 mincore
 minherit
-mk_timer_arm
-mk_timer_cancel
-mk_timer_create
-mk_timer_destroy
-mk_wait_until
 mkdir
 mkfifo
 mknod
@@ -11519,7 +11433,6 @@ mlockall
 mmap
 modf
 modff
-module
 monaddition
 moncontrol
 moninit
@@ -11636,7 +11549,6 @@ nibind_ping_1
 nibind_register_1
 nibind_unregister_1
 nice
-nil
 nl
 nlist
 nocbreak
@@ -12131,7 +12043,6 @@ sys_nerr
 sys_siglist
 sys_signame
 syscall
-syscall_thread_switch
 sysconf
 sysctl
 sysctlbyname
@@ -12467,10 +12378,6 @@ vm_region_recurse_64
 vm_remap
 vm_wire
 vm_write
-vmm_dispatch
-vmm_get_features
-vmm_get_version
-vmm_init_context
 vmul
 vnextafterf
 vpowf

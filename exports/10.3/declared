@@ -29,7 +29,6 @@
 @IOBluetoothObject
 @IOBluetoothPairingController
 @IOBluetoothRFCOMMChannel
-@IOBluetoothRFCOMMConnection
 @IOBluetoothSDPDataElement
 @IOBluetoothSDPServiceAttribute
 @IOBluetoothSDPServiceRecord
@@ -37,7 +36,6 @@
 @IOBluetoothServiceBrowserController
 @IOBluetoothUserNotification
 @List
-@Message
 @NSATSTypesetter
 @NSActionCell
 @NSAffineTransform
@@ -62,7 +60,6 @@
 @NSButtonCell
 @NSCachedImageRep
 @NSCachedURLResponse
-@NSCachedURLResponseInternal
 @NSCalendarDate
 @NSCell
 @NSCharacterSet
@@ -111,7 +108,6 @@
 @NSException
 @NSExceptionHandler
 @NSExistsCommand
-@NSFileAttributes
 @NSFileHandle
 @NSFileManager
 @NSFileWrapper
@@ -127,14 +123,10 @@
 @NSGlyphInfo
 @NSGraphicsContext
 @NSHTTPCookie
-@NSHTTPCookieInternal
 @NSHTTPCookieStorage
-@NSHTTPCookieStorageInternal
 @NSHTTPURLResponse
-@NSHTTPURLResponseInternal
 @NSHelpManager
 @NSHost
-@NSIBObjectData
 @NSImage
 @NSImageCell
 @NSImageRep
@@ -145,7 +137,6 @@
 @NSInputServer
 @NSInputStream
 @NSInvocation
-@NSKeyBindingManager
 @NSKeyedArchiver
 @NSKeyedUnarchiver
 @NSLayoutManager
@@ -163,7 +154,6 @@
 @NSMessagePortNameServer
 @NSMethodSignature
 @NSMiddleSpecifier
-@NSMouseTracker
 @NSMoveCommand
 @NSMovie
 @NSMovieView
@@ -178,10 +168,6 @@
 @NSMutableString
 @NSMutableURLRequest
 @NSNameSpecifier
-@NSNavFilepathInputController
-@NSNavNewFolderController
-@NSNavNodePopUpButton
-@NSNavView
 @NSNetService
 @NSNetServiceBrowser
 @NSNib
@@ -238,7 +224,6 @@
 @NSRulerMarker
 @NSRulerView
 @NSRunLoop
-@NSRunStorage
 @NSSavePanel
 @NSScanner
 @NSScreen
@@ -269,7 +254,6 @@
 @NSSocketPort
 @NSSocketPortNameServer
 @NSSortDescriptor
-@NSSortedArray
 @NSSound
 @NSSpecifierTest
 @NSSpeechRecognizer
@@ -281,13 +265,10 @@
 @NSStatusItem
 @NSStepper
 @NSStepperCell
-@NSStorage
 @NSStream
 @NSString
-@NSSurface
 @NSTabView
 @NSTabViewItem
-@NSTabWell
 @NSTableColumn
 @NSTableHeaderCell
 @NSTableHeaderView
@@ -307,30 +288,19 @@
 @NSTimer
 @NSToolbar
 @NSToolbarItem
-@NSToolbarItemViewer
 @NSTypesetter
 @NSURL
 @NSURLAuthenticationChallenge
-@NSURLAuthenticationChallengeInternal
 @NSURLCache
-@NSURLCacheInternal
 @NSURLConnection
-@NSURLConnectionInternal
 @NSURLCredential
-@NSURLCredentialInternal
 @NSURLCredentialStorage
-@NSURLCredentialStorageInternal
 @NSURLDownload
-@NSURLDownloadInternal
 @NSURLHandle
 @NSURLProtectionSpace
-@NSURLProtectionSpaceInternal
 @NSURLProtocol
-@NSURLProtocolInternal
 @NSURLRequest
-@NSURLRequestInternal
 @NSURLResponse
-@NSURLResponseInternal
 @NSUnarchiver
 @NSUndoManager
 @NSUniqueIDSpecifier
@@ -738,7 +708,6 @@ ATSFontGetFontFamilyResource
 ATSFontGetGeneration
 ATSFontGetHorizontalMetrics
 ATSFontGetName
-ATSFontGetNativeCurveType
 ATSFontGetPostScriptName
 ATSFontGetTable
 ATSFontGetTableDirectory
@@ -1195,7 +1164,6 @@ BIO_get_retry_BIO
 BIO_get_retry_reason
 BIO_gethostbyname
 BIO_gets
-BIO_ghbn_ctrl
 BIO_indent
 BIO_int_ctrl
 BIO_new
@@ -1306,7 +1274,6 @@ BN_kronecker
 BN_lshift
 BN_lshift1
 BN_mask_bits
-BN_mod
 BN_mod_add
 BN_mod_add_quick
 BN_mod_exp
@@ -2611,7 +2578,6 @@ CGWaitForScreenUpdateRects
 CGWarpMouseCursorPosition
 CGWindowLevelForKey
 CGWindowServerCFMachPort
-CHUDCall
 CMCalibrateDisplay
 CMCloneProfileRef
 CMCloseProfile
@@ -3284,7 +3250,6 @@ CalcMask
 CalcMenuSize
 CalcVis
 CalcVisBehind
-CallComponent
 CallComponentCanDo
 CallComponentClose
 CallComponentDispatch
@@ -4165,7 +4130,6 @@ DSO_set_default_method
 DSO_set_filename
 DSO_set_method
 DSO_set_name_converter
-DSO_up
 DSO_up_ref
 DSpContext_Dispose
 DSpContext_FadeGamma
@@ -5234,7 +5198,6 @@ EndQDContextForApplicationDockTile
 EndThemeDragSound
 EndUpdate
 EndWindowProxyDrag
-Endian64_Swap
 Enqueue
 EnterMovies
 EnterMoviesOnThread
@@ -5663,7 +5626,6 @@ GetApplicationDockTileMenu
 GetApplicationEventTarget
 GetApplicationScript
 GetApplicationTextEncoding
-GetAuxiliaryControlRecord
 GetAvailableWindowAttributes
 GetAvailableWindowPositioningBounds
 GetAvailableWindowPositioningRegion
@@ -6810,7 +6772,6 @@ HMAC_Final
 HMAC_Init
 HMAC_Init_ex
 HMAC_Update
-HMAC_cleanup
 HMAreHelpTagsDisplayed
 HMDisplayTag
 HMGetControlContentCallback
@@ -7081,7 +7042,6 @@ IDHSetDeviceConfiguration
 IDHSetFormat
 IDHUpdateDeviceList
 IDHWrite
-IOAccelCreateSurface
 IOAccelFindAccelerator
 IOAllowPowerChange
 IOBSDNameMatching
@@ -7126,7 +7086,6 @@ IOBluetoothDeviceRemoteNameRequest
 IOBluetoothDeviceRemoteNameRequestWithTimeout
 IOBluetoothDeviceRemoveFromFavorites
 IOBluetoothDeviceRequestAuthentication
-IOBluetoothDeviceSearchGetSDPData
 IOBluetoothDeviceSelectorRunPanelWithAttributes
 IOBluetoothDeviceSendL2CAPEchoRequest
 IOBluetoothFavoriteDevices
@@ -7274,7 +7233,6 @@ IOConnectTrap4
 IOConnectTrap5
 IOConnectTrap6
 IOConnectUnmapMemory
-IOCreateDisplayInfoDictionary
 IOCreatePlugInInterfaceForService
 IOCreateReceivePort
 IODataQueueAllocateNotificationPort
@@ -7365,7 +7323,6 @@ IOIteratorNext
 IOIteratorReset
 IOKitGetBusyState
 IOKitWaitQuiet
-IOMakeMatching
 IOMapMemory
 IOMasterPort
 IONetworkClose
@@ -8619,7 +8576,6 @@ MIDIThruConnectionFind
 MIDIThruConnectionGetParams
 MIDIThruConnectionParamsInitialize
 MIDIThruConnectionSetParams
-MKGetTimeBaseInfo
 MPAllocate
 MPAllocateAligned
 MPAllocateTaskStorageIndex
@@ -8740,7 +8696,6 @@ MapRect
 MapRgn
 MatchAlias
 MatchAliasNoUI
-Max
 MaxBlock
 MaxMem
 MaximumProcessorSpeed
@@ -9042,7 +8997,6 @@ MusicSequenceSaveSMFData
 MusicSequenceSetAUGraph
 MusicSequenceSetMIDIEndpoint
 MusicSequenceSetUserCallback
-MusicSetInstrument
 MusicSetKnob
 MusicSetMIDIProc
 MusicSetMasterTune
@@ -9126,7 +9080,6 @@ NCONF_dump_bio
 NCONF_dump_fp
 NCONF_free
 NCONF_free_data
-NCONF_get_number
 NCONF_get_number_e
 NCONF_get_section
 NCONF_get_string
@@ -9147,7 +9100,6 @@ NETSCAPE_SPKI_sign
 NETSCAPE_SPKI_verify
 NMInstall
 NMRemove
-NO
 NPickColor
 NSAFMAscender
 NSAFMCapHeight
@@ -9947,7 +9899,6 @@ NSRegisterServicesProvider
 NSRegistrationDomain
 NSReleaseAlertPanel
 NSReplaceModule
-NSRequestConcreteImplementation
 NSResetHashTable
 NSResetMapTable
 NSReturnAddress
@@ -10173,7 +10124,6 @@ NSZoneFromPointer
 NSZoneMalloc
 NSZoneName
 NSZoneRealloc
-NULL
 NXAllocErrorData
 NXAutoDimBrightness
 NXAutoDimState
@@ -10672,7 +10622,6 @@ NewWindow
 NewWindowDefUPP
 NewWindowPaintUPP
 NewWindowTitleDrawingUPP
-Nil
 NoPurgePixels
 NormalizeThemeDrawingState
 NoteAlert
@@ -11087,7 +11036,6 @@ OpenPoly
 OpenRFPerm
 OpenRgn
 OpenSSLDie
-OpenSSL_add_all_algorithms
 OpenSSL_add_all_ciphers
 OpenSSL_add_all_digests
 OpenSystemSoundAudioOutput
@@ -11393,7 +11341,6 @@ PKCS12_add_localkeyid
 PKCS12_certbag2x509
 PKCS12_certbag2x509crl
 PKCS12_create
-PKCS12_decrypt_d2i
 PKCS12_decrypt_skey
 PKCS12_gen_mac
 PKCS12_get_attr_gen
@@ -11816,8 +11763,6 @@ PSgrestore
 PSgsave
 PSshow
 PackBits
-PackData
-PackDataList
 PaintArc
 PaintBehind
 PaintOne
@@ -11940,7 +11885,6 @@ PyCFunction_Fini
 PyCFunction_GetFlags
 PyCFunction_GetFunction
 PyCFunction_GetSelf
-PyCFunction_New
 PyCFunction_NewEx
 PyCFunction_Type
 PyCObject_AsVoidPtr
@@ -12107,7 +12051,6 @@ PyExc_UserWarning
 PyExc_ValueError
 PyExc_Warning
 PyExc_ZeroDivisionError
-PyFPE_dummy
 PyFile_AsFile
 PyFile_FromFile
 PyFile_FromString
@@ -12231,7 +12174,6 @@ PyMac_GetFSRef
 PyMac_GetFSSpec
 PyMac_GetFixed
 PyMac_GetFullPathname
-PyMac_GetOSErrException
 PyMac_GetOSType
 PyMac_GetPoint
 PyMac_GetRect
@@ -14753,7 +14695,6 @@ SizeDialogItem
 SizeJavaControl
 SizeWindow
 SkewMatrix
-Sleep
 SleepQInstall
 SleepQRemove
 SlopeFromAngle
@@ -14845,7 +14786,6 @@ SpriteWorldHitTest
 SpriteWorldIdle
 StackSpace
 StandardAlert
-StandardGetFilePreview
 StandardGlyphs
 StartMovie
 StdArc
@@ -15467,12 +15407,10 @@ Tcl_PkgProvide
 Tcl_PkgProvideEx
 Tcl_PkgRequire
 Tcl_PkgRequireEx
-Tcl_PopCallFrame
 Tcl_PosixError
 Tcl_Preserve
 Tcl_PrintDouble
 Tcl_ProcObjCmd
-Tcl_PushCallFrame
 Tcl_PutEnv
 Tcl_QueueEvent
 Tcl_Read
@@ -15870,8 +15808,6 @@ UnlockPixels
 UnlockPortBits
 UnmountVol
 UnpackBits
-UnpackData
-UnpackDataList
 UnregisterAppearanceClient
 UnregisterComponent
 UnregisterEventHotKey
@@ -16448,7 +16384,6 @@ XMLParseSetPreprocessInstructionHandler
 XMLParseSetStartDocumentHandler
 XMLParseSetStartElementHandler
 XorRgn
-YES
 YieldToAnyThread
 YieldToThread
 ZoomRects
@@ -16584,15 +16519,11 @@ au_write
 audit
 auditctl
 auditon
-auditsvc
 authnone_create
 authunix_create
 authunix_create_default
 basename
 baudrate
-bb_disable_bluebox
-bb_enable_bluebox
-bb_settaskenv
 bcmp
 bcopy
 beep
@@ -16642,7 +16573,6 @@ cabs
 calloc
 callrpc
 can_change_color
-caps
 catclose
 catgets
 catopen
@@ -17112,7 +17042,6 @@ creat
 create_fftsetup
 create_fftsetupD
 crot_
-crypt
 cspcon_
 cspmv_
 cspr_
@@ -17347,7 +17276,6 @@ dec2l
 dec2num
 dec2s
 dec2str
-decomp_ticket
 def_prog_mode
 def_shell_mode
 define_key
@@ -17371,50 +17299,18 @@ derwin
 des_cbc_cksum
 des_cbc_encrypt
 des_cblock_print_file
-des_cfb64_encrypt
-des_cfb_encrypt
-des_check_key
 des_check_key_parity
-des_crypt
-des_decrypt3
-des_ecb3_encrypt
 des_ecb_encrypt
-des_ede3_cbc_encrypt
-des_ede3_cbcm_encrypt
-des_ede3_cfb64_encrypt
-des_ede3_ofb64_encrypt
-des_enc_read
-des_enc_write
-des_encrypt1
-des_encrypt2
-des_encrypt3
-des_fcrypt
 des_fixup_key_parity
 des_init_random_number_generator
 des_is_weak_key
 des_key_sched
-des_ncbc_encrypt
 des_new_random_key
-des_ofb64_encrypt
-des_ofb_encrypt
-des_options
 des_pcbc_encrypt
 des_quad_cksum
 des_random_key
-des_random_seed
-des_read_2passwords
 des_read_password
-des_read_pw
-des_read_pw_string
-des_rw_mode
-des_set_key
-des_set_key_checked
-des_set_key_unchecked
-des_set_odd_parity
-des_string_to_2keys
 des_string_to_key
-des_xcbc_encrypt
-des_xwhite_in2out
 dest_tkt
 destroy_fftsetup
 destroy_fftsetupD
@@ -17491,7 +17387,6 @@ dgtts2_
 dhgeqz_
 dhsein_
 dhseqr_
-diagCall
 difftime
 digittoint
 dirname
@@ -17873,20 +17768,6 @@ dup2
 dup_field
 dupwin
 dynamic_field_info
-ec_GFp_simple_get_Jprojective_coordinates_GFp
-ec_GFp_simple_group_clear_finish
-ec_GFp_simple_group_get0_generator
-ec_GFp_simple_group_get_cofactor
-ec_GFp_simple_group_get_curve_GFp
-ec_GFp_simple_group_set_curve_GFp
-ec_GFp_simple_group_set_generator
-ec_GFp_simple_point_clear_finish
-ec_GFp_simple_point_get_affine_coordinates_GFp
-ec_GFp_simple_point_set_affine_coordinates_GFp
-ec_GFp_simple_point_set_to_infinity
-ec_GFp_simple_points_make_affine
-ec_GFp_simple_set_Jprojective_coordinates_GFp
-ec_GFp_simple_set_compressed_coordinates_GFp
 echo
 echochar
 el_beep
@@ -18196,8 +18077,6 @@ getenv
 geteuid
 getfauditflags
 getfh
-getfnum
-getfontname
 getfsent
 getfsfile
 getfsspec
@@ -18757,8 +18636,6 @@ glRotated
 glRotatef
 glSampleCoverage
 glSampleCoverageARB
-glSamplePass
-glSamplePassARB
 glScaled
 glScalef
 glScissor
@@ -19489,7 +19366,6 @@ init_process
 initgroups
 initscr
 initstate
-initthread
 innetgr
 innstr
 insch
@@ -20511,7 +20387,6 @@ kname_unparse
 kqueue
 kqueue_from_portset_np
 kqueue_portset_np
-krb524_convert_creds_kdc
 krb5_425_conv_principal
 krb5_524_conv_principal
 krb5_524_convert_creds
@@ -21001,11 +20876,6 @@ mig_strncpy
 mincore
 minherit
 misc_conv
-mk_timer_arm
-mk_timer_cancel
-mk_timer_create
-mk_timer_destroy
-mk_wait_until
 mkdir
 mkdtemp
 mkfifo
@@ -21128,7 +20998,6 @@ nextafter
 nfsclnt
 nfssvc
 nice
-nil
 nl
 nl_langinfo
 nlist
@@ -21223,7 +21092,6 @@ pam_misc_conv_die_time
 pam_misc_conv_died
 pam_misc_conv_warn_line
 pam_misc_conv_warn_time
-pam_misc_copy_env
 pam_misc_drop_env
 pam_misc_paste_env
 pam_misc_setenv
@@ -21289,7 +21157,6 @@ pcap_strerror
 pclose
 pcsc_stringify_error
 pechochar
-perfmon_control
 perror
 pi
 pid_for_task
@@ -21313,8 +21180,6 @@ posix_madvise
 post_form
 post_menu
 pow
-ppcNull
-ppcNullinst
 pread
 prefresh
 printf
@@ -21715,7 +21580,6 @@ semaphore_wait
 semaphore_wait_signal
 semaphore_wait_signal_trap
 semaphore_wait_trap
-semconfig
 semctl
 semget
 semop
@@ -22213,11 +22077,7 @@ ssbgvd_
 ssbgvx_
 ssbtrd_
 sscanf
-ssl2_enc
 ssl3_enc
-ssl3_get_message
-ssl3_read_bytes
-ssl3_setup_buffers
 sspcon_
 sspev_
 sspevd_
@@ -22421,7 +22281,6 @@ sys_nerr
 sys_siglist
 sys_signame
 syscall
-syscall_thread_switch
 sysconf
 sysctl
 sysctlbyname
@@ -22883,7 +22742,6 @@ vdivf
 verr
 verrc
 verrx
-version
 vexpf
 vexpm1f
 vfabf
@@ -22929,11 +22787,6 @@ vm_upl_map
 vm_upl_unmap
 vm_wire
 vm_write
-vmm_dispatch
-vmm_get_features
-vmm_get_version
-vmm_init_context
-vmm_stop_vm
 vmul
 vmulD
 vnextafterf
