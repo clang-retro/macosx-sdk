@@ -1,0 +1,53 @@
+--- a/Security.framework/Headers/SecKey.h
++++ b/Security.framework/Headers/SecKey.h
+@@ -196,6 +196,50 @@
+ OSStatus SecKeyGetCSPHandle(SecKeyRef keyRef, CSSM_CSP_HANDLE *cspHandle);
+ #endif
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: SecKeyGenerate,
++ * SecKeyGetCredentials and SecCredentialType of Mac OS X 10.5, from the
++ * SecKey.h of libsecurity_keychain of Mac OS X 10.6.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
++/*!
++    @typedef SecCredentialType
++    @abstract Determines the type of credential returned by SecKeyGetCredentials.
++*/
++typedef uint32 SecCredentialType;
++
++enum
++{
++	kSecCredentialTypeDefault = 0,
++	kSecCredentialTypeWithUI,
++	kSecCredentialTypeNoUI
++};
++
++/*!
++	@function SecKeyGenerate
++	@abstract Creates a symmetric key and optionally stores it in a specified keychain.
++*/
++OSStatus SecKeyGenerate(
++        SecKeychainRef keychainRef,
++        CSSM_ALGORITHMS algorithm,
++        uint32 keySizeInBits,
++        CSSM_CC_HANDLE contextHandle,
++        CSSM_KEYUSE keyUsage,
++        uint32 keyAttr,
++        SecAccessRef initialAccess,
++        SecKeyRef* keyRef);
++
++/*!
++    @function SecKeyGetCredentials
++    @abstract For a given key, return a pointer to a CSSM_ACCESS_CREDENTIALS structure which will allow the key to be used.
++*/
++OSStatus SecKeyGetCredentials(
++        SecKeyRef keyRef,
++        CSSM_ACL_AUTHORIZATION_TAG operation,
++        SecCredentialType credentialType,
++        const CSSM_ACCESS_CREDENTIALS **outCredentials);
++#endif
++
+ #if defined(__cplusplus)
+ }
+ #endif

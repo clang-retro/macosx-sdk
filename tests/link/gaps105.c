@@ -25,6 +25,7 @@
 #include <AppleShareClientCore/afpHLMount.h>
 #include <Carbon/Carbon.h>
 #include <DiskArbitration/DiskArbitration.h>
+#include <Security/Security.h>
 #include <QuickLook/QuickLook.h>
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
 #include <OpenCL/opencl.h>
@@ -145,6 +146,11 @@ int main(void)
 			(void *)dsServiceInformationAllocate,
 			(void *)SCardUnload,
 			(void *)IconRefToHIShape,
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1070
+			/* 10.7 deprecates these two functions. */
+			(void *)SecKeyGenerate,
+			(void *)SecKeyGetCredentials,
+#endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED < 1060
 			(void *)PMTicketCopyKeys,
 			(void *)QLPreviewRequestSetWebContent,

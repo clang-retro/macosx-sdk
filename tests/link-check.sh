@@ -322,7 +322,7 @@ for release in "$@"; do
         -framework CoreVideo -framework ICADevices -framework JavaScriptCore -framework DirectoryService \
         -framework AudioToolbox $netfs -framework SystemConfiguration -framework PCSC -framework DVDPlayback \
         -framework OpenGL -framework AppleShareClientCore -framework DiskArbitration -framework QuickLook \
-        $opencl -framework Carbon -framework CoreFoundation
+        -framework Security $opencl -framework Carbon -framework CoreFoundation
       jfe=; case $release in 10.5) jfe="-framework JavaFrameEmbedding" ;; esac
       build "$arch" "$release" gaps105objc "$here/link/gaps105objc.m" -framework RubyCocoa \
         -framework IOBluetoothUI -framework IOBluetooth -framework QuartzCore $jfe -framework Cocoa -lobjc
