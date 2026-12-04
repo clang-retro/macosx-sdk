@@ -2914,6 +2914,93 @@ krb5_prompt_type* KRB5_CALLCONV krb5_get_prompt_types
 	(krb5_context context);
 
 /*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the functions
+ * of Mac OS X 10.1 (Kerberos for Macintosh 3.5) that krb5.h declared
+ * then and that are not above were added for 10.1.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+typedef struct _krb5_rc_ops krb5_rc_ops;
+typedef struct _krb5_kt_ops krb5_kt_ops;
+typedef struct _krb5_safe krb5_safe;
+typedef struct _krb5_priv krb5_priv;
+typedef struct _krb5_priv_enc_part krb5_priv_enc_part;
+
+krb5_error_code KRB5_CALLCONV krb5_rc_default
+	(krb5_context, krb5_rcache *);
+krb5_error_code KRB5_CALLCONV krb5_rc_register_type
+	(krb5_context, krb5_rc_ops *);
+krb5_error_code KRB5_CALLCONV krb5_rc_resolve_type
+	(krb5_context, krb5_rcache *, char *);
+krb5_error_code KRB5_CALLCONV krb5_rc_resolve_full
+	(krb5_context, krb5_rcache *, char *);
+char * KRB5_CALLCONV krb5_rc_get_type
+	(krb5_context, krb5_rcache);
+char * KRB5_CALLCONV krb5_rc_default_type
+	(krb5_context);
+char * KRB5_CALLCONV krb5_rc_default_name
+	(krb5_context);
+krb5_error_code KRB5_CALLCONV krb5_decrypt_tkt_part
+	(krb5_context, const krb5_keyblock *, krb5_ticket *);
+krb5_error_code KRB5_CALLCONV krb5_copy_addr
+	(krb5_context, const krb5_address *, krb5_address **);
+krb5_error_code KRB5_CALLCONV krb5_kt_register
+	(krb5_context, krb5_kt_ops *);
+krb5_error_code KRB5_CALLCONV krb5_kt_free_entry
+	(krb5_context, krb5_keytab_entry *);
+unsigned int KRB5_CALLCONV krb5_get_notification_message
+	(void);
+void KRB5_CALLCONV krb5_free_authenticator_contents
+	(krb5_context, krb5_authenticator *);
+void KRB5_CALLCONV krb5_free_address
+	(krb5_context, krb5_address *);
+void KRB5_CALLCONV krb5_free_enc_tkt_part
+	(krb5_context, krb5_enc_tkt_part *);
+void KRB5_CALLCONV krb5_free_tickets
+	(krb5_context, krb5_ticket **);
+void KRB5_CALLCONV krb5_free_kdc_req
+	(krb5_context, krb5_kdc_req *);
+void KRB5_CALLCONV krb5_free_kdc_rep
+	(krb5_context, krb5_kdc_rep *);
+void KRB5_CALLCONV krb5_free_last_req
+	(krb5_context, krb5_last_req_entry **);
+void KRB5_CALLCONV krb5_free_enc_kdc_rep_part
+	(krb5_context, krb5_enc_kdc_rep_part *);
+void KRB5_CALLCONV krb5_free_ap_req
+	(krb5_context, krb5_ap_req *);
+void KRB5_CALLCONV krb5_free_ap_rep
+	(krb5_context, krb5_ap_rep *);
+void KRB5_CALLCONV krb5_free_safe
+	(krb5_context, krb5_safe *);
+void KRB5_CALLCONV krb5_free_priv
+	(krb5_context, krb5_priv *);
+void KRB5_CALLCONV krb5_free_priv_enc_part
+	(krb5_context, krb5_priv_enc_part *);
+void KRB5_CALLCONV krb5_free_cred
+	(krb5_context, krb5_cred *);
+void KRB5_CALLCONV krb5_free_cred_enc_part
+	(krb5_context, krb5_cred_enc_part *);
+void KRB5_CALLCONV krb5_free_pa_data
+	(krb5_context, krb5_pa_data **);
+void KRB5_CALLCONV krb5_free_tkt_authent
+	(krb5_context, krb5_tkt_authent *);
+void KRB5_CALLCONV krb5_free_pwd_data
+	(krb5_context, krb5_pwd_data *);
+void KRB5_CALLCONV krb5_free_pwd_sequences
+	(krb5_context, passwd_phrase_element **);
+krb5_error_code KRB5_CALLCONV krb5_cc_register
+	(krb5_context, krb5_cc_ops *, krb5_boolean);
+krb5_error_code KRB5_CALLCONV krb5_auth_con_set_req_cksumtype
+	(krb5_context, krb5_auth_context, krb5_cksumtype);
+krb5_error_code KRB5_CALLCONV krb5_auth_con_set_safe_cksumtype
+	(krb5_context, krb5_auth_context, krb5_cksumtype);
+krb5_error_code KRB5_CALLCONV krb5_auth_con_setivector
+	(krb5_context, krb5_auth_context, krb5_pointer);
+krb5_error_code KRB5_CALLCONV krb5_auth_con_getivector
+	(krb5_context, krb5_auth_context, krb5_pointer *);
+#endif
+
+/*
  * clang-retro macosx-sdk changed this file on 2026-11-30: the functions
  * of Kerberos for Macintosh 6.0 (Mac OS X 10.5) that krb5.h declares and
  * that are not above were added. They are visible when

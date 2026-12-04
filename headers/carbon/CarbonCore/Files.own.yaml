@@ -286,3 +286,140 @@
     - {name: mode, type: UInt16}
     - {name: fileSec, type: FSFileSecurityRef}
 - proto: "FSFileSecurityRef FSFileSecurityCreateWithFSPermissionInfo(CFAllocatorRef inAllocator, const FSPermissionInfo *inPermissions)"
+
+# -- Catalog search and AppleShare volume mounting ------------------------
+
+- struct:
+    name: CSParam
+    size: 76
+    members:
+    - {name: qLink, type: QElemPtr}
+    - {name: qType, type: short}
+    - {name: ioTrap, type: short}
+    - {name: ioCmdAddr, type: Ptr}
+    - {name: ioCompletion, type: IOCompletionUPP}
+    - {name: ioResult, type: volatile OSErr}
+    - {name: ioNamePtr, type: StringPtr}
+    - {name: ioVRefNum, type: short}
+    - {name: ioMatchPtr, type: FSSpecPtr}
+    - {name: ioReqMatchCount, type: long}
+    - {name: ioActMatchCount, type: long}
+    - {name: ioSearchBits, type: long}
+    - {name: ioSearchInfo1, type: CInfoPBPtr}
+    - {name: ioSearchInfo2, type: CInfoPBPtr}
+    - {name: ioSearchTime, type: long}
+    - {name: ioCatPosition, type: CatPositionRec}
+    - {name: ioOptBuffer, type: Ptr}
+    - {name: ioOptBufSize, type: long}
+- typedef: {name: CSParamPtr, type: CSParam*}
+- typedef: {name: VolumeType, type: OSType}
+- struct:
+    name: VolMountInfoHeader
+    size: 6
+    members:
+    - {name: length, type: short}
+    - {name: media, type: VolumeType}
+- typedef: {name: VolMountInfoPtr, type: VolMountInfoHeader*}
+- struct:
+    name: AFPVolMountInfo
+    size: 168
+    members:
+    - {name: length, type: short}
+    - {name: media, type: VolumeType}
+    - {name: flags, type: short}
+    - {name: nbpInterval, type: SInt8}
+    - {name: nbpCount, type: SInt8}
+    - {name: uamType, type: short}
+    - {name: zoneNameOffset, type: short}
+    - {name: serverNameOffset, type: short}
+    - {name: volNameOffset, type: short}
+    - {name: userNameOffset, type: short}
+    - {name: userPasswordOffset, type: short}
+    - {name: volPasswordOffset, type: short}
+    - {name: "AFPData[144]", type: char}
+- typedef: {name: AFPVolMountInfoPtr, type: AFPVolMountInfo*}
+- struct:
+    name: AFPXVolMountInfo
+    size: 206
+    members:
+    - {name: length, type: short}
+    - {name: media, type: VolumeType}
+    - {name: flags, type: short}
+    - {name: nbpInterval, type: SInt8}
+    - {name: nbpCount, type: SInt8}
+    - {name: uamType, type: short}
+    - {name: zoneNameOffset, type: short}
+    - {name: serverNameOffset, type: short}
+    - {name: volNameOffset, type: short}
+    - {name: userNameOffset, type: short}
+    - {name: userPasswordOffset, type: short}
+    - {name: volPasswordOffset, type: short}
+    - {name: extendedFlags, type: short}
+    - {name: uamNameOffset, type: short}
+    - {name: alternateAddressOffset, type: short}
+    - {name: "AFPData[176]", type: char}
+- typedef: {name: AFPXVolMountInfoPtr, type: AFPXVolMountInfo*}
+- struct:
+    name: AFPTagData
+    size: 4
+    members:
+    - {name: fLength, type: UInt8}
+    - {name: fType, type: UInt8}
+    - {name: "fData[1]", type: UInt8}
+- struct:
+    name: AFPAlternateAddress
+    size: 4
+    members:
+    - {name: fVersion, type: UInt8}
+    - {name: fAddressCount, type: UInt8}
+    - {name: "fAddressList[1]", type: UInt8}
+- enum:
+    values:
+    - {name: AppleShareMediaType, value: 0x6166706D}
+    - {name: kAFPExtendedFlagsAlternateAddressMask, value: 1}
+    - {name: kAFPTagTypeIP, value: 0x01}
+    - {name: kAFPTagTypeIPPort, value: 0x02}
+    - {name: kAFPTagTypeDDP, value: 0x03}
+    - {name: kAFPTagTypeDNS, value: 0x04}
+    - {name: kAFPTagLengthIP, value: 0x06}
+    - {name: kAFPTagLengthIPPort, value: 0x08}
+    - {name: kAFPTagLengthDDP, value: 0x06}
+# The bits of vMAttrib and vMExtendedAttributes in GetVolParmsInfoBuffer.
+- enum:
+    values:
+    - {name: bLimitFCBs, value: 31}
+    - {name: bLocalWList, value: 30}
+    - {name: bNoMiniFndr, value: 29}
+    - {name: bNoVNEdit, value: 28}
+    - {name: bNoLclSync, value: 27}
+    - {name: bTrshOffLine, value: 26}
+    - {name: bNoSwitchTo, value: 25}
+    - {name: bNoDeskItems, value: 20}
+    - {name: bNoBootBlks, value: 19}
+    - {name: bAccessCntl, value: 18}
+    - {name: bNoSysDir, value: 17}
+    - {name: bHasOpenDeny, value: 15}
+    - {name: bHasCopyFile, value: 14}
+    - {name: bHasMoveRename, value: 13}
+    - {name: bHasShortName, value: 11}
+    - {name: bHasFolderLock, value: 10}
+    - {name: bHasPersonalAccessPrivileges, value: 9}
+    - {name: bHasUserGroupList, value: 8}
+    - {name: bHasCatSearch, value: 7}
+    - {name: bHasFileIDs, value: 6}
+    - {name: bHasBTreeMgr, value: 5}
+    - {name: bHasBlankAccessPrivileges, value: 4}
+    - {name: bSupportsAsyncRequests, value: 3}
+    - {name: bSupportsTrashVolumeCache, value: 2}
+- enum:
+    values:
+    - {name: bIsEjectable, value: 0}
+    - {name: bSupportsHFSPlusAPIs, value: 1}
+    - {name: bSupportsFSCatalogSearch, value: 2}
+    - {name: bSupportsFSExchangeObjects, value: 3}
+    - {name: bSupports2TBFiles, value: 4}
+    - {name: bSupportsLongNames, value: 5}
+    - {name: bSupportsMultiScriptNames, value: 6}
+    - {name: bSupportsNamedForks, value: 7}
+    - {name: bSupportsSubtreeIterators, value: 8}
+    - {name: bL2PCanMapFileBlocks, value: 9}

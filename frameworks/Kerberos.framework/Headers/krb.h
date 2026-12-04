@@ -784,4 +784,30 @@ long win_time_get_epoch(void);
 
 KRBINT_END_DECLS
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the functions
+ * of Mac OS X 10.1 and 10.2 that this header declared then were added
+ * for these releases.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1030
+#include <CoreServices/CoreServices.h>
+int KRB5_CALLCONV decomp_ticket
+	(KTEXT, unsigned char *, char *, char *, char *, UInt32 *,
+	 unsigned char *, int *, UInt32 *, char *, char *, des_cblock,
+	 des_key_schedule);
+int KRB5_CALLCONV krb_get_num_cred (void);
+int KRB5_CALLCONV krb_get_nth_cred (char *, char *, char *, int);
+int KRB5_CALLCONV krb_delete_cred (char *, char *, char *);
+int KRB5_CALLCONV dest_all_tkts (void);
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+int KRB5_CALLCONV FSp_krb_get_svc_in_tkt
+	(char *, char *, char *, char *, char *, int, const FSSpec *);
+int KRB5_CALLCONV FSp_read_service_key
+	(char *, char *, char *, int, const FSSpec *, char *);
+int KRB5_CALLCONV FSp_put_svc_key
+	(const FSSpec *, char *, char *, char *, int, char *);
+#endif
+
 #endif	/* KRB_DEFS */

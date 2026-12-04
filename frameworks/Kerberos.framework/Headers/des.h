@@ -189,6 +189,29 @@ void des_cblock_print_file(des_cblock *, FILE *fp);
 #	pragma options align=reset
 #endif
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the functions
+ * of Mac OS X 10.1 and 10.2 that this header declared then were added
+ * for these releases.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1030
+void des_3cbc_encrypt(des_cblock *in, des_cblock *out, long length,
+	des_key_schedule ks1, des_key_schedule ks2, des_key_schedule ks3,
+	des_cblock ivec, int encrypt);
+void des_3ecb_encrypt(des_cblock *in, des_cblock *out,
+	des_key_schedule ks1, des_key_schedule ks2, des_key_schedule ks3,
+	int encrypt);
+int make_key_sched(des_cblock *key, des_key_schedule schedule);
+void des_set_random_generator_seed(des_cblock key);
+void des_set_sequence_number(des_cblock new_sequence_number);
+void des_generate_random_block(des_cblock block);
+int des_read_pw_string(char *s, int max, char *prompt, int verify);
+char *des_crypt(const char *buf, const char *salt);
+char *des_fcrypt(const char *buf, const char *salt, char *ret);
+int des_set_key(des_cblock *key, des_key_schedule schedule);
+#endif
+
 KRBINT_END_DECLS
 
 #endif /* KRB5INT_CRYPTO_DES_INT */

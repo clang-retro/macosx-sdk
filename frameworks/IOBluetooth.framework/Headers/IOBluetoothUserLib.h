@@ -223,10 +223,8 @@ extern BluetoothPageScanMode IOBluetoothDeviceGetPageScanMode(IOBluetoothDeviceR
 extern BluetoothClockOffset IOBluetoothDeviceGetClockOffset(IOBluetoothDeviceRef device);
 extern CFDateRef IOBluetoothDeviceGetLastInquiryUpdate(IOBluetoothDeviceRef device);
 extern Boolean IOBluetoothDeviceIsConnected(IOBluetoothDeviceRef device);
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
 /* Start the authentication of the baseband connection to a device. */
 extern IOReturn IOBluetoothDeviceRequestAuthentication(IOBluetoothDeviceRef device);
-#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
 /* Return TRUE when the local device has a link key for the device. */
 extern Boolean IOBluetoothDeviceIsPaired(IOBluetoothDeviceRef device);

@@ -37,6 +37,12 @@ typedef struct XCInfoPBRec XCInfoPBRec;
 typedef struct XVolumeParam XVolumeParam;
 typedef struct FSRefForkIOParam FSRefForkIOParam;
 typedef struct FSPermissionInfo FSPermissionInfo;
+typedef struct CSParam CSParam;
+typedef struct VolMountInfoHeader VolMountInfoHeader;
+typedef struct AFPVolMountInfo AFPVolMountInfo;
+typedef struct AFPXVolMountInfo AFPXVolMountInfo;
+typedef struct AFPTagData AFPTagData;
+typedef struct AFPAlternateAddress AFPAlternateAddress;
 typedef struct FInfo FInfo;
 typedef struct FXInfo FXInfo;
 typedef struct DInfo DInfo;
@@ -463,6 +469,150 @@ struct FSPermissionInfo {
 
 extern FSFileSecurityRef FSFileSecurityCreateWithFSPermissionInfo(CFAllocatorRef inAllocator, const FSPermissionInfo *inPermissions) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+typedef CInfoPBRec *CInfoPBPtr;
+
+struct CatPositionRec {
+    SInt32 initialize;
+    SInt16 priv[6];
+};
+
+typedef FSSpec *FSSpecPtr;
+
+struct CSParam {
+    QElemPtr qLink;
+    short qType;
+    short ioTrap;
+    Ptr ioCmdAddr;
+    IOCompletionUPP ioCompletion;
+    volatile OSErr ioResult;
+    StringPtr ioNamePtr;
+    short ioVRefNum;
+    FSSpecPtr ioMatchPtr;
+    long ioReqMatchCount;
+    long ioActMatchCount;
+    long ioSearchBits;
+    CInfoPBPtr ioSearchInfo1;
+    CInfoPBPtr ioSearchInfo2;
+    long ioSearchTime;
+    CatPositionRec ioCatPosition;
+    Ptr ioOptBuffer;
+    long ioOptBufSize;
+};
+
+typedef CSParam *CSParamPtr;
+
+typedef OSType VolumeType;
+
+struct VolMountInfoHeader {
+    short length;
+    VolumeType media;
+};
+
+typedef VolMountInfoHeader *VolMountInfoPtr;
+
+struct AFPVolMountInfo {
+    short length;
+    VolumeType media;
+    short flags;
+    SInt8 nbpInterval;
+    SInt8 nbpCount;
+    short uamType;
+    short zoneNameOffset;
+    short serverNameOffset;
+    short volNameOffset;
+    short userNameOffset;
+    short userPasswordOffset;
+    short volPasswordOffset;
+    char AFPData[144];
+};
+
+typedef AFPVolMountInfo *AFPVolMountInfoPtr;
+
+struct AFPXVolMountInfo {
+    short length;
+    VolumeType media;
+    short flags;
+    SInt8 nbpInterval;
+    SInt8 nbpCount;
+    short uamType;
+    short zoneNameOffset;
+    short serverNameOffset;
+    short volNameOffset;
+    short userNameOffset;
+    short userPasswordOffset;
+    short volPasswordOffset;
+    short extendedFlags;
+    short uamNameOffset;
+    short alternateAddressOffset;
+    char AFPData[176];
+};
+
+typedef AFPXVolMountInfo *AFPXVolMountInfoPtr;
+
+struct AFPTagData {
+    UInt8 fLength;
+    UInt8 fType;
+    UInt8 fData[1];
+};
+
+struct AFPAlternateAddress {
+    UInt8 fVersion;
+    UInt8 fAddressCount;
+    UInt8 fAddressList[1];
+};
+
+enum {
+    AppleShareMediaType = 1634103405,
+    kAFPExtendedFlagsAlternateAddressMask = 1,
+    kAFPTagTypeIP = 1,
+    kAFPTagTypeIPPort = 2,
+    kAFPTagTypeDDP = 3,
+    kAFPTagTypeDNS = 4,
+    kAFPTagLengthIP = 6,
+    kAFPTagLengthIPPort = 8,
+    kAFPTagLengthDDP = 6,
+};
+
+enum {
+    bLimitFCBs = 31,
+    bLocalWList = 30,
+    bNoMiniFndr = 29,
+    bNoVNEdit = 28,
+    bNoLclSync = 27,
+    bTrshOffLine = 26,
+    bNoSwitchTo = 25,
+    bNoDeskItems = 20,
+    bNoBootBlks = 19,
+    bAccessCntl = 18,
+    bNoSysDir = 17,
+    bHasOpenDeny = 15,
+    bHasCopyFile = 14,
+    bHasMoveRename = 13,
+    bHasShortName = 11,
+    bHasFolderLock = 10,
+    bHasPersonalAccessPrivileges = 9,
+    bHasUserGroupList = 8,
+    bHasCatSearch = 7,
+    bHasFileIDs = 6,
+    bHasBTreeMgr = 5,
+    bHasBlankAccessPrivileges = 4,
+    bSupportsAsyncRequests = 3,
+    bSupportsTrashVolumeCache = 2,
+};
+
+enum {
+    bIsEjectable = 0,
+    bSupportsHFSPlusAPIs = 1,
+    bSupportsFSCatalogSearch = 2,
+    bSupportsFSExchangeObjects = 3,
+    bSupports2TBFiles = 4,
+    bSupportsLongNames = 5,
+    bSupportsMultiScriptNames = 6,
+    bSupportsNamedForks = 7,
+    bSupportsSubtreeIterators = 8,
+    bL2PCanMapFileBlocks = 9,
+};
+
 enum {
     fOnDesk = 1,
     fHasBundle = 8192,
@@ -811,8 +961,6 @@ union CInfoPBRec {
 };
 #endif
 
-typedef CInfoPBRec *CInfoPBPtr;
-
 #if !__LP64__
 struct CMovePBRec {
     QElemPtr qLink;
@@ -952,8 +1100,6 @@ struct FSSpec {
     SInt32 parID;
     Str63 name;
 };
-
-typedef FSSpec *FSSpecPtr;
 
 typedef FSSpecPtr FSSpecArrayPtr;
 
@@ -1285,11 +1431,6 @@ extern OSErr HSetFLock(SInt16 vRefNum, SInt32 dirID, ConstStr255Param fileName) 
 extern OSErr HRstFLock(SInt16 vRefNum, SInt32 dirID, ConstStr255Param fileName) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr CatMove(SInt16 vRefNum, SInt32 dirID, ConstStr255Param oldName, SInt32 newDirID, ConstStr255Param newName) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-struct CatPositionRec {
-    SInt32 initialize;
-    SInt16 priv[6];
-};
 
 struct HFSUniStr255 {
     UInt16 length;

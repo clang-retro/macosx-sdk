@@ -144,6 +144,10 @@ FLAGS = {
     # The deprecated calls of krb5.h and KerberosLogin.h are public, but
     # the headers show them only when the program asks for them.
     "Kerberos": ["-DKRB5_DEPRECATED=1", "-DKERBEROSLOGIN_DEPRECATED"],
+    # For 10.1 and 10.2, the schema keys of SystemConfiguration are macros
+    # (CFSTR) and not extern declarations, as in the 10.4 SDK of Apple.
+    # -dD keeps the macro definitions in the output, so these names count.
+    "SystemConfiguration": ["-dD"],
 }
 
 # Extra compiler flags for a framework on one architecture. The vector
@@ -181,7 +185,9 @@ UMBRELLAS = {
            "tk-private/ttkTheme.h", "tk-private/tkMacOSXInt.h", "tk-private/default.h"],
     "OpenAL": ["al.h", "alc.h", "alut.h"],
     "LDAP": ["ldap.h", "lber.h", "ldap_schema.h", "ldap_utf8.h"],
-    "PCSC": ["winscard.h", "wintypes.h", "musclecard.h"],
+    # debuglog.h, sys_generic.h and winscard_msg.h declare names only for 10.1.
+    "PCSC": ["winscard.h", "wintypes.h", "musclecard.h", "debuglog.h", "sys_generic.h",
+             "winscard_msg.h"],
     "IOKit": ["IOKitLib.h", "IOCFPlugIn.h", "IOCFBundle.h", "IOCFURLAccess.h",
               "IODataQueueClient.h", "hid/IOHIDLib.h", "usb/IOUSBLib.h",
               "pwr_mgt/IOPMLib.h", "ps/IOPowerSources.h", "ps/IOPSKeys.h",
@@ -2324,6 +2330,11 @@ def declared(clang, root, includes, release, arch, flags=()):
         return set(), set(), False
     triple = "%s-apple-macosx%s" % ("powerpc" if arch == "ppc" else arch, release)
     text = "".join("#import <%s>\n" % h for h in includes)
+    # The sysroots of 10.0 to 10.3 set the default of
+    # MAC_OS_X_VERSION_MAX_ALLOWED to their release (build-sysroot.sh).
+    # The tree of make_tree uses include/, which has the default of 10.4.
+    if release in ("10.0", "10.1", "10.2", "10.3"):
+        flags = ["-DMAC_OS_X_VERSION_MAX_ALLOWED=%d" % (1000 + 10 * int(release[3:]))] + list(flags)
     p = subprocess.run([clang, "--target=" + triple, "-isysroot", root,
                         "-isystem", os.path.join(root, "usr", "include", "libxml2")] + list(flags) + ["-E", "-P",
                         "-x", "objective-c", "-w", "-ferror-limit=0", "-"],
