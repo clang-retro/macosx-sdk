@@ -350,7 +350,25 @@ def libedit(src, sysroot, work, out):
     patch(src, tag, tree)
     return install(tree, out, [("histedit.h", "histedit.h"),
                                ("readline/readline.h", "readline/readline.h"),
-                               ("readline/history.h", "readline/readline.h")])
+                               ("readline/history.h", "readline/readline.h")]) + \
+        libedit_new(src, work, out)
+
+
+def libedit_new(src, work, out):
+    """libedit of Mac OS X 10.6 (libedit-13) and 10.7 (libedit-28, libedit 3.0).
+
+    The projects have the source with the patches applied. They install
+    histedit.h and editline/readline.h, and make readline/readline.h and
+    readline/history.h links to editline/readline.h. The SDK has copies
+    in place of the links.
+    """
+    n = 0
+    for tag, release in (("libedit-13", "10.6"), ("libedit-28", "10.7")):
+        n += install(os.path.join(src, tag, "src"), release_out(out, release),
+                     [("histedit.h", "histedit.h"), ("editline/readline.h", "editline/readline.h"),
+                      ("readline/readline.h", "editline/readline.h"),
+                      ("readline/history.h", "editline/readline.h")])
+    return n
 
 
 def libpcap(src, sysroot, work, out):

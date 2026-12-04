@@ -191,3 +191,7 @@ zlib zlib-37.2
 libiconv libiconv-30
 # ncurses 5.7 of Mac OS X 10.6 and 10.7 (headers/darwin-10.6.manifest).
 ncurses ncurses-27
+# libedit of Mac OS X 10.6 (libedit-13) and 10.7 (libedit-28)
+# (tools/install-libheaders.py libedit).
+libedit libedit-13
+libedit libedit-28
