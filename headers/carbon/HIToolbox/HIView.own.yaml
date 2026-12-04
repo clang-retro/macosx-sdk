@@ -291,3 +291,42 @@
 - variable: const HIViewID kHIViewWindowToolbarButtonID
 - variable: const HIViewID kHIViewWindowTitleID
 - variable: const HIViewID kHIViewWindowToolbarID
+# The content of an image view, and the text, focus, image and mouse
+# tracking functions of Mac OS X 10.5.
+- {typedef: {name: HIViewContentType, type: SInt16}, if: &v105v "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- struct:
+    name: HIViewContentInfo
+    if: *v105v
+    members:
+    - {name: contentType, type: HIViewContentType}
+    - name: u
+      union:
+      - {name: iconSuite, type: IconSuiteRef}
+      - {name: iconRef, type: IconRef}
+      - {name: imageRef, type: CGImageRef}
+- {typedef: {name: HIViewContentInfoPtr, type: HIViewContentInfo *}, if: *v105v}
+- {proto: "OSStatus HIViewSetTextFont(HIViewRef inView, HIViewPartCode inPart, CTFontRef inFont)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && defined(CTFONT_H_)"}
+- {proto: "OSStatus HIViewSetTextHorizontalFlush(HIViewRef inView, HIViewPartCode inPart, HIThemeTextHorizontalFlush inHFlush)", if: *v105v}
+- {proto: "OSStatus HIViewSetTextVerticalFlush(HIViewRef inView, HIViewPartCode inPart, HIThemeTextVerticalFlush inVFlush)", if: *v105v}
+- {proto: "OSStatus HIViewSetTextTruncation(HIViewRef inView, HIViewPartCode inPart, HIThemeTextTruncation inTrunc)", if: *v105v}
+- {proto: "OSStatus HIViewGetThemeTextInfo(HIViewRef inView, HIViewPartCode inPart, UInt32 inVersion, HIThemeTextInfo *outTextInfo)", if: *v105v}
+- {proto: "OSStatus HIViewTrackMouseLocation(HIViewRef inView, OptionBits inOptions, EventTimeout inTimeout, ItemCount inClientEventCount, EventTypeSpec *inClientEventList, HIPoint *outWhere, UInt32 *outModifiers, EventRef *outEvent, MouseTrackingResult *outResult)", if: *v105v}
+- {proto: "OSStatus HIViewTrackMouseShape(HIViewRef inView, HIShapeRef inShape, Boolean *ioWasInShape, OptionBits inOptions, EventTimeout inTimeout, ItemCount inClientEventCount, EventTypeSpec *inClientEventList, UInt32 *outModifiers, EventRef *outEvent, MouseTrackingResult *outResult)", if: *v105v}
+- {proto: "OSStatus HIViewSetSubviewsNeedDisplayInShape(HIViewRef inView, HIShapeRef inArea, Boolean inNeedsDisplay)", if: *v105v}
+- {proto: "OSStatus HIViewAdvanceFocusWithOptions(HIViewRef inRootForFocus, UInt32 inModifiers, OptionBits inOptions)", if: *v105v}
+- {proto: "OSStatus HIViewSetFocus(HIViewRef inView, HIViewPartCode inPart, OptionBits inOptions)", if: *v105v}
+- {proto: "OSStatus HIViewGetFocus(WindowRef inWindow, HIViewRef *outView, HIViewPartCode *outPart)", if: *v105v}
+- {proto: "Boolean HIViewShowsFocus(HIViewRef inView, HIViewPartCode inPart)", if: *v105v}
+- {proto: "OSStatus HIViewSetImageContent(HIViewRef inView, HIViewPartCode inPart, const HIViewContentInfo *inContent)", if: *v105v}
+- {proto: "OSStatus HIViewCopyImageContentWithSize(HIViewRef inView, HIViewPartCode inPart, ByteCount inContentSize, HIViewContentInfo *outContent)", if: *v105v}
+- {proto: "void HIViewRetainImageContent(const HIViewContentInfo *inContent)", if: *v105v}
+- {proto: "void HIViewReleaseImageContent(HIViewContentInfo *ioContent)", if: *v105v}
+- {proto: "OSStatus HIViewSetUpTextColor(HIViewRef inView, CGContextRef inContext)", if: *v105v}
+# The functions of Menus.h and MacWindows.h that use HIViewRef. They are
+# here, after the view types, so that the headers do not include each other.
+- {proto: "OSStatus HIMenuGetItemView(MenuRef inMenu, MenuItemIndex inItem, ThemeMenuType inMenuType, HIViewRef *outView)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "Boolean HIMenuItemViewGetEnclosingMenuItem(HIViewRef inItemView, MenuRef *outMenu, MenuItemIndex *outItem)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "OSStatus HIMenuItemViewCancelMenuTracking(HIViewRef inItemView, Boolean inImmediate, UInt32 inDismissalReason)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "OSStatus HIWindowSetToolbarView(WindowRef inWindow, HIViewRef inView)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "OSStatus HIMenuSetSelection(MenuRef inMenu, ThemeMenuType inMenuType, MenuItemIndex inItem)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "OSStatus HIWindowGetThemeBackground(WindowRef inWindow, ThemeBrush *outThemeBrush)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}

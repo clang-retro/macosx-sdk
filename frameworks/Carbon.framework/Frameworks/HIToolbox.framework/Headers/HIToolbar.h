@@ -162,6 +162,10 @@ extern OSStatus HIToolbarItemGetAttributesInWindow(HIToolbarItemRef inItem, Wind
 
 extern OSStatus HIToolbarGetSelectedItemInWindow(HIToolbarRef inToolbar, WindowRef inWindow, HIToolbarItemRef *outItem) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIToolbarItemCopyIconRef(HIToolbarItemRef inItem, IconRef *outIcon) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

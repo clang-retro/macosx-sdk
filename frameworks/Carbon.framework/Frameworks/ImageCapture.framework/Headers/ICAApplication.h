@@ -204,10 +204,23 @@ struct ICAPropertyInfo {
 };
 typedef struct ICAPropertyInfo ICAPropertyInfo;
 
-/* The head of each parameter block: the result and a value of the caller. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_5
+/* The result of an Image Capture function (Mac OS X 10.5 and later). */
+typedef OSErr ICAError;
+#endif
+
+/*
+ * The head of each parameter block: the result and a value of the caller.
+ * From Mac OS X 10.5 the value of the caller is an unsigned long.
+ */
 struct ICAHeader {
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_5
+	ICAError err;
+	unsigned long refcon;
+#else
 	OSErr err;
 	UInt32 refcon;
+#endif
 };
 typedef struct ICAHeader ICAHeader;
 
@@ -605,6 +618,24 @@ struct ICARegisterForEventNotificationPB {
 	CFDictionaryRef options;
 };
 typedef struct ICARegisterForEventNotificationPB ICARegisterForEventNotificationPB;
+
+/* The parameter block of ICASendNotification: the notification and the reply. */
+struct ICASendNotificationPB {
+	ICAHeader header;
+	CFMutableDictionaryRef notificationDictionary;
+	UInt32 replyCode;
+};
+typedef struct ICASendNotificationPB ICASendNotificationPB;
+
+/* The parameter block of ICACopyObjectData: a range of the data of an object. */
+struct ICACopyObjectDataPB {
+	ICAHeader header;
+	ICAObject object;
+	size_t startByte;
+	size_t requestedSize;
+	CFDataRef *data;
+};
+typedef struct ICACopyObjectDataPB ICACopyObjectDataPB;
 #endif
 
 #pragma options align=reset
@@ -827,6 +858,57 @@ extern const CFStringRef kICANotificationTypeTransactionCanceled AVAILABLE_MAC_O
 extern const CFStringRef kICANotificationTypeUnreportedStatus AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern const CFStringRef kICANotificationTypeWebServerURLChanged AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern const CFStringRef kICANotificationVendorErrorCodeKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* Show the device browser with the options OPTIONS. */
+extern ICAError ICAShowDeviceBrowser(CFDictionaryRef options) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+/* Send a notification to the Image Capture extension. */
+extern ICAError ICASendNotification(ICASendNotificationPB *pb) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+/* Send a notification and wait for the reply. */
+extern ICAError ICASendNotificationAndWaitForReply(ICASendNotificationPB *pb) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+/* Copy a range of the data of an object. */
+extern ICAError ICACopyObjectData(ICACopyObjectDataPB *params, ICACompletion completionProc) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+/* The dictionary keys of the objects, devices, data and notifications of Mac OS X 10.5. */
+extern const CFStringRef kICABonjourServiceNameKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICABonjourServiceTypeKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICABonjourTXTRecordKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICACreationDateStringKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICADataPropertyKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICADataSizeKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICADataTypeKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICADeviceBrowserDeviceRefKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICADeviceCapabilitiesKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICADeviceIconPathKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICADeviceSharedKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICADeviceUsedKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICADeviceWebSharedKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICADevicesArrayKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICAErrorKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICAExecutableArchitectureKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICALockStatusKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICAMediaDurationInSecondsKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICAModificationDateStringKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICANotificationDataCookieKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICANotificationDataIsBigEndianKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICAObjectKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICAObjectNameKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICARawKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICARefconKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICARemoteDeviceKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICAThumbnailPropertyKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICAThumbnailSizeKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICAUSBProductIDKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kICAUSBVendorIDKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+extern const CFStringRef kMetaDataDictionaryKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_6
+/* The device name key and the scanner notifications of Mac OS X 10.6. */
+extern const CFStringRef kICANotificationSubTypeDocumentLoaded AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kICANotificationSubTypeDocumentNotLoaded AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kICANotificationSubTypePerformOverviewScan AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kICANotificationTypeScannerOverviewOverlayAvailable AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern const CFStringRef kICAUserAssignedDeviceNameKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
 
 #ifdef __cplusplus

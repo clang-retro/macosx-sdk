@@ -477,3 +477,4 @@
     - {name: options, type: void *}
 - proto: OSStatus TXNDrawUnicodeTextBox(const UniChar *iText, UniCharCount iLen, Rect *ioBox, ATSUStyle iStyle, const TXNTextBoxOptionsData *iOptions)
 - proto: OSStatus TXNDrawCFStringTextBox(CFStringRef iText, Rect *ioBox, ATSUStyle iStyle, const TXNTextBoxOptionsData *iOptions)
+- {proto: "void TXNShowOffset(TXNObject iTXNObject, TXNOffset inOffset)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}

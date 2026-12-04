@@ -51,7 +51,7 @@ enum {
 
 typedef ComponentResult OSAError;
 
-typedef unsigned long OSAID;
+typedef UInt32 OSAID;
 
 enum {
     kOSANullScript = 0,
@@ -118,13 +118,13 @@ extern OSAActiveUPP NewOSAActiveUPP(OSAActiveProcPtr userRoutine) AVAILABLE_MAC_
 extern void DisposeOSAActiveUPP(OSAActiveUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 extern OSErr InvokeOSAActiveUPP(long refCon, OSAActiveUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSALoad(ComponentInstance scriptingComponent, const AEDesc *scriptData, long modeFlags, OSAID *resultingScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSALoad(ComponentInstance scriptingComponent, const AEDesc *scriptData, SInt32 modeFlags, OSAID *resultingScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSAStore(ComponentInstance scriptingComponent, OSAID scriptID, DescType desiredType, long modeFlags, AEDesc *resultingScriptData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSAStore(ComponentInstance scriptingComponent, OSAID scriptID, DescType desiredType, SInt32 modeFlags, AEDesc *resultingScriptData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSAExecute(ComponentInstance scriptingComponent, OSAID compiledScriptID, OSAID contextID, long modeFlags, OSAID *resultingScriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSAExecute(ComponentInstance scriptingComponent, OSAID compiledScriptID, OSAID contextID, SInt32 modeFlags, OSAID *resultingScriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSADisplay(ComponentInstance scriptingComponent, OSAID scriptValueID, DescType desiredType, long modeFlags, AEDesc *resultingText) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSADisplay(ComponentInstance scriptingComponent, OSAID scriptValueID, DescType desiredType, SInt32 modeFlags, AEDesc *resultingText) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSAError OSAScriptError(ComponentInstance scriptingComponent, OSType selector, DescType desiredType, AEDesc *resultingErrorDescription) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -140,15 +140,15 @@ extern OSAError OSAGetActiveProc(ComponentInstance scriptingComponent, OSAActive
 
 extern OSAError OSAScriptingComponentName(ComponentInstance scriptingComponent, AEDesc *resultingScriptingComponentName) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSACompile(ComponentInstance scriptingComponent, const AEDesc *sourceData, long modeFlags, OSAID *previousAndResultingScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSACompile(ComponentInstance scriptingComponent, const AEDesc *sourceData, SInt32 modeFlags, OSAID *previousAndResultingScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSAError OSACopyID(ComponentInstance scriptingComponent, OSAID fromID, OSAID *toID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSAError OSAGetSource(ComponentInstance scriptingComponent, OSAID scriptID, DescType desiredType, AEDesc *resultingSourceData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSACoerceFromDesc(ComponentInstance scriptingComponent, const AEDesc *scriptData, long modeFlags, OSAID *resultingScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSACoerceFromDesc(ComponentInstance scriptingComponent, const AEDesc *scriptData, SInt32 modeFlags, OSAID *resultingScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSACoerceToDesc(ComponentInstance scriptingComponent, OSAID scriptID, DescType desiredType, long modeFlags, AEDesc *result) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSACoerceToDesc(ComponentInstance scriptingComponent, OSAID scriptID, DescType desiredType, SInt32 modeFlags, AEDesc *result) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSAError OSASetSendProc(ComponentInstance scriptingComponent, OSASendUPP sendProc, long refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -164,11 +164,11 @@ extern OSAError OSAStartRecording(ComponentInstance scriptingComponent, OSAID *c
 
 extern OSAError OSAStopRecording(ComponentInstance scriptingComponent, OSAID compiledScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSALoadExecute(ComponentInstance scriptingComponent, const AEDesc *scriptData, OSAID contextID, long modeFlags, OSAID *resultingScriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSALoadExecute(ComponentInstance scriptingComponent, const AEDesc *scriptData, OSAID contextID, SInt32 modeFlags, OSAID *resultingScriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSACompileExecute(ComponentInstance scriptingComponent, const AEDesc *sourceData, OSAID contextID, long modeFlags, OSAID *resultingScriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSACompileExecute(ComponentInstance scriptingComponent, const AEDesc *sourceData, OSAID contextID, SInt32 modeFlags, OSAID *resultingScriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSADoScript(ComponentInstance scriptingComponent, const AEDesc *sourceData, OSAID contextID, DescType desiredType, long modeFlags, AEDesc *resultingText) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSADoScript(ComponentInstance scriptingComponent, const AEDesc *sourceData, OSAID contextID, DescType desiredType, SInt32 modeFlags, AEDesc *resultingText) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSAError OSASetCurrentDialect(ComponentInstance scriptingComponent, short dialectCode) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -184,27 +184,27 @@ extern OSAError OSASetResumeDispatchProc(ComponentInstance scriptingComponent, A
 
 extern OSAError OSAGetResumeDispatchProc(ComponentInstance scriptingComponent, AEEventHandlerUPP *resumeDispatchProc, long *refCon) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSAExecuteEvent(ComponentInstance scriptingComponent, const AppleEvent *theAppleEvent, OSAID contextID, long modeFlags, OSAID *resultingScriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSAExecuteEvent(ComponentInstance scriptingComponent, const AppleEvent *theAppleEvent, OSAID contextID, SInt32 modeFlags, OSAID *resultingScriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSADoEvent(ComponentInstance scriptingComponent, const AppleEvent *theAppleEvent, OSAID contextID, long modeFlags, AppleEvent *reply) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSADoEvent(ComponentInstance scriptingComponent, const AppleEvent *theAppleEvent, OSAID contextID, SInt32 modeFlags, AppleEvent *reply) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSAError OSAMakeContext(ComponentInstance scriptingComponent, const AEDesc *contextName, OSAID parentContext, OSAID *resultingContextID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSAGetHandler(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, const AEDesc *handlerName, OSAID *resultingCompiledScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSAGetHandler(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, const AEDesc *handlerName, OSAID *resultingCompiledScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSASetHandler(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, const AEDesc *handlerName, OSAID compiledScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSASetHandler(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, const AEDesc *handlerName, OSAID compiledScriptID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSAGetHandlerNames(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, AEDescList *resultingHandlerNames) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSAGetHandlerNames(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, AEDescList *resultingHandlerNames) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSAGetProperty(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, const AEDesc *variableName, OSAID *resultingScriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSAGetProperty(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, const AEDesc *variableName, OSAID *resultingScriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSASetProperty(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, const AEDesc *variableName, OSAID scriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSASetProperty(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, const AEDesc *variableName, OSAID scriptValueID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSAGetPropertyNames(ComponentInstance scriptingComponent, long modeFlags, OSAID contextID, AEDescList *resultingPropertyNames) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSAGetPropertyNames(ComponentInstance scriptingComponent, SInt32 modeFlags, OSAID contextID, AEDescList *resultingPropertyNames) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSAGetAppTerminology(ComponentInstance scriptingComponent, long modeFlags, FSSpec *fileSpec, short terminologyID, Boolean *didLaunch, AEDesc *terminologyList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSAGetAppTerminology(ComponentInstance scriptingComponent, SInt32 modeFlags, FSSpec *fileSpec, short terminologyID, Boolean *didLaunch, AEDesc *terminologyList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError OSAGetSysTerminology(ComponentInstance scriptingComponent, long modeFlags, short terminologyID, AEDesc *terminologyList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError OSAGetSysTerminology(ComponentInstance scriptingComponent, SInt32 modeFlags, short terminologyID, AEDesc *terminologyList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSAError OSACopyScriptingDefinition(const FSRef *ref, SInt32 modeFlags, CFDataRef *sdef) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
@@ -221,6 +221,18 @@ extern OSAError OSACopyScriptingDefinitionFromURL(CFURLRef url, SInt32 modeFlags
 extern OSAError OSACopySourceString(ComponentInstance scriptingComponent, OSAID scriptID, SInt32 modeFlags, CFAttributedStringRef *result) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 extern OSAError OSACopyDisplayString(ComponentInstance scriptingComponent, OSAID scriptID, SInt32 modeFlags, CFAttributedStringRef *result) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern OSAError OSACopyScript(ComponentInstance scriptingComponent, OSAID fromID, OSAID *toID) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern OSAError OSAGetScriptDataFromURL(CFURLRef scriptURL, Boolean *storable, SInt32 modeFlags, AEDesc *resultingScriptData) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern OSAError OSALoadScriptData(ComponentInstance scriptingComponent, const AEDesc *scriptData, CFURLRef fromURL, SInt32 modeFlags, OSAID *resultingScriptID) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 
 #pragma options align=reset
 

@@ -382,6 +382,14 @@ extern CFAttributedStringRef HIMenuCopyAttributedItemText(MenuRef inMenu, MenuIt
 
 extern CFArrayRef HIMenuCopyParents(MenuRef inMenu) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIMenuSetItemViewClass(MenuRef inMenu, MenuItemIndex inItem, CFStringRef inClassID, EventRef inInitEvent) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIMenuCopyItemViewClass(MenuRef inMenu, MenuItemIndex inItem, CFStringRef *outClassID, EventRef *outInitEvent) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 enum {
     noMark = 0,
 };

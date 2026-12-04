@@ -125,7 +125,7 @@ definitions. This finds wrong names.
 
 Some headers of a framework are written by hand, not from definition
 files (`HANDWRITTEN` in `tools/gen-carbon.py`, for example the ColorSync
-headers of 10.7). The script does not change them, and the umbrella
+headers of 10.6 and `HICocoaView.h`). The script does not change them, and the umbrella
 header includes them after the headers that it makes.
 
 The script also writes:

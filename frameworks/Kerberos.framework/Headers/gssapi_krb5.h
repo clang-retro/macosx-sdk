@@ -275,6 +275,42 @@ OM_uint32 KRB5_CALLCONV
 gss_krb5_free_lucid_sec_context(OM_uint32 *minor_status,
 				void *kctx);
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the AD-IF-RELEVANT
+ * authorization data functions of Apple (Mac OS X 10.5) and the user
+ * interaction function of Mac OS X 10.6 were added (KerberosLibraries-81).
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+typedef struct apple_gss_krb5_authdata_if_relevant_key {
+OM_uint32	type;		/* key encryption type */
+OM_uint32	length;		/* length of key data */
+void *		data;		/* actual key data */
+} apple_gss_krb5_authdata_if_relevant;
+
+OM_uint32 KRB5_CALLCONV
+apple_gss_krb5_export_authdata_if_relevant_context(OM_uint32 *minor_status,
+                  gss_ctx_id_t *context_handle,
+                  OM_uint32 version,
+                  void **kctx);
+
+/*
+* Frees the allocated storage associated with an
+* exported struct apple_gss_krb5_authdata_if_relevant.
+*/
+OM_uint32 KRB5_CALLCONV
+apple_gss_krb5_free_authdata_if_relevant(OM_uint32 *minor_status,
+void *kctx);
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#define GSS_KRB5_UI_ALLOW	1
+#define GSS_KRB5_UI_DENY	2
+#define GSS_KRB5_UI_PROBE	3
+
+OM_uint32 KRB5_CALLCONV
+gss_krb5_ui(OM_uint32 * /* minor_status */, OM_uint32 /* flag */);
+#endif
+
 
 #ifdef __cplusplus
 }

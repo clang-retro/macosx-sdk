@@ -177,6 +177,16 @@ long KRB5_CALLCONV FSp_profile_init_path
 	(const FSSpec* files, profile_t *ret_profile);
 #endif
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the function of
+ * MIT Kerberos 1.7 (Mac OS X 10.6) that tells the library that the
+ * configuration changed was added.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+void KRB5_CALLCONV profile_configuration_updated
+	(void);
+#endif
+
 #ifdef __cplusplus
 }
 #endif /* __cplusplus */

@@ -60,3 +60,9 @@
   if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030"
 - variable: "const CFDictionaryValueCallBacks kHIObjectCFDictValueCallbacks"
   if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030"
+- {variable: const CFStringRef kHIObjectInitParamUserName, if: &v105o "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {variable: const CFStringRef kHIObjectInitParamDescription, if: *v105o}
+- {variable: const CFStringRef kHIObjectInitParamEventName, if: *v105o}
+- {variable: const CFStringRef kHIObjectInitParamEventType, if: *v105o}
+- {variable: const CFStringRef kHIObjectCustomDataDelegateGroupParametersKey, if: *v105o}
+- {proto: "HIObjectRef HIObjectGetEventHandlerObject(EventHandlerCallRef inRef)", if: *v105o}

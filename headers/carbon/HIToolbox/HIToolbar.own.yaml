@@ -80,3 +80,4 @@
 
 # The selected item of a toolbar in a window (Mac OS X 10.4).
 - proto: "OSStatus HIToolbarGetSelectedItemInWindow(HIToolbarRef inToolbar, WindowRef inWindow, HIToolbarItemRef *outItem)"
+- {proto: "OSStatus HIToolbarItemCopyIconRef(HIToolbarItemRef inItem, IconRef *outIcon)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}

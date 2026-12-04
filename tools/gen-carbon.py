@@ -135,8 +135,10 @@ MULTIVERSAL = ("\n * Parts of the definitions come from Multiversal Interfaces\n
 # The headers of a framework that we wrote by hand (not from definition
 # files). The umbrella header includes them after the made headers.
 HANDWRITTEN = {
-    "ColorSync": ["ColorSyncProfile", "ColorSyncTransform", "ColorSyncCMM", "ColorSyncDevice"],
+    "ColorSync": ["ColorSyncProfile", "ColorSyncTransform", "ColorSyncCMM", "ColorSyncDevice",
+                  "ColorSyncDeprecated"],
     "CarbonCore": ["DiskSpaceRecovery", "fenv"],
+    "HIToolbox": ["HICocoaView"],
 }
 
 

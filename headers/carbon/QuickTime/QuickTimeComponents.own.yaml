@@ -676,3 +676,21 @@
 - proto: "ComponentResult DataCodecEndInterruptSafe(DataCodecComponent dc)"
 - proto: "ComponentResult DataCodecDecompressPartial(DataCodecComponent dc, void **next_in, unsigned long *avail_in, unsigned long *total_in, void **next_out, unsigned long *avail_out, unsigned long *total_out, Boolean *didFinish)"
 - proto: "ComponentResult DataCodecCompressPartial(DataCodecComponent dc, void **next_in, unsigned long *avail_in, unsigned long *total_in, void **next_out, unsigned long *avail_out, unsigned long *total_out, Boolean tryToFinish, Boolean *didFinish)"
+
+# -- Time codes with 64-bit frame numbers (Mac OS X 10.5) ----------------
+
+- typedef: {name: TimeCode64Counter, type: SInt64}
+- proto: "HandlerError TCGetCurrentFrameAndTimeCodeDef(MediaHandler mh, SInt64 *outFrameNum, TimeCodeDef *outTCDef)"
+- proto: "HandlerError TCGetFrameAndTimeCodeDefAtTime(MediaHandler mh, const TimeValue64 *mediaTime, SInt64 *outFrameNum, TimeCodeDef *outTCDef)"
+- proto: "HandlerError TCTimeCodeTimeToString(MediaHandler mh, const TimeCodeDef *tCDef, const SMPTETime *tCTime, CFStringRef *outTCStr)"
+- proto: "HandlerError TCTimeCodeCounterToString(MediaHandler mh, const TimeCodeDef *tCDef, const TimeCode64Counter *tCCounter, CFStringRef *outTCStr)"
+- proto: "HandlerError TCTimeCodeTimeToFrameNumber(MediaHandler mh, const TimeCodeDef *tCDef, const SMPTETime *tCTime, SInt64 *outFrameNum)"
+- proto: "HandlerError TCTimeCodeCounterToFrameNumber(MediaHandler mh, const TimeCodeDef *tCDef, const TimeCode64Counter *tCCounter, SInt64 *outFrameNum)"
+- proto: "HandlerError TCFrameNumberToTimeCodeTime(MediaHandler mh, const SInt64 *frameNumber, const TimeCodeDef *tCDef, SMPTETime *outTCTime)"
+- proto: "HandlerError TCFrameNumberToTimeCodeCounter(MediaHandler mh, const SInt64 *frameNumber, const TimeCodeDef *tCDef, TimeCode64Counter *outTCCounter)"
+
+# -- Standard audio compression buffers (Mac OS X 10.5) ------------------
+
+- callback: "ComponentResult SCAudioInputDataProc(ComponentInstance ci, UInt32 *ioNumberDataPackets, AudioBufferList *ioData, AudioStreamPacketDescription **outDataPacketDescription, void *inRefCon)"
+- proto: "ComponentResult SCAudioFillBuffer(ComponentInstance ci, SCAudioInputDataProc inInputDataProc, void *inInputDataProcRefCon, UInt32 *ioOutputDataPacketSize, AudioBufferList *outOutputData, AudioStreamPacketDescription *outPacketDescription)"
+- proto: "ComponentResult SCAudioReset(ComponentInstance ci)"

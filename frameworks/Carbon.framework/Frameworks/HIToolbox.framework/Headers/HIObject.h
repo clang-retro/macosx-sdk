@@ -128,6 +128,30 @@ extern const CFDictionaryKeyCallBacks kHIObjectCFDictKeyCallbacks AVAILABLE_MAC_
 extern const CFDictionaryValueCallBacks kHIObjectCFDictValueCallbacks AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const CFStringRef kHIObjectInitParamUserName AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const CFStringRef kHIObjectInitParamDescription AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const CFStringRef kHIObjectInitParamEventName AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const CFStringRef kHIObjectInitParamEventType AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const CFStringRef kHIObjectCustomDataDelegateGroupParametersKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern HIObjectRef HIObjectGetEventHandlerObject(EventHandlerCallRef inRef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

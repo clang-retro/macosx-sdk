@@ -3085,6 +3085,98 @@ krb5_error_code KRB5_CALLCONV krb5_server_decrypt_ticket_keytab
 	(krb5_context context, const krb5_keytab kt, krb5_ticket *ticket);
 #endif
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the functions
+ * of MIT Kerberos 1.7 (KerberosLibraries-81, Mac OS X 10.6) that krb5.h
+ * declares and that are not above were added. They are visible when
+ * MAC_OS_X_VERSION_MAX_ALLOWED is 1060 or more.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#define KRB5_PRINCIPAL_PARSE_NO_REALM		0x1
+#define KRB5_PRINCIPAL_PARSE_REQUIRE_REALM	0x2
+#define KRB5_PRINCIPAL_PARSE_ENTERPRISE		0x4
+krb5_error_code KRB5_CALLCONV krb5_parse_name_flags
+	(krb5_context,
+		const char *,
+		int,
+		krb5_principal * );
+#define KRB5_PRINCIPAL_UNPARSE_SHORT		0x1
+#define KRB5_PRINCIPAL_UNPARSE_NO_REALM		0x2
+#define KRB5_PRINCIPAL_UNPARSE_DISPLAY		0x4
+krb5_error_code KRB5_CALLCONV krb5_unparse_name_flags
+	(krb5_context,
+		krb5_const_principal,
+		int,
+		char **);
+krb5_error_code KRB5_CALLCONV krb5_unparse_name_flags_ext
+	(krb5_context,
+		krb5_const_principal,
+		int,
+		char **,
+		unsigned int *);
+
+/* Version of krb5_build_principal_va which allocates krb5_principal_data */
+krb5_error_code KRB5_CALLCONV krb5_build_principal_alloc_va
+        (krb5_context, krb5_principal *, unsigned int, const char *, va_list);
+
+krb5_error_code KRB5_CALLCONV
+krb5_cc_move (krb5_context context, krb5_ccache src, krb5_ccache dst);
+
+krb5_error_code KRB5_CALLCONV
+krb5_cc_last_change_time (
+    krb5_context context,
+    krb5_ccache ccache,
+    krb5_timestamp *change_time);
+
+krb5_error_code KRB5_CALLCONV
+krb5_cc_lock (krb5_context context, krb5_ccache ccache);
+
+krb5_error_code KRB5_CALLCONV
+krb5_cc_unlock (krb5_context context, krb5_ccache ccache);
+
+krb5_error_code KRB5_CALLCONV
+krb5_cc_cache_match (krb5_context context,
+		     krb5_principal client,
+		     krb5_ccache *id);
+
+krb5_error_code KRB5_CALLCONV
+krb5_cccol_last_change_time(krb5_context context, krb5_timestamp *change_time);
+
+krb5_error_code KRB5_CALLCONV
+krb5_cccol_lock(krb5_context context);
+
+krb5_error_code KRB5_CALLCONV
+krb5_cccol_unlock(krb5_context context);
+
+krb5_error_code KRB5_CALLCONV
+krb5_cc_get_config(krb5_context, krb5_ccache,
+		   krb5_const_principal,
+		   const char *, krb5_data *);
+
+krb5_error_code KRB5_CALLCONV
+krb5_cc_set_config(krb5_context, krb5_ccache,
+		   krb5_const_principal,
+		   const char *, krb5_data *);
+
+krb5_boolean KRB5_CALLCONV
+krb5_is_config_principal(krb5_context,
+			 krb5_const_principal);
+
+void KRB5_CALLCONV
+krb5_get_init_creds_opt_set_canonicalize
+(krb5_get_init_creds_opt *opt,
+		int canonicalize);
+
+typedef krb5_error_code
+(*krb5_gic_process_last_req)(krb5_context, krb5_last_req_entry **, void *);
+
+krb5_error_code KRB5_CALLCONV
+krb5_get_init_creds_opt_set_process_last_req(krb5_context,
+					     krb5_get_init_creds_opt *,
+					     krb5_gic_process_last_req,
+					     void *);
+#endif
+
 #if TARGET_OS_MAC
 #    pragma options align=reset
 #endif

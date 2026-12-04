@@ -359,3 +359,23 @@
 - proto: "void PaintBehind(WindowRef startWindow, RgnHandle clobberedRgn)"
 - proto: "void CalcVis(WindowRef window)"
 - proto: "void CalcVisBehind(WindowRef startWindow, RgnHandle clobberedRgn)"
+- {proto: "OSStatus HIWindowCreateCollapsedDockTileContext(WindowRef inWindow, CGContextRef *outContext, HISize *outContextSize)", if: &v105w "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "OSStatus HIWindowReleaseCollapsedDockTileContext(WindowRef inWindow, CGContextRef inContext)", if: *v105w}
+- {proto: "OSStatus HIWindowConstrain(WindowRef inWindow, WindowRegionCode inRegionCode, WindowConstrainOptions inOptions, HICoordinateSpace inSpace, const HIRect *inScreenBounds, const HISize *inMinimumSize, HIRect *ioBounds)", if: *v105w}
+# The window depths, color spaces and spaces of Mac OS X 10.6.
+- {typedef: {name: HIWindowDepth, type: UInt32}, if: &v106w "MAC_OS_X_VERSION_MAX_ALLOWED >= 1060"}
+- enum:
+    if: *v106w
+    values:
+    - {name: kHIWindowDepthInvalid, value: 0}
+    - {name: kHIWindowDepth32Bit, value: 1}
+    - {name: kHIWindowDepth64Bit, value: 2}
+    - {name: kHIWindowDepthFloat, value: 3}
+- {proto: "OSStatus HIWindowSetColorSpace(WindowRef inWindow, CGColorSpaceRef inColorSpace)", if: *v106w}
+- {proto: "CGColorSpaceRef HIWindowCopyColorSpace(WindowRef inWindow)", if: *v106w}
+- {proto: "OSStatus HIWindowSetDepth(WindowRef inWindow, HIWindowDepth inDepth)", if: *v106w}
+- {proto: "HIWindowDepth HIWindowGetDepth(WindowRef inWindow)", if: *v106w}
+- {proto: "Boolean HIWindowIsOnActiveSpace(WindowRef inWindow)", if: *v106w}
+# Full screen windows (Mac OS X 10.7).
+- {proto: "OSStatus HIWindowToggleFullScreen(WindowRef inWindow)", if: &v107w "MAC_OS_X_VERSION_MAX_ALLOWED >= 1070"}
+- {proto: "Boolean HIWindowIsFullScreen(WindowRef inWindow)", if: *v107w}

@@ -568,7 +568,13 @@ patches add the names of Kerberos for Macintosh 6.0 (Mac OS X 10.5) to
 `krb5.h` (the extended error messages, the allocated initial
 credentials options, `krb5_cc_new_unique` and the credentials cache
 cursor), `gssapi.h` and `gssapi_krb5.h`, in blocks
-`#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`.
+`#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`. `Kerberos-releases-10.6.patch`
+adds the functions of MIT Kerberos 1.7 (KerberosLibraries-81, Mac OS X
+10.6) to `krb5.h` (the name flags, the credentials cache locks and
+configuration, and the initial credentials options), `profile.h` and
+`gssapi_krb5.h`, in blocks `#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060`.
+The patch also adds the AD-IF-RELEVANT functions of 10.5 to
+`gssapi_krb5.h`.
 
 CI runs the script after it builds the sysroots and compares the result
 with `include/`.
@@ -1006,6 +1012,14 @@ Services and ApplicationServices first, as Apple's header does.
   `HIServices/HIShape.h` for each release, because it moved from
   HIToolbox to HIServices in 10.5. The headers of HIToolbox include it. `DataBrowser.h` has the Data Browser control. `MacTextEditor.h`
   has MLTE (the TXN functions) and HITextView.
+  `HIImageViews.h`, `HISlider.h` and `HITextViews.h` have the image
+  view, slider and text view functions of 10.5. `HICocoaView.h` (written
+  by hand) has the views that hold a Cocoa view and `HIViewDrawNSImage`.
+  In C, `NSView` and `NSImage` are incomplete structs. `HIView.h` also
+  has the functions of 10.5 that use a view or a theme type and that
+  Apple's SDK has in `Menus.h` or `MacWindows.h`, so that these headers
+  do not include each other. `MacWindows.h` has the window depth and
+  color space functions of 10.6 and the full screen functions of 10.7.
   `TextServices.h`, `TSMTE.h`, `Keyboards.h`, `TypeSelect.h` and
   `Translation.h` have the Text Services Manager, the keyboard layout
   functions, type selection and the Translation Manager.
@@ -1022,7 +1036,8 @@ Services and ApplicationServices first, as Apple's header does.
 - CarbonSound: the Sound Manager (`Sound.h`).
 - OpenScripting: the Open Scripting Architecture and AppleScript
   (`OSA.h`, `OSAComp.h`, `OSAGeneric.h`, `AppleScript.h`,
-  `ASDebugging.h`).
+  `ASDebugging.h`). `OSAID` and the mode flags are 32-bit types, also
+  in 64-bit code. `OSA.h` has the script data functions of 10.6.
 - Print: the print dialogs and the page and document functions
   (`PMApplication.h`).
 - HTMLRendering: the HTML Rendering Library (`HTMLRendering.h`).
@@ -1033,12 +1048,14 @@ Services and ApplicationServices first, as Apple's header does.
 - ImageCapture: the classic Image Capture API (`ICAApplication.h`):
   the parameter blocks, objects, properties and the download
   functions, the session and upload functions of 10.4 and the `kICA*`
-  string keys of 10.4 and 10.5. `ICADevice.h` has the object and
+  string keys of 10.4 to 10.6, and the notification, object data and
+  device browser functions of 10.5. `ICADevice.h` has the object and
   property calls of device modules. `ICACamera.h` has the camera
   property types and messages. Up to 10.4, `ICAObject`,
   `ICAProperty`, `ICAConnectionID`, `ICAEventDataCookie` and
   `ICAScannerSessionID` are opaque pointers. From 10.5 they are
-  `UInt32`. The device dictionary functions are not there yet.
+  `UInt32`, and `ICAHeader` has an `ICAError` result and an
+  `unsigned long` value of the caller.
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
 the headers of HIToolbox can use them without a circular include.
@@ -1126,8 +1143,11 @@ has AltiVec (`-maltivec`) or SSE2. `vectorOps.h` does not declare
 interface.
 
 CLAPACK 3.2.1 does not have `dlasd9_` and `slasd9_` of LAPACK 3.0, but
-vecLib exports them. The table `EXTRA` of `tools/gen-clapack.py` gives
-their declarations.
+vecLib exports them. The vecLib of 10.6 also exports the routines of
+LAPACK 3.1.1 under a `_311_` name (for example `dlarrv_311_`) and the
+`xLAZQ3` and `xLAZQ4` routines of LAPACK 3.1. The table `EXTRA` of
+`tools/gen-clapack.py` gives their declarations. The 10.7 sysroot does
+not declare the routines of 10.6 that 10.7 does not export.
 
 vecLib also exports each BLAS, LAPACK and vForce function under the
 names that Fortran compilers use: without the underscore (`dgesv`), in
@@ -1418,9 +1438,9 @@ were written for this SDK from the published CoreMIDI documentation.
 
 Each name has the availability of the first release that exports it.
 `MIDIPacket` and `MIDIPacketList` have an alignment of 4. On Intel,
-`MIDIPacketNext` puts each packet on a 4-byte boundary. The SDK does not
-put `MIDIDriver.h` (the driver plug-in interface) in CoreMIDIServer
-(see [Other frameworks](#other-frameworks)). It does not declare
+`MIDIPacketNext` puts each packet on a 4-byte boundary. `MIDIDriver.h`
+(the driver plug-in interface) is in CoreMIDI, where Mac OS X 10.6 put
+it. `CoreMIDIServer/MIDIDriver.h` includes it. It does not declare
 the `MIDIConfig` and `MIDIDeviceDB` functions, which are not part of the
 published interface.
 
@@ -1593,10 +1613,13 @@ published QuickTime API reference.
   codec and effect parameter blocks are incomplete types.
 - `QuickTimeComponents.h` has graphics importers and exporters, data
   handlers, clocks, movie import and export, text export, the XML
-  parser, the timecode media handler, tween and video output
+  parser, the timecode media handler (with the 64-bit frame number
+  functions of 10.5), tween and video output
   components, and the additions to the sequence grabber, video
   digitizers (with the video bottleneck callbacks), the standard
-  compression component and the data codec components.
+  compression component (with the audio buffer functions of 10.5)
+  and the data codec components. `Movies.h` has the audio context
+  inserts of 10.5.
 - `QuickTimeVR.h` has all of the QuickTime VR Manager. It comes from
   `QuickTimeVR.own.yaml` only.
 - `MediaHandlers.h` adds the media handler calls of QuickTime 3 to 7
@@ -1625,7 +1648,7 @@ that exports it.
 | DVComponentGlue (10.0 and later) | `IsochronousDataHandler.h`, `DeviceControl.h` | The DV components of QuickTime: the Isochronous Data Handler (device lists, reads, writes and notifications) and the AV/C transactions of Device Control. |
 | AddressBook (10.2 and later) | `AddressBook.h`, `AddressBookUI.h` and the `AB*.h` headers | The C interface (`ABAddressBookC.h`) and the Objective-C classes: the address book, records, people, groups, multi-values, search elements, the people picker and the action plug-ins. The `kAB*` constants are `NSString *` in Objective-C and `CFStringRef` in C. |
 | DVDPlayback (10.3 and later) | `DVDPlayback.h` | DVD playback: the player, the media, navigation, audio, subpictures and events. |
-| CoreMIDIServer (10.0 and later) | `CoreMIDIServer.h`, `MIDIDriver.h` | The driver plug-in interface. The `kMIDIDriverTypeID` and `kMIDIDriverInterfaceID` UUIDs are not there yet. |
+| CoreMIDIServer (10.0 and later) | `CoreMIDIServer.h`, `MIDIDriver.h` | The driver plug-in interface. `MIDIDriver.h` includes `<CoreMIDI/MIDIDriver.h>`, which has the declarations (Mac OS X 10.6 moved the header to CoreMIDI). The `kMIDIDriverTypeID` and `kMIDIDriverInterfaceID` UUIDs are not there yet. |
 | DiscRecording, DiscRecordingUI (10.2 and later) | `DiscRecording.h`, `DiscRecordingEngine.h`, `DiscRecordingContent.h`, `DiscRecordingUI.h` and the `DR*.h` headers | The C and Objective-C interfaces: devices, burns, erases, tracks, the file system content objects, CD-Text, and the burn and erase panels. All headers are in `DiscRecording`, as in 10.5. |
 | IOBluetooth, IOBluetoothUI (10.2 and later) | `IOBluetooth.h`, `Bluetooth.h`, `OBEX.h`, the `objc/` headers and `IOBluetoothUI.h` | The Bluetooth types and assigned numbers, the C interface, the device, inquiry, L2CAP, RFCOMM, SDP and OBEX classes, and the device selector, pairing, service browser and object push panels. |
 | PreferencePanes (10.1 and later) | `PreferencePanes.h`, `NSPreferencePane.h` | The `NSPreferencePane` class. |
@@ -1647,7 +1670,7 @@ that exports it.
 | DrawSprocket (10.0 and later) | `DrawSprocket.h` | Display contexts, display modes, page flipping, gamma fades and color tables. |
 | ForceFeedback (10.3 and later) | `ForceFeedback.h`, `ForceFeedbackConstants.h` | Devices, effects, their parameters and the constants. The UUIDs of the effect types are not there yet. |
 | TWAIN (10.2 and later) | `TWAIN.h` | `DSM_Entry` and the basic TWAIN types only. |
-| FWAUserLib (10.2 and later) | `AppleFWAudioUserLib.h`, `AppleFWAudioUserClientCommon.h` | The FireWire audio user library: devices, register access and AV/C commands, MIDI and isochronous streams, and virtual devices with their engines, streams and MIDI plugs. In C the header includes `<stdbool.h>` for the `bool` parameters. |
+| FWAUserLib (10.2 and later) | `AppleFWAudioUserLib.h`, `AppleFWAudioUserClientCommon.h`, `FWAUserLib.h` | The FireWire audio user library: devices, register access and AV/C commands, MIDI and isochronous streams, and virtual devices with their engines, streams and MIDI plugs. In C the header includes `<stdbool.h>` for the `bool` parameters. `FWAUserLib.h` adds the functions of 10.5: audio plugs, MIDI device nubs, plug channels and properties, and the connections to a service or to a local interface. |
 | ICADevices (10.3 and later) | `ICD_CameraCalls.h`, `ICD_ScannerCalls.h` | The interface of Image Capture camera and scanner modules: the callback tables, `ICD_main`, `ICD_ScannerMain` and the connect, disconnect and notification functions. |
 | CoreAudioKit (10.4 and later) | `CoreAudioKit.h`, `AUGenericView.h`, `AUPannerView.h` | `AUGenericView`, and `AUPannerView` (10.5). |
 | Collaboration (10.5) | `Collaboration.h`, `CBIdentity.h`, `CBIdentityAuthority.h`, `CBIdentityPicker.h` | Identities, users, groups, the identity authorities and the identity picker. |
@@ -1849,9 +1872,12 @@ that the earlier releases do not declare them:
   mutable font collections of 10.7, `CTFontDrawGlyphs`, the run advances
   and the typesetter functions with an offset.
 - ImageIO: the PNG, IPTC and GIF property keys of 10.7.
-- ColorSync: the profile, transform, CMM and device interfaces of 10.7
+- ColorSync: the profile, transform, CMM and device interfaces
   (`ColorSyncProfile.h`, `ColorSyncTransform.h`, `ColorSyncCMM.h` and
-  `ColorSyncDevice.h`).
+  `ColorSyncDevice.h`). Mac OS X 10.6 adds them. The display transfer
+  functions of the vcgt tag and the display UUID functions are for 10.7
+  and later. `ColorSyncDeprecated.h` has the color world property
+  functions of 10.6. `CMSetPreferredCMM` is only for 32-bit code.
 - PrintCore and SpeechSynthesis: the functions and keys of 10.6 and
   10.7 (definition files in `headers/carbon`).
 
@@ -1871,7 +1897,10 @@ The CoreServices interfaces of 10.6 and 10.7 are in
 - Metadata: `MDItemCreateWithURL` and the attributes of 10.6,
   `MDItemsCreateWithURLs` and the attributes of 10.7, the indexed query
   scopes and the dispatch queue and block functions of `MDQuery`, and
-  the labels of 10.7 (`MDLabel.h`).
+  the labels of 10.7 (`MDLabel.h`). `MDLineage.h` has the file lineage
+  functions, which only 10.5 has.
+- CarbonCore: `PBFSCopyFileSync`, `PBFlushVolumeSync` (and their
+  asynchronous forms) and `GetFolderNameUnicode` of 10.5.
 - SearchKit: the type identifier functions that 10.6 exports.
 - CarbonCore: `FSEventStreamSetDispatchQueue` (10.6) and the disk space
   recovery (`DiskSpaceRecovery.h`, 10.7). `DiskSpaceRecovery.h` is

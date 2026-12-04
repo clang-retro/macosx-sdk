@@ -1295,6 +1295,30 @@ extern ComponentResult DataCodecDecompressPartial(DataCodecComponent dc, void **
 
 extern ComponentResult DataCodecCompressPartial(DataCodecComponent dc, void **next_in, unsigned long *avail_in, unsigned long *total_in, void **next_out, unsigned long *avail_out, unsigned long *total_out, Boolean tryToFinish, Boolean *didFinish) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+typedef SInt64 TimeCode64Counter;
+
+extern HandlerError TCGetCurrentFrameAndTimeCodeDef(MediaHandler mh, SInt64 *outFrameNum, TimeCodeDef *outTCDef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern HandlerError TCGetFrameAndTimeCodeDefAtTime(MediaHandler mh, const TimeValue64 *mediaTime, SInt64 *outFrameNum, TimeCodeDef *outTCDef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern HandlerError TCTimeCodeTimeToString(MediaHandler mh, const TimeCodeDef *tCDef, const SMPTETime *tCTime, CFStringRef *outTCStr) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern HandlerError TCTimeCodeCounterToString(MediaHandler mh, const TimeCodeDef *tCDef, const TimeCode64Counter *tCCounter, CFStringRef *outTCStr) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern HandlerError TCTimeCodeTimeToFrameNumber(MediaHandler mh, const TimeCodeDef *tCDef, const SMPTETime *tCTime, SInt64 *outFrameNum) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern HandlerError TCTimeCodeCounterToFrameNumber(MediaHandler mh, const TimeCodeDef *tCDef, const TimeCode64Counter *tCCounter, SInt64 *outFrameNum) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern HandlerError TCFrameNumberToTimeCodeTime(MediaHandler mh, const SInt64 *frameNumber, const TimeCodeDef *tCDef, SMPTETime *outTCTime) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern HandlerError TCFrameNumberToTimeCodeCounter(MediaHandler mh, const SInt64 *frameNumber, const TimeCodeDef *tCDef, TimeCode64Counter *outTCCounter) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+typedef ComponentResult (*SCAudioInputDataProc)(ComponentInstance ci, UInt32 *ioNumberDataPackets, AudioBufferList *ioData, AudioStreamPacketDescription **outDataPacketDescription, void *inRefCon);
+
+extern ComponentResult SCAudioFillBuffer(ComponentInstance ci, SCAudioInputDataProc inInputDataProc, void *inInputDataProcRefCon, UInt32 *ioOutputDataPacketSize, AudioBufferList *outOutputData, AudioStreamPacketDescription *outPacketDescription) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+extern ComponentResult SCAudioReset(ComponentInstance ci) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
 extern QTCallBack ClockNewCallBack(ComponentInstance aClock, TimeBase tb, SInt16 callBackType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern ComponentResult ClockDisposeCallBack(ComponentInstance aClock, QTCallBack cb) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
