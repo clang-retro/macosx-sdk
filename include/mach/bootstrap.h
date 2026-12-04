@@ -25,4 +25,26 @@
 #ifndef	_MACH_BOOTSTRAP_H_
 #define _MACH_BOOTSTRAP_H_
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
+ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
+ * releases.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+#include <sys/cdefs.h>
+#include <mach/std_types.h>
+#include <mach/mach_types.h>
+__BEGIN_DECLS
+extern kern_return_t bootstrap_ports(bootstrap_t bootstrap, mach_port_t *priv_host,
+	mach_port_t *device_master, mach_port_t *wired_ledger, mach_port_t *paged_ledger,
+	mach_port_t *host_security);
+extern kern_return_t bootstrap_arguments(bootstrap_t bootstrap, task_t task,
+	pointer_t *arguments, mach_msg_type_number_t *argumentsCnt);
+extern kern_return_t bootstrap_environment(bootstrap_t bootstrap, task_t task,
+	pointer_t *environment, mach_msg_type_number_t *environmentCnt);
+extern kern_return_t bootstrap_completed(bootstrap_t bootstrap, task_t task);
+__END_DECLS
+#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
+
 #endif /* _MACH_BOOTSTRAP_H_ */

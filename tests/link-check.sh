@@ -284,7 +284,10 @@ for release in "$@"; do
          -framework DrawSprocket -framework TWAIN -framework Carbon $hw ;;
     esac
     case $release in
-    10.0|10.1|10.2|10.3) build "$arch" "$release" early "$here/link/early.c" ;;
+    10.0|10.1|10.2|10.3) build "$arch" "$release" early "$here/link/early.c" -framework IOKit ;;
+    esac
+    case $release in
+    10.2) build "$arch" "$release" openssl096 "$here/link/openssl096.c" -lssl -lcrypto ;;
     esac
     case $release in
     10.1) build "$arch" "$release" early101 "$here/link/early101.c" -framework Kerberos -framework PCSC ;;

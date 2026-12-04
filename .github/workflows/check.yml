@@ -61,8 +61,8 @@ jobs:
           HOSTCC=clang-18 tools/build-migcom.sh "$RUNNER_TEMP/src/bootstrap_cmds-60" \
             "$RUNNER_TEMP/src/xnu-792.25.20" build/migcom
           CLANG=$RUNNER_TEMP/tc/bin/clang python3 tools/install-headers.py "$RUNNER_TEMP/src" include
-          git status --porcelain include include-10.6 include-10.7 frameworks
-          test -z "$(git status --porcelain include include-10.6 include-10.7 frameworks)"
+          git status --porcelain include include-10.1 include-10.2 include-10.6 include-10.7 frameworks
+          test -z "$(git status --porcelain include include-10.1 include-10.2 include-10.6 include-10.7 frameworks)"
       - name: Build the sysroots
         run: OUT=$PWD/sysroots ./build-sysroot.sh
       # The configure scripts of some libraries make some of their

@@ -171,3 +171,146 @@
  __END_DECLS
  
  
+--- a/mach/mach_types.h
++++ b/mach/mach_types.h
+@@ -135,6 +135,16 @@
+  */
+ typedef mach_port_t		clock_reply_t;
+ typedef mach_port_t		bootstrap_t;
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
++ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
++ * releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
++typedef mach_port_t		subsystem_t;
++#define SUBSYSTEM_NULL		((subsystem_t) 0)
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
+ typedef	mach_port_t		mem_entry_name_port_t;
+ typedef mach_port_t		exception_handler_t;
+ typedef exception_handler_t	*exception_handler_array_t;
+--- a/mach/mach_port.h
++++ b/mach/mach_port.h
+@@ -419,6 +419,17 @@
+ 	mach_port_name_t pset
+ );
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
++ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
++ * releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
++extern kern_return_t mach_port_allocate_subsystem(ipc_space_t task, subsystem_t subsys,
++	mach_port_name_t *name);
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
++
+ __END_DECLS
+ 
+ /********************** Caution **************************/
+--- a/mach/ppc/task.h
++++ b/mach/ppc/task.h
+@@ -495,6 +495,17 @@
+ 	vm_size_t map_size, task_t *child_task);
+ #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
++ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
++ * releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
++extern kern_return_t mach_subsystem_create(task_t task, user_subsystem_t user_subsys,
++	mach_msg_type_number_t user_subsysCnt, subsystem_t *subsys);
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
++
+ __END_DECLS
+ 
+ /********************** Caution **************************/
+--- a/mach/i386/task.h
++++ b/mach/i386/task.h
+@@ -495,6 +495,17 @@
+ 	vm_size_t map_size, task_t *child_task);
+ #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
++ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
++ * releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
++extern kern_return_t mach_subsystem_create(task_t task, user_subsystem_t user_subsys,
++	mach_msg_type_number_t user_subsysCnt, subsystem_t *subsys);
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
++
+ __END_DECLS
+ 
+ /********************** Caution **************************/
+--- a/mach/rpc.h
++++ b/mach/rpc.h
+@@ -126,4 +126,18 @@
+ 
+ #define RPC_SUBSYSTEM_NULL	((rpc_subsystem_t) 0)
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
++ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
++ * releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
++#include <sys/cdefs.h>
++__BEGIN_DECLS
++extern rpc_subsystem_t mach_subsystem_join(rpc_subsystem_t, rpc_subsystem_t,
++	unsigned int *, void *(*)(int));
++__END_DECLS
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
++
+ #endif	/* _MACH_RPC_H_ */
+--- a/mach/bootstrap.h
++++ b/mach/bootstrap.h
+@@ -25,4 +25,26 @@
+ #ifndef	_MACH_BOOTSTRAP_H_
+ #define _MACH_BOOTSTRAP_H_
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
++ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
++ * releases.
++ */
++#include <AvailabilityMacros.h>
++#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
++#include <sys/cdefs.h>
++#include <mach/std_types.h>
++#include <mach/mach_types.h>
++__BEGIN_DECLS
++extern kern_return_t bootstrap_ports(bootstrap_t bootstrap, mach_port_t *priv_host,
++	mach_port_t *device_master, mach_port_t *wired_ledger, mach_port_t *paged_ledger,
++	mach_port_t *host_security);
++extern kern_return_t bootstrap_arguments(bootstrap_t bootstrap, task_t task,
++	pointer_t *arguments, mach_msg_type_number_t *argumentsCnt);
++extern kern_return_t bootstrap_environment(bootstrap_t bootstrap, task_t task,
++	pointer_t *environment, mach_msg_type_number_t *environmentCnt);
++extern kern_return_t bootstrap_completed(bootstrap_t bootstrap, task_t task);
++__END_DECLS
++#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
++
+ #endif /* _MACH_BOOTSTRAP_H_ */
+--- a/mach/vm_map.h
++++ b/mach/vm_map.h
+@@ -472,6 +472,11 @@
+ 	mach_port_t *region_object);
+ extern kern_return_t vm_upl_map(vm_map_t target_task, upl_t upl, vm_address_t *address);
+ extern kern_return_t vm_upl_unmap(vm_map_t target_task, upl_t upl);
++typedef struct upl_page_info upl_page_info_t;
++typedef upl_page_info_t *upl_page_info_array_t;
++extern kern_return_t vm_map_get_upl(vm_map_t target_task, vm_address_t address,
++	vm_size_t *size, upl_t *upl, upl_page_info_array_t page_info,
++	mach_msg_type_number_t *page_infoCnt, integer_t *flags, integer_t force_data_sync);
+ #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
+ 
+ __END_DECLS

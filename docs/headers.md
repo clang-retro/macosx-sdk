@@ -143,6 +143,9 @@ interface only for the releases that have it:
   10.0 to 10.3 declare (`mach_traps.h`, `message.h`, `vm_map.h`,
   `host_priv.h`, `task.h`) and the port set functions of 10.3
   (`sys/event.h`), when `MAC_OS_X_VERSION_MAX_ALLOWED` is less than 1040.
+  It also adds the bootstrap routines (`mach/bootstrap.h`) and the RPC
+  subsystem calls (`mach_port.h`, `task.h`, `rpc.h`) of 10.0 and 10.1,
+  when `MAC_OS_X_VERSION_MAX_ALLOWED` is less than 1020.
 - `NSPropertyList.h` and `NSKeyedArchiver.h` declare the property list
   formats and the keyed archives only from 10.2.
 - `IOBluetoothUserLib.h` declares
@@ -168,8 +171,23 @@ The script thus counts the macro names of SystemConfiguration.
 
 Some headers of 10.0 to 10.3 are not in 10.4. They come from older
 Darwin projects: `netinfo/_lu_types.h` (Libinfo-129.4),
-`netiso/iso.h` and `netns/ns.h` (xnu-201.19) and `sys/ktrace.h`
-(xnu-517.12.7).
+`netiso/iso.h` and `netns/ns.h` (xnu-201.19), and `sys/ktrace.h` and
+`sys/disklabel.h` with its `machine/`, `ppc/` and `i386/` headers
+(xnu-517.12.7). `rpcsvc/yp.h` and `rpcsvc/yppasswd.h` are our own
+headers (`headers/own/rpcsvc`), written from the NIS protocol. IOKit
+gets `adb/IOADBLib.h` (xnu-201.19) and
+`graphics/IOAccelSurfaceControl.h` (IOKitUser-67.15).
+
+Mac OS X 10.0 and 10.1 have the BSD `curses.h` of Libcurses-24, not
+the `curses.h` of ncurses. `headers/darwin-10.1.manifest` and
+`headers/patches-10.1` make `include-10.1/`, and `build-sysroot.sh`
+copies it over `include/` for the sysroots of 10.0 and 10.1.
+
+Mac OS X 10.2 has OpenSSL 0.9.6e (OpenSSL-12), not OpenSSL 0.9.7.
+`headers/darwin-10.2.manifest` and `headers/patches-10.2` make
+`include-10.2/`, and `build-sysroot.sh` copies it over `include/` for
+the sysroot of 10.2. The patch declares the IDEA functions and
+`COMP_zlib`, which the libcrypto of 10.2 has.
 
 For the C99 functions that 10.0 to 10.2 do not have, use libc99 of
 clang-retro/dos-sdk (`scripts/build-c99-macosx.sh`).

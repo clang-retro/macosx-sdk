@@ -117,6 +117,7 @@ hfs/hfs_format.h	xnu-792.25.20/bsd/hfs/hfs_format.h	copy
 hfs/hfs_mount.h	xnu-792.25.20/bsd/hfs/hfs_mount.h	xnu
 i386/_limits.h	xnu-792.25.20/EXTERNAL_HEADERS/i386/_limits.h	copy
 i386/_types.h	xnu-792.25.20/bsd/i386/_types.h	xnu
+i386/disklabel.h	xnu-517.12.7/bsd/i386/disklabel.h	xnu
 i386/eflags.h	xnu-792.25.20/osfmk/i386/eflags.h	copy
 i386/endian.h	xnu-792.25.20/bsd/i386/endian.h	copy
 i386/limits.h	architecture-237/ppc/limits.h	copy
@@ -299,6 +300,7 @@ mach_debug/zone_info.h	xnu-792.25.20/osfmk/mach_debug/zone_info.h	copy
 machine/_limits.h	xnu-792.25.20/bsd/machine/_limits.h	copy
 machine/_types.h	xnu-792.25.20/bsd/machine/_types.h	copy
 machine/byte_order.h	xnu-792.25.20/bsd/machine/byte_order.h	copy
+machine/disklabel.h	xnu-517.12.7/bsd/machine/disklabel.h	copy
 machine/endian.h	xnu-792.25.20/bsd/machine/endian.h	copy
 machine/limits.h	Libc-391.5.22/include/machine/limits.h	copy
 machine/param.h	xnu-792.25.20/bsd/machine/param.h	copy
@@ -445,6 +447,7 @@ pexpert/protos.h	xnu-792.25.20/pexpert/pexpert/protos.h	xnu
 poll.h	Libc-391.5.22/include/poll.h	copy
 ppc/_limits.h	xnu-792.25.20/EXTERNAL_HEADERS/ppc/_limits.h	copy
 ppc/_types.h	xnu-792.25.20/bsd/ppc/_types.h	xnu
+ppc/disklabel.h	xnu-517.12.7/bsd/ppc/disklabel.h	xnu
 ppc/endian.h	xnu-792.25.20/bsd/ppc/endian.h	copy
 ppc/limits.h	architecture-237/ppc/limits.h	copy
 ppc/param.h	xnu-792.25.20/bsd/ppc/param.h	copy
@@ -527,6 +530,7 @@ sys/conf.h	xnu-792.25.20/bsd/sys/conf.h	xnu
 sys/dir.h	xnu-792.25.20/bsd/sys/dir.h	xnu
 sys/dirent.h	xnu-792.25.20/bsd/sys/dirent.h	xnu
 sys/disk.h	xnu-792.25.20/bsd/sys/disk.h	xnu
+sys/disklabel.h	xnu-517.12.7/bsd/sys/disklabel.h	xnu
 sys/dkstat.h	xnu-792.25.20/bsd/sys/dkstat.h	xnu
 sys/domain.h	xnu-792.25.20/bsd/sys/domain.h	xnu
 sys/errno.h	xnu-792.25.20/bsd/sys/errno.h	xnu

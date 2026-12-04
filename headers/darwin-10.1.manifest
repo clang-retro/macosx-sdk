@@ -1,0 +1,7 @@
+# Headers that only Mac OS X 10.0 and 10.1 have in place of a header of
+# include/. tools/install-headers.py installs them into include-10.1/
+# in the same way as headers/darwin.manifest. build-sysroot.sh copies
+# include-10.1/ over include/ for the sysroots of 10.0 and 10.1.
+# Columns: installed path (under usr/include), source (project-tag/path),
+# transform.
+curses.h	Libcurses-24/curses.h	copy

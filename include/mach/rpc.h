@@ -126,4 +126,18 @@ typedef struct rpc_subsystem  *rpc_subsystem_t;
 
 #define RPC_SUBSYSTEM_NULL	((rpc_subsystem_t) 0)
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
+ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
+ * releases.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+#include <sys/cdefs.h>
+__BEGIN_DECLS
+extern rpc_subsystem_t mach_subsystem_join(rpc_subsystem_t, rpc_subsystem_t,
+	unsigned int *, void *(*)(int));
+__END_DECLS
+#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
+
 #endif	/* _MACH_RPC_H_ */

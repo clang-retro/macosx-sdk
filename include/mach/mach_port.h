@@ -419,6 +419,17 @@ kern_return_t mach_port_extract_member
 	mach_port_name_t pset
 );
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
+ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
+ * releases.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+extern kern_return_t mach_port_allocate_subsystem(ipc_space_t task, subsystem_t subsys,
+	mach_port_name_t *name);
+#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
+
 __END_DECLS
 
 /********************** Caution **************************/

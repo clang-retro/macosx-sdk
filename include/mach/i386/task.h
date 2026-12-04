@@ -495,6 +495,17 @@ extern kern_return_t kernel_task_create(task_t target_task, vm_offset_t map_base
 	vm_size_t map_size, task_t *child_task);
 #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
+ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
+ * releases.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+extern kern_return_t mach_subsystem_create(task_t task, user_subsystem_t user_subsys,
+	mach_msg_type_number_t user_subsysCnt, subsystem_t *subsys);
+#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
+
 __END_DECLS
 
 /********************** Caution **************************/
