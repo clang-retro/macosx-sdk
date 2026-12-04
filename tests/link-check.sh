@@ -309,6 +309,10 @@ for release in "$@"; do
         -framework DVDPlayback -framework Carbon -framework vecLib ;;
     esac
     case $release in
+    10.[5-7]) build "$arch" "$release" gaps105 "$here/link/gaps105.c" -framework FWAUserLib \
+        -framework IOKit -framework CoreFoundation ;;
+    esac
+    case $release in
     10.4|10.5)
       build "$arch" "$release" devicemodules "$here/link/devicemodules.c" -framework FWAUserLib \
         -framework ICADevices -framework DVComponentGlue -framework AGL -framework OpenGL \
