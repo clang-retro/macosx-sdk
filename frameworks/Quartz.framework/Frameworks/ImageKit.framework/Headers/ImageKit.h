@@ -17,4 +17,11 @@
 #import <ImageKit/IKFilterUIView.h>
 #import <ImageKit/IKFilterBrowserPanel.h>
 #import <ImageKit/IKFilterBrowserView.h>
+#import <ImageKit/ImageKitDeprecated.h>
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#import <ImageKit/IKImageBrowserCell.h>
+#import <ImageKit/IKCameraDeviceView.h>
+#import <ImageKit/IKDeviceBrowserView.h>
+#import <ImageKit/IKScannerDeviceView.h>
 #endif

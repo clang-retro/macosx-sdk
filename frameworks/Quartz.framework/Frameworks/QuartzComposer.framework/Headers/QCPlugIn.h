@@ -15,6 +15,10 @@
 extern NSString * const QCPlugInAttributeNameKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern NSString * const QCPlugInAttributeDescriptionKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern NSString * const QCPlugInAttributeCopyrightKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern NSString * const QCPlugInAttributeCategoriesKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+extern NSString * const QCPlugInAttributeExamplesKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
 
 /* The keys of the arguments of execute:atTime:withArguments:. */
 extern NSString * const QCPlugInExecutionArgumentEventKey AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;

@@ -179,10 +179,13 @@ for release in "$@"; do
          -framework CoreServices -framework QuickLook -framework Security ;;
     esac
     case $release in
-    10.4|10.5)
-      build "$arch" "$release" coredata "$here/link/coredata.m" -framework CoreData -framework Foundation -lobjc
+    10.[4-7])
       build "$arch" "$release" quartz "$here/link/quartz.m" -framework Quartz -framework AppKit \
         -framework Foundation -lobjc
+    esac
+    case $release in
+    10.4|10.5)
+      build "$arch" "$release" coredata "$here/link/coredata.m" -framework CoreData -framework Foundation -lobjc
       build "$arch" "$release" installer "$here/link/installer.m" -framework InstallerPlugins \
         -framework AppKit -framework Foundation -lobjc
       ;;
