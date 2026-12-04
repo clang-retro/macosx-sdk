@@ -942,8 +942,12 @@ Services and ApplicationServices first, as Apple's header does.
 - ImageCapture: the classic Image Capture API (`ICAApplication.h`):
   the parameter blocks, objects, properties and the download
   functions, the session and upload functions of 10.4 and the `kICA*`
-  string keys of 10.4 and 10.5. The device dictionary functions are
-  not there yet.
+  string keys of 10.4 and 10.5. `ICADevice.h` has the object and
+  property calls of device modules. `ICACamera.h` has the camera
+  property types and messages. Up to 10.4, `ICAObject`,
+  `ICAProperty`, `ICAConnectionID`, `ICAEventDataCookie` and
+  `ICAScannerSessionID` are opaque pointers. From 10.5 they are
+  `UInt32`. The device dictionary functions are not there yet.
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
 the headers of HIToolbox can use them without a circular include.
@@ -1551,6 +1555,8 @@ that exports it.
 | DrawSprocket (10.0 and later) | `DrawSprocket.h` | Display contexts, display modes, page flipping, gamma fades and color tables. |
 | ForceFeedback (10.3 and later) | `ForceFeedback.h`, `ForceFeedbackConstants.h` | Devices, effects, their parameters and the constants. The UUIDs of the effect types are not there yet. |
 | TWAIN (10.2 and later) | `TWAIN.h` | `DSM_Entry` and the basic TWAIN types only. |
+| FWAUserLib (10.2 and later) | `AppleFWAudioUserLib.h`, `AppleFWAudioUserClientCommon.h` | The FireWire audio user library: devices, register access and AV/C commands, MIDI and isochronous streams, and virtual devices with their engines, streams and MIDI plugs. In C the header includes `<stdbool.h>` for the `bool` parameters. |
+| ICADevices (10.3 and later) | `ICD_CameraCalls.h`, `ICD_ScannerCalls.h` | The interface of Image Capture camera and scanner modules: the callback tables, `ICD_main`, `ICD_ScannerMain` and the connect, disconnect and notification functions. |
 | CoreAudioKit (10.4 and later) | `CoreAudioKit.h`, `AUGenericView.h`, `AUPannerView.h` | `AUGenericView`, and `AUPannerView` (10.5). |
 | Collaboration (10.5) | `Collaboration.h`, `CBIdentity.h`, `CBIdentityAuthority.h`, `CBIdentityPicker.h` | Identities, users, groups, the identity authorities and the identity picker. |
 | InputMethodKit (10.5) | `InputMethodKit.h`, `IMKServer.h`, `IMKInputController.h`, `IMKCandidates.h` | The input method server, the input controller and its protocols, and the candidate window. |

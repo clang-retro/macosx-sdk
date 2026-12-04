@@ -30,14 +30,37 @@ enum {
 	kICAInvalidObjectErr = -9905,
 	kICAInvalidPropertyErr = -9906,
 	kICAIndexOutOfRangeErr = -9907,
-	kICAPropertyTypeNotFoundErr = -9908
+	kICAPropertyTypeNotFoundErr = -9908,
+	kICACannotYieldDevice = -9909,
+	kICADataTypeNotFoundErr = -9910,
+	kICADeviceMemoryAllocationErr = -9911,
+	kICADeviceInternalErr = -9912,
+	kICADeviceInvalidParamErr = -9913,
+	kICADeviceAlreadyOpenErr = -9914,
+	kICADeviceLocationIDNotFoundErr = -9915,
+	kICADeviceGUIDNotFoundErr = -9916,
+	kICADeviceIOServicePathNotFoundErr = -9917
 };
 
-/* The objects, properties and connections of Image Capture. */
+/*
+ * The objects, properties, connections, event data and scanner sessions
+ * of Image Capture. Up to Mac OS X 10.4 they are opaque pointers. From
+ * Mac OS X 10.5 they are 32-bit numbers. Both have the same size on
+ * PowerPC and i386.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED < MAC_OS_X_VERSION_10_5
+typedef struct OpaqueICAObject *ICAObject;
+typedef struct OpaqueICAProperty *ICAProperty;
+typedef struct OpaqueICAConnectionID *ICAConnectionID;
+typedef struct OpaqueICAEventDataCookie *ICAEventDataCookie;
+typedef struct OpaqueICAScannerSessionID *ICAScannerSessionID;
+#else
 typedef UInt32 ICAObject;
 typedef UInt32 ICAProperty;
 typedef UInt32 ICAConnectionID;
+typedef UInt32 ICAEventDataCookie;
 typedef UInt32 ICAScannerSessionID;
+#endif
 
 /* The types and subtypes of objects. */
 enum {
@@ -45,6 +68,9 @@ enum {
 	kICADeviceCamera = 'cmra',
 	kICADeviceScanner = 'scan',
 	kICADeviceMFP = 'mfp ',
+	kICADevicePhone = 'phon',
+	kICADevicePDA = 'pda ',
+	kICADeviceOther = 'doth',
 	kICAList = 'objl',
 	kICADirectory = 'dire',
 	kICAFile = 'file',
@@ -53,6 +79,113 @@ enum {
 	kICAFileAudio = 'audo',
 	kICAFileFirmware = 'firm',
 	kICAFileOther = 'othe'
+};
+
+/* The property types of objects. The image property types are the TIFF
+   and EXIF tag numbers in hexadecimal. */
+enum {
+	kICAProperty = 'prop',
+	kICAPropertyImageWidth = '0100',
+	kICAPropertyImageHeight = '0101',
+	kICAPropertyImageBitDepth = '0102',
+	kICAPropertyImageDPI = '011A',
+	kICAPropertyImageExposureTime = '829A',
+	kICAPropertyImageFNumber = '829D',
+	kICAPropertyImageDateOriginal = '9003',
+	kICAPropertyImageDateDigitized = '9004',
+	kICAPropertyImageShutterSpeed = '9201',
+	kICAPropertyImageAperture = '9202',
+	kICAPropertyImageFlash = '9209',
+	kICAPropertyColorSpace = 'A001',
+	kICAPropertyImageFilename = 'ifil',
+	kICAPropertyImageSize = 'isiz',
+	kICAPropertyImageData = 'idat',
+	kICAPropertyImageThumbnail = 'thum',
+	kICAPropertyColorSyncProfile = 'prof'
+};
+
+/* The messages that all devices accept. */
+enum {
+	kICAMessageConnect = 'open',
+	kICAMessageDisconnect = 'clos',
+	kICAMessageReset = 'rese',
+	kICAMessageCheckDevice = 'chkd',
+	kICAMessageCameraReadClock = 'rclk',
+	kICAMessageGetLastButtonPressed = 'btn?'
+};
+
+/* The data types of properties. */
+enum {
+	kICATypeUInt16 = 'ui16',
+	kICATypeUInt32 = 'ui32',
+	kICATypeUInt64 = 'ui64',
+	kICATypeSInt16 = 'si16',
+	kICATypeSInt32 = 'si32',
+	kICATypeSInt64 = 'si64',
+	kICATypeFixed = 'sing',
+	kICATypeBoolean = 'bool',
+	kICATypeString = 'TEXT',
+	kICATypeData = 'data',
+	kICATypeThumbnail = 'thum'
+};
+
+/* The access flags of a property (dataFlags). */
+enum {
+	kICAFlagReadWriteAccess = 1,
+	kICAFlagReadAccess = 2
+};
+
+/* The event types of event notifications. */
+enum {
+	kICAEventCancelTransaction = 'ecnt',
+	kICAEventObjectAdded = 'eoba',
+	kICAEventObjectRemoved = 'eobr',
+	kICAEventStoreAdded = 'esta',
+	kICAEventStoreRemoved = 'estr',
+	kICAEventDeviceAdded = 'edea',
+	kICAEventDeviceRemoved = 'eder',
+	kICAEventDevicePropChanged = 'edpc',
+	kICAEventObjectInfoChanged = 'eoic',
+	kICAEventDeviceInfoChanged = 'edic',
+	kICAEventRequestObjectTransfer = 'erot',
+	kICAEventStoreFull = 'estf',
+	kICAEventDeviceReset = 'edvr',
+	kICAEventStorageInfoChanged = 'esic',
+	kICAEventCaptureComplete = 'ecpc',
+	kICAEventUnreportedStatus = 'eurs'
+};
+
+/* The start byte and the size that read all the data of a property. */
+enum {
+	kICAStartAtBeginning = 0,
+	kICAEntireLength = -1
+};
+
+/* The flags of ICADownloadFile. */
+enum {
+	kDeleteAfterDownload = 1,
+	kCreateCustomIcon = 2,
+	kAddMetaDataToFinderComment = 4,
+	kAdjustCreationDate = 8,
+	kSetFileTypeAndCreator = 16,
+	kRotateImage = 64,
+	kDontEmbedColorSyncProfile = 128
+};
+
+/* The extended event notification and its event data. */
+enum {
+	kExtendedNotificationPB = 'extd',
+	kMessageGetEventData = 'mged',
+	kEventClassPTPStandard = 'PTPs',
+	kEventClassPTPVendor = 'PTPv'
+};
+
+/* The buttons of a scanner or a multifunction device. */
+enum {
+	kICAButtonScan = 'scan',
+	kICAButtonCopy = 'copy',
+	kICAButtonEMail = 'mail',
+	kICAButtonWeb = 'web '
 };
 
 /* The type and the subtype of an object. */
@@ -90,6 +223,20 @@ struct ICAMessage {
 	OSType dataType;
 };
 typedef struct ICAMessage ICAMessage;
+
+/* A thumbnail: the size in pixels and the RGB data (3 bytes for each pixel). */
+struct ICAThumbnail {
+	UInt32 width;
+	UInt32 height;
+	UInt32 dataSize;
+	UInt8 data[1];
+};
+typedef struct ICAThumbnail ICAThumbnail;
+
+/* The version of the parameter blocks. */
+enum {
+	kICAPBVersion = 0x00010000
+};
 
 /* The parameter blocks of objects. */
 struct ICAGetDeviceListPB {
@@ -247,10 +394,33 @@ typedef struct ICAObjectSendMessagePB ICAObjectSendMessagePB;
 struct ICARegisterEventNotificationPB {
 	ICAHeader header;
 	ICAObject object;
+#if MAC_OS_X_VERSION_MAX_ALLOWED < MAC_OS_X_VERSION_10_5
+	OSType notifyType;
+#else
 	OSType eventType;
+#endif
 	ICACompletion notifyProc;
 };
 typedef struct ICARegisterEventNotificationPB ICARegisterEventNotificationPB;
+
+/*
+ * The extended form of ICARegisterEventNotificationPB. Set extd to
+ * kExtendedNotificationPB. Image Capture fills in the event fields when
+ * it calls notifyProc.
+ */
+struct ICAExtendedRegisterEventNotificationPB {
+	ICAHeader header;
+	ICAObject object;
+	OSType extd;
+	ICACompletion notifyProc;
+	UInt32 rawEventType;
+	OSType eventType;
+	OSType eventClass;
+	UInt32 eventDataSize;
+	ICAEventDataCookie eventDataCookie;
+	ICAObject deviceObject;
+};
+typedef struct ICAExtendedRegisterEventNotificationPB ICAExtendedRegisterEventNotificationPB;
 
 /* Download a file to a folder (Mac OS X 10.1 and later). */
 struct ICADownloadFilePB {
@@ -323,6 +493,7 @@ typedef struct ICAScannerStartPB ICAScannerStartPB;
 
 /* Thumbnails and imports (Mac OS X 10.3 and later). */
 enum {
+	kICAThumbnailFormatICA = 'ica ',
 	kICAThumbnailFormatJPEG = 'jpeg',
 	kICAThumbnailFormatTIFF = 'tiff',
 	kICAThumbnailFormatPNG = 'png '
@@ -346,7 +517,11 @@ enum {
 
 struct ICAImportImagePB {
 	ICAHeader header;
+#if MAC_OS_X_VERSION_MAX_ALLOWED < MAC_OS_X_VERSION_10_5
+	ICAObject deviceObject;
+#else
 	OSType deviceType;
+#endif
 	UInt32 flags;
 	CFArrayRef supportedFileTypes;
 	ICAImportFilterProc filterProc;
@@ -355,18 +530,46 @@ struct ICAImportImagePB {
 typedef struct ICAImportImagePB ICAImportImagePB;
 
 /* Device sessions, uploads and device modules (Mac OS X 10.4 and later). */
+/* The session of ICAOpenSession (Mac OS X 10.5 and later; UInt32 before). */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_5
 typedef UInt32 ICASessionID;
+#endif
+
+/* The message that asks a device to let another program use it. */
+enum {
+	kICAMessageDeviceYield = 'yiel'
+};
+
+/* The device lists of ICAGetDeviceList (object field). */
+enum {
+	kICANetworkDeviceList = 'netw',
+	kICAManualConnectDeviceList = 'manc'
+};
+
+/* The flags of ICAUploadFile. */
+enum {
+	kICAUploadFileAsIs = 0x00000000,
+	kICAUploadFileScaleToFit = 0x00000001
+};
 
 struct ICAOpenSessionPB {
 	ICAHeader header;
 	ICAObject deviceObject;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_5
 	ICASessionID sessionID;
+#else
+	UInt32 sessionID;
+#endif
 };
 typedef struct ICAOpenSessionPB ICAOpenSessionPB;
 
 struct ICACloseSessionPB {
 	ICAHeader header;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_5
 	ICASessionID sessionID;
+#else
+	UInt32 sessionID;
+#endif
 };
 typedef struct ICACloseSessionPB ICACloseSessionPB;
 

@@ -459,7 +459,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AudioToolbox.framework | yes | 259 | 218 | 84% | 38 | 98% |
 | AudioUnit.framework | yes | 35 | 32 | 91% | 0 | 91% |
 | Automator.framework | yes | 83 | 3 | 3% | 80 | 100% |
-| Carbon.framework | yes | 3516 | 2668 | 75% | 840 | 99% |
+| Carbon.framework | yes | 3516 | 2672 | 75% | 840 | 99% |
 | Cocoa.framework | yes | 2 | 0 | 0% | 2 | - |
 | CoreAudio.framework | yes | 54 | 40 | 74% | 3 | 78% |
 | CoreAudioKit.framework | yes | 1 | 1 | 100% | 0 | 100% |
@@ -478,9 +478,9 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | ExceptionHandling.framework | yes | 5 | 5 | 100% | 0 | 100% |
 | ForceFeedback.framework | yes | 20 | 20 | 100% | 0 | 100% |
 | Foundation.framework | yes | 984 | 583 | 59% | 383 | 97% |
-| FWAUserLib.framework | no | 83 | 0 | 0% | 0 | 0% |
+| FWAUserLib.framework | yes | 83 | 82 | 98% | 0 | 98% |
 | GLUT.framework | yes | 189 | 188 | 99% | 0 | 99% |
-| ICADevices.framework | no | 176 | 0 | 0% | 134 | 0% |
+| ICADevices.framework | yes | 176 | 42 | 23% | 134 | 100% |
 | InstallerPlugins.framework | yes | 9 | 6 | 66% | 3 | 100% |
 | InstantMessage.framework | yes | 150 | 23 | 15% | 127 | 100% |
 | IOBluetooth.framework | yes | 1056 | 297 | 28% | 751 | 97% |
@@ -543,5 +543,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 23 | 100% |
 | libxslt | yes | 228 | 225 | 98% | 3 | 100% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 34101 | 60% | 21366 | 98% |
+| **All** | | 55919 | 34229 | 61% | 21366 | 99% |
 <!-- parity table end -->
