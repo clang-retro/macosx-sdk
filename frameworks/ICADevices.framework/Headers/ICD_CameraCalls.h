@@ -181,6 +181,14 @@ extern OSErr ICDCopyDeviceInfoDictionary(const char *deviceName, CFDictionaryRef
 /* Makes a thumbnail from the icon file (.icns) fileName. */
 extern OSErr ICDCreateICAThumbnailFromICNS(const char *fileName, ICAThumbnail *thumbnail);
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Makes a thumbnail from the icon iconRef. THUMBNAIL gets a pointer to an ICAThumbnail. */
+extern ICAError ICDCreateICAThumbnailFromIconRef(const IconRef iconRef, void *thumbnail);
+#elif MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+/* Makes a thumbnail from the icon iconRef. */
+extern ICAError ICDCreateICAThumbnailFromIconRef(const IconRef iconRef, ICAThumbnail *thumbnail);
+#endif
+
 /* Sends an event notification to the programs that registered for it. */
 extern OSErr ICDInitiateNotificationCallback(const ICAExtendedRegisterEventNotificationPB *pb);
 

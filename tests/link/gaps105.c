@@ -3,14 +3,16 @@
  * 10.7 declare to close the gaps of the parity measurement (the FireWire
  * audio functions of 10.5, the Kerberos functions of 10.5 and 10.6, the
  * MIDI driver functions of CoreMIDI, the LAPACK 3.1.1 routines and the
- * IOSurface pixel buffers of 10.6, and others), so that the program links against the stubs of these
- * frameworks.
+ * IOSurface pixel buffers of 10.6, the Image Capture device module
+ * functions, and others), so that the program links against the stubs of
+ * these frameworks.
  */
 #include <FWAUserLib/FWAUserLib.h>
 #include <Kerberos/Kerberos.h>
 #include <CoreMIDI/MIDIDriver.h>
 #include <Accelerate/Accelerate.h>
 #include <CoreVideo/CoreVideo.h>
+#include <ICADevices/ICADevices.h>
 
 /* Return 0 when the calls succeed or fail cleanly. */
 int main(void)
@@ -92,5 +94,25 @@ int main(void)
 			return 1;
 	}
 #endif
+	{
+		/* The functions that camera and scanner modules share. */
+		void *ica[] = {
+			(void *)ICDSendNotification,
+			(void *)ICDSendNotificationAndWaitForReply,
+			(void *)ICDAddImageInfoToNotificationDictionary,
+			(void *)ICDCreateICAThumbnailFromIconRef,
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
+			(void *)ICDAddBandInfoToNotificationDictionary,
+			(void *)ICDCreateColorSpace,
+			(void *)&ICLoggingLevelMask,
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
+			(void *)&kICUTTypeRaw,
+#endif
+		};
+
+		if (ica[0] == NULL)
+			return 1;
+	}
 	return 0;
 }
