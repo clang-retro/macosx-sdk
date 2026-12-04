@@ -264,6 +264,9 @@ int claqsb_(char *uplo, __CLPK_integer *n, __CLPK_integer *kd, __CLPK_complex *a
 int claqsp_(char *uplo, __CLPK_integer *n, __CLPK_complex *ap, __CLPK_real *s, __CLPK_real *scond, __CLPK_real *amax, char *equed) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int claqsy_(char *uplo, __CLPK_integer *n, __CLPK_complex *a, __CLPK_integer *lda, __CLPK_real *s, __CLPK_real *scond, __CLPK_real *amax, char *equed) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int clar1v_(__CLPK_integer *n, __CLPK_integer *b1, __CLPK_integer *bn, __CLPK_real * lambda, __CLPK_real *d__, __CLPK_real *l, __CLPK_real *ld, __CLPK_real *lld, __CLPK_real *pivmin, __CLPK_real * gaptol, __CLPK_complex *z__, __CLPK_logical *wantnc, __CLPK_integer *negcnt, __CLPK_real *ztz, __CLPK_real *mingma, __CLPK_integer *r__, __CLPK_integer *isuppz, __CLPK_real *nrminv, __CLPK_real * resid, __CLPK_real *rqcorr, __CLPK_real *work) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int clar1v_311_(__CLPK_integer *n, __CLPK_integer *b1, __CLPK_integer *bn, __CLPK_real *lambda, __CLPK_real *d__, __CLPK_real *l, __CLPK_real *ld, __CLPK_real *lld, __CLPK_real *pivmin, __CLPK_real *gaptol, __CLPK_complex *z__, __CLPK_logical *wantnc, __CLPK_integer *negcnt, __CLPK_real *ztz, __CLPK_real *mingma, __CLPK_integer *r__, __CLPK_integer *isuppz, __CLPK_real *nrminv, __CLPK_real *resid, __CLPK_real *rqcorr, __CLPK_real *work) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 int clar2v_(__CLPK_integer *n, __CLPK_complex *x, __CLPK_complex *y, __CLPK_complex *z__, __CLPK_integer *incx, __CLPK_real *c__, __CLPK_complex *s, __CLPK_integer *incc) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int clarcm_(__CLPK_integer *m, __CLPK_integer *n, __CLPK_real *a, __CLPK_integer *lda, __CLPK_complex *b, __CLPK_integer *ldb, __CLPK_complex *c__, __CLPK_integer *ldc, __CLPK_real *rwork) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int clarf_(char *side, __CLPK_integer *m, __CLPK_integer *n, __CLPK_complex *v, __CLPK_integer *incv, __CLPK_complex *tau, __CLPK_complex *c__, __CLPK_integer *ldc, __CLPK_complex * work) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
@@ -277,6 +280,9 @@ int clarfx_(char *side, __CLPK_integer *m, __CLPK_integer *n, __CLPK_complex *v,
 int clargv_(__CLPK_integer *n, __CLPK_complex *x, __CLPK_integer *incx, __CLPK_complex * y, __CLPK_integer *incy, __CLPK_real *c__, __CLPK_integer *incc) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int clarnv_(__CLPK_integer *idist, __CLPK_integer *iseed, __CLPK_integer *n, __CLPK_complex *x) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int clarrv_(__CLPK_integer *n, __CLPK_real *vl, __CLPK_real *vu, __CLPK_real *d__, __CLPK_real * l, __CLPK_real *pivmin, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_integer *dol, __CLPK_integer * dou, __CLPK_real *minrgp, __CLPK_real *rtol1, __CLPK_real *rtol2, __CLPK_real *w, __CLPK_real *werr, __CLPK_real *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_real *gers, __CLPK_complex * z__, __CLPK_integer *ldz, __CLPK_integer *isuppz, __CLPK_real *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int clarrv_311_(__CLPK_integer *n, __CLPK_real *vl, __CLPK_real *vu, __CLPK_real *d__, __CLPK_real *l, __CLPK_real *pivmin, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_integer *dol, __CLPK_integer *dou, __CLPK_real *minrgp, __CLPK_real *rtol1, __CLPK_real *rtol2, __CLPK_real *w, __CLPK_real *werr, __CLPK_real *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_real *gers, __CLPK_complex *z__, __CLPK_integer *ldz, __CLPK_integer *isuppz, __CLPK_real *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 int clarscl2_(__CLPK_integer *m, __CLPK_integer *n, __CLPK_real *d__, __CLPK_complex *x, __CLPK_integer *ldx) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 #endif
@@ -687,6 +693,9 @@ int dlaqsp_(char *uplo, __CLPK_integer *n, __CLPK_doublereal *ap, __CLPK_doubler
 int dlaqsy_(char *uplo, __CLPK_integer *n, __CLPK_doublereal *a, __CLPK_integer * lda, __CLPK_doublereal *s, __CLPK_doublereal *scond, __CLPK_doublereal *amax, char *equed) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int dlaqtr_(__CLPK_logical *ltran, __CLPK_logical *lreal, __CLPK_integer *n, __CLPK_doublereal *t, __CLPK_integer *ldt, __CLPK_doublereal *b, __CLPK_doublereal *w, __CLPK_doublereal *scale, __CLPK_doublereal *x, __CLPK_doublereal *work, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int dlar1v_(__CLPK_integer *n, __CLPK_integer *b1, __CLPK_integer *bn, __CLPK_doublereal *lambda, __CLPK_doublereal *d__, __CLPK_doublereal *l, __CLPK_doublereal *ld, __CLPK_doublereal * lld, __CLPK_doublereal *pivmin, __CLPK_doublereal *gaptol, __CLPK_doublereal *z__, __CLPK_logical *wantnc, __CLPK_integer *negcnt, __CLPK_doublereal *ztz, __CLPK_doublereal *mingma, __CLPK_integer *r__, __CLPK_integer *isuppz, __CLPK_doublereal *nrminv, __CLPK_doublereal *resid, __CLPK_doublereal *rqcorr, __CLPK_doublereal *work) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int dlar1v_311_(__CLPK_integer *n, __CLPK_integer *b1, __CLPK_integer *bn, __CLPK_doublereal *lambda, __CLPK_doublereal *d__, __CLPK_doublereal *l, __CLPK_doublereal *ld, __CLPK_doublereal *lld, __CLPK_doublereal *pivmin, __CLPK_doublereal *gaptol, __CLPK_doublereal *z__, __CLPK_logical *wantnc, __CLPK_integer *negcnt, __CLPK_doublereal *ztz, __CLPK_doublereal *mingma, __CLPK_integer *r__, __CLPK_integer *isuppz, __CLPK_doublereal *nrminv, __CLPK_doublereal *resid, __CLPK_doublereal *rqcorr, __CLPK_doublereal *work) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 int dlar2v_(__CLPK_integer *n, __CLPK_doublereal *x, __CLPK_doublereal *y, __CLPK_doublereal *z__, __CLPK_integer *incx, __CLPK_doublereal *c__, __CLPK_doublereal *s, __CLPK_integer *incc) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int dlarf_(char *side, __CLPK_integer *m, __CLPK_integer *n, __CLPK_doublereal *v, __CLPK_integer *incv, __CLPK_doublereal *tau, __CLPK_doublereal *c__, __CLPK_integer *ldc, __CLPK_doublereal *work) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int dlarfb_(char *side, char *trans, char *direct, char * storev, __CLPK_integer *m, __CLPK_integer *n, __CLPK_integer *k, __CLPK_doublereal *v, __CLPK_integer * ldv, __CLPK_doublereal *t, __CLPK_integer *ldt, __CLPK_doublereal *c__, __CLPK_integer *ldc, __CLPK_doublereal *work, __CLPK_integer *ldwork) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
@@ -703,13 +712,22 @@ int dlarra_(__CLPK_integer *n, __CLPK_doublereal *d__, __CLPK_doublereal *e, __C
 #endif
 int dlarrb_(__CLPK_integer *n, __CLPK_doublereal *d__, __CLPK_doublereal *lld, __CLPK_integer *ifirst, __CLPK_integer *ilast, __CLPK_doublereal *rtol1, __CLPK_doublereal *rtol2, __CLPK_integer *offset, __CLPK_doublereal *w, __CLPK_doublereal *wgap, __CLPK_doublereal *werr, __CLPK_doublereal *work, __CLPK_integer *iwork, __CLPK_doublereal *pivmin, __CLPK_doublereal * spdiam, __CLPK_integer *twist, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int dlarrb_311_(__CLPK_integer *n, __CLPK_doublereal *d__, __CLPK_doublereal *lld, __CLPK_integer *ifirst, __CLPK_integer *ilast, __CLPK_doublereal *rtol1, __CLPK_doublereal *rtol2, __CLPK_integer *offset, __CLPK_doublereal *w, __CLPK_doublereal *wgap, __CLPK_doublereal *werr, __CLPK_doublereal *work, __CLPK_integer *iwork, __CLPK_doublereal *pivmin, __CLPK_doublereal *spdiam, __CLPK_integer *twist, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 int dlarrc_(char *jobt, __CLPK_integer *n, __CLPK_doublereal *vl, __CLPK_doublereal *vu, __CLPK_doublereal *d__, __CLPK_doublereal *e, __CLPK_doublereal *pivmin, __CLPK_integer *eigcnt, __CLPK_integer *lcnt, __CLPK_integer *rcnt, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 int dlarrd_(char *range, char *order, __CLPK_integer *n, __CLPK_doublereal *vl, __CLPK_doublereal *vu, __CLPK_integer *il, __CLPK_integer *iu, __CLPK_doublereal *gers, __CLPK_doublereal *reltol, __CLPK_doublereal *d__, __CLPK_doublereal *e, __CLPK_doublereal *e2, __CLPK_doublereal *pivmin, __CLPK_integer *nsplit, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_doublereal *w, __CLPK_doublereal *werr, __CLPK_doublereal *wl, __CLPK_doublereal *wu, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_doublereal *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
 int dlarre_(char *range, __CLPK_integer *n, __CLPK_doublereal *vl, __CLPK_doublereal *vu, __CLPK_integer *il, __CLPK_integer *iu, __CLPK_doublereal *d__, __CLPK_doublereal *e, __CLPK_doublereal *e2, __CLPK_doublereal *rtol1, __CLPK_doublereal *rtol2, __CLPK_doublereal * spltol, __CLPK_integer *nsplit, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_doublereal *w, __CLPK_doublereal *werr, __CLPK_doublereal *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_doublereal *gers, __CLPK_doublereal *pivmin, __CLPK_doublereal *work, __CLPK_integer * iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int dlarre_311_(char *range, __CLPK_integer *n, __CLPK_doublereal *vl, __CLPK_doublereal *vu, __CLPK_integer *il, __CLPK_integer *iu, __CLPK_doublereal *d__, __CLPK_doublereal *e, __CLPK_doublereal *e2, __CLPK_doublereal *rtol1, __CLPK_doublereal *rtol2, __CLPK_doublereal *spltol, __CLPK_integer *nsplit, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_doublereal *w, __CLPK_doublereal *werr, __CLPK_doublereal *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_doublereal *gers, __CLPK_doublereal *pivmin, __CLPK_doublereal *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 int dlarrf_(__CLPK_integer *n, __CLPK_doublereal *d__, __CLPK_doublereal *l, __CLPK_doublereal *ld, __CLPK_integer *clstrt, __CLPK_integer *clend, __CLPK_doublereal *w, __CLPK_doublereal *wgap, __CLPK_doublereal *werr, __CLPK_doublereal *spdiam, __CLPK_doublereal * clgapl, __CLPK_doublereal *clgapr, __CLPK_doublereal *pivmin, __CLPK_doublereal *sigma, __CLPK_doublereal *dplus, __CLPK_doublereal *lplus, __CLPK_doublereal *work, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int dlarrf_311_(__CLPK_integer *n, __CLPK_doublereal *d__, __CLPK_doublereal *l, __CLPK_doublereal *ld, __CLPK_integer *clstrt, __CLPK_integer *clend, __CLPK_doublereal *w, __CLPK_doublereal *wgap, __CLPK_doublereal *werr, __CLPK_doublereal *spdiam, __CLPK_doublereal *clgapl, __CLPK_doublereal *clgapr, __CLPK_doublereal *pivmin, __CLPK_doublereal *sigma, __CLPK_doublereal *dplus, __CLPK_doublereal *lplus, __CLPK_doublereal *work, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 int dlarrj_(__CLPK_integer *n, __CLPK_doublereal *d__, __CLPK_doublereal *e2, __CLPK_integer *ifirst, __CLPK_integer *ilast, __CLPK_doublereal *rtol, __CLPK_integer *offset, __CLPK_doublereal *w, __CLPK_doublereal *werr, __CLPK_doublereal *work, __CLPK_integer *iwork, __CLPK_doublereal *pivmin, __CLPK_doublereal *spdiam, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
@@ -720,6 +738,9 @@ int dlarrk_(__CLPK_integer *n, __CLPK_integer *iw, __CLPK_doublereal *gl, __CLPK
 int dlarrr_(__CLPK_integer *n, __CLPK_doublereal *d__, __CLPK_doublereal *e, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
 int dlarrv_(__CLPK_integer *n, __CLPK_doublereal *vl, __CLPK_doublereal *vu, __CLPK_doublereal *d__, __CLPK_doublereal *l, __CLPK_doublereal *pivmin, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_integer *dol, __CLPK_integer *dou, __CLPK_doublereal *minrgp, __CLPK_doublereal *rtol1, __CLPK_doublereal *rtol2, __CLPK_doublereal *w, __CLPK_doublereal *werr, __CLPK_doublereal *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_doublereal *gers, __CLPK_doublereal *z__, __CLPK_integer *ldz, __CLPK_integer *isuppz, __CLPK_doublereal *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int dlarrv_311_(__CLPK_integer *n, __CLPK_doublereal *vl, __CLPK_doublereal *vu, __CLPK_doublereal *d__, __CLPK_doublereal *l, __CLPK_doublereal *pivmin, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_integer *dol, __CLPK_integer *dou, __CLPK_doublereal *minrgp, __CLPK_doublereal *rtol1, __CLPK_doublereal *rtol2, __CLPK_doublereal *w, __CLPK_doublereal *werr, __CLPK_doublereal *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_doublereal *gers, __CLPK_doublereal *z__, __CLPK_integer *ldz, __CLPK_integer *isuppz, __CLPK_doublereal *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 int dlarscl2_(__CLPK_integer *m, __CLPK_integer *n, __CLPK_doublereal *d__, __CLPK_doublereal *x, __CLPK_integer *ldx) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 #endif
@@ -773,6 +794,12 @@ int dlatrz_(__CLPK_integer *m, __CLPK_integer *n, __CLPK_integer *l, __CLPK_doub
 int dlatzm_(char *side, __CLPK_integer *m, __CLPK_integer *n, __CLPK_doublereal * v, __CLPK_integer *incv, __CLPK_doublereal *tau, __CLPK_doublereal *c1, __CLPK_doublereal *c2, __CLPK_integer *ldc, __CLPK_doublereal *work) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int dlauu2_(char *uplo, __CLPK_integer *n, __CLPK_doublereal *a, __CLPK_integer * lda, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int dlauum_(char *uplo, __CLPK_integer *n, __CLPK_doublereal *a, __CLPK_integer * lda, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int dlazq3_(__CLPK_integer *i0, __CLPK_integer *n0, __CLPK_doublereal *z__, __CLPK_integer *pp, __CLPK_doublereal *dmin__, __CLPK_doublereal *sigma, __CLPK_doublereal *desig, __CLPK_doublereal *qmax, __CLPK_integer *nfail, __CLPK_integer *iter, __CLPK_integer *ndiv, __CLPK_logical *ieee, __CLPK_integer *ttype, __CLPK_doublereal *dmin1, __CLPK_doublereal *dmin2, __CLPK_doublereal *dn, __CLPK_doublereal *dn1, __CLPK_doublereal *dn2, __CLPK_doublereal *tau) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int dlazq4_(__CLPK_integer *i0, __CLPK_integer *n0, __CLPK_doublereal *z__, __CLPK_integer *pp, __CLPK_integer *n0in, __CLPK_doublereal *dmin__, __CLPK_doublereal *dmin1, __CLPK_doublereal *dmin2, __CLPK_doublereal *dn, __CLPK_doublereal *dn1, __CLPK_doublereal *dn2, __CLPK_doublereal *tau, __CLPK_integer *ttype, __CLPK_doublereal *g) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 __CLPK_doublereal dnrm2_(__CLPK_integer *n, __CLPK_doublereal *x, __CLPK_integer *incx) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int dopgtr_(char *uplo, __CLPK_integer *n, __CLPK_doublereal *ap, __CLPK_doublereal *tau, __CLPK_doublereal *q, __CLPK_integer *ldq, __CLPK_doublereal *work, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int dopmtr_(char *side, char *uplo, char *trans, __CLPK_integer *m, __CLPK_integer *n, __CLPK_doublereal *ap, __CLPK_doublereal *tau, __CLPK_doublereal *c__, __CLPK_integer *ldc, __CLPK_doublereal *work, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
@@ -1268,6 +1295,9 @@ int slaqsp_(char *uplo, __CLPK_integer *n, __CLPK_real *ap, __CLPK_real *s, __CL
 int slaqsy_(char *uplo, __CLPK_integer *n, __CLPK_real *a, __CLPK_integer *lda, __CLPK_real *s, __CLPK_real *scond, __CLPK_real *amax, char *equed) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int slaqtr_(__CLPK_logical *ltran, __CLPK_logical *lreal, __CLPK_integer *n, __CLPK_real *t, __CLPK_integer *ldt, __CLPK_real *b, __CLPK_real *w, __CLPK_real *scale, __CLPK_real *x, __CLPK_real *work, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int slar1v_(__CLPK_integer *n, __CLPK_integer *b1, __CLPK_integer *bn, __CLPK_real * lambda, __CLPK_real *d__, __CLPK_real *l, __CLPK_real *ld, __CLPK_real *lld, __CLPK_real *pivmin, __CLPK_real * gaptol, __CLPK_real *z__, __CLPK_logical *wantnc, __CLPK_integer *negcnt, __CLPK_real *ztz, __CLPK_real * mingma, __CLPK_integer *r__, __CLPK_integer *isuppz, __CLPK_real *nrminv, __CLPK_real *resid, __CLPK_real *rqcorr, __CLPK_real *work) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int slar1v_311_(__CLPK_integer *n, __CLPK_integer *b1, __CLPK_integer *bn, __CLPK_real *lambda, __CLPK_real *d__, __CLPK_real *l, __CLPK_real *ld, __CLPK_real *lld, __CLPK_real *pivmin, __CLPK_real *gaptol, __CLPK_real *z__, __CLPK_logical *wantnc, __CLPK_integer *negcnt, __CLPK_real *ztz, __CLPK_real *mingma, __CLPK_integer *r__, __CLPK_integer *isuppz, __CLPK_real *nrminv, __CLPK_real *resid, __CLPK_real *rqcorr, __CLPK_real *work) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 int slar2v_(__CLPK_integer *n, __CLPK_real *x, __CLPK_real *y, __CLPK_real *z__, __CLPK_integer *incx, __CLPK_real *c__, __CLPK_real *s, __CLPK_integer *incc) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int slarf_(char *side, __CLPK_integer *m, __CLPK_integer *n, __CLPK_real *v, __CLPK_integer *incv, __CLPK_real *tau, __CLPK_real *c__, __CLPK_integer *ldc, __CLPK_real *work) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int slarfb_(char *side, char *trans, char *direct, char * storev, __CLPK_integer *m, __CLPK_integer *n, __CLPK_integer *k, __CLPK_real *v, __CLPK_integer *ldv, __CLPK_real *t, __CLPK_integer *ldt, __CLPK_real *c__, __CLPK_integer *ldc, __CLPK_real *work, __CLPK_integer * ldwork) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
@@ -1284,13 +1314,22 @@ int slarra_(__CLPK_integer *n, __CLPK_real *d__, __CLPK_real *e, __CLPK_real *e2
 #endif
 int slarrb_(__CLPK_integer *n, __CLPK_real *d__, __CLPK_real *lld, __CLPK_integer * ifirst, __CLPK_integer *ilast, __CLPK_real *rtol1, __CLPK_real *rtol2, __CLPK_integer *offset, __CLPK_real *w, __CLPK_real *wgap, __CLPK_real *werr, __CLPK_real *work, __CLPK_integer *iwork, __CLPK_real * pivmin, __CLPK_real *spdiam, __CLPK_integer *twist, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int slarrb_311_(__CLPK_integer *n, __CLPK_real *d__, __CLPK_real *lld, __CLPK_integer *ifirst, __CLPK_integer *ilast, __CLPK_real *rtol1, __CLPK_real *rtol2, __CLPK_integer *offset, __CLPK_real *w, __CLPK_real *wgap, __CLPK_real *werr, __CLPK_real *work, __CLPK_integer *iwork, __CLPK_real *pivmin, __CLPK_real *spdiam, __CLPK_integer *twist, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 int slarrc_(char *jobt, __CLPK_integer *n, __CLPK_real *vl, __CLPK_real *vu, __CLPK_real *d__, __CLPK_real *e, __CLPK_real *pivmin, __CLPK_integer *eigcnt, __CLPK_integer *lcnt, __CLPK_integer * rcnt, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 int slarrd_(char *range, char *order, __CLPK_integer *n, __CLPK_real *vl, __CLPK_real *vu, __CLPK_integer *il, __CLPK_integer *iu, __CLPK_real *gers, __CLPK_real *reltol, __CLPK_real * d__, __CLPK_real *e, __CLPK_real *e2, __CLPK_real *pivmin, __CLPK_integer *nsplit, __CLPK_integer * isplit, __CLPK_integer *m, __CLPK_real *w, __CLPK_real *werr, __CLPK_real *wl, __CLPK_real *wu, __CLPK_integer * iblock, __CLPK_integer *indexw, __CLPK_real *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
 int slarre_(char *range, __CLPK_integer *n, __CLPK_real *vl, __CLPK_real *vu, __CLPK_integer *il, __CLPK_integer *iu, __CLPK_real *d__, __CLPK_real *e, __CLPK_real *e2, __CLPK_real *rtol1, __CLPK_real *rtol2, __CLPK_real *spltol, __CLPK_integer *nsplit, __CLPK_integer *isplit, __CLPK_integer * m, __CLPK_real *w, __CLPK_real *werr, __CLPK_real *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_real *gers, __CLPK_real *pivmin, __CLPK_real *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int slarre_311_(char *range, __CLPK_integer *n, __CLPK_real *vl, __CLPK_real *vu, __CLPK_integer *il, __CLPK_integer *iu, __CLPK_real *d__, __CLPK_real *e, __CLPK_real *e2, __CLPK_real *rtol1, __CLPK_real *rtol2, __CLPK_real *spltol, __CLPK_integer *nsplit, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_real *w, __CLPK_real *werr, __CLPK_real *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_real *gers, __CLPK_real *pivmin, __CLPK_real *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 int slarrf_(__CLPK_integer *n, __CLPK_real *d__, __CLPK_real *l, __CLPK_real *ld, __CLPK_integer *clstrt, __CLPK_integer *clend, __CLPK_real *w, __CLPK_real *wgap, __CLPK_real *werr, __CLPK_real *spdiam, __CLPK_real *clgapl, __CLPK_real *clgapr, __CLPK_real *pivmin, __CLPK_real *sigma, __CLPK_real *dplus, __CLPK_real *lplus, __CLPK_real *work, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int slarrf_311_(__CLPK_integer *n, __CLPK_real *d__, __CLPK_real *l, __CLPK_real *ld, __CLPK_integer *clstrt, __CLPK_integer *clend, __CLPK_real *w, __CLPK_real *wgap, __CLPK_real *werr, __CLPK_real *spdiam, __CLPK_real *clgapl, __CLPK_real *clgapr, __CLPK_real *pivmin, __CLPK_real *sigma, __CLPK_real *dplus, __CLPK_real *lplus, __CLPK_real *work, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 int slarrj_(__CLPK_integer *n, __CLPK_real *d__, __CLPK_real *e2, __CLPK_integer *ifirst, __CLPK_integer *ilast, __CLPK_real *rtol, __CLPK_integer *offset, __CLPK_real *w, __CLPK_real *werr, __CLPK_real *work, __CLPK_integer *iwork, __CLPK_real *pivmin, __CLPK_real *spdiam, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
@@ -1301,6 +1340,9 @@ int slarrk_(__CLPK_integer *n, __CLPK_integer *iw, __CLPK_real *gl, __CLPK_real 
 int slarrr_(__CLPK_integer *n, __CLPK_real *d__, __CLPK_real *e, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
 int slarrv_(__CLPK_integer *n, __CLPK_real *vl, __CLPK_real *vu, __CLPK_real *d__, __CLPK_real * l, __CLPK_real *pivmin, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_integer *dol, __CLPK_integer * dou, __CLPK_real *minrgp, __CLPK_real *rtol1, __CLPK_real *rtol2, __CLPK_real *w, __CLPK_real *werr, __CLPK_real *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_real *gers, __CLPK_real *z__, __CLPK_integer *ldz, __CLPK_integer *isuppz, __CLPK_real *work, __CLPK_integer *iwork, __CLPK_integer * info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int slarrv_311_(__CLPK_integer *n, __CLPK_real *vl, __CLPK_real *vu, __CLPK_real *d__, __CLPK_real *l, __CLPK_real *pivmin, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_integer *dol, __CLPK_integer *dou, __CLPK_real *minrgp, __CLPK_real *rtol1, __CLPK_real *rtol2, __CLPK_real *w, __CLPK_real *werr, __CLPK_real *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_real *gers, __CLPK_real *z__, __CLPK_integer *ldz, __CLPK_integer *isuppz, __CLPK_real *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 int slarscl2_(__CLPK_integer *m, __CLPK_integer *n, __CLPK_real *d__, __CLPK_real *x, __CLPK_integer *ldx) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 #endif
@@ -1351,6 +1393,12 @@ int slatrz_(__CLPK_integer *m, __CLPK_integer *n, __CLPK_integer *l, __CLPK_real
 int slatzm_(char *side, __CLPK_integer *m, __CLPK_integer *n, __CLPK_real *v, __CLPK_integer *incv, __CLPK_real *tau, __CLPK_real *c1, __CLPK_real *c2, __CLPK_integer *ldc, __CLPK_real * work) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int slauu2_(char *uplo, __CLPK_integer *n, __CLPK_real *a, __CLPK_integer *lda, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int slauum_(char *uplo, __CLPK_integer *n, __CLPK_real *a, __CLPK_integer *lda, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int slazq3_(__CLPK_integer *i0, __CLPK_integer *n0, __CLPK_real *z__, __CLPK_integer *pp, __CLPK_real *dmin__, __CLPK_real *sigma, __CLPK_real *desig, __CLPK_real *qmax, __CLPK_integer *nfail, __CLPK_integer *iter, __CLPK_integer *ndiv, __CLPK_logical *ieee, __CLPK_integer *ttype, __CLPK_real *dmin1, __CLPK_real *dmin2, __CLPK_real *dn, __CLPK_real *dn1, __CLPK_real *dn2, __CLPK_real *tau) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int slazq4_(__CLPK_integer *i0, __CLPK_integer *n0, __CLPK_real *z__, __CLPK_integer *pp, __CLPK_integer *n0in, __CLPK_real *dmin__, __CLPK_real *dmin1, __CLPK_real *dmin2, __CLPK_real *dn, __CLPK_real *dn1, __CLPK_real *dn2, __CLPK_real *tau, __CLPK_integer *ttype, __CLPK_real *g) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 __CLPK_integer smaxloc_(__CLPK_real *a, __CLPK_integer *dimm) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 #endif
@@ -1813,6 +1861,9 @@ int zlaqsb_(char *uplo, __CLPK_integer *n, __CLPK_integer *kd, __CLPK_doublecomp
 int zlaqsp_(char *uplo, __CLPK_integer *n, __CLPK_doublecomplex *ap, __CLPK_doublereal *s, __CLPK_doublereal *scond, __CLPK_doublereal *amax, char *equed) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int zlaqsy_(char *uplo, __CLPK_integer *n, __CLPK_doublecomplex *a, __CLPK_integer *lda, __CLPK_doublereal *s, __CLPK_doublereal *scond, __CLPK_doublereal *amax, char *equed) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int zlar1v_(__CLPK_integer *n, __CLPK_integer *b1, __CLPK_integer *bn, __CLPK_doublereal *lambda, __CLPK_doublereal *d__, __CLPK_doublereal *l, __CLPK_doublereal *ld, __CLPK_doublereal * lld, __CLPK_doublereal *pivmin, __CLPK_doublereal *gaptol, __CLPK_doublecomplex *z__, __CLPK_logical *wantnc, __CLPK_integer *negcnt, __CLPK_doublereal *ztz, __CLPK_doublereal *mingma, __CLPK_integer *r__, __CLPK_integer *isuppz, __CLPK_doublereal *nrminv, __CLPK_doublereal *resid, __CLPK_doublereal *rqcorr, __CLPK_doublereal *work) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int zlar1v_311_(__CLPK_integer *n, __CLPK_integer *b1, __CLPK_integer *bn, __CLPK_doublereal *lambda, __CLPK_doublereal *d__, __CLPK_doublereal *l, __CLPK_doublereal *ld, __CLPK_doublereal *lld, __CLPK_doublereal *pivmin, __CLPK_doublereal *gaptol, __CLPK_doublecomplex *z__, __CLPK_logical *wantnc, __CLPK_integer *negcnt, __CLPK_doublereal *ztz, __CLPK_doublereal *mingma, __CLPK_integer *r__, __CLPK_integer *isuppz, __CLPK_doublereal *nrminv, __CLPK_doublereal *resid, __CLPK_doublereal *rqcorr, __CLPK_doublereal *work) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 int zlar2v_(__CLPK_integer *n, __CLPK_doublecomplex *x, __CLPK_doublecomplex *y, __CLPK_doublecomplex *z__, __CLPK_integer *incx, __CLPK_doublereal *c__, __CLPK_doublecomplex *s, __CLPK_integer *incc) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int zlarcm_(__CLPK_integer *m, __CLPK_integer *n, __CLPK_doublereal *a, __CLPK_integer * lda, __CLPK_doublecomplex *b, __CLPK_integer *ldb, __CLPK_doublecomplex *c__, __CLPK_integer *ldc, __CLPK_doublereal *rwork) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int zlarf_(char *side, __CLPK_integer *m, __CLPK_integer *n, __CLPK_doublecomplex *v, __CLPK_integer *incv, __CLPK_doublecomplex *tau, __CLPK_doublecomplex *c__, __CLPK_integer * ldc, __CLPK_doublecomplex *work) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
@@ -1826,6 +1877,9 @@ int zlarfx_(char *side, __CLPK_integer *m, __CLPK_integer *n, __CLPK_doublecompl
 int zlargv_(__CLPK_integer *n, __CLPK_doublecomplex *x, __CLPK_integer *incx, __CLPK_doublecomplex *y, __CLPK_integer *incy, __CLPK_doublereal *c__, __CLPK_integer *incc) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int zlarnv_(__CLPK_integer *idist, __CLPK_integer *iseed, __CLPK_integer *n, __CLPK_doublecomplex *x) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 int zlarrv_(__CLPK_integer *n, __CLPK_doublereal *vl, __CLPK_doublereal *vu, __CLPK_doublereal *d__, __CLPK_doublereal *l, __CLPK_doublereal *pivmin, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_integer *dol, __CLPK_integer *dou, __CLPK_doublereal *minrgp, __CLPK_doublereal *rtol1, __CLPK_doublereal *rtol2, __CLPK_doublereal *w, __CLPK_doublereal *werr, __CLPK_doublereal *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_doublereal *gers, __CLPK_doublecomplex *z__, __CLPK_integer *ldz, __CLPK_integer *isuppz, __CLPK_doublereal *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int zlarrv_311_(__CLPK_integer *n, __CLPK_doublereal *vl, __CLPK_doublereal *vu, __CLPK_doublereal *d__, __CLPK_doublereal *l, __CLPK_doublereal *pivmin, __CLPK_integer *isplit, __CLPK_integer *m, __CLPK_integer *dol, __CLPK_integer *dou, __CLPK_doublereal *minrgp, __CLPK_doublereal *rtol1, __CLPK_doublereal *rtol2, __CLPK_doublereal *w, __CLPK_doublereal *werr, __CLPK_doublereal *wgap, __CLPK_integer *iblock, __CLPK_integer *indexw, __CLPK_doublereal *gers, __CLPK_doublecomplex *z__, __CLPK_integer *ldz, __CLPK_integer *isuppz, __CLPK_doublereal *work, __CLPK_integer *iwork, __CLPK_integer *info) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 int zlarscl2_(__CLPK_integer *m, __CLPK_integer *n, __CLPK_doublereal *d__, __CLPK_doublecomplex *x, __CLPK_integer *ldx) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 #endif

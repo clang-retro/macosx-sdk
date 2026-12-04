@@ -1143,8 +1143,11 @@ has AltiVec (`-maltivec`) or SSE2. `vectorOps.h` does not declare
 interface.
 
 CLAPACK 3.2.1 does not have `dlasd9_` and `slasd9_` of LAPACK 3.0, but
-vecLib exports them. The table `EXTRA` of `tools/gen-clapack.py` gives
-their declarations.
+vecLib exports them. The vecLib of 10.6 also exports the routines of
+LAPACK 3.1.1 under a `_311_` name (for example `dlarrv_311_`) and the
+`xLAZQ3` and `xLAZQ4` routines of LAPACK 3.1. The table `EXTRA` of
+`tools/gen-clapack.py` gives their declarations. The 10.7 sysroot does
+not declare the routines of 10.6 that 10.7 does not export.
 
 vecLib also exports each BLAS, LAPACK and vForce function under the
 names that Fortran compilers use: without the underscore (`dgesv`), in
@@ -1435,9 +1438,9 @@ were written for this SDK from the published CoreMIDI documentation.
 
 Each name has the availability of the first release that exports it.
 `MIDIPacket` and `MIDIPacketList` have an alignment of 4. On Intel,
-`MIDIPacketNext` puts each packet on a 4-byte boundary. The SDK does not
-put `MIDIDriver.h` (the driver plug-in interface) in CoreMIDIServer
-(see [Other frameworks](#other-frameworks)). It does not declare
+`MIDIPacketNext` puts each packet on a 4-byte boundary. `MIDIDriver.h`
+(the driver plug-in interface) is in CoreMIDI, where Mac OS X 10.6 put
+it. `CoreMIDIServer/MIDIDriver.h` includes it. It does not declare
 the `MIDIConfig` and `MIDIDeviceDB` functions, which are not part of the
 published interface.
 
@@ -1610,10 +1613,13 @@ published QuickTime API reference.
   codec and effect parameter blocks are incomplete types.
 - `QuickTimeComponents.h` has graphics importers and exporters, data
   handlers, clocks, movie import and export, text export, the XML
-  parser, the timecode media handler, tween and video output
+  parser, the timecode media handler (with the 64-bit frame number
+  functions of 10.5), tween and video output
   components, and the additions to the sequence grabber, video
   digitizers (with the video bottleneck callbacks), the standard
-  compression component and the data codec components.
+  compression component (with the audio buffer functions of 10.5)
+  and the data codec components. `Movies.h` has the audio context
+  inserts of 10.5.
 - `QuickTimeVR.h` has all of the QuickTime VR Manager. It comes from
   `QuickTimeVR.own.yaml` only.
 - `MediaHandlers.h` adds the media handler calls of QuickTime 3 to 7
@@ -1642,7 +1648,7 @@ that exports it.
 | DVComponentGlue (10.0 and later) | `IsochronousDataHandler.h`, `DeviceControl.h` | The DV components of QuickTime: the Isochronous Data Handler (device lists, reads, writes and notifications) and the AV/C transactions of Device Control. |
 | AddressBook (10.2 and later) | `AddressBook.h`, `AddressBookUI.h` and the `AB*.h` headers | The C interface (`ABAddressBookC.h`) and the Objective-C classes: the address book, records, people, groups, multi-values, search elements, the people picker and the action plug-ins. The `kAB*` constants are `NSString *` in Objective-C and `CFStringRef` in C. |
 | DVDPlayback (10.3 and later) | `DVDPlayback.h` | DVD playback: the player, the media, navigation, audio, subpictures and events. |
-| CoreMIDIServer (10.0 and later) | `CoreMIDIServer.h`, `MIDIDriver.h` | The driver plug-in interface. The `kMIDIDriverTypeID` and `kMIDIDriverInterfaceID` UUIDs are not there yet. |
+| CoreMIDIServer (10.0 and later) | `CoreMIDIServer.h`, `MIDIDriver.h` | The driver plug-in interface. `MIDIDriver.h` includes `<CoreMIDI/MIDIDriver.h>`, which has the declarations (Mac OS X 10.6 moved the header to CoreMIDI). The `kMIDIDriverTypeID` and `kMIDIDriverInterfaceID` UUIDs are not there yet. |
 | DiscRecording, DiscRecordingUI (10.2 and later) | `DiscRecording.h`, `DiscRecordingEngine.h`, `DiscRecordingContent.h`, `DiscRecordingUI.h` and the `DR*.h` headers | The C and Objective-C interfaces: devices, burns, erases, tracks, the file system content objects, CD-Text, and the burn and erase panels. All headers are in `DiscRecording`, as in 10.5. |
 | IOBluetooth, IOBluetoothUI (10.2 and later) | `IOBluetooth.h`, `Bluetooth.h`, `OBEX.h`, the `objc/` headers and `IOBluetoothUI.h` | The Bluetooth types and assigned numbers, the C interface, the device, inquiry, L2CAP, RFCOMM, SDP and OBEX classes, and the device selector, pairing, service browser and object push panels. |
 | PreferencePanes (10.1 and later) | `PreferencePanes.h`, `NSPreferencePane.h` | The `NSPreferencePane` class. |

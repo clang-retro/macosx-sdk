@@ -992,3 +992,23 @@
 - proto: "ComponentResult MovieMediaGetChildMovieDataReference(MediaHandler mh, QTAtomID dataRefID, short dataRefIndex, OSType *dataRefType, Handle *dataRef, QTAtomID *dataRefIDOut, short *dataRefIndexOut)"
 - proto: "ComponentResult MovieMediaSetChildMovieDataReference(MediaHandler mh, QTAtomID dataRefID, OSType dataRefType, Handle dataRef)"
 - proto: "ComponentResult MovieMediaLoadChildMovieFromDataReference(MediaHandler mh, QTAtomID dataRefID)"
+
+# -- Audio context inserts (QuickTime 7.1, Mac OS X 10.5) ----------------
+
+- include: "AudioUnit/AUComponent.h"
+- callback: "OSStatus AudioContextInsertProcessDataCallback(void *inUserData, AudioUnitRenderActionFlags *ioRenderFlags, const AudioTimeStamp *inTimeStamp, UInt32 inNumberFrames, AudioBufferList *inInputData, AudioBufferList *outOutputData)"
+- callback: "OSStatus AudioContextInsertResetCallback(void *inUserData, Float64 inSampleRate, UInt32 inMaxFramesPerSlice, Float64 *outLatency, Float64 *outTailTime)"
+- callback: "OSStatus AudioContextInsertFinalizeCallback(void *inUserData)"
+- struct:
+    name: QTAudioContextInsertRegistryInfo
+    members:
+    - {name: userData, type: void *}
+    - {name: inputChannelLayoutSize, type: UInt32}
+    - {name: inputChannelLayout, type: AudioChannelLayout *}
+    - {name: outputChannelLayoutSize, type: UInt32}
+    - {name: outputChannelLayout, type: AudioChannelLayout *}
+    - {name: processDataCallback, type: AudioContextInsertProcessDataCallback}
+    - {name: resetCallback, type: AudioContextInsertResetCallback}
+    - {name: finalizeCallback, type: AudioContextInsertFinalizeCallback}
+- typedef: {name: QTAudioContextInsertRegistryInfoRef, type: QTAudioContextInsertRegistryInfo *}
+- proto: "OSStatus QTAudioContextRegisterInsert(QTAudioContextRef inAudioContext, UInt32 inRegistryInfoSize, QTAudioContextInsertRegistryInfoRef inRegistryInfo)"

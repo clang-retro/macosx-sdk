@@ -17,6 +17,7 @@
 #include <Carbon/Carbon.h>
 #include <QuickTime/ImageCompression.h>
 #include <CoreAudio/CoreAudioTypes.h>
+#include <AudioUnit/AUComponent.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -36,6 +37,7 @@ typedef struct QTBandwidthUsageRecord QTBandwidthUsageRecord;
 typedef struct QTScheduledBandwidthUsageRecord QTScheduledBandwidthUsageRecord;
 typedef struct QTScheduledBandwidthRecord QTScheduledBandwidthRecord;
 typedef struct QTRuntimeSpriteDescStruct QTRuntimeSpriteDescStruct;
+typedef struct QTAudioContextInsertRegistryInfo QTAudioContextInsertRegistryInfo;
 typedef struct TrackRecord TrackRecord;
 typedef struct MediaRecord MediaRecord;
 typedef struct UserDataRecord UserDataRecord;
@@ -1712,6 +1714,27 @@ extern ComponentResult MovieMediaGetChildMovieDataReference(MediaHandler mh, QTA
 extern ComponentResult MovieMediaSetChildMovieDataReference(MediaHandler mh, QTAtomID dataRefID, OSType dataRefType, Handle dataRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern ComponentResult MovieMediaLoadChildMovieFromDataReference(MediaHandler mh, QTAtomID dataRefID) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef OSStatus (*AudioContextInsertProcessDataCallback)(void *inUserData, AudioUnitRenderActionFlags *ioRenderFlags, const AudioTimeStamp *inTimeStamp, UInt32 inNumberFrames, AudioBufferList *inInputData, AudioBufferList *outOutputData);
+
+typedef OSStatus (*AudioContextInsertResetCallback)(void *inUserData, Float64 inSampleRate, UInt32 inMaxFramesPerSlice, Float64 *outLatency, Float64 *outTailTime);
+
+typedef OSStatus (*AudioContextInsertFinalizeCallback)(void *inUserData);
+
+struct QTAudioContextInsertRegistryInfo {
+    void *userData;
+    UInt32 inputChannelLayoutSize;
+    AudioChannelLayout *inputChannelLayout;
+    UInt32 outputChannelLayoutSize;
+    AudioChannelLayout *outputChannelLayout;
+    AudioContextInsertProcessDataCallback processDataCallback;
+    AudioContextInsertResetCallback resetCallback;
+    AudioContextInsertFinalizeCallback finalizeCallback;
+};
+
+typedef QTAudioContextInsertRegistryInfo *QTAudioContextInsertRegistryInfoRef;
+
+extern OSStatus QTAudioContextRegisterInsert(QTAudioContextRef inAudioContext, UInt32 inRegistryInfoSize, QTAudioContextInsertRegistryInfoRef inRegistryInfo) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 extern OSErr EnterMovies(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 

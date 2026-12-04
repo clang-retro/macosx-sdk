@@ -1,7 +1,9 @@
 /*
  * MIDIDriver.h: the interface of CoreMIDI drivers. A driver is a
  * CFPlugIn that the MIDI server loads; it finds MIDI devices and moves
- * MIDI data between them and the server.
+ * MIDI data between them and the server. Mac OS X 10.6 moved this header
+ * from CoreMIDIServer to CoreMIDI; <CoreMIDIServer/MIDIDriver.h>
+ * includes it.
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  * Written from the published Core MIDI documentation.
  */
