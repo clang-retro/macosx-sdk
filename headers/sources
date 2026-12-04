@@ -54,6 +54,8 @@ libxml2 libxml2-16
 libxslt libxslt-8.4.3
 OpenSSL OpenSSL-26.2
 OpenSSL OpenSSL-12
+# OpenSSL 0.9.7b of 10.3 (include-10.3/, tools/install-libheaders.py openssl097b).
+OpenSSL OpenSSL-22
 # OpenSSL 0.9.8l of 10.6 and 0.9.8r of 10.7 (headers/darwin-10.6.manifest
 # and darwin-10.7.manifest).
 OpenSSL098 OpenSSL098-32
