@@ -19,5 +19,6 @@
 #include <ColorSync/ColorSyncTransform.h>
 #include <ColorSync/ColorSyncCMM.h>
 #include <ColorSync/ColorSyncDevice.h>
+#include <ColorSync/ColorSyncDeprecated.h>
 
 #endif /* __COLORSYNC__ */

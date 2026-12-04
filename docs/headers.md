@@ -1849,9 +1849,12 @@ that the earlier releases do not declare them:
   mutable font collections of 10.7, `CTFontDrawGlyphs`, the run advances
   and the typesetter functions with an offset.
 - ImageIO: the PNG, IPTC and GIF property keys of 10.7.
-- ColorSync: the profile, transform, CMM and device interfaces of 10.7
+- ColorSync: the profile, transform, CMM and device interfaces
   (`ColorSyncProfile.h`, `ColorSyncTransform.h`, `ColorSyncCMM.h` and
-  `ColorSyncDevice.h`).
+  `ColorSyncDevice.h`). Mac OS X 10.6 adds them. The display transfer
+  functions of the vcgt tag and the display UUID functions are for 10.7
+  and later. `ColorSyncDeprecated.h` has the color world property
+  functions of 10.6. `CMSetPreferredCMM` is only for 32-bit code.
 - PrintCore and SpeechSynthesis: the functions and keys of 10.6 and
   10.7 (definition files in `headers/carbon`).
 
