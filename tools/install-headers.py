@@ -28,7 +28,11 @@ The script does these steps:
   6. It applies the patches of headers/patches to OUT, and the patches of
      headers/patches/frameworks to OUT/../frameworks. Each patch adds
      a notice that tells the change and its date.
-  7. It installs the headers of Mac OS X 10.6 into OUT/../include-10.6
+  7. It installs the BSD curses.h of Mac OS X 10.0 and 10.1 into
+     OUT/../include-10.1 (headers/darwin-10.1.manifest and
+     headers/patches-10.1), and the OpenSSL 0.9.6e headers of 10.2 into
+     OUT/../include-10.2 (headers/darwin-10.2.manifest). It installs
+     the headers of Mac OS X 10.6 into OUT/../include-10.6
      (headers/darwin-10.6.manifest, headers/mig-10.6.list,
      headers/own-10.6 and headers/patches-10.6), and the headers of
      Mac OS X 10.7 into OUT/../include-10.7 in the same way.
@@ -483,6 +487,28 @@ def install_release(src, out, release, xnu_tag):
     return n
 
 
+def install_old(src, out, release):
+    """Install the headers of an old Mac OS X RELEASE into OUT/../include-RELEASE.
+
+    The folder holds the headers of headers/darwin-RELEASE.manifest, with
+    the patches of headers/patches-RELEASE (if the folder is there).
+    build-sysroot.sh copies include-10.2 (OpenSSL 0.9.6e) over include/
+    for the sysroot of 10.2, and include-10.1 (the BSD curses.h of
+    Libcurses-24) for the sysroots of 10.0 and 10.1. The function
+    returns the number of headers.
+    """
+    dest = os.path.join(os.path.dirname(os.path.abspath(out)), "include-" + release)
+    if os.path.isdir(dest):
+        shutil.rmtree(dest)
+    n = install_manifest(src, dest, "darwin-%s.manifest" % release)
+    pdir = os.path.join(ROOT, "headers", "patches-" + release)
+    if os.path.isdir(pdir):
+        for name in sorted(x for x in os.listdir(pdir) if x.endswith(".patch")):
+            subprocess.run(["patch", "-s", "-p1", "--no-backup-if-mismatch", "-d", dest,
+                            "-i", os.path.join(pdir, name)], check=True)
+    return n
+
+
 # The releases that the generated headers of xnu-1699 name: Mac OS X 10.0
 # to 10.7 and iOS 2.0 to 5.0, as in Availability.h of headers/own-10.7.
 MACOSX_VERSIONS = ["10.%d" % i for i in range(8)]
@@ -555,6 +581,8 @@ def main():
     m = run_mig(src, out)
     o = install_own(out) + install_own_frameworks(out)
     p = apply_patches(out)
+    install_old(src, out, "10.1")
+    install_old(src, out, "10.2")
     s = install_release(src, out, "10.6", "xnu-1456.1.26")
     s7 = install_release(src, out, "10.7", "xnu-1699.22.73")
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"

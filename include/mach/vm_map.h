@@ -472,6 +472,11 @@ extern kern_return_t vm_region_object_create(vm_map_t target_task, vm_size_t siz
 	mach_port_t *region_object);
 extern kern_return_t vm_upl_map(vm_map_t target_task, upl_t upl, vm_address_t *address);
 extern kern_return_t vm_upl_unmap(vm_map_t target_task, upl_t upl);
+typedef struct upl_page_info upl_page_info_t;
+typedef upl_page_info_t *upl_page_info_array_t;
+extern kern_return_t vm_map_get_upl(vm_map_t target_task, vm_address_t address,
+	vm_size_t *size, upl_t *upl, upl_page_info_array_t page_info,
+	mach_msg_type_number_t *page_infoCnt, integer_t *flags, integer_t force_data_sync);
 #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
 
 __END_DECLS

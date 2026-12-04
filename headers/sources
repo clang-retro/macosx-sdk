@@ -9,6 +9,7 @@ Libm Libm-93
 Libm Libm-292.4
 Libinfo Libinfo-222.4.12
 Libinfo Libinfo-129.4
+Libcurses Libcurses-24
 libresolv libresolv-19
 passwordserver_sasl passwordserver_sasl-59.4
 SmartCardServices SmartCardServices-31
@@ -24,6 +25,7 @@ launchd launchd-106.20
 CF CF-368.28
 bootstrap_cmds bootstrap_cmds-60
 IOKitUser IOKitUser-184
+IOKitUser IOKitUser-67.15
 IOHIDFamily IOHIDFamily-185.38
 IOUSBFamily IOUSBFamily-228.4.0
 IOGraphics IOGraphics-193.2.2
@@ -51,6 +53,7 @@ libiconv libiconv-13.2
 libxml2 libxml2-16
 libxslt libxslt-8.4.3
 OpenSSL OpenSSL-26.2
+OpenSSL OpenSSL-12
 # OpenSSL 0.9.8l of 10.6 and 0.9.8r of 10.7 (headers/darwin-10.6.manifest
 # and darwin-10.7.manifest).
 OpenSSL098 OpenSSL098-32

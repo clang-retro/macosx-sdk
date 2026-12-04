@@ -135,6 +135,16 @@ typedef processor_set_t		processor_set_name_t;
  */
 typedef mach_port_t		clock_reply_t;
 typedef mach_port_t		bootstrap_t;
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the interfaces
+ * that Mac OS X 10.0 and 10.1 declare here (xnu-201) were added for these
+ * releases.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+typedef mach_port_t		subsystem_t;
+#define SUBSYSTEM_NULL		((subsystem_t) 0)
+#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1020 */
 typedef	mach_port_t		mem_entry_name_port_t;
 typedef mach_port_t		exception_handler_t;
 typedef exception_handler_t	*exception_handler_array_t;

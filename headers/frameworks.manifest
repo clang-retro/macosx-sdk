@@ -41,6 +41,7 @@ IOKit.framework/Headers/IOReturn.h	xnu-792.25.20/iokit/IOKit/IOReturn.h	copy
 IOKit.framework/Headers/IOSharedLock.h	xnu-792.25.20/iokit/IOKit/IOSharedLock.h	copy
 IOKit.framework/Headers/IOTypes.h	xnu-792.25.20/iokit/IOKit/IOTypes.h	copy
 IOKit.framework/Headers/OSMessageNotification.h	xnu-792.25.20/iokit/IOKit/OSMessageNotification.h	copy
+IOKit.framework/Headers/adb/IOADBLib.h	xnu-201.19/iokit/IOKit/adb/IOADBLib.h	copy
 IOKit.framework/Headers/audio/IOAudioDefines.h	IOAudioFamily-144.2.1/IOAudioDefines.h	copy
 IOKit.framework/Headers/audio/IOAudioLib.h	IOKitUser-184/audio.subproj/IOAudioLib.h	copy
 IOKit.framework/Headers/audio/IOAudioTypes.h	IOAudioFamily-144.2.1/IOAudioTypes.h	copy
@@ -50,6 +51,7 @@ IOKit.framework/Headers/firewire/IOFireWireLib.h	IOFireWireFamily-188.4.0/IOFire
 IOKit.framework/Headers/firewire/IOFireWireLibIsoch.h	IOFireWireFamily-188.4.0/IOFireWireLib.CFPlugInProj/IOFireWireLibIsoch.h	copy
 IOKit.framework/Headers/graphics/IOAccelClientConnect.h	IOGraphics-193.2.2/IOGraphicsFamily/IOKit/graphics/IOAccelClientConnect.h	copy
 IOKit.framework/Headers/graphics/IOAccelSurfaceConnect.h	IOGraphics-193.2.2/IOGraphicsFamily/IOKit/graphics/IOAccelSurfaceConnect.h	copy
+IOKit.framework/Headers/graphics/IOAccelSurfaceControl.h	IOKitUser-67.15/graphics.subproj/IOAccelSurfaceControl.h	copy
 IOKit.framework/Headers/graphics/IOAccelTypes.h	IOGraphics-193.2.2/IOGraphicsFamily/IOKit/graphics/IOAccelTypes.h	copy
 IOKit.framework/Headers/graphics/IOFramebufferShared.h	IOGraphics-193.2.2/IOGraphicsFamily/IOKit/graphics/IOFramebufferShared.h	copy
 IOKit.framework/Headers/graphics/IOGraphicsEngine.h	IOGraphics-193.2.2/IOGraphicsFamily/IOKit/graphics/IOGraphicsEngine.h	copy

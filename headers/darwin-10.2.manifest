@@ -1,0 +1,63 @@
+# Headers that only Mac OS X 10.2 has in place of a header of include/:
+# the headers of OpenSSL 0.9.6e (OpenSSL-12). tools/install-headers.py
+# installs them into include-10.2/ in the same way as
+# headers/darwin.manifest. build-sysroot.sh copies include-10.2/ over
+# include/ for the sysroot of 10.2.
+# Columns: installed path (under usr/include), source (project-tag/path),
+# transform.
+openssl/asn1.h	OpenSSL-12/openssl/include/openssl/asn1.h	copy
+openssl/asn1_mac.h	OpenSSL-12/openssl/include/openssl/asn1_mac.h	copy
+openssl/bio.h	OpenSSL-12/openssl/include/openssl/bio.h	copy
+openssl/blowfish.h	OpenSSL-12/openssl/include/openssl/blowfish.h	copy
+openssl/bn.h	OpenSSL-12/openssl/include/openssl/bn.h	copy
+openssl/buffer.h	OpenSSL-12/openssl/include/openssl/buffer.h	copy
+openssl/cast.h	OpenSSL-12/openssl/include/openssl/cast.h	copy
+openssl/comp.h	OpenSSL-12/openssl/include/openssl/comp.h	copy
+openssl/conf.h	OpenSSL-12/openssl/include/openssl/conf.h	copy
+openssl/conf_api.h	OpenSSL-12/openssl/include/openssl/conf_api.h	copy
+openssl/crypto.h	OpenSSL-12/openssl/include/openssl/crypto.h	copy
+openssl/des.h	OpenSSL-12/openssl/include/openssl/des.h	copy
+openssl/dh.h	OpenSSL-12/openssl/include/openssl/dh.h	copy
+openssl/dsa.h	OpenSSL-12/openssl/include/openssl/dsa.h	copy
+openssl/dso.h	OpenSSL-12/openssl/include/openssl/dso.h	copy
+openssl/e_os.h	OpenSSL-12/openssl/include/openssl/e_os.h	copy
+openssl/e_os2.h	OpenSSL-12/openssl/include/openssl/e_os2.h	copy
+openssl/ebcdic.h	OpenSSL-12/openssl/include/openssl/ebcdic.h	copy
+openssl/err.h	OpenSSL-12/openssl/include/openssl/err.h	copy
+openssl/evp.h	OpenSSL-12/openssl/include/openssl/evp.h	copy
+openssl/hmac.h	OpenSSL-12/openssl/include/openssl/hmac.h	copy
+openssl/idea.h	OpenSSL-12/openssl/include/openssl/idea.h	copy
+openssl/lhash.h	OpenSSL-12/openssl/include/openssl/lhash.h	copy
+openssl/md2.h	OpenSSL-12/openssl/include/openssl/md2.h	copy
+openssl/md4.h	OpenSSL-12/openssl/include/openssl/md4.h	copy
+openssl/md5.h	OpenSSL-12/openssl/include/openssl/md5.h	copy
+openssl/mdc2.h	OpenSSL-12/openssl/include/openssl/mdc2.h	copy
+openssl/obj_mac.h	OpenSSL-12/openssl/include/openssl/obj_mac.h	copy
+openssl/objects.h	OpenSSL-12/openssl/include/openssl/objects.h	copy
+openssl/opensslconf.h	OpenSSL-12/openssl/include/openssl/opensslconf.h	copy
+openssl/opensslv.h	OpenSSL-12/openssl/include/openssl/opensslv.h	copy
+openssl/pem.h	OpenSSL-12/openssl/include/openssl/pem.h	copy
+openssl/pem2.h	OpenSSL-12/openssl/include/openssl/pem2.h	copy
+openssl/pkcs12.h	OpenSSL-12/openssl/include/openssl/pkcs12.h	copy
+openssl/pkcs7.h	OpenSSL-12/openssl/include/openssl/pkcs7.h	copy
+openssl/rand.h	OpenSSL-12/openssl/include/openssl/rand.h	copy
+openssl/rc2.h	OpenSSL-12/openssl/include/openssl/rc2.h	copy
+openssl/rc4.h	OpenSSL-12/openssl/include/openssl/rc4.h	copy
+openssl/rc5.h	OpenSSL-12/openssl/include/openssl/rc5.h	copy
+openssl/ripemd.h	OpenSSL-12/openssl/include/openssl/ripemd.h	copy
+openssl/rsa.h	OpenSSL-12/openssl/include/openssl/rsa.h	copy
+openssl/rsaref.h	OpenSSL-12/openssl/include/openssl/rsaref.h	copy
+openssl/safestack.h	OpenSSL-12/openssl/include/openssl/safestack.h	copy
+openssl/sha.h	OpenSSL-12/openssl/include/openssl/sha.h	copy
+openssl/ssl.h	OpenSSL-12/openssl/include/openssl/ssl.h	copy
+openssl/ssl2.h	OpenSSL-12/openssl/include/openssl/ssl2.h	copy
+openssl/ssl23.h	OpenSSL-12/openssl/include/openssl/ssl23.h	copy
+openssl/ssl3.h	OpenSSL-12/openssl/include/openssl/ssl3.h	copy
+openssl/stack.h	OpenSSL-12/openssl/include/openssl/stack.h	copy
+openssl/symhacks.h	OpenSSL-12/openssl/include/openssl/symhacks.h	copy
+openssl/tls1.h	OpenSSL-12/openssl/include/openssl/tls1.h	copy
+openssl/tmdiff.h	OpenSSL-12/openssl/include/openssl/tmdiff.h	copy
+openssl/txt_db.h	OpenSSL-12/openssl/include/openssl/txt_db.h	copy
+openssl/x509.h	OpenSSL-12/openssl/include/openssl/x509.h	copy
+openssl/x509_vfy.h	OpenSSL-12/openssl/include/openssl/x509_vfy.h	copy
+openssl/x509v3.h	OpenSSL-12/openssl/include/openssl/x509v3.h	copy

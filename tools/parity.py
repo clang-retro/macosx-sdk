@@ -191,7 +191,8 @@ UMBRELLAS = {
     "IOKit": ["IOKitLib.h", "IOCFPlugIn.h", "IOCFBundle.h", "IOCFURLAccess.h",
               "IODataQueueClient.h", "hid/IOHIDLib.h", "usb/IOUSBLib.h",
               "pwr_mgt/IOPMLib.h", "ps/IOPowerSources.h", "ps/IOPSKeys.h",
-              "graphics/IOGraphicsLib.h", "kext/KextManager.h",
+              "graphics/IOGraphicsLib.h", "graphics/IOAccelSurfaceControl.h",
+              "adb/IOADBLib.h", "kext/KextManager.h",
               "network/IONetworkLib.h", "firewire/IOFireWireLib.h",
               "scsi/SCSITaskLib.h", "audio/IOAudioLib.h", "hidsystem/IOHIDLib.h",
               "hidsystem/event_status_driver.h", "IOCFSerialize.h", "IOCFUnserialize.h",
@@ -2214,12 +2215,23 @@ INCLUDE = os.path.join(HERE, "include")
 def release_include(root, release):
     """Make the /usr/include folder of RELEASE in ROOT and return its path.
 
-    Mac OS X 10.0 to 10.5 use include/. For 10.6 and 10.7, the script
+    Mac OS X 10.3 to 10.5 use include/. For 10.0 and 10.1, the script
+    copies include/ and then the headers of include-10.1/ over it, and
+    for 10.2 the headers of include-10.2/. For
+    10.6 and 10.7, the script
     copies include/ and then the headers of include-10.6/ and
     include-10.7/ over it, and removes the headers of
     headers/darwin-10.6.removed (10.6 and 10.7) and
     headers/darwin-10.7.removed (10.7), as build-sysroot.sh does.
     """
+    if release in ("10.0", "10.1", "10.2"):
+        # The headers of include-10.1/ (10.0 and 10.1) or include-10.2/
+        # (10.2) replace those of include/.
+        inc = os.path.join(root, "include-" + release)
+        shutil.copytree(os.path.join(HERE, "include"), inc, symlinks=True)
+        over = "include-10.2" if release == "10.2" else "include-10.1"
+        shutil.copytree(os.path.join(HERE, over), inc, symlinks=True, dirs_exist_ok=True)
+        return inc
     if release not in ("10.6", "10.7"):
         return os.path.join(HERE, "include")
     inc = os.path.join(root, "include-" + release)

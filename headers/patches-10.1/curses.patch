@@ -1,0 +1,18 @@
+--- a/curses.h
++++ b/curses.h
+@@ -60,6 +60,15 @@
+ #define	_CURSES_H_
+ 
+ #include <stdio.h>
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the C library
++ * headers of 10.4 do not give u_int and _BSD_VA_LIST_ through stdio.h,
++ * thus this header includes sys/types.h and gives _BSD_VA_LIST_.
++ */
++#include <sys/types.h>
++#ifndef _BSD_VA_LIST_
++#define _BSD_VA_LIST_ __darwin_va_list
++#endif
+ 
+ /*
+  * The following #defines and #includes are present for backward
