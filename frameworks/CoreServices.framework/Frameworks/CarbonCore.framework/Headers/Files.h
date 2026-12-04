@@ -646,6 +646,22 @@ enum {
     bL2PCanMapFileBlocks = 9,
 };
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus PBFSCopyFileSync(FSRefParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus PBFSCopyFileAsync(FSRefParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus PBFlushVolumeSync(FSRefParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus PBFlushVolumeAsync(FSRefParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 enum {
     fOnDesk = 1,
     fHasBundle = 8192,

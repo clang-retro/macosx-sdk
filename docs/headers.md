@@ -1897,7 +1897,10 @@ The CoreServices interfaces of 10.6 and 10.7 are in
 - Metadata: `MDItemCreateWithURL` and the attributes of 10.6,
   `MDItemsCreateWithURLs` and the attributes of 10.7, the indexed query
   scopes and the dispatch queue and block functions of `MDQuery`, and
-  the labels of 10.7 (`MDLabel.h`).
+  the labels of 10.7 (`MDLabel.h`). `MDLineage.h` has the file lineage
+  functions, which only 10.5 has.
+- CarbonCore: `PBFSCopyFileSync`, `PBFlushVolumeSync` (and their
+  asynchronous forms) and `GetFolderNameUnicode` of 10.5.
 - SearchKit: the type identifier functions that 10.6 exports.
 - CarbonCore: `FSEventStreamSetDispatchQueue` (10.6) and the disk space
   recovery (`DiskSpaceRecovery.h`, 10.7). `DiskSpaceRecovery.h` is

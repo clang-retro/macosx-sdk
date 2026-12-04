@@ -11,5 +11,6 @@
 #include <Metadata/MDQuery.h>
 #include <Metadata/MDSchema.h>
 #include <Metadata/MDLabel.h>
+#include <Metadata/MDLineage.h>
 
 #endif /* __METADATA__ */

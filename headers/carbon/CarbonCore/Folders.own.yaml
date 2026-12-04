@@ -29,3 +29,4 @@
 
 - proto: "OSErr FSpDetermineIfSpecIsEnclosedByFolder(short inDomainOrVRefNum, OSType inFolderType, const FSSpec *inSpec, Boolean *outResult)"
 - proto: "OSStatus FolderManagerRegisterCallNotificationProcs(OSType signature, void *refCon, UInt32 options)"
+- {proto: "OSStatus GetFolderNameUnicode(FSVolumeRefNum vRefNum, OSType foldType, FSVolumeRefNum *foundVRefNum, HFSUniStr255 *name)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}

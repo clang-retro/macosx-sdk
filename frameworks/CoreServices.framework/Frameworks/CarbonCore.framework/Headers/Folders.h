@@ -60,6 +60,10 @@ extern OSErr FSpDetermineIfSpecIsEnclosedByFolder(short inDomainOrVRefNum, OSTyp
 
 extern OSStatus FolderManagerRegisterCallNotificationProcs(OSType signature, void *refCon, UInt32 options) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus GetFolderNameUnicode(FSVolumeRefNum vRefNum, OSType foldType, FSVolumeRefNum *foundVRefNum, HFSUniStr255 *name) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

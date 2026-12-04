@@ -1,8 +1,9 @@
 /*
  * carbon105.c: take the address of the Carbon functions that the headers
  * of Mac OS X 10.5 to 10.7 declare to close the gaps of the parity
- * measurement (and the QuickTime functions of 10.5), so that the program
- * links against the stubs of Carbon and QuickTime.
+ * measurement (and the QuickTime and Core Services functions of 10.5), so
+ * that the program links against the stubs of Carbon, QuickTime and Core
+ * Services.
  * The functions that only the 32-bit libraries export are for 32-bit code.
  */
 #include <Carbon/Carbon.h>
@@ -61,6 +62,18 @@ int main(void)
 		(void *)RemoveStandardEventHandler,
 		(void *)TXNShowOffset,
 #endif
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+		(void *)PBFSCopyFileSync,
+		(void *)PBFSCopyFileAsync,
+		(void *)PBFlushVolumeSync,
+		(void *)PBFlushVolumeAsync,
+		(void *)GetFolderNameUnicode,
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060
+		(void *)MDLineageCreate,
+		(void *)MDLineageSetOnFile,
+		(void *)MDLineageCopyLeafDescendants,
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050 && !__LP64__
 		(void *)QTAudioContextRegisterInsert,

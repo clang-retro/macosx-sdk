@@ -449,3 +449,7 @@
     - {name: bSupportsNamedForks, value: 7}
     - {name: bSupportsSubtreeIterators, value: 8}
     - {name: bL2PCanMapFileBlocks, value: 9}
+- {proto: "OSStatus PBFSCopyFileSync(FSRefParamPtr paramBlock)", if: &v105c "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "OSStatus PBFSCopyFileAsync(FSRefParamPtr paramBlock)", if: *v105c}
+- {proto: "OSStatus PBFlushVolumeSync(FSRefParamPtr paramBlock)", if: *v105c}
+- {proto: "OSStatus PBFlushVolumeAsync(FSRefParamPtr paramBlock)", if: *v105c}
