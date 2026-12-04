@@ -743,6 +743,50 @@ extern OSErr QTPhotoDefineHuffmanTable(ComponentInstance codec, short componentN
 
 extern OSErr QTPhotoDefineQuantizationTable(ComponentInstance codec, short componentNumber, unsigned char *table) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern void CompAdd(wide *src, wide *dst) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CompSub(wide *src, wide *dst) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CompNeg(wide *dst) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CompShift(wide *src, short shift) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CompMul(long src1, long src2, wide *dst) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long CompDiv(wide *numerator, long denominator, long *remainder) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CompFixMul(wide *compSrc, Fixed fixSrc, wide *compDst) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CompMulDiv(wide *co, long mul, long divisor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CompMulDivTrunc(wide *co, long mul, long divisor, long *remainder) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern long CompCompare(const wide *a, const wide *minusb) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern unsigned long CompSquareRoot(const wide *src) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed FixMulDiv(Fixed src, Fixed mul, Fixed divisor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed UnsignedFixMulDiv(Fixed src, Fixed mul, Fixed divisor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fract FracSinCos(Fixed degree, Fract *cosOut) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed FixExp2(Fixed src) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed FixLog2(Fixed src) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Fixed FixPow(Fixed base, Fixed exp) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GDHasScale(GDHandle gdh, short depth, Fixed *scale) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GDGetScale(GDHandle gdh, Fixed *scale, short *flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr GDSetScale(GDHandle gdh, Fixed scale, short flags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QuadToQuadMatrix(const Fixed *source, const Fixed *dest, MatrixRecord *map) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetSequenceProgressProc(ImageSequence seqID, ICMProgressProcRecord *progressProc) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 #if !__LP64__
 struct MovieRecord {
     SInt32 data[1];

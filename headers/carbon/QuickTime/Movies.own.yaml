@@ -844,3 +844,150 @@
 - proto: "OSErr RemoveMovieApertureModeDimensions(Movie movie)"
 - proto: "OSErr RemoveTrackApertureModeDimensions(Track track)"
 - proto: "OSErr SetTrackApertureModeDimensionsUsingSampleDescription(Track track, SampleDescriptionHandle sampleDesc)"
+
+# -- Sound descriptions (QuickTime 7) ----------------------------------
+
+- include: "CoreAudio/CoreAudioTypes.h"
+- typedef: {name: QTSoundDescriptionKind, type: UInt32}
+- enum:
+    values:
+    - {name: kQTSoundDescriptionKind_Movie_Version0, value: "'mvv0'"}
+    - {name: kQTSoundDescriptionKind_Movie_Version1, value: "'mvv1'"}
+    - {name: kQTSoundDescriptionKind_Movie_Version2, value: "'mvv2'"}
+    - {name: kQTSoundDescriptionKind_Movie_LowestPossibleVersion, value: "'lpv0'"}
+- proto: "OSStatus QTSoundDescriptionCreate(AudioStreamBasicDescription *inASBD, AudioChannelLayout *inLayout, ByteCount inLayoutSize, void *inMagicCookie, ByteCount inMagicCookieSize, QTSoundDescriptionKind inRequestedKind, SoundDescriptionHandle *outSoundDesc)"
+- proto: "OSStatus QTSoundDescriptionConvert(QTSoundDescriptionKind fromKind, SoundDescriptionHandle fromDescription, QTSoundDescriptionKind toKind, SoundDescriptionHandle *toDescription)"
+- proto: "OSStatus QTSoundDescriptionGetPropertyInfo(SoundDescriptionHandle inDesc, QTPropertyClass inPropClass, QTPropertyID inPropID, QTPropertyValueType *outPropType, ByteCount *outPropValueSize, UInt32 *outPropertyFlags)"
+- proto: "OSStatus QTSoundDescriptionGetProperty(SoundDescriptionHandle inDesc, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, QTPropertyValuePtr outPropValueAddress, ByteCount *outPropValueSizeUsed)"
+- proto: "OSStatus QTSoundDescriptionSetProperty(SoundDescriptionHandle inDesc, QTPropertyClass inPropClass, QTPropertyID inPropID, ByteCount inPropValueSize, ConstQTPropertyValuePtr inPropValueAddress)"
+- proto: "OSErr QTSampleTableGetNextAttributeChange(QTSampleTableRef sampleTable, SInt64 startSampleNum, Boolean forwards, SInt64 *sampleNumOut)"
+
+# -- Text, tweens and HREF utilities -------------------------------------
+
+- proto: "OSErr ITextAddString(QTAtomContainer container, QTAtom parentAtom, RegionCode theRegionCode, ConstStr255Param theString)"
+- proto: "OSErr ITextRemoveString(QTAtomContainer container, QTAtom parentAtom, RegionCode theRegionCode, long flags)"
+- proto: "OSErr ITextGetString(QTAtomContainer container, QTAtom parentAtom, RegionCode requestedRegion, RegionCode *foundRegion, StringPtr theString)"
+- proto: "OSErr MovieSearchText(Movie theMovie, Ptr text, long size, long searchFlags, Track *searchTrack, TimeValue *searchTime, long *searchOffset)"
+- proto: "OSErr QTDoTweenPtr(QTTweener tween, TimeValue atTime, Ptr result, long resultSize)"
+- proto: "OSErr QTParseTextHREF(char *href, SInt32 hrefLen, QTAtomContainer *outContainer)"
+- proto: "OSErr QTGetConnectionSpeedFromPrefs(long *pConnectionSpeed)"
+
+# -- Scheduled bandwidth -------------------------------------------------
+
+- struct:
+    name: QTScheduledBandwidthRequestRecord
+    members:
+    - {name: recordSize, type: long}
+    - {name: priority, type: long}
+    - {name: dataRate, type: long}
+    - {name: startTime, type: CompTimeValue}
+    - {name: duration, type: CompTimeValue}
+    - {name: prerollDuration, type: CompTimeValue}
+    - {name: scale, type: TimeScale}
+    - {name: base, type: TimeBase}
+- typedef: {name: QTScheduledBandwidthRequestPtr, type: QTScheduledBandwidthRequestRecord*}
+- proto: "OSErr QTScheduledBandwidthRequest(QTScheduledBandwidthRequestPtr scheduleRec, QTBandwidthNotificationUPP notificationCallback, void *refcon, QTScheduledBandwidthReference *sbr, long flags)"
+- proto: "OSErr QTScheduledBandwidthRelease(QTScheduledBandwidthReference sbr, long flags)"
+
+# -- QuickTime Media Layer services ------------------------------------
+
+- typedef: {name: QTMLMutex, type: struct OpaqueQTMLMutex*}
+- proto: "QTMLMutex QTMLCreateMutex(void)"
+- proto: "void QTMLDestroyMutex(QTMLMutex mu)"
+- proto: "void QTMLGrabMutex(QTMLMutex mu)"
+- proto: "Boolean QTMLTryGrabMutex(QTMLMutex mu)"
+- proto: "void QTMLReturnMutex(QTMLMutex mu)"
+- proto: "void QTMLYieldCPU(void)"
+- proto: "void QTMLYieldCPUTime(long milliSecs, unsigned long flags)"
+- proto: "void CheckQuickTimeRegistration(void *registrationKey, long flags)"
+
+# -- The video media handler -------------------------------------------
+
+- proto: "ComponentResult VideoMediaResetStatistics(MediaHandler mh)"
+- proto: "ComponentResult VideoMediaGetStatistics(MediaHandler mh)"
+- proto: "ComponentResult VideoMediaGetStallCount(MediaHandler mh, unsigned long *stalls)"
+- proto: "ComponentResult VideoMediaSetCodecParameter(MediaHandler mh, CodecType cType, OSType parameterID, long parameterChangeSeed, void *dataPtr, long dataSize)"
+- proto: "ComponentResult VideoMediaGetCodecParameter(MediaHandler mh, CodecType cType, OSType parameterID, Handle outParameterData)"
+
+# -- The text media handler --------------------------------------------
+
+- proto: "ComponentResult TextMediaSetTextProc(MediaHandler mh, TextMediaUPP TextProc, long refcon)"
+- proto: "ComponentResult TextMediaAddTextSample(MediaHandler mh, Ptr text, unsigned long size, short fontNumber, short fontSize, Style textFace, RGBColor *textColor, RGBColor *backColor, short textJustification, Rect *textBox, long displayFlags, TimeValue scrollDelay, short hiliteStart, short hiliteEnd, RGBColor *rgbHiliteColor, TimeValue duration, TimeValue *sampleTime)"
+- proto: "ComponentResult TextMediaAddTESample(MediaHandler mh, TEHandle hTE, RGBColor *backColor, short textJustification, Rect *textBox, long displayFlags, TimeValue scrollDelay, short hiliteStart, short hiliteEnd, RGBColor *rgbHiliteColor, TimeValue duration, TimeValue *sampleTime)"
+- proto: "ComponentResult TextMediaAddHiliteSample(MediaHandler mh, short hiliteStart, short hiliteEnd, RGBColor *rgbHiliteColor, TimeValue duration, TimeValue *sampleTime)"
+- proto: "ComponentResult TextMediaDrawRaw(MediaHandler mh, GWorldPtr gw, GDHandle gd, void *data, long dataSize, TextDescriptionHandle tdh)"
+- proto: "ComponentResult TextMediaSetTextProperty(MediaHandler mh, TimeValue atMediaTime, long propertyType, void *data, long dataSize)"
+- proto: "ComponentResult TextMediaRawSetup(MediaHandler mh, GWorldPtr gw, GDHandle gd, void *data, long dataSize, TextDescriptionHandle tdh, TimeValue sampleDuration)"
+- proto: "ComponentResult TextMediaRawIdle(MediaHandler mh, GWorldPtr gw, GDHandle gd, TimeValue sampleTime, long flagsIn, long *flagsOut)"
+- proto: "ComponentResult TextMediaGetTextProperty(MediaHandler mh, TimeValue atMediaTime, long propertyType, void *data, long dataSize)"
+- proto: "ComponentResult TextMediaFindNextText(MediaHandler mh, Ptr text, long size, short findFlags, TimeValue startTime, TimeValue *foundTime, TimeValue *foundDuration, long *offset)"
+- proto: "ComponentResult TextMediaHiliteTextSample(MediaHandler mh, TimeValue sampleTime, short hiliteStart, short hiliteEnd, RGBColor *rgbHiliteColor)"
+- proto: "ComponentResult TextMediaSetTextSampleData(MediaHandler mh, void *data, OSType dataType)"
+
+# -- The sprite media handler ------------------------------------------
+
+- struct:
+    name: QTRuntimeSpriteDescStruct
+    members:
+    - {name: version, type: long}
+    - {name: spriteID, type: QTAtomID}
+    - {name: imageIndex, type: short}
+    - {name: matrix, type: MatrixRecord}
+    - {name: visible, type: short}
+    - {name: layer, type: short}
+    - {name: graphicsMode, type: ModifierTrackGraphicsModeRecord}
+    - {name: actionHandlingSpriteID, type: QTAtomID}
+- typedef: {name: QTRuntimeSpriteDescPtr, type: QTRuntimeSpriteDescStruct*}
+- proto: "ComponentResult SpriteMediaSetProperty(MediaHandler mh, short spriteIndex, long propertyType, void *propertyValue)"
+- proto: "ComponentResult SpriteMediaGetProperty(MediaHandler mh, short spriteIndex, long propertyType, void *propertyValue)"
+- proto: "ComponentResult SpriteMediaHitTestSprites(MediaHandler mh, long flags, Point loc, short *spriteHitIndex)"
+- proto: "ComponentResult SpriteMediaCountSprites(MediaHandler mh, short *numSprites)"
+- proto: "ComponentResult SpriteMediaCountImages(MediaHandler mh, short *numImages)"
+- proto: "ComponentResult SpriteMediaGetIndImageDescription(MediaHandler mh, short imageIndex, ImageDescriptionHandle imageDescription)"
+- proto: "ComponentResult SpriteMediaGetDisplayedSampleNumber(MediaHandler mh, long *sampleNum)"
+- proto: "ComponentResult SpriteMediaGetSpriteName(MediaHandler mh, QTAtomID spriteID, Str255 spriteName)"
+- proto: "ComponentResult SpriteMediaGetImageName(MediaHandler mh, short imageIndex, Str255 imageName)"
+- proto: "ComponentResult SpriteMediaSetSpriteProperty(MediaHandler mh, QTAtomID spriteID, long propertyType, void *propertyValue)"
+- proto: "ComponentResult SpriteMediaGetSpriteProperty(MediaHandler mh, QTAtomID spriteID, long propertyType, void *propertyValue)"
+- proto: "ComponentResult SpriteMediaHitTestAllSprites(MediaHandler mh, long flags, Point loc, QTAtomID *spriteHitID)"
+- proto: "ComponentResult SpriteMediaHitTestOneSprite(MediaHandler mh, QTAtomID spriteID, long flags, Point loc, Boolean *wasHit)"
+- proto: "ComponentResult SpriteMediaSpriteIndexToID(MediaHandler mh, short spriteIndex, QTAtomID *spriteID)"
+- proto: "ComponentResult SpriteMediaSpriteIDToIndex(MediaHandler mh, QTAtomID spriteID, short *spriteIndex)"
+- proto: "ComponentResult SpriteMediaGetSpriteActionsForQTEvent(MediaHandler mh, QTEventRecordPtr event, QTAtomID spriteID, QTAtomContainer *container, QTAtom *atom)"
+- proto: "ComponentResult SpriteMediaSetActionVariable(MediaHandler mh, QTAtomID variableID, const float *value)"
+- proto: "ComponentResult SpriteMediaGetActionVariable(MediaHandler mh, QTAtomID variableID, float *value)"
+- proto: "ComponentResult SpriteMediaGetIndImageProperty(MediaHandler mh, short imageIndex, long imagePropertyType, void *imagePropertyValue)"
+- proto: "ComponentResult SpriteMediaNewSprite(MediaHandler mh, QTRuntimeSpriteDescPtr newSpriteDesc)"
+- proto: "ComponentResult SpriteMediaDisposeSprite(MediaHandler mh, QTAtomID spriteID)"
+- proto: "ComponentResult SpriteMediaSetActionVariableToString(MediaHandler mh, QTAtomID variableID, Ptr theCString)"
+- proto: "ComponentResult SpriteMediaGetActionVariableAsString(MediaHandler mh, QTAtomID variableID, Handle *theCString)"
+- proto: "ComponentResult SpriteMediaNewImage(MediaHandler mh, Handle dataRef, OSType dataRefType, QTAtomID desiredID)"
+- proto: "ComponentResult SpriteMediaDisposeImage(MediaHandler mh, short imageIndex)"
+- proto: "ComponentResult SpriteMediaImageIndexToID(MediaHandler mh, short imageIndex, QTAtomID *imageID)"
+- proto: "ComponentResult SpriteMediaImageIDToIndex(MediaHandler mh, QTAtomID imageID, short *imageIndex)"
+
+# -- The Flash media handler -------------------------------------------
+
+- proto: "ComponentResult FlashMediaSetPan(MediaHandler mh, short xPercent, short yPercent)"
+- proto: "ComponentResult FlashMediaSetZoom(MediaHandler mh, short factor)"
+- proto: "ComponentResult FlashMediaSetZoomRect(MediaHandler mh, long left, long top, long right, long bottom)"
+- proto: "ComponentResult FlashMediaGetRefConBounds(MediaHandler mh, long refCon, long *left, long *top, long *right, long *bottom)"
+- proto: "ComponentResult FlashMediaGetRefConID(MediaHandler mh, long refCon, long *refConID)"
+- proto: "ComponentResult FlashMediaIDToRefCon(MediaHandler mh, long refConID, long *refCon)"
+- proto: "ComponentResult FlashMediaGetDisplayedFrameNumber(MediaHandler mh, long *flashFrameNumber)"
+- proto: "ComponentResult FlashMediaFrameNumberToMovieTime(MediaHandler mh, long flashFrameNumber, TimeValue *movieTime)"
+- proto: "ComponentResult FlashMediaFrameLabelToMovieTime(MediaHandler mh, Ptr theLabel, TimeValue *movieTime)"
+- proto: "ComponentResult FlashMediaGetFlashVariable(MediaHandler mh, char *path, char *name, Handle *theVariableCStringOut)"
+- proto: "ComponentResult FlashMediaSetFlashVariable(MediaHandler mh, char *path, char *name, char *value, Boolean updateFocus)"
+- proto: "ComponentResult FlashMediaDoButtonActions(MediaHandler mh, char *path, long buttonID, long transition)"
+- proto: "ComponentResult FlashMediaGetSupportedSwfVersion(MediaHandler mh, UInt8 *swfVersion)"
+
+# -- The movie media handler -------------------------------------------
+
+- proto: "ComponentResult MovieMediaGetChildDoMCActionCallback(MediaHandler mh, DoMCActionUPP *doMCActionCallbackProc, long *refcon)"
+- proto: "ComponentResult MovieMediaGetDoMCActionCallback(MediaHandler mh, DoMCActionUPP *doMCActionCallbackProc, long *refcon)"
+- proto: "ComponentResult MovieMediaGetCurrentMovieProperty(MediaHandler mh, OSType whichProperty, void *value)"
+- proto: "ComponentResult MovieMediaGetCurrentTrackProperty(MediaHandler mh, long trackID, OSType whichProperty, void *value)"
+- proto: "ComponentResult MovieMediaGetChildMovieDataReference(MediaHandler mh, QTAtomID dataRefID, short dataRefIndex, OSType *dataRefType, Handle *dataRef, QTAtomID *dataRefIDOut, short *dataRefIndexOut)"
+- proto: "ComponentResult MovieMediaSetChildMovieDataReference(MediaHandler mh, QTAtomID dataRefID, OSType dataRefType, Handle dataRef)"
+- proto: "ComponentResult MovieMediaLoadChildMovieFromDataReference(MediaHandler mh, QTAtomID dataRefID)"

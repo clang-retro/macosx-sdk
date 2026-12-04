@@ -215,6 +215,18 @@ extern OSErr QTSPresGetIndSourcer(QTSPresentation inPresentation, QTSStream inSt
 
 extern OSErr QTSNewSourcer(void *params, const QTAtomContainer inSourcerSettings, SInt32 inFlags, ComponentInstance *outSourcer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern OSErr QTSPresGetActiveSegment(QTSPresentation inPresentation, QTSStream inStream, TimeValue *outStartTime, TimeValue *outDuration) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPresSetActiveSegment(QTSPresentation inPresentation, QTSStream inStream, TimeValue inStartTime, TimeValue inDuration) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPresInvalidateRegion(QTSPresentation inPresentation, RgnHandle inRegion) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPresPreview(QTSPresentation inPresentation, QTSStream inStream, const TimeValue64 *inTimeValue, Fixed inRate, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSPresSetVisualContext(QTSPresentation inPresentation, QTSStream inStream, QTVisualContextRef inVisualContext) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
+extern OSErr QTSPresGetVisualContext(QTSPresentation inPresentation, QTSStream inStream, QTVisualContextRef *outVisualContext) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+
 extern OSErr QTSNewStreamBuffer(UInt32 inDataSize, SInt32 inFlags, QTSStreamBuffer **outStreamBuffer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern void QTSFreeMessage(QTSStreamBuffer *inMessage) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
@@ -244,6 +256,22 @@ extern OSErr QTSFindMediaPacketizerForTrack(Track inTrack, long inSampleDescInde
 extern OSErr QTSFindMediaPacketizerForPayloadID(long payloadID, SInt32 inFlags, QTAtomContainer *outPacketizerList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr QTSFindMediaPacketizerForPayloadName(const char *payloadName, SInt32 inFlags, QTAtomContainer *outPacketizerList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr InitializeQTS(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr TerminateQTS(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void * QTSAllocMemPtr(UInt32 inByteCount, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void QTSReleaseMemPtr(void *inMemPtr, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSAllocBuffer(SInt32 inSize, SInt32 inFlags, QTSStreamBuffer **outStreamBuffer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSDuplicateMessage(QTSStreamBuffer *inMessage, SInt32 inFlags, QTSStreamBuffer **outDuplicatedMessage) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSSetNetworkAppName(const char *inAppName, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSGetNetworkAppName(SInt32 inFlags, char **outCStringPtr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern ComponentResult QTSMediaSetInfo(MediaHandler mh, OSType inSelector, void *ioParams) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -316,8 +344,6 @@ extern ComponentResult RTPMPDoUserDialog(RTPMediaPacketizer rtpm, ModalFilterUPP
 extern ComponentResult RTPMPSetSettingsFromAtomContainerAtAtom(RTPMediaPacketizer rtpm, QTAtomContainer inContainer, QTAtom inParentAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern ComponentResult RTPMPGetSettingsIntoAtomContainerAtAtom(RTPMediaPacketizer rtpm, QTAtomContainer inOutContainer, QTAtom inParentAtom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-extern ComponentResult RTPMPGetSettingsAsText(RTPMediaPacketizer rtpm, Handle *text) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern ComponentResult RTPMPGetSettings(RTPMediaPacketizer rtpm, QTAtomContainer *outSettings, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
@@ -431,6 +457,12 @@ extern QTSPanelFilterUPP NewQTSPanelFilterUPP(QTSPanelFilterProcPtr userRoutine)
 extern void DisposeQTSPanelFilterUPP(QTSPanelFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 extern Boolean InvokeQTSPanelFilterUPP(QTSPanelFilterParams *inParams, void *inRefCon, QTSPanelFilterUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 
+extern OSErr QTSPresSettingsDialogWithFilters(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags, OSType *inSettingsType, UInt32 inNumSettingsTypes, Str255 inTitle, Handle inPictHandle, QTSPanelFilterUPP inPanelFilterProc, void *inPanelFilterProcRefCon) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern OSErr QTSPresGetSettingsAsText(QTSPresentation inPresentation, QTSStream inStream, SInt32 inFlags, OSType inSettingsType, Handle *outText, QTSPanelFilterUPP inPanelFilterProc, void *inPanelFilterProcRefCon) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern ComponentResult RTPMPGetSettingsAsText(RTPMediaPacketizer rtpm, Handle *text) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 typedef struct QTSStatHelperRecord *QTSStatHelper;
 
 typedef struct QTSStatHelperNextParams QTSStatHelperNextParams;
@@ -446,6 +478,12 @@ extern OSErr QTSStatHelperResetIter(QTSStatHelper inStatHelper) AVAILABLE_MAC_OS
 extern Boolean QTSStatHelperNext(QTSStatHelper inStatHelper, QTSStatHelperNextParams *ioParams) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern UInt32 QTSStatHelperGetNumStats(QTSStatHelper inStatHelper) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSInsertStatistic(QTAtomContainer inContainer, QTAtom inParentAtom, OSType inStatType, void *inStatData, UInt32 inStatDataLength, OSType inStatDataFormat, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSInsertStatisticName(QTAtomContainer inContainer, QTAtom inParentAtom, OSType inStatType, const char *inStatName, UInt32 inStatNameLength) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSInsertStatisticUnits(QTAtomContainer inContainer, QTAtom inParentAtom, OSType inStatType, const char *inUnitsName, UInt32 inUnitsNameLength) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 typedef struct QTSTransportPref QTSTransportPref;
 
