@@ -282,6 +282,13 @@ the byte order of `apr.h` from `__LP64__` and `__BIG_ENDIAN__`. The
 APR-util of 10.7 has the LDAP functions (`--with-ldap`, OpenLDAP),
 thus `APR_HAS_LDAP` is 1 in 10.7.
 
+The audit library (libbsm) of 10.6 and 10.7 is OpenBSM 1.1 (OpenBSM-21),
+in place of bsm-2.11 of 10.5. The manifests install `bsm/libbsm.h`,
+`bsm/audit_filter.h` and `bsm/audit_uevents.h`, as the Xcode project
+does. `headers/patches-10.7/bsm-libbsm.h.patch` adds the functions of
+the audit session flags of 10.7 (`audit_get_sflags`, `au_sflagstostr`
+and others), which OpenBSM 1.1 does not have.
+
 Use the headers as the projects tell:
 
 - APR and Subversion: give `-I$SDK/usr/include/apr-1` (the output of

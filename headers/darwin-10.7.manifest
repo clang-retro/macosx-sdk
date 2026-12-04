@@ -735,3 +735,5 @@ subversion-1/svn_utf.h	subversion-52/subversion/subversion/include/svn_utf.h	cop
 subversion-1/svn_version.h	subversion-52/subversion/subversion/include/svn_version.h	copy
 subversion-1/svn_wc.h	subversion-52/subversion/subversion/include/svn_wc.h	copy
 subversion-1/svn_xml.h	subversion-52/subversion/subversion/include/svn_xml.h	copy
+# libbsm.h of OpenBSM 1.1; headers/patches-10.7/bsm-libbsm.h.patch adds the session flags of 10.7.
+bsm/libbsm.h	OpenBSM-21/openbsm/bsm/libbsm.h	copy

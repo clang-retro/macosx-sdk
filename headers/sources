@@ -178,3 +178,6 @@ subversion subversion-52
 # libxml2, include-libs-10.6/ and include-libs-10.7/).
 libxml2 libxml2-21.15.1
 libxslt libxslt-10.10
+# The audit library (libbsm) of Mac OS X 10.6 and 10.7: OpenBSM 1.1
+# (headers/darwin-10.6.manifest and darwin-10.7.manifest).
+OpenBSM OpenBSM-21

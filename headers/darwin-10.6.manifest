@@ -766,3 +766,7 @@ subversion-1/svn_utf.h	subversion-35/subversion/subversion/include/svn_utf.h	cop
 subversion-1/svn_version.h	subversion-35/subversion/subversion/include/svn_version.h	copy
 subversion-1/svn_wc.h	subversion-35/subversion/subversion/include/svn_wc.h	copy
 subversion-1/svn_xml.h	subversion-35/subversion/subversion/include/svn_xml.h	copy
+# The audit library of Mac OS X 10.6 and 10.7 (OpenBSM 1.1), in place of bsm-2.11 of 10.5.
+bsm/audit_filter.h	OpenBSM-21/openbsm/bsm/audit_filter.h	copy
+bsm/audit_uevents.h	OpenBSM-21/openbsm/bsm/audit_uevents.h	copy
+bsm/libbsm.h	OpenBSM-21/openbsm/bsm/libbsm.h	copy
