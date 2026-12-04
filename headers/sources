@@ -163,3 +163,10 @@ libsecurity_checkpw libsecurity_checkpw-55000
 libsecurity_manifest libsecurity_manifest-55000
 libsecurity_sd_cspdl libsecurity_sd_cspdl-55003
 Security Security-55179.1
+# APR, APR-util and Subversion of Mac OS X 10.6 (APR 1.3.5, APR-util
+# 1.3.7, Subversion 1.6.5) and 10.7 (APR 1.4.5, APR-util 1.3.12,
+# Subversion 1.6.18) (headers/darwin-10.6.manifest and darwin-10.7.manifest).
+apr apr-23
+subversion subversion-35
+apr apr-30
+subversion subversion-52

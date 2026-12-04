@@ -1,0 +1,19 @@
+# The values that the configure script of APR-util 1.3.7 (apr-23, Mac OS X
+# 10.6) and 1.3.12 (apr-30, Mac OS X 10.7) gives for include/apu.h.in.
+# The Makefiles give --without-berkeley-db. The values are those of
+# headers/configure/apu.h.values (Mac OS X 10.5), and 0 for the FreeTDS,
+# ODBC and Oracle drivers that APR-util 1.3 adds.
+apu_have_sdbm 1
+apu_have_gdbm 0
+apu_have_ndbm 0
+apu_have_db 0
+apu_db_version 0
+apu_have_pgsql 0
+apu_have_mysql 0
+apu_have_sqlite3 1
+apu_have_sqlite2 0
+have_apr_iconv 0
+have_iconv 1
+apu_have_freetds 0
+apu_have_odbc 0
+apu_have_oracle 0

@@ -263,6 +263,25 @@ The values come from the configure scripts and from the libraries of
 10.5: for example, libaprutil has the SQLite 3 driver but no LDAP
 functions, thus `APU_HAVE_SQLITE3` is 1 and `APR_HAS_LDAP` is 0.
 
+Mac OS X 10.6 and 10.7 have newer versions of APR, APR-util and
+Subversion. `headers/darwin-10.6.manifest` and
+`headers/darwin-10.7.manifest` install their headers into
+`include-10.6/` and `include-10.7/`, in place of those of 10.5:
+
+| Release | APR | APR-util | Subversion | Projects |
+| --- | --- | --- | --- | --- |
+| 10.6 | 1.3.5 | 1.3.7 | 1.6.5 | apr-23, subversion-35 |
+| 10.7 | 1.4.5 | 1.3.12 | 1.6.18 | apr-30, subversion-52 |
+
+The `configure106` and `configure107` changes do the same as
+`configure`, with the values for 10.6 and 10.7. A fifth column of the
+manifest can give an ed script of the project. The change applies the
+script after the values, as the Makefile of the project does. For
+example, `fix-apr.h.ed` of the APR project makes the 64-bit types and
+the byte order of `apr.h` from `__LP64__` and `__BIG_ENDIAN__`. The
+APR-util of 10.7 has the LDAP functions (`--with-ldap`, OpenLDAP),
+thus `APR_HAS_LDAP` is 1 in 10.7.
+
 Use the headers as the projects tell:
 
 - APR and Subversion: give `-I$SDK/usr/include/apr-1` (the output of

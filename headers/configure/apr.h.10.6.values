@@ -1,0 +1,133 @@
+# The values that the configure script of APR 1.3.5 (apr-23) gives for
+# include/apr.h.in on Mac OS X 10.6 (Darwin 10, 32-bit Intel). The values
+# are those of headers/configure/apr.h.values (Mac OS X 10.5), and the
+# values of the names that this APR version adds. The fix-apr.h.ed
+# script of apr-23 then makes the 64-bit types, the byte order, the size of
+# a pointer and the formats from __LP64__ and __BIG_ENDIAN__.
+arpa_ineth 1
+conioh 0
+crypth 0
+ctypeh 1
+direnth 1
+errnoh 1
+fcntlh 1
+ioh 0
+limitsh 1
+netdbh 1
+netinet_inh 1
+netinet_sctph 0
+netinet_sctp_uioh 0
+netinet_tcph 1
+pthreadh 1
+semaphoreh 1
+signalh 1
+stdargh 1
+stdint 1
+stdioh 1
+stdlibh 1
+stringh 1
+stringsh 1
+sys_ioctlh 1
+sys_sendfileh 0
+sys_signalh 1
+sys_socketh 1
+sys_sockioh 1
+sys_syslimitsh 1
+sys_timeh 1
+sys_typesh 1
+sys_uioh 1
+sys_unh 1
+sys_waith 1
+timeh 1
+unistdh 1
+havemmaptmp 1
+havemmapshm 1
+havemmapzero 0
+haveshmgetanon 1
+haveshmget 1
+havemmapanon 1
+havebeosarea 0
+usemmaptmp 0
+usemmapshm 0
+usemmapzero 0
+useshmgetanon 0
+useshmget 1
+usemmapanon 1
+usebeosarea 0
+flockser 1
+sysvser 0
+posixser 0
+fcntlser 0
+procpthreadser 0
+pthreadser 1
+hasflockser 1
+hassysvser 1
+hasposixser 1
+hasfcntlser 1
+hasprocpthreadser 1
+proclockglobal 0
+have_corkable_tcp 1
+have_getrlimit 1
+have_in_addr 1
+have_inet_addr 1
+have_inet_network 1
+have_ipv6 1
+have_memmove 1
+have_setrlimit 1
+have_sigaction 1
+have_sigsuspend 1
+have_sigwait 1
+have_sa_storage 1
+have_strcasecmp 1
+have_strdup 1
+have_stricmp 0
+have_strncasecmp 1
+have_strnicmp 0
+have_strstr 1
+have_memchr 1
+struct_rlimit 1
+have_union_semun 1
+have_sctp 0
+sharedmem 1
+threads 1
+sendfile 1
+mmap 1
+fork 1
+rand 1
+oc 1
+aprdso 1
+acceptfilter 0
+aprlfs 0
+osuuid 1
+file_as_socket 1
+apr_charset_ebcdic 0
+apr_tcp_nopush_flag TCP_NOPUSH
+tcp_nodelay_inherited 1
+o_nonblock_inherited 1
+short_value short
+int_value int
+size_t_value size_t
+ssize_t_value ssize_t
+off_t_value off_t
+socklen_t_value socklen_t
+ssize_t_fmt #define APR_SSIZE_T_FMT "ld"
+size_t_fmt #define APR_SIZE_T_FMT "lu"
+pid_t_fmt #define APR_PID_T_FMT "d"
+proc_mutex_is_global 0
+eolstr \n
+bigendian 0
+have_iovec 1
+have_proc_invoked 0
+have_unicode_fs 0
+ino_t_value ino_t
+int64_literal #define APR_INT64_C(val) (val##LL)
+uint64_literal #define APR_UINT64_C(val) (val##ULL)
+int64_t_fmt #define APR_INT64_T_FMT "lld"
+uint64_t_fmt #define APR_UINT64_T_FMT "llu"
+uint64_t_hex_fmt #define APR_UINT64_T_HEX_FMT "llx"
+long_value long long
+off_t_fmt #define APR_OFF_T_FMT "lld"
+shlibpath_var DYLD_LIBRARY_PATH
+voidp_size 4
+windowsh 0
+winsock2h 0
