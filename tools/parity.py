@@ -163,7 +163,7 @@ UMBRELLAS = {
     "AppKit": ["AppKit.h", "psops.h"],
     "OpenGL": ["OpenGL.h", "gl.h", "glext.h", "glu.h", "CGLDevice.h", "CGLIOSurface.h"],
     "GLUT": ["glut.h", "tube.h", "glsmap.h"],
-    "AGL": ["agl.h", "aglRenderers.h"],
+    "AGL": ["agl.h", "aglRenderers.h", "glm.h"],
     "AudioUnit": ["AudioUnit.h", "AudioUnitCarbonView.h"],
     "Kerberos": ["Kerberos.h", "CredentialsCache2.h", "gssapi.h", "gssapi_krb5.h", "krb.h",
                  "KClient.h"],
@@ -1231,6 +1231,20 @@ PRIVATE = [
     (("Tk",), "c",
      r"ToAscii$|^print(Point|Rect|Region|WindowTitle)$|^(classicEventNames|msgNames)$",
      "debug helpers of Tk on Mac OS X (tkMacOSXDebug.c)"),
+    (("libcrypto",), "c",
+     r"^(EVP_(aes_(128|192|256)|bf|cast5|des|des_ede3?|rc2|rc5_32_12_16)_cfb|"
+     r"des_(cbc_cksum|cbc_encrypt|check_key_parity|ecb_encrypt|fixup_key_parity|is_weak_key|"
+     r"key_sched|pcbc_encrypt|quad_cksum|random_key|read_password|read_pw_string|"
+     r"string_to_key))$",
+     "old names that the OpenSSL headers give only as macros: the EVP_*_cfb ciphers are "
+     "EVP_*_cfb64 or EVP_*_cfb128 (evp.h), and the des_* functions of the old DES "
+     "interface are DES_* or _ossl_old_des_* (des_old.h, ui_compat.h)"),
+    (("libcrypto",), "c", r"^ec_GFp_simple_",
+     "internal functions of the elliptic curve module (ec_lcl.h); symhacks.h names them "
+     "only to shorten them on VMS"),
+    (("libcrypto",), "c", r"^(crypt|ftime)$",
+     "C library functions that the library also exports; unistd.h and sys/timeb.h declare "
+     "them"),
     (("libcurl",), "c", r"^(Curl_|curlx_)",
      "internal functions of libcurl; the public names start with curl_"),
     (("libcurl",), "c", r"^curl_(jmpenv|memdebug)$",

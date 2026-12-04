@@ -382,6 +382,7 @@ private groups.
 | Security | 108 | `SecKeychain...` and `SecCertificate...` of the 10.4 `*Priv.h` headers | Private on 10.4; the names that 10.5 makes public are declared for 10.5. |
 | IOBluetooth | 181 | `IOBluetooth...` C functions, `OBEXFileTransferServices...` 32, `IOBluetooth...` classes 20 | The `IOBluetooth...` names and classes that are left are probably private. No public C header for `OBEXFileTransferServices...` is known; the Objective-C class is declared. |
 | IOKit | 77 | `IOAccel...` 21, `IOPM...` 12, `IOPS...` 3 | `IOAccel` is in the Kernel headers (`IOAccelSurfaceConnect.h`); public status is not sure. |
+| libcrypto | 39 | `ec_GFp_simple_...` 14, `des_...` 13, `EVP_..._cfb` 10, `crypt`, `ftime` | Not real gaps. The headers are the same OpenSSL 0.9.7 headers as in Apple's SDK. The `EVP_..._cfb` and `des_...` names are macros there too, the `ec_GFp_simple_...` names are internal (`ec_lcl.h`), and `crypt` and `ftime` are in the C library headers. Apple's measurement counts names in the header text, thus it counts them. |
 
 ## Where the headers come from
 
@@ -448,7 +449,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Accelerate.framework | yes | 7075 | 2566 | 36% | 4492 | 99% |
 | AddressBook.framework | yes | 363 | 191 | 52% | 172 | 100% |
-| AGL.framework | yes | 71 | 42 | 59% | 9 | 67% |
+| AGL.framework | yes | 71 | 62 | 87% | 9 | 100% |
 | AppKit.framework | yes | 2477 | 1475 | 59% | 985 | 98% |
 | AppKitScripting.framework | no | 2 | 0 | 0% | 2 | - |
 | AppleScriptKit.framework | yes | 120 | 2 | 1% | 118 | 100% |
@@ -473,7 +474,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | DiscRecordingUI.framework | yes | 28 | 25 | 89% | 3 | 100% |
 | DiskArbitration.framework | yes | 131 | 78 | 59% | 53 | 100% |
 | DrawSprocket.framework | yes | 36 | 34 | 94% | 2 | 100% |
-| DVComponentGlue.framework | no | 25 | 0 | 0% | 4 | 0% |
+| DVComponentGlue.framework | yes | 25 | 21 | 84% | 4 | 100% |
 | DVDPlayback.framework | yes | 200 | 113 | 56% | 84 | 97% |
 | ExceptionHandling.framework | yes | 5 | 5 | 100% | 0 | 100% |
 | ForceFeedback.framework | yes | 20 | 20 | 100% | 0 | 100% |
@@ -543,5 +544,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 23 | 100% |
 | libxslt | yes | 228 | 225 | 98% | 3 | 100% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 34229 | 61% | 21366 | 99% |
+| **All** | | 55919 | 34270 | 61% | 21366 | 99% |
 <!-- parity table end -->
