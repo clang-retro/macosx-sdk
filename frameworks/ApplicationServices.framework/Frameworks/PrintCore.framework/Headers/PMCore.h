@@ -432,6 +432,14 @@ extern OSStatus PMSetProfile(PMPrintSettings printSettings, PMTag tag, const CMP
 
 extern OSStatus PMPaperCreate(PMPrinter printer, CFStringRef id, CFStringRef name, double width, double height, const PMPaperMargins *margins, PMPaper *paperP) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern OSStatus PMPrinterCopyState(PMPrinter printer, CFDictionaryRef *stateDict) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern OSStatus PMPrinterCreatePaperInfoListForMenu(PMPrinter printer, PMPageFormat pageFormat, CFArrayRef *paperInfoList) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

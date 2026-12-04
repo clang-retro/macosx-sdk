@@ -515,6 +515,7 @@
   if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
 - proto: "OSStatus PMTicketGetPPDDict(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFMutableDictionaryRef *dict)"
   if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- {proto: "CFArrayRef PMTicketCopyKeys(PMTicketRef ticket)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060"}
 - proto: "CFDictionaryRef PMTicketCreateDict(PMTicketRef ticket)"
   if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
 - proto: "OSStatus PMSessionGetTicketFromSession(PMPrintSession session, CFStringRef key, PMTicketRef *theTicket)"

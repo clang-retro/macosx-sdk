@@ -4,8 +4,8 @@
  * audio functions of 10.5, the Kerberos functions of 10.5 and 10.6, the
  * MIDI driver functions of CoreMIDI, the LAPACK 3.1.1 routines and the
  * IOSurface pixel buffers of 10.6, the Image Capture device module
- * functions, JavaScriptCore, Directory Service, NetFS, Audio Toolbox
- * and others), so that the program links against the stubs of
+ * functions, JavaScriptCore, Directory Service, NetFS, Audio Toolbox,
+ * System Configuration, PC/SC, DVD Playback, OpenGL and others), so that the program links against the stubs of
  * these frameworks.
  */
 #include <FWAUserLib/FWAUserLib.h>
@@ -17,6 +17,20 @@
 #include <JavaScriptCore/JavaScriptCore.h>
 #include <DirectoryService/DirectoryService.h>
 #include <AudioToolbox/AudioToolbox.h>
+#include <SystemConfiguration/SystemConfiguration.h>
+#include <PCSC/winscard.h>
+#include <DVDPlayback/DVDPlayback.h>
+#include <OpenGL/OpenGL.h>
+#include <IOKit/graphics/IOGraphicsLib.h>
+#include <AppleShareClientCore/afpHLMount.h>
+#include <Carbon/Carbon.h>
+#include <DiskArbitration/DiskArbitration.h>
+#include <Security/Security.h>
+#include <QuickLook/QuickLook.h>
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
+#include <OpenCL/opencl.h>
+#include <OpenCL/gcl_priv.h>
+#endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
 #include <NetFS/NetFSPlugin.h>
 #include <NetFS/NetFSUtil.h>
@@ -130,6 +144,17 @@ int main(void)
 			(void *)dsAppendAuthBufferWithAuthorityAttribute,
 			(void *)dsAppendAuthBufferWithAuthorityStrings,
 			(void *)dsServiceInformationAllocate,
+			(void *)SCardUnload,
+			(void *)IconRefToHIShape,
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1070
+			/* 10.7 deprecates these two functions. */
+			(void *)SecKeyGenerate,
+			(void *)SecKeyGetCredentials,
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1060
+			(void *)PMTicketCopyKeys,
+			(void *)QLPreviewRequestSetWebContent,
+#endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
 			(void *)JSContextGroupCreate,
 			(void *)JSGlobalContextCreateInGroup,
@@ -145,6 +170,18 @@ int main(void)
 			(void *)AudioQueueAllocateBufferWithPacketDescriptions,
 			(void *)AudioQueueNewOutputWithDispatchQueue,
 			(void *)AUEventListenerCreateWithDispatchQueue,
+			(void *)SCDynamicStoreSetDispatchQueue,
+			(void *)SCNetworkReachabilitySetDispatchQueue,
+			(void *)SCPreferencesSetDispatchQueue,
+			(void *)SCNetworkConnectionSetDispatchQueue,
+			(void *)&kSCNetworkInterfaceTypeIPSec,
+			(void *)DVDOpenMediaFileWithURL,
+			(void *)DVDIsValidMediaURL,
+			(void *)CGLSetFullScreenOnDisplay,
+			(void *)afp_LLMount,
+			(void *)afp_getmountinfo,
+			(void *)afp_GetURLFromURLRemountInfo,
+			(void *)PMPrinterCopyState,
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
 			(void *)JSValueMakeFromJSONString,
@@ -152,6 +189,17 @@ int main(void)
 			(void *)AudioConverterConvertComplexBuffer,
 			(void *)AudioQueueProcessingTapNew,
 			(void *)AudioQueueProcessingTapGetSourceAudio,
+			(void *)IOFBSetVirtualBounds,
+			(void *)PMPrinterCreatePaperInfoListForMenu,
+			(void *)&kAXAutocorrectedTextAttribute,
+			(void *)vImagePremultipliedAlphaBlend_BGRA8888,
+			(void *)DASessionSetDispatchQueue,
+			(void *)clSetKernelArgByNameAPPLE,
+			(void *)clCreateImageFromIOSurface2DAPPLE,
+			(void *)gcl_get_supported_image_formats,
+			(void *)gclExecKernelAPPLE,
+			(void *)gclSetKernelArgSamplerAPPLE,
+			(void *)gclRegisterBlockKernelMap,
 #endif
 		};
 

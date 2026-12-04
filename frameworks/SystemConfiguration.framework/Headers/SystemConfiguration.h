@@ -132,7 +132,15 @@ __BEGIN_DECLS
 		as the result of calling a System Configuration framework API.
 	@result Returns the last error encountered.
  */
+/*
+ * clang-retro macosx-sdk changed this declaration on 2026-12-04: it has
+ * a prototype from Mac OS X 10.6, as in the published documentation.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+int	SCError				(void);
+#else
 int	SCError				();
+#endif
 
 /*!
 	@function SCErrorString

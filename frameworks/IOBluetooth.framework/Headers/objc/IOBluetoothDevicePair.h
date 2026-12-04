@@ -1,13 +1,13 @@
 /*
  * IOBluetoothDevicePair.h: the pairing of the local device with a
- * remote device (10.7 and later).
+ * remote device (10.6 and later).
  * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
  * Written from the published IOBluetooth documentation.
  */
 #import <Foundation/Foundation.h>
 #import <IOBluetooth/Bluetooth.h>
 
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
 
 @class IOBluetoothDevice, NSString;
 

@@ -965,6 +965,10 @@ extern OSStatus PMTicketRemoveTicket(PMTicketRef ticket, CFStringRef typeToRemov
 extern OSStatus PMTicketGetPPDDict(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFMutableDictionaryRef *dict) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060
+extern CFArrayRef PMTicketCopyKeys(PMTicketRef ticket) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060
 extern CFDictionaryRef PMTicketCreateDict(PMTicketRef ticket) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 #endif

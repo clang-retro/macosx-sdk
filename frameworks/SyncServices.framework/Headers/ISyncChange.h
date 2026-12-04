@@ -19,6 +19,10 @@ extern NSString * const ISyncChangePropertySet;
 extern NSString * const ISyncChangePropertyClear;
 extern NSString * const ISyncChangePropertyNameKey;
 extern NSString * const ISyncChangePropertyValueKey;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The key of a change whose value is the default value of the property (10.6 and later). */
+extern NSString * const ISyncChangePropertyValueIsDefaultKey;
+#endif
 
 @interface ISyncChange : NSObject <NSCoding>
 + (id)changeWithType:(ISyncChangeType)type recordIdentifier:(NSString *)recordIdentifier changes:(NSArray *)changes;

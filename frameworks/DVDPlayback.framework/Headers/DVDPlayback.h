@@ -262,6 +262,12 @@ extern OSStatus DVDCloseMediaFile(void);
 extern OSStatus DVDOpenMediaVolume(FSRef *inVolume);
 extern OSStatus DVDCloseMediaVolume(void);
 extern OSStatus DVDGetMediaUniqueID(DVDDiscID outDiscID);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Media given by a URL (10.6 and later). */
+extern OSStatus DVDIsValidMediaURL(CFURLRef inRef, Boolean *outIsValid) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern OSStatus DVDOpenMediaFileWithURL(CFURLRef inFile) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+extern OSStatus DVDOpenMediaVolumeWithURL(CFURLRef inVolume) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 extern OSStatus DVDGetMediaVolumeName(char **outDiscVolumeName);
 extern OSStatus DVDGetMediaVolumeCFName(CFStringRef *outDiscVolumeCFName) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 

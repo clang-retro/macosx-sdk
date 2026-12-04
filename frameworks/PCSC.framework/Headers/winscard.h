@@ -127,6 +127,13 @@ extern "C"
 
 	long SCardSetAttrib(long hCard, unsigned long dwAttrId,
 		const unsigned char *pbAttr, unsigned long cbAttrLen) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+	/*
+	 * clang-retro macosx-sdk added this name of Mac OS X 10.5 on
+	 * 2026-12-04, written from the published PC/SC documentation.
+	 */
+	/* Unload the PC/SC library and release its resources. */
+	void SCardUnload(void) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 #endif
 

@@ -287,6 +287,10 @@ extern const CFStringRef kAXReplacementStringTextAttribute AVAILABLE_MAC_OS_X_VE
 
 extern const CFStringRef kAXMisspelledTextAttribute AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern CFStringRef kAXAutocorrectedTextAttribute AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 extern const CFStringRef kAXFontNameKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 extern const CFStringRef kAXFontFamilyKey AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;

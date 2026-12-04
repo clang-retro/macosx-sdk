@@ -96,6 +96,23 @@ extern kern_return_t
 IOFBSetBounds( io_connect_t connect,
 	    IOGBounds	* rect );
 
+/*
+ * clang-retro macosx-sdk added this function of Mac OS X 10.7 on
+ * 2026-12-04, written from the published I/O Kit documentation.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/*! @function IOFBSetVirtualBounds
+    @abstract Set the bounds of the framebuffer on the screen and in the desktop space.
+    @param connect The connect handle from IOServiceOpen() to an IOFramebuffer service.
+    @param screenBounds The bounds of the framebuffer on the screen.
+    @param desktopBounds The bounds of the framebuffer in the desktop space.
+    @result A kern_return_t error code. */
+extern kern_return_t
+IOFBSetVirtualBounds( io_connect_t connect,
+	    IOGBounds	* screenBounds,
+	    IOGBounds	* desktopBounds );
+#endif
+
 /*! @function IOFBGetCurrentDisplayModeAndDepth
     @abstract Get the current display mode and depth.
     @discussion The display mode index returned by this function can be used to determine information about the current display mode and its supported pixel formats through calls to IOFBGetDisplayModeInformation(), IOFBGetPixelFormats(), and IOFBGetPixelInformation().

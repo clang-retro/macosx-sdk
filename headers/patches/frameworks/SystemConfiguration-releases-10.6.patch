@@ -1,0 +1,112 @@
+--- a/SystemConfiguration.framework/Headers/SCDynamicStore.h
++++ b/SystemConfiguration.framework/Headers/SCDynamicStore.h
+@@ -403,6 +403,16 @@
+ 					SCDynamicStoreRef		store
+ 					);
+ 
++/*
++ * clang-retro macosx-sdk added this name of Mac OS X 10.6 on 2026-12-04,
++ * written from the published System Configuration documentation.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++#include <dispatch/dispatch.h>
++/* Run the callout of the dynamic store session on the dispatch queue QUEUE, or stop when QUEUE is NULL. */
++Boolean SCDynamicStoreSetDispatchQueue(SCDynamicStoreRef store, dispatch_queue_t queue) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++#endif
++
+ __END_DECLS
+ 
+ #endif /* _SCDYNAMICSTORE_H */
+--- a/SystemConfiguration.framework/Headers/SCNetworkConfiguration.h
++++ b/SystemConfiguration.framework/Headers/SCNetworkConfiguration.h
+@@ -811,6 +811,15 @@
+ Boolean SCNetworkSetContainsInterface(SCNetworkSetRef set, SCNetworkInterfaceRef interface) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+ #endif
+ 
++/*
++ * clang-retro macosx-sdk added this name of Mac OS X 10.6 on 2026-12-04,
++ * written from the published System Configuration documentation.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++/* The type of an IPSec interface. */
++extern const CFStringRef kSCNetworkInterfaceTypeIPSec AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++#endif
++
+ __END_DECLS
+ 
+ #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED >= 1040 */
+--- a/SystemConfiguration.framework/Headers/SCNetworkConnection.h
++++ b/SystemConfiguration.framework/Headers/SCNetworkConnection.h
+@@ -512,6 +512,16 @@
+ 						CFStringRef			runLoopMode
+ 						)			AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+ 
++/*
++ * clang-retro macosx-sdk added this name of Mac OS X 10.6 on 2026-12-04,
++ * written from the published System Configuration documentation.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++#include <dispatch/dispatch.h>
++/* Run the callout of the connection on the dispatch queue QUEUE, or stop when QUEUE is NULL. */
++Boolean SCNetworkConnectionSetDispatchQueue(SCNetworkConnectionRef connection, dispatch_queue_t queue) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++#endif
++
+ __END_DECLS
+ 
+ #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED >= 1030 */
+--- a/SystemConfiguration.framework/Headers/SCNetworkReachability.h
++++ b/SystemConfiguration.framework/Headers/SCNetworkReachability.h
+@@ -238,6 +238,16 @@
+ 						CFStringRef			runLoopMode
+ 						)				AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+ 
++/*
++ * clang-retro macosx-sdk added this name of Mac OS X 10.6 on 2026-12-04,
++ * written from the published System Configuration documentation.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++#include <dispatch/dispatch.h>
++/* Run the callout of the reachability target on the dispatch queue QUEUE, or stop when QUEUE is NULL. */
++Boolean SCNetworkReachabilitySetDispatchQueue(SCNetworkReachabilityRef target, dispatch_queue_t queue) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++#endif
++
+ __END_DECLS
+ 
+ #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED >= 1030 */
+--- a/SystemConfiguration.framework/Headers/SCPreferences.h
++++ b/SystemConfiguration.framework/Headers/SCPreferences.h
+@@ -416,6 +416,16 @@
+ 
+ #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED >= 1040 */
+ 
++/*
++ * clang-retro macosx-sdk added this name of Mac OS X 10.6 on 2026-12-04,
++ * written from the published System Configuration documentation.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++#include <dispatch/dispatch.h>
++/* Run the callout of the preferences session on the dispatch queue QUEUE, or stop when QUEUE is NULL. */
++Boolean SCPreferencesSetDispatchQueue(SCPreferencesRef prefs, dispatch_queue_t queue) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
++#endif
++
+ __END_DECLS
+ 
+ /*
+--- a/SystemConfiguration.framework/Headers/SystemConfiguration.h
++++ b/SystemConfiguration.framework/Headers/SystemConfiguration.h
+@@ -132,7 +132,15 @@
+ 		as the result of calling a System Configuration framework API.
+ 	@result Returns the last error encountered.
+  */
++/*
++ * clang-retro macosx-sdk changed this declaration on 2026-12-04: it has
++ * a prototype from Mac OS X 10.6, as in the published documentation.
++ */
++#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
++int	SCError				(void);
++#else
+ int	SCError				();
++#endif
+ 
+ /*!
+ 	@function SCErrorString

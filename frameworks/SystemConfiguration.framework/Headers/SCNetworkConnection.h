@@ -512,6 +512,16 @@ SCNetworkConnectionUnscheduleFromRunLoop	(
 						CFStringRef			runLoopMode
 						)			AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+/*
+ * clang-retro macosx-sdk added this name of Mac OS X 10.6 on 2026-12-04,
+ * written from the published System Configuration documentation.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#include <dispatch/dispatch.h>
+/* Run the callout of the connection on the dispatch queue QUEUE, or stop when QUEUE is NULL. */
+Boolean SCNetworkConnectionSetDispatchQueue(SCNetworkConnectionRef connection, dispatch_queue_t queue) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 __END_DECLS
 
 #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED >= 1030 */

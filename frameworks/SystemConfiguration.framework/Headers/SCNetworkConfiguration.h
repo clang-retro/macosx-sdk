@@ -811,6 +811,15 @@ Boolean SCNetworkServiceEstablishDefaultConfiguration(SCNetworkServiceRef servic
 Boolean SCNetworkSetContainsInterface(SCNetworkSetRef set, SCNetworkInterfaceRef interface) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 
+/*
+ * clang-retro macosx-sdk added this name of Mac OS X 10.6 on 2026-12-04,
+ * written from the published System Configuration documentation.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The type of an IPSec interface. */
+extern const CFStringRef kSCNetworkInterfaceTypeIPSec AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 __END_DECLS
 
 #endif	/* MAC_OS_X_VERSION_MAX_ALLOWED >= 1040 */
