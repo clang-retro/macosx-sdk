@@ -229,3 +229,5 @@
 - proto: OSStatus HIMenuSetAttributedItemText(MenuRef inMenu, MenuItemIndex inItem, CFAttributedStringRef inText)
 - proto: CFAttributedStringRef HIMenuCopyAttributedItemText(MenuRef inMenu, MenuItemIndex inItem)
 - proto: CFArrayRef HIMenuCopyParents(MenuRef inMenu)
+- {proto: "OSStatus HIMenuSetItemViewClass(MenuRef inMenu, MenuItemIndex inItem, CFStringRef inClassID, EventRef inInitEvent)", if: &v105m "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "OSStatus HIMenuCopyItemViewClass(MenuRef inMenu, MenuItemIndex inItem, CFStringRef *outClassID, EventRef *outInitEvent)", if: *v105m}

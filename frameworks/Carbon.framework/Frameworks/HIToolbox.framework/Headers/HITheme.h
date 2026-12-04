@@ -526,6 +526,10 @@ extern OSStatus HIThemeEndFocus(CGContextRef inContext) AVAILABLE_MAC_OS_X_VERSI
 extern CTFontUIFontType HIThemeGetUIFontType(ThemeFontID inFontID) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIThemeGetTextColorForThemeBrush(ThemeBrush inBrush, Boolean inWindowIsActive, ThemeTextColor *outColor) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

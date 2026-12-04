@@ -41,6 +41,10 @@ extern OSStatus AHLookupAnchor(CFStringRef bookname, CFStringRef anchor) AVAILAB
 
 extern OSStatus AHRegisterHelpBook(const FSRef *appBundleRef) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern OSStatus AHRegisterHelpBookWithURL(const CFURLRef applicationURL) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

@@ -11,6 +11,13 @@
 
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
+#if !defined(__has_include) || __has_include(<HIServices/HIServices.h>)
+#include <HIServices/HIServices.h>
+#elif __has_include(<HIToolbox/HIServices.h>)
+#include <HIToolbox/HIServices.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
 #include <HIToolbox/HIObject.h>
 #include <HIToolbox/Menus.h>
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
@@ -106,6 +113,18 @@ extern OptionBits GetSymbolicHotKeyMode(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AN
 extern CFStringRef CreateTypeStringWithOSType(OSType inType) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 
 extern OSStatus HICreateTransformedCGImage(CGImageRef inImage, OptionBits inTransform, CGImageRef *outImage) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern WindowRef HIApplicationGetFocus(Boolean inConsideringModalFocus) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern CGContextRef HIApplicationCreateDockTileContext(HISize *outContextSize) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && defined(CTFONT_H_)
+extern void HIDictionaryWindowShow(DCSDictionaryRef dictionary, CFTypeRef textString, CFRange selectionRange, CTFontRef textFont, CGPoint textOrigin, Boolean verticalText, const CGAffineTransform *viewTransform) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 
 #pragma options align=reset
 

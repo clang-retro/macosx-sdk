@@ -70,3 +70,5 @@
 - proto: OSStatus FCRemoveFontDescriptorFromCollection(FCFontDescriptorRef iDescriptor, CFStringRef iCollection)
 - proto: FCFontDescriptorRef FCFontDescriptorCreateWithFontAttributes(CFDictionaryRef iAttributes)
 - proto: FCFontDescriptorRef FCFontDescriptorCreateWithName(CFStringRef iFontName, float iSize)
+- {variable: const CFStringRef kFontPanelMouseTrackingState, if: &v105 "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {variable: const CFStringRef kFontPanelBackgroundColorAttributeName, if: *v105}

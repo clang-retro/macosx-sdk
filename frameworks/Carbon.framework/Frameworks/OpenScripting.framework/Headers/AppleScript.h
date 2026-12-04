@@ -64,13 +64,13 @@ enum {
     kASNumberOfSourceStyles = 8,
 };
 
-extern OSAError ASInit(ComponentInstance scriptingComponent, long modeFlags, long minStackSize, long preferredStackSize, long maxStackSize, long minHeapSize, long preferredHeapSize, long maxHeapSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError ASInit(ComponentInstance scriptingComponent, SInt32 modeFlags, long minStackSize, long preferredStackSize, long maxStackSize, long minHeapSize, long preferredHeapSize, long maxHeapSize) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSAError ASSetSourceStyles(ComponentInstance scriptingComponent, STHandle sourceStyles) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSAError ASGetSourceStyles(ComponentInstance scriptingComponent, STHandle *resultingSourceStyles) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern OSAError ASGetSourceStyleNames(ComponentInstance scriptingComponent, long modeFlags, AEDescList *resultingSourceStyleNamesList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern OSAError ASGetSourceStyleNames(ComponentInstance scriptingComponent, SInt32 modeFlags, AEDescList *resultingSourceStyleNamesList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSAError ASCopySourceAttributes(ComponentInstance scriptingComponent, CFArrayRef *resultingAttributes) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 

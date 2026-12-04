@@ -634,6 +634,57 @@ extern void CalcVis(WindowRef window) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern void CalcVisBehind(WindowRef startWindow, RgnHandle clobberedRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIWindowCreateCollapsedDockTileContext(WindowRef inWindow, CGContextRef *outContext, HISize *outContextSize) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIWindowReleaseCollapsedDockTileContext(WindowRef inWindow, CGContextRef inContext) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIWindowConstrain(WindowRef inWindow, WindowRegionCode inRegionCode, WindowConstrainOptions inOptions, HICoordinateSpace inSpace, const HIRect *inScreenBounds, const HISize *inMinimumSize, HIRect *ioBounds) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+typedef UInt32 HIWindowDepth;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+enum {
+    kHIWindowDepthInvalid = 0,
+    kHIWindowDepth32Bit = 1,
+    kHIWindowDepth64Bit = 2,
+    kHIWindowDepthFloat = 3,
+};
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern OSStatus HIWindowSetColorSpace(WindowRef inWindow, CGColorSpaceRef inColorSpace) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern CGColorSpaceRef HIWindowCopyColorSpace(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern OSStatus HIWindowSetDepth(WindowRef inWindow, HIWindowDepth inDepth) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern HIWindowDepth HIWindowGetDepth(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern Boolean HIWindowIsOnActiveSpace(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern OSStatus HIWindowToggleFullScreen(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+extern Boolean HIWindowIsFullScreen(WindowRef inWindow) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+#endif
+
 enum {
     documentProc = 0,
     dBoxProc = 1,

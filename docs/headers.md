@@ -1006,6 +1006,14 @@ Services and ApplicationServices first, as Apple's header does.
   `HIServices/HIShape.h` for each release, because it moved from
   HIToolbox to HIServices in 10.5. The headers of HIToolbox include it. `DataBrowser.h` has the Data Browser control. `MacTextEditor.h`
   has MLTE (the TXN functions) and HITextView.
+  `HIImageViews.h`, `HISlider.h` and `HITextViews.h` have the image
+  view, slider and text view functions of 10.5. `HICocoaView.h` (written
+  by hand) has the views that hold a Cocoa view and `HIViewDrawNSImage`.
+  In C, `NSView` and `NSImage` are incomplete structs. `HIView.h` also
+  has the functions of 10.5 that use a view or a theme type and that
+  Apple's SDK has in `Menus.h` or `MacWindows.h`, so that these headers
+  do not include each other. `MacWindows.h` has the window depth and
+  color space functions of 10.6 and the full screen functions of 10.7.
   `TextServices.h`, `TSMTE.h`, `Keyboards.h`, `TypeSelect.h` and
   `Translation.h` have the Text Services Manager, the keyboard layout
   functions, type selection and the Translation Manager.
@@ -1022,7 +1030,8 @@ Services and ApplicationServices first, as Apple's header does.
 - CarbonSound: the Sound Manager (`Sound.h`).
 - OpenScripting: the Open Scripting Architecture and AppleScript
   (`OSA.h`, `OSAComp.h`, `OSAGeneric.h`, `AppleScript.h`,
-  `ASDebugging.h`).
+  `ASDebugging.h`). `OSAID` and the mode flags are 32-bit types, also
+  in 64-bit code. `OSA.h` has the script data functions of 10.6.
 - Print: the print dialogs and the page and document functions
   (`PMApplication.h`).
 - HTMLRendering: the HTML Rendering Library (`HTMLRendering.h`).
@@ -1033,12 +1042,14 @@ Services and ApplicationServices first, as Apple's header does.
 - ImageCapture: the classic Image Capture API (`ICAApplication.h`):
   the parameter blocks, objects, properties and the download
   functions, the session and upload functions of 10.4 and the `kICA*`
-  string keys of 10.4 and 10.5. `ICADevice.h` has the object and
+  string keys of 10.4 to 10.6, and the notification, object data and
+  device browser functions of 10.5. `ICADevice.h` has the object and
   property calls of device modules. `ICACamera.h` has the camera
   property types and messages. Up to 10.4, `ICAObject`,
   `ICAProperty`, `ICAConnectionID`, `ICAEventDataCookie` and
   `ICAScannerSessionID` are opaque pointers. From 10.5 they are
-  `UInt32`. The device dictionary functions are not there yet.
+  `UInt32`, and `ICAHeader` has an `ICAError` result and an
+  `unsigned long` value of the caller.
 
 QuickDraw (`Quickdraw.h`) declares `WindowRef` and `DialogRef`, so that
 the headers of HIToolbox can use them without a circular include.

@@ -134,6 +134,14 @@ extern FCFontDescriptorRef FCFontDescriptorCreateWithFontAttributes(CFDictionary
 
 extern FCFontDescriptorRef FCFontDescriptorCreateWithName(CFStringRef iFontName, float iSize) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const CFStringRef kFontPanelMouseTrackingState AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern const CFStringRef kFontPanelBackgroundColorAttributeName AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

@@ -125,3 +125,4 @@
 # Mac OS X 10.2: a timer that fires when the user is idle.
 - proto: "OSStatus InstallIdleTimer(EventLoopRef inEventLoop, EventTimerInterval inDelay, EventTimerInterval inInterval, EventLoopTimerUPP inTimerProc, void *inTimerData, EventLoopTimerRef *outTimer)"
   if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030"
+- {proto: "OSStatus RemoveStandardEventHandler(EventTargetRef inTarget)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}

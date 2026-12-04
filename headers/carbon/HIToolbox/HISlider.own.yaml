@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+# The slider functions of Mac OS X 10.5.
+- {proto: "ControlSliderOrientation HISliderGetThumbOrientation(HIViewRef inSlider)", if: &v105 "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "OSStatus HISliderSetThumbOrientation(HIViewRef inSlider, ControlSliderOrientation inOrientation)", if: *v105}
+- {proto: "ItemCount HISliderGetTickMarkCount(HIViewRef inSlider)", if: *v105}
+- {proto: "OSStatus HISliderSetTickMarkCount(HIViewRef inSlider, ItemCount inNumTicks)", if: *v105}

@@ -24,8 +24,11 @@
 #include <HIToolbox/Events.h>
 #include <HIToolbox/HIArchive.h>
 #include <HIToolbox/HIGeometry.h>
+#include <HIToolbox/HIImageViews.h>
 #include <HIToolbox/HIObject.h>
+#include <HIToolbox/HISlider.h>
 #include <HIToolbox/HITextUtils.h>
+#include <HIToolbox/HITextViews.h>
 #include <HIToolbox/HITheme.h>
 #include <HIToolbox/HIToolbar.h>
 #include <HIToolbox/HIToolboxDebugging.h>
@@ -46,5 +49,6 @@
 #include <HIToolbox/TextServices.h>
 #include <HIToolbox/Translation.h>
 #include <HIToolbox/TypeSelect.h>
+#include <HIToolbox/HICocoaView.h>
 
 #endif /* __HITOOLBOX__ */

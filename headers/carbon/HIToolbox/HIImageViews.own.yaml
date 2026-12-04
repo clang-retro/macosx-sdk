@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+# The image view options of Mac OS X 10.5.
+- {typedef: {name: HIImageViewAutoTransformOptions, type: UInt32}, if: &v105 "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "OSStatus HIImageViewSetAutoTransform(HIViewRef inView, HIImageViewAutoTransformOptions inOptions)", if: *v105}
+- {proto: "HIImageViewAutoTransformOptions HIImageViewGetAutoTransform(HIViewRef inView)", if: *v105}

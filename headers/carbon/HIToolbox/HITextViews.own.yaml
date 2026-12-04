@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+# The class of the text view of Mac OS X 10.5.
+- {variable: const CFStringRef kHITextViewClassID, if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}

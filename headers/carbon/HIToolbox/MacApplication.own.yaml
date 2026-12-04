@@ -52,3 +52,6 @@
 - proto: OptionBits GetSymbolicHotKeyMode(void)
 - proto: CFStringRef CreateTypeStringWithOSType(OSType inType)
 - proto: OSStatus HICreateTransformedCGImage(CGImageRef inImage, OptionBits inTransform, CGImageRef *outImage)
+- {proto: "WindowRef HIApplicationGetFocus(Boolean inConsideringModalFocus)", if: &v105a "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
+- {proto: "CGContextRef HIApplicationCreateDockTileContext(HISize *outContextSize)", if: *v105a}
+- {proto: "void HIDictionaryWindowShow(DCSDictionaryRef dictionary, CFTypeRef textString, CFRange selectionRange, CTFontRef textFont, CGPoint textOrigin, Boolean verticalText, const CGAffineTransform *viewTransform)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && defined(CTFONT_H_)"}

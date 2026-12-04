@@ -778,6 +778,10 @@ extern OSStatus TXNDrawUnicodeTextBox(const UniChar *iText, UniCharCount iLen, R
 
 extern OSStatus TXNDrawCFStringTextBox(CFStringRef iText, Rect *ioBox, ATSUStyle iStyle, const TXNTextBoxOptionsData *iOptions) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern void TXNShowOffset(TXNObject iTXNObject, TXNOffset inOffset) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

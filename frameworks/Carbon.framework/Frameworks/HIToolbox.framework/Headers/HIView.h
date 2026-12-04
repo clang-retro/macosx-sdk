@@ -19,9 +19,16 @@
 #include <ApplicationServices/ApplicationServices.h>
 #endif
 #include <HIToolbox/Appearance.h>
+#include <HIToolbox/CarbonEvents.h>
 #include <HIToolbox/CarbonEventsCore.h>
 #include <HIToolbox/Controls.h>
+#include <HIToolbox/HITheme.h>
 #include <HIToolbox/Menus.h>
+#if !defined(__has_include) || __has_include(<LaunchServices/LaunchServices.h>)
+#include <LaunchServices/LaunchServices.h>
+#else
+#include <ApplicationServices/ApplicationServices.h>
+#endif
 #if !defined(__has_include) || __has_include(<QD/QD.h>)
 #include <QD/QD.h>
 #else
@@ -41,6 +48,7 @@ typedef struct HIScaling HIScaling;
 typedef struct HIAxisPosition HIAxisPosition;
 typedef struct HIPositioning HIPositioning;
 typedef struct HILayoutInfo HILayoutInfo;
+typedef struct HIViewContentInfo HIViewContentInfo;
 
 typedef ControlRef HIViewRef;
 
@@ -515,6 +523,113 @@ extern const HIViewID kHIViewWindowToolbarButtonID AVAILABLE_MAC_OS_X_VERSION_10
 extern const HIViewID kHIViewWindowTitleID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 extern const HIViewID kHIViewWindowToolbarID AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+typedef SInt16 HIViewContentType;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+struct HIViewContentInfo {
+    HIViewContentType contentType;
+    union {
+        IconSuiteRef iconSuite;
+        IconRef iconRef;
+        CGImageRef imageRef;
+    } u;
+};
+#endif
+
+typedef HIViewContentInfo *HIViewContentInfoPtr;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && defined(CTFONT_H_)
+extern OSStatus HIViewSetTextFont(HIViewRef inView, HIViewPartCode inPart, CTFontRef inFont) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewSetTextHorizontalFlush(HIViewRef inView, HIViewPartCode inPart, HIThemeTextHorizontalFlush inHFlush) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewSetTextVerticalFlush(HIViewRef inView, HIViewPartCode inPart, HIThemeTextVerticalFlush inVFlush) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewSetTextTruncation(HIViewRef inView, HIViewPartCode inPart, HIThemeTextTruncation inTrunc) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewGetThemeTextInfo(HIViewRef inView, HIViewPartCode inPart, UInt32 inVersion, HIThemeTextInfo *outTextInfo) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewTrackMouseLocation(HIViewRef inView, OptionBits inOptions, EventTimeout inTimeout, ItemCount inClientEventCount, EventTypeSpec *inClientEventList, HIPoint *outWhere, UInt32 *outModifiers, EventRef *outEvent, MouseTrackingResult *outResult) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewTrackMouseShape(HIViewRef inView, HIShapeRef inShape, Boolean *ioWasInShape, OptionBits inOptions, EventTimeout inTimeout, ItemCount inClientEventCount, EventTypeSpec *inClientEventList, UInt32 *outModifiers, EventRef *outEvent, MouseTrackingResult *outResult) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewSetSubviewsNeedDisplayInShape(HIViewRef inView, HIShapeRef inArea, Boolean inNeedsDisplay) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewAdvanceFocusWithOptions(HIViewRef inRootForFocus, UInt32 inModifiers, OptionBits inOptions) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewSetFocus(HIViewRef inView, HIViewPartCode inPart, OptionBits inOptions) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewGetFocus(WindowRef inWindow, HIViewRef *outView, HIViewPartCode *outPart) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern Boolean HIViewShowsFocus(HIViewRef inView, HIViewPartCode inPart) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewSetImageContent(HIViewRef inView, HIViewPartCode inPart, const HIViewContentInfo *inContent) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewCopyImageContentWithSize(HIViewRef inView, HIViewPartCode inPart, ByteCount inContentSize, HIViewContentInfo *outContent) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern void HIViewRetainImageContent(const HIViewContentInfo *inContent) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern void HIViewReleaseImageContent(HIViewContentInfo *ioContent) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIViewSetUpTextColor(HIViewRef inView, CGContextRef inContext) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIMenuGetItemView(MenuRef inMenu, MenuItemIndex inItem, ThemeMenuType inMenuType, HIViewRef *outView) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern Boolean HIMenuItemViewGetEnclosingMenuItem(HIViewRef inItemView, MenuRef *outMenu, MenuItemIndex *outItem) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIMenuItemViewCancelMenuTracking(HIViewRef inItemView, Boolean inImmediate, UInt32 inDismissalReason) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIWindowSetToolbarView(WindowRef inWindow, HIViewRef inView) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIMenuSetSelection(MenuRef inMenu, ThemeMenuType inMenuType, MenuItemIndex inItem) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern OSStatus HIWindowGetThemeBackground(WindowRef inWindow, ThemeBrush *outThemeBrush) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 
 #pragma options align=reset
 

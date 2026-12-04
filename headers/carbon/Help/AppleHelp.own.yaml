@@ -15,3 +15,4 @@
 - proto: OSStatus AHGotoPage(CFStringRef bookname, CFStringRef path, CFStringRef anchor)
 - proto: OSStatus AHLookupAnchor(CFStringRef bookname, CFStringRef anchor)
 - proto: OSStatus AHRegisterHelpBook(const FSRef *appBundleRef)
+- {proto: "OSStatus AHRegisterHelpBookWithURL(const CFURLRef applicationURL)", if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1060"}
