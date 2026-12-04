@@ -770,3 +770,12 @@ subversion-1/svn_xml.h	subversion-35/subversion/subversion/include/svn_xml.h	cop
 bsm/audit_filter.h	OpenBSM-21/openbsm/bsm/audit_filter.h	copy
 bsm/audit_uevents.h	OpenBSM-21/openbsm/bsm/audit_uevents.h	copy
 bsm/libbsm.h	OpenBSM-21/openbsm/bsm/libbsm.h	copy
+# libpcap 1.0.0 of Mac OS X 10.6 and 10.7 (libpcap-23.1), in place of 0.9.4 of 10.5.
+pcap.h	libpcap-23.1/libpcap/pcap.h	copy
+pcap-bpf.h	libpcap-23.1/libpcap/pcap-bpf.h	copy
+pcap-namedb.h	libpcap-23.1/libpcap/pcap-namedb.h	copy
+pcap/bpf.h	libpcap-23.1/libpcap/pcap/bpf.h	copy
+pcap/namedb.h	libpcap-23.1/libpcap/pcap/namedb.h	copy
+pcap/pcap.h	libpcap-23.1/libpcap/pcap/pcap.h	copy
+pcap/sll.h	libpcap-23.1/libpcap/pcap/sll.h	copy
+pcap/usb.h	libpcap-23.1/libpcap/pcap/usb.h	copy

@@ -294,6 +294,11 @@ libiconv-30. This libiconv exports `iconv`, `iconv_open` and the other
 names without the `lib` prefix, thus its `iconv.h` does not rename them.
 `headers/darwin-10.7.manifest` copies these headers.
 
+Mac OS X 10.6 and 10.7 have libpcap 1.0.0 (libpcap-23.1).
+`headers/darwin-10.6.manifest` copies `pcap.h`, `pcap-bpf.h`,
+`pcap-namedb.h` and the `pcap/` headers, as the Makefile of the project
+installs them.
+
 Use the headers as the projects tell:
 
 - APR and Subversion: give `-I$SDK/usr/include/apr-1` (the output of
