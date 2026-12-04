@@ -3,9 +3,12 @@
 # https://github.com/apple-oss-distributions/<project>.
 Libc Libc-391.5.22
 xnu xnu-792.25.20
+xnu xnu-517.12.7
+xnu xnu-201.19
 Libm Libm-93
 Libm Libm-292.4
 Libinfo Libinfo-222.4.12
+Libinfo Libinfo-129.4
 libresolv libresolv-19
 passwordserver_sasl passwordserver_sasl-59.4
 SmartCardServices SmartCardServices-31

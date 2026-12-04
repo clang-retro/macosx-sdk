@@ -195,6 +195,17 @@ int     kqueue(void);
 int     kevent(int kq, const struct kevent *changelist, int nchanges,
 		    struct kevent *eventlist, int nevents,
 		    const struct timespec *timeout);
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the port set
+ * functions that Mac OS X 10.3 declares (xnu-517) were added for 10.3.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030 && MAC_OS_X_VERSION_MAX_ALLOWED < 1040
+#include <mach/port.h>
+mach_port_t	kqueue_portset_np(int kq);
+int	kqueue_from_portset_np(mach_port_t portset);
+#endif
+
 __END_DECLS
 
 

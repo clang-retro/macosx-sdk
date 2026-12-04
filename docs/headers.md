@@ -133,6 +133,24 @@ have:
 - `architecture/ppc/math.h`: `fpclassify` uses the builtin of clang and
   `math_errhandling` is a constant for 10.0 and 10.1.
 
+In each SDK of Apple, the default of `MAC_OS_X_VERSION_MAX_ALLOWED` is
+the release of the SDK. Thus `build-sysroot.sh` sets the default to
+1000, 1010, 1020 or 1030 in the `AvailabilityMacros.h` of the 10.0 to
+10.3 sysroots (the 10.4 headers have 1040). A header can then declare an
+interface only for the releases that have it:
+
+- `darwin-10.3-routines.patch` adds the Mach traps and routines that
+  10.0 to 10.3 declare (`mach_traps.h`, `message.h`, `vm_map.h`,
+  `host_priv.h`, `task.h`) and the port set functions of 10.3
+  (`sys/event.h`), when `MAC_OS_X_VERSION_MAX_ALLOWED` is less than 1040.
+- `NSPropertyList.h` and `NSKeyedArchiver.h` declare the property list
+  formats and the keyed archives only from 10.2.
+
+Some headers of 10.0 to 10.3 are not in 10.4. They come from older
+Darwin projects: `netinfo/_lu_types.h` (Libinfo-129.4),
+`netiso/iso.h` and `netns/ns.h` (xnu-201.19) and `sys/ktrace.h`
+(xnu-517.12.7).
+
 For the C99 functions that 10.0 to 10.2 do not have, use libc99 of
 clang-retro/dos-sdk (`scripts/build-c99-macosx.sh`).
 

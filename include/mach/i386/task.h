@@ -484,6 +484,17 @@ kern_return_t task_set_policy
 	boolean_t change
 );
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the routines
+ * that Mac OS X 10.0 to 10.3 declare here (xnu-517) were added for these
+ * releases.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1040
+extern kern_return_t kernel_task_create(task_t target_task, vm_offset_t map_base,
+	vm_size_t map_size, task_t *child_task);
+#endif	/* MAC_OS_X_VERSION_MAX_ALLOWED < 1040 */
+
 __END_DECLS
 
 /********************** Caution **************************/

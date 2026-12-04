@@ -6,6 +6,8 @@
 #import <Foundation/NSCoder.h>
 #import <Foundation/NSPropertyList.h>
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020
+
 @class NSArray, NSData, NSString, NSMutableData;
 
 FOUNDATION_EXPORT NSString * const NSInvalidArchiveOperationException;
@@ -125,3 +127,5 @@ FOUNDATION_EXPORT NSString * const NSInvalidUnarchiveOperationException;
 - (NSSize)decodeSizeForKey:(NSString *)key;
 - (NSRect)decodeRectForKey:(NSString *)key;
 @end
+
+#endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 */
