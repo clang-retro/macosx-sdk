@@ -289,10 +289,12 @@ does. `headers/patches-10.7/bsm-libbsm.h.patch` adds the functions of
 the audit session flags of 10.7 (`audit_get_sflags`, `au_sflagstostr`
 and others), which OpenBSM 1.1 does not have.
 
-Mac OS X 10.7 also has zlib 1.2.5 (zlib-37.2) and the libiconv of
-libiconv-30. This libiconv exports `iconv`, `iconv_open` and the other
-names without the `lib` prefix, thus its `iconv.h` does not rename them.
-`headers/darwin-10.7.manifest` copies these headers.
+Mac OS X 10.6 and 10.7 have libiconv 1.11. This libiconv exports
+`iconv`, `iconv_open` and the other names without the `lib` prefix,
+thus its `iconv.h` does not rename them. `headers/darwin-10.6.manifest`
+copies `iconv.h` and `localcharset.h` from libiconv-30, which has the
+installed headers. Mac OS X 10.7 also has zlib 1.2.5 (zlib-37.2), which
+`headers/darwin-10.7.manifest` copies.
 
 Mac OS X 10.6 and 10.7 have libpcap 1.0.0 (libpcap-23.1).
 `headers/darwin-10.6.manifest` copies `pcap.h`, `pcap-bpf.h`,

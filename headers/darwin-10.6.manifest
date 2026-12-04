@@ -796,3 +796,8 @@ objc/objc-runtime.h	objc4-437.3/runtime/objc-runtime.h	copy
 objc/objc-sync.h	objc4-437.3/runtime/objc-sync.h	copy
 objc/objc.h	objc4-437.3/runtime/objc.h	copy
 objc/runtime.h	objc4-437.3/runtime/runtime.h	copy
+# libiconv 1.11 of Mac OS X 10.6 and 10.7, which exports the iconv names
+# without the lib prefix (the unix03.patch of libiconv-26). libiconv-30
+# has the installed headers.
+iconv.h	libiconv-30/install/iconv.h	copy
+localcharset.h	libiconv-30/install/localcharset.h	copy
