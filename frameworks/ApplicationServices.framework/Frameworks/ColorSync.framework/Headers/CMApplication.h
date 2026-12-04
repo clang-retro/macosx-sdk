@@ -449,6 +449,10 @@ extern CMError CMGetColorSyncVersion(UInt32 *version) AVAILABLE_MAC_OS_X_VERSION
 
 extern CMError CWFillLookupTexture(CMWorldRef cw, UInt32 gridPoints, UInt32 format, UInt32 dataSize, void *data) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+extern CMError CMGetGammaByAVID(CMDisplayIDType theID, CMVideoCardGamma *gamma, UInt32 *size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern CMError CMSetGammaByAVID(CMDisplayIDType theID, CMVideoCardGamma *gamma) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

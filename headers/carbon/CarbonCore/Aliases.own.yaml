@@ -50,3 +50,6 @@
 # a dialog.
 - proto: OSStatus FSNewAliasFromPath(const char *fromFilePath, const char *targetPath, OptionBits flags, AliasHandle *inAlias, Boolean *isDirectory)
 - proto: OSStatus FSMatchAliasBulk(const FSRef *fromFile, unsigned long rulesMask, AliasHandle inAlias, short *aliasCount, FSRef *aliasList, Boolean *needsUpdate, FSAliasFilterProcPtr aliasFilter, void *yourDataPtr)
+# Mac OS X 10.0: resolve a symbolic link that a file system specification names.
+- proto: "OSErr ResolveSymlink(FSSpec *theSpec)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1010"

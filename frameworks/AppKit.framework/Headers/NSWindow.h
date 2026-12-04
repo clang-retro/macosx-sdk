@@ -149,6 +149,12 @@ enum {
 - (BOOL)windowShouldClose:(id)sender;
 @end
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1040
+/* The default sizes of an icon and of a token (Mac OS X 10.0 to 10.3). */
+APPKIT_EXTERN NSSize NSIconSize;
+APPKIT_EXTERN NSSize NSTokenSize;
+#endif
+
 APPKIT_EXTERN NSString *NSWindowDidBecomeKeyNotification;
 APPKIT_EXTERN NSString *NSWindowDidResignKeyNotification;
 APPKIT_EXTERN NSString *NSWindowDidBecomeMainNotification;

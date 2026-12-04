@@ -228,3 +228,6 @@
 
 # Fill a lookup texture of a color world (Mac OS X 10.4).
 - proto: "CMError CWFillLookupTexture(CMWorldRef cw, UInt32 gridPoints, UInt32 format, UInt32 dataSize, void *data)"
+# Get and set the gamma of the video card of a display.
+- proto: "CMError CMGetGammaByAVID(CMDisplayIDType theID, CMVideoCardGamma *gamma, UInt32 *size)"
+- proto: "CMError CMSetGammaByAVID(CMDisplayIDType theID, CMVideoCardGamma *gamma)"

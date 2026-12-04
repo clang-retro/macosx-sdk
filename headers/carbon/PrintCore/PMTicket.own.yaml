@@ -1,82 +1,523 @@
 # SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 # Written for clang-retro/macosx-sdk from the published documentation of
 # the interface (see docs/carbon.md). The job tickets of the printing
-# system, for printer modules and other printing system plug-ins. Only
-# the functions whose parameters the documentation makes clear are here.
+# system, for printer modules and other printing system plug-ins. The
+# names and types were checked against the interface of Mac OS X 10.3.
+# The functions are in the releases whose exports have them.
 - include: CoreFoundation/CoreFoundation.h
 - include: stdio.h
 - typedef: {name: PMTicketRef, type: struct OpaquePMTicketRef *}
 - typedef: {name: PMTemplateRef, type: struct OpaquePMTemplateRef *}
 - define: {name: kPMLocked, value: "true"}
 - define: {name: kPMUnlocked, value: "false"}
-# The types of the tickets.
-- define: {name: kPMJobTicket, value: "CFSTR(\"com.apple.print.JobTicket\")"}
-- define: {name: kPMDocumentTicket, value: "CFSTR(\"com.apple.print.DocumentTicket\")"}
-- define: {name: kPMPageTicket, value: "CFSTR(\"com.apple.print.PageTicket\")"}
-- define: {name: kPMPageFormatTicket, value: "CFSTR(\"com.apple.print.PageFormatTicket\")"}
-- define: {name: kPMPrintSettingsTicket, value: "CFSTR(\"com.apple.print.PrintSettingsTicket\")"}
-- define: {name: kPMPrinterInfoTicket, value: "CFSTR(\"com.apple.print.PrinterInfoTicket\")"}
-- define: {name: kPMPaperInfoTicket, value: "CFSTR(\"com.apple.print.PaperInfoTicket\")"}
-# Making, copying and releasing tickets.
-- proto: OSStatus PMTicketCreate(CFAllocatorRef allocator, CFStringRef ticketType, PMTicketRef *newTicket)
-- proto: OSStatus PMTicketCopy(CFAllocatorRef allocator, PMTicketRef sourceTicket, PMTicketRef *destinationTicket)
-- proto: OSStatus PMTicketRetain(PMTicketRef ticket)
-- proto: OSStatus PMTicketRelease(PMTicketRef ticket)
-- proto: OSStatus PMTicketReleaseAndClear(PMTicketRef *ticket)
-- proto: OSStatus PMTicketGetRetainCount(PMTicketRef ticket, CFIndex *retainCount)
-- proto: OSStatus PMTicketGetLockedState(PMTicketRef ticket, Boolean *lockedState)
-- proto: OSStatus PMTicketValidate(PMTicketRef ticket, PMTemplateRef verifyTemplate, Boolean *validTicket)
-- proto: OSStatus PMTicketGetAPIVersion(PMTicketRef ticket, CFStringRef *apiVersion)
-- proto: OSStatus PMTicketGetAllocator(PMTicketRef ticket, CFAllocatorRef *allocator)
-- proto: OSStatus PMTicketGetType(PMTicketRef ticket, CFStringRef *ticketType)
-# The tickets in a ticket.
-- proto: OSStatus PMTicketSetTicket(PMTicketRef ticket, PMTicketRef ticketToAdd, CFIndex index)
-- proto: OSStatus PMTicketContainsTicket(PMTicketRef ticket, CFStringRef requestedType, CFIndex index, Boolean *exists)
-- proto: OSStatus PMTicketGetTicket(PMTicketRef ticket, CFStringRef requestedType, CFIndex index, PMTicketRef *retrievedTicket)
-- proto: OSStatus PMTicketRemoveTicket(PMTicketRef ticket, CFStringRef typeToRemove, CFIndex index)
-# XML.
-- proto: OSStatus PMTicketToXML(PMTicketRef ticket, CFDataRef *xmlData)
-- proto: OSStatus PMXMLToTicket(CFAllocatorRef allocator, CFDataRef xmlData, PMTicketRef *ticket, CFStringRef *errorString)
-- proto: OSStatus PMTicketReadXMLFromFile(CFAllocatorRef allocator, const char *path, PMTicketRef *ticket, CFStringRef *errorString)
-- proto: OSStatus PMTicketWriteXMLToFile(PMTicketRef ticket, const char *path)
-- proto: OSStatus PMTicketWriteXML(PMTicketRef ticket, FILE *xmlFile)
-# The items of a ticket. A get function looks in the sub-tickets that
-# nodeIndex1 and nodeIndex2 select.
-- proto: OSStatus PMTicketSetItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFTypeRef item, Boolean locked)
-- proto: OSStatus PMTicketGetItem(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFTypeRef *item)
-- proto: OSStatus PMTicketContainsItem(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, Boolean *exists)
-- proto: OSStatus PMTicketCopyItem(PMTicketRef sourceTicket, PMTicketRef destTicket, CFStringRef clientID, CFStringRef key, Boolean locked)
-- proto: OSStatus PMTicketDeleteItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key)
-- proto: OSStatus PMTicketLockItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key)
-- proto: OSStatus PMTicketUnlockItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key)
-- proto: OSStatus PMTicketSetCFString(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFStringRef item, Boolean locked)
-- proto: OSStatus PMTicketGetCFString(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFStringRef *item)
-- proto: OSStatus PMTicketSetCFArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFArrayRef item, Boolean locked)
-- proto: OSStatus PMTicketGetCFArray(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFArrayRef *item)
-- proto: OSStatus PMTicketSetCFDictionary(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFDictionaryRef item, Boolean locked)
-- proto: OSStatus PMTicketGetCFDictionary(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFDictionaryRef *item)
-- proto: OSStatus PMTicketSetCFData(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFDataRef item, Boolean locked)
-- proto: OSStatus PMTicketGetCFData(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFDataRef *item)
-- proto: OSStatus PMTicketSetCFDate(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFDateRef item, Boolean locked)
-- proto: OSStatus PMTicketGetCFDate(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFDateRef *item)
-- proto: OSStatus PMTicketSetCFNumber(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFNumberRef item, Boolean locked)
-- proto: OSStatus PMTicketGetCFNumber(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFNumberRef *item)
-- proto: OSStatus PMTicketSetCFBoolean(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFBooleanRef item, Boolean locked)
-- proto: OSStatus PMTicketGetCFBoolean(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFBooleanRef *item)
-- proto: OSStatus PMTicketSetBoolean(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, Boolean value, Boolean locked)
-- proto: OSStatus PMTicketGetBoolean(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, Boolean *value)
-- proto: OSStatus PMTicketSetSInt32(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, SInt32 value, Boolean locked)
-- proto: OSStatus PMTicketGetSInt32(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, SInt32 *value)
-- proto: OSStatus PMTicketSetUInt32(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, UInt32 value, Boolean locked)
-- proto: OSStatus PMTicketGetUInt32(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, UInt32 *value)
-- proto: OSStatus PMTicketSetDouble(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, double value, Boolean locked)
-- proto: OSStatus PMTicketGetDouble(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, double *value)
-- proto: OSStatus PMTicketSetPMRect(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const PMRect *value, Boolean locked)
-- proto: OSStatus PMTicketGetPMRect(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, PMRect *value)
-- proto: OSStatus PMTicketSetPMResolution(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const PMResolution *value, Boolean locked)
-- proto: OSStatus PMTicketGetPMResolution(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, PMResolution *value)
-- proto: OSStatus PMTicketSetSInt32Array(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const SInt32 *values, UInt32 arraySize, Boolean locked)
-- proto: OSStatus PMTicketSetUInt32Array(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const UInt32 *values, UInt32 arraySize, Boolean locked)
-- proto: OSStatus PMTicketSetDoubleArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const double *values, UInt32 arraySize, Boolean locked)
-- proto: OSStatus PMTicketSetPMRectArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const PMRect *values, UInt32 arraySize, Boolean locked)
-- proto: OSStatus PMTicketSetPMResolutionArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const PMResolution *values, UInt32 arraySize, Boolean locked)
+- typedef: {name: PMTicketType, type: SInt16}
+- typedef: {name: PMPrintingPhaseType, type: UInt16}
+- typedef: {name: PMTicketErrors, type: SInt16}
+- typedef: {name: PMTicketItemType, type: UInt16}
+- enum:
+    values:
+    - {name: kPMTicketTypeUnknown, value: -1}
+    - {name: kPMJobTicketType, value: 1}
+    - {name: kPMDocumentTicketType, value: 2}
+    - {name: kPMPageTicketType, value: 3}
+    - {name: kPMPageFormatTicketType, value: 4}
+    - {name: kPMPrintSettingsTicketType, value: 5}
+    - {name: kPMPrinterInfoTicketType, value: 6}
+    - {name: kPMDestinationTicketType, value: 7}
+    - {name: kPMConverterSetupTicketType, value: 8}
+    - {name: kPMModuleInfoTicketType, value: 9}
+    - {name: kPMTicketListType, value: 10}
+    - {name: kPMPaperInfoTicketType, value: 11}
+- enum:
+    values:
+    - {name: kPMPhaseUnknown, value: 0}
+    - {name: kPMPhasePreDialog, value: 1}
+    - {name: kPMPhaseDialogsUp, value: 2}
+    - {name: kPMPhasePostDialogs, value: 3}
+    - {name: kPMPhasePreAppDrawing, value: 4}
+    - {name: kPMPhaseAppDrawing, value: 5}
+    - {name: kPMPhasePostAppDrawing, value: 6}
+    - {name: kPMPhasePreConversion, value: 7}
+    - {name: kPMPhaseConverting, value: 8}
+    - {name: kPMPhasePostConversion, value: 9}
+    - {name: kPMPhasePrinting, value: 10}
+- enum:
+    values:
+    - {name: kPMItemInvalidType, value: 0}
+    - {name: kPMItemCStringType, value: 1}
+    - {name: kPMItemSInt32Type, value: 2}
+    - {name: kPMItemBooleanType, value: 3}
+    - {name: kPMItemCStrListType, value: 4}
+    - {name: kPMItemPMRectType, value: 5}
+    - {name: kPMItemSInt32ListType, value: 6}
+    - {name: kPMItemPMRectListType, value: 7}
+- enum:
+    values:
+    - {name: kPMCoverPageNone, value: 1}
+    - {name: kPMCoverPageBefore, value: 2}
+    - {name: kPMCoverPageAfter, value: 3}
+- enum:
+    values:
+    - {name: kPSNoErrorHandler, value: 0}
+    - {name: kPSErrorHandler, value: 1}
+- enum:
+    values:
+    - {name: kPMPSTTRasterizerUnknown, value: 0}
+    - {name: kPMPSTTRasterizerNone, value: 1}
+    - {name: kPMPSTTRasterizerAccept68K, value: 2}
+    - {name: kPMPSTTRasterizerType42, value: 3}
+- enum:
+    values:
+    - {name: kPMPSTargetLanguageLevel2and3, value: -3}
+    - {name: kPMPSTargetLanguageLevel1and2, value: -2}
+    - {name: kPMPSTargetLanguageLevelUnknown, value: -1}
+    - {name: kPMPSTargetLanguageLevel1, value: 1}
+    - {name: kPMPSTargetLanguageLevel2, value: 2}
+    - {name: kPMPSTargetLanguageLevel3, value: 3}
+    - {name: kPMPSTargetLanguageLevelDefault, value: -1}
+# Lists of items.
+- struct:
+    name: CStrList
+    members:
+    - {name: count, type: SInt32}
+    - {name: strArray, type: "const char **"}
+- typedef: {name: ConstCStrList, type: const CStrList}
+- struct:
+    name: SInt32List
+    members:
+    - {name: count, type: SInt32}
+    - {name: sInt32Array, type: "const SInt32 *"}
+- typedef: {name: ConstSInt32List, type: const SInt32List}
+- struct:
+    name: PMRectList
+    members:
+    - {name: count, type: SInt32}
+    - {name: pmRectArray, type: "const PMRect **"}
+- typedef: {name: ConstPMRectList, type: const PMRectList}
+# An item for PMTicketFillFromArray. The members are not given here.
+- struct: {name: PMTicketItemStruct}
+# The names of the tickets and of their items.
+- define: {name: kPM8BitCommKey, value: 'CFSTR(kPM8BitCommStr)'}
+- define: {name: kPM8BitCommStr, value: 'kPMPrinterInfoPrelude "PM8BitComm"'}
+- define: {name: kPMAdjustedPageRectKey, value: 'CFSTR(kPMAdjustedPageRectStr)'}
+- define: {name: kPMAdjustedPageRectStr, value: 'kPMPageFormatPrelude "PMAdjustedPageRect"'}
+- define: {name: kPMAdjustedPaperRectKey, value: 'CFSTR(kPMAdjustedPaperRectStr)'}
+- define: {name: kPMAdjustedPaperRectStr, value: 'kPMPageFormatPrelude "PMAdjustedPaperRect"'}
+- define: {name: kPMApplicationNameStr, value: 'kPMJobTicketPrelude "PMApplicationName"'}
+- define: {name: kPMBandingRequestedKey, value: 'CFSTR(kPMBandingRequestedStr)'}
+- define: {name: kPMBandingRequestedStr, value: 'kPMConverterSetupPrelude "PMBandingRequested"'}
+- define: {name: kPMBorderKey, value: 'CFSTR(kPMBorderStr)'}
+- define: {name: kPMBorderStr, value: 'kPMPrintSettingsPrelude "PMBorder"'}
+- define: {name: kPMBorderTypeKey, value: 'CFSTR(kPMBorderTypeStr)'}
+- define: {name: kPMBorderTypeStr, value: 'kPMPrintSettingsPrelude "PMBorderType"'}
+- define: {name: kPMCVColorSyncProfileIDKey, value: 'CFSTR(kPMCVColorSyncProfileIDStr)'}
+- define: {name: kPMCVColorSyncProfileIDStr, value: 'kPMConverterSetupPrelude "PMProfileID"'}
+- define: {name: kPMColorDeviceIDKey, value: 'CFSTR(kPMColorDeviceIDStr)'}
+- define: {name: kPMColorDeviceIDStr, value: 'kPMPrinterInfoPrelude "PMColorDeviceID"'}
+- define: {name: kPMColorModeKey, value: 'CFSTR(kPMColorModeStr)'}
+- define: {name: kPMColorModeStr, value: 'kPMPrintSettingsPrelude "PMColorMode"'}
+- define: {name: kPMColorSpaceModelKey, value: 'CFSTR(kPMColorSpaceModelStr)'}
+- define: {name: kPMColorSpaceModelStr, value: 'kPMPrintSettingsPrelude "PMColorSpaceModel"'}
+- define: {name: kPMColorSyncProfileIDKey, value: 'CFSTR(kPMColorSyncProfileIDStr)'}
+- define: {name: kPMColorSyncProfileIDStr, value: 'kPMPrintSettingsPrelude "PMColorSyncProfileID"'}
+- define: {name: kPMColorSyncProfilesKey, value: 'CFSTR(kPMColorSyncProfilesStr)'}
+- define: {name: kPMColorSyncProfilesStr, value: 'kPMPrinterInfoPrelude "PMColorSyncProfiles"'}
+- define: {name: kPMCompiledPPDKey, value: 'CFSTR(kPMCompiledPPDStr)'}
+- define: {name: kPMCompiledPPDStr, value: 'kPMPrinterInfoPrelude "PMCompiledPPD"'}
+- define: {name: kPMConstrainedPaperKey, value: 'CFSTR(kPMConstrainedPaperStr)'}
+- define: {name: kPMConstrainedPaperStr, value: 'kPMPaperInfoPrelude "PMConstrainedPaper"'}
+- define: {name: kPMConverterResHorizontalKey, value: 'CFSTR(kPMConverterResHorizontalStr)'}
+- define: {name: kPMConverterResHorizontalStr, value: 'kPMConverterSetupPrelude "PMConversionResHorizontal"'}
+- define: {name: kPMConverterResVerticalKey, value: 'CFSTR(kPMConverterResVerticalStr)'}
+- define: {name: kPMConverterResVerticalStr, value: 'kPMConverterSetupPrelude "PMConversionResVertcial"'}
+- define: {name: kPMConverterSetupPrelude, value: '"com.apple.print.ConverterSetup."'}
+- define: {name: kPMConverterSetupTicket, value: 'CFSTR( "com.apple.print.ConverterSetupTicket" )'}
+- define: {name: kPMCopiesKey, value: 'CFSTR(kPMCopiesStr)'}
+- define: {name: kPMCopiesStr, value: 'kPMPrintSettingsPrelude "PMCopies"'}
+- define: {name: kPMCopyCollateDefault, value: '(true)'}
+- define: {name: kPMCopyCollateKey, value: 'CFSTR(kPMCopyCollateStr)'}
+- define: {name: kPMCopyCollateStr, value: 'kPMPrintSettingsPrelude "PMCopyCollate"'}
+- define: {name: kPMCoverPageDefault, value: '(kPMCoverPageNone)'}
+- define: {name: kPMCoverPageKey, value: 'CFSTR(kPMCoverPageStr)'}
+- define: {name: kPMCoverPageSourceKey, value: 'CFSTR(kPMCoverPageSourceStr)'}
+- define: {name: kPMCoverPageSourceStr, value: 'kPMPrintSettingsPrelude "PMCoverPageSource"'}
+- define: {name: kPMCoverPageStr, value: 'kPMPrintSettingsPrelude "PMCoverPage"'}
+- define: {name: kPMDepthSwitchingEnabledKey, value: 'CFSTR(kPMDepthSwitchingEnabledStr)'}
+- define: {name: kPMDepthSwitchingEnabledStr, value: 'kPMConverterSetupPrelude "PMDepthSwitching"'}
+- define: {name: kPMDescriptionFileKey, value: 'CFSTR(kPMDescriptionFileStr)'}
+- define: {name: kPMDescriptionFileStr, value: 'kPMPrinterInfoPrelude "PMDescriptionFile"'}
+- define: {name: kPMDestinationPrinterIDKey, value: 'CFSTR(kPMDestinationPrinterIDStr)'}
+- define: {name: kPMDestinationPrinterIDStr, value: '"DestinationPrinterID"'}
+- define: {name: kPMDestinationTicket, value: 'CFSTR( "com.apple.print.DestinationTicket" )'}
+- define: {name: kPMDestinationTypeKey, value: 'CFSTR(kPMDestinationTypeStr)'}
+- define: {name: kPMDestinationTypeStr, value: 'kPMPrintSettingsPrelude "PMDestinationType"'}
+- define: {name: kPMDocumentTicket, value: 'CFSTR( "com.apple.print.DocumentTicket" )'}
+- define: {name: kPMDocumentTicketPrelude, value: '"com.apple.print.DocumentTicket."'}
+- define: {name: kPMDoesCopiesStr, value: 'kPMPrinterInfoPrelude "PMDoesCopies"'}
+- define: {name: kPMDoesCopyCollateKey, value: 'CFSTR(kPMDoesCopyCollateStr)'}
+- define: {name: kPMDoesCopyCollateStr, value: 'kPMPrinterInfoPrelude "PMDoesCopyCollate"'}
+- define: {name: kPMDoesReverseOrderKey, value: 'CFSTR(kPMDoesReverseOrderStr)'}
+- define: {name: kPMDoesReverseOrderStr, value: 'kPMPrinterInfoPrelude "PMDoesReverseOrder"'}
+- define: {name: kPMDontFetchItem, value: 'NULL'}
+- define: {name: kPMDrawingResHorizontalKey, value: 'CFSTR(kPMDrawingResHorizontalStr)'}
+- define: {name: kPMDrawingResHorizontalStr, value: 'kPMPageFormatPrelude "PMHorizontalRes"'}
+- define: {name: kPMDrawingResVerticalKey, value: 'CFSTR(kPMDrawingResVerticalStr)'}
+- define: {name: kPMDrawingResVerticalStr, value: 'kPMPageFormatPrelude "PMVerticalRes"'}
+- define: {name: kPMDriverCreatorKey, value: 'CFSTR(kPMDriverCreatorStr)'}
+- define: {name: kPMDriverCreatorStr, value: 'kPMPrinterInfoPrelude "PMDriverCreator"'}
+- define: {name: kPMDuplexDefault, value: '(kPMDuplexNone)'}
+- define: {name: kPMDuplexingKey, value: 'CFSTR(kPMDuplexingStr)'}
+- define: {name: kPMDuplexingRequiresFlippedMarginAdjustKey, value: 'CFSTR(kPMDuplexingRequiresFlippedMarginAdjustStr)'}
+- define: {name: kPMDuplexingRequiresFlippedMarginAdjustStr, value: 'kPMPrintSettingsPrelude "PMDuplexingRequiresFlippedMargins"'}
+- define: {name: kPMDuplexingStr, value: 'kPMPrintSettingsPrelude "PMDuplexing"'}
+- define: {name: kPMFaxCoverSheetKey, value: 'CFSTR(kPMFaxCoverSheetStr)'}
+- define: {name: kPMFaxCoverSheetMessageKey, value: 'CFSTR(kPMFaxCoverSheetMessageStr)'}
+- define: {name: kPMFaxCoverSheetMessageStr, value: '"faxCoverSheetMessage"'}
+- define: {name: kPMFaxCoverSheetStr, value: '"faxCoverSheet"'}
+- define: {name: kPMFaxNumberKey, value: 'CFSTR(kPMFaxNumberStr)'}
+- define: {name: kPMFaxNumberStr, value: '"phone"'}
+- define: {name: kPMFaxPrefixKey, value: 'CFSTR(kPMFaxPrefixStr)'}
+- define: {name: kPMFaxPrefixStr, value: '"faxPrefix"'}
+- define: {name: kPMFaxSubjectKey, value: 'CFSTR(kPMFaxSubjectStr)'}
+- define: {name: kPMFaxSubjectStr, value: '"faxSubject"'}
+- define: {name: kPMFaxToKey, value: 'CFSTR(kPMFaxToStr)'}
+- define: {name: kPMFaxToStr, value: '"faxTo"'}
+- define: {name: kPMFaxToneDialingKey, value: 'CFSTR(kPMFaxToneDialingStr)'}
+- define: {name: kPMFaxToneDialingStr, value: '"faxToneDialing"'}
+- define: {name: kPMFaxUseSoundKey, value: 'CFSTR(kPMFaxUseSoundStr)'}
+- define: {name: kPMFaxUseSoundStr, value: '"faxUseSound"'}
+- define: {name: kPMFaxWaitForDialToneKey, value: 'CFSTR(kPMFaxWaitForDialToneStr)'}
+- define: {name: kPMFaxWaitForDialToneStr, value: '"faxWaitForDialTone"'}
+- define: {name: kPMFirstPageKey, value: 'CFSTR(kPMFirstPageStr)'}
+- define: {name: kPMFirstPageStr, value: 'kPMPrintSettingsPrelude "PMFirstPage"'}
+- define: {name: kPMFormattingPrinterKey, value: 'CFSTR(kPMFormattingPrinterStr)'}
+- define: {name: kPMFormattingPrinterStr, value: 'kPMPageFormatPrelude "FormattingPrinter"'}
+- define: {name: kPMHasCustomDuplexPDEKey, value: 'CFSTR(kPMHasCustomDuplexPDEStr)'}
+- define: {name: kPMHasCustomDuplexPDEStr, value: 'kPMPrintSettingsPrelude "HasCustomDuplexPDE"'}
+- define: {name: kPMInputFileTypeListKey, value: 'CFSTR(kPMInputFileTypeListStr)'}
+- define: {name: kPMInputFileTypeListStr, value: 'kPMPrinterInfoPrelude "PMInputFileTypeList"'}
+- define: {name: kPMInstallableOptionKey, value: 'CFSTR(kPMInstallableOptionStr)'}
+- define: {name: kPMInstallableOptionStr, value: 'kPMPrinterInfoPrelude "PMInstallableOption"'}
+- define: {name: kPMIsBinaryOKKey, value: 'CFSTR(kPMIsBinaryOKStr)'}
+- define: {name: kPMIsBinaryOKStr, value: 'kPMPrinterInfoPrelude "PMIsBinaryOK"'}
+- define: {name: kPMJobHoldUntilTimeKey, value: 'CFSTR(kPMJobHoldUntilTimeStr)'}
+- define: {name: kPMJobHoldUntilTimeStr, value: 'kPMPrintSettingsPrelude "PMJobHoldUntilTime"'}
+- define: {name: kPMJobNameKey, value: 'CFSTR(kPMJobNameStr)'}
+- define: {name: kPMJobNameStr, value: 'kPMJobTicketPrelude "PMJobName"'}
+- define: {name: kPMJobOwnerKey, value: 'CFSTR(kPMJobOwnerStr)'}
+- define: {name: kPMJobOwnerStr, value: 'kPMJobTicketPrelude "PMJobOwner"'}
+- define: {name: kPMJobPriorityKey, value: 'CFSTR(kPMJobPriorityStr)'}
+- define: {name: kPMJobPriorityStr, value: 'kPMPrintSettingsPrelude "PMJobPriority"'}
+- define: {name: kPMJobStateKey, value: 'CFSTR(kPMJobStateStr)'}
+- define: {name: kPMJobStateStr, value: 'kPMPrintSettingsPrelude "PMJobState"'}
+- define: {name: kPMJobTemplateKey, value: 'CFSTR(kPMJobTemplateStr)'}
+- define: {name: kPMJobTemplateStr, value: 'kPMJobTicketPrelude "PMJobTemplate"'}
+- define: {name: kPMJobTicket, value: 'CFSTR( "com.apple.print.JobTicket" )'}
+- define: {name: kPMJobTicketPrelude, value: '"com.apple.print.JobInfo."'}
+- define: {name: kPMLastPageKey, value: 'CFSTR(kPMLastPageStr)'}
+- define: {name: kPMLastPageStr, value: 'kPMPrintSettingsPrelude "PMLastPage"'}
+- define: {name: kPMLayoutColumnsKey, value: 'CFSTR(kPMLayoutColumnsStr)'}
+- define: {name: kPMLayoutColumnsStr, value: 'kPMPrintSettingsPrelude "PMLayoutColumns"'}
+- define: {name: kPMLayoutDirectionKey, value: 'CFSTR(kPMLayoutDirectionStr)'}
+- define: {name: kPMLayoutDirectionStr, value: 'kPMPrintSettingsPrelude "PMLayoutDirection"'}
+- define: {name: kPMLayoutNUpKey, value: 'CFSTR(kPMLayoutNUpStr)'}
+- define: {name: kPMLayoutNUpStr, value: 'kPMPrintSettingsPrelude "PMLayoutNUp"'}
+- define: {name: kPMLayoutRowsKey, value: 'CFSTR(kPMLayoutRowsStr)'}
+- define: {name: kPMLayoutRowsStr, value: 'kPMPrintSettingsPrelude "PMLayoutRows"'}
+- define: {name: kPMLayoutTileOrientationKey, value: 'CFSTR(kPMLayoutTileOrientationStr)'}
+- define: {name: kPMLayoutTileOrientationStr, value: 'kPMPrintSettingsPrelude "PMLayoutTileOrientation"'}
+- define: {name: kPMMakeAndModelNameKey, value: 'CFSTR(kPMMakeAndModelNameStr)'}
+- define: {name: kPMMakeAndModelNameStr, value: 'kPMPrinterInfoPrelude "PMMakeAndModelName"'}
+- define: {name: kPMMatchPaperKey, value: 'CFSTR(kPMMatchPaperStr)'}
+- define: {name: kPMMatchPaperStr, value: 'kPMPaperInfoPrelude "PMMatchPaper"'}
+- define: {name: kPMModuleInfoTicket, value: 'CFSTR( "com.apple.print.ModuleInfoTicket" )'}
+- define: {name: kPMOutputFilenameKey, value: 'CFSTR(kPMOutputFilenameStr)'}
+- define: {name: kPMOutputFilenameStr, value: 'kPMPrintSettingsPrelude "PMOutputFilename"'}
+- define: {name: kPMOutputOrderKey, value: 'CFSTR(kPMOutputOrderStr)'}
+- define: {name: kPMOutputOrderStr, value: '"OutputOrder"'}
+- define: {name: kPMOutputTypeKey, value: 'CFSTR(kPMOutputTypeStr)'}
+- define: {name: kPMOutputTypeListKey, value: 'CFSTR(kPMOutputTypeListStr)'}
+- define: {name: kPMOutputTypeListStr, value: 'kPMPrinterInfoPrelude "PMOutputTypeList"'}
+- define: {name: kPMOutputTypeStr, value: 'kPMJobTicketPrelude "PMOutputType"'}
+- define: {name: kPMPPDNameKey, value: 'CFSTR(kPMPPDNameStr)'}
+- define: {name: kPMPPDNameStr, value: 'kPMPrinterInfoPrelude "PPD"'}
+- define: {name: kPMPPDPaperNameKey, value: 'CFSTR(kPMPPDPaperNameStr)'}
+- define: {name: kPMPPDPaperNameStr, value: 'kPMPaperInfoPrelude "ppd.PMPaperName"'}
+- define: {name: kPMPSErrorHandlerKey, value: 'CFSTR(kPMPSErrorHandlerStr)'}
+- define: {name: kPMPSErrorHandlerStr, value: 'kPMPrintSettingsPrelude "PMPSErrorHandler"'}
+- define: {name: kPMPSErrorOnScreenKey, value: 'CFSTR(kPMPSErrorOnScreenStr)'}
+- define: {name: kPMPSErrorOnScreenStr, value: 'kPMPrintSettingsPrelude "PMPSErrorOnScreen"'}
+- define: {name: kPMPSTraySwitchKey, value: 'CFSTR(kPMPSTraySwitchStr)'}
+- define: {name: kPMPSTraySwitchStr, value: 'kPMPrintSettingsPrelude "PMPSTraySwitch"'}
+- define: {name: kPMPageBackupRecordDataKey, value: 'CFSTR(kPMPageBackupRecordDataStr)'}
+- define: {name: kPMPageBackupRecordDataStr, value: 'kPMPageFormatPrelude "BackupPrintRecord"'}
+- define: {name: kPMPageBackupRecordHdlKey, value: 'CFSTR(kPMPageBackupRecordHdlStr)'}
+- define: {name: kPMPageBackupRecordHdlStr, value: 'kPMPageFormatPrelude "BackupPrintRecordHandle"'}
+- define: {name: kPMPageCustomDialogHdlKey, value: 'CFSTR(kPMPageCustomDialogHdlStr)'}
+- define: {name: kPMPageCustomDialogHdlStr, value: 'kPMPageFormatPrelude "CustomDialogRecord"'}
+- define: {name: kPMPageFormatPrelude, value: '"com.apple.print.PageFormat."'}
+- define: {name: kPMPageFormatTicket, value: 'CFSTR( "com.apple.print.PageFormatTicket" )'}
+- define: {name: kPMPageOrientationKey, value: 'CFSTR(kPMPageOrientationStr)'}
+- define: {name: kPMPageOrientationStr, value: 'kPMPageFormatPrelude "PMOrientation"'}
+- define: {name: kPMPageRangeKey, value: 'CFSTR(kPMPageRangeStr)'}
+- define: {name: kPMPageRangeStr, value: 'kPMPrintSettingsPrelude "PMPageRange"'}
+- define: {name: kPMPageScalingHorizontalKey, value: 'CFSTR(kPMPageScalingHorizontalStr)'}
+- define: {name: kPMPageScalingHorizontalStr, value: 'kPMPageFormatPrelude "PMScaling"'}
+- define: {name: kPMPageScalingVerticalKey, value: 'CFSTR(kPMPageScalingVerticalStr)'}
+- define: {name: kPMPageScalingVerticalStr, value: 'kPMPageFormatPrelude "PMVerticalScaling"'}
+- define: {name: kPMPageSetKey, value: 'CFSTR(kPMPageSetStr)'}
+- define: {name: kPMPageTicket, value: 'CFSTR( "com.apple.print.PageTicket" )'}
+- define: {name: kPMPageTicketPrelude, value: '"com.apple.print.PageTicket."'}
+- define: {name: kPMPaperInfoPrelude, value: '"com.apple.print.PaperInfo."'}
+- define: {name: kPMPaperInfoTicket, value: 'CFSTR( "com.apple.print.PaperInfoTicket" )'}
+- define: {name: kPMPaperNameKey, value: 'CFSTR(kPMPaperNameStr)'}
+- define: {name: kPMPaperNameStr, value: 'kPMPaperInfoPrelude "PMPaperName"'}
+- define: {name: kPMPaperSourceKey, value: 'CFSTR(kPMPaperSourceStr)'}
+- define: {name: kPMPaperSourceStr, value: 'kPMPrintSettingsPrelude "PMPaperSource"'}
+- define: {name: kPMPaperTypeKey, value: 'CFSTR(kPMPaperTypeStr)'}
+- define: {name: kPMPaperTypeStr, value: 'kPMPrintSettingsPrelude "PMPaperType"'}
+- define: {name: kPMPhaseKey, value: 'CFSTR(kPMPhaseStr)'}
+- define: {name: kPMPhaseStr, value: 'kPMJobTicketPrelude "PMPrintingPhase"'}
+- define: {name: kPMPostScriptLevelKey, value: 'CFSTR(kPMPostScriptLevelStr)'}
+- define: {name: kPMPostScriptLevelStr, value: 'kPMPrinterInfoPrelude "PMPostScriptLevel"'}
+- define: {name: kPMPostScriptRevisionKey, value: 'CFSTR(kPMPostScriptRevisionStr)'}
+- define: {name: kPMPostScriptRevisionStr, value: 'kPMPrinterInfoPrelude "PMPSRevision"'}
+- define: {name: kPMPostScriptTrueTypeFontRasterizerKey, value: 'CFSTR(kPMPostScriptTrueTypeFontRasterizerStr)'}
+- define: {name: kPMPostScriptTrueTypeFontRasterizerStr, value: 'kPMPrinterInfoPrelude "PMPSTTRasterizer"'}
+- define: {name: kPMPostScriptVersionKey, value: 'CFSTR(kPMPostScriptVersionStr)'}
+- define: {name: kPMPostScriptVersionStr, value: 'kPMPrinterInfoPrelude "PMPSVersion"'}
+- define: {name: kPMPreviewKey, value: 'CFSTR(kPMPreviewStr)'}
+- define: {name: kPMPreviewStr, value: 'kPMPrintSettingsPrelude "PMPreview"'}
+- define: {name: kPMPrimaryPaperFeedKey, value: 'CFSTR(kPMPrimaryPaperFeedStr)'}
+- define: {name: kPMPrimaryPaperFeedStr, value: 'kPMPrintSettingsPrelude "PMPrimaryPaperFeed"'}
+- define: {name: kPMPrintBackupRecordDataKey, value: 'CFSTR(kPMPrintBackupRecordDataStr)'}
+- define: {name: kPMPrintBackupRecordDataStr, value: 'kPMPrintSettingsPrelude "BackupPrintRecord"'}
+- define: {name: kPMPrintBackupRecordHdlKey, value: 'CFSTR(kPMPrintBackupRecordHdlStr)'}
+- define: {name: kPMPrintBackupRecordHdlStr, value: 'kPMPrintSettingsPrelude "BackupPrintRecordHandle"'}
+- define: {name: kPMPrintCustomDialogHdlKey, value: 'CFSTR(kPMPrintCustomDialogHdlStr)'}
+- define: {name: kPMPrintCustomDialogHdlStr, value: 'kPMPrintSettingsPrelude "CustomDialogRecord"'}
+- define: {name: kPMPrintOrientationKey, value: 'CFSTR(kPMPrintOrientationStr)'}
+- define: {name: kPMPrintOrientationStr, value: 'kPMPrintSettingsPrelude "PMOrientation"'}
+- define: {name: kPMPrintScalingAlignmentKey, value: 'CFSTR(kPMPrintScalingAlignmentStr)'}
+- define: {name: kPMPrintScalingAlignmentStr, value: 'kPMPrintSettingsPrelude "PMScalingAlignment"'}
+- define: {name: kPMPrintScalingHorizontalKey, value: 'CFSTR(kPMPrintScalingHorizontalStr)'}
+- define: {name: kPMPrintScalingHorizontalStr, value: 'kPMPrintSettingsPrelude "PMScaling"'}
+- define: {name: kPMPrintScalingVerticalKey, value: 'CFSTR(kPMPrintScalingVerticalStr)'}
+- define: {name: kPMPrintScalingVerticalStr, value: 'kPMPrintSettingsPrelude "PMVerticalScaling"'}
+- define: {name: kPMPrintSettingsPrelude, value: '"com.apple.print.PrintSettings."'}
+- define: {name: kPMPrintSettingsTicket, value: 'CFSTR( "com.apple.print.PrintSettingsTicket" )'}
+- define: {name: kPMPrinterAddressKey, value: 'CFSTR(kPMPrinterAddressStr)'}
+- define: {name: kPMPrinterAddressStr, value: 'kPMPrinterInfoPrelude "PMPrinterAddress"'}
+- define: {name: kPMPrinterFontKey, value: 'CFSTR(kPMPrinterFontStr)'}
+- define: {name: kPMPrinterFontStr, value: 'kPMPrinterInfoPrelude "Printer Fonts"'}
+- define: {name: kPMPrinterInfoPrelude, value: '"com.apple.print.PrinterInfo."'}
+- define: {name: kPMPrinterInfoTicket, value: 'CFSTR( "com.apple.print.PrinterInfoTicket" )'}
+- define: {name: kPMPrinterIsPostScriptDriverKey, value: 'CFSTR(kPMPrinterIsPostScriptDriverStr)'}
+- define: {name: kPMPrinterIsPostScriptDriverStr, value: 'kPMPrinterInfoPrelude "PMIsPostScriptDriver"'}
+- define: {name: kPMPrinterLongNameKey, value: 'CFSTR(kPMPrinterLongNameStr)'}
+- define: {name: kPMPrinterLongNameStr, value: 'kPMPrinterInfoPrelude "PMPrinterLongName"'}
+- define: {name: kPMPrinterMaxResKey, value: 'CFSTR(kPMPrinterMaxResStr)'}
+- define: {name: kPMPrinterMaxResStr, value: 'kPMPrinterInfoPrelude "PMPrinterMaxRes"'}
+- define: {name: kPMPrinterMinResKey, value: 'CFSTR(kPMPrinterMinResStr)'}
+- define: {name: kPMPrinterMinResStr, value: 'kPMPrinterInfoPrelude "PMPrinterMinRes"'}
+- define: {name: kPMPrinterModuleFormatKey, value: 'CFSTR(kPMPrinterModuleFormatStr)'}
+- define: {name: kPMPrinterModuleFormatStr, value: 'kPMDocumentTicketPrelude "PMDocPMInputFormat"'}
+- define: {name: kPMPrinterShortNameKey, value: 'CFSTR(kPMPrinterShortNameStr)'}
+- define: {name: kPMPrinterShortNameStr, value: 'kPMPrinterInfoPrelude "PMPrinterShortName"'}
+- define: {name: kPMPrinterSuggestedResKey, value: 'CFSTR(kPMPrinterSuggestedResStr)'}
+- define: {name: kPMPrinterSuggestedResStr, value: 'kPMPrinterInfoPrelude "PMPrinterSuggestedRes"'}
+- define: {name: kPMQualityKey, value: 'CFSTR(kPMQualityStr)'}
+- define: {name: kPMQualityStr, value: 'kPMPrintSettingsPrelude "PMQuality"'}
+- define: {name: kPMRequestedPixelFormatKey, value: 'CFSTR(kPMRequestedPixelFormatStr)'}
+- define: {name: kPMRequestedPixelFormatStr, value: 'kPMConverterSetupPrelude "PMPixelFormat"'}
+- define: {name: kPMRequestedPixelLayoutKey, value: 'CFSTR(kPMRequestedPixelLayoutStr)'}
+- define: {name: kPMRequestedPixelLayoutStr, value: 'kPMConverterSetupPrelude "PMPixelLayout"'}
+- define: {name: kPMRequiredBandHeightKey, value: 'CFSTR(kPMRequiredBandHeightStr)'}
+- define: {name: kPMRequiredBandHeightStr, value: 'kPMConverterSetupPrelude "PMRequiredBandHeight"'}
+- define: {name: kPMSecondaryPaperFeedKey, value: 'CFSTR(kPMSecondaryPaperFeedStr)'}
+- define: {name: kPMSecondaryPaperFeedStr, value: 'kPMPrintSettingsPrelude "PMSecondaryPaperFeed"'}
+- define: {name: kPMSpoolFormatKey, value: 'CFSTR(kPMSpoolFormatStr)'}
+- define: {name: kPMSpoolFormatStr, value: 'kPMDocumentTicketPrelude "PMSpoolFormat"'}
+- define: {name: kPMSupportsColorKey, value: 'CFSTR(kPMSupportsColorStr)'}
+- define: {name: kPMSupportsColorStr, value: 'kPMPrinterInfoPrelude "PMSupportsColor"'}
+- define: {name: kPMTicketList, value: 'CFSTR( "com.apple.print.TicketList" )'}
+- define: {name: kPMTicketListPrelude, value: '"com.apple.print.TicketList."'}
+- define: {name: kPMTopLevel, value: '((UInt32)0)'}
+- define: {name: kPMTotalBeginPagesKey, value: 'CFSTR(kPMTotalBeginPagesStr)'}
+- define: {name: kPMTotalBeginPagesStr, value: 'kPMPrintSettingsPrelude "PMTotalBeginPages"'}
+- define: {name: kPMTotalMemAvailableKey, value: 'CFSTR(kPMTotalMemAvailableStr)'}
+- define: {name: kPMTotalMemAvailableStr, value: 'kPMPrinterInfoPrelude "PMTotalMemAvailable"'}
+- define: {name: kPMTotalMemInstalledKey, value: 'CFSTR(kPMTotalMemInstalledStr)'}
+- define: {name: kPMTotalMemInstalledStr, value: 'kPMPrinterInfoPrelude "PMTotalMemInstalled"'}
+- define: {name: kPMTotalSidesImagedKey, value: 'CFSTR(kPMTotalSidesImagedStr)'}
+- define: {name: kPMTotalSidesImagedStr, value: 'kPMPrintSettingsPrelude "PMTotalSidesImaged"'}
+- define: {name: kPMTransparentCommKey, value: 'CFSTR(kPMTransparentCommStr)'}
+- define: {name: kPMTransparentCommStr, value: 'kPMPrinterInfoPrelude "PMTransparentComm"'}
+- define: {name: kPMUnadjustedPageRectKey, value: 'CFSTR(kPMUnadjustedPageRectStr)'}
+- define: {name: kPMUnadjustedPageRectStr, value: 'kPMPaperInfoPrelude "PMUnadjustedPageRect"'}
+- define: {name: kPMUnadjustedPaperRectKey, value: 'CFSTR(kPMUnadjustedPaperRectStr)'}
+- define: {name: kPMUnadjustedPaperRectStr, value: 'kPMPaperInfoPrelude "PMUnadjustedPaperRect"'}
+- define: {name: kPMUserLanguageStr, value: 'kPMJobTicketPrelude "PMUserLanguage"'}
+- define: {name: kPMWhiteSkippingEnabledKey, value: 'CFSTR(kPMWhiteSkippingEnabledStr)'}
+- define: {name: kPMWhiteSkippingEnabledStr, value: 'kPMConverterSetupPrelude "PMWhiteSpaceSkipping"'}
+- define: {name: kPMPageSetStr, value: '"page-set"'}
+- define: {name: kPMApplicationNameKey, value: 'CFSTR(kPMApplicationNameStr)'}
+- define: {name: kPMDoesCopiesKey, value: 'CFSTR(kPMDoesCopiesStr)'}
+- define: {name: kPMUserLanguageKey, value: 'CFSTR(kPMUserLanguageStr)'}
+# The functions.
+- proto: "OSStatus PMTicketCreate(CFAllocatorRef allocator, CFStringRef ticketType, PMTicketRef *newTicket)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketCopy(CFAllocatorRef allocator, PMTicketRef sourceTicket, PMTicketRef *destinationTicket)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetRetainCount(PMTicketRef ticket, CFIndex *retainCount)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketRetain(PMTicketRef ticket)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketRelease(PMTicketRef ticket)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketReleaseAndClear(PMTicketRef *ticket)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetLockedState(PMTicketRef ticket, Boolean *lockedState)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketConfirmTicket(PMTicketRef ticket)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketValidate(PMTicketRef ticket, PMTemplateRef verifyingTemplate, CFArrayRef *invalidItems)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetType(PMTicketRef ticket, CFStringRef *ticketType)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetEnumType(PMTicketRef ticket, PMTicketType *ticketType)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetAllocator(PMTicketRef ticket, CFAllocatorRef *allocator)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetAPIVersion(PMTicketRef ticket, CFStringRef *apiVersion)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketToXML(PMTicketRef ticket, CFDataRef *anXMLTicket)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketWriteXMLToFile(PMTicketRef ticket, const char *path)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketWriteXML(PMTicketRef ticket, FILE *file)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1010 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMXMLToTicket(CFAllocatorRef allocator, CFDataRef anXMLTicket, PMTicketRef *ticket, CFStringRef *conversionError)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketReadXMLFromFile(CFAllocatorRef allocator, const char *path, PMTicketRef *ticket, CFStringRef *errorString)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetCFString(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFStringRef item, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetPString(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, ConstStringPtr value, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetCString(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const char *value, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetCStringArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const char **cStringArray, UInt32 count, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetCFNumber(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFNumberRef item, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetSInt32(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, SInt32 value, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetSInt32Array(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const SInt32 *sInt32Array, UInt32 count, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetUInt32(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, UInt32 value, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetUInt32Array(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const UInt32 *uInt32Array, UInt32 count, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetDouble(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, double value, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetDoubleArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const double *array, UInt32 count, Boolean changeable)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetPMResolution(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, PMResolution *value, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetPMResolutionArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, PMResolution *pmResolutionArray, UInt32 count, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetPMRect(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, PMRect *value, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetPMRectArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, PMRect *pmRectArray, UInt32 count, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetCFData(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFDataRef item, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetBytes(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, const UInt8 *data, UInt32 size, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetCFBoolean(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFBooleanRef item, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetBoolean(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, Boolean value, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetCFDate(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFDateRef item, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetCFArray(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFArrayRef item, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetCFDictionary(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFDictionaryRef item, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetTemplate(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, PMTemplateRef item, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key, CFTypeRef item, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetMetaItem(PMTicketRef ticket, CFStringRef key, CFTypeRef item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketFillFromArray(PMTicketRef ticket, CFStringRef clientID, const PMTicketItemStruct *items, UInt32 itemCount)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketCopyItem(PMTicketRef sourceTicket, PMTicketRef destTicket, CFStringRef clientID, CFStringRef key, Boolean locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketIsItemLocked(PMTicketRef ticket, CFStringRef key, Boolean *locked)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketLockItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketUnlockItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketDeleteItem(PMTicketRef ticket, CFStringRef clientID, CFStringRef key)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketReleaseItem(PMTicketRef ticket, CFStringRef key)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "Boolean PMTicketContainsItem(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetCFString(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFStringRef *item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetPString(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, UInt32 bufferSize, CFStringEncoding encoding, StringPtr value)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetCString(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, UInt32 bufferSize, CFStringEncoding encoding, char *value)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetCFNumber(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFNumberRef *item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetSInt32(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, SInt32 *value)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetUInt32(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, UInt32 *value)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetDouble(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, double *value)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetPMResolution(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, PMResolution *res)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetPMRect(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, PMRect *value)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetCFData(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFDataRef *item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetBytes(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, UInt8 *data, UInt32 *size)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetCFBoolean(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFBooleanRef *item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetBoolean(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, Boolean *value)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetCFDate(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFDateRef *item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetCFArray(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFArrayRef *item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetCFDictionary(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFDictionaryRef *item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketCreateTemplate(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, PMTemplateRef *item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetItem(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFStringRef key, CFTypeRef *item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetMetaItem(PMTicketRef ticket, CFStringRef key, CFTypeRef *item)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketSetTicket(PMTicketRef ticket, PMTicketRef ticketToAdd, UInt32 index)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketContainsTicket(PMTicketRef ticket, CFStringRef requestedType, UInt32 index, Boolean *exists)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetTicket(PMTicketRef ticket, CFStringRef requestedType, UInt32 index, PMTicketRef *retrievedTicket)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketRemoveTicket(PMTicketRef ticket, CFStringRef typeToRemove, UInt32 index)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMTicketGetPPDDict(PMTicketRef ticket, UInt32 nodeIndex1, UInt32 nodeIndex2, CFMutableDictionaryRef *dict)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "CFDictionaryRef PMTicketCreateDict(PMTicketRef ticket)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMSessionGetTicketFromSession(PMPrintSession session, CFStringRef key, PMTicketRef *theTicket)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "OSStatus PMSessionGetTemplateFromSession(PMPrintSession session, CFStringRef key, PMTemplateRef *theTemplate)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1030 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060"

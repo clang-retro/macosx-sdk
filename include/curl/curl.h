@@ -1071,6 +1071,17 @@ CURL_EXTERN CURLFORMcode curl_formadd(struct curl_httppost **httppost,
                                       ...);
 
 /*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: curl_formparse,
+ * the old function to build a formpost from a string, which curl 7.10.2
+ * (Mac OS X 10.3) declares. Use curl_formadd in new code.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1030 && MAC_OS_X_VERSION_MAX_ALLOWED < 1040
+CURL_EXTERN int curl_formparse(char *, struct curl_httppost **,
+                               struct curl_httppost **_post);
+#endif
+
+/*
  * NAME curl_formfree()
  *
  * DESCRIPTION

@@ -122,3 +122,6 @@
 - proto: OSStatus RemoveEventParameter(EventRef inEvent, EventParamName inName)
 - {proto: "CGEventRef CopyEventCGEvent(EventRef inEvent)", if: &v105 "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
 - {proto: "OSStatus CreateEventWithCGEvent(CFAllocatorRef inAllocator, CGEventRef inEvent, EventAttributes inAttributes, EventRef *outEvent)", if: *v105}
+# Mac OS X 10.2: a timer that fires when the user is idle.
+- proto: "OSStatus InstallIdleTimer(EventLoopRef inEventLoop, EventTimerInterval inDelay, EventTimerInterval inInterval, EventLoopTimerUPP inTimerProc, void *inTimerData, EventLoopTimerRef *outTimer)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030"

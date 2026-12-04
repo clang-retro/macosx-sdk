@@ -1,0 +1,12 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md).
+#
+# Functions for the printing dialog extensions (Mac OS X 10.0 to 10.5):
+# the name of a paper size, and the update of the Print button.
+- proto: "CFStringRef PMCreateLocalizedPaperSizeCFString(PMTicketRef listofPaperTickets, UInt16 paperToUse)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "CFStringRef PMCreatePaperSizeCFString(PMTicketRef selectedPaper)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1010 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060"
+- proto: "void PMUpdatePrintButton(PMDestinationType dest)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1060"

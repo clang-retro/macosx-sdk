@@ -26,3 +26,10 @@
     - {name: kDragStandardDropLocationUnknown, value: "'unkn'"}
 - proto: OSStatus SetStandardDropLocation(DragRef theDrag, StandardDropLocation location)
 - proto: OSStatus GetStandardDropLocation(DragRef theDrag, StandardDropLocation *outDropLocation)
+# Mac OS X 10.0: a drag image with an alpha mask, and the drag region.
+- proto: "OSErr SetDragImageWithAlpha(DragRef theDrag, PixMapHandle imagePix, PixMapHandle maskPix, Point imageOffsetPt, DragImageFlags theImageFlags)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1010"
+- proto: "OSErr GetDragRegion(DragRef ref, RgnHandle region, Point *offset)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1010"
+- proto: "OSErr SetDragRegion(DragRef ref, RgnHandle region, const Point *offset)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1010"

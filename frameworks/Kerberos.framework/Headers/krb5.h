@@ -2003,6 +2003,16 @@ struct credentials;
 int KRB5_CALLCONV krb5_524_convert_creds
 	(krb5_context context, krb5_creds *v5creds,
 	 struct credentials *v4creds);
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020
+/*
+ * Mac OS X 10.2 and later (krb524.h in 10.2 and 10.3): convert
+ * Kerberos 5 credentials to Kerberos 4 credentials with the help of
+ * the KDC.
+ */
+int KRB5_CALLCONV krb524_convert_creds_kdc
+	(krb5_context context, krb5_creds *v5creds,
+	 struct credentials *v4creds);
+#endif
 #if KRB5_DEPRECATED
 #define krb524_convert_creds_kdc krb5_524_convert_creds
 #define krb524_init_ets(x) (0)

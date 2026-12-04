@@ -52,3 +52,11 @@
 - proto: OSStatus HIObjectRemoveDelegate(HIObjectRef inObject, HIObjectRef inDelegate, HIDelegatePosition inPosition)
 - proto: OSStatus HIObjectCopyDelegates(HIObjectRef inObject, HIDelegatePosition inPosition, CFArrayRef *outDelegates)
 - proto: HIObjectRef HIObjectFromEventTarget(EventTargetRef inTarget)
+# Mac OS X 10.2: the CFArray and CFDictionary callbacks that retain and
+# release HIObjects.
+- variable: "const CFArrayCallBacks kHIObjectCFArrayCallbacks"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030"
+- variable: "const CFDictionaryKeyCallBacks kHIObjectCFDictKeyCallbacks"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030"
+- variable: "const CFDictionaryValueCallBacks kHIObjectCFDictValueCallbacks"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030"

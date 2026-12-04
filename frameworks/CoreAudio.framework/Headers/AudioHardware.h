@@ -140,12 +140,24 @@ extern OSStatus AudioHardwareAddPropertyListener(AudioHardwarePropertyID inPrope
 extern OSStatus AudioHardwareRemovePropertyListener(AudioHardwarePropertyID inPropertyID, AudioHardwarePropertyListenerProc inProc);
 
 /* Devices (AudioDevice). */
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+/* In Mac OS X 10.0, a device ID is a pointer. */
+typedef void *AudioDeviceID;
+#else
 typedef AudioObjectID AudioDeviceID;
+#endif
 typedef AudioObjectPropertySelector AudioDevicePropertyID;
 typedef AudioObjectID AudioStreamID;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+/* The device ID that is not a device. In Mac OS X 10.0 it is a null pointer. */
+#define kAudioDeviceUnknown ((AudioDeviceID)0)
+#endif
+
 enum {
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1010
 	kAudioDeviceUnknown = kAudioObjectUnknown,
+#endif
 	kAudioStreamUnknown = kAudioObjectUnknown,
 	kAudioPropertyWildcardPropertyID = kAudioObjectPropertySelectorWildcard,
 	kAudioPropertyWildcardSection = 0xFF,
@@ -288,6 +300,10 @@ extern OSStatus AudioDeviceRemoveIOProc(AudioDeviceID inDevice, AudioDeviceIOPro
 extern OSStatus AudioDeviceCreateIOProcID(AudioDeviceID inDevice, AudioDeviceIOProc inProc, void *inClientData, AudioDeviceIOProcID *outIOProcID) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern OSStatus AudioDeviceDestroyIOProcID(AudioDeviceID inDevice, AudioDeviceIOProcID inIOProcID) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern OSStatus AudioDeviceStart(AudioDeviceID inDevice, AudioDeviceIOProc inProc);
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+/* Runs the IOProcs of the device (Mac OS X 10.0 only). */
+extern OSStatus AudioDeviceRun(AudioDeviceID inDevice);
+#endif
 extern OSStatus AudioDeviceStartAtTime(AudioDeviceID inDevice, AudioDeviceIOProc inProc, AudioTimeStamp *ioRequestedStartTime, UInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 extern OSStatus AudioDeviceStop(AudioDeviceID inDevice, AudioDeviceIOProc inProc);
 extern OSStatus AudioDeviceRead(AudioDeviceID inDevice, const AudioTimeStamp *inStartTime, AudioBufferList *outData);

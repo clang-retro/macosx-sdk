@@ -396,3 +396,43 @@
 - proto: "ComponentResult MusicGetDrumKnobDescriptionObsolete(MusicComponent mc, long knobIndex, void *mkd)"
 - proto: "ComponentResult MusicGetKnobDescriptionObsolete(MusicComponent mc, long knobIndex, void *mkd)"
 - proto: "ComponentResult QTMIDIUseReceivePort(QTMIDIComponent ci, long portIndex, MusicMIDIReadHookUPP readHook, long refCon)"
+# The parts and knobs of a generic music component, and the functions
+# that a derived music component implements.
+- struct:
+    name: GCInstrumentData
+    members:
+    - {name: tone, type: ToneDescription}
+    - {name: knobCount, type: long}
+    - {name: knob, type: "long[1]"}
+- struct:
+    name: GCPart
+    members:
+    - {name: hwInstrumentNumber, type: long}
+    - {name: controller, type: "short[128]"}
+    - {name: volume, type: long}
+    - {name: polyphony, type: long}
+    - {name: midiChannel, type: long}
+    - {name: id, type: GCInstrumentData}
+- struct:
+    name: GenericKnobDescription
+    members:
+    - {name: kd, type: KnobDescription}
+    - {name: hw1, type: long}
+    - {name: hw2, type: long}
+    - {name: hw3, type: long}
+    - {name: settingsID, type: long}
+- struct:
+    name: GenericKnobDescriptionList
+    members:
+    - {name: knobCount, type: long}
+    - {name: knob, type: "GenericKnobDescription[1]"}
+- typedef: {name: GenericKnobDescriptionListPtr, type: GenericKnobDescriptionList *}
+- typedef: {name: GenericKnobDescriptionListHandle, type: GenericKnobDescriptionListPtr *}
+- proto: "ComponentResult MusicGenericGetPart(MusicComponent mc, long partNumber, GCPart **part)"
+- proto: "ComponentResult MusicGenericGetKnobList(MusicComponent mc, long knobType, GenericKnobDescriptionListHandle *gkdlH)"
+- proto: "ComponentResult MusicDerivedSetKnob(MusicComponent mc, long knobType, long knobNumber, long knobValue, long partNumber, GCPart *p, GenericKnobDescription *gkd)"
+- proto: "ComponentResult MusicDerivedSetPart(MusicComponent mc, long partNumber, GCPart *p)"
+- proto: "ComponentResult MusicDerivedSetInstrument(MusicComponent mc, long partNumber, GCPart *p)"
+- proto: "ComponentResult MusicDerivedSetPartInstrumentNumber(MusicComponent mc, long partNumber, GCPart *p)"
+- proto: "ComponentResult MusicDerivedSetMIDI(MusicComponent mc, MusicMIDISendUPP midiProc, long refcon, long midiChannel)"
+- proto: "ComponentResult MusicDerivedStorePartInstrument(MusicComponent mc, long partNumber, GCPart *p, long instrumentNumber)"

@@ -41,8 +41,29 @@
 - typedef: {name: RTPRssmInitParams, type: struct RTPRssmInitParams}
 - typedef: {name: RTPRssmPacket, type: struct RTPRssmPacket}
 - typedef: {name: RTPSendStreamBufferRangeParams, type: struct RTPSendStreamBufferRangeParams}
-- typedef: {name: SHChunkRecord, type: struct SHChunkRecord}
-- typedef: {name: SHServerEditParameters, type: struct SHServerEditParameters}
+- struct:
+    name: SHServerEditParameters
+    members:
+    - {name: version, type: UInt32}
+    - {name: editRate, type: Fixed}
+    - {name: dataStartTime_mediaAxis, type: TimeValue64}
+    - {name: dataEndTime_mediaAxis, type: TimeValue64}
+- struct:
+    name: SHChunkRecord
+    members:
+    - {name: version, type: UInt32}
+    - {name: reserved1, type: long}
+    - {name: flags, type: SInt32}
+    - {name: dataSize, type: UInt32}
+    - {name: dataPtr, type: UInt8 *}
+    - {name: reserved2, type: long}
+    - {name: reserved3, type: long}
+    - {name: presentationTime, type: TimeValue64}
+    - {name: reserved4, type: long}
+    - {name: reserved5, type: long}
+    - {name: serverEditParameters, type: const SHServerEditParameters *}
+    - {name: reserved6, type: long}
+    - {name: reserved7, type: long}
 
 - callback: "ComponentResult QTSNotificationProcPtr(ComponentResult inErr, OSType inNotificationType, void *inNotificationParams, void *inRefCon)"
 - callback: "Boolean QTSModalFilterProcPtr(DialogPtr inDialog, const EventRecord *inEvent, SInt16 *ioItemHit, void *inRefCon)"
@@ -287,3 +308,37 @@
 - proto: "OSErr QTSPrefsFindProxyUserInfoByType(OSType proxyType, SInt32 flags, SInt32 flagsMask, StringPtr username, StringPtr password)"
 - proto: "OSErr QTSPrefsGetInstantOnSettings(QTSInstantOnPref *outPref, SInt32 inFlags)"
 - proto: "OSErr QTSPrefsSetInstantOnSettings(QTSInstantOnPref *inPref, SInt32 inFlags)"
+# Find a reassembler or a media packetizer that the sort request
+# prefers, and get an extended chunk of a reassembler.
+- struct:
+    name: RTPPayloadCharacteristic
+    members:
+    - {name: tag, type: OSType}
+    - {name: value, type: long}
+- struct:
+    name: RTPPayloadSortRequest
+    members:
+    - {name: characteristicCount, type: long}
+    - {name: characteristic, type: "RTPPayloadCharacteristic[1]"}
+- typedef: {name: RTPPayloadSortRequestPtr, type: RTPPayloadSortRequest *}
+- struct:
+    name: SHExtendedChunkRecord
+    members:
+    - {name: chunk, type: SHChunkRecord}
+    - {name: extendedFlags, type: SInt32}
+    - {name: extendedData, type: "SInt32[10]"}
+- struct:
+    name: MediaPacketizerRequirements
+    members:
+    - {name: mediaType, type: OSType}
+    - {name: dataFormat, type: OSType}
+    - {name: capabilityFlags, type: UInt32}
+    - {name: canPackMatrixType, type: UInt8}
+    - {name: reserved1, type: UInt8}
+    - {name: reserved2, type: UInt8}
+    - {name: reserved3, type: UInt8}
+- typedef: {name: MediaPacketizerRequirementsPtr, type: MediaPacketizerRequirements *}
+- proto: "OSErr QTSFindReassemblerForPayloadID(UInt8 inPayloadID, RTPPayloadSortRequest *inSortInfo, QTAtomContainer *outReassemblerList)"
+- proto: "OSErr QTSFindReassemblerForPayloadName(const char *inPayloadName, RTPPayloadSortRequest *inSortInfo, QTAtomContainer *outReassemblerList)"
+- proto: "OSErr QTSFindMediaPacketizer(MediaPacketizerRequirementsPtr inPacketizerinfo, SampleDescriptionHandle inSampleDescription, RTPPayloadSortRequestPtr inSortInfo, QTAtomContainer *outPacketizerList)"
+- proto: "ComponentResult RTPRssmGetExtChunkAndIncrRefCount(RTPReassembler rtpr, UInt32 inChunkDataSize, const TimeValue64 *inChunkPresentationTime, SInt32 inFlags, SHExtendedChunkRecord **outChunk)"

@@ -183,11 +183,39 @@ the `curses.h` of ncurses. `headers/darwin-10.1.manifest` and
 `headers/patches-10.1` make `include-10.1/`, and `build-sysroot.sh`
 copies it over `include/` for the sysroots of 10.0 and 10.1.
 
-Mac OS X 10.2 has OpenSSL 0.9.6e (OpenSSL-12), not OpenSSL 0.9.7.
+Mac OS X 10.0 to 10.2 have OpenSSL 0.9.6, not OpenSSL 0.9.7. The
+headers of OpenSSL 0.9.6e (OpenSSL-12) are for all three releases.
 `headers/darwin-10.2.manifest` and `headers/patches-10.2` make
 `include-10.2/`, and `build-sysroot.sh` copies it over `include/` for
-the sysroot of 10.2. The patch declares the IDEA functions and
+the sysroots of 10.0 to 10.2. The patch declares the IDEA functions and
 `COMP_zlib`, which the libcrypto of 10.2 has.
+
+Some interfaces are only in 10.0 to 10.3, or have a different form
+there. Our headers, written from the published documentation, declare
+them for the releases that export them:
+
+- New headers: `OpenGL/gluContext.h` (the GLU functions with a CGL
+  context), `GLUT/tube_gc.h`, `CoreAudio/AudioHardwarePlugIn.h` (the
+  HAL plug-in interface), `AudioUnit/AUNTComponent.h` (the render
+  callbacks of 10.0 to 10.5), `AppleShareClient/afpClient.h`,
+  `AppleShareClientCore/afpURL.h`, the JavaEmbedding headers of 10.1
+  to 10.3, and `CarbonCore/fenv.h` of 10.0 and 10.1.
+- In 10.0, `AudioDeviceID` is a pointer and `kAudioDeviceUnknown` is a
+  null pointer. `CoreMIDI.h` includes the driver interface
+  (`CoreMIDIServer/MIDIDriver.h`), as in 10.0.
+- The JavaEmbedding headers need `<JavaVM/jni.h>`. If the sysroot does
+  not have it, they declare a small set of JNI types.
+- The Carbon YAML adds the PMTicket interface of PrintCore, the
+  calibrator callbacks of `ColorPicker.h`, the video card gamma of
+  ColorSync, and the functions that 10.0 to 10.3 export and later
+  releases removed (`Displays.h`, `Quickdraw.h`, `Drag.h`,
+  `DataBrowser.h`, `QuickTimeMusic.h`, `QuickTimeStreaming.h` and
+  others). The key `upp_if` of a callback gates only its UPP
+  functions.
+- The upper case BLAS names of `vBLAS.h` (`SDOT` and others) are the
+  Fortran entry points of vecLib.
+- In 10.0, the OpenGL framework does not re-export `libGLU.dylib`. A
+  program that calls GLU links `libGLU.dylib` itself.
 
 For the C99 functions that 10.0 to 10.2 do not have, use libc99 of
 clang-retro/dos-sdk (`scripts/build-c99-macosx.sh`).

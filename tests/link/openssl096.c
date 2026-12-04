@@ -22,7 +22,7 @@ int main(int argc, char **argv)
 	idea_set_encrypt_key((const unsigned char *)"0123456789abcdef", &ks);
 	EVP_idea_cbc();
 	COMP_zlib();
-	st = sk_new_null();
+	st = sk_new(NULL);
 	sk_free(st);
 	SSL_library_init();
 	return 0;

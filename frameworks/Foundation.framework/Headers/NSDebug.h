@@ -14,6 +14,9 @@ FOUNDATION_EXPORT BOOL NSDeallocateZombies;
 #if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
 FOUNDATION_EXPORT BOOL NSHangOnUncaughtException;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+FOUNDATION_EXPORT BOOL NSHangOnMallocError;
+#endif
 FOUNDATION_EXPORT BOOL NSIsFreedObject(id anObject);
 
 /* The stack of the current thread. */

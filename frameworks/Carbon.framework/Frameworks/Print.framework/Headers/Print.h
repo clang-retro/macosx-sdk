@@ -10,5 +10,6 @@
 #define __PRINT__
 
 #include <Print/PMApplication.h>
+#include <Print/PMPrintingDialogExtensions.h>
 
 #endif /* __PRINT__ */

@@ -10,4 +10,10 @@
 #include <CoreMIDI/MIDISetup.h>
 #include <CoreMIDI/MIDIThruConnection.h>
 
+/* In Mac OS X 10.0, CoreMIDI also has the driver interface. From 10.1 it is in CoreMIDIServer. */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+#include <CoreMIDIServer/MIDIDriver.h>
+#endif
+
 #endif

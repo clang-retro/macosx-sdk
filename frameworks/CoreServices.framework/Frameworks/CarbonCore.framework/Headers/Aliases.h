@@ -107,6 +107,10 @@ extern OSStatus FSNewAliasFromPath(const char *fromFilePath, const char *targetP
 
 extern OSStatus FSMatchAliasBulk(const FSRef *fromFile, unsigned long rulesMask, AliasHandle inAlias, short *aliasCount, FSRef *aliasList, Boolean *needsUpdate, FSAliasFilterProcPtr aliasFilter, void *yourDataPtr) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+extern OSErr ResolveSymlink(FSSpec *theSpec) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
 struct AliasRecord {
     OSType userType;
     unsigned short aliasSize;

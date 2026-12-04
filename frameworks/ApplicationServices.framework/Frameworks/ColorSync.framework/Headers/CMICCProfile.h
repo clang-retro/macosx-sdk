@@ -24,6 +24,9 @@ typedef struct CMFixedXYColor CMFixedXYColor;
 typedef struct CM2Header CM2Header;
 typedef struct CM4Header CM4Header;
 typedef struct CMDateTime CMDateTime;
+typedef struct CMVideoCardGammaTable CMVideoCardGammaTable;
+typedef struct CMVideoCardGammaFormula CMVideoCardGammaFormula;
+typedef struct CMVideoCardGamma CMVideoCardGamma;
 
 enum {
     cmMagicNumber = 'acsp',
@@ -199,6 +202,63 @@ struct CM4Header {
     OSType creator;
     CMProfileMD5 digest;
     char reserved[28];
+};
+#if __LP64__
+#pragma pack(pop)
+#endif
+
+enum {
+    cmVideoCardGammaTag = 'vcgt',
+};
+
+enum {
+    cmVideoCardGammaTableType = 0,
+    cmVideoCardGammaFormulaType = 1,
+};
+
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
+struct CMVideoCardGammaTable {
+    UInt16 channels;
+    UInt16 entryCount;
+    UInt16 entrySize;
+    char data[1];
+};
+#if __LP64__
+#pragma pack(pop)
+#endif
+
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
+struct CMVideoCardGammaFormula {
+    Fixed redGamma;
+    Fixed redMin;
+    Fixed redMax;
+    Fixed greenGamma;
+    Fixed greenMin;
+    Fixed greenMax;
+    Fixed blueGamma;
+    Fixed blueMin;
+    Fixed blueMax;
+};
+#if __LP64__
+#pragma pack(pop)
+#endif
+
+#if __LP64__
+#pragma pack(push)
+#pragma pack()
+#endif
+struct CMVideoCardGamma {
+    UInt32 tagType;
+    union {
+        CMVideoCardGammaTable table;
+        CMVideoCardGammaFormula formula;
+    } u;
 };
 #if __LP64__
 #pragma pack(pop)

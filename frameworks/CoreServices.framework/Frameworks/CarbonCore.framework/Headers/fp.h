@@ -90,6 +90,10 @@ extern void ldtox80(const long double *x, extended80 *x80) AVAILABLE_MAC_OS_X_VE
 
 extern void x80told(const extended80 *x80, long double *x) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1020
+extern double nextafterd(double x, double y) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

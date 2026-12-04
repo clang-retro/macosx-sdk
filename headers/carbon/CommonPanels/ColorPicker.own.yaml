@@ -102,4 +102,11 @@
     - {name: profileLocationPtr, type: CMProfileLocation *}
     - {name: eventProc, type: CalibrateEventUPP}
     - {name: isGood, type: Boolean}
-- proto: Boolean CMCalibrateDisplay(CalibratorInfo *theInfo)
+- callback: "Boolean CanCalibrateProcPtr(CMDisplayIDType displayID, Str255 errMessage)"
+  upp_if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1030"
+- callback: "OSErr CalibrateProcPtr(CalibratorInfo *theInfo)"
+  upp_if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1030"
+- enum:
+    values:
+    - {name: kCalibratorNamePrefix, value: "'cali'"}
+- proto: OSErr CMCalibrateDisplay(CalibratorInfo *theInfo)

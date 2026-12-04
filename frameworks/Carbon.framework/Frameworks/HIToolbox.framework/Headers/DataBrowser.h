@@ -798,6 +798,14 @@ extern AXUIElementRef AXUIElementCreateWithDataBrowserAndItemInfo(ControlRef inD
 
 extern OSStatus AXUIElementGetDataBrowserItemInfo(AXUIElementRef inElement, ControlRef inDataBrowser, UInt32 inDesiredInfoVersion, DataBrowserAccessibilityItemInfo *outInfo) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+extern OSStatus SetDataBrowserItemDataMenu(DataBrowserItemDataRef itemData, MenuRef theData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1010
+extern OSStatus GetDataBrowserItemDataMenu(DataBrowserItemDataRef itemData, MenuRef *theData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

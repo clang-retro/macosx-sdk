@@ -493,8 +493,8 @@ def install_old(src, out, release):
     The folder holds the headers of headers/darwin-RELEASE.manifest, with
     the patches of headers/patches-RELEASE (if the folder is there).
     build-sysroot.sh copies include-10.2 (OpenSSL 0.9.6e) over include/
-    for the sysroot of 10.2, and include-10.1 (the BSD curses.h of
-    Libcurses-24) for the sysroots of 10.0 and 10.1. The function
+    for the sysroots of 10.0 to 10.2, and include-10.1 (the BSD curses.h
+    of Libcurses-24) for the sysroots of 10.0 and 10.1. The function
     returns the number of headers.
     """
     dest = os.path.join(os.path.dirname(os.path.abspath(out)), "include-" + release)

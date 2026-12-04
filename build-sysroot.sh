@@ -35,12 +35,14 @@ for release in "$@"; do
     rm -f "$root/usr/include/AvailabilityMacros.h.bak"
     ;;
   esac
-  # Mac OS X 10.0 and 10.1 have the BSD curses.h of Libcurses-24 in
-  # place of the curses.h of ncurses (include-10.1/). Mac OS X 10.2 has
-  # OpenSSL 0.9.6e in place of OpenSSL 0.9.7 (include-10.2/).
+  # Mac OS X 10.0 to 10.2 have OpenSSL 0.9.6 in place of OpenSSL 0.9.7
+  # (include-10.2/). Mac OS X 10.0 and 10.1 also have the BSD curses.h
+  # of Libcurses-24 in place of the curses.h of ncurses (include-10.1/).
+  case $release in
+  10.[012]) cp -R "$here/include-10.2/." "$root/usr/include/" ;;
+  esac
   case $release in
   10.[01]) cp -R "$here/include-10.1/." "$root/usr/include/" ;;
-  10.2) cp -R "$here/include-10.2/." "$root/usr/include/" ;;
   esac
   # The C library, kernel, Mach and dispatch headers of Mac OS X 10.6
   # (Libc-594, xnu-1456, libdispatch-84.5) replace those of 10.4 and 10.5.

@@ -30,6 +30,9 @@ typedef struct DMComponentListEntryRec DMComponentListEntryRec;
 typedef struct DMDisplayModeListEntryRec DMDisplayModeListEntryRec;
 typedef struct DMProfileListEntryRec DMProfileListEntryRec;
 typedef struct DisplayListEntryRec DisplayListEntryRec;
+typedef struct VDSwitchInfoRec VDSwitchInfoRec;
+typedef struct VDPowerStateRec VDPowerStateRec;
+typedef struct AVLocationRec AVLocationRec;
 
 typedef DMComponentListEntryRec *DMComponentListEntryPtr;
 
@@ -70,6 +73,38 @@ typedef void *DMListType;
 extern OSErr DMGetIndexedDisplayModeFromList(DMListType panelListID, DMListIndexType itemIndex, UInt32 reserved, DMDisplayModeListIteratorUPP listIterator, void *userData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr DMGetIndexedComponentFromList(DMListType panelListID, DMListIndexType itemIndex, UInt32 reserved, DMComponentListIteratorUPP listIterator, void *userData) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef VDSwitchInfoRec *VDSwitchInfoPtr;
+
+typedef VDPowerStateRec *AVPowerStatePtr;
+
+struct AVLocationRec {
+    unsigned long locationConstant;
+};
+
+typedef void *DMModalFilterUPP;
+
+typedef UInt32 AVIDType;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
+extern OSErr DMGetGraphicInfoByAVID(AVIDType theID, PicHandle *theAVPcit, Handle *theAVIconSuite, AVLocationRec *theAVLocation) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
+extern OSErr DMGetAVPowerState(AVIDType theID, AVPowerStatePtr getPowerState, unsigned long reserved1) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
+extern OSErr DMSetAVPowerState(AVIDType theID, AVPowerStatePtr setPowerState, unsigned long powerFlags, Handle displayState) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
+extern OSErr DMGetDisplayMode(GDHandle theDevice, VDSwitchInfoPtr switchInfo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1070
+extern OSErr DMConfirmConfiguration(DMModalFilterUPP filterProc, UInt32 confirmFlags, UInt32 reserved, Handle displayState) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
 
 typedef void (*DMNotificationProcPtr)(AppleEvent *theEvent);
 typedef DMNotificationProcPtr DMNotificationUPP;
@@ -168,8 +203,6 @@ extern OSErr DMNewDisplay(GDHandle *newDevice, SInt16 driverRefNum, UInt32 mode,
 extern OSErr DMDisposeDisplay(GDHandle disposeDevice, Handle displayState) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr DMResolveDisplayComponents(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-typedef UInt32 AVIDType;
 
 typedef UInt32 DMFidelityType;
 

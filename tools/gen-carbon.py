@@ -136,7 +136,7 @@ MULTIVERSAL = ("\n * Parts of the definitions come from Multiversal Interfaces\n
 # files). The umbrella header includes them after the made headers.
 HANDWRITTEN = {
     "ColorSync": ["ColorSyncProfile", "ColorSyncTransform", "ColorSyncCMM", "ColorSyncDevice"],
-    "CarbonCore": ["DiskSpaceRecovery"],
+    "CarbonCore": ["DiskSpaceRecovery", "fenv"],
 }
 
 
@@ -264,15 +264,20 @@ def normalize(item):
       include: "CoreFoundation/CFString.h"       a header that this one needs
 
     A short form can have the key "if" too: {proto: "...", if: COND}.
+    A callback can have the key "upp_if": the header then declares its
+    UPP functions only when COND is true, and its types always.
 
     The long form of an include is {file: F, else: [LINES]}: the header
     includes F only if a release has it, and writes the C LINES if not.
     """
     kind, v = next(iter(item.items()))
-    if kind in ("proto", "callback", "variable") and "if" in item:
+    if kind in ("proto", "callback", "variable") and ("if" in item or "upp_if" in item):
         # A short form can have a condition: {proto: "...", if: COND}.
+        # A callback can also have "upp_if": the condition of its UPP
+        # functions only.
         kind2, body = normalize({kind: v})
-        return kind2, dict(body, **{"if": item["if"]})
+        extra = {k: item[k] for k in ("if", "upp_if") if k in item}
+        return kind2, dict(body, **extra)
     if kind == "proto":
         return "function", parse_proto(v)
     if kind == "callback":
@@ -563,6 +568,8 @@ class Generator:
         base = m.group(1)
         out.append("typedef %s (*%sProcPtr)(%s);" % (ret, base, params))
         out.append("typedef %sProcPtr %sUPP;" % (base, base))
+        if v.get("upp_if"):
+            out.append("#if %s" % v["upp_if"])
         if ("New%sUPP" % base) in self.first:
             self.proto("%sUPP" % base, "New%sUPP" % base,
                        [{"type": "%sProcPtr" % base, "name": "userRoutine"}], out)
@@ -572,6 +579,8 @@ class Generator:
         if ("Invoke%sUPP" % base) in self.first:
             self.proto(ret, "Invoke%sUPP" % base,
                        args + [{"type": "%sUPP" % base, "name": "userUPP"}], out)
+        if v.get("upp_if"):
+            out.append("#endif")
 
     # -- files ---------------------------------------------------------
 

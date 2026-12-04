@@ -22,6 +22,12 @@ extern "C" {
 
 #pragma options align=mac68k
 
+typedef struct SHServerEditParameters SHServerEditParameters;
+typedef struct SHChunkRecord SHChunkRecord;
+typedef struct RTPPayloadCharacteristic RTPPayloadCharacteristic;
+typedef struct RTPPayloadSortRequest RTPPayloadSortRequest;
+typedef struct SHExtendedChunkRecord SHExtendedChunkRecord;
+typedef struct MediaPacketizerRequirements MediaPacketizerRequirements;
 
 enum {
     kQTSStreamMediaType = 'strm',
@@ -75,9 +81,28 @@ typedef struct RTPRssmPacket RTPRssmPacket;
 
 typedef struct RTPSendStreamBufferRangeParams RTPSendStreamBufferRangeParams;
 
-typedef struct SHChunkRecord SHChunkRecord;
+struct SHServerEditParameters {
+    UInt32 version;
+    Fixed editRate;
+    TimeValue64 dataStartTime_mediaAxis;
+    TimeValue64 dataEndTime_mediaAxis;
+};
 
-typedef struct SHServerEditParameters SHServerEditParameters;
+struct SHChunkRecord {
+    UInt32 version;
+    long reserved1;
+    SInt32 flags;
+    UInt32 dataSize;
+    UInt8 *dataPtr;
+    long reserved2;
+    long reserved3;
+    TimeValue64 presentationTime;
+    long reserved4;
+    long reserved5;
+    const SHServerEditParameters *serverEditParameters;
+    long reserved6;
+    long reserved7;
+};
 
 typedef ComponentResult (*QTSNotificationProcPtr)(ComponentResult inErr, OSType inNotificationType, void *inNotificationParams, void *inRefCon);
 typedef QTSNotificationProcPtr QTSNotificationUPP;
@@ -516,6 +541,44 @@ extern OSErr QTSPrefsFindProxyUserInfoByType(OSType proxyType, SInt32 flags, SIn
 extern OSErr QTSPrefsGetInstantOnSettings(QTSInstantOnPref *outPref, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 extern OSErr QTSPrefsSetInstantOnSettings(QTSInstantOnPref *inPref, SInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+
+struct RTPPayloadCharacteristic {
+    OSType tag;
+    long value;
+};
+
+struct RTPPayloadSortRequest {
+    long characteristicCount;
+    RTPPayloadCharacteristic characteristic[1];
+};
+
+typedef RTPPayloadSortRequest *RTPPayloadSortRequestPtr;
+
+struct SHExtendedChunkRecord {
+    SHChunkRecord chunk;
+    SInt32 extendedFlags;
+    SInt32 extendedData[10];
+};
+
+struct MediaPacketizerRequirements {
+    OSType mediaType;
+    OSType dataFormat;
+    UInt32 capabilityFlags;
+    UInt8 canPackMatrixType;
+    UInt8 reserved1;
+    UInt8 reserved2;
+    UInt8 reserved3;
+};
+
+typedef MediaPacketizerRequirements *MediaPacketizerRequirementsPtr;
+
+extern OSErr QTSFindReassemblerForPayloadID(UInt8 inPayloadID, RTPPayloadSortRequest *inSortInfo, QTAtomContainer *outReassemblerList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSFindReassemblerForPayloadName(const char *inPayloadName, RTPPayloadSortRequest *inSortInfo, QTAtomContainer *outReassemblerList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr QTSFindMediaPacketizer(MediaPacketizerRequirementsPtr inPacketizerinfo, SampleDescriptionHandle inSampleDescription, RTPPayloadSortRequestPtr inSortInfo, QTAtomContainer *outPacketizerList) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult RTPRssmGetExtChunkAndIncrRefCount(RTPReassembler rtpr, UInt32 inChunkDataSize, const TimeValue64 *inChunkPresentationTime, SInt32 inFlags, SHExtendedChunkRecord **outChunk) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 #pragma options align=reset
 

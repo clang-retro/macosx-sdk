@@ -47,3 +47,6 @@
 - proto: void dtox80(const double *x, extended80 *x80)
 - proto: void ldtox80(const long double *x, extended80 *x80)
 - proto: void x80told(const extended80 *x80, long double *x)
+# Mac OS X 10.0 and 10.1: the next double after x in the direction of y.
+- proto: "double nextafterd(double x, double y)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED < 1020"

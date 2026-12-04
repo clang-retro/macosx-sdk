@@ -116,6 +116,18 @@ extern OSStatus HIObjectCopyDelegates(HIObjectRef inObject, HIDelegatePosition i
 
 extern HIObjectRef HIObjectFromEventTarget(EventTargetRef inTarget) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030
+extern const CFArrayCallBacks kHIObjectCFArrayCallbacks AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030
+extern const CFDictionaryKeyCallBacks kHIObjectCFDictKeyCallbacks AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030
+extern const CFDictionaryValueCallBacks kHIObjectCFDictValueCallbacks AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
+#endif
+
 #pragma options align=reset
 
 #ifdef __cplusplus

@@ -7,7 +7,9 @@
 #
 # We measured the sizes with sizeof() against that SDK
 # (docs/carbon.md). This file has only names and numbers.
-# tools/gen-carbon.py reads it.
+# tools/gen-carbon.py reads it. The structs of 10.0 to 10.3
+# (CFragSystem7Locator and the generic music component structs) are "-"
+# because they hold structs that the 64-bit SDK does not have.
 ActivityInfo -
 AddressRange -
 AEArrayData 16
@@ -48,6 +50,7 @@ ccntTokenRecord 16
 CCrsr 112
 CDB -
 cfir_t -
+CFragSystem7Locator -
 cfrg_resource_t -
 CIcon -
 CInfoPBRec -
@@ -185,7 +188,11 @@ FSVolumeInfo 128
 FSVolumeInfoParam 72
 FVector 4
 FXInfo 16
+GCInstrumentData -
+GCPart -
 GDevice 94
+GenericKnobDescription -
+GenericKnobDescriptionList -
 GetVolParmsInfoBuffer 44
 gxPath -
 gxPaths -

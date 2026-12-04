@@ -228,10 +228,15 @@ int main(void)
 #else
 		(void)match;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 1060
 		if (PMTicketCreate(kCFAllocatorDefault, kPMPageFormatTicket, &ticket) == noErr) {
 			(void)PMTicketSetSInt32(ticket, CFSTR("test"), CFSTR("key"), 1, kPMUnlocked);
 			(void)PMTicketRelease(ticket);
 		}
+#else
+		/* The SDK of 10.6 and later does not declare the ticket functions. */
+		(void)ticket;
+#endif
 	}
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1020
 	/* Internet Config, Icon Services and the font query source. */

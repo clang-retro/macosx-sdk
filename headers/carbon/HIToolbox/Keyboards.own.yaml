@@ -39,3 +39,6 @@
 - proto: OSStatus KLGetKeyboardLayoutProperty(KeyboardLayoutRef iKeyboardLayout, KeyboardLayoutPropertyTag iPropertyTag, const void **oValue)
 - proto: OSStatus KLGetCurrentKeyboardLayout(KeyboardLayoutRef *oKeyboardLayout)
 - proto: OSStatus KLSetCurrentKeyboardLayout(KeyboardLayoutRef iKeyboardLayout)
+# Mac OS X 10.2: the keyboard layout at an index.
+- proto: "OSStatus KLGetIndexedKeyboardLayout(CFIndex iIndex, KeyboardLayoutRef *oKeyboardLayout)"
+  if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1020 && MAC_OS_X_VERSION_MAX_ALLOWED < 1030"
