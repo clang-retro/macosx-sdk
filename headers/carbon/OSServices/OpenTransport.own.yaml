@@ -75,3 +75,64 @@
 - define: {name: "OTAllocMem(s)", value: "OTAllocMemInContext(s, NULL)"}
 - define: {name: "OTCreateTimerTask(proc, arg)", value: "OTCreateTimerTaskInContext(proc, arg, NULL)"}
 - define: {name: "OTCreateDeferredTask(proc, arg)", value: "OTCreateDeferredTaskInContext(proc, arg, NULL)"}
+
+# -- Port references and port records -----------------------------------
+
+- typedef: {name: OTBusType, type: UInt8}
+- typedef: {name: OTDeviceType, type: UInt16}
+- typedef: {name: OTSlotNumber, type: UInt16}
+- proto: "OTPortRef OTCreatePortRef(OTBusType busType, OTDeviceType devType, OTSlotNumber slot, UInt16 other)"
+- proto: "OTDeviceType OTGetDeviceTypeFromPortRef(OTPortRef ref)"
+- proto: "UInt16 OTGetBusTypeFromPortRef(OTPortRef ref)"
+- proto: "OTSlotNumber OTGetSlotFromPortRef(OTPortRef ref, UInt16 *other)"
+- proto: "OTPortRef OTSetDeviceTypeInPortRef(OTPortRef ref, OTDeviceType devType)"
+- proto: "OTPortRef OTSetBusTypeInPortRef(OTPortRef ref, OTBusType busType)"
+- struct:
+    name: OTPortRecord
+    size: 296
+    members:
+    - {name: fRef, type: OTPortRef}
+    - {name: fPortFlags, type: UInt32}
+    - {name: fInfoFlags, type: UInt32}
+    - {name: fCapabilities, type: UInt32}
+    - {name: fNumChildPorts, type: OTItemCount}
+    - {name: fChildPorts, type: OTPortRef*}
+    - {name: "fPortName[36]", type: char}
+    - {name: "fModuleName[32]", type: char}
+    - {name: "fSlotID[8]", type: char}
+    - {name: "fResourceInfo[32]", type: char}
+    - {name: "fReserved[164]", type: char}
+- proto: "Boolean OTGetIndexedPort(OTPortRecord *portRecord, OTItemCount index)"
+- proto: "Boolean OTFindPort(OTPortRecord *portRecord, const char *portName)"
+- proto: "Boolean OTFindPortByRef(OTPortRecord *portRecord, OTPortRef ref)"
+
+# -- Buffers and bit arrays (OpenTransportProtocol.h) -------------------
+
+- struct:
+    name: OTBuffer
+    size: 28
+    members:
+    - {name: fLink, type: void*}
+    - {name: fLink2, type: void*}
+    - {name: fNext, type: struct OTBuffer*}
+    - {name: fData, type: UInt8*}
+    - {name: fLen, type: ByteCount}
+    - {name: fSave, type: void*}
+    - {name: fBand, type: UInt8}
+    - {name: fType, type: UInt8}
+    - {name: fPad1, type: UInt8}
+    - {name: fFlags, type: UInt8}
+- struct:
+    name: OTBufferInfo
+    size: 10
+    members:
+    - {name: fBuffer, type: OTBuffer*}
+    - {name: fOffset, type: ByteCount}
+    - {name: fPad, type: UInt8}
+- proto: "OTByteCount OTBufferDataSize(OTBuffer *buffer)"
+- proto: "Boolean OTReadBuffer(OTBufferInfo *buffer, void *dest, OTByteCount *len)"
+- proto: "void OTReleaseBuffer(OTBuffer *buffer)"
+- proto: "OTResult OTSetFirstClearBit(UInt8 *bitMap, OTByteCount startBit, OTByteCount numBits)"
+- proto: "Boolean OTClearBit(UInt8 *bitMap, OTByteCount bitNo)"
+- proto: "Boolean OTSetBit(UInt8 *bitMap, OTByteCount bitNo)"
+- proto: "Boolean OTTestBit(UInt8 *bitMap, OTByteCount bitNo)"

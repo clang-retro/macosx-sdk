@@ -225,3 +225,6 @@
 - proto: CMError CWCheckPixMap(CMWorldRef cw, PixMap *myPixMap, CMBitmapCallBackUPP progressProc, void *refCon, BitMap *resultBitMap)
 # The version of ColorSync.
 - proto: CMError CMGetColorSyncVersion(UInt32 *version)
+
+# Fill a lookup texture of a color world (Mac OS X 10.4).
+- proto: "CMError CWFillLookupTexture(CMWorldRef cw, UInt32 gridPoints, UInt32 format, UInt32 dataSize, void *data)"

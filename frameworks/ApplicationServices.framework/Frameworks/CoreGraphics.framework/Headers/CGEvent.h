@@ -22,6 +22,8 @@ CG_EXTERN CGEventRef CGEventCreateScrollWheelEvent(CGEventSourceRef source, CGSc
 CG_EXTERN CGEventRef CGEventCreateCopy(CGEventRef event) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN CGEventSourceRef CGEventCreateSourceFromEvent(CGEventRef event) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN void CGEventSetSource(CGEventRef event, CGEventSourceRef source) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+/* Get the event source of an event (Mac OS X 10.4). */
+CG_EXTERN CGEventSourceRef CGEventGetSource(CGEventRef event) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN CGEventType CGEventGetType(CGEventRef event) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN void CGEventSetType(CGEventRef event, CGEventType type) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN CGEventTimestamp CGEventGetTimestamp(CGEventRef event) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;

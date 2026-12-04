@@ -1119,6 +1119,42 @@ extern UInt32 QDSwapTextFlags(UInt32 newFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_A
 
 extern UInt32 QDSwapPortTextFlags(CGrafPtr port, UInt32 newFlags) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
+typedef void (*QDJShieldCursorProcPtr)(short left, short top, short right, short bottom);
+typedef QDJShieldCursorProcPtr QDJShieldCursorUPP;
+extern QDJShieldCursorUPP NewQDJShieldCursorUPP(QDJShieldCursorProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeQDJShieldCursorUPP(QDJShieldCursorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeQDJShieldCursorUPP(short left, short top, short right, short bottom, QDJShieldCursorUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Rect * QDGetPictureBounds(PicHandle picH, Rect *outRect) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern long deltapoint(Point *ptA, Point *ptB) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr OpenCursorComponent(Component c, ComponentInstance *ci) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CloseCursorComponent(ComponentInstance ci) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr SetCursorComponent(ComponentInstance ci) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CursorComponentChanged(ComponentInstance ci) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr CursorComponentSetData(ComponentInstance ci, long data) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean IsValidRgnHandle(RgnHandle rgn) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern void ActivatePalette(WindowRef srcWindow) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void AnimateEntry(WindowRef dstWindow, short dstEntry, const RGBColor *srcRGB) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void AnimatePalette(WindowRef dstWindow, CTabHandle srcCTab, short srcIndex, short dstEntry, short dstLength) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern PaletteHandle GetPalette(WindowRef srcWindow) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void SetPalette(WindowRef dstWindow, PaletteHandle srcPalette, Boolean cUpdates) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void NSetPalette(WindowRef dstWindow, PaletteHandle srcPalette, short nCUpdates) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void DisposePalette(PaletteHandle srcPalette) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 typedef unsigned short SmallFract;
 
 enum {

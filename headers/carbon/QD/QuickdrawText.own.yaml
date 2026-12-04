@@ -11,3 +11,9 @@
 - proto: short TruncString(short width, Str255 theString, TruncCode truncWhere)
 - proto: short TruncText(short width, Ptr textPtr, short *length, TruncCode truncWhere)
 - proto: StyledLineBreakCode StyledLineBreak(Ptr textPtr, long textLen, long textStart, long textEnd, long flags, Fixed *textWidth, long *textOffset)
+
+# -- More QuickDraw text calls -----------------------------------------
+
+- proto: "OSStatus StandardGlyphs(void *dataStream, ByteCount size)"
+- proto: "void GetFormatOrder(FormatOrderPtr ordering, short firstFormat, short lastFormat, Boolean lineRight, StyleRunDirectionUPP rlDirProc, Ptr dirParam)"
+- proto: "void stdtext(short count, const void *textAddr, const Point *numer, const Point *denom)"

@@ -350,3 +350,12 @@
 - {proto: "OSStatus HIWindowSetBottomBarHeight(WindowRef inWindow, CGFloat inHeight)", if: &v105 "MAC_OS_X_VERSION_MAX_ALLOWED >= 1050"}
 - {proto: "OSStatus HIWindowGetBottomBarHeight(WindowRef inWindow, CGFloat *outHeight)", if: *v105}
 - proto: HIPoint *HIGetMousePosition(HICoordinateSpace inSpace, void *inObject, HIPoint *outPoint)
+
+# -- Window class checks and the old window visibility calls -------------
+
+- proto: "Boolean IsValidWindowClass(WindowClass inClass)"
+- proto: "void ClipAbove(WindowRef window)"
+- proto: "void PaintOne(WindowRef window, RgnHandle clobberedRgn)"
+- proto: "void PaintBehind(WindowRef startWindow, RgnHandle clobberedRgn)"
+- proto: "void CalcVis(WindowRef window)"
+- proto: "void CalcVisBehind(WindowRef startWindow, RgnHandle clobberedRgn)"

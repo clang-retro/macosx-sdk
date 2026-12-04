@@ -179,6 +179,10 @@ CHECK(FSForkCBInfoParam, 66);
 CHECK(FSVolumeInfo, 128);
 CHECK(FSVolumeInfoParam, 72);
 #else
+CHECK(XCInfoPBRec, 52);
+CHECK(XVolumeParam, 138);
+CHECK(FSRefForkIOParam, 54);
+CHECK(FSPermissionInfo, 16);
 CHECK(FInfo, 16);
 CHECK(FXInfo, 16);
 CHECK(DInfo, 16);
@@ -812,6 +816,9 @@ CHECK(TRegisterRequest, 28);
 CHECK(TRegisterReply, 16);
 CHECK(TLookupRequest, 36);
 CHECK(TLookupReply, 16);
+CHECK(OTPortRecord, 296);
+CHECK(OTBuffer, 28);
+CHECK(OTBufferInfo, 10);
 CHECK(TNetbuf, 12);
 CHECK(OTData, 12);
 CHECK(OTAddress, 4);
@@ -832,6 +839,10 @@ CHECK(OTList, 4);
 #ifdef __OPENTRANSPORTPROVIDERS__
 #if __LP64__
 #else
+CHECK(DDPAddress, 8);
+CHECK(NBPEntity, 100);
+CHECK(NBPAddress, 108);
+CHECK(DDPNBPAddress, 114);
 CHECK(InetAddress, 16);
 CHECK(DNSAddress, 258);
 CHECK(InetHostInfo, 296);

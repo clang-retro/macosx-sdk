@@ -21,6 +21,10 @@ extern "C" {
 
 #pragma options align=mac68k
 
+typedef struct DDPAddress DDPAddress;
+typedef struct NBPEntity NBPEntity;
+typedef struct NBPAddress NBPAddress;
+typedef struct DDPNBPAddress DDPNBPAddress;
 typedef struct InetAddress InetAddress;
 typedef struct DNSAddress DNSAddress;
 typedef struct InetHostInfo InetHostInfo;
@@ -38,6 +42,90 @@ extern OSStatus OTAsyncOpenInternetServicesInContext(OTConfigurationRef cfig, OT
 #define OTOpenInternetServices(cfig, oflags, err) OTOpenInternetServicesInContext(cfig, oflags, err, NULL)
 
 #define OTAsyncOpenInternetServices(cfig, oflags, proc, contextPtr) OTAsyncOpenInternetServicesInContext(cfig, oflags, proc, contextPtr, NULL)
+
+typedef struct OpaqueATSvcRef *ATSvcRef;
+
+extern OSStatus OTAsyncOpenAppleTalkServicesInContext(OTConfigurationRef cfig, OTOpenFlags flags, OTNotifyUPP proc, void *contextPtr, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ATSvcRef OTOpenAppleTalkServicesInContext(OTConfigurationRef cfig, OTOpenFlags flags, OSStatus *err, OTClientContextPtr clientContext) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+#define OTOpenAppleTalkServices(cfig, oflags, err) OTOpenAppleTalkServicesInContext(cfig, oflags, err, NULL)
+
+#define OTAsyncOpenAppleTalkServices(cfig, oflags, proc, contextPtr) OTAsyncOpenAppleTalkServicesInContext(cfig, oflags, proc, contextPtr, NULL)
+
+extern OSStatus OTATalkGetMyZone(ATSvcRef ref, TNetbuf *zone) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTATalkGetLocalZones(ATSvcRef ref, TNetbuf *zones) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTATalkGetZoneList(ATSvcRef ref, TNetbuf *zones) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus OTATalkGetInfo(ATSvcRef ref, TNetbuf *info) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+#if !__LP64__
+struct DDPAddress {
+    OTAddressType fAddressType;
+    UInt16 fNetwork;
+    UInt8 fNodeID;
+    UInt8 fSocket;
+    UInt8 fDDPType;
+    UInt8 fPad;
+};
+#endif
+
+#if !__LP64__
+struct NBPEntity {
+    UInt8 fEntity[100];
+};
+#endif
+
+#if !__LP64__
+struct NBPAddress {
+    OTAddressType fAddressType;
+    UInt8 fNBPNameBuffer[105];
+};
+#endif
+
+#if !__LP64__
+struct DDPNBPAddress {
+    OTAddressType fAddressType;
+    UInt16 fNetwork;
+    UInt8 fNodeID;
+    UInt8 fSocket;
+    UInt8 fDDPType;
+    UInt8 fPad;
+    UInt8 fNBPNameBuffer[105];
+};
+#endif
+
+extern void OTInitDDPAddress(DDPAddress *addr, UInt16 net, UInt8 node, UInt8 socket, UInt8 ddpType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTByteCount OTInitNBPAddress(NBPAddress *addr, const char *name) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTByteCount OTInitDDPNBPAddress(DDPNBPAddress *addr, const char *name, UInt16 net, UInt8 node, UInt8 socket, UInt8 ddpType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTCompareDDPAddresses(const DDPAddress *addr1, const DDPAddress *addr2) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void OTInitNBPEntity(NBPEntity *entity) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTByteCount OTGetNBPEntityLengthAsAddress(const NBPEntity *entity) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTByteCount OTSetAddressFromNBPEntity(UInt8 *nameBuf, const NBPEntity *entity) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTByteCount OTSetAddressFromNBPString(UInt8 *addrBuf, const char *name, SInt32 len) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTSetNBPEntityFromAddress(NBPEntity *entity, const UInt8 *addrBuf, OTByteCount len) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTSetNBPName(NBPEntity *entity, const char *name) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTSetNBPType(NBPEntity *entity, const char *typeVal) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTSetNBPZone(NBPEntity *entity, const char *zone) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void OTExtractNBPName(const NBPEntity *entity, char *name) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void OTExtractNBPType(const NBPEntity *entity, char *typeVal) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void OTExtractNBPZone(const NBPEntity *entity, char *zone) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 typedef UInt16 InetPort;
 

@@ -34,3 +34,16 @@
 - proto: OSStatus DeselectTextService(Component aComp)
 - proto: OSStatus EnableTextService(Component aComp, Boolean enableService)
 - proto: void KeyScript(short code)
+
+# -- Input modes and the input mode palette (Mac OS X 10.3 and 10.4) -----
+
+- proto: "OSStatus SendTextInputEvent(EventRef inEvent)"
+- proto: "ComponentResult TextServiceEventRef(ComponentInstance aTextServiceComponent, EventRef event)"
+- proto: "ComponentResult CopyTextServiceInputModeList(ComponentInstance aComp, CFDictionaryRef *outInputModes)"
+- proto: "Boolean TSMCopyInputMethodEnabledInputModes(Component inputMethod, CFArrayRef *enabledInputModes)"
+- proto: "OSStatus TSMSelectInputMode(Component inputMethod, CFStringRef inputMode)"
+- proto: "Boolean IsTextServiceSelected(Component aComp)"
+- proto: "void TSMInputModePaletteLoadButtons(CFArrayRef paletteButtonsArray)"
+- proto: "void TSMInputModePaletteUpdateButtons(CFArrayRef paletteButtonsArray)"
+- proto: "ComponentResult InputModePaletteItemHit(ComponentInstance inInstance, UInt32 inItemID, UInt32 inItemState)"
+- proto: "ComponentResult GetInputModePaletteMenu(ComponentInstance inInstance, UInt32 inItemID, CFArrayRef *outMenuItemsArray)"

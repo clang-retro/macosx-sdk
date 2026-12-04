@@ -455,11 +455,11 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | AppleShareClient.framework | no | 14 | 0 | 0% | 4 | 0% |
 | AppleShareClientCore.framework | no | 44 | 0 | 0% | 39 | 0% |
 | AppleTalk.framework | yes | 104 | 40 | 38% | 64 | 100% |
-| ApplicationServices.framework | yes | 7247 | 2833 | 39% | 4359 | 98% |
+| ApplicationServices.framework | yes | 7247 | 2853 | 39% | 4359 | 98% |
 | AudioToolbox.framework | yes | 259 | 218 | 84% | 38 | 98% |
 | AudioUnit.framework | yes | 35 | 32 | 91% | 0 | 91% |
 | Automator.framework | yes | 83 | 3 | 3% | 80 | 100% |
-| Carbon.framework | yes | 3516 | 2642 | 75% | 840 | 98% |
+| Carbon.framework | yes | 3516 | 2668 | 75% | 840 | 99% |
 | Cocoa.framework | yes | 2 | 0 | 0% | 2 | - |
 | CoreAudio.framework | yes | 54 | 40 | 74% | 3 | 78% |
 | CoreAudioKit.framework | yes | 1 | 1 | 100% | 0 | 100% |
@@ -467,7 +467,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | CoreFoundation.framework | yes | 1046 | 866 | 82% | 180 | 100% |
 | CoreMIDI.framework | yes | 127 | 113 | 88% | 13 | 99% |
 | CoreMIDIServer.framework | yes | 128 | 124 | 96% | 4 | 100% |
-| CoreServices.framework | yes | 3064 | 2123 | 69% | 880 | 97% |
+| CoreServices.framework | yes | 3064 | 2173 | 70% | 880 | 99% |
 | DirectoryService.framework | yes | 95 | 95 | 100% | 0 | 100% |
 | DiscRecording.framework | yes | 867 | 694 | 80% | 173 | 100% |
 | DiscRecordingUI.framework | yes | 28 | 25 | 89% | 3 | 100% |
@@ -499,7 +499,7 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | QTKit.framework | yes | 355 | 169 | 47% | 183 | 98% |
 | Quartz.framework | yes | 353 | 64 | 18% | 269 | 76% |
 | QuartzCore.framework | yes | 531 | 244 | 45% | 286 | 99% |
-| QuickTime.framework | yes | 4457 | 2553 | 57% | 1748 | 94% |
+| QuickTime.framework | yes | 4457 | 2695 | 60% | 1748 | 99% |
 | ScreenSaver.framework | yes | 31 | 3 | 9% | 28 | 100% |
 | Scripting.framework | no | 2 | 0 | 0% | 2 | - |
 | Security.framework | yes | 1073 | 954 | 88% | 118 | 99% |
@@ -543,5 +543,5 @@ We do not copy or adapt text from the headers of Apple's SDKs.
 | libxml2 | yes | 1564 | 1541 | 98% | 23 | 100% |
 | libxslt | yes | 228 | 225 | 98% | 3 | 100% |
 | libz | yes | 51 | 51 | 100% | 0 | 100% |
-| **All** | | 55919 | 33863 | 60% | 21366 | 98% |
+| **All** | | 55919 | 34101 | 60% | 21366 | 98% |
 <!-- parity table end -->

@@ -93,6 +93,8 @@ extern OSStatus FMGetFontContainerFromFontFamilyInstance(FMFontFamily iFontFamil
 
 extern OSStatus FMGetFontFamilyResource(FMFontFamily iFontFamily, FMFontStyle iFontStyle, FMFontSize iFontSize, ByteCount iBufferSize, void *ioBuffer, ByteCount *oSize) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
 
+extern OSStatus FMFontGetCGFontRefFromFontFamilyInstance(FMFontFamily iFontFamily, FMFontStyle iStyle, CGFontRef *oFont, FMFontStyle *oStyle) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 enum {
     systemFont = 0,
     applFont = 1,

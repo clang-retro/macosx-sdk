@@ -237,3 +237,25 @@
 - proto: UInt32 SwapQDTextFlags(UInt32 newFlags)
 - proto: UInt32 QDSwapTextFlags(UInt32 newFlags)
 - proto: UInt32 QDSwapPortTextFlags(CGrafPtr port, UInt32 newFlags)
+
+# -- Cursor shielding, cursor components and region checks --------------
+
+- callback: "void QDJShieldCursorProcPtr(short left, short top, short right, short bottom)"
+- proto: "Rect *QDGetPictureBounds(PicHandle picH, Rect *outRect)"
+- proto: "long deltapoint(Point *ptA, Point *ptB)"
+- proto: "OSErr OpenCursorComponent(Component c, ComponentInstance *ci)"
+- proto: "OSErr CloseCursorComponent(ComponentInstance ci)"
+- proto: "OSErr SetCursorComponent(ComponentInstance ci)"
+- proto: "OSErr CursorComponentChanged(ComponentInstance ci)"
+- proto: "OSErr CursorComponentSetData(ComponentInstance ci, long data)"
+- proto: "Boolean IsValidRgnHandle(RgnHandle rgn)"
+
+# -- The Palette Manager calls of windows (Palettes.h) ------------------
+
+- proto: "void ActivatePalette(WindowRef srcWindow)"
+- proto: "void AnimateEntry(WindowRef dstWindow, short dstEntry, const RGBColor *srcRGB)"
+- proto: "void AnimatePalette(WindowRef dstWindow, CTabHandle srcCTab, short srcIndex, short dstEntry, short dstLength)"
+- proto: "PaletteHandle GetPalette(WindowRef srcWindow)"
+- proto: "void SetPalette(WindowRef dstWindow, PaletteHandle srcPalette, Boolean cUpdates)"
+- proto: "void NSetPalette(WindowRef dstWindow, PaletteHandle srcPalette, short nCUpdates)"
+- proto: "void DisposePalette(PaletteHandle srcPalette)"

@@ -24,6 +24,9 @@ typedef struct TRegisterRequest TRegisterRequest;
 typedef struct TRegisterReply TRegisterReply;
 typedef struct TLookupRequest TLookupRequest;
 typedef struct TLookupReply TLookupReply;
+typedef struct OTPortRecord OTPortRecord;
+typedef struct OTBuffer OTBuffer;
+typedef struct OTBufferInfo OTBufferInfo;
 typedef struct TNetbuf TNetbuf;
 typedef struct OTData OTData;
 typedef struct OTAddress OTAddress;
@@ -211,6 +214,87 @@ enum {
 
 #define OTCreateDeferredTask(proc, arg) OTCreateDeferredTaskInContext(proc, arg, NULL)
 
+typedef UInt8 OTBusType;
+
+typedef UInt16 OTDeviceType;
+
+typedef UInt16 OTSlotNumber;
+
+typedef UInt32 OTPortRef;
+
+extern OTPortRef OTCreatePortRef(OTBusType busType, OTDeviceType devType, OTSlotNumber slot, UInt16 other) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTDeviceType OTGetDeviceTypeFromPortRef(OTPortRef ref) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern UInt16 OTGetBusTypeFromPortRef(OTPortRef ref) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTSlotNumber OTGetSlotFromPortRef(OTPortRef ref, UInt16 *other) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTPortRef OTSetDeviceTypeInPortRef(OTPortRef ref, OTDeviceType devType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTPortRef OTSetBusTypeInPortRef(OTPortRef ref, OTBusType busType) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef UInt32 OTItemCount;
+
+#if !__LP64__
+struct OTPortRecord {
+    OTPortRef fRef;
+    UInt32 fPortFlags;
+    UInt32 fInfoFlags;
+    UInt32 fCapabilities;
+    OTItemCount fNumChildPorts;
+    OTPortRef *fChildPorts;
+    char fPortName[36];
+    char fModuleName[32];
+    char fSlotID[8];
+    char fResourceInfo[32];
+    char fReserved[164];
+};
+#endif
+
+extern Boolean OTGetIndexedPort(OTPortRecord *portRecord, OTItemCount index) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTFindPort(OTPortRecord *portRecord, const char *portName) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTFindPortByRef(OTPortRecord *portRecord, OTPortRef ref) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+#if !__LP64__
+struct OTBuffer {
+    void *fLink;
+    void *fLink2;
+    struct OTBuffer *fNext;
+    UInt8 *fData;
+    ByteCount fLen;
+    void *fSave;
+    UInt8 fBand;
+    UInt8 fType;
+    UInt8 fPad1;
+    UInt8 fFlags;
+};
+#endif
+
+#if !__LP64__
+struct OTBufferInfo {
+    OTBuffer *fBuffer;
+    ByteCount fOffset;
+    UInt8 fPad;
+};
+#endif
+
+extern OTByteCount OTBufferDataSize(OTBuffer *buffer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTReadBuffer(OTBufferInfo *buffer, void *dest, OTByteCount *len) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void OTReleaseBuffer(OTBuffer *buffer) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OTResult OTSetFirstClearBit(UInt8 *bitMap, OTByteCount startBit, OTByteCount numBits) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTClearBit(UInt8 *bitMap, OTByteCount bitNo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTSetBit(UInt8 *bitMap, OTByteCount bitNo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern Boolean OTTestBit(UInt8 *bitMap, OTByteCount bitNo) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 typedef SInt32 OTSequence;
 
 typedef SInt32 OTReason;
@@ -222,8 +306,6 @@ typedef SInt32 OTCommand;
 typedef UInt16 OTUnitDataFlags;
 
 typedef UInt8 OTBand;
-
-typedef UInt32 OTItemCount;
 
 typedef SInt32 OTInt32;
 
@@ -246,8 +328,6 @@ typedef UInt32 OTXTIName;
 typedef UInt32 OTXTIStates;
 
 typedef UInt16 OTAddressType;
-
-typedef UInt32 OTPortRef;
 
 typedef UnsignedWide OTTimeStamp;
 

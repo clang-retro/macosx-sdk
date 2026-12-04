@@ -204,3 +204,10 @@
 - proto: OSStatus PMFlattenPrintSettingsToURL(PMPrintSettings printSettings, CFURLRef flattenFileURL)
 - proto: OSStatus PMUnflattenPageFormatWithURL(CFURLRef unflattenFileURL, PMPageFormat *pageFormat)
 - proto: OSStatus PMUnflattenPrintSettingsWithURL(CFURLRef unflattenFileURL, PMPrintSettings *printSettings)
+
+# -- Destinations, profiles and papers ----------------------------------
+
+- include: ColorSync/CMTypes.h
+- proto: "OSStatus PMGetDestination(PMPrintSettings printSettings, PMDestinationType *destType, CFURLRef *fileURL)"
+- proto: "OSStatus PMSetProfile(PMPrintSettings printSettings, PMTag tag, const CMProfileLocation *profile)"
+- proto: "OSStatus PMPaperCreate(PMPrinter printer, CFStringRef id, CFStringRef name, double width, double height, const PMPaperMargins *margins, PMPaper *paperP)"

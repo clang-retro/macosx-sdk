@@ -56,6 +56,10 @@ extern OSStatus FNUnsubscribe(FNSubscriptionRef subscription) AVAILABLE_MAC_OS_X
 
 extern OSStatus FNGetDirectoryForSubscription(FNSubscriptionRef subscription, FSRef *ref) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern OSErr FSpDetermineIfSpecIsEnclosedByFolder(short inDomainOrVRefNum, OSType inFolderType, const FSSpec *inSpec, Boolean *outResult) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern OSStatus FolderManagerRegisterCallNotificationProcs(OSType signature, void *refCon, UInt32 options) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

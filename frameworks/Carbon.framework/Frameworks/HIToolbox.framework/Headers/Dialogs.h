@@ -102,6 +102,8 @@ extern DialogRef GetDialogFromWindow(WindowRef window) AVAILABLE_MAC_OS_X_VERSIO
 
 extern void GetParamText(StringPtr param0, StringPtr param1, StringPtr param2, StringPtr param3) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern DialogRef NewFeaturesDialog(void *inStorage, const Rect *inBoundsRect, ConstStr255Param inTitle, Boolean inIsVisible, SInt16 inProcID, WindowRef inBehind, Boolean inGoAwayFlag, SInt32 inRefCon, Handle inItemListHandle, UInt32 inFlags) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 enum {
     ctrlItem = 4,
     btnCtrl = 0,

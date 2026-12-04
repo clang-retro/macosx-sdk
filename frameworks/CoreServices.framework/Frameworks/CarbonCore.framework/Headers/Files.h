@@ -33,6 +33,10 @@ extern "C" {
 #pragma options align=mac68k
 
 typedef struct FSFileOperationClientContext FSFileOperationClientContext;
+typedef struct XCInfoPBRec XCInfoPBRec;
+typedef struct XVolumeParam XVolumeParam;
+typedef struct FSRefForkIOParam FSRefForkIOParam;
+typedef struct FSPermissionInfo FSPermissionInfo;
 typedef struct FInfo FInfo;
 typedef struct FXInfo FXInfo;
 typedef struct DInfo DInfo;
@@ -343,6 +347,122 @@ extern OSStatus FSCopyDADiskForVolume(FSVolumeRefNum vRefNum, DADiskRef *disk) A
 
 extern OSStatus FSGetVolumeForDADisk(DADiskRef disk, FSVolumeRefNum *vRefNum) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+typedef ParamBlockRec *ParmBlkPtr;
+
+typedef void (*IOCompletionProcPtr)(ParmBlkPtr paramBlock);
+typedef IOCompletionProcPtr IOCompletionUPP;
+extern IOCompletionUPP NewIOCompletionUPP(IOCompletionProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void DisposeIOCompletionUPP(IOCompletionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+extern void InvokeIOCompletionUPP(ParmBlkPtr paramBlock, IOCompletionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+#if !__LP64__
+struct XCInfoPBRec {
+    QElemPtr qLink;
+    short qType;
+    short ioTrap;
+    Ptr ioCmdAddr;
+    IOCompletionUPP ioCompletion;
+    volatile OSErr ioResult;
+    StringPtr ioNamePtr;
+    short ioVRefNum;
+    long filler1;
+    StringPtr ioShortNamePtr;
+    short filler2;
+    short ioPDType;
+    long ioPDAuxType;
+    long filler3[2];
+    long ioDirID;
+};
+#endif
+
+typedef XCInfoPBRec *XCInfoPBPtr;
+
+extern OSErr PBGetXCatInfoSync(XCInfoPBPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr PBGetXCatInfoAsync(XCInfoPBPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+#if !__LP64__
+struct XVolumeParam {
+    QElemPtr qLink;
+    short qType;
+    short ioTrap;
+    Ptr ioCmdAddr;
+    IOCompletionUPP ioCompletion;
+    volatile OSErr ioResult;
+    StringPtr ioNamePtr;
+    short ioVRefNum;
+    UInt32 ioXVersion;
+    short ioVolIndex;
+    UInt32 ioVCrDate;
+    UInt32 ioVLsMod;
+    short ioVAtrb;
+    unsigned short ioVNmFls;
+    unsigned short ioVBitMap;
+    unsigned short ioAllocPtr;
+    unsigned short ioVNmAlBlks;
+    UInt32 ioVAlBlkSiz;
+    UInt32 ioVClpSiz;
+    unsigned short ioAlBlSt;
+    UInt32 ioVNxtCNID;
+    unsigned short ioVFrBlk;
+    unsigned short ioVSigWord;
+    short ioVDrvInfo;
+    short ioVDRefNum;
+    short ioVFSID;
+    UInt32 ioVBkUp;
+    short ioVSeqNum;
+    UInt32 ioVWrCnt;
+    UInt32 ioVFilCnt;
+    UInt32 ioVDirCnt;
+    long ioVFndrInfo[8];
+    UInt64 ioVTotalBytes;
+    UInt64 ioVFreeBytes;
+};
+#endif
+
+typedef XVolumeParam *XVolumeParamPtr;
+
+extern OSErr PBXGetVolInfoSync(XVolumeParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSErr PBXGetVolInfoAsync(XVolumeParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+struct FSRefForkIOParam {
+    QElemPtr qLink;
+    short qType;
+    short ioTrap;
+    Ptr ioCmdAddr;
+    IOCompletionUPP ioCompletion;
+    volatile OSErr ioResult;
+    const FSRef *parentRef;
+    UniCharCount nameLength;
+    const UniChar *name;
+    FSCatalogInfoBitmap whichInfo;
+    const FSCatalogInfo *catInfo;
+    UniCharCount forkNameLength;
+    const UniChar *forkName;
+    SInt8 permissions;
+    UInt8 reserved1;
+    SInt16 forkRefNum;
+    FSRef *newRef;
+};
+
+typedef FSRefForkIOParam *FSRefForkIOParamPtr;
+
+extern OSStatus PBCreateFileAndOpenForkUnicodeSync(FSRefForkIOParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void PBCreateFileAndOpenForkUnicodeAsync(FSRefForkIOParamPtr paramBlock) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+struct FSPermissionInfo {
+    UInt32 userID;
+    UInt32 groupID;
+    UInt8 reserved1;
+    UInt8 userAccess;
+    UInt16 mode;
+    FSFileSecurityRef fileSec;
+};
+
+extern FSFileSecurityRef FSFileSecurityCreateWithFSPermissionInfo(CFAllocatorRef inAllocator, const FSPermissionInfo *inPermissions) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 enum {
     fOnDesk = 1,
     fHasBundle = 8192,
@@ -519,8 +639,6 @@ union ParamBlockRec {
     CntrlParam cntrlParam;
 };
 #endif
-
-typedef ParamBlockRec *ParmBlkPtr;
 
 #if !__LP64__
 struct HIoParam {
@@ -1167,12 +1285,6 @@ extern OSErr HSetFLock(SInt16 vRefNum, SInt32 dirID, ConstStr255Param fileName) 
 extern OSErr HRstFLock(SInt16 vRefNum, SInt32 dirID, ConstStr255Param fileName) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern OSErr CatMove(SInt16 vRefNum, SInt32 dirID, ConstStr255Param oldName, SInt32 newDirID, ConstStr255Param newName) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
-typedef void (*IOCompletionProcPtr)(ParmBlkPtr paramBlock);
-typedef IOCompletionProcPtr IOCompletionUPP;
-extern IOCompletionUPP NewIOCompletionUPP(IOCompletionProcPtr userRoutine) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void DisposeIOCompletionUPP(IOCompletionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-extern void InvokeIOCompletionUPP(ParmBlkPtr paramBlock, IOCompletionUPP userUPP) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 struct CatPositionRec {
     SInt32 initialize;

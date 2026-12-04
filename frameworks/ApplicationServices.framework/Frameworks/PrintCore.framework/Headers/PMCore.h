@@ -11,9 +11,11 @@
 
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
+#include <ColorSync/CMTypes.h>
 #include <PrintCore/PMDefinitions.h>
 #include <QD/Quickdraw.h>
 #include <CoreGraphics/CoreGraphics.h>
+#include <ColorSync/CMTypes.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -423,6 +425,12 @@ extern OSStatus PMFlattenPrintSettingsToURL(PMPrintSettings printSettings, CFURL
 extern OSStatus PMUnflattenPageFormatWithURL(CFURLRef unflattenFileURL, PMPageFormat *pageFormat) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 extern OSStatus PMUnflattenPrintSettingsWithURL(CFURLRef unflattenFileURL, PMPrintSettings *printSettings) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus PMGetDestination(PMPrintSettings printSettings, PMDestinationType *destType, CFURLRef *fileURL) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus PMSetProfile(PMPrintSettings printSettings, PMTag tag, const CMProfileLocation *profile) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern OSStatus PMPaperCreate(PMPrinter printer, CFStringRef id, CFStringRef name, double width, double height, const PMPaperMargins *margins, PMPaper *paperP) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 #pragma options align=reset
 

@@ -622,6 +622,18 @@ extern OSStatus HIWindowGetBottomBarHeight(WindowRef inWindow, CGFloat *outHeigh
 
 extern HIPoint * HIGetMousePosition(HICoordinateSpace inSpace, void *inObject, HIPoint *outPoint) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+extern Boolean IsValidWindowClass(WindowClass inClass) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
+extern void ClipAbove(WindowRef window) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void PaintOne(WindowRef window, RgnHandle clobberedRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void PaintBehind(WindowRef startWindow, RgnHandle clobberedRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CalcVis(WindowRef window) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void CalcVisBehind(WindowRef startWindow, RgnHandle clobberedRgn) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 enum {
     documentProc = 0,
     dBoxProc = 1,

@@ -91,6 +91,26 @@ extern OSStatus EnableTextService(Component aComp, Boolean enableService) AVAILA
 
 extern void KeyScript(short code) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern OSStatus SendTextInputEvent(EventRef inEvent) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult TextServiceEventRef(ComponentInstance aTextServiceComponent, EventRef event) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern ComponentResult CopyTextServiceInputModeList(ComponentInstance aComp, CFDictionaryRef *outInputModes) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern Boolean TSMCopyInputMethodEnabledInputModes(Component inputMethod, CFArrayRef *enabledInputModes) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern OSStatus TSMSelectInputMode(Component inputMethod, CFStringRef inputMode) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern Boolean IsTextServiceSelected(Component aComp) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+
+extern void TSMInputModePaletteLoadButtons(CFArrayRef paletteButtonsArray) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern void TSMInputModePaletteUpdateButtons(CFArrayRef paletteButtonsArray) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult InputModePaletteItemHit(ComponentInstance inInstance, UInt32 inItemID, UInt32 inItemState) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+extern ComponentResult GetInputModePaletteMenu(ComponentInstance inInstance, UInt32 inItemID, CFArrayRef *outMenuItemsArray) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 typedef OSType InterfaceTypeList[1];
 
 struct ScriptLanguageRecord {
