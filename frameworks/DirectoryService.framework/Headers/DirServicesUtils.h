@@ -34,6 +34,13 @@
 
 #include <AvailabilityMacros.h>
 #include <DirectoryService/DirServicesTypes.h>
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: Core
+ * Foundation gives CFDictionaryRef and UInt32 to the functions of 10.5.
+ */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+#include <CoreFoundation/CoreFoundation.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -403,6 +410,27 @@ tDirStatus		dsAppendAuthBuffer			(	tDataBufferPtr	inOutAuthBuffer,
 												unsigned long	inCount,
 												unsigned long	inLen,
 												const void		*inData, ... );
+
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-04: the
+ * authentication buffer and service information functions of Mac OS X
+ * 10.5, written from the published Directory Service documentation.
+ */
+/* Append the user name and the authentication authorities of the user to an authentication buffer. */
+tDirStatus		dsAppendAuthBufferWithAuthorityAttribute	(	tDirNodeReference		inNodeRef,
+																tDataBufferPtr			inRecordListBuffPtr,
+																tAttributeEntryPtr		inAttributePtr,
+																tAttributeValueListRef	inValueRef,
+																const char				*inUserName,
+																tDataBufferPtr			inOutAuthBuffer );
+/* Append the user name and the NULL-terminated list of authentication authorities to an authentication buffer. */
+tDirStatus		dsAppendAuthBufferWithAuthorityStrings		(	const char		*inUserName,
+																const char		**inAuthAuthority,
+																tDataBufferPtr	inOutAuthBuffer );
+/* Pack the service information dictionary into a new buffer of at least inBufferSize bytes. */
+tDirStatus		dsServiceInformationAllocate	(	CFDictionaryRef		inServiceInfo,
+													UInt32				inBufferSize,
+													tDataBufferPtr		*outPackedServiceInfo );
 #endif /* MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 */
 
 #ifdef __cplusplus

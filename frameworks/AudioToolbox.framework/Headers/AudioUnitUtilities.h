@@ -9,6 +9,9 @@
 #include <AvailabilityMacros.h>
 #include <CoreFoundation/CoreFoundation.h>
 #include <AudioUnit/AudioUnit.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 && defined(__BLOCKS__)
+#include <dispatch/dispatch.h>
+#endif
 
 #ifdef __cplusplus
 extern "C" {
@@ -52,6 +55,16 @@ extern OSStatus AUParameterSet(AUParameterListenerRef inSendingListener, void *i
 extern OSStatus AUParameterListenerNotify(AUParameterListenerRef inSendingListener, void *inSendingObject, const AudioUnitParameter *inParameter) AVAILABLE_MAC_OS_X_VERSION_10_2_AND_LATER;
 
 extern OSStatus AUEventListenerCreate(AUEventListenerProc inProc, void *inCallbackRefCon, CFRunLoopRef inRunLoop, CFStringRef inRunLoopMode, Float32 inNotificationInterval, Float32 inValueChangeGranularity, AUEventListenerRef *outListener) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060 && defined(__BLOCKS__)
+/* The blocks that a listener calls when a parameter changes or an event occurs. */
+typedef void (^AUParameterListenerBlock)(void *inObject, const AudioUnitParameter *inParameter, AudioUnitParameterValue inValue);
+typedef void (^AUEventListenerBlock)(void *inObject, const AudioUnitEvent *inEvent, UInt64 inEventHostTime, AudioUnitParameterValue inParameterValue);
+
+/* Make a parameter listener that calls inBlock on inDispatchQueue. */
+extern OSStatus AUListenerCreateWithDispatchQueue(AUParameterListenerRef *outListener, Float32 inNotificationInterval, dispatch_queue_t inDispatchQueue, AUParameterListenerBlock inBlock) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+/* Make an event listener that calls inBlock on inDispatchQueue. */
+extern OSStatus AUEventListenerCreateWithDispatchQueue(AUEventListenerRef *outListener, Float32 inNotificationInterval, Float32 inValueChangeGranularity, dispatch_queue_t inDispatchQueue, AUEventListenerBlock inBlock) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 extern OSStatus AUEventListenerAddEventType(AUEventListenerRef inListener, void *inObject, const AudioUnitEvent *inEvent) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 extern OSStatus AUEventListenerRemoveEventType(AUEventListenerRef inListener, void *inObject, const AudioUnitEvent *inEvent) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;
 extern OSStatus AUEventListenerNotify(AUEventListenerRef inSendingListener, void *inSendingObject, const AudioUnitEvent *inEvent) AVAILABLE_MAC_OS_X_VERSION_10_3_AND_LATER;

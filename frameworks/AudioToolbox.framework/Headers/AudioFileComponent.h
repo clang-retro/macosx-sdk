@@ -35,6 +35,10 @@ extern OSStatus AudioFileComponentOptimize(AudioFileComponent inComponent) AVAIL
 extern OSStatus AudioFileComponentReadBytes(AudioFileComponent inComponent, Boolean inUseCache, SInt64 inStartingByte, UInt32 *ioNumBytes, void *outBuffer) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 extern OSStatus AudioFileComponentWriteBytes(AudioFileComponent inComponent, Boolean inUseCache, SInt64 inStartingByte, UInt32 *ioNumBytes, const void *inBuffer) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 extern OSStatus AudioFileComponentReadPackets(AudioFileComponent inComponent, Boolean inUseCache, UInt32 *outNumBytes, AudioStreamPacketDescription *outPacketDescriptions, SInt64 inStartingPacket, UInt32 *ioNumPackets, void *outBuffer) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* Read packets of audio data, as AudioFileReadPacketData does. */
+extern OSStatus AudioFileComponentReadPacketData(AudioFileComponent inComponent, Boolean inUseCache, UInt32 *ioNumBytes, AudioStreamPacketDescription *outPacketDescriptions, SInt64 inStartingPacket, UInt32 *ioNumPackets, void *outBuffer) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
 extern OSStatus AudioFileComponentWritePackets(AudioFileComponent inComponent, Boolean inUseCache, UInt32 inNumBytes, const AudioStreamPacketDescription *inPacketDescriptions, SInt64 inStartingPacket, UInt32 *ioNumPackets, const void *inBuffer) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
 /* Properties of the open file. */

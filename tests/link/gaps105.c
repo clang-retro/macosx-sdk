@@ -4,7 +4,8 @@
  * audio functions of 10.5, the Kerberos functions of 10.5 and 10.6, the
  * MIDI driver functions of CoreMIDI, the LAPACK 3.1.1 routines and the
  * IOSurface pixel buffers of 10.6, the Image Capture device module
- * functions, and others), so that the program links against the stubs of
+ * functions, JavaScriptCore, Directory Service, NetFS, Audio Toolbox
+ * and others), so that the program links against the stubs of
  * these frameworks.
  */
 #include <FWAUserLib/FWAUserLib.h>
@@ -13,6 +14,13 @@
 #include <Accelerate/Accelerate.h>
 #include <CoreVideo/CoreVideo.h>
 #include <ICADevices/ICADevices.h>
+#include <JavaScriptCore/JavaScriptCore.h>
+#include <DirectoryService/DirectoryService.h>
+#include <AudioToolbox/AudioToolbox.h>
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
+#include <NetFS/NetFSPlugin.h>
+#include <NetFS/NetFSUtil.h>
+#endif
 
 /* Return 0 when the calls succeed or fail cleanly. */
 int main(void)
@@ -112,6 +120,42 @@ int main(void)
 		};
 
 		if (ica[0] == NULL)
+			return 1;
+	}
+	{
+		/* JavaScriptCore, Directory Service, NetFS and Audio Toolbox. */
+		void *more[] = {
+			(void *)dsGetNextAttributeEntry,
+			(void *)dsGetNextAttributeValue,
+			(void *)dsAppendAuthBufferWithAuthorityAttribute,
+			(void *)dsAppendAuthBufferWithAuthorityStrings,
+			(void *)dsServiceInformationAllocate,
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
+			(void *)JSContextGroupCreate,
+			(void *)JSGlobalContextCreateInGroup,
+			(void *)JSContextGetGroup,
+			(void *)JSObjectMakeArray,
+			(void *)JSObjectMakeRegExp,
+			(void *)NetFS_CreateInterface,
+			(void *)NetFSQueryInterface,
+			(void *)NetFSInterface_Release,
+			(void *)NetFSCFStringtoCString,
+			(void *)AudioFileReadPacketData,
+			(void *)AudioFileComponentReadPacketData,
+			(void *)AudioQueueAllocateBufferWithPacketDescriptions,
+			(void *)AudioQueueNewOutputWithDispatchQueue,
+			(void *)AUEventListenerCreateWithDispatchQueue,
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
+			(void *)JSValueMakeFromJSONString,
+			(void *)JSValueCreateJSONString,
+			(void *)AudioConverterConvertComplexBuffer,
+			(void *)AudioQueueProcessingTapNew,
+			(void *)AudioQueueProcessingTapGetSourceAudio,
+#endif
+		};
+
+		if (more[0] == NULL)
 			return 1;
 	}
 	return 0;

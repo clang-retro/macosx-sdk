@@ -1505,8 +1505,9 @@ documentation.
 | `MusicPlayer.h` | The music player, sequences, tracks, events and event iterators. |
 
 Each function has the availability of the first release that exports
-it. The SDK does not have `AudioFileComponent.h` (the interface of audio
-file plug-ins) or `CAFFile.h`. The headers do not declare the render
+it. `AudioQueue.h` has the dispatch queue functions of 10.6 (with
+blocks) and the processing taps of 10.7. `AudioFileComponent.h` has the
+interface of audio file plug-ins. The SDK does not have `CAFFile.h`. The headers do not declare the render
 notification functions of the version 1 Audio Unit interface.
 
 ## Core Video, Core Image and Core Animation (QuartzCore)
@@ -1659,7 +1660,9 @@ that exports it.
 | SyncServices (10.4 and later) | `SyncServices.h`, `ISync*.h`, `SyncServicesErrors.h` | `ISyncManager`, `ISyncClient`, `ISyncSession`, `ISyncChange`, `ISyncRecordSnapshot`, the filters, the exceptions and the client types. Mac OS X 10.5 adds `ISyncSessionDriver` and its data source and delegate methods, `ISyncRecordReference`, the `ISyncUIHelper` and `ISyncConflictPropertyType` protocols and the error codes. These names are not there because they are private: the names of the entities, attributes, relationships and enumeration values of the Apple schemas (`ISyncEntity_*`, `ISyncAttribute_*`, `ISyncRelationship_*`, `ISyncEnumValue_*`), the keys of the schema and client description files, the sync plan, conflict, truth pusher and airbag keys, the `ISD*` engine and the concrete classes. |
 | ScreenSaver (10.0 and later) | `ScreenSaver.h`, `ScreenSaverView.h`, `ScreenSaverDefaults.h` | `ScreenSaverView`, `ScreenSaverDefaults` and the inline functions `SSRandomIntBetween`, `SSRandomFloatBetween`, `SSRandomPointForSizeWithinRect` and `SSCenteredRectInRect`. |
 | ExceptionHandling (10.0 and later) | `ExceptionHandling.h`, `NSExceptionHandler.h` | `NSExceptionHandler`, its delegate methods and masks, and `NSExceptionHandlerResume`. |
+| JavaScriptCore (10.4 and later) | `JavaScriptCore.h`, `JavaScript.h` and the `JS*.h` headers | The C interface of the JavaScript engine: contexts, values, objects, classes and strings. From 10.6: the context groups and `JSObjectMakeArray`, `Date`, `Error` and `RegExp`. From 10.7: the JSON functions. |
 | Message (10.0 and later) | `Message.h`, `NSMailDelivery.h` | `NSMailDelivery` and the format and protocol names. |
+| NetFS (10.6 and later) | `NetFSPlugin.h`, `NetFSUtil.h` | The helper functions of a network file system plug-in (`NetFS_CreateInterface`, `NetFSQueryInterface` and the reference count functions), and `NetFSCFStringtoCString`. |
 | InstantMessage (10.4 and later) | `InstantMessage.h`, `IMService.h`, `IMAVManager.h` | `IMService`, the status values, notifications and keys, and `IMAVManager` with the video data source methods (10.5). |
 | XgridFoundation (10.4 and later) | `XgridFoundation.h` and the `XG*.h` headers | Connections, authenticators, the controller, grids and jobs, action monitors, files and downloads, and the job specification keys. |
 | Automator (10.4 and later) | `Automator.h`, `AM*.h`, `AutomatorErrors.h` | `AMAction`, `AMBundleAction`, `AMAppleScriptAction`, and from 10.5 `AMShellScriptAction`, `AMWorkflow`, `AMWorkflowController` and `AMWorkflowView`. |
@@ -1689,7 +1692,8 @@ instance size of the class on 10.4 and 10.5 systems.
 
 `headers/patches/frameworks` adds the functions of 10.5 to the Darwin
 headers of PCSC (`winscard.h`), DiskArbitration (`DADisk.h`),
-DirectoryService (`DirServicesUtils.h`) and IOKit (`IODataQueueClient.h`
+DirectoryService (`DirServicesUtils.h`, and `DirServices.h` in
+`DirectoryService-releases-10.5.patch`) and IOKit (`IODataQueueClient.h`
 and `pwr_mgt/IOPMLib.h`).
 
 ## The C library and kernel headers of 10.6
