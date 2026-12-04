@@ -13,6 +13,9 @@ extern NSString * const CalCalendarTypeCalDAV;
 extern NSString * const CalCalendarTypeLocal;
 extern NSString * const CalCalendarTypeSubscription;
 extern NSString * const CalCalendarTypeIMAP;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+extern NSString * const CalCalendarTypeExchange;
+#endif
 
 @interface CalCalendar : NSObject <NSCopying>
 {

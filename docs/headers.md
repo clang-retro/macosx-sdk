@@ -1691,10 +1691,14 @@ in place of its instance variables. Its size gives the class the
 instance size of the class on 10.4 and 10.5 systems.
 
 `headers/patches/frameworks` adds the functions of 10.5 to the Darwin
-headers of PCSC (`winscard.h`), DiskArbitration (`DADisk.h`),
+headers of PCSC (`winscard.h`, with `SCardUnload` in
+`PCSC-winscard.h.releases-10.5.patch`), DiskArbitration (`DADisk.h`),
 DirectoryService (`DirServicesUtils.h`, and `DirServices.h` in
 `DirectoryService-releases-10.5.patch`) and IOKit (`IODataQueueClient.h`
 and `pwr_mgt/IOPMLib.h`).
+`SystemConfiguration-releases-10.6.patch` adds the dispatch queue
+functions and `kSCNetworkInterfaceTypeIPSec` of 10.6, and gives
+`SCError` a prototype from 10.6.
 
 ## The C library and kernel headers of 10.6
 

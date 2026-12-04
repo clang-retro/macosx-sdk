@@ -12,6 +12,8 @@
 #import <OSAKit/OSAKit.h>
 #import <InputMethodKit/InputMethodKit.h>
 #import <PreferencePanes/PreferencePanes.h>
+#import <SyncServices/SyncServices.h>
+#import <CalendarStore/CalendarStore.h>
 
 /* Use the new classes and functions and read the new constants. */
 int main(void)
@@ -53,5 +55,19 @@ int main(void)
 		(void)AudioComponentRegister(&desc, NULL, 0, NULL);
 	}
 #endif
+	{
+		/* The Sync Services, Calendar Store and AppKit names of 10.6. */
+		NSString *names106[] = {
+			ISyncChangePropertyValueIsDefaultKey,
+			ISyncInvalidSchemaException,
+			ISyncInvalidArgumentsException,
+			CalCalendarTypeExchange,
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1070
+			NSAccessibilityHorizontialUnitsAttribute,
+#endif
+		};
+
+		(void)names106;
+	}
 	return 0;
 }

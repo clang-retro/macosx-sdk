@@ -94,7 +94,8 @@ for release in "$@"; do
       build "$arch" "$release" coreservices107 "$here/link/coreservices107.c" -framework CoreServices
       build "$arch" "$release" frameworks106 "$here/link/frameworks106.m" -framework QuartzCore \
         -framework QuickLook -framework CoreAudio -framework AudioUnit -framework CoreData \
-        -framework OSAKit -framework InputMethodKit -framework PreferencePanes -framework Cocoa -lobjc
+        -framework OSAKit -framework InputMethodKit -framework PreferencePanes -framework SyncServices \
+        -framework CalendarStore -framework Cocoa -lobjc
       build "$arch" "$release" imagecapture106 "$here/link/imagecapture106.m" \
         -framework ImageCaptureCore -framework Foundation -lobjc
       build "$arch" "$release" corewlan106 "$here/link/corewlan106.m" -framework CoreWLAN \
@@ -317,7 +318,8 @@ for release in "$@"; do
       build "$arch" "$release" gaps105 "$here/link/gaps105.c" -framework FWAUserLib \
         -framework IOKit -framework Kerberos -framework CoreMIDI -framework Accelerate \
         -framework CoreVideo -framework ICADevices -framework JavaScriptCore -framework DirectoryService \
-        -framework AudioToolbox $netfs -framework Carbon -framework CoreFoundation
+        -framework AudioToolbox $netfs -framework SystemConfiguration -framework PCSC -framework DVDPlayback \
+        -framework OpenGL -framework Carbon -framework CoreFoundation
       build "$arch" "$release" carbon105 "$here/link/carbon105.c" -framework Carbon -framework QuickTime \
         -framework ApplicationServices -framework CoreServices -framework CoreFoundation ;;
     esac
