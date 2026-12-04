@@ -36,10 +36,12 @@ for release in "$@"; do
     ;;
   esac
   # Mac OS X 10.0 to 10.2 have OpenSSL 0.9.6 in place of OpenSSL 0.9.7
-  # (include-10.2/). Mac OS X 10.0 and 10.1 also have the BSD curses.h
+  # (include-10.2/), and 10.3 has OpenSSL 0.9.7b in place of 0.9.7i
+  # (include-10.3/). Mac OS X 10.0 and 10.1 also have the BSD curses.h
   # of Libcurses-24 in place of the curses.h of ncurses (include-10.1/).
   case $release in
   10.[012]) cp -R "$here/include-10.2/." "$root/usr/include/" ;;
+  10.3) cp -R "$here/include-10.3/." "$root/usr/include/" ;;
   esac
   case $release in
   10.[01]) cp -R "$here/include-10.1/." "$root/usr/include/" ;;

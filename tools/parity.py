@@ -2216,21 +2216,26 @@ INCLUDE = os.path.join(HERE, "include")
 def release_include(root, release):
     """Make the /usr/include folder of RELEASE in ROOT and return its path.
 
-    Mac OS X 10.3 to 10.5 use include/. For 10.0 to 10.2, the script
+    Mac OS X 10.4 and 10.5 use include/. For 10.0 to 10.3, the script
     copies include/ and then the headers of include-10.2/ (OpenSSL
-    0.9.6) over it, and for 10.0 and 10.1 also the headers of
-    include-10.1/ (curses.h). For 10.6 and 10.7, the script
+    0.9.6, 10.0 to 10.2) or include-10.3/ (OpenSSL 0.9.7b, 10.3) over
+    it, and for 10.0 and 10.1 also the headers of include-10.1/
+    (curses.h). For 10.6 and 10.7, the script
     copies include/ and then the headers of include-10.6/ and
     include-10.7/ over it, and removes the headers of
     headers/darwin-10.6.removed (10.6 and 10.7) and
     headers/darwin-10.7.removed (10.7), as build-sysroot.sh does.
     """
-    if release in ("10.0", "10.1", "10.2"):
-        # The headers of include-10.2/ (10.0 to 10.2) and include-10.1/
-        # (10.0 and 10.1) replace those of include/.
+    if release in ("10.0", "10.1", "10.2", "10.3"):
+        # The headers of include-10.2/ (10.0 to 10.2), include-10.3/
+        # (10.3) and include-10.1/ (10.0 and 10.1) replace those of
+        # include/.
         inc = os.path.join(root, "include-" + release)
         shutil.copytree(os.path.join(HERE, "include"), inc, symlinks=True)
-        over = ["include-10.2"] + ([] if release == "10.2" else ["include-10.1"])
+        if release == "10.3":
+            over = ["include-10.3"]
+        else:
+            over = ["include-10.2"] + ([] if release == "10.2" else ["include-10.1"])
         for d in over:
             shutil.copytree(os.path.join(HERE, d), inc, symlinks=True, dirs_exist_ok=True)
         return inc

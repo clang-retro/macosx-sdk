@@ -6,7 +6,8 @@ Usage: install-libheaders.py SRC SYSROOT OUT [LIBRARY...]
 SRC holds the Darwin projects of headers/sources (tools/fetch-sources.sh).
 SYSROOT is a sysroot of this SDK for Mac OS X 10.4 (build-sysroot.sh),
 which the configure scripts of some libraries need. OUT is the include
-folder to write, normally include/ of this repository.
+folder to write, normally include/ of this repository. The recipe
+openssl097b is for OUT = include-10.3/ (it is not in the default list).
 
 For each library, the script does what the Makefile of its Darwin
 project does before the build: it unpacks the source archive and applies
@@ -204,6 +205,30 @@ def openssl(src, sysroot, work, out):
         # The files of include/openssl are links to the headers in crypto/
         # and ssl/. Apple's Makefile removes the link dh.h after the
         # unpack, and the build makes it again.
+        if name.endswith(".h"):
+            real = os.path.relpath(os.path.realpath(os.path.join(inc, name)), tree)
+            pairs.append(("openssl/" + name, real))
+    return install(tree, out, pairs)
+
+
+def openssl097b(src, sysroot, work, out):
+    """OpenSSL 0.9.7b of Mac OS X 10.3: openssl/*.h, for OUT = include-10.3.
+
+    The project OpenSSL-22 has the unpacked source. Configure makes
+    opensslconf.h and "make links" makes the links of include/openssl,
+    with the options of the Makefile of the project (no-idea). This
+    recipe is not in ORDER: build-sysroot.sh copies include-10.3/ over
+    include/ for the sysroot of 10.3 only.
+    """
+    tree = os.path.join(work, "openssl")
+    shutil.copytree(os.path.join(src, "OpenSSL-22", "openssl"), tree, symlinks=True)
+    for cmd in (["perl", "./Configure", "darwin-ppc-cc", "no-idea", "no-asm", "--prefix=/usr"],
+                ["make", "links"]):
+        subprocess.run(cmd, cwd=tree, check=True,
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    inc = os.path.join(tree, "include", "openssl")
+    pairs = []
+    for name in sorted(os.listdir(inc)):
         if name.endswith(".h"):
             real = os.path.relpath(os.path.realpath(os.path.join(inc, name)), tree)
             pairs.append(("openssl/" + name, real))
@@ -1251,6 +1276,7 @@ RECIPES = {
     "opendirectory": opendirectory,
     "openldap": openldap,
     "openssl": openssl,
+    "openssl097b": openssl097b,
     "zlib": zlib,
 }
 

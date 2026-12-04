@@ -288,6 +288,7 @@ for release in "$@"; do
     esac
     case $release in
     10.0|10.1|10.2) build "$arch" "$release" openssl096 "$here/link/openssl096.c" -lssl -lcrypto ;;
+    10.3) build "$arch" "$release" openssl097b "$here/link/openssl097b.c" -lssl -lcrypto ;;
     esac
     case $release in
     10.0) build "$arch" "$release" earlyfw "$here/link/earlyfw.c" -framework Carbon -framework OpenGL \

@@ -190,6 +190,12 @@ headers of OpenSSL 0.9.6e (OpenSSL-12) are for all three releases.
 the sysroots of 10.0 to 10.2. The patch declares the IDEA functions and
 `COMP_zlib`, which the libcrypto of 10.2 has.
 
+Mac OS X 10.3 has OpenSSL 0.9.7b, not OpenSSL 0.9.7i. In 0.9.7b, the
+CFB ciphers (`EVP_des_cfb` and others) are functions, not macros.
+`tools/install-libheaders.py SRC SYSROOT include-10.3 openssl097b`
+makes `include-10.3/` from OpenSSL-22, and `build-sysroot.sh` copies it
+over `include/` for the sysroot of 10.3.
+
 Some interfaces are only in 10.0 to 10.3, or have a different form
 there. Our headers, written from the published documentation, declare
 them for the releases that export them:
@@ -515,6 +521,7 @@ blocks.
 | libxml2 2.6.16 | libxml2-16 | `libxml2/libxml/` |
 | libxslt 1.1.12 | libxslt-8.4.3 | `libxslt/`, `libexslt/` |
 | OpenSSL 0.9.7i | OpenSSL-26.2 | `openssl/` (10.6 and 10.7 have OpenSSL 0.9.8, see below) |
+| OpenSSL 0.9.7b | OpenSSL-22 | `openssl/` of 10.3, in `include-10.3/` (recipe `openssl097b`) |
 | curl 7.13.1 | curl-28.0.3 | `curl/` |
 | ncurses 5.4 | ncurses-15 | `curses.h`, `ncurses.h`, `term.h`, `form.h`, `menu.h`, `panel.h` and others |
 | libedit 2.6.9 | libedit-5.1 | `histedit.h`, `readline/` |
