@@ -568,7 +568,13 @@ patches add the names of Kerberos for Macintosh 6.0 (Mac OS X 10.5) to
 `krb5.h` (the extended error messages, the allocated initial
 credentials options, `krb5_cc_new_unique` and the credentials cache
 cursor), `gssapi.h` and `gssapi_krb5.h`, in blocks
-`#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`.
+`#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050`. `Kerberos-releases-10.6.patch`
+adds the functions of MIT Kerberos 1.7 (KerberosLibraries-81, Mac OS X
+10.6) to `krb5.h` (the name flags, the credentials cache locks and
+configuration, and the initial credentials options), `profile.h` and
+`gssapi_krb5.h`, in blocks `#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060`.
+The patch also adds the AD-IF-RELEVANT functions of 10.5 to
+`gssapi_krb5.h`.
 
 CI runs the script after it builds the sysroots and compares the result
 with `include/`.

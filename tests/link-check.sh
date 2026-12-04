@@ -311,7 +311,7 @@ for release in "$@"; do
     case $release in
     10.[5-7])
       build "$arch" "$release" gaps105 "$here/link/gaps105.c" -framework FWAUserLib \
-        -framework IOKit -framework CoreFoundation
+        -framework IOKit -framework Kerberos -framework CoreFoundation
       build "$arch" "$release" carbon105 "$here/link/carbon105.c" -framework Carbon \
         -framework ApplicationServices -framework CoreServices -framework CoreFoundation ;;
     esac
