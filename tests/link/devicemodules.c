@@ -8,6 +8,9 @@
 #include <FWAUserLib/AppleFWAudioUserLib.h>
 #include <ICADevices/ICD_CameraCalls.h>
 #include <ICADevices/ICD_ScannerCalls.h>
+#include <DVComponentGlue/IsochronousDataHandler.h>
+#include <DVComponentGlue/DeviceControl.h>
+#include <AGL/glm.h>
 
 /* Return 0. The calls are made only when argc is large. */
 int main(int argc, char **argv)
@@ -29,5 +32,9 @@ int main(int argc, char **argv)
 	ICDScannerConnectFWDevice(0);
 	ICDStatusChanged(pb.object, kICAMessageCheckDevice);
 	ICDNewObject(&pb, NULL);
+	IDHOpenDevice(NULL, kIDHOpenForReadTransactions);
+	IDHCloseDevice(NULL);
+	DeviceControlDoAVCTransaction(NULL, NULL);
+	glmFree(glmMalloc(16));
 	return ICD_main(argc, (const char **)argv);
 }

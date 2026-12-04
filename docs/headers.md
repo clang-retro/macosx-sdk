@@ -1530,7 +1530,8 @@ that exports it.
 
 | Framework | Headers | Contents |
 | --- | --- | --- |
-| AGL (10.0 and later) | `agl.h`, `aglRenderers.h` | The Carbon interface to OpenGL: pixel formats, contexts, drawables, renderer information and the renderer IDs. |
+| AGL (10.0 and later) | `agl.h`, `aglRenderers.h`, `glm.h` | The Carbon interface to OpenGL: pixel formats, contexts, drawables, renderer information and the renderer IDs. `glm.h` has the OpenGL memory manager. `aglContext.h`, `aglMacro.h` and the driver headers are not there yet. |
+| DVComponentGlue (10.0 and later) | `IsochronousDataHandler.h`, `DeviceControl.h` | The DV components of QuickTime: the Isochronous Data Handler (device lists, reads, writes and notifications) and the AV/C transactions of Device Control. |
 | AddressBook (10.2 and later) | `AddressBook.h`, `AddressBookUI.h` and the `AB*.h` headers | The C interface (`ABAddressBookC.h`) and the Objective-C classes: the address book, records, people, groups, multi-values, search elements, the people picker and the action plug-ins. The `kAB*` constants are `NSString *` in Objective-C and `CFStringRef` in C. |
 | DVDPlayback (10.3 and later) | `DVDPlayback.h` | DVD playback: the player, the media, navigation, audio, subpictures and events. |
 | CoreMIDIServer (10.0 and later) | `CoreMIDIServer.h`, `MIDIDriver.h` | The driver plug-in interface. The `kMIDIDriverTypeID` and `kMIDIDriverInterfaceID` UUIDs are not there yet. |

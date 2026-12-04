@@ -286,7 +286,8 @@ for release in "$@"; do
     case $release in
     10.4|10.5)
       build "$arch" "$release" devicemodules "$here/link/devicemodules.c" -framework FWAUserLib \
-        -framework ICADevices -framework Carbon ;;
+        -framework ICADevices -framework DVComponentGlue -framework AGL -framework OpenGL \
+        -framework QuickTime -framework Carbon ;;
     esac
     case $release in
     10.4|10.5)
