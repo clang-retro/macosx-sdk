@@ -5,3 +5,6 @@
  */
 #import <InstantMessage/IMService.h>
 #import <InstantMessage/IMAVManager.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+#import <InstantMessage/IMAVControl.h>
+#endif

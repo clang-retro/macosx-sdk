@@ -28,6 +28,7 @@
 #import <QTKit/QTCaptureMovieFileOutput.h>
 #import <QTKit/QTCaptureVideoPreviewOutput.h>
 #import <QTKit/QTCaptureDecompressedVideoOutput.h>
+#import <QTKit/QTCaptureDecompressedAudioOutput.h>
 #import <QTKit/QTCaptureAudioPreviewOutput.h>
 #import <QTKit/QTCaptureView.h>
 #import <QTKit/QTCaptureLayer.h>

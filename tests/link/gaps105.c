@@ -21,6 +21,7 @@
 #include <PCSC/winscard.h>
 #include <DVDPlayback/DVDPlayback.h>
 #include <OpenGL/OpenGL.h>
+#include <IOKit/graphics/IOGraphicsLib.h>
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
 #include <NetFS/NetFSPlugin.h>
 #include <NetFS/NetFSUtil.h>
@@ -165,6 +166,7 @@ int main(void)
 			(void *)AudioConverterConvertComplexBuffer,
 			(void *)AudioQueueProcessingTapNew,
 			(void *)AudioQueueProcessingTapGetSourceAudio,
+			(void *)IOFBSetVirtualBounds,
 #endif
 		};
 

@@ -14,6 +14,10 @@
 #import <PreferencePanes/PreferencePanes.h>
 #import <SyncServices/SyncServices.h>
 #import <CalendarStore/CalendarStore.h>
+#import <InstantMessage/InstantMessage.h>
+#import <ServerNotification/ServerNotification.h>
+#import <QTKit/QTKit.h>
+#import <IOBluetooth/IOBluetooth.h>
 
 /* Use the new classes and functions and read the new constants. */
 int main(void)
@@ -68,6 +72,12 @@ int main(void)
 		};
 
 		(void)names106;
+		(void)[IMAVControlBar sharedInstance];
+		(void)[IMAVButton class];
+		(void)[IMAVSlider class];
+		(void)[NSServerNotificationCenter defaultCenter];
+		(void)[QTCaptureDecompressedAudioOutput class];
+		(void)[IOBluetoothDevicePair class];
 	}
 	return 0;
 }

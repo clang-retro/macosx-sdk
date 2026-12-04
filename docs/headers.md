@@ -1663,7 +1663,8 @@ that exports it.
 | JavaScriptCore (10.4 and later) | `JavaScriptCore.h`, `JavaScript.h` and the `JS*.h` headers | The C interface of the JavaScript engine: contexts, values, objects, classes and strings. From 10.6: the context groups and `JSObjectMakeArray`, `Date`, `Error` and `RegExp`. From 10.7: the JSON functions. |
 | Message (10.0 and later) | `Message.h`, `NSMailDelivery.h` | `NSMailDelivery` and the format and protocol names. |
 | NetFS (10.6 and later) | `NetFSPlugin.h`, `NetFSUtil.h` | The helper functions of a network file system plug-in (`NetFS_CreateInterface`, `NetFSQueryInterface` and the reference count functions), and `NetFSCFStringtoCString`. |
-| InstantMessage (10.4 and later) | `InstantMessage.h`, `IMService.h`, `IMAVManager.h` | `IMService`, the status values, notifications and keys, and `IMAVManager` with the video data source methods (10.5). |
+| InstantMessage (10.4 and later) | `InstantMessage.h`, `IMService.h`, `IMAVManager.h`, `IMAVControl.h` | `IMService`, the status values, notifications and keys, `IMAVManager` with the video data source methods (10.5), and the controls of the iChat Theater control bar (10.6). |
+| ServerNotification (10.6 and later) | `ServerNotification.h`, `NSServerNotificationCenter.h` | `NSServerNotificationCenter`, the notification center of a Mac OS X Server notification server. |
 | XgridFoundation (10.4 and later) | `XgridFoundation.h` and the `XG*.h` headers | Connections, authenticators, the controller, grids and jobs, action monitors, files and downloads, and the job specification keys. |
 | Automator (10.4 and later) | `Automator.h`, `AM*.h`, `AutomatorErrors.h` | `AMAction`, `AMBundleAction`, `AMAppleScriptAction`, and from 10.5 `AMShellScriptAction`, `AMWorkflow`, `AMWorkflowController` and `AMWorkflowView`. |
 | OSAKit (10.4 and later) | `OSAKit.h`, `OSA*.h` | `OSALanguage`, `OSAScript`, `OSAScriptController` and `OSAScriptView`. |
@@ -1699,6 +1700,7 @@ and `pwr_mgt/IOPMLib.h`).
 `SystemConfiguration-releases-10.6.patch` adds the dispatch queue
 functions and `kSCNetworkInterfaceTypeIPSec` of 10.6, and gives
 `SCError` a prototype from 10.6.
+`IOKit-versions-10.7-graphics.patch` adds `IOFBSetVirtualBounds` (10.7).
 
 ## The C library and kernel headers of 10.6
 
