@@ -2398,7 +2398,8 @@ def main():
     ap.add_argument("--update", metavar="FILE",
                     help="replace the table between the parity markers of FILE")
     ap.add_argument("--missing", metavar="FRAMEWORK",
-                    help="print the public exported names that no header declares")
+                    help="print the public exported names that no header declares "
+                         "(ALL: of every framework and library, with its name)")
     ap.add_argument("--private", metavar="FRAMEWORK", nargs="?", const="",
                     help="print the private names that the public parity excludes "
                          "(all frameworks when FRAMEWORK is not given)")
@@ -2448,8 +2449,11 @@ def main():
                     versions.setdefault(m.group(1), set()).add(m.group(2))
             fwroot = make_tree(tmp, args.release, versions)
             root = tmp
+        measured = []
         for (kind, name) in sorted(groups, key=lambda k: (k[0] != "framework", k[1].lower())):
-            if only and name != only:
+            # With a measurement of Apple's SDK, every group is measured,
+            # because a name counts as declared when any header declares it.
+            if only and only != "ALL" and name != only and ref is None:
                 continue
             cnames, classes = classify(groups[(kind, name)])
             if kind == "framework":
@@ -2471,10 +2475,32 @@ def main():
                     idents |= m_idents
                     iclasses |= m_classes
                     ok = ok and m_ok
+            # The names that the preprocessed headers declare, for the
+            # other groups (not the text of every header of libSystem).
+            preprocessed = set(idents)
             if kind == "lib" and name == "libSystem":
                 # The C library has no umbrella header: read every header.
                 idents |= raw_idents(INCLUDE)
                 ok = True
+            measured.append((kind, name, cnames, classes, includes, flags, idents, iclasses, ok,
+                             preprocessed))
+        # Apple's measurement (exports/RELEASE/declared) is one list for the
+        # whole SDK: a name counts when any header of the SDK has it. Thus a
+        # name that a library exports also counts as declared when the
+        # header of another framework or library declares it (for example
+        # the NSStream keys that CoreFoundation exports and Foundation
+        # declares).
+        everywhere, everywhere_classes = set(), set()
+        if ref is not None:
+            for m in measured:
+                everywhere |= m[9]
+                everywhere_classes |= m[7]
+        for (kind, name, cnames, classes, includes, flags, idents, iclasses, ok, _) in measured:
+            if only and only != "ALL" and name != only:
+                continue
+            if ref is not None:
+                idents = idents | (everywhere & cnames & ref)
+                iclasses = iclasses | {c for c in everywhere_classes & classes if "@" + c in ref}
             if args.declared:
                 # The names in the text of the headers, also those that
                 # the umbrella header does not include.
@@ -2498,12 +2524,14 @@ def main():
             total = len(cnames) + len(classes)
             rows.append((kind, name, bool(includes), ok, total, have, len(priv)))
             if args.missing is not None:
+                # With "--missing ALL", each line also names the group.
+                prefix = name + "\t" if args.missing == "ALL" else ""
                 for n in sorted(cnames - idents):
                     if n not in priv:
-                        print(n)
+                        print(prefix + n)
                 for n in sorted(classes - iclasses):
                     if "@" + n not in priv:
-                        print("@" + n)
+                        print(prefix + "@" + n)
             if args.private is not None:
                 label = name + (".framework" if kind == "framework" else "")
                 print("# %s: %d private names" % (label, len(priv)))

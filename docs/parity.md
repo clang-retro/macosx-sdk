@@ -27,7 +27,8 @@ declare. Thus the "Parity" column (all exported names) cannot get to
 (see [Private names](#private-names)) and gives the result in the
 "Public parity" column. The "Private" column gives the number of names
 that it removed. `--missing` prints only the public names that no
-header declares. `--private` prints the names that it removed, with the
+header declares. `--missing ALL` prints them for every framework and
+library, each with the name of its framework or library. `--private` prints the names that it removed, with the
 reason for each. Without a framework name, `--private` prints the names
 of all frameworks and libraries.
 
@@ -45,6 +46,11 @@ is present, these rules apply:
 - An exported name is private when no header of this SDK declares it
   and the file does not have it.
 - The patterns of [Private names](#private-names) are not used.
+- An exported name counts as declared when any header of this SDK
+  declares it, also when the header belongs to another framework or
+  library. The file is one list for the whole SDK, thus the two sides
+  are measured in the same way. For example, CoreFoundation exports the
+  `NSStream...Key` names and `Foundation/NSStream.h` declares them.
 
 The file has only names. These names are also in the export files. To
 make the file again, run these commands on a computer that has Apple's
