@@ -1,0 +1,26 @@
+--- a/ruby.h
++++ b/ruby.h
+@@ -766,6 +766,23 @@
+ void ruby_native_thread_kill _((int));
+ #endif
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-04: the thread
++ * switch hooks of Ruby 1.8.6 (ruby-67.6), which the Ruby framework of
++ * Mac OS X 10.6 and 10.7 still exports and declares.
++ */
++typedef unsigned int rb_threadswitch_event_t;
++
++#define RUBY_THREADSWITCH_INIT 0x01
++#define RUBY_THREADSWITCH_FREE 0x02
++#define RUBY_THREADSWITCH_SAVE 0x04
++#define RUBY_THREADSWITCH_RESTORE 0x08
++
++typedef void (*rb_threadswitch_hook_func_t) _((rb_threadswitch_event_t,VALUE));
++
++void *rb_add_threadswitch_hook _((rb_threadswitch_hook_func_t func));
++void rb_remove_threadswitch_hook _((void *handle));
++
+ #if defined(__cplusplus)
+ #if 0
+ { /* satisfy cc-mode */

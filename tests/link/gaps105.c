@@ -22,6 +22,8 @@
 #include <DVDPlayback/DVDPlayback.h>
 #include <OpenGL/OpenGL.h>
 #include <IOKit/graphics/IOGraphicsLib.h>
+#include <AppleShareClientCore/afpHLMount.h>
+#include <Carbon/Carbon.h>
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
 #include <NetFS/NetFSPlugin.h>
 #include <NetFS/NetFSUtil.h>
@@ -136,6 +138,10 @@ int main(void)
 			(void *)dsAppendAuthBufferWithAuthorityStrings,
 			(void *)dsServiceInformationAllocate,
 			(void *)SCardUnload,
+			(void *)IconRefToHIShape,
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1060
+			(void *)PMTicketCopyKeys,
+#endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
 			(void *)JSContextGroupCreate,
 			(void *)JSGlobalContextCreateInGroup,
@@ -159,6 +165,10 @@ int main(void)
 			(void *)DVDOpenMediaFileWithURL,
 			(void *)DVDIsValidMediaURL,
 			(void *)CGLSetFullScreenOnDisplay,
+			(void *)afp_LLMount,
+			(void *)afp_getmountinfo,
+			(void *)afp_GetURLFromURLRemountInfo,
+			(void *)PMPrinterCopyState,
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
 			(void *)JSValueMakeFromJSONString,
@@ -167,6 +177,9 @@ int main(void)
 			(void *)AudioQueueProcessingTapNew,
 			(void *)AudioQueueProcessingTapGetSourceAudio,
 			(void *)IOFBSetVirtualBounds,
+			(void *)PMPrinterCreatePaperInfoListForMenu,
+			(void *)&kAXAutocorrectedTextAttribute,
+			(void *)vImagePremultipliedAlphaBlend_BGRA8888,
 #endif
 		};
 

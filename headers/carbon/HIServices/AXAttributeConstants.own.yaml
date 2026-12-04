@@ -135,6 +135,7 @@
 - variable: const CFStringRef kAXNaturalLanguageTextAttribute
 - variable: const CFStringRef kAXReplacementStringTextAttribute
 - variable: const CFStringRef kAXMisspelledTextAttribute
+- {variable: CFStringRef kAXAutocorrectedTextAttribute, if: "MAC_OS_X_VERSION_MAX_ALLOWED >= 1070"}
 - variable: const CFStringRef kAXFontNameKey
 - variable: const CFStringRef kAXFontFamilyKey
 - variable: const CFStringRef kAXVisibleNameKey

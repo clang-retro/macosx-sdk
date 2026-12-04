@@ -320,7 +320,9 @@ for release in "$@"; do
         -framework IOKit -framework Kerberos -framework CoreMIDI -framework Accelerate \
         -framework CoreVideo -framework ICADevices -framework JavaScriptCore -framework DirectoryService \
         -framework AudioToolbox $netfs -framework SystemConfiguration -framework PCSC -framework DVDPlayback \
-        -framework OpenGL -framework Carbon -framework CoreFoundation
+        -framework OpenGL -framework AppleShareClientCore -framework Carbon -framework CoreFoundation
+      build "$arch" "$release" gaps105objc "$here/link/gaps105objc.m" -framework RubyCocoa \
+        -framework IOBluetoothUI -framework IOBluetooth -framework Cocoa -lobjc
       build "$arch" "$release" carbon105 "$here/link/carbon105.c" -framework Carbon -framework QuickTime \
         -framework ApplicationServices -framework CoreServices -framework CoreFoundation ;;
     esac

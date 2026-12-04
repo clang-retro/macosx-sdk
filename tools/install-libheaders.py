@@ -815,11 +815,28 @@ def ruby_dlconfig():
     return "#ifndef DLCONFIG_H\n#define DLCONFIG_H\n%s\n\n#endif /* DLCONFIG_H */\n" % "\n".join(lines)
 
 
+def ruby_patches(tree):
+    """Apply the patches of headers/patches/ruby to the Ruby source TREE.
+
+    These patches of this project add the names that the Ruby framework
+    of Mac OS X 10.6 and 10.7 exports and declares, but that the source
+    of the ruby project does not declare (the thread switch hooks of
+    Ruby 1.8.6). Each patch adds a notice that tells the change and its
+    date.
+    """
+    pdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "headers", "patches", "ruby")
+    for path in sorted(glob.glob(os.path.join(pdir, "*.patch"))):
+        subprocess.run(["patch", "-s", "-p1", "--no-backup-if-mismatch", "-d", tree,
+                        "-i", path], check=True)
+
+
 def ruby(src, sysroot, work, out):
     """Ruby 1.8.6 and 1.8.7: the headers of Ruby.framework/Versions/1.8 (config.h from configure).
 
     The source of each ruby project (its ruby folder) has the patches of
-    the project. The headers are those that the project installs: the
+    the project. The patches of headers/patches/ruby add the thread
+    switch hooks to the headers of 10.6 and 10.7. The headers are those that the project installs: the
     headers of the top folder, config.h, and digest.h, dl.h and
     dlconfig.h of the extensions. config.h comes from the configure
     script of the project, run against the sysroot of the release, and
@@ -831,6 +848,8 @@ def ruby(src, sysroot, work, out):
     for tag, release, darwin in RUBIES:
         tree = os.path.join(work, tag)
         shutil.copytree(os.path.join(src, tag, "ruby"), tree, symlinks=True)
+        if release != "10.5":
+            ruby_patches(tree)
         root = os.path.join(os.path.dirname(sysroot), "macosx" + release)
         arch = "i386" if release in ("10.4", "10.5") else "x86_64"
         cc = "%s --target=%s-apple-macosx%s -isysroot %s -fuse-ld=%s" % (CLANG, arch, release, root, ld)

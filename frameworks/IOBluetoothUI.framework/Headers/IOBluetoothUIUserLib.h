@@ -61,6 +61,11 @@ extern void IOBluetoothPairingControllerRunPanelWithAttributes(IOBluetoothPairin
 extern IOReturn IOBluetoothValidateHardware(CFStringRef cancelButtonTitle);
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
+/* Tell the user when the computer has no Bluetooth hardware, with the text DESCRIPTIONTEXT. */
+extern IOReturn IOBluetoothValidateHardwareWithDescription(CFStringRef cancelButtonTitle, CFStringRef descriptionText);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

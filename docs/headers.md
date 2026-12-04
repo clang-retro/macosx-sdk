@@ -204,8 +204,9 @@ them for the releases that export them:
   context), `GLUT/tube_gc.h`, `CoreAudio/AudioHardwarePlugIn.h` (the
   HAL plug-in interface), `AudioUnit/AUNTComponent.h` (the render
   callbacks of 10.0 to 10.5), `AppleShareClient/afpClient.h`,
-  `AppleShareClientCore/afpURL.h`, the JavaEmbedding headers of 10.1
-  to 10.3, and `CarbonCore/fenv.h` of 10.0 and 10.1.
+  `AppleShareClientCore/afpURL.h` (and `afpHLMount.h` of 10.6), the
+  JavaEmbedding headers of 10.1 to 10.3, and `CarbonCore/fenv.h` of
+  10.0 and 10.1.
 - In 10.0, `AudioDeviceID` is a pointer and `kAudioDeviceUnknown` is a
   null pointer. `CoreMIDI.h` includes the driver interface
   (`CoreMIDIServer/MIDIDriver.h`), as in 10.0.
@@ -1354,6 +1355,10 @@ projects ruby-67.6 (Ruby 1.8.6-p287, 10.5), ruby-75.3 (1.8.7-p174,
 
 1. It copies the `ruby` folder of the project. This folder has the
    patches of the project and `dtrace.h`.
+   For 10.6 and 10.7, it applies the patches of `headers/patches/ruby`.
+   They add the thread switch hooks of Ruby 1.8.6
+   (`rb_add_threadswitch_hook`), which these releases export and
+   declare.
 2. It runs the configure script of the project against the sysroot of
    the release, with the options of the Makefile of the project. The
    script answers the tests that need a Mac with the values of Mac OS
@@ -1652,7 +1657,7 @@ that exports it.
 | DVDPlayback (10.3 and later) | `DVDPlayback.h` | DVD playback: the player, the media, navigation, audio, subpictures and events. |
 | CoreMIDIServer (10.0 and later) | `CoreMIDIServer.h`, `MIDIDriver.h` | The driver plug-in interface. `MIDIDriver.h` includes `<CoreMIDI/MIDIDriver.h>`, which has the declarations (Mac OS X 10.6 moved the header to CoreMIDI). The `kMIDIDriverTypeID` and `kMIDIDriverInterfaceID` UUIDs are not there yet. |
 | DiscRecording, DiscRecordingUI (10.2 and later) | `DiscRecording.h`, `DiscRecordingEngine.h`, `DiscRecordingContent.h`, `DiscRecordingUI.h` and the `DR*.h` headers | The C and Objective-C interfaces: devices, burns, erases, tracks, the file system content objects, CD-Text, and the burn and erase panels. All headers are in `DiscRecording`, as in 10.5. |
-| IOBluetooth, IOBluetoothUI (10.2 and later) | `IOBluetooth.h`, `Bluetooth.h`, `OBEX.h`, the `objc/` headers and `IOBluetoothUI.h` | The Bluetooth types and assigned numbers, the C interface, the device, inquiry, L2CAP, RFCOMM, SDP and OBEX classes, and the device selector, pairing, service browser and object push panels. |
+| IOBluetooth, IOBluetoothUI (10.2 and later) | `IOBluetooth.h`, `Bluetooth.h`, `OBEX.h`, the `objc/` headers and `IOBluetoothUI.h` | The Bluetooth types and assigned numbers, the C interface, the device, inquiry, L2CAP, RFCOMM, SDP and OBEX classes, and the device selector, pairing, service browser and object push panels, and the passkey view of 10.7. |
 | PreferencePanes (10.1 and later) | `PreferencePanes.h`, `NSPreferencePane.h` | The `NSPreferencePane` class. |
 | WebKit (10.3 and later) | `WebKit.h`, `DOM.h`, `CarbonUtils.h`, `HIWebView.h` and the `Web*.h` and `DOM*.h` headers | `WebView`, `WebFrame`, `WebFrameView`, `WebDataSource`, `WebPreferences`, the history and back-forward list, downloads, the UI, frame load, resource load, policy and editing delegates, plug-ins, `WebScriptObject` and the error codes. The DOM classes (Core, HTML, Range, CSS, style sheets, events, traversal and views) are for 10.4 and later. On 10.4 a DOM method with more than one argument has unnamed arguments (`insertBefore::`); the named forms are for 10.5. |
 | Quartz (10.4 and later) | `Quartz.h`, and `PDFKit.h` and `QuartzComposer.h` in `Quartz.framework/Frameworks` | PDF Kit: `PDFDocument`, `PDFPage`, `PDFView`, `PDFSelection`, `PDFOutline`, `PDFDestination`, `PDFBorder`, the annotations and the actions (`PDFThumbnailView` and the form widgets of 10.5). Quartz Composer: `QCView`, `QCRenderer`, `QCPatchController`, and from 10.5 `QCComposition`, `QCCompositionRepository`, the picker and parameter views and `QCPlugIn`. Image Kit (10.5): the image browser, image view, edit panel, picture taker, slideshow and filter browser, and `ImageKitDeprecated.h`. From 10.6: `IKImageBrowserCell`, `IKCameraDeviceView`, `IKDeviceBrowserView` and `IKScannerDeviceView`. Quick Look UI: `QLPreviewPanel` (10.6) and `QLPreviewView` (10.7). Quartz Filters and `QCCompositionLayer` (10.5). Include `<Quartz/Quartz.h>`. The classes of 10.6 and 10.7 have reserved instance variables: do not make a subclass of them on i386. |
@@ -1664,6 +1669,7 @@ that exports it.
 | Message (10.0 and later) | `Message.h`, `NSMailDelivery.h` | `NSMailDelivery` and the format and protocol names. |
 | NetFS (10.6 and later) | `NetFSPlugin.h`, `NetFSUtil.h` | The helper functions of a network file system plug-in (`NetFS_CreateInterface`, `NetFSQueryInterface` and the reference count functions), and `NetFSCFStringtoCString`. |
 | InstantMessage (10.4 and later) | `InstantMessage.h`, `IMService.h`, `IMAVManager.h`, `IMAVControl.h` | `IMService`, the status values, notifications and keys, `IMAVManager` with the video data source methods (10.5), and the controls of the iChat Theater control bar (10.6). |
+| RubyCocoa (10.5 and later) | `RubyCocoa.h`, `RBRuntime.h`, `RBObject.h` | The functions that start Ruby in an application or a bundle, the `RubyCocoa` class and the `RBObject` proxy of a Ruby object. |
 | ServerNotification (10.6 and later) | `ServerNotification.h`, `NSServerNotificationCenter.h` | `NSServerNotificationCenter`, the notification center of a Mac OS X Server notification server. |
 | XgridFoundation (10.4 and later) | `XgridFoundation.h` and the `XG*.h` headers | Connections, authenticators, the controller, grids and jobs, action monitors, files and downloads, and the job specification keys. |
 | Automator (10.4 and later) | `Automator.h`, `AM*.h`, `AutomatorErrors.h` | `AMAction`, `AMBundleAction`, `AMAppleScriptAction`, and from 10.5 `AMShellScriptAction`, `AMWorkflow`, `AMWorkflowController` and `AMWorkflowView`. |

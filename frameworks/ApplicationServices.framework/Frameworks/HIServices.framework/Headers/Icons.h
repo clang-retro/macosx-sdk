@@ -13,12 +13,14 @@
 
 #include <CoreServices/CoreServices.h>
 #include <AvailabilityMacros.h>
+#include <HIServices/HIShape.h>
 #if !defined(__has_include) || __has_include(<LaunchServices/LaunchServices.h>)
 #include <LaunchServices/LaunchServices.h>
 #else
 #include <CoreServices/CoreServices.h>
 #endif
 #include <QD/Quickdraw.h>
+#include <HIServices/HIShape.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -57,6 +59,10 @@ extern OSErr PlotIconRefInContext(CGContextRef inContext, const CGRect *inRect, 
 extern Boolean IconRefContainsCGPoint(const CGPoint *testPt, const CGRect *iconRect, IconAlignmentType align, IconServicesUsageFlags iconServicesUsageFlags, IconRef theIconRef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
 extern Boolean IconRefIntersectsCGRect(const CGRect *testRect, const CGRect *iconRect, IconAlignmentType align, IconServicesUsageFlags iconServicesUsageFlags, IconRef theIconRef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+extern HIShapeRef IconRefToHIShape(const CGRect *iconRect, IconAlignmentType align, IconServicesUsageFlags iconServicesUsageFlags, IconRef theIconRef) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+#endif
 
 enum {
     large1BitMask = 'ICN#',
