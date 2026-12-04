@@ -82,7 +82,7 @@ def subst(source, dest, values):
     """Write SOURCE to DEST with each @NAME@ replaced by VALUES[NAME], as configure does."""
     with open(source) as f:
         text = f.read()
-    text = re.sub(r"@([A-Z_]+)@", lambda m: values[m.group(1)], text)
+    text = re.sub(r"@([A-Z_][A-Z0-9_]*)@", lambda m: values[m.group(1)], text)
     with open(dest, "w") as f:
         f.write(text)
 
@@ -149,7 +149,36 @@ def libxml2(src, sysroot, work, out):
     names = makefile_list(tree, "include/libxml/Makefile.am", "xmlinc_HEADERS")
     names += makefile_list(tree, "include/libxml/Makefile.am", "nodist_xmlinc_HEADERS")
     names = sorted(set(names) | {"xmlversion.h"})
-    return install(tree, out, [("libxml2/libxml/" + n, "include/libxml/" + n) for n in names])
+    n = install(tree, out, [("libxml2/libxml/" + n, "include/libxml/" + n) for n in names])
+    return n + libxml2_273(src, release_out(out, "10.6"))
+
+
+def libxml2_273(src, out):
+    """libxml2 2.7.3 (libxml2-21.15.1, Mac OS X 10.6 and 10.7): libxml2/libxml/*.h.
+
+    The project has the source with the changes of Apple. Its Makefile
+    gives --with-iconv=no and --with-icu=yes to configure. The other
+    features have the values that configure gives by default on Mac OS
+    X (no memory debug, no run debug, no trio, ".so" modules). The
+    function writes xmlversion.h with these values, as configure does.
+    """
+    tree = os.path.join(src, "libxml2-21.15.1", "libxml2")
+    values = {"VERSION": "2.7.3", "LIBXML_VERSION_NUMBER": "20703",
+              "LIBXML_VERSION_EXTRA": "", "MODULE_EXTENSION": ".so"}
+    for name in ("C14N", "CATALOG", "DEBUG", "DOCB", "FTP", "HTML", "HTTP", "ICU",
+                 "ISO8859X", "LEGACY", "MODULES", "OUTPUT", "PATTERN", "PUSH", "READER",
+                 "REGEXPS", "SAX1", "SCHEMAS", "SCHEMATRON", "THREADS", "TREE", "VALID",
+                 "WRITER", "XINCLUDE", "XPATH", "XPTR", "ZLIB"):
+        values["WITH_" + name] = "1"
+    for name in ("ICONV", "MEM_DEBUG", "RUN_DEBUG", "TRIO"):
+        values["WITH_" + name] = "0"
+    dest = os.path.join(out, "libxml2", "libxml")
+    os.makedirs(dest, exist_ok=True)
+    subst(os.path.join(tree, "include", "libxml", "xmlversion.h.in"),
+          os.path.join(dest, "xmlversion.h"), values)
+    names = makefile_list(tree, "include/libxml/Makefile.am", "xmlinc_HEADERS")
+    return 1 + install(tree, out, [("libxml2/libxml/" + n, "include/libxml/" + n)
+                                   for n in sorted(set(names)) if n != "xmlversion.h"])
 
 
 def bzip2(src, sysroot, work, out):
@@ -188,7 +217,33 @@ def libxslt(src, sysroot, work, out):
         names += makefile_list(tree, folder + "/Makefile.am", "nodist_" + var)
         for n in sorted(set(n for n in names if n.endswith(".h"))):
             pairs.append((folder + "/" + n, folder + "/" + n))
-    return install(tree, out, pairs)
+    return install(tree, out, pairs) + libxslt_1124(src, release_out(out, "10.6"))
+
+
+def libxslt_1124(src, out):
+    """libxslt 1.1.24 (libxslt-10.10, Mac OS X 10.6 and 10.7): libxslt/*.h and libexslt/*.h.
+
+    The project has the source with the changes of Apple. The function
+    makes the config headers with the values that configure gives on
+    Mac OS X with the flags of the Makefile (--without-python): the
+    debugger, the debug messages and the dlopen modules, but no
+    libgcrypt.
+    """
+    tree = os.path.join(src, "libxslt-10.10", "libxslt")
+    values = {"VERSION": "1.1.24", "LIBXSLT_VERSION_NUMBER": "10124",
+              "LIBEXSLT_VERSION_NUMBER": "813", "LIBXSLT_VERSION_EXTRA": "",
+              "LIBEXSLT_VERSION_EXTRA": "", "WITH_DEBUGGER": "1", "WITH_MEM_DEBUG": "0",
+              "WITH_TRIO": "0", "WITH_XSLT_DEBUG": "1", "WITH_CRYPTO": "0", "WITH_MODULES": "1",
+              "LIBXSLT_DEFAULT_PLUGINS_PATH": "/usr/lib/libxslt-plugins"}
+    pairs = []
+    for folder, var in (("libxslt", "xsltinc_HEADERS"), ("libexslt", "exsltinc_HEADERS")):
+        os.makedirs(os.path.join(out, folder), exist_ok=True)
+        config = folder.replace("lib", "") + "config.h"
+        subst(os.path.join(tree, folder, config + ".in"), os.path.join(out, folder, config), values)
+        names = makefile_list(tree, folder + "/Makefile.am", var)
+        for n in sorted(set(n for n in names if n.endswith(".h") and n != config)):
+            pairs.append((folder + "/" + n, folder + "/" + n))
+    return install(tree, out, pairs) + 2
 
 
 def openssl(src, sysroot, work, out):
@@ -259,6 +314,32 @@ def ncurses(src, sysroot, work, out):
     pairs += [("ncurses.h", "include/curses.h")]
     pairs += [("eti.h", "menu/eti.h"), ("form.h", "form/form.h"), ("menu.h", "menu/menu.h"),
               ("panel.h", "panel/panel.h")]
+    n = install(tree, out, pairs)
+    return n + ncurses_57(src, sysroot, work, release_out(out, "10.6"))
+
+
+def ncurses_57(src, sysroot, work, out):
+    """ncurses 5.7 (ncurses-27, Mac OS X 10.6 and 10.7): the same headers as ncurses 5.4.
+
+    The function applies the patches of the Makefile (Patches), and runs
+    configure with the flags of the Makefile (--disable-mixed-case and
+    Configure_Flags).
+    """
+    tag = "ncurses-27"
+    tree = unpack(src, tag, "ncurses-5.7.tar.gz", os.path.join(work, "5.7"))
+    patch(src, tag, tree, ["make.diff", "hex.diff", "dynamic-no-pic.diff", "wgetbkgrnd.diff",
+                           "ungetch_guard.diff", "opaque_fix.diff", "supress_usr_lib.diff"])
+    configure(tree, sysroot, "--disable-dependency-tracking", "--disable-mixed-case",
+              "--with-shared", "--without-normal", "--without-debug", "--enable-termcap",
+              "--enable-widec", "--with-abi-version=5.4", "--without-cxx-binding",
+              "--without-cxx", "--without-ada", out=out)
+    subprocess.run(["make", "-C", "include"], cwd=tree, check=True,
+                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    pairs = [(n, "include/" + n) for n in
+             ("curses.h", "ncurses_dll.h", "term.h", "termcap.h", "unctrl.h")]
+    pairs += [("ncurses.h", "include/curses.h")]
+    pairs += [("eti.h", "menu/eti.h"), ("form.h", "form/form.h"), ("menu.h", "menu/menu.h"),
+              ("panel.h", "panel/panel.h")]
     return install(tree, out, pairs)
 
 
@@ -269,7 +350,25 @@ def libedit(src, sysroot, work, out):
     patch(src, tag, tree)
     return install(tree, out, [("histedit.h", "histedit.h"),
                                ("readline/readline.h", "readline/readline.h"),
-                               ("readline/history.h", "readline/readline.h")])
+                               ("readline/history.h", "readline/readline.h")]) + \
+        libedit_new(src, work, out)
+
+
+def libedit_new(src, work, out):
+    """libedit of Mac OS X 10.6 (libedit-13) and 10.7 (libedit-28, libedit 3.0).
+
+    The projects have the source with the patches applied. They install
+    histedit.h and editline/readline.h, and make readline/readline.h and
+    readline/history.h links to editline/readline.h. The SDK has copies
+    in place of the links.
+    """
+    n = 0
+    for tag, release in (("libedit-13", "10.6"), ("libedit-28", "10.7")):
+        n += install(os.path.join(src, tag, "src"), release_out(out, release),
+                     [("histedit.h", "histedit.h"), ("editline/readline.h", "editline/readline.h"),
+                      ("readline/readline.h", "editline/readline.h"),
+                      ("readline/history.h", "editline/readline.h")])
+    return n
 
 
 def libpcap(src, sysroot, work, out):
@@ -306,7 +405,9 @@ def iodbc(src, sysroot, work, out):
 
 
 def cups(src, sysroot, work, out):
-    """CUPS 1.1: cups/*.h (HEADERS of cups/Makefile, and raster.h of filter/).
+    """CUPS 1.1, 1.4 (10.6) and 1.5 (10.7): cups/*.h (HEADERS of cups/Makefile).
+
+    CUPS 1.1 has raster.h in filter/.
 
     The Makefile of filter/ also installs image.h, but that header
     includes the config.h of the build, so it is not installed here.
@@ -315,7 +416,14 @@ def cups(src, sysroot, work, out):
     names = makefile_list(tree, "cups/Makefile", "HEADERS")
     pairs = [("cups/" + n, "cups/" + n) for n in names]
     pairs += [("cups/raster.h", "filter/raster.h")]
-    return install(tree, out, pairs)
+    n = install(tree, out, pairs)
+    # CUPS 1.4 (10.6) and 1.5 (10.7) have raster.h in cups/, and their
+    # Makefiles install the HEADERS of cups/Makefile.
+    for tag, release in (("cups-218.28", "10.6"), ("cups-297.11", "10.7")):
+        tree = os.path.join(src, tag, "cups")
+        names = makefile_list(tree, "cups/Makefile", "HEADERS")
+        n += install(tree, release_out(out, release), [("cups/" + x, "cups/" + x) for x in names])
+    return n
 
 
 def bsm(src, sysroot, work, out):
@@ -324,17 +432,81 @@ def bsm(src, sysroot, work, out):
     return install(tree, out, [("bsm/" + n, n) for n in ("libbsm.h", "audit_uevents.h")])
 
 
-def sqlite(src, sysroot, work, out):
-    """SQLite 3.1.3: sqlite3.h, made from src/sqlite.h.in as its Makefile does."""
-    tree = os.path.join(src, "version-3.1.3")
+def release_out(out, release):
+    """Return the folder for the library headers of RELEASE.
+
+    RELEASE None is the folder OUT (include/, the headers of 10.4 and
+    10.5). The headers of a library that is newer in Mac OS X 10.6 or
+    10.7 go into OUT/../include-libs-10.6 or include-libs-10.7.
+    build-sysroot.sh copies these folders over include/ for the sysroot
+    of the release and of the later releases.
+    """
+    if release is None:
+        return out
+    return os.path.join(os.path.dirname(os.path.abspath(out)), "include-libs-" + release)
+
+
+# The SQLite of each release: the tag of the sqlite.org source (in
+# headers/sources) and the release (None: include/, for 10.4 and 10.5).
+SQLITES = [("version-3.1.3", None), ("version-3.6.12", "10.6"), ("version-3.7.5", "10.7")]
+
+
+def sqlite_header(tree):
+    """Return sqlite3.h of the SQLite source TREE, made as its Makefile makes it.
+
+    SQLite 3.6 and earlier replace --VERS-- and --VERSION-NUMBER-- in
+    src/sqlite.h.in with sed. SQLite 3.7 uses tool/mksqlite3h.tcl: it
+    also replaces --SOURCE-ID-- with the date and the check-in of the
+    manifest, puts SQLITE_API before each declaration, and appends
+    ext/rtree/sqlite3rtree.h without its include of sqlite3.h. This
+    function does the same in Python.
+    """
     with open(os.path.join(tree, "VERSION")) as f:
         version = f.read().strip()
-    number = "%d%03d%03d" % tuple(int(x) for x in version.split("."))
+    number = "%d%03d%03d" % tuple(int(x) for x in version.split(".")[:3])
     with open(os.path.join(tree, "src", "sqlite.h.in")) as f:
-        text = f.read().replace("--VERS--", version).replace("--VERSION-NUMBER--", number)
-    with open(os.path.join(out, "sqlite3.h"), "w") as f:
-        f.write(text)
-    return 1
+        text = f.read()
+    if not os.path.exists(os.path.join(tree, "tool", "mksqlite3h.tcl")):
+        return text.replace("--VERS--", version).replace("--VERSION-NUMBER--", number)
+    with open(os.path.join(tree, "manifest.uuid")) as f:
+        uuid = f.read().strip()
+    with open(os.path.join(tree, "manifest")) as f:
+        date = re.search(r"^D (2[-0-9T:]+)", f.read(), re.M).group(1).replace("T", " ")
+    with open(os.path.join(tree, "ext", "rtree", "sqlite3rtree.h")) as f:
+        text += f.read()
+    varpattern = re.compile(r"^[a-zA-Z][a-zA-Z_0-9 *]+sqlite3_[_a-zA-Z0-9]+(\[|;| =)")
+    declpattern = re.compile(r"^ *[a-zA-Z][a-zA-Z_0-9 ]+ \**sqlite3_[_a-zA-Z0-9]+\(")
+    lines = text.split("\n")
+    if lines[-1] == "":
+        lines.pop()
+    result = []
+    i = 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        if re.search(r"#include.*<sqlite3\.h>", line):
+            continue
+        line = line.replace("--VERS--", version, 1).replace("--VERSION-NUMBER--", number, 1)
+        line = line.replace("--SOURCE-ID--", "%s %s" % (date, uuid), 1)
+        if "define SQLITE_EXTERN extern" in line:
+            result += [line, lines[i], "", "#ifndef SQLITE_API", "# define SQLITE_API", "#endif"]
+            i += 1
+            line = ""
+        if ((varpattern.search(line) and not re.match(r"^ *typedef", line))
+                or declpattern.search(line)):
+            line = "SQLITE_API " + line
+        result.append(line)
+    return "\n".join(result) + "\n"
+
+
+def sqlite(src, sysroot, work, out):
+    """SQLite 3.1.3 (10.4 and 10.5), 3.6.12 (10.6) and 3.7.5 (10.7): sqlite3.h."""
+    for tag, release in SQLITES:
+        dest = release_out(out, release)
+        os.makedirs(dest, exist_ok=True)
+        with open(os.path.join(dest, "sqlite3.h"), "w") as f:
+            f.write(sqlite_header(os.path.join(src, tag)))
+    return len(SQLITES)
 
 
 def config_header(source, dest, values):

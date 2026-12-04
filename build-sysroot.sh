@@ -70,6 +70,17 @@ for release in "$@"; do
     done
     ;;
   esac
+  # The libraries that are newer in Mac OS X 10.6 and 10.7 (for example
+  # SQLite 3.6.12 and 3.7.5): tools/install-libheaders.py writes their
+  # headers into include-libs-10.6/ and include-libs-10.7/.
+  case $release in
+  10.[0-5]) ;;
+  *) cp -R "$here/include-libs-10.6/." "$root/usr/include/" ;;
+  esac
+  case $release in
+  10.[0-6]) ;;
+  *) cp -R "$here/include-libs-10.7/." "$root/usr/include/" ;;
+  esac
   # The libraries of headers/darwin-10.5.manifest (APR, Subversion, neon,
   # expat and others) are only in Mac OS X 10.5. The older sysroots do
   # not get their headers, and not the folders that only they use.

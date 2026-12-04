@@ -263,6 +263,50 @@ The values come from the configure scripts and from the libraries of
 10.5: for example, libaprutil has the SQLite 3 driver but no LDAP
 functions, thus `APU_HAVE_SQLITE3` is 1 and `APR_HAS_LDAP` is 0.
 
+Mac OS X 10.6 and 10.7 have newer versions of APR, APR-util and
+Subversion. `headers/darwin-10.6.manifest` and
+`headers/darwin-10.7.manifest` install their headers into
+`include-10.6/` and `include-10.7/`, in place of those of 10.5:
+
+| Release | APR | APR-util | Subversion | Projects |
+| --- | --- | --- | --- | --- |
+| 10.6 | 1.3.5 | 1.3.7 | 1.6.5 | apr-23, subversion-35 |
+| 10.7 | 1.4.5 | 1.3.12 | 1.6.18 | apr-30, subversion-52 |
+
+The `configure106` and `configure107` changes do the same as
+`configure`, with the values for 10.6 and 10.7. A fifth column of the
+manifest can give an ed script of the project. The change applies the
+script after the values, as the Makefile of the project does. For
+example, `fix-apr.h.ed` of the APR project makes the 64-bit types and
+the byte order of `apr.h` from `__LP64__` and `__BIG_ENDIAN__`. The
+APR-util of 10.7 has the LDAP functions (`--with-ldap`, OpenLDAP),
+thus `APR_HAS_LDAP` is 1 in 10.7.
+
+The audit library (libbsm) of 10.6 and 10.7 is OpenBSM 1.1 (OpenBSM-21),
+in place of bsm-2.11 of 10.5. The manifests install `bsm/libbsm.h`,
+`bsm/audit_filter.h` and `bsm/audit_uevents.h`, as the Xcode project
+does. `headers/patches-10.7/bsm-libbsm.h.patch` adds the functions of
+the audit session flags of 10.7 (`audit_get_sflags`, `au_sflagstostr`
+and others), which OpenBSM 1.1 does not have.
+
+Mac OS X 10.6 and 10.7 have libiconv 1.11. This libiconv exports
+`iconv`, `iconv_open` and the other names without the `lib` prefix,
+thus its `iconv.h` does not rename them. `headers/darwin-10.6.manifest`
+copies `iconv.h` and `localcharset.h` from libiconv-30, which has the
+installed headers. Mac OS X 10.7 also has zlib 1.2.5 (zlib-37.2), which
+`headers/darwin-10.7.manifest` copies.
+
+Mac OS X 10.6 and 10.7 have libpcap 1.0.0 (libpcap-23.1).
+`headers/darwin-10.6.manifest` copies `pcap.h`, `pcap-bpf.h`,
+`pcap-namedb.h` and the `pcap/` headers, as the Makefile of the project
+installs them.
+
+The Objective-C runtime headers of 10.6 and 10.7 come from objc4-437.3
+and objc4-493.11, in place of objc4-274 and the headers of this project
+of 10.5. The manifests copy the headers that the Xcode project of
+objc4 makes public. objc4-493 does not install `objc/error.h`, thus
+`headers/darwin-10.7.removed` removes it from the 10.7 sysroot.
+
 Use the headers as the projects tell:
 
 - APR and Subversion: give `-I$SDK/usr/include/apr-1` (the output of
@@ -578,7 +622,37 @@ The patch also adds the AD-IF-RELEVANT functions of 10.5 to
 `gssapi_krb5.h`.
 
 CI runs the script after it builds the sysroots and compares the result
-with `include/`.
+with `include/`, `include-libs-10.6/` and `include-libs-10.7/`.
+
+### The libraries that are newer in 10.6 and 10.7
+
+Mac OS X 10.6 and 10.7 have newer versions of some libraries. For these,
+the script installs the headers of each version, not patches with
+`MAC_OS_X_VERSION_MAX_ALLOWED` blocks. The headers of 10.6 go into
+`include-libs-10.6/`, and those of 10.7 into `include-libs-10.7/`.
+`build-sysroot.sh` copies `include-libs-10.6/` over `include/` for 10.6
+and 10.7, then `include-libs-10.7/` for 10.7.
+
+| Library | 10.6 | 10.7 | Source |
+| --- | --- | --- | --- |
+| SQLite | 3.6.12 | 3.7.5 | sqlite.org (public domain) |
+| libxml2 | 2.7.3 | 2.7.3 | libxml2-21.15.1 (Darwin project) |
+| libxslt | 1.1.24 | 1.1.24 | libxslt-10.10 (Darwin project) |
+| CUPS | 1.4.6 (cups-218.28) | 1.5.4 (cups-297.11) | Darwin projects |
+| ncurses | 5.7 (ncurses-27) | same | Darwin project |
+| libedit | libedit-13 | 3.0 (libedit-28) | Darwin projects |
+
+The SQLite recipe makes `sqlite3.h` as the Makefile of each version
+does. For 3.7, it does what `tool/mksqlite3h.tcl` does: it adds the
+source identifier and `SQLITE_API`, and appends `sqlite3rtree.h`.
+
+The libxml2 and libxslt projects of 10.6 have the source with the
+changes of Apple, and no patches. The recipes make `xmlversion.h`,
+`xsltconfig.h` and `exsltconfig.h` from their templates with the values
+that configure gives with the flags of the Makefiles: for libxml2, ICU
+but no iconv (`--with-icu=yes --with-iconv=no`). The libxml2 of Apple
+declares the ICU converter type in `encoding.h`, thus the headers do not
+need the ICU headers.
 
 The headers of two more libraries need no configure step.
 `headers/darwin.manifest` copies them from their Darwin projects without

@@ -71,8 +71,8 @@ jobs:
         run: |
           CLANG=$RUNNER_TEMP/tc/bin/clang python3 tools/install-libheaders.py "$RUNNER_TEMP/src" \
             sysroots/macosx10.4 include
-          git status --porcelain include
-          test -z "$(git status --porcelain include)"
+          git status --porcelain include include-libs-10.6 include-libs-10.7
+          test -z "$(git status --porcelain include include-libs-10.6 include-libs-10.7)"
       # For 10.0 to 10.3, clang links its builtins (libclang_rt.ppc_osx.a)
       # in place of libcc_dynamic.a, which this SDK does not have.
       - uses: actions/checkout@v4

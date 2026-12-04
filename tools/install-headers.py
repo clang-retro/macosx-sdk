@@ -98,7 +98,8 @@ CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "ionetkernel": "2026-11-30", "rpcgen": "2026-11-30",
                 "configure": "2026-11-30", "autoheader": "2026-11-30",
                 "xnu106": "2026-11-30", "libc106": "2026-11-30",
-                "xnu107": "2026-12-01", "libc107": "2026-12-01"}
+                "xnu107": "2026-12-01", "libc107": "2026-12-01",
+                "configure106": "2026-12-04", "configure107": "2026-12-04"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -120,6 +121,14 @@ NOTICES = {
     "autoheader": "the #undef lines were replaced with the values of the configure script "
                   "for Mac OS X 10.5 (headers/configure/ of clang-retro macosx-sdk), "
                   "as config.status does",
+    "configure106": "the @NAME@ names were replaced with the values of the configure script "
+                    "for Mac OS X 10.6 (headers/configure/ of clang-retro macosx-sdk), "
+                    "as config.status does, and the ed script of the project (if any) was "
+                    "applied, as its Makefile does",
+    "configure107": "the @NAME@ names were replaced with the values of the configure script "
+                    "for Mac OS X 10.7 (headers/configure/ of clang-retro macosx-sdk), "
+                    "as config.status does, and the ed script of the project (if any) was "
+                    "applied, as its Makefile does",
     "xnu106": "the kernel-only and private blocks were removed with unifdef, as the xnu build "
               "does for the user headers of Mac OS X 10.6",
     "libc106": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
@@ -237,6 +246,54 @@ def configure_subst(text, values):
     return re.sub(r"@([A-Za-z_][A-Za-z0-9_]*)@", lambda m: values[m.group(1)], text)
 
 
+def ed_script(text, script):
+    """Apply the ed SCRIPT to TEXT and return the result.
+
+    The script can have only the commands that the Makefiles of the
+    Darwin projects use: "/RE/c" and "Ni" (each followed by lines and a
+    line with "."), "/RE/d" and "w". As in ed, the first line is the
+    current line at the start, and a search starts at the line after
+    the current line and continues from the first line. A search that
+    finds no line is an error.
+    """
+    lines = text.split("\n")
+    if lines and lines[-1] == "":
+        lines.pop()
+    cur = len(lines) - 1
+    cmds = script.split("\n")
+    i = 0
+    while i < len(cmds):
+        cmd = cmds[i]
+        i += 1
+        if cmd in ("", "w", "q", "wq"):
+            continue
+        m = re.match(r"^(?:/(.*)/|(\d+))([cid])$", cmd)
+        if not m:
+            raise SystemExit("ed: unknown command %r" % cmd)
+        if m.group(2) is not None:
+            line = int(m.group(2)) - 1
+        else:
+            pattern = re.compile(m.group(1))
+            order = list(range(cur + 1, len(lines))) + list(range(0, cur + 1))
+            found = [n for n in order if pattern.search(lines[n])]
+            if not found:
+                raise SystemExit("ed: no line matches %r" % m.group(1))
+            line = found[0]
+        new = []
+        if m.group(3) in "ci":
+            while cmds[i] != ".":
+                new.append(cmds[i])
+                i += 1
+            i += 1
+        if m.group(3) == "i":
+            lines[line:line] = new
+            cur = line + len(new) - 1
+        else:
+            lines[line:line + 1] = new
+            cur = max(line + len(new) - 1, 0)
+    return "\n".join(lines) + "\n"
+
+
 def autoheader_subst(text, values):
     """Change the "#undef NAME" lines of TEXT as config.status does.
 
@@ -312,6 +369,11 @@ def install_manifest(src, out, name="darwin.manifest"):
             changed = rpcgen_header(os.path.join(src, source))
         elif transform == "configure":
             changed = configure_subst(text, read_values(row[3]))
+        elif transform in ("configure106", "configure107"):
+            changed = configure_subst(text, read_values(row[3]))
+            if len(row) > 4:
+                with open(os.path.join(src, row[4]), encoding="latin-1") as f:
+                    changed = ed_script(changed, f.read())
         elif transform == "autoheader":
             changed = autoheader_subst(text, read_values(row[3]))
         else:

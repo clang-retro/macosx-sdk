@@ -1,0 +1,24 @@
+# The values that the configure script of APR-util 1.3.12 (apr-30) gives
+# for include/apr_ldap.h.in on Mac OS X 10.7. The Makefile of apr-30
+# gives --with-ldap, and the configure script finds the OpenLDAP
+# libraries of Mac OS X, which have ldap_start_tls_s.
+apu_has_ldap 1
+apu_has_ldap_netscape 0
+apu_has_ldap_solaris 0
+apu_has_ldap_novell 0
+apu_has_ldap_mozilla 0
+apu_has_ldap_openldap 1
+apu_has_ldap_microsoft 0
+apu_has_ldap_tivoli 0
+apu_has_ldap_zos 0
+apu_has_ldap_other 0
+lber_h #include <lber.h>
+ldap_h #include <ldap.h>
+ldap_ssl_h
+apu_has_ldapssl_client_init 0
+apu_has_ldapssl_client_deinit 0
+apu_has_ldapssl_add_trusted_cert 0
+apu_has_ldap_start_tls_s 1
+apu_has_ldap_sslinit 0
+apu_has_ldapssl_init 0
+apu_has_ldapssl_install_routines 0
