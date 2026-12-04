@@ -40,3 +40,6 @@
 - proto: WindowRef GetDialogWindow(DialogRef dialog)
 - proto: DialogRef GetDialogFromWindow(WindowRef window)
 - proto: void GetParamText(StringPtr param0, StringPtr param1, StringPtr param2, StringPtr param3)
+
+# Make a dialog with feature flags from an item list.
+- proto: "DialogRef NewFeaturesDialog(void *inStorage, const Rect *inBoundsRect, ConstStr255Param inTitle, Boolean inIsVisible, SInt16 inProcID, WindowRef inBehind, Boolean inGoAwayFlag, SInt32 inRefCon, Handle inItemListHandle, UInt32 inFlags)"

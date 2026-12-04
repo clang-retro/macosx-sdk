@@ -33,3 +33,6 @@
 - proto: FMGeneration FMGetGeneration(void)
 - proto: OSStatus FMGetFontContainerFromFontFamilyInstance(FMFontFamily iFontFamily, FMFontStyle iStyle, FMFontSize iFontSize, FSSpec *oFontContainer)
 - proto: OSStatus FMGetFontFamilyResource(FMFontFamily iFontFamily, FMFontStyle iFontStyle, FMFontSize iFontSize, ByteCount iBufferSize, void *ioBuffer, ByteCount *oSize)
+
+# The Quartz font of a font family instance (Mac OS X 10.4).
+- proto: "OSStatus FMFontGetCGFontRefFromFontFamilyInstance(FMFontFamily iFontFamily, FMFontStyle iStyle, CGFontRef *oFont, FMFontStyle *oStyle)"

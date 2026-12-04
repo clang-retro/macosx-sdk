@@ -4,3 +4,7 @@
 - include: CoreFoundation/CFString.h
 - proto: CFStringRef CSCopyUserName(Boolean useShortName)
 - proto: CFStringRef CSCopyMachineName(void)
+
+# The tick count and the removal of a deferred task.
+- proto: "UInt32 TickCount(void)"
+- proto: "OSErr DTUninstall(DeferredTaskPtr dtTaskPtr)"

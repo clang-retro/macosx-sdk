@@ -160,6 +160,8 @@ extern OSStatus HIToolbarItemChangeAttributesInWindow(HIToolbarItemRef inItem, W
 
 extern OSStatus HIToolbarItemGetAttributesInWindow(HIToolbarItemRef inItem, WindowRef inWindow, OptionBits *outOverriddenAttributes, OptionBits *outCombinedAttributes) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+extern OSStatus HIToolbarGetSelectedItemInWindow(HIToolbarRef inToolbar, WindowRef inWindow, HIToolbarItemRef *outItem) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

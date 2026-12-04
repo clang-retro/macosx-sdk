@@ -134,8 +134,6 @@ extern UInt8 LMGetWordRedraw(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
 extern void LMSetWordRedraw(UInt8 value) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
-extern UInt32 TickCount(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
-
 enum {
     nullEvent = 0,
     mouseDown = 1,

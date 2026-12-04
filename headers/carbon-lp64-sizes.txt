@@ -122,6 +122,8 @@ Cursor 68
 DateCacheRec -
 DateTimeRec 14
 DCtlEntry -
+DDPAddress -
+DDPNBPAddress -
 DeferredTask 36
 DeviceIdent -
 DialogTemplate 276
@@ -265,6 +267,8 @@ NavDialogCreationOptions -
 NavDialogOptions -
 NavMenuItemSpec -
 NavReplyRecord -
+NBPAddress -
+NBPEntity -
 NCMConcatProfileSet 32
 NCMConcatProfileSpec 16
 NCMDeviceProfileInfo 1072
@@ -279,10 +283,13 @@ NumFormatStringRec 256
 OffsetPair -
 OpenCPicParams 24
 OTAddress -
+OTBuffer -
+OTBufferInfo -
 OTData -
 OTLIFO -
 OTLink -
 OTList -
+OTPortRecord -
 Palette 32
 ParamBlockRec -
 PEFContainerHeader 40
@@ -422,4 +429,6 @@ WideCharArr 22
 WidthTable 1088
 WSClientContext 40
 WStateData 16
+XCInfoPBRec -
+XVolumeParam -
 Zone -

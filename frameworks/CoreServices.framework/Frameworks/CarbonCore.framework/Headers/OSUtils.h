@@ -36,6 +36,12 @@ extern CFStringRef CSCopyUserName(Boolean useShortName) AVAILABLE_MAC_OS_X_VERSI
 
 extern CFStringRef CSCopyMachineName(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern UInt32 TickCount(void) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+typedef DeferredTask *DeferredTaskPtr;
+
+extern OSErr DTUninstall(DeferredTaskPtr dtTaskPtr) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 enum {
     macXLMachine = 0,
     macMachine = 1,
@@ -250,8 +256,6 @@ struct DeferredTask {
     SInt32 dtReserved;
 #endif
 };
-
-typedef DeferredTask *DeferredTaskPtr;
 
 typedef void (*UserFnProcPtr)(void *parameter);
 typedef UserFnProcPtr UserFnUPP;

@@ -39,6 +39,12 @@ extern short TruncText(short width, Ptr textPtr, short *length, TruncCode truncW
 
 extern StyledLineBreakCode StyledLineBreak(Ptr textPtr, long textLen, long textStart, long textEnd, long flags, Fixed *textWidth, long *textOffset) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+extern OSStatus StandardGlyphs(void *dataStream, ByteCount size) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void GetFormatOrder(FormatOrderPtr ordering, short firstFormat, short lastFormat, Boolean lineRight, StyleRunDirectionUPP rlDirProc, Ptr dirParam) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
+extern void stdtext(short count, const void *textAddr, const Point *numer, const Point *denom) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 #pragma options align=reset
 
 #ifdef __cplusplus

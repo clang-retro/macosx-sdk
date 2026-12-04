@@ -1,0 +1,8 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Written for clang-retro/macosx-sdk from the published documentation of
+# the interface (see docs/carbon.md). The text utilities of the Human
+# Interface Toolbox (Mac OS X 10.4).
+- include: CoreFoundation/CoreFoundation.h
+
+# Get the text of a string in its best encoding.
+- proto: "OSStatus GetTextAndEncodingFromCFString(CFStringRef inString, BytePtr outText, ByteCount inTextMaxLength, ByteCount *outTextLength, TextEncoding *outEncoding)"

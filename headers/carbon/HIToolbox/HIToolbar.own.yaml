@@ -77,3 +77,6 @@
 - proto: OSStatus HIToolbarItemConfigDataChanged(HIToolbarItemRef inItem)
 - proto: OSStatus HIToolbarItemChangeAttributesInWindow(HIToolbarItemRef inItem, WindowRef inWindow, OptionBits inAttrsToSet, OptionBits inAttrsToClear)
 - proto: OSStatus HIToolbarItemGetAttributesInWindow(HIToolbarItemRef inItem, WindowRef inWindow, OptionBits *outOverriddenAttributes, OptionBits *outCombinedAttributes)
+
+# The selected item of a toolbar in a window (Mac OS X 10.4).
+- proto: "OSStatus HIToolbarGetSelectedItemInWindow(HIToolbarRef inToolbar, WindowRef inWindow, HIToolbarItemRef *outItem)"

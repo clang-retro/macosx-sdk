@@ -5,3 +5,62 @@
 - proto: "OSStatus OTAsyncOpenInternetServicesInContext(OTConfigurationRef cfig, OTOpenFlags oflag, OTNotifyUPP upp, void *contextPtr, OTClientContextPtr clientContext)"
 - define: {name: "OTOpenInternetServices(cfig, oflags, err)", value: "OTOpenInternetServicesInContext(cfig, oflags, err, NULL)"}
 - define: {name: "OTAsyncOpenInternetServices(cfig, oflags, proc, contextPtr)", value: "OTAsyncOpenInternetServicesInContext(cfig, oflags, proc, contextPtr, NULL)"}
+
+# -- AppleTalk services and addresses -----------------------------------
+
+- typedef: {name: ATSvcRef, type: struct OpaqueATSvcRef*}
+- proto: "OSStatus OTAsyncOpenAppleTalkServicesInContext(OTConfigurationRef cfig, OTOpenFlags flags, OTNotifyUPP proc, void *contextPtr, OTClientContextPtr clientContext)"
+- proto: "ATSvcRef OTOpenAppleTalkServicesInContext(OTConfigurationRef cfig, OTOpenFlags flags, OSStatus *err, OTClientContextPtr clientContext)"
+- define: {name: "OTOpenAppleTalkServices(cfig, oflags, err)", value: "OTOpenAppleTalkServicesInContext(cfig, oflags, err, NULL)"}
+- define: {name: "OTAsyncOpenAppleTalkServices(cfig, oflags, proc, contextPtr)", value: "OTAsyncOpenAppleTalkServicesInContext(cfig, oflags, proc, contextPtr, NULL)"}
+- proto: "OSStatus OTATalkGetMyZone(ATSvcRef ref, TNetbuf *zone)"
+- proto: "OSStatus OTATalkGetLocalZones(ATSvcRef ref, TNetbuf *zones)"
+- proto: "OSStatus OTATalkGetZoneList(ATSvcRef ref, TNetbuf *zones)"
+- proto: "OSStatus OTATalkGetInfo(ATSvcRef ref, TNetbuf *info)"
+- struct:
+    name: DDPAddress
+    size: 8
+    members:
+    - {name: fAddressType, type: OTAddressType}
+    - {name: fNetwork, type: UInt16}
+    - {name: fNodeID, type: UInt8}
+    - {name: fSocket, type: UInt8}
+    - {name: fDDPType, type: UInt8}
+    - {name: fPad, type: UInt8}
+- struct:
+    name: NBPEntity
+    size: 100
+    members:
+    - {name: "fEntity[100]", type: UInt8}
+- struct:
+    name: NBPAddress
+    size: 108
+    members:
+    - {name: fAddressType, type: OTAddressType}
+    - {name: "fNBPNameBuffer[105]", type: UInt8}
+- struct:
+    name: DDPNBPAddress
+    size: 114
+    members:
+    - {name: fAddressType, type: OTAddressType}
+    - {name: fNetwork, type: UInt16}
+    - {name: fNodeID, type: UInt8}
+    - {name: fSocket, type: UInt8}
+    - {name: fDDPType, type: UInt8}
+    - {name: fPad, type: UInt8}
+    - {name: "fNBPNameBuffer[105]", type: UInt8}
+- proto: "void OTInitDDPAddress(DDPAddress *addr, UInt16 net, UInt8 node, UInt8 socket, UInt8 ddpType)"
+- proto: "OTByteCount OTInitNBPAddress(NBPAddress *addr, const char *name)"
+- proto: "OTByteCount OTInitDDPNBPAddress(DDPNBPAddress *addr, const char *name, UInt16 net, UInt8 node, UInt8 socket, UInt8 ddpType)"
+- proto: "Boolean OTCompareDDPAddresses(const DDPAddress *addr1, const DDPAddress *addr2)"
+- proto: "void OTInitNBPEntity(NBPEntity *entity)"
+- proto: "OTByteCount OTGetNBPEntityLengthAsAddress(const NBPEntity *entity)"
+- proto: "OTByteCount OTSetAddressFromNBPEntity(UInt8 *nameBuf, const NBPEntity *entity)"
+- proto: "OTByteCount OTSetAddressFromNBPString(UInt8 *addrBuf, const char *name, SInt32 len)"
+- proto: "Boolean OTSetNBPEntityFromAddress(NBPEntity *entity, const UInt8 *addrBuf, OTByteCount len)"
+- proto: "Boolean OTSetNBPName(NBPEntity *entity, const char *name)"
+- proto: "Boolean OTSetNBPType(NBPEntity *entity, const char *typeVal)"
+- proto: "Boolean OTSetNBPZone(NBPEntity *entity, const char *zone)"
+- proto: "void OTExtractNBPName(const NBPEntity *entity, char *name)"
+- proto: "void OTExtractNBPType(const NBPEntity *entity, char *typeVal)"
+- proto: "void OTExtractNBPZone(const NBPEntity *entity, char *zone)"

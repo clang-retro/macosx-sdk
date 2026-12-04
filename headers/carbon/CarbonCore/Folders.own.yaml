@@ -24,3 +24,8 @@
 - proto: "OSStatus FNSubscribeByPath(const UInt8 *directoryPath, FNSubscriptionUPP callback, void *refcon, OptionBits flags, FNSubscriptionRef *subscription)"
 - proto: "OSStatus FNUnsubscribe(FNSubscriptionRef subscription)"
 - proto: "OSStatus FNGetDirectoryForSubscription(FNSubscriptionRef subscription, FSRef *ref)"
+
+# -- More Folder Manager calls -----------------------------------------
+
+- proto: "OSErr FSpDetermineIfSpecIsEnclosedByFolder(short inDomainOrVRefNum, OSType inFolderType, const FSSpec *inSpec, Boolean *outResult)"
+- proto: "OSStatus FolderManagerRegisterCallNotificationProcs(OSType signature, void *refCon, UInt32 options)"

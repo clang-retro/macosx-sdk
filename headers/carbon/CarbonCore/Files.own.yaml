@@ -182,3 +182,107 @@
 - proto: OSStatus FSVolumeMount(BytePtr buffer, FSVolumeRefNum *mountedVolume)
 - proto: OSStatus FSCopyDADiskForVolume(FSVolumeRefNum vRefNum, DADiskRef *disk)
 - proto: OSStatus FSGetVolumeForDADisk(DADiskRef disk, FSVolumeRefNum *vRefNum)
+
+# -- Extended parameter blocks of the File Manager -----------------------
+
+- struct:
+    name: XCInfoPBRec
+    size: 52
+    members:
+    - {name: qLink, type: QElemPtr}
+    - {name: qType, type: short}
+    - {name: ioTrap, type: short}
+    - {name: ioCmdAddr, type: Ptr}
+    - {name: ioCompletion, type: IOCompletionUPP}
+    - {name: ioResult, type: volatile OSErr}
+    - {name: ioNamePtr, type: StringPtr}
+    - {name: ioVRefNum, type: short}
+    - {name: filler1, type: long}
+    - {name: ioShortNamePtr, type: StringPtr}
+    - {name: filler2, type: short}
+    - {name: ioPDType, type: short}
+    - {name: ioPDAuxType, type: long}
+    - {name: "filler3[2]", type: long}
+    - {name: ioDirID, type: long}
+- typedef: {name: XCInfoPBPtr, type: XCInfoPBRec*}
+- proto: "OSErr PBGetXCatInfoSync(XCInfoPBPtr paramBlock)"
+- proto: "OSErr PBGetXCatInfoAsync(XCInfoPBPtr paramBlock)"
+- struct:
+    name: XVolumeParam
+    size: 138
+    members:
+    - {name: qLink, type: QElemPtr}
+    - {name: qType, type: short}
+    - {name: ioTrap, type: short}
+    - {name: ioCmdAddr, type: Ptr}
+    - {name: ioCompletion, type: IOCompletionUPP}
+    - {name: ioResult, type: volatile OSErr}
+    - {name: ioNamePtr, type: StringPtr}
+    - {name: ioVRefNum, type: short}
+    - {name: ioXVersion, type: UInt32}
+    - {name: ioVolIndex, type: short}
+    - {name: ioVCrDate, type: UInt32}
+    - {name: ioVLsMod, type: UInt32}
+    - {name: ioVAtrb, type: short}
+    - {name: ioVNmFls, type: unsigned short}
+    - {name: ioVBitMap, type: unsigned short}
+    - {name: ioAllocPtr, type: unsigned short}
+    - {name: ioVNmAlBlks, type: unsigned short}
+    - {name: ioVAlBlkSiz, type: UInt32}
+    - {name: ioVClpSiz, type: UInt32}
+    - {name: ioAlBlSt, type: unsigned short}
+    - {name: ioVNxtCNID, type: UInt32}
+    - {name: ioVFrBlk, type: unsigned short}
+    - {name: ioVSigWord, type: unsigned short}
+    - {name: ioVDrvInfo, type: short}
+    - {name: ioVDRefNum, type: short}
+    - {name: ioVFSID, type: short}
+    - {name: ioVBkUp, type: UInt32}
+    - {name: ioVSeqNum, type: short}
+    - {name: ioVWrCnt, type: UInt32}
+    - {name: ioVFilCnt, type: UInt32}
+    - {name: ioVDirCnt, type: UInt32}
+    - {name: "ioVFndrInfo[8]", type: long}
+    - {name: ioVTotalBytes, type: UInt64}
+    - {name: ioVFreeBytes, type: UInt64}
+- typedef: {name: XVolumeParamPtr, type: XVolumeParam*}
+- proto: "OSErr PBXGetVolInfoSync(XVolumeParamPtr paramBlock)"
+- proto: "OSErr PBXGetVolInfoAsync(XVolumeParamPtr paramBlock)"
+- struct:
+    name: FSRefForkIOParam
+    size: 54
+    members:
+    - {name: qLink, type: QElemPtr}
+    - {name: qType, type: short}
+    - {name: ioTrap, type: short}
+    - {name: ioCmdAddr, type: Ptr}
+    - {name: ioCompletion, type: IOCompletionUPP}
+    - {name: ioResult, type: volatile OSErr}
+    - {name: parentRef, type: const FSRef*}
+    - {name: nameLength, type: UniCharCount}
+    - {name: name, type: const UniChar*}
+    - {name: whichInfo, type: FSCatalogInfoBitmap}
+    - {name: catInfo, type: const FSCatalogInfo*}
+    - {name: forkNameLength, type: UniCharCount}
+    - {name: forkName, type: const UniChar*}
+    - {name: permissions, type: SInt8}
+    - {name: reserved1, type: UInt8}
+    - {name: forkRefNum, type: SInt16}
+    - {name: newRef, type: FSRef*}
+- typedef: {name: FSRefForkIOParamPtr, type: FSRefForkIOParam*}
+- proto: "OSStatus PBCreateFileAndOpenForkUnicodeSync(FSRefForkIOParamPtr paramBlock)"
+- proto: "void PBCreateFileAndOpenForkUnicodeAsync(FSRefForkIOParamPtr paramBlock)"
+
+# -- File security from permission information (Mac OS X 10.4) ------------
+
+- struct:
+    name: FSPermissionInfo
+    size: 16
+    members:
+    - {name: userID, type: UInt32}
+    - {name: groupID, type: UInt32}
+    - {name: reserved1, type: UInt8}
+    - {name: userAccess, type: UInt8}
+    - {name: mode, type: UInt16}
+    - {name: fileSec, type: FSFileSecurityRef}
+- proto: "FSFileSecurityRef FSFileSecurityCreateWithFSPermissionInfo(CFAllocatorRef inAllocator, const FSPermissionInfo *inPermissions)"

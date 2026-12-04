@@ -29,6 +29,8 @@ typedef struct ActivityInfo ActivityInfo;
 typedef struct HDQueueElement HDQueueElement;
 typedef struct PMgrQueueElement PMgrQueueElement;
 
+extern short MinimumProcessorSpeed(void) AVAILABLE_MAC_OS_X_VERSION_10_1_AND_LATER;
+
 typedef SleepQRec *SleepQRecPtr;
 
 typedef long (*SleepQProcPtr)(long message, SleepQRecPtr qRecPtr);

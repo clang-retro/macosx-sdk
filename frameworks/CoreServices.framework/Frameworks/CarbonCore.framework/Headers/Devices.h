@@ -29,6 +29,8 @@ typedef struct umacdriver umacdriver;
 typedef struct ramdriver ramdriver;
 typedef struct DRVRHeader DRVRHeader;
 
+extern OSErr PBWaitIOComplete(ParmBlkPtr paramBlock, Duration timeout) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+
 typedef DCtlEntry *DCtlPtr;
 
 typedef DCtlPtr *DCtlHandle;
