@@ -398,6 +398,17 @@ private groups.
 | IOKit | 77 | `IOAccel...` 21, `IOPM...` 12, `IOPS...` 3 | `IOAccel` is in the Kernel headers (`IOAccelSurfaceConnect.h`); public status is not sure. |
 | libcrypto | 39 | `ec_GFp_simple_...` 14, `des_...` 13, `EVP_..._cfb` 10, `crypt`, `ftime` | Not real gaps. The headers are the same OpenSSL 0.9.7 headers as in Apple's SDK. The `EVP_..._cfb` and `des_...` names are macros there too, the `ec_GFp_simple_...` names are internal (`ec_lcl.h`), and `crypt` and `ftime` are in the C library headers. Apple's measurement counts names in the header text, thus it counts them. |
 
+The public parity of 10.4 counts a name as declared when it is in the
+text of Apple's headers. A measurement of Apple's 10.4 SDK found where
+the last 105 missing names of 10.4 are. Only 11 are declarations. The
+others are in comments (35), macros (21), `@class` lines or ivar types
+(29), other text (7) and code that is turned off (2). Of the 11
+declarations, `crypt` and `ftime` are in the C library headers, which
+this SDK also declares. The SDK now declares the other 9
+(`PBXLockRangeSync` and the other byte-range lock functions,
+`UnsignedFixedMulDiv`, three DVDPlayback button functions and
+`ATLU_DestroyThreadMemory`).
+
 ## Where the headers come from
 
 Every header must be free to pass on. We use these sources, in this

@@ -24,6 +24,10 @@ extern "C" {
 
 typedef struct Int64Bit Int64Bit;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1040
+extern UnsignedFixed UnsignedFixedMulDiv(UnsignedFixed value, UnsignedFixed multiplier, UnsignedFixed divisor) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
+#endif
+
 enum {
     sysPatListID = 0,
 };

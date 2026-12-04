@@ -334,6 +334,12 @@ extern OSStatus DVDDoUserNavigation(DVDUserNavigation inNavigation);
 extern OSStatus DVDDoMenuClick(Point inPortPt, SInt32 *outIndex);
 extern OSStatus DVDDoMenuMouseOver(Point inPortPt, SInt32 *outIndex);
 extern OSStatus DVDDoButtonActivate(SInt32 inIndex) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+/* Gets the number of buttons of the menu, the selected button, the button that is activated automatically, and the first and number of user buttons. */
+extern OSStatus DVDGetButtoninfo(UInt32 *numberOfButtons, UInt32 *selectedButton, UInt32 *forcedActivateButton, UInt32 *userButtonOffset, UInt32 *numberOfUserButtons) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+/* Gets the rectangle of the button INDEX and whether the button is activated when it is selected. */
+extern OSStatus DVDGetButtonPosition(UInt32 index, CGRect *outRect, UInt32 *autoAction) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+/* Gets the value of the general parameter register INDEX. */
+extern OSStatus DVDGetGPRMValue(UInt32 index, UInt32 *value) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= MAC_OS_X_VERSION_10_5
 extern OSStatus DVDDoMenuCGClick(CGPoint *inPoint, SInt32 *outIndex) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 extern OSStatus DVDDoMenuCGMouseOver(CGPoint *inPoint, SInt32 *outIndex) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
