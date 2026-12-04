@@ -197,3 +197,7 @@ libedit libedit-13
 libedit libedit-28
 # libpcap 1.0.0 of Mac OS X 10.6 and 10.7 (headers/darwin-10.6.manifest).
 libpcap libpcap-23.1
+# The Objective-C runtime of Mac OS X 10.6 and 10.7 (headers/darwin-10.6.manifest
+# and darwin-10.7.manifest).
+objc4 objc4-437.3
+objc4 objc4-493.11

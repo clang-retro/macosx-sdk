@@ -742,3 +742,19 @@ zlib.h	zlib-37.2/zlib/zlib.h	copy
 zconf.h	zlib-37.2/zlib/zconf.h	copy
 iconv.h	libiconv-30/install/iconv.h	copy
 localcharset.h	libiconv-30/install/localcharset.h	copy
+# The Objective-C runtime headers of Mac OS X 10.7 (objc4-493.11), in place of objc4-274 and our own headers of 10.5.
+objc/Object.h	objc4-493.11/runtime/Object.h	copy
+objc/List.h	objc4-493.11/runtime/OldClasses.subproj/List.h	copy
+objc/Protocol.h	objc4-493.11/runtime/Protocol.h	copy
+objc/hashtable.h	objc4-493.11/runtime/hashtable.h	copy
+objc/hashtable2.h	objc4-493.11/runtime/hashtable2.h	copy
+objc/message.h	objc4-493.11/runtime/message.h	copy
+objc/objc-api.h	objc4-493.11/runtime/objc-api.h	copy
+objc/objc-auto.h	objc4-493.11/runtime/objc-auto.h	copy
+objc/objc-class.h	objc4-493.11/runtime/objc-class.h	copy
+objc/objc-exception.h	objc4-493.11/runtime/objc-exception.h	copy
+objc/objc-load.h	objc4-493.11/runtime/objc-load.h	copy
+objc/objc-runtime.h	objc4-493.11/runtime/objc-runtime.h	copy
+objc/objc-sync.h	objc4-493.11/runtime/objc-sync.h	copy
+objc/objc.h	objc4-493.11/runtime/objc.h	copy
+objc/runtime.h	objc4-493.11/runtime/runtime.h	copy

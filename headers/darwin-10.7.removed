@@ -23,3 +23,5 @@ fcgimisc.h
 fcgio.h
 fcgios.h
 fcgi_config.h
+# - objc/error.h: objc4-493 does not install it.
+objc/error.h

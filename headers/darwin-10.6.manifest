@@ -779,3 +779,20 @@ pcap/namedb.h	libpcap-23.1/libpcap/pcap/namedb.h	copy
 pcap/pcap.h	libpcap-23.1/libpcap/pcap/pcap.h	copy
 pcap/sll.h	libpcap-23.1/libpcap/pcap/sll.h	copy
 pcap/usb.h	libpcap-23.1/libpcap/pcap/usb.h	copy
+# The Objective-C runtime headers of Mac OS X 10.6 (objc4-437.3), in place of objc4-274 and our own headers of 10.5.
+objc/Object.h	objc4-437.3/runtime/Object.h	copy
+objc/List.h	objc4-437.3/runtime/OldClasses.subproj/List.h	copy
+objc/Protocol.h	objc4-437.3/runtime/Protocol.h	copy
+objc/error.h	objc4-437.3/runtime/error.h	copy
+objc/hashtable.h	objc4-437.3/runtime/hashtable.h	copy
+objc/hashtable2.h	objc4-437.3/runtime/hashtable2.h	copy
+objc/message.h	objc4-437.3/runtime/message.h	copy
+objc/objc-api.h	objc4-437.3/runtime/objc-api.h	copy
+objc/objc-auto.h	objc4-437.3/runtime/objc-auto.h	copy
+objc/objc-class.h	objc4-437.3/runtime/objc-class.h	copy
+objc/objc-exception.h	objc4-437.3/runtime/objc-exception.h	copy
+objc/objc-load.h	objc4-437.3/runtime/objc-load.h	copy
+objc/objc-runtime.h	objc4-437.3/runtime/objc-runtime.h	copy
+objc/objc-sync.h	objc4-437.3/runtime/objc-sync.h	copy
+objc/objc.h	objc4-437.3/runtime/objc.h	copy
+objc/runtime.h	objc4-437.3/runtime/runtime.h	copy

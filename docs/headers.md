@@ -299,6 +299,12 @@ Mac OS X 10.6 and 10.7 have libpcap 1.0.0 (libpcap-23.1).
 `pcap-namedb.h` and the `pcap/` headers, as the Makefile of the project
 installs them.
 
+The Objective-C runtime headers of 10.6 and 10.7 come from objc4-437.3
+and objc4-493.11, in place of objc4-274 and the headers of this project
+of 10.5. The manifests copy the headers that the Xcode project of
+objc4 makes public. objc4-493 does not install `objc/error.h`, thus
+`headers/darwin-10.7.removed` removes it from the 10.7 sysroot.
+
 Use the headers as the projects tell:
 
 - APR and Subversion: give `-I$SDK/usr/include/apr-1` (the output of
