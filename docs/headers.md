@@ -1524,6 +1524,7 @@ published documentation.
 | `CVHostTime.h` | The host clock. |
 | `CVBuffer.h`, `CVImageBuffer.h` | Buffers, image buffers and their attachments. |
 | `CVPixelBuffer.h`, `CVPixelBufferPool.h` | Pixel buffers, the pixel formats and pools of pixel buffers. |
+| `CVPixelBufferIOSurface.h` | The pixel buffers that an IOSurface backs (10.6 and later). If the sysroot has no IOSurface framework, `IOSurfaceRef` is an incomplete struct pointer. |
 | `CVPixelFormatDescription.h` | The descriptions of the pixel formats. |
 | `CVOpenGLBuffer.h`, `CVOpenGLBufferPool.h` | OpenGL pixel buffers and their pools. |
 | `CVOpenGLTexture.h`, `CVOpenGLTextureCache.h` | OpenGL textures and texture caches. |

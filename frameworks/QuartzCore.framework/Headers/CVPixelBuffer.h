@@ -135,6 +135,11 @@ CV_EXPORT void CVPixelBufferGetExtendedPixels(CVPixelBufferRef pixelBuffer,
 /* Fill the extended pixels of a pixel buffer. */
 CV_EXPORT CVReturn CVPixelBufferFillExtendedPixels(CVPixelBufferRef pixelBuffer) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The alignment of the planes of a planar pixel buffer (10.6 and later). */
+CV_EXPORT const CFStringRef kCVPixelBufferPlaneAlignmentKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif

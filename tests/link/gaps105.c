@@ -2,14 +2,15 @@
  * gaps105.c: call the functions that the headers of Mac OS X 10.5 to
  * 10.7 declare to close the gaps of the parity measurement (the FireWire
  * audio functions of 10.5, the Kerberos functions of 10.5 and 10.6, the
- * MIDI driver functions of CoreMIDI and the LAPACK 3.1.1 routines of
- * 10.6, and others), so that the program links against the stubs of these
+ * MIDI driver functions of CoreMIDI, the LAPACK 3.1.1 routines and the
+ * IOSurface pixel buffers of 10.6, and others), so that the program links against the stubs of these
  * frameworks.
  */
 #include <FWAUserLib/FWAUserLib.h>
 #include <Kerberos/Kerberos.h>
 #include <CoreMIDI/MIDIDriver.h>
 #include <Accelerate/Accelerate.h>
+#include <CoreVideo/CoreVideo.h>
 
 /* Return 0 when the calls succeed or fail cleanly. */
 int main(void)
@@ -47,12 +48,21 @@ int main(void)
 		void *midi[] = {
 			(void *)MIDIDeviceCreate, (void *)MIDIDeviceListGetDevice,
 			(void *)MIDIEndpointSetRefCons, (void *)MIDIGetDriverIORunLoop,
-			(void *)MIDIDriverEnableMonitoring
+			(void *)MIDIDriverEnableMonitoring,
+			(void *)CVPixelBufferGetIOSurface, (void *)CVPixelBufferCreateWithIOSurface
 		};
+
+		if (kCVPixelBufferIOSurfacePropertiesKey == NULL || kCVImageBufferICCProfileKey == NULL)
+			return 1;
 
 		if (midi[0] == NULL)
 			return 1;
 	}
+#endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1070
+	if (CVPixelBufferPoolCreatePixelBufferWithAuxAttributes(NULL, NULL, NULL, NULL) == 0 &&
+	    kCVPixelFormatContainsAlpha == NULL)
+		return 1;
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060 && MAC_OS_X_VERSION_MAX_ALLOWED < 1070
 	{

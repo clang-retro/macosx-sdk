@@ -79,6 +79,13 @@ CV_EXPORT CGColorSpaceRef CVImageBufferGetColorSpace(CVImageBufferRef imageBuffe
 /* Return true when the image is flipped vertically. */
 CV_EXPORT Boolean CVImageBufferIsFlipped(CVImageBufferRef imageBuffer) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1060
+/* The ICC profile of an image buffer, and the transfer functions of 10.6. */
+CV_EXPORT const CFStringRef kCVImageBufferICCProfileKey AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+CV_EXPORT const CFStringRef kCVImageBufferTransferFunction_SMPTE_240M_1995 AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+CV_EXPORT const CFStringRef kCVImageBufferTransferFunction_UseGamma AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
+#endif
+
 #ifdef __cplusplus
 }
 #endif
