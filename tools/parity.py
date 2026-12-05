@@ -2220,12 +2220,13 @@ def release_include(root, release):
     copies include/ and then the headers of include-10.2/ (OpenSSL
     0.9.6, 10.0 to 10.2) or include-10.3/ (OpenSSL 0.9.7b, 10.3) over
     it, and for 10.0 and 10.1 also the headers of include-10.1/
-    (curses.h). For 10.6 and 10.7, the script
+    (curses.h). For 10.6 to 10.8, the script
     copies include/ and then the headers of include-10.6/,
-    include-10.7/, include-libs-10.6/ and include-libs-10.7/ over it,
-    and removes the headers of
-    headers/darwin-10.6.removed (10.6 and 10.7) and
-    headers/darwin-10.7.removed (10.7), as build-sysroot.sh does.
+    include-10.7/, include-libs-10.6/, include-libs-10.7/ and
+    include-10.8/ over it, and removes the headers of
+    headers/darwin-10.6.removed (10.6 and later),
+    headers/darwin-10.7.removed (10.7 and later) and
+    headers/darwin-10.8.removed (10.8), as build-sysroot.sh does.
     """
     if release in ("10.0", "10.1", "10.2", "10.3"):
         # The headers of include-10.2/ (10.0 to 10.2), include-10.3/
@@ -2240,15 +2241,17 @@ def release_include(root, release):
         for d in over:
             shutil.copytree(os.path.join(HERE, d), inc, symlinks=True, dirs_exist_ok=True)
         return inc
-    if release not in ("10.6", "10.7"):
+    if release not in ("10.6", "10.7", "10.8"):
         return os.path.join(HERE, "include")
     inc = os.path.join(root, "include-" + release)
     shutil.copytree(os.path.join(HERE, "include"), inc, symlinks=True)
-    over = ["include-10.6"] + (["include-10.7"] if release == "10.7" else [])
-    over += ["include-libs-10.6"] + (["include-libs-10.7"] if release == "10.7" else [])
+    later = [r for r in ("10.7", "10.8") if r <= release]
+    over = ["include-10.6"] + ["include-" + r for r in later if r == "10.7"]
+    over += ["include-libs-10.6"] + (["include-libs-10.7"] if "10.7" in later else [])
+    over += ["include-" + r for r in later if r == "10.8"]
     for d in over:
         shutil.copytree(os.path.join(HERE, d), inc, symlinks=True, dirs_exist_ok=True)
-    for rel in ["10.6"] + (["10.7"] if release == "10.7" else []):
+    for rel in ["10.6"] + later:
         with open(os.path.join(HERE, "headers", "darwin-%s.removed" % rel)) as f:
             for line in f:
                 h = line.strip()

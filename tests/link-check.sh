@@ -125,6 +125,10 @@ for release in "$@"; do
          -framework CoreMediaIO -framework CoreMedia -framework Foundation -lobjc ;;
     esac
     case $release in
+    10.[0-7]) ;;
+    *) build "$arch" "$release" mountainlion "$here/link/mountainlion.c" ;;
+    esac
+    case $release in
     10.[0-5]) ;;
     *) build "$arch" "$release" instantmessage "$here/link/instantmessage.m" -framework InstantMessage \
          -framework Foundation -lobjc ;;

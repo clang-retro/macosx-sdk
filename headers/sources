@@ -111,6 +111,15 @@ Libnotify Libnotify-80
 CommonCrypto CommonCrypto-55010
 mDNSResponder mDNSResponder-320.10
 cctools cctools-806
+# The C library, kernel and dispatch headers of Mac OS X 10.8.5
+# (headers/darwin-10.8.manifest).
+Libc Libc-825.40.1
+xnu xnu-2050.48.11
+launchd launchd-442.26.2
+libdispatch libdispatch-228.23
+libunwind libunwind-35.1
+CommonCrypto CommonCrypto-60027
+objc4 objc4-532.2
 # Python.framework of Mac OS X 10.4, 10.5, 10.6 and 10.7 (Python 2.3.5,
 # 2.5.1, 2.6.1 and 2.7.1; tools/install-libheaders.py python).
 python python-16

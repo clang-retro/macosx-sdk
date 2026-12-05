@@ -15,9 +15,11 @@ file (see [NOTICE.md](../NOTICE.md)).
 | 10.7 | no | yes | yes |
 | 10.8 | no | yes | yes |
 
-The 10.8 sysroot has the stub libraries of 10.8 and, for now, the
-headers of the 10.7 sysroot without the APIs that 10.8 removed. The
-10.8 Darwin and framework headers come in a later change.
+The 10.8 sysroot has the C library, kernel, Mach and Grand Central
+Dispatch headers of 10.8 (see
+[The C library and kernel headers of 10.8](headers.md#the-c-library-and-kernel-headers-of-108)).
+Its framework headers are those of the 10.7 sysroot without the APIs
+that 10.8 removed.
 The 10.7 sysroot has the C library, kernel, Mach and Grand Central
 Dispatch headers of 10.7 (see
 [The C library and kernel headers of 10.7](headers.md#the-c-library-and-kernel-headers-of-107)).

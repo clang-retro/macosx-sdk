@@ -1925,6 +1925,48 @@ removed API, as the 10.7 SDK does not declare it. Examples are the NSL
 Manager (`NSLCore.h` and the NSL functions of CommonPanels) and
 `IOSpinLock`.
 
+## The C library and kernel headers of 10.8
+
+The 10.8 sysroot gets the C library, kernel, Mach and Grand Central
+Dispatch headers of Mac OS X 10.8. `install-headers.py` installs them
+into `include-10.8/`. `build-sysroot.sh` copies `include-10.8/` over
+the 10.7 headers (after `include-libs-10.7/`) for 10.8. The folder has:
+
+- The headers of `headers/darwin-10.8.manifest`, from Libc-825.40.1,
+  xnu-2050.48.11, launchd-442.26.2, libdispatch-228.23,
+  libunwind-35.1, CommonCrypto-60027 and objc4-532.2 (the versions of
+  Mac OS X 10.8.5, the release of the export lists). These are the
+  headers of the 10.7 manifest from the 10.8 projects, and the new
+  headers `os/object.h`, `xlocale/_regex.h`,
+  `CommonCrypto/CommonCrypto.h`, `net/if_utun_crypto.h`,
+  `net/if_utun_crypto_ipsec.h`, the `default_pager` headers and the
+  `device` `.defs` files. The transforms `xnu108` and `libc108` do what
+  the xnu-2050 and Libc-825 builds do.
+- `grp.h` and `pwd.h` of Libc-763 with `getgruuid`, `getgruuid_r`,
+  `getpwuuid` and `getpwuuid_r` (`headers/patches-10.8/`). In 10.8 the
+  Libinfo project installs these headers, but the Libinfo of 10.8 is not
+  open source.
+- `sys/_symbol_aliasing.h` and `sys/_posix_availability.h`, made by the
+  scripts of xnu-2050 with the releases of Mac OS X 10.0 to 10.8 and
+  iOS 2.0 to 6.0.
+- The MIG headers of `headers/mig-10.8.list`, from the `.defs` files of
+  xnu-2050.48.11. xnu-2050 has no ledger interface.
+- Our own `Availability.h` and `AvailabilityInternal.h`
+  (`headers/own-10.8/`), with `__MAC_10_8` and the iOS versions to 6.0.
+- The 10.7 and 10.8 macros of `AvailabilityMacros.h`
+  (`headers/patches-10.8/`). The default of
+  `MAC_OS_X_VERSION_MAX_ALLOWED` is 10.8.
+
+`build-sysroot.sh` removes the headers of `headers/darwin-10.8.removed`
+from the 10.8 sysroot: the ledger and firewall headers of xnu,
+`objc/malloc.h` and `objc/zone.h`, `cups/image.h`, `cups/driver.h`,
+`curl/types.h`, Subversion and `tcpd.h`. The Libm of 10.8 is not open
+source, so the 10.8 sysroot keeps the Libm-2026 `math.h` and `fenv.h`
+of 10.7.
+
+For now, the XPC headers and the framework headers of the 10.8 sysroot
+are those of 10.7, without the APIs that 10.8 removed.
+
 ## Core Media (10.7)
 
 Core Media is new in Mac OS X 10.7. Its headers in
