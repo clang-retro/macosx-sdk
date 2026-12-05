@@ -1,0 +1,19 @@
+--- a/grp.h
++++ b/grp.h
+@@ -114,4 +114,16 @@
+ #endif
+ __END_DECLS
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-05: the Libinfo of
++ * Mac OS X 10.8 adds the functions that look up a group by its UUID.
++ */
++#if (!defined(_POSIX_C_SOURCE) && !defined(_XOPEN_SOURCE)) || defined(_DARWIN_C_SOURCE)
++#include <uuid/uuid.h>
++__BEGIN_DECLS
++struct group *getgruuid(uuid_t);
++int getgruuid_r(uuid_t, struct group *, char *, size_t, struct group **);
++__END_DECLS
++#endif
++
+ #endif /* !_GRP_H_ */

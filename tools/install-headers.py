@@ -35,7 +35,8 @@ The script does these steps:
      the headers of Mac OS X 10.6 into OUT/../include-10.6
      (headers/darwin-10.6.manifest, headers/mig-10.6.list,
      headers/own-10.6 and headers/patches-10.6), and the headers of
-     Mac OS X 10.7 into OUT/../include-10.7 in the same way.
+     Mac OS X 10.7 and 10.8 into OUT/../include-10.7 and
+     OUT/../include-10.8 in the same way.
   8. It makes the Carbon headers of headers/carbon with
      tools/gen-carbon.py.
 
@@ -99,7 +100,8 @@ CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "configure": "2026-11-30", "autoheader": "2026-11-30",
                 "xnu106": "2026-11-30", "libc106": "2026-11-30",
                 "xnu107": "2026-12-01", "libc107": "2026-12-01",
-                "configure106": "2026-12-04", "configure107": "2026-12-04"}
+                "configure106": "2026-12-04", "configure107": "2026-12-04",
+                "xnu108": "2026-12-05", "libc108": "2026-12-05"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -137,6 +139,10 @@ NOTICES = {
               "build does for the user headers of Mac OS X 10.7",
     "libc107": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
                "as the Libc build does for Mac OS X 10.7",
+    "xnu108": "the kernel-only, private and iOS blocks were removed with unifdef, as the xnu "
+              "build does for the user headers of Mac OS X 10.8",
+    "libc108": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
+               "as the Libc build does for Mac OS X 10.8",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -328,6 +334,11 @@ TRANSFORMS = {
                                 {"_OPEN_SOURCE_", "PLATFORM_MacOSX"}),
     # The Mac OS X features of Libc-763 are those of Libc-594.
     "libc107": libc106,
+    # SINCFRAME_UNIFDEF of xnu-2050 is that of xnu-1699.
+    "xnu108": lambda t: unifdef(t, XNU_UNDEFINED | {"PLATFORM_iPhoneOS", "PLATFORM_iPhoneSimulator"},
+                                {"_OPEN_SOURCE_", "PLATFORM_MacOSX"}),
+    # The Mac OS X features of Libc-825 are those of Libc-594.
+    "libc108": libc106,
     "xnukernel": xnu_kernel,
     "xnuversion": xnu_version,
     "ionetkernel": ionet_kernel,
@@ -537,9 +548,9 @@ def install_release(src, out, release, xnu_tag):
     n = install_manifest(src, dest, "darwin-%s.manifest" % release)
     n += run_mig(src, dest, "mig-%s.list" % release, xnu_tag)
     n += copy_tree(os.path.join(ROOT, "headers", "own-" + release), dest)
-    if release == "10.7":
-        n += make_sys_headers(src, dest, xnu_tag)
-        # The patches of 10.7 add the 10.7 macros to AvailabilityMacros.h.
+    if release in SYMBOL_VERSIONS:
+        n += make_sys_headers(src, dest, xnu_tag, *SYMBOL_VERSIONS[release])
+        # The patches of 10.7 and 10.8 add their macros to AvailabilityMacros.h.
         shutil.copy(os.path.join(out, "AvailabilityMacros.h"), dest)
         n += 1
     pdir = os.path.join(ROOT, "headers", "patches-" + release)
@@ -571,13 +582,18 @@ def install_old(src, out, release):
     return n
 
 
-# The releases that the generated headers of xnu-1699 name: Mac OS X 10.0
-# to 10.7 and iOS 2.0 to 5.0, as in Availability.h of headers/own-10.7.
-MACOSX_VERSIONS = ["10.%d" % i for i in range(8)]
+# The releases that the generated headers of each release name, as in
+# Availability.h of headers/own-RELEASE: Mac OS X 10.0 to 10.7 and iOS
+# 2.0 to 5.0 for xnu-1699 (10.7), and Mac OS X 10.0 to 10.8 and iOS 2.0
+# to 6.0 for xnu-2050 (10.8).
 IOS_VERSIONS = ["2.0", "2.1", "2.2", "3.0", "3.1", "3.2", "4.0", "4.1", "4.2", "4.3", "5.0"]
+SYMBOL_VERSIONS = {
+    "10.7": (["10.%d" % i for i in range(8)], IOS_VERSIONS),
+    "10.8": (["10.%d" % i for i in range(9)], IOS_VERSIONS + ["5.1", "6.0"]),
+}
 
 
-def make_sys_headers(src, out, xnu_tag):
+def make_sys_headers(src, out, xnu_tag, macosx_versions, ios_versions):
     """Make sys/_symbol_aliasing.h and sys/_posix_availability.h of XNU_TAG into OUT.
 
     The xnu build makes these headers with scripts of bsd/sys. The
@@ -593,20 +609,23 @@ def make_sys_headers(src, out, xnu_tag):
         tool = os.path.join(libexec, "availability.pl")
         with open(tool, "w") as f:
             f.write('#!/bin/sh\ncase $1 in\n--ios) echo %s ;;\n*) echo %s ;;\nesac\n'
-                    % (" ".join(IOS_VERSIONS), " ".join(MACOSX_VERSIONS)))
+                    % (" ".join(ios_versions), " ".join(macosx_versions)))
         os.chmod(tool, 0o755)
         for name in ("_symbol_aliasing.h", "_posix_availability.h"):
             script = "make%s.sh" % name[:-2]
             made = os.path.join(tmp, name)
-            subprocess.run(["bash", os.path.join(sysdir, script), made], check=True,
-                           env=dict(os.environ, SDKROOT=tmp))
+            path = os.path.join(sysdir, script)
+            # From xnu-2050 the scripts take the SDK as their first argument.
+            with open(path) as f:
+                args = [tmp, made] if 'SDKROOT="$1"' in f.read() else [made]
+            subprocess.run(["bash", path] + args, check=True, env=dict(os.environ, SDKROOT=tmp))
             with open(made) as f:
                 text = f.read()
             write(os.path.join(out, "sys", name),
                   "/*\n * Made by %s/bsd/sys/%s of the Darwin sources, which is under\n"
                   " * the Apple Public Source License (see LICENSES/), for Mac OS X %s\n"
                   " * and iOS %s.\n */\n%s"
-                  % (xnu_tag, script, " ".join(MACOSX_VERSIONS), " ".join(IOS_VERSIONS), text))
+                  % (xnu_tag, script, " ".join(macosx_versions), " ".join(ios_versions), text))
     return 2
 
 
@@ -647,9 +666,10 @@ def main():
     install_old(src, out, "10.2")
     s = install_release(src, out, "10.6", "xnu-1456.1.26")
     s7 = install_release(src, out, "10.7", "xnu-1699.22.73")
+    s8 = install_release(src, out, "10.8", "xnu-2050.48.11")
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
           " %d framework headers, %d own headers; applied %d patches; %d headers of 10.6;"
-          " %d headers of 10.7" % (n, m, c, f, o, p, s, s7))
+          " %d headers of 10.7, %d headers of 10.8" % (n, m, c, f, o, p, s, s7, s8))
     subprocess.run([sys.executable, os.path.join(here, "gen-carbon.py"),
                     os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")], check=True)
 

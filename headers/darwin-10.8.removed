@@ -1,0 +1,28 @@
+# Headers and folders of the older releases that Mac OS X 10.8 does not
+# have. build-sysroot.sh removes them from the 10.8 sysroot.
+# (The math.h and fenv.h of 10.8 have the contents of
+# architecture/i386/math.h and fenv.h, but the Libm of 10.8 is not open
+# source. Thus the 10.8 sysroot keeps the Libm-2026 headers of 10.7.)
+# - The ledger interface of xnu (mach/ledger.h, mach/task_ledger.h,
+#   mach/ledger.defs): xnu-2050 does not install it.
+# - The firewall headers of xnu (ipfw and ip6fw): xnu-2050 does not
+#   install them.
+# - objc/malloc.h and objc/zone.h: Libc-825 does not install them.
+# - cups/image.h and cups/driver.h: 10.8 does not have libcupsimage
+#   headers and libcupsdriver.
+# - curl/types.h: the curl of 10.8 does not have it.
+# - Subversion: 10.8 does not have the Subversion libraries.
+# - tcpd.h: 10.8 does not have libwrap.
+mach/ledger.defs
+mach/ledger.h
+mach/task_ledger.h
+netinet/ip_fw.h
+netinet/ip_fw2.h
+netinet6/ip6_fw.h
+objc/malloc.h
+objc/zone.h
+cups/driver.h
+cups/image.h
+curl/types.h
+subversion-1
+tcpd.h

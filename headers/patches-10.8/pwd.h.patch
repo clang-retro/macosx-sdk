@@ -1,0 +1,19 @@
+--- a/pwd.h
++++ b/pwd.h
+@@ -145,4 +145,16 @@
+ void		 endpwent(void);
+ __END_DECLS
+ 
++/*
++ * clang-retro macosx-sdk changed this file on 2026-12-05: the Libinfo of
++ * Mac OS X 10.8 adds the functions that look up a user by its UUID.
++ */
++#if (!defined(_POSIX_C_SOURCE) && !defined(_XOPEN_SOURCE)) || defined(_DARWIN_C_SOURCE)
++#include <uuid/uuid.h>
++__BEGIN_DECLS
++struct passwd	*getpwuuid(uuid_t);
++int		 getpwuuid_r(uuid_t, struct passwd *, char *, size_t, struct passwd **);
++__END_DECLS
++#endif
++
+ #endif /* !_PWD_H_ */
