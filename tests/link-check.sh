@@ -16,7 +16,7 @@ SYSROOTS=${SYSROOTS:-$PWD/sysroots}
 CLANG=${CLANG:-clang}
 LD=${LD:-$(command -v powerpc-apple-darwin8-ld)}
 OUT=${OUT:-$PWD/build/link-check}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8
 mkdir -p "$OUT"
 fails=0
 
@@ -45,7 +45,7 @@ build() {
 
 for release in "$@"; do
   arches=ppc
-  case $release in 10.4|10.5) arches="ppc i386" ;; 10.6|10.7) arches="i386 x86_64" ;; esac
+  case $release in 10.4|10.5) arches="ppc i386" ;; 10.6|10.7|10.8) arches="i386 x86_64" ;; esac
   for arch in $arches; do
     build "$arch" "$release" hello "$here/link/hello.c"
     build "$arch" "$release" libsystem "$here/link/libsystem.c"
@@ -194,8 +194,12 @@ for release in "$@"; do
     esac
     case $release in
     10.[0-3]) ;;
-    *) build "$arch" "$release" scripting "$here/link/scripting.m" -framework OSAKit -framework Automator \
-         -framework InstantMessage -framework XgridFoundation -framework SyncServices -framework AppKit \
+    *)
+       # Mac OS X 10.8 does not have XgridFoundation.
+       xgrid=-framework\ XgridFoundation
+       case $release in 10.[0-7]) ;; *) xgrid= ;; esac
+       build "$arch" "$release" scripting "$here/link/scripting.m" -framework OSAKit -framework Automator \
+         -framework InstantMessage $xgrid -framework SyncServices -framework AppKit \
          -framework Foundation -lobjc ;;
     esac
     case $release in
@@ -316,7 +320,7 @@ for release in "$@"; do
     case $release in
     10.[5-7])
       netfs=; case $release in 10.[67]) netfs="-framework NetFS" ;; esac
-      opencl=; case $release in 10.7) opencl="-framework OpenCL" ;; esac
+      opencl=; case $release in 10.7|10.8) opencl="-framework OpenCL" ;; esac
       build "$arch" "$release" gaps105 "$here/link/gaps105.c" -framework FWAUserLib \
         -framework IOKit -framework Kerberos -framework CoreMIDI -framework Accelerate \
         -framework CoreVideo -framework ICADevices -framework JavaScriptCore -framework DirectoryService \

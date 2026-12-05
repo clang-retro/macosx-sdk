@@ -4,7 +4,7 @@
 #
 #   build-sysroot.sh [RELEASE...]
 #
-# RELEASE is 10.0 to 10.7 (default: all). The sysroot of a release goes
+# RELEASE is 10.0 to 10.8 (default: all). The sysroot of a release goes
 # to OUT/macosx<RELEASE> (OUT default: ./sysroots). Give it to clang with
 # -isysroot.
 #
@@ -15,7 +15,7 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$PWD/sysroots}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8
 for release in "$@"; do
   root=$OUT/macosx$release
   rm -rf "$root"
@@ -126,10 +126,17 @@ for release in "$@"; do
     esac
     # Some frameworks moved to another umbrella framework (AE and
     # LaunchServices moved from ApplicationServices to CoreServices in
-    # 10.5). Their headers go where the release has the framework.
+    # 10.5), or out of their umbrella framework (CFNetwork moved from
+    # CoreServices to /System/Library/Frameworks in 10.8). Their headers
+    # go where the release has the framework.
     if [ ! -d "$dest/Versions/Current/" ]; then
       case $fw in
-      */Frameworks/*) dest=$(ls -d "$root"/System/Library/Frameworks/*.framework/Frameworks/"${fw##*/}" 2>/dev/null | head -1) ;;
+      */Frameworks/*)
+        dest=$(ls -d "$root"/System/Library/Frameworks/*.framework/Frameworks/"${fw##*/}" 2>/dev/null | head -1)
+        # A framework that also has headers of its own at the top level
+        # of frameworks/ (vecLib) keeps those.
+        [ -n "$dest" ] || [ -d "$here/frameworks/${fw##*/}" ] || dest=$root/System/Library/Frameworks/${fw##*/}
+        ;;
       *) dest= ;;
       esac
       [ -n "$dest" ] && [ -d "$dest/Versions/Current/" ] || continue
@@ -186,10 +193,15 @@ for release in "$@"; do
       ln -sf "../../System/Library/Frameworks/$fw.framework/Headers/$h" "$root/usr/include/$h"
     fi
   done
-  # The framework headers of 10.7 are those of 10.6. The APIs that 10.7
-  # removed (for example the NSL Manager) are not declared.
+  # The framework headers of 10.7 and 10.8 are those of 10.6. The APIs
+  # that 10.7 removed (for example the NSL Manager) are not declared in
+  # 10.7 and later. The APIs that 10.8 removed are not declared in 10.8.
   case $release in
-  10.7) python3 "$here/tools/removed-apis.py" "$root" 10.7 10.6 ;;
+  10.[0-6]) ;;
+  *) python3 "$here/tools/removed-apis.py" "$root" 10.7 10.6 ;;
+  esac
+  case $release in
+  10.8) python3 "$here/tools/removed-apis.py" "$root" 10.8 10.7 ;;
   esac
   # From 10.5 the Foundation headers use NSInteger, NSUInteger and
   # CGFloat, and their enumeration types are NSInteger or NSUInteger.

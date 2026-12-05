@@ -125,7 +125,10 @@ int main(void)
 #if !__LP64__
 		if (PMSessionEndPage(NULL) == noErr)
 			events++;
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1080
+		/* 10.8 hides HTML Rendering from programs for 10.8 and later. */
 		HRScreenConfigurationChanged();
+#endif
 		RGB2HSV(&rgb, &hsv);
 #endif
 		if (AHGotoMainTOC(kAHApplicationHelpTOC) == noErr)

@@ -123,8 +123,38 @@ def order(libs):
     return out
 
 
-def build_one(lib, arch, release, archroot, tmp):
-    """Assemble and link the stub of LIB for ARCH into ARCHROOT."""
+def moved_into(lib, libs):
+    """Return True when a library that LIB re-exports has moved symbols.
+
+    From 10.8, CFNetwork is a framework of its own, but CoreServices
+    re-exports it. The CFNetwork library has the symbols
+    $ld$install_name$os10.4$<CoreServices> to $ld$install_name$os10.7$...,
+    so that a program for 10.7 or earlier records CoreServices for its
+    symbols. When ld64 links a stub that re-exports such a library
+    (directly or through other libraries) for such a release, the
+    library names one of the libraries that re-export it, and ld64 stops
+    with a segmentation fault. Then build_one links the stub for its own
+    release, which has no such symbol.
+    """
+    seen, todo = set(), list(lib.reexports + lib.reexport_commands)
+    while todo:
+        name = todo.pop()
+        c = libs.get(name)
+        if c is None or name in seen:
+            continue
+        seen.add(name)
+        if any(sym.startswith("$ld$install_name$os") for sym in c.symbols):
+            return True
+        todo += c.reexports + c.reexport_commands
+    return False
+
+
+def build_one(lib, arch, release, archroot, tmp, ld_min=None):
+    """Assemble and link the stub of LIB for ARCH into ARCHROOT.
+
+    LD_MIN is the release that ld64 links for (default LD_MIN[ARCH]).
+    """
+    ld_min = ld_min or LD_MIN[arch]
     base = os.path.join(tmp, lib.install_name.strip("/").replace("/", "_"))
     with open(base + ".s", "w") as f:
         f.write(assembly(lib, arch))
@@ -132,7 +162,7 @@ def build_one(lib, arch, release, archroot, tmp):
     subprocess.run([CLANG, "-target", target, "-c", base + ".s", "-o", base + ".o"], check=True)
     out = archroot + lib.install_name
     os.makedirs(os.path.dirname(out), exist_ok=True)
-    cmd = [LD, "-dylib", "-arch", arch, "-macosx_version_min", LD_MIN[arch],
+    cmd = [LD, "-dylib", "-arch", arch, "-macosx_version_min", ld_min,
            "-syslibroot", archroot,
            "-install_name", lib.install_name,
            "-current_version", lib.current_version,
@@ -211,7 +241,8 @@ def build_arch(libs, arch, release, archroot, jobs):
         with concurrent.futures.ThreadPoolExecutor(jobs) as pool:
             for lv in range(max(level.values(), default=-1) + 1):
                 todo = [libs[n] for n in names if level[n] == lv]
-                for f in [pool.submit(build_one, lib, arch, release, archroot, tmp) for lib in todo]:
+                for f in [pool.submit(build_one, lib, arch, release, archroot, tmp,
+                                      release if moved_into(lib, libs) else None) for lib in todo]:
                     f.result()
 
 
@@ -223,19 +254,22 @@ def make_links(links_path, sysroot):
 
     On the system, the file of some libraries has another name than the
     install name, and the install name is a link to the file (for
-    example libz.1.dylib -> libz.1.2.2.dylib). The stub has the install
-    name, so the script makes the reverse link (libz.1.2.2.dylib ->
-    libz.1.dylib). Then the other links to the file (libz.dylib) work.
+    example libz.1.dylib -> libz.1.2.2.dylib, or in 10.8
+    Ruby.framework/Versions/1.8/usr/lib/libruby.1.dylib -> ../../Ruby).
+    The stub has the install name, so the script makes the reverse link
+    (libz.1.2.2.dylib -> libz.1.dylib). Then the other links to the file
+    (libz.dylib) work.
     """
     with open(links_path) as f:
         rows = [line.rstrip("\n").partition(" -> ") for line in f]
     for rel, _, target in rows:
         path = os.path.join(sysroot, rel)
         if os.path.lexists(path):
-            if not os.path.islink(path) and "/" not in target:
-                real = os.path.join(os.path.dirname(path), target)
-                if not os.path.lexists(real):
-                    os.symlink(os.path.basename(rel), real)
+            if not os.path.islink(path):
+                real = os.path.normpath(os.path.join(os.path.dirname(path), target))
+                if (not os.path.lexists(real) and os.path.isdir(os.path.dirname(real))
+                        and real.startswith(os.path.normpath(sysroot) + os.sep)):
+                    os.symlink(os.path.relpath(path, os.path.dirname(real)), real)
             continue
         os.makedirs(os.path.dirname(path), exist_ok=True)
         os.symlink(target, path)
