@@ -6,12 +6,12 @@ them into `SYSROOT/usr/lib`.
 | File | Release | Use |
 |------|---------|-----|
 | `crt1.o` | all | Start code of a program for 10.0 to 10.4. |
-| `crt1.10.5.o` | 10.5 to 10.7 | Start code of a program for 10.5. |
-| `crt1.10.6.o` | 10.6, 10.7 | Start code of a program for 10.6 and later (i386 and x86_64). |
+| `crt1.10.5.o` | 10.5 to 10.8 | Start code of a program for 10.5. |
+| `crt1.10.6.o` | 10.6 to 10.8 | Start code of a program for 10.6 and later (i386 and x86_64). |
 | `dylib1.o`, `dylib1.10.5.o` | all, 10.5 | Glue of a dynamic library. |
 | `bundle1.o` | all | Glue of a bundle. |
 
-clang selects the file from the target release. In the 10.6 and 10.7 sysroots,
+clang selects the file from the target release. In the 10.6 to 10.8 sysroots,
 the files for older targets have only the i386 part, so a 64-bit
 program must target 10.6 or later.
 

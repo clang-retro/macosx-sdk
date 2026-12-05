@@ -4,7 +4,7 @@
 
 `tests/link-check.sh` compiles and links the programs of `tests/link`
 against the sysroot of each release, for PowerPC (10.0 to 10.5), 32-bit
-Intel (10.4 to 10.7) and 64-bit Intel (10.6 and 10.7). It does not run them. CI
+Intel (10.4 to 10.8) and 64-bit Intel (10.6 to 10.8). It does not run them. CI
 runs it on each change.
 
 Some programs use only APIs that are not in the x86_64 libraries of
@@ -13,15 +13,16 @@ On x86_64, `carbonsizes.c` checks the sizes of the 64-bit SDK of 10.6
 (`headers/carbon-lp64-sizes.txt`). `dispatch.c`
 uses blocks and Grand Central Dispatch, and is only built for 10.6 and
 later. `lion.c` uses the C library and dispatch functions that are new
-in 10.7, and is only built for 10.7. `coremedia.c` uses the Core Media
+in 10.7, and is built for 10.7 and later. `coremedia.c` uses the Core Media
 functions of 10.7 (time, block buffer, format description, sample
-buffer and queues), and is only built for 10.7. `foundation105.m` uses the Foundation APIs of 10.5 (a `for ... in` loop, `NSRectFromCGRect`, the properties of `NSPointerFunctions` and the new `NSString` methods), and is built for 10.5 and later. `foundation106.m` uses the Foundation APIs of 10.6 (blocks, `NSCache`, the resource keys of `NSURL` and the delegate protocols), and is built for 10.6 and later. `foundation107.m` uses the Foundation APIs of 10.7 (`NSOrderedSet`, `NSRegularExpression`, `NSJSONSerialization`, the file coordination classes and the delegate protocols), and is built for 10.7. `libsystem107.c` uses the libSystem APIs of 10.7 (XPC, the key derivation of CommonCrypto, libcache, libunwind, `libproc.h` and `notify_register_dispatch`), and is built for 10.7. `python.c` embeds the Python interpreter of `Python.framework`, and is built for 10.5 and later. `ruby.c` embeds the Ruby interpreter of `Ruby.framework`, and is built for 10.5 and later. `openssl098.c` uses the APIs of OpenSSL 0.9.8 (SHA-256, DTLS and elliptic curves), and is built for 10.6 and later. `opencl.c` uses OpenCL with the OpenGL sharing of Mac OS X, IOSurface and, on 10.7, the `gcl.h` interface, and is built for 10.6 and later. `opendirectory.m` uses the Objective-C and the C interfaces of OpenDirectory, and is built for 10.6 and later. `frameworks107.m` uses the
+buffer and queues), and is built for 10.7 and later. `foundation105.m` uses the Foundation APIs of 10.5 (a `for ... in` loop, `NSRectFromCGRect`, the properties of `NSPointerFunctions` and the new `NSString` methods), and is built for 10.5 and later. `foundation106.m` uses the Foundation APIs of 10.6 (blocks, `NSCache`, the resource keys of `NSURL` and the delegate protocols), and is built for 10.6 and later. `foundation107.m` uses the Foundation APIs of 10.7 (`NSOrderedSet`, `NSRegularExpression`, `NSJSONSerialization`, the file coordination classes and the delegate protocols), and is built for 10.7 and later. `libsystem107.c` uses the libSystem APIs of 10.7 (XPC, the key derivation of CommonCrypto, libcache, libunwind, `libproc.h` and `notify_register_dispatch`), and is built for 10.7 and later. `python.c` embeds the Python interpreter of `Python.framework`, and is built for 10.5 and later. `ruby.c` embeds the Ruby interpreter of `Ruby.framework`, and is built for 10.5 and later. `openssl098.c` uses the APIs of OpenSSL 0.9.8 (SHA-256, DTLS and elliptic curves), and is built for 10.6 and later. `opencl.c` uses OpenCL with the OpenGL sharing of Mac OS X, IOSurface and, on 10.7, the `gcl.h` interface, and is built for 10.6 and later. `opendirectory.m` uses the Objective-C and the C interfaces of OpenDirectory, and is built for 10.6 and later. `frameworks107.m` uses the
 other frameworks of 10.7 (AVFoundation, StoreKit, IMServicePlugIn, GSS,
-VideoDecodeAcceleration and CoreMediaIO), and is only built for 10.7. `instantmessage.m` uses IMService,
+VideoDecodeAcceleration and CoreMediaIO), and is built for 10.7 and later. `instantmessage.m` uses IMService,
 which InstantMessage re-exports from IMCore from 10.6, and is only
 built for 10.6 and later. `scripting.m` (OSAKit, Automator,
 InstantMessage, XgridFoundation and SyncServices) is built for 10.4 and
-later. The script does not
+later. Mac OS X 10.8 does not have XgridFoundation, so the program
+does not use it for 10.8. The script does not
 build them for x86_64 (`X86_64_SKIP`). The other programs put the calls
 of 32-bit-only APIs in `#if !__LP64__`.
 

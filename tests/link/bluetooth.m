@@ -30,7 +30,10 @@ int main(void)
 		if (device != NULL) {
 			(void)IOBluetoothDeviceGetName(device);
 			(void)IOBluetoothDeviceIsConnected(device);
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1080
+			/* 10.8 removes this function. */
 			(void)IOBluetoothDeviceGetClassOfDevice(device);
+#endif
 			IOBluetoothObjectRelease(device);
 		}
 	}

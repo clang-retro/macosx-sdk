@@ -2,12 +2,15 @@
  * scripting.m: compile an AppleScript with OSA Kit and make an Automator
  * action, so that the program links against the stubs of OSAKit,
  * Automator, InstantMessage, XgridFoundation and SyncServices (Mac OS X
- * 10.4 and later). The program runs no script.
+ * 10.4 and later). Mac OS X 10.8 does not have XgridFoundation. The
+ * program runs no script.
  */
 #import <OSAKit/OSAKit.h>
 #import <Automator/Automator.h>
 #import <InstantMessage/InstantMessage.h>
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1080
 #import <XgridFoundation/XgridFoundation.h>
+#endif
 #import <SyncServices/SyncServices.h>
 
 /* An action that gives its input back. */
@@ -28,7 +31,9 @@ int main(void)
 	NSAutoreleasePool *pool = [[NSAutoreleasePool alloc] init];
 	OSAScript *script = [[OSAScript alloc] initWithSource:@"return 1" language:[OSALanguage defaultLanguage]];
 	NSDictionary *error = nil;
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1080
 	XGConnection *connection = [[XGConnection alloc] initWithHostname:@"localhost" portnumber:0];
+#endif
 	IMService *service = [IMService serviceWithName:@"AIM"];
 	ISyncManager *manager = [ISyncManager sharedManager];
 
@@ -39,9 +44,11 @@ int main(void)
 	(void)[service status];
 	(void)[IMService myStatus];
 	(void)IMPersonStatusChangedNotification;
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1080
 	(void)[connection state];
 	(void)[XGController class];
 	(void)XGJobSpecificationCommandKey;
+#endif
 	(void)[manager isEnabled];
 	(void)[ISyncChange changeWithType:ISyncChangeTypeDelete recordIdentifier:@"x" changes:nil];
 	(void)ISyncRecordEntityNameKey;
@@ -58,7 +65,9 @@ int main(void)
 	(void)ISyncSessionDriverChangeAccepted;
 	(void)ISyncSessionClientAlreadySyncingError;
 #endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1080
 	[connection release];
+#endif
 	[script release];
 	[pool release];
 	return 0;

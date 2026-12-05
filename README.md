@@ -3,10 +3,10 @@
 [![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
 [![target: Mac OS X](https://clang-retro.github.io/assets/brand/badges/macosx.svg)](https://github.com/clang-retro/macosx-sdk)
 
-The Mac OS X SDK lets you make programs for Mac OS X 10.0 to 10.7 with
+The Mac OS X SDK lets you make programs for Mac OS X 10.0 to 10.8 with
 clang from [clang-retro/llvm](https://github.com/clang-retro/llvm). It
-supports PowerPC on 10.0 to 10.5, 32-bit Intel on 10.4 to 10.7, and
-64-bit Intel on 10.6 and 10.7. Programs link with stub libraries and operate with
+supports PowerPC on 10.0 to 10.5, 32-bit Intel on 10.4 to 10.8, and
+64-bit Intel on 10.6 to 10.8. Programs link with stub libraries and operate with
 the libraries of the system. You can redistribute all of its files.
 
 Completeness: 99% ([per release](docs/completeness.md))
