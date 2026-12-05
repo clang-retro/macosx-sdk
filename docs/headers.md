@@ -407,6 +407,17 @@ The IOKit framework has these changes:
   with `-DIOKIT`, as the IOKitUser build does. A patch makes
   `iokitmig.h` include `IOKit/IOTypes.h` first, which gives the
   `io_name_t` types.
+  `IOKit-iokitmig.h.releases-10.5.patch` adds the routines that MIG
+  makes from `device.defs` of 10.5 (xnu-1228), 10.6 (xnu-1456) and
+  10.7 (xnu-1699): `io_connect_method`, `io_connect_async_method`,
+  `io_connect_map_memory_into_task` and
+  `io_connect_unmap_memory_from_task` (10.5), and
+  `io_registry_entry_get_registry_entry_id` (10.6), in
+  `MAC_OS_X_VERSION_MAX_ALLOWED` blocks. In 10.7, the inband output of
+  the two method routines comes before the scalar output.
+  `device-device_types.h.patch` adds the 64-bit scalar and reference
+  types of 10.5 that these routines use (`io_scalar_inband64_t` and
+  `io_async_ref64_t`).
 - `IOKit/hidsystem/event_status_driver.h` comes from IOKitUser, and
   `drivers/event_status_driver.h` comes from xnu.
 - The HID Manager headers of Mac OS X 10.5 (`hid/IOHIDBase.h`,

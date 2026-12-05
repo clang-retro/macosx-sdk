@@ -83,6 +83,27 @@ typedef char 		io_struct_inband_t[4096];
 typedef int		io_scalar_inband_t[16];
 typedef natural_t	io_async_ref_t[8];
 
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-05: the 64-bit
+ * scalar and reference types of Mac OS X 10.5 (device_types.h of
+ * xnu-1228), which the io_connect_method routines of IOKit use, were
+ * added for the user programs of 10.5 and later.
+ */
+#include <AvailabilityMacros.h>
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050 && !defined(KERNEL)
+#if __LP64__
+typedef uint64_t		io_user_scalar_t;
+typedef uint64_t		io_user_reference_t;
+typedef io_user_scalar_t	io_scalar_inband64_t[16];
+typedef io_user_reference_t	io_async_ref64_t[8];
+#else
+typedef int			io_user_scalar_t;
+typedef natural_t		io_user_reference_t;
+typedef uint64_t		io_scalar_inband64_t[16];
+typedef uint64_t		io_async_ref64_t[8];
+#endif
+#endif
+
 #ifdef MACH_KERNEL
 
 typedef struct IOObject * io_object_t;
