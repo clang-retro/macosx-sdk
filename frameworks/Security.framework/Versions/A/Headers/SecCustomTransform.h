@@ -1,9 +1,4 @@
 /*
- * clang-retro macosx-sdk changed this file on 2026-12-02: the
- * deprecations of Mac OS X 10.8 were removed (10.7 does not have them).
- * The original file is Security-55179.1/libsecurity_transform/lib/SecCustomTransform.h of the Darwin sources.
- */
-/*
  * Copyright © 2010 Apple Inc. All Rights Reserved.
  *
  * @APPLE_LICENSE_HEADER_START@
@@ -664,7 +659,7 @@ CFErrorRef SecTransformSetTransformAction(SecTransformImplementationRef ref,
 CF_EXPORT
 CFTypeRef SecTranformCustomGetAttribute(SecTransformImplementationRef ref, 
                                         SecTransformStringOrAttributeRef attribute,
-                                        SecTransformMetaAttributeType type) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
+                                        SecTransformMetaAttributeType type) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_10_8;
 
 /*!
  @function       SecTransformCustomGetAttribute

@@ -9,6 +9,7 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreGraphics/CoreGraphics.h>
 #include <ImageIO/CGImageSource.h>
+#include <ImageIO/CGImageMetadata.h>
 
 CG_EXTERN_C_BEGIN
 
@@ -27,6 +28,21 @@ CG_EXTERN void CGImageDestinationSetProperties(CGImageDestinationRef idst, CFDic
 CG_EXTERN void CGImageDestinationAddImage(CGImageDestinationRef idst, CGImageRef image, CFDictionaryRef properties) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN void CGImageDestinationAddImageFromSource(CGImageDestinationRef idst, CGImageSourceRef isrc, size_t index, CFDictionaryRef properties) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN bool CGImageDestinationFinalize(CGImageDestinationRef idst) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* Write IMAGE with the XMP METADATA. */
+CG_EXTERN void CGImageDestinationAddImageAndMetadata(CGImageDestinationRef idst, CGImageRef image, CGImageMetadataRef metadata, CFDictionaryRef options) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+
+/* The keys of the options of CGImageDestinationCopyImageSource. */
+CG_EXTERN const CFStringRef kCGImageDestinationMetadata AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCGImageDestinationMergeMetadata AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCGImageMetadataShouldExcludeXMP AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCGImageDestinationDateTime AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCGImageDestinationOrientation AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+
+/* Copy the image of ISRC to IDST with new metadata, and do not decode it. */
+CG_EXTERN bool CGImageDestinationCopyImageSource(CGImageDestinationRef idst, CGImageSourceRef isrc, CFDictionaryRef options, CFErrorRef *err) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif
 
 CG_EXTERN_C_END
 

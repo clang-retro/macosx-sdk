@@ -133,6 +133,11 @@
 #import <Foundation/NSFileWrapper.h>
 #import <Foundation/NSLinguisticTagger.h>
 #import <Foundation/NSUbiquitousKeyValueStore.h>
+#import <Foundation/NSUUID.h>
+#import <Foundation/NSByteCountFormatter.h>
+#import <Foundation/NSUserNotification.h>
+#import <Foundation/NSUserScriptTask.h>
+#import <Foundation/NSXPCConnection.h>
 #import <Foundation/NSGarbageCollector.h>
 #import <Foundation/NSClassDescription.h>
 #import <Foundation/NSSpellServer.h>

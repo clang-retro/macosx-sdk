@@ -27,3 +27,17 @@ AVF_EXPORT NSString *const AVMediaTypeText;
 AVF_EXPORT NSString *const AVMediaTypeTimecode;
 AVF_EXPORT NSString *const AVMediaTypeTimedMetadata;
 AVF_EXPORT NSString *const AVMediaTypeVideo;
+
+/* The media types and characteristics of 10.8. */
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+AVF_EXPORT NSString *const AVMediaTypeMetadata;
+AVF_EXPORT NSString *const AVMediaCharacteristicIsMainProgramContent;
+AVF_EXPORT NSString *const AVMediaCharacteristicIsAuxiliaryContent;
+AVF_EXPORT NSString *const AVMediaCharacteristicContainsOnlyForcedSubtitles;
+AVF_EXPORT NSString *const AVMediaCharacteristicTranscribesSpokenDialogForAccessibility;
+AVF_EXPORT NSString *const AVMediaCharacteristicDescribesMusicAndSoundForAccessibility;
+AVF_EXPORT NSString *const AVMediaCharacteristicEasyToRead;
+AVF_EXPORT NSString *const AVMediaCharacteristicDescribesVideoForAccessibility;
+AVF_EXPORT NSString *const AVFileType3GPP;
+#endif

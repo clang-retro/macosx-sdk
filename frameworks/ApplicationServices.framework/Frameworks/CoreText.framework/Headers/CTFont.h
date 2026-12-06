@@ -236,6 +236,13 @@ CG_EXTERN CTFontRef CTFontCreateWithFontDescriptorAndOptions(CTFontDescriptorRef
 CG_EXTERN void CTFontDrawGlyphs(CTFontRef font, const CGGlyph glyphs[], const CGPoint positions[], size_t count, CGContextRef context) AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* Return the cascade list of FONT for the languages LANGUAGEPREFLIST. */
+CG_EXTERN CFArrayRef CTFontCopyDefaultCascadeListForLanguages(CTFontRef font, CFArrayRef languagePrefList) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+/* Return the optical bounds of the glyphs, and their union. */
+CG_EXTERN CGRect CTFontGetOpticalBoundsForGlyphs(CTFontRef font, const CGGlyph glyphs[], CGRect boundingRects[], CFIndex count, CFOptionFlags options) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

@@ -36,6 +36,21 @@ CG_EXTERN double CTLineGetTrailingWhitespaceWidth(CTLineRef line) AVAILABLE_MAC_
 CG_EXTERN CFIndex CTLineGetStringIndexForPosition(CTLineRef line, CGPoint position) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 CG_EXTERN CGFloat CTLineGetOffsetForStringIndex(CTLineRef line, CFIndex charIndex, CGFloat *secondaryOffset) AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* The options of CTLineGetBoundsWithOptions. */
+enum {
+	kCTLineBoundsExcludeTypographicLeading = 1 << 0,
+	kCTLineBoundsExcludeTypographicShifts = 1 << 1,
+	kCTLineBoundsUseHangingPunctuation = 1 << 2,
+	kCTLineBoundsUseGlyphPathBounds = 1 << 3,
+	kCTLineBoundsUseOpticalBounds = 1 << 4
+};
+typedef CFOptionFlags CTLineBoundsOptions;
+
+/* Return the bounds of LINE. */
+CG_EXTERN CGRect CTLineGetBoundsWithOptions(CTLineRef line, CTLineBoundsOptions options) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

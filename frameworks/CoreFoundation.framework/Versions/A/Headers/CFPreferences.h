@@ -1,7 +1,7 @@
 /*
  * clang-retro macosx-sdk changed this file on 2026-12-02: the public declarations that the
  * open source CF build leaves out (CFPreferencesAppValueIsForced) were added.
- * The original file is CF-635.21/CFPreferences.h of the Darwin sources.
+ * The original file is CF-744.19/CFPreferences.h of the Darwin sources.
  */
 /*
  * Copyright (c) 2012 Apple Inc. All rights reserved.
@@ -27,7 +27,7 @@
  */
 
 /*	CFPreferences.h
-	Copyright (c) 1998-2011, Apple Inc. All rights reserved.
+	Copyright (c) 1998-2012, Apple Inc. All rights reserved.
 */
 
 #if !defined(__COREFOUNDATION_CFPREFERENCES__)

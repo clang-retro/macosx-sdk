@@ -110,3 +110,8 @@ APPKIT_EXTERN NSString *const NSImageNameTrashEmpty AVAILABLE_MAC_OS_X_VERSION_1
 APPKIT_EXTERN NSString *const NSImageNameTrashFull AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 APPKIT_EXTERN NSString *const NSImageNameUserGuest AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* The image of the Share button (10.8 and later). */
+APPKIT_EXTERN NSString *const NSImageNameShareTemplate AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif

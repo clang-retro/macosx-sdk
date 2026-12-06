@@ -139,12 +139,14 @@ OpenDirectory OpenDirectory-144
 # (tools/install-libheaders.py tcl84 and tcl).
 tcl tcl-64
 tcl tcl-95
-# CoreFoundation.framework of Mac OS X 10.6 and 10.7
+# CoreFoundation.framework of Mac OS X 10.6, 10.7 and 10.8
 # (tools/install-libheaders.py corefoundation).
 CF CF-550.43
 CF CF-635.21
-# Security.framework of Mac OS X 10.6 and 10.7 (tools/install-libheaders.py
-# security): the Security project and its libsecurity projects.
+CF CF-744.19
+# Security.framework of Mac OS X 10.6, 10.7 and 10.8 (tools/install-libheaders.py
+# security): the Security project and its libsecurity projects (in 10.8,
+# the libsecurity projects are folders of the Security project).
 Security Security-36910
 libsecurity_keychain libsecurity_keychain-36940
 libsecurity_codesigning libsecurity_codesigning-36924
@@ -176,6 +178,7 @@ libsecurity_checkpw libsecurity_checkpw-55000
 libsecurity_manifest libsecurity_manifest-55000
 libsecurity_sd_cspdl libsecurity_sd_cspdl-55003
 Security Security-55179.1
+Security Security-55179.13
 # APR, APR-util and Subversion of Mac OS X 10.6 (APR 1.3.5, APR-util
 # 1.3.7, Subversion 1.6.5) and 10.7 (APR 1.4.5, APR-util 1.3.12,
 # Subversion 1.6.18) (headers/darwin-10.6.manifest and darwin-10.7.manifest).

@@ -61,6 +61,22 @@ CF_EXPORT Boolean CFFileSecurityGetMode(CFFileSecurityRef fileSec, mode_t *mode)
 /* Set the mode (permission bits) of FILESEC. */
 CF_EXPORT Boolean CFFileSecuritySetMode(CFFileSecurityRef fileSec, mode_t mode) __OSX_AVAILABLE_STARTING(__MAC_10_7, __IPHONE_5_0);
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* The properties that CFFileSecurityClearProperties can clear (10.8 and later). */
+enum {
+	kCFFileSecurityClearOwner = 1UL << 0,
+	kCFFileSecurityClearGroup = 1UL << 1,
+	kCFFileSecurityClearMode = 1UL << 2,
+	kCFFileSecurityClearOwnerUUID = 1UL << 3,
+	kCFFileSecurityClearGroupUUID = 1UL << 4,
+	kCFFileSecurityClearAccessControlList = 1UL << 5
+};
+typedef CFOptionFlags CFFileSecurityClearOptions;
+
+/* Clear the properties of FILESEC that CLEARPROPERTYMASK names. */
+CF_EXPORT Boolean CFFileSecurityClearProperties(CFFileSecurityRef fileSec, CFFileSecurityClearOptions clearPropertyMask) __OSX_AVAILABLE_STARTING(__MAC_10_8, __IPHONE_6_0);
+#endif
+
 CF_EXTERN_C_END
 
 #endif /* ! __COREFOUNDATION_CFFILESECURITY__ */

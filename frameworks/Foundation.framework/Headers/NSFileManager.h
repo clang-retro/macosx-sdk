@@ -112,7 +112,18 @@ typedef NSUInteger NSFileManagerItemReplacementOptions;
 - (NSURL *)URLForUbiquityContainerIdentifier:(NSString *)containerIdentifier;
 - (NSURL *)URLForPublishingUbiquitousItemAtURL:(NSURL *)url expirationDate:(NSDate **)outDate error:(NSError **)error;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* Move the item at URL to the Trash. */
+- (BOOL)trashItemAtURL:(NSURL *)url resultingItemURL:(NSURL **)outResultingURL error:(NSError **)error;
+/* An object that identifies the iCloud account of the user, or nil. */
+- (id)ubiquityIdentityToken;
+#endif
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* Posted when the iCloud account of the user changes. */
+FOUNDATION_EXPORT NSString * const NSUbiquityIdentityDidChangeNotification AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif
 
 /* The methods that the handler of a copy, move, link or remove can implement. */
 @interface NSObject (NSCopyLinkMoveHandler)

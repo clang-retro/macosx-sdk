@@ -192,3 +192,11 @@ APPKIT_EXTERN NSString *const NSWindowDidEnterVersionBrowserNotification AVAILAB
 APPKIT_EXTERN NSString *const NSWindowWillExitVersionBrowserNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 APPKIT_EXTERN NSString *const NSWindowDidExitVersionBrowserNotification AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* Posted when the scale factor or the color space of the backing store
+   of a window changes (10.8 and later). */
+APPKIT_EXTERN NSString *const NSWindowDidChangeBackingPropertiesNotification AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+APPKIT_EXTERN NSString *const NSBackingPropertyOldScaleFactorKey AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+APPKIT_EXTERN NSString *const NSBackingPropertyOldColorSpaceKey AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif

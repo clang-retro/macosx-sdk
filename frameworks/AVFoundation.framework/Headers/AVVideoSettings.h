@@ -42,3 +42,16 @@ AVF_EXPORT NSString *const AVVideoYCbCrMatrixKey;
 AVF_EXPORT NSString *const AVVideoYCbCrMatrix_ITU_R_601_4;
 AVF_EXPORT NSString *const AVVideoYCbCrMatrix_ITU_R_709_2;
 AVF_EXPORT NSString *const AVVideoYCbCrMatrix_SMPTE_240M_1995;
+
+/* The H.264 profile and level of the compression (10.8 and later). */
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+AVF_EXPORT NSString *const AVVideoProfileLevelKey;
+AVF_EXPORT NSString *const AVVideoProfileLevelH264Baseline30;
+AVF_EXPORT NSString *const AVVideoProfileLevelH264Baseline31;
+AVF_EXPORT NSString *const AVVideoProfileLevelH264Baseline41;
+AVF_EXPORT NSString *const AVVideoProfileLevelH264Main30;
+AVF_EXPORT NSString *const AVVideoProfileLevelH264Main31;
+AVF_EXPORT NSString *const AVVideoProfileLevelH264Main32;
+AVF_EXPORT NSString *const AVVideoProfileLevelH264Main41;
+#endif

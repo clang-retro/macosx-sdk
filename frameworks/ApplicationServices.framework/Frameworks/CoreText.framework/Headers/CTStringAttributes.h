@@ -50,6 +50,34 @@ CG_EXTERN const CFStringRef kCTStrokeColorAttributeName AVAILABLE_MAC_OS_X_VERSI
 CG_EXTERN const CFStringRef kCTUnderlineColorAttributeName AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* The baseline class of the text, a CFString (10.8 and later). */
+CG_EXTERN const CFStringRef kCTBaselineClassAttributeName AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+/* The baseline information of the text and of its reference font, CFDictionaries. */
+CG_EXTERN const CFStringRef kCTBaselineInfoAttributeName AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCTBaselineReferenceInfoAttributeName AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+/* The embedded writing directions of the text, a CFArray of CFNumbers. */
+CG_EXTERN const CFStringRef kCTWritingDirectionAttributeName AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+
+/* The baseline classes. */
+CG_EXTERN const CFStringRef kCTBaselineClassRoman AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCTBaselineClassIdeographicCentered AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCTBaselineClassIdeographicLow AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCTBaselineClassIdeographicHigh AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCTBaselineClassHanging AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCTBaselineClassMath AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+
+/* The keys of a baseline reference information dictionary. */
+CG_EXTERN const CFStringRef kCTBaselineReferenceFont AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN const CFStringRef kCTBaselineOriginalFont AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+
+/* The values of kCTWritingDirectionAttributeName. */
+enum {
+	kCTWritingDirectionEmbedding = (0 << 1),
+	kCTWritingDirectionOverride = (1 << 1)
+};
+#endif
+
 CG_EXTERN_C_END
 
 #endif

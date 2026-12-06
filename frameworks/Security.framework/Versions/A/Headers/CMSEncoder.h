@@ -393,7 +393,7 @@ OSStatus CMSEncoderCopySignerTimestamp(
 	CMSEncoderRef		cmsEncoder,
 	size_t				signerIndex,        /* usually 0 */
 	CFAbsoluteTime      *timestamp)			/* RETURNED */
-    __OSX_AVAILABLE_STARTING(__MAC_10_7, __IPHONE_NA);
+    __OSX_AVAILABLE_STARTING(__MAC_10_8, __IPHONE_NA);
 
 #ifdef __cplusplus
 }

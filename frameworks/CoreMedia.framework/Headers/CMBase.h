@@ -16,6 +16,10 @@
 
 /* The attribute of the declarations of Mac OS X 10.7. */
 #define CM_AVAILABLE_10_7 __OSX_AVAILABLE_STARTING(__MAC_10_7, __IPHONE_4_0)
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* The attribute of the declarations of Mac OS X 10.8. */
+#define CM_AVAILABLE_10_8 __OSX_AVAILABLE_STARTING(__MAC_10_8, __IPHONE_6_0)
+#endif
 
 #if defined(__cplusplus)
 #define CM_EXPORT extern "C"

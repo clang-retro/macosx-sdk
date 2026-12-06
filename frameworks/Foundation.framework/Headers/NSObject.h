@@ -44,6 +44,15 @@
 - (id)initWithCoder:(NSCoder *)aDecoder;
 @end
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* A class that decodes its objects only with the classes it expects
+   (10.8 and later). */
+@protocol NSSecureCoding <NSCoding>
+@required
++ (BOOL)supportsSecureCoding;
+@end
+#endif
+
 /* The root class of most classes. Its only instance variable is isa. */
 @interface NSObject <NSObject> {
 	Class isa;

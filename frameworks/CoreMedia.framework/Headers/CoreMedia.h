@@ -15,5 +15,8 @@
 #include <CoreMedia/CMSampleBuffer.h>
 #include <CoreMedia/CMBufferQueue.h>
 #include <CoreMedia/CMSimpleQueue.h>
+#include <CoreMedia/CMSync.h>
+#include <CoreMedia/CMAudioClock.h>
+#include <CoreMedia/CMMemoryPool.h>
 
 #endif /* COREMEDIA_H */

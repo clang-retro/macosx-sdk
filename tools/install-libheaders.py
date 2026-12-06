@@ -1057,6 +1057,7 @@ KHRONOS_OPENCL = "https://github.com/KhronosGroup/OpenCL-Headers"
 OPENCLS = [
     ("10.6", "2694e17bbe506ad7c6d28300b9a0b033e956a85a"),
     ("10.7", "ee68f1652c096d21fdaf99e0a0b7291fedd1bf25"),
+    ("10.8", "88e673412c0daf4329a4cb29a0f5f2f753a18460"),
 ]
 
 
@@ -1076,16 +1077,19 @@ def khronos_file(src, commit, name):
 
 
 def opencl(src, sysroot, work, out):
-    """OpenCL 1.0 and 1.1: the Khronos headers of OpenCL.framework/Versions/A.
+    """OpenCL 1.0, 1.1 and 1.2: the Khronos headers of OpenCL.framework/Versions/A.
 
-    The headers of 10.7 go to Versions/A/Headers, those of 10.6 to
-    Versions/A/Headers.10.6. They are cl.h, cl_gl.h and opencl.h of the
-    Khronos snapshot of the version, without change. cl_ext.h and
-    cl_platform.h are the files of OpenCL 1.1 for both releases: cl_ext.h
-    has the Mac OS X extensions (cl_APPLE_SetMemObjectDestructor and
+    The headers of 10.8 (OpenCL 1.2) go to Versions/A/Headers, those of
+    10.6 (OpenCL 1.0) and 10.7 (OpenCL 1.1) to Versions/A/Headers.10.6
+    and Versions/A/Headers.10.7. They are cl.h, cl_gl.h and opencl.h of
+    the Khronos snapshot of the version, without change. cl_ext.h and
+    cl_platform.h of 10.6 are the files of OpenCL 1.1: cl_ext.h has the
+    Mac OS X extensions (cl_APPLE_SetMemObjectDestructor and
     cl_APPLE_ContextLoggingFunctions) of 10.6, and the 1.0 file does
-    not. It needs the extension macros of the 1.1 cl_platform.h. cl_gl_ext.h (the Mac OS X extensions with OpenGL) and gcl.h are
-    our own files in the same folders; the recipe does not change them.
+    not. It needs the extension macros of the 1.1 cl_platform.h.
+    cl_gl_ext.h (the Mac OS X extensions with OpenGL), gcl.h and
+    gcl_priv.h are our own files in the same folders; the recipe does not
+    change them.
     """
     vdir = os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks", "OpenCL.framework",
                         "Versions", "A")
@@ -1094,8 +1098,10 @@ def opencl(src, sysroot, work, out):
         dest = os.path.join(vdir, "Headers" if release == OPENCLS[-1][0] else "Headers." + release)
         os.makedirs(dest, exist_ok=True)
         for name in ("cl.h", "cl_platform.h", "cl_gl.h", "opencl.h", "cl_ext.h"):
-            latest = name in ("cl_ext.h", "cl_platform.h")
-            text = khronos_file(src, OPENCLS[-1][1] if latest else commit, name)
+            if name in ("cl_ext.h", "cl_platform.h") and release == OPENCLS[0][0]:
+                text = khronos_file(src, OPENCLS[1][1], name)
+            else:
+                text = khronos_file(src, commit, name)
             with open(os.path.join(dest, name), "w") as f:
                 f.write(text)
             n += 1
@@ -1220,6 +1226,12 @@ SECURITIES = [
         "libsecurity_mds-55000", "libsecurity_utilities-55030.3", "libsecurity_cdsa_utilities-55006",
         "libsecurity_checkpw-55000", "libsecurity_manifest-55000", "libsecurity_sd_cspdl-55003",
         "Security-55179.1/libsecurity_transform"]),
+    ("10.8", "Security-55179.13", ["Security-55179.13/" + p for p in (
+        "libsecurity_keychain", "libsecurity_codesigning", "libsecurity_cssm", "libsecurity_asn1",
+        "libsecurity_ssl", "libsecurity_authorization", "libsecurity_cms", "libsecurity_smime",
+        "libsecurity_mds", "libsecurity_utilities", "libsecurity_cdsa_utilities",
+        "libsecurity_checkpw", "libsecurity_manifest", "libsecurity_sd_cspdl",
+        "libsecurity_transform")]),
 ]
 
 # The change to the 10.8 transform headers: the deprecation of 10.8 is
@@ -1289,14 +1301,14 @@ def security_public(src, tag):
 
 
 def security(src, sysroot, work, out):
-    """Security.framework of 10.6 and 10.7: the public headers of the libsecurity projects.
+    """Security.framework of 10.6 to 10.8: the public headers of the libsecurity projects.
 
-    The headers of 10.7 go to Security.framework/Versions/A/Headers, those
-    of 10.6 to Versions/A/Headers.10.6. Versions/A/Headers.10.5 is a link
+    The headers of 10.8 go to Security.framework/Versions/A/Headers, those
+    of 10.6 and 10.7 to Versions/A/Headers.10.6 and Headers.10.7. Versions/A/Headers.10.5 is a link
     to the Headers folder of the framework (the headers of 10.0 to 10.5).
-    Each header comes from lib/ of the first project of SECURITIES that
-    has it, without change, except the 10.8 deprecations of the transform
-    headers of 10.7 and the changes of SECURITY_PATCHES and SECURITY_REPLACES.
+    Each header comes from lib/ (or Security/) of the first project of
+    SECURITIES that has it, without change, except the 10.8 deprecations of the transform
+    headers of 10.7 (10.8 keeps them) and the changes of SECURITY_PATCHES and SECURITY_REPLACES.
     """
     vdir = os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks", "Security.framework",
                         "Versions", "A")
@@ -1307,13 +1319,14 @@ def security(src, sysroot, work, out):
             shutil.rmtree(dest)
         os.makedirs(dest)
         for h in security_public(src, tag):
-            source = next((os.path.join(p, "lib", h) for p in projects
-                           if os.path.exists(os.path.join(src, p, "lib", h))), None)
+            # The headers are in lib/ (libsecurity_ssl of 10.8: Security/).
+            source = next((os.path.join(p, d, h) for p in projects for d in ("lib", "Security")
+                           if os.path.exists(os.path.join(src, p, d, h))), None)
             if source is None:
                 sys.exit("Security %s: no project has %s" % (release, h))
             with open(os.path.join(src, source), encoding="latin-1") as f:
                 text = f.read()
-            if "BUT_DEPRECATED_IN_MAC_OS_X_VERSION_10_8" in text:
+            if release < "10.8" and "BUT_DEPRECATED_IN_MAC_OS_X_VERSION_10_8" in text:
                 text = SECURITY_108_NOTICE % source + text.replace(
                     "_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_10_8", "")
             whats = []
@@ -1337,9 +1350,10 @@ def security(src, sysroot, work, out):
         os.symlink(os.path.join("..", "..", "Headers"), link)
     return n
 
-# CoreFoundation of 10.6 and 10.7: (release, CF project, our own headers).
+# CoreFoundation of 10.6, 10.7 and 10.8: (release, CF project, our own headers).
 COREFOUNDATIONS = [("10.6", "CF-550.43", ["CFURLEnumerator.h"]),
-                   ("10.7", "CF-635.21", ["CFURLEnumerator.h", "CFFileSecurity.h"])]
+                   ("10.7", "CF-635.21", ["CFURLEnumerator.h", "CFFileSecurity.h"]),
+                   ("10.8", "CF-744.19", ["CFURLEnumerator.h", "CFFileSecurity.h", "CFUtilities.h"])]
 
 # The public headers of CoreFoundation.framework that the CF project has.
 CF_PUBLIC = ["CFArray.h", "CFBag.h", "CFBase.h", "CFBinaryHeap.h", "CFBitVector.h", "CFBundle.h",
@@ -1390,10 +1404,10 @@ CF_NOTICE = """/*
 
 
 def corefoundation(src, sysroot, work, out):
-    """CoreFoundation of 10.6 and 10.7: the public headers of CF-550.43 and CF-635.21.
+    """CoreFoundation of 10.6 to 10.8: the public headers of CF-550.43, CF-635.21 and CF-744.19.
 
-    The headers of 10.7 go to CoreFoundation.framework/Versions/A/Headers,
-    those of 10.6 to Versions/A/Headers.10.6. Versions/A/Headers.10.5 is
+    The headers of 10.8 go to CoreFoundation.framework/Versions/A/Headers,
+    those of 10.6 and 10.7 to Versions/A/Headers.10.6 and Headers.10.7. Versions/A/Headers.10.5 is
     a link to the Headers folder of the framework (10.0 to 10.5). The CF
     project is the open source build, which leaves out some public
     headers and declarations. The headers are our own (CF_OWN of

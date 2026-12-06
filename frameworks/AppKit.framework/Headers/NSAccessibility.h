@@ -401,3 +401,8 @@ APPKIT_EXTERN NSString *const NSAccessibilityIdentifierAttribute AVAILABLE_MAC_O
 APPKIT_EXTERN NSString *const NSAccessibilityPopoverRole AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 APPKIT_EXTERN NSString *const NSAccessibilityFullScreenButtonSubrole AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* The menu extras of the menu bar (10.8 and later). */
+APPKIT_EXTERN NSString *const NSAccessibilityExtrasMenuBarAttribute AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif

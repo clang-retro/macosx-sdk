@@ -264,3 +264,8 @@ AVF_EXPORT NSString *const AVMetadataiTunesMetadataKeyTrackNumber;
 AVF_EXPORT NSString *const AVMetadataiTunesMetadataKeyTrackSubTitle;
 AVF_EXPORT NSString *const AVMetadataiTunesMetadataKeyUserComment;
 AVF_EXPORT NSString *const AVMetadataiTunesMetadataKeyUserGenre;
+
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+AVF_EXPORT NSString *const AVMetadataQuickTimeUserDataKeyTaggedCharacteristic;
+#endif

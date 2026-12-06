@@ -54,5 +54,6 @@
 #include <CoreGraphics/CGRemoteOperation.h>
 #include <CoreGraphics/CGSession.h>
 #include <CoreGraphics/CGWindow.h>
+#include <CoreGraphics/CGDisplayStream.h>
 
 #endif

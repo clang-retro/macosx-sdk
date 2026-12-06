@@ -593,9 +593,9 @@ enum
 	errSecInvalidModifyMode						= -67879,	/* The modify mode is not valid. */
 	errSecMissingRequiredExtension					= -67880,	/* A required certificate extension is missing. */
 	errSecExtendedKeyUsageNotCritical				= -67881,	/* The extended key usage extension was not marked critical. */
-	errSecTimestampMissing                      = -67882,	/* A timestamp was expected but was not found. */
-    errSecTimestampInvalid                      = -67883,	/* The timestamp was not valid. */
-    errSecTimestampNotTrusted                   = -67884,	/* The timestamp was not trusted. */
+	errSecTimestampMissing						= -67882,	/* A timestamp was expected but was not found. */
+	errSecTimestampInvalid						= -67883,	/* The timestamp was not valid. */
+	errSecTimestampNotTrusted					= -67884,	/* The timestamp was not trusted. */
 	errSecTimestampServiceNotAvailable			= -67885,	/* The timestamp service is not available. */
 	errSecTimestampBadAlg						= -67886,	/* An unrecognized or unsupported Algorithm Identifier in timestamp. */
 	errSecTimestampBadRequest					= -67887,	/* The timestamp transaction is not permitted or supported. */
