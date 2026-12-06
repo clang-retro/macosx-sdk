@@ -73,3 +73,20 @@
 - (void)setVerticalRulerView:(NSRulerView *)ruler;
 - (NSRulerView *)verticalRulerView;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+@interface NSScrollView (NSMagnification)
+@property BOOL allowsMagnification;
+@property CGFloat magnification;
+@property CGFloat maxMagnification;
+@property CGFloat minMagnification;
+/* Magnify the content so that RECT fills the view. */
+- (void)magnifyToFitRect:(NSRect)rect;
+/* Magnify the content and keep POINT at the same location. */
+- (void)setMagnification:(CGFloat)magnification centeredAtPoint:(NSPoint)point;
+@end
+
+/* Posted at the start and the end of a magnify gesture (10.8 and later). */
+APPKIT_EXTERN NSString *const NSScrollViewWillStartLiveMagnifyNotification AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+APPKIT_EXTERN NSString *const NSScrollViewDidEndLiveMagnifyNotification AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif

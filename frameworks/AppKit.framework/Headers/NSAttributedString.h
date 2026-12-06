@@ -207,3 +207,10 @@ APPKIT_EXTERN NSString *const NSTextLayoutSectionsAttribute AVAILABLE_MAC_OS_X_V
 APPKIT_EXTERN NSString *const NSTextLayoutSectionOrientation AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 APPKIT_EXTERN NSString *const NSTextLayoutSectionRange AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* The alternatives of a text range, an NSTextAlternatives object (10.8 and later). */
+APPKIT_EXTERN NSString *const NSTextAlternativesAttributeName AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+/* Use screen fonts to show the document, an NSNumber (10.8 and later). */
+APPKIT_EXTERN NSString *const NSUsesScreenFontsDocumentAttribute AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif

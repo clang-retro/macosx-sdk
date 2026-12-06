@@ -236,3 +236,8 @@ APPKIT_EXTERN NSString *const NSApplicationDidFinishRestoringWindowsNotification
 APPKIT_EXTERN NSString *const NSApplicationLaunchIsDefaultLaunchKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 APPKIT_EXTERN NSString *const NSApplicationLaunchRemoteNotificationKey AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* The user notification that launched the application (10.8 and later). */
+APPKIT_EXTERN NSString *const NSApplicationLaunchUserNotificationKey AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif

@@ -204,6 +204,9 @@
 #endif
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1070
 #import <AppKit/NSPopover.h>
+#import <AppKit/NSPageController.h>
+#import <AppKit/NSSharingService.h>
+#import <AppKit/NSTextAlternatives.h>
 #import <AppKit/NSLayoutConstraint.h>
 #import <AppKit/NSDraggingItem.h>
 #import <AppKit/NSDraggingSession.h>
