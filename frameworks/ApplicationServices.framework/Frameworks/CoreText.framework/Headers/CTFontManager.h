@@ -88,6 +88,14 @@ CG_EXTERN CTFontManagerAutoActivationSetting CTFontManagerGetAutoActivationSetti
 CG_EXTERN const CFStringRef kCTFontManagerRegisteredFontsChangedNotification AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* Make a font descriptor from the font data DATA. */
+CG_EXTERN CTFontDescriptorRef CTFontManagerCreateFontDescriptorFromData(CFDataRef data) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+/* Register or unregister the graphics font FONT for the process. */
+CG_EXTERN bool CTFontManagerRegisterGraphicsFont(CGFontRef font, CFErrorRef *error) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN bool CTFontManagerUnregisterGraphicsFont(CGFontRef font, CFErrorRef *error) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

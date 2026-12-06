@@ -9,6 +9,8 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreGraphics/CoreGraphics.h>
 
+#include <ImageIO/CGImageMetadata.h>
+
 CG_EXTERN_C_BEGIN
 
 typedef struct CGImageSource *CGImageSourceRef;
@@ -49,6 +51,11 @@ CG_EXTERN void CGImageSourceUpdateData(CGImageSourceRef isrc, CFDataRef data, bo
 CG_EXTERN void CGImageSourceUpdateDataProvider(CGImageSourceRef isrc, CGDataProviderRef provider, bool final) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN CGImageSourceStatus CGImageSourceGetStatus(CGImageSourceRef isrc) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN CGImageSourceStatus CGImageSourceGetStatusAtIndex(CGImageSourceRef isrc, size_t index) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* Return the XMP metadata of the image at INDEX. */
+CG_EXTERN CGImageMetadataRef CGImageSourceCopyMetadataAtIndex(CGImageSourceRef isrc, size_t index, CFDictionaryRef options) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif
 
 CG_EXTERN_C_END
 

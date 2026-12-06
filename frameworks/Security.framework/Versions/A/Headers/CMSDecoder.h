@@ -315,10 +315,10 @@ OSStatus CMSDecoderCopyContent(
  * This cannot be called until after CMSDecoderFinalizeMessage() is called. 
  */
 OSStatus CMSDecoderCopySignerSigningTime(
-       CMSDecoderRef           cmsDecoder,
-       size_t                          signerIndex,
-       CFAbsoluteTime      *signingTime)                       /* RETURNED */
-    __OSX_AVAILABLE_STARTING(__MAC_10_7, __IPHONE_NA);
+	CMSDecoderRef		cmsDecoder,
+	size_t				signerIndex,
+	CFAbsoluteTime      *signingTime)			/* RETURNED */
+    __OSX_AVAILABLE_STARTING(__MAC_10_8, __IPHONE_NA);
 
 /*
  * Obtain the timestamp of signer 'signerIndex' of a CMS message, if
@@ -331,10 +331,10 @@ OSStatus CMSDecoderCopySignerSigningTime(
  * This cannot be called until after CMSDecoderFinalizeMessage() is called. 
  */
 OSStatus CMSDecoderCopySignerTimestamp(
-       CMSDecoderRef           cmsDecoder,
-       size_t                          signerIndex,
-       CFAbsoluteTime      *timestamp)                 /* RETURNED */
-    __OSX_AVAILABLE_STARTING(__MAC_10_7, __IPHONE_NA);
+	CMSDecoderRef		cmsDecoder,
+	size_t				signerIndex,
+	CFAbsoluteTime      *timestamp)			/* RETURNED */
+    __OSX_AVAILABLE_STARTING(__MAC_10_8, __IPHONE_NA);
 
 /*
  * Obtain an array of the certificates in a timestamp response. Elements of the 
@@ -352,7 +352,7 @@ OSStatus CMSDecoderCopySignerTimestampCertificates(
 	CMSDecoderRef		cmsDecoder,
 	size_t				signerIndex,            /* usually 0 */
 	CFArrayRef          *certificateRefs)       /* RETURNED */
-    __OSX_AVAILABLE_STARTING(__MAC_10_7, __IPHONE_NA);
+    __OSX_AVAILABLE_STARTING(__MAC_10_8, __IPHONE_NA);
 
 #ifdef __cplusplus
 }

@@ -387,7 +387,7 @@ representation is implied */
 #define APPLE_EXTENSION_AAI_INTERMEDIATE           APPLE_EXTENSION_INTERMEDIATE_MARKER, 3
 #define APPLE_EXTENSION_AAI_INTERMEDIATE_LENGTH    APPLE_EXTENSION_OID_LENGTH + 1
 
-/*
+/* 
  *  Apple Apple ID Intermediate Marker (New subCA, no longer shared with push notification server cert issuer 
  *
  *  appleCertificateExtensionAppleIDIntermediate ::= 

@@ -9,5 +9,6 @@
 #include <ImageIO/CGImageSource.h>
 #include <ImageIO/CGImageDestination.h>
 #include <ImageIO/CGImageProperties.h>
+#include <ImageIO/CGImageMetadata.h>
 
 #endif

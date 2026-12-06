@@ -1,0 +1,46 @@
+/*
+ * CFAttributedString.h: attributed strings: strings with attributes on ranges of characters.
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception). Written from the public
+ * Core Foundation documentation.
+ */
+#if !defined(__COREFOUNDATION_CFATTRIBUTEDSTRING__)
+#define __COREFOUNDATION_CFATTRIBUTEDSTRING__ 1
+
+#include <CoreFoundation/CFBase.h>
+#include <CoreFoundation/CFString.h>
+#include <CoreFoundation/CFDictionary.h>
+
+#if defined(__cplusplus)
+extern "C" {
+#endif
+
+typedef const struct __CFAttributedString *CFAttributedStringRef;
+typedef struct __CFAttributedString *CFMutableAttributedStringRef;
+
+CF_EXPORT CFTypeID CFAttributedStringGetTypeID(void) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFAttributedStringRef CFAttributedStringCreate(CFAllocatorRef alloc, CFStringRef str, CFDictionaryRef attributes) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFAttributedStringRef CFAttributedStringCreateWithSubstring(CFAllocatorRef alloc, CFAttributedStringRef aStr, CFRange range) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFAttributedStringRef CFAttributedStringCreateCopy(CFAllocatorRef alloc, CFAttributedStringRef aStr) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFStringRef CFAttributedStringGetString(CFAttributedStringRef aStr) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFIndex CFAttributedStringGetLength(CFAttributedStringRef aStr) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFDictionaryRef CFAttributedStringGetAttributes(CFAttributedStringRef aStr, CFIndex loc, CFRange *effectiveRange) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFTypeRef CFAttributedStringGetAttribute(CFAttributedStringRef aStr, CFIndex loc, CFStringRef attrName, CFRange *effectiveRange) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFDictionaryRef CFAttributedStringGetAttributesAndLongestEffectiveRange(CFAttributedStringRef aStr, CFIndex loc, CFRange inRange, CFRange *longestEffectiveRange) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFTypeRef CFAttributedStringGetAttributeAndLongestEffectiveRange(CFAttributedStringRef aStr, CFIndex loc, CFStringRef attrName, CFRange inRange, CFRange *longestEffectiveRange) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+CF_EXPORT CFMutableAttributedStringRef CFAttributedStringCreateMutableCopy(CFAllocatorRef alloc, CFIndex maxLength, CFAttributedStringRef aStr) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFMutableAttributedStringRef CFAttributedStringCreateMutable(CFAllocatorRef alloc, CFIndex maxLength) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT void CFAttributedStringReplaceString(CFMutableAttributedStringRef aStr, CFRange range, CFStringRef replacement) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT CFMutableStringRef CFAttributedStringGetMutableString(CFMutableAttributedStringRef aStr) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT void CFAttributedStringSetAttributes(CFMutableAttributedStringRef aStr, CFRange range, CFDictionaryRef replacement, Boolean clearOtherAttributes) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT void CFAttributedStringSetAttribute(CFMutableAttributedStringRef aStr, CFRange range, CFStringRef attrName, CFTypeRef value) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT void CFAttributedStringRemoveAttribute(CFMutableAttributedStringRef aStr, CFRange range, CFStringRef attrName) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT void CFAttributedStringReplaceAttributedString(CFMutableAttributedStringRef aStr, CFRange range, CFAttributedStringRef replacement) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT void CFAttributedStringBeginEditing(CFMutableAttributedStringRef aStr) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+CF_EXPORT void CFAttributedStringEndEditing(CFMutableAttributedStringRef aStr) AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+
+#if defined(__cplusplus)
+}
+#endif
+
+#endif /* ! __COREFOUNDATION_CFATTRIBUTEDSTRING__ */

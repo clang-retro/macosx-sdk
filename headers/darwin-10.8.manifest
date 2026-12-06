@@ -5,12 +5,16 @@
 # xnu-2050 and Libc-825 builds do for the installed headers.
 # grp.h and pwd.h are those of Libc-763 (the Libinfo of 10.8 is not
 # open source), with the functions of 10.8 that headers/patches-10.8 adds.
+# ConditionalMacros.h and MacTypes.h are new in /usr/include in 10.8 (the
+# Security headers include them from there).
 CommonCrypto/CommonCrypto.h	CommonCrypto-60027/CommonCrypto/CommonCrypto.h	copy
 CommonCrypto/CommonCryptor.h	CommonCrypto-60027/CommonCrypto/CommonCryptor.h	copy
 CommonCrypto/CommonDigest.h	CommonCrypto-60027/CommonCrypto/CommonDigest.h	copy
 CommonCrypto/CommonHMAC.h	CommonCrypto-60027/CommonCrypto/CommonHMAC.h	copy
 CommonCrypto/CommonKeyDerivation.h	CommonCrypto-60027/CommonCrypto/CommonKeyDerivation.h	copy
 CommonCrypto/CommonSymmetricKeywrap.h	CommonCrypto-60027/CommonCrypto/CommonSymmetricKeywrap.h	copy
+ConditionalMacros.h	CarbonHeaders-18.1/ConditionalMacros.h	copy
+MacTypes.h	CarbonHeaders-18.1/MacTypes.h	copy
 NSSystemDirectories.h	Libc-825.40.1/include/NSSystemDirectories.h	libc108
 _locale.h	Libc-825.40.1/include/_locale.h	libc108
 _structs.h	Libc-825.40.1/include/_structs.h	libc108

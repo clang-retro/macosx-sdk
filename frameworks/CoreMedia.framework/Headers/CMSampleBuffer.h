@@ -174,6 +174,9 @@ CM_EXPORT const CFStringRef kCMSampleBufferConduitNotification_UpcomingOutputPTS
 CM_EXPORT const CFStringRef kCMSampleBufferConduitNotificationParameter_UpcomingOutputPTSRangeMayOverlapQueuedOutputPTSRange
     CM_AVAILABLE_10_7;
 CM_EXPORT const CFStringRef kCMSampleBufferConduitNotificationParameter_MinUpcomingOutputPTS CM_AVAILABLE_10_7;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+CM_EXPORT const CFStringRef kCMSampleBufferConduitNotificationParameter_MaxUpcomingOutputPTS CM_AVAILABLE_10_8;
+#endif
 
 /* Return the number of samples of a sample buffer. */
 CM_EXPORT CMItemCount CMSampleBufferGetNumSamples(CMSampleBufferRef sbuf) CM_AVAILABLE_10_7;
