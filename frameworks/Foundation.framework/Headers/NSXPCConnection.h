@@ -5,10 +5,11 @@
  * Written from the published Foundation documentation.
  */
 #import <Foundation/NSObject.h>
-#include <dispatch/dispatch.h>
-#include <bsm/audit.h>
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+
+#include <dispatch/dispatch.h>
+#include <bsm/audit.h>
 
 @class NSMutableDictionary, NSString, NSOperationQueue, NSSet, NSLock, NSError;
 @class NSXPCConnection, NSXPCListener, NSXPCInterface, NSXPCListenerEndpoint;

@@ -4,9 +4,10 @@
  * Written from the published Foundation documentation.
  */
 #import <Foundation/NSObject.h>
-#include <uuid/uuid.h>
 
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+
+#include <uuid/uuid.h>
 
 @class NSString;
 
