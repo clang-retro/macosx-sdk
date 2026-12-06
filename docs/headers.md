@@ -1358,17 +1358,18 @@ Each changed file has a notice. The code signing headers are not in
 
 ## OpenCL, IOSurface and CGLDevice.h
 
-`OpenCL.framework` (10.6 and 10.7) has the OpenCL 1.0 headers on 10.6
-and the OpenCL 1.1 headers on 10.7. The headers of 10.7 are in
-`frameworks/OpenCL.framework/Versions/A/Headers`, the headers of 10.6
-in `Versions/A/Headers.10.6` (see Ruby for this rule).
+`OpenCL.framework` (10.6 to 10.8) has the OpenCL 1.0 headers on 10.6,
+the OpenCL 1.1 headers on 10.7 and the OpenCL 1.2 headers on 10.8. The
+headers of 10.8 are in `frameworks/OpenCL.framework/Versions/A/Headers`,
+the headers of 10.6 and 10.7 in `Versions/A/Headers.10.6` and
+`Versions/A/Headers.10.7` (see Ruby for this rule).
 
 `tools/install-libheaders.py opencl` installs the Khronos files from the
-snapshots of the OpenCL 1.0 and 1.1 headers in
+snapshots of the OpenCL 1.0, 1.1 and 1.2 headers in
 https://github.com/KhronosGroup/OpenCL-Headers. The files are not
 changed. `cl.h`, `cl_gl.h` and `opencl.h` come from the snapshot of
-the version. `cl_ext.h` and `cl_platform.h` come from the 1.1 snapshot
-for both releases, because only the 1.1 `cl_ext.h` has the Mac OS X
+the version. On 10.6, `cl_ext.h` and `cl_platform.h` come from the 1.1
+snapshot, because only the 1.1 `cl_ext.h` has the Mac OS X
 extensions of 10.6 (`clSetMemObjectDestructorAPPLE` and the logging
 functions).
 
@@ -1381,10 +1382,10 @@ OS X:
   `clCreateImageFromIOSurface2DAPPLE` and `clSetKernelArgByNameAPPLE`
   (Mac OS X declares the last one in `cl_ext.h`, which is the Khronos
   file here).
-- `gcl.h` (10.7): the Grand Central Dispatch interface of OpenCL
+- `gcl.h` (10.7 and 10.8): the Grand Central Dispatch interface of OpenCL
   (`gcl_create_dispatch_queue`, `gcl_malloc`, `gcl_create_image`,
   `gcl_get_supported_image_formats` and the other documented functions).
-- `gcl_priv.h` (10.7): the functions that only the code that Xcode makes
+- `gcl_priv.h` (10.7 and 10.8): the functions that only the code that Xcode makes
   from `.cl` files calls (`gclExecKernelAPPLE` and others), as in Mac
   OS X.
 - `IOSurface.framework` (`IOSurface.h`, `IOSurfaceAPI.h`,
@@ -1964,8 +1965,42 @@ from the 10.8 sysroot: the ledger and firewall headers of xnu,
 source, so the 10.8 sysroot keeps the Libm-2026 `math.h` and `fenv.h`
 of 10.7.
 
-For now, the XPC headers and the framework headers of the 10.8 sysroot
-are those of 10.7, without the APIs that 10.8 removed.
+`ConditionalMacros.h` and `MacTypes.h` of CarbonHeaders-18.1 are new
+in `/usr/include` of 10.8, because the 10.8 Security headers include
+them from there.
+
+The XPC headers of 10.8 are those of 10.7: 10.8 exports no new public
+XPC functions. The framework headers of 10.8 are described in the next
+section.
+
+## The framework headers of 10.8
+
+The 10.8 sysroot has the framework headers of 10.7, without the APIs
+that 10.8 removed, and these changes:
+
+- Open source headers. CoreFoundation comes from CF-744.19 and
+  Security from Security-55179.13 (`tools/install-libheaders.py
+  corefoundation security`). In 10.8 the libsecurity projects are
+  folders of the Security project. The 10.7 headers are in
+  `Versions/A/Headers.10.7`. `headers/own-cf/CFUtilities.h`
+  (`CFCopyHomeDirectoryURL`) is our own.
+- New frameworks, written from the published documentation: Accounts,
+  Social, EventKit, GameKit, GLKit, SceneKit and Video Toolbox. Accounts,
+  Social, EventKit and GLKit have only an x86_64 library.
+- New declarations in the frameworks of 10.7, in
+  `MAC_OS_X_VERSION_MAX_ALLOWED >= 1080` blocks: the Foundation classes
+  `NSUUID`, `NSByteCountFormatter`, `NSUserNotification`,
+  `NSUserScriptTask` and `NSXPCConnection` (and the `NSSecureCoding`
+  protocol); the AppKit classes `NSPageController`, `NSSharingService`
+  and `NSTextAlternatives`; the AVFoundation classes
+  `AVPlayerItemVideoOutput`, `AVSampleBufferDisplayLayer` and
+  `AVMediaSelectionGroup`; Core Media clocks and timebases (`CMSync.h`,
+  `CMAudioClock.h`, `CMMemoryPool.h`); Image I/O metadata
+  (`CGImageMetadata.h`); `CGDisplayStream.h`; and the constants and
+  functions of 10.8 of these frameworks and of Core Text.
+
+`tests/link/frameworks108.m` and `frameworks108x.m` (x86_64) link
+against the new frameworks.
 
 ## Core Media (10.7)
 
