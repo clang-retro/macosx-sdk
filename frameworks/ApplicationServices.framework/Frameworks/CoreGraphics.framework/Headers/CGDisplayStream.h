@@ -12,7 +12,17 @@
 #include <CoreGraphics/CGError.h>
 #include <CoreFoundation/CoreFoundation.h>
 
-#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* The stream API needs IOSurface and libdispatch. A sysroot without them
+   leaves the API out. */
+#if defined(__has_include)
+#if __has_include(<IOSurface/IOSurface.h>) && __has_include(<dispatch/dispatch.h>)
+#define __CG_DISPLAY_STREAM_DEPS 1
+#endif
+#else
+#define __CG_DISPLAY_STREAM_DEPS 1
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080 && defined(__CG_DISPLAY_STREAM_DEPS)
 
 #include <IOSurface/IOSurface.h>
 #include <dispatch/dispatch.h>
