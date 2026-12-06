@@ -92,6 +92,11 @@ CG_EXTERN CGError CGSetLocalEventsFilterDuringSuppressionState(CGEventFilterMask
 /* The old spelling of CGSetLocalEventsFilterDuringSuppressionState. */
 CG_EXTERN CGError CGSetLocalEventsFilterDuringSupressionState(CGEventFilterMask filter, CGEventSuppressionState state) AVAILABLE_MAC_OS_X_VERSION_10_0_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* Return a send right to the port of the window server (10.8 and later). */
+CG_EXTERN mach_port_t CGWindowServerCreateServerPort(void) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

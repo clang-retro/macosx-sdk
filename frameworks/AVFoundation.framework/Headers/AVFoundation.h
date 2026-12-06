@@ -29,13 +29,16 @@
 #import <AVFoundation/AVCompositionTrackSegment.h>
 #import <AVFoundation/AVError.h>
 #import <AVFoundation/AVMediaFormat.h>
+#import <AVFoundation/AVMediaSelectionGroup.h>
 #import <AVFoundation/AVMetadataFormat.h>
 #import <AVFoundation/AVMetadataItem.h>
 #import <AVFoundation/AVPlayer.h>
 #import <AVFoundation/AVPlayerItem.h>
+#import <AVFoundation/AVPlayerItemOutput.h>
 #import <AVFoundation/AVPlayerItemProtectedContentAdditions.h>
 #import <AVFoundation/AVPlayerItemTrack.h>
 #import <AVFoundation/AVPlayerLayer.h>
+#import <AVFoundation/AVSampleBufferDisplayLayer.h>
 #import <AVFoundation/AVSynchronizedLayer.h>
 #import <AVFoundation/AVTime.h>
 #import <AVFoundation/AVTimedMetadataGroup.h>

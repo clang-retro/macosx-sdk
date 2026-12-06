@@ -136,3 +136,14 @@ AVF_EXPORT NSString *const AVURLAssetReferenceRestrictionsKey;
 - (AVAssetTrack *)compatibleTrackForCompositionTrack:(AVCompositionTrack *)compositionTrack;
 
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+@class AVMediaSelectionGroup;
+
+@interface AVAsset (AVAssetMediaSelection)
+/* The characteristics of the media selection groups of the asset. */
+@property(nonatomic, readonly) NSArray *availableMediaCharacteristicsWithMediaSelectionOptions;
+/* Return the media selection group for MEDIACHARACTERISTIC, or nil. */
+- (AVMediaSelectionGroup *)mediaSelectionGroupForMediaCharacteristic:(NSString *)mediaCharacteristic;
+@end
+#endif

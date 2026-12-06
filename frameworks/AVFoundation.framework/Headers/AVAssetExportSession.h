@@ -74,3 +74,9 @@ AVF_EXPORT NSString *const AVAssetExportPresetPassthrough;
 - (id)initWithAsset:(AVAsset *)asset presetName:(NSString *)presetName;
 
 @end
+
+/* The preset of 10.8. */
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+AVF_EXPORT NSString *const AVAssetExportPresetAppleM4V1080pHD;
+#endif

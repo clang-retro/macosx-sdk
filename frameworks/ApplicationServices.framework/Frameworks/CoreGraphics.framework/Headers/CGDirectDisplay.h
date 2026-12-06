@@ -175,6 +175,16 @@ CG_EXTERN CGImageRef CGDisplayCreateImage(CGDirectDisplayID displayID) AVAILABLE
 CG_EXTERN CGImageRef CGDisplayCreateImageForRect(CGDirectDisplayID display, CGRect rect) AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* Return the size of MODE in pixels (10.8 and later). */
+CG_EXTERN size_t CGDisplayModeGetPixelWidth(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+CG_EXTERN size_t CGDisplayModeGetPixelHeight(CGDisplayModeRef mode) AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+
+/* The option of CGDisplayCopyAllDisplayModes that also returns the
+   low resolution modes of the HiDPI modes, a CFBoolean. */
+CG_EXTERN const CFStringRef kCGDisplayShowDuplicateLowResolutionModes AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif
+
 CG_EXTERN_C_END
 
 #endif

@@ -171,3 +171,14 @@ AVF_EXPORT NSString *const AVPlayerItemTimeJumpedNotification;
 @property(readonly, nonatomic) NSString *URI;
 
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+@class AVMediaSelectionGroup, AVMediaSelectionOption;
+
+@interface AVPlayerItem (AVPlayerItemMediaSelection)
+/* Select MEDIASELECTIONOPTION of MEDIASELECTIONGROUP (nil: no option). */
+- (void)selectMediaOption:(AVMediaSelectionOption *)mediaSelectionOption inMediaSelectionGroup:(AVMediaSelectionGroup *)mediaSelectionGroup;
+/* Return the selected option of MEDIASELECTIONGROUP. */
+- (AVMediaSelectionOption *)selectedMediaOptionInMediaSelectionGroup:(AVMediaSelectionGroup *)mediaSelectionGroup;
+@end
+#endif

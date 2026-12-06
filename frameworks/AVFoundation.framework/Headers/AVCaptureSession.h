@@ -152,3 +152,10 @@ AVF_EXPORT NSString *const AVCaptureSessionRuntimeErrorNotification;
 - (void)stopRunning;
 
 @end
+
+/* The iFrame presets of 10.8. */
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+AVF_EXPORT NSString *const AVCaptureSessionPresetiFrame960x540;
+AVF_EXPORT NSString *const AVCaptureSessionPresetiFrame1280x720;
+#endif
