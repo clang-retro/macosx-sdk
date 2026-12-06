@@ -126,7 +126,16 @@ for release in "$@"; do
     esac
     case $release in
     10.[0-7]) ;;
-    *) build "$arch" "$release" mountainlion "$here/link/mountainlion.c" ;;
+    *) build "$arch" "$release" mountainlion "$here/link/mountainlion.c"
+       build "$arch" "$release" frameworks108 "$here/link/frameworks108.m" -fblocks \
+         -framework GameKit -framework SceneKit -framework VideoToolbox -framework CoreMedia \
+         -framework CoreVideo -framework ImageIO -framework Cocoa -lobjc
+       # Accounts, Social, EventKit and GLKit have no i386 library.
+       if [ "$arch" = x86_64 ]; then
+         build "$arch" "$release" frameworks108x "$here/link/frameworks108x.m" -fblocks \
+           -framework Accounts -framework Social -framework EventKit -framework GLKit \
+           -framework OpenGL -framework Foundation -lobjc
+       fi ;;
     esac
     case $release in
     10.[0-5]) ;;

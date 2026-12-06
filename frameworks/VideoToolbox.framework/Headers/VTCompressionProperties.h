@@ -1,0 +1,87 @@
+/*
+ * VTCompressionProperties.h: the properties of a compression session.
+ * Part of clang-retro macosx-sdk (Apache-2.0 WITH LLVM-exception).
+ * Written from the published Video Toolbox documentation.
+ */
+#ifndef VTCOMPRESSIONPROPERTIES_H
+#define VTCOMPRESSIONPROPERTIES_H
+
+#include <VideoToolbox/VTBase.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/* The property keys. */
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_AllowFrameReordering VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_AllowTemporalCompression VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_AspectRatio16x9 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_AverageBitRate VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_CleanAperture VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_ColorPrimaries VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_DataRateLimits VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_Depth VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_ExpectedDuration VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_ExpectedFrameRate VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_FieldCount VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_FieldDetail VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_ICCProfile VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_MaxFrameDelayCount VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_MaxH264SliceBytes VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_MaxKeyFrameInterval VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_MaxKeyFrameIntervalDuration VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_MoreFramesAfterEnd VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_MoreFramesBeforeStart VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_NumberOfPendingFrames VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_PixelAspectRatio VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_PixelBufferPoolIsShared VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_PixelTransferProperties VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_ProfileLevel VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_ProgressiveScan VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_Quality VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_SourceFrameCount VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_TransferFunction VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_VideoEncoderPixelBufferAttributes VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTCompressionPropertyKey_YCbCrMatrix VT_AVAILABLE_10_8;
+
+/* The profiles and levels of kVTCompressionPropertyKey_ProfileLevel. */
+VT_EXPORT const CFStringRef kVTProfileLevel_H263_Profile0_Level10 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H263_Profile0_Level45 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H263_Profile3_Level45 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Baseline_1_3 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Baseline_3_0 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Baseline_3_1 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Baseline_3_2 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Baseline_4_1 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Extended_5_0 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_High_5_0 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Main_3_0 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Main_3_1 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Main_3_2 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Main_4_0 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Main_4_1 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_H264_Main_5_0 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_AdvancedSimple_L0 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_AdvancedSimple_L1 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_AdvancedSimple_L2 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_AdvancedSimple_L3 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_AdvancedSimple_L4 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_Main_L2 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_Main_L3 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_Main_L4 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_Simple_L0 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_Simple_L1 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_Simple_L2 VT_AVAILABLE_10_8;
+VT_EXPORT const CFStringRef kVTProfileLevel_MP4V_Simple_L3 VT_AVAILABLE_10_8;
+
+/* The keys of the frame options of VTCompressionSessionEncodeFrame. */
+VT_EXPORT const CFStringRef kVTEncodeFrameOptionKey_ForceKeyFrame VT_AVAILABLE_10_8;
+
+/* The key of the encoder specification that selects an encoder. */
+VT_EXPORT const CFStringRef kVTVideoEncoderSpecification_EncoderID VT_AVAILABLE_10_8;
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
