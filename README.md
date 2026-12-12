@@ -13,17 +13,30 @@ Completeness: 99% ([per release](docs/completeness.md))
 
 ## Quick start
 
-`./build-sysroot.sh` makes one sysroot for each release in `sysroots/`.
-Then compile a program:
+Install the compiler and the Mac OS X sysroots with one command
+(Linux x86_64):
 
-    clang -isysroot sysroots/macosx10.4 hello.c -o hello
+```sh
+curl -fsSL https://clang-retro.github.io/install.sh | sh -s -- macosx
+export PATH="$HOME/.local/opt/clang-retro/bin:$PATH"
+clang --target=powerpc-apple-macosx10.4 -isysroot ~/.local/opt/clang-retro/sysroots/macosx10.4/MacOSX10.4.sdk -c hello.c
+```
 
-`tools/make-macos11.py` also makes a sysroot for 64-bit macOS 11 and
-later. Refer to [docs/macos11.md](docs/macos11.md).
+Or use the Docker image (any host that runs Docker):
+
+```sh
+docker run --rm -v "$PWD:/src" ghcr.io/clang-retro/macosx clang --target=powerpc-apple-macosx10.4 -isysroot /opt/clang-retro/sysroots/macosx10.4/MacOSX10.4.sdk -c hello.c
+```
+
+The toolchain does not have a linker for Mac OS X. To link a program, use Apple's `ld64` from cctools. Refer to [Building](docs/building.md).
+
+Refer to [Installing](docs/install.md) for all of the options, and to
+[Building](docs/building.md) to build the sysroot yourself.
 
 ## Documentation
 
-Refer to [docs/index.md](docs/index.md).
+Refer to [docs/index.md](docs/index.md) and
+[Installing](docs/install.md).
 
 ## License
 

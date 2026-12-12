@@ -43,6 +43,7 @@ The SDK has these parts:
 
 ## Contents
 
+- [Installing](install.md): the install script and the Docker image
 - [Building a sysroot](building.md)
 - [The export files](exports.md)
 - [The stub libraries](stubs.md)
