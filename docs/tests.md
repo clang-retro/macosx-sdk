@@ -124,8 +124,8 @@ value comes from the Darwin `copyfile.h`.
 ## macOS 11 link tests
 
 `tests/macos11-check.sh` compiles and links the programs of
-`tests/macos11` (C, C++ with libc++, and Cocoa with OpenGL) for x86_64
-and arm64, against the sysroot of `tools/make-macos11.py`. It uses
-clang-18 and ld64.lld. It does not run the programs.
+`tests/macos11` (C, C++ with libc++, libdispatch with Audio Toolbox,
+and Cocoa with OpenGL) for x86_64 and arm64, against the sysroot of
+`tools/make-macos11.py`. It uses clang-18 and ld64.lld. It does not run the programs.
 
     SYSROOT=sysroots/macos11 tests/macos11-check.sh

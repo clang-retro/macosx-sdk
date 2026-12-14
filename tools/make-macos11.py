@@ -11,7 +11,8 @@ clang with -isysroot and a target such as arm64-apple-macos11.
 
 Nothing in OUT comes from Apple's SDKs: the headers are the headers of
 BASE and of the Darwin open source projects, and the stubs come from the
-export files of this SDK and the ABI lists of LLVM's libc++.
+export files of this SDK and the ABI lists of LLVM's libc++. The
+libdispatch headers are those of libdispatch-228 (Apache-2.0).
 """
 import os
 import shutil
@@ -40,6 +41,21 @@ def copy_headers(base, out):
     shutil.copytree(base, out, symlinks=True, ignore=ignore)
 
 
+def copy_dispatch(out):
+    """Copy the libdispatch headers of Mac OS X 10.8 to usr/include of OUT.
+
+    The 10.5 sysroot has no dispatch/ headers. Framework headers such as
+    AudioToolbox/AudioQueue.h include <dispatch/dispatch.h> when the
+    release is 10.6 or later. The headers come from libdispatch-228
+    (Apache-2.0) in include-10.8/: dispatch/ and os/object.h.
+    """
+    for d in ("dispatch", "os"):
+        dst = os.path.join(out, "usr", "include", d)
+        if os.path.exists(dst):
+            shutil.rmtree(dst)
+        shutil.copytree(os.path.join(REPO, "include-10.8", d), dst)
+
+
 def main():
     """Make the sysroot OUT from BASE (see the module documentation)."""
     if len(sys.argv) != 3:
@@ -49,6 +65,7 @@ def main():
         shutil.rmtree(out)
     copy_headers(base, out)
     darwin.apply(out)
+    copy_dispatch(out)
     frameworks.apply(out)
     stubs.generate(REPO, out)
     print("built %s" % out)

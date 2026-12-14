@@ -30,6 +30,7 @@ build() {
 for arch in x86_64 arm64; do
   build $arch hello-c "$here/macos11/hello.c"
   build $arch hello-cxx "$here/macos11/hello.cpp" --driver-mode=g++ -std=c++17
+  build $arch dispatch "$here/macos11/dispatch.c" -framework AudioToolbox
   build $arch cocoa "$here/macos11/cocoa.m" -framework Cocoa -framework OpenGL -lobjc
 done
 [ "$fails" = 0 ] || { echo "$fails programs did not link"; exit 1; }
