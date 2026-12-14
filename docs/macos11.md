@@ -44,14 +44,18 @@ The script does these steps in order. Each step is one module in
      `$DARWIN_EXTSN`).
    - It adds `Availability.h`, the macOS 11 version macros and newer C
      library functions.
-3. `frameworks.py` changes the framework headers for LP64:
+3. It copies the libdispatch headers of Mac OS X 10.8
+   (`include-10.8/dispatch/` and `include-10.8/os/`, libdispatch-228,
+   Apache-2.0) to `usr/include`. Framework headers such as
+   `AudioToolbox/AudioQueue.h` include `dispatch/dispatch.h`.
+4. `frameworks.py` changes the framework headers for LP64:
    - NSInteger, NSUInteger and CGFloat are 64-bit types.
    - NSRect, NSPoint and NSSize are the CoreGraphics types.
    - The OpenGL types have their 64-bit sizes (`OpenGL/gltypes.h`).
    - `#pragma options align=mac68k` becomes `#pragma pack(2)`.
    - CoreGraphics, CoreText, ImageIO and ColorSync are also top-level
      frameworks.
-4. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
+5. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
    arm64, and installs the libc++ headers in `usr/include/c++/v1`.
 
 ## Sources of the stubs
@@ -76,7 +80,8 @@ To make `exports/macos11/*.exports` again:
   headers to keep away from parts that macOS 11 does not have.
 - There are no compiler-rt builtins. Code that uses `@available` does not
   link.
-- There are no `dispatch/` headers.
+- The `dispatch/` headers are the libdispatch-228 API of Mac OS X 10.8.
+  They do not have the interfaces that later releases added.
 - The Objective-C runtime headers are the old (objc4-274) API.
 - On x86_64, `struct stat` has 64-bit inodes. Define
   `_DARWIN_NO_64_BIT_INODE` for the old layout.
