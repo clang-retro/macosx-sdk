@@ -21,7 +21,7 @@ jobs:
   syntax:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Shell and Python syntax
         run: |
           for f in build-sysroot.sh crt/build.sh tests/*.sh tools/*.sh; do sh -n "$f"; done
@@ -33,14 +33,14 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           repository: clang-retro/dos-sdk
           path: dos-sdk
       - name: Cache cctools
         id: cctools
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: ${{ runner.temp }}/cctools-ppc
           key: cctools-ppc-${{ hashFiles('dos-sdk/scripts/build-cctools-ppc.sh', 'dos-sdk/scripts/cctools-ppc*.patch') }}
@@ -75,7 +75,7 @@ jobs:
           test -z "$(git status --porcelain include include-libs-10.6 include-libs-10.7)"
       # For 10.0 to 10.3, clang links its builtins (libclang_rt.ppc_osx.a)
       # in place of libcc_dynamic.a, which this SDK does not have.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: clang-retro/llvm
           path: llvm
@@ -104,7 +104,7 @@ jobs:
         run: CLANG=$RUNNER_TEMP/tc/bin/clang python3 tools/completeness.py >> "$GITHUB_STEP_SUMMARY"
       - name: Pack the sysroots
         run: tar -C sysroots -cJf macosx-sysroots.tar.xz .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: macosx-sysroots
           path: macosx-sysroots.tar.xz
