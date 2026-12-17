@@ -2481,6 +2481,10 @@ For 10.10 and later, `NSExtensionContext.h` declares
 `NSExtensionRequestHandling` protocol. The app extension frameworks
 (for example Finder Sync and Safari Services) use them.
 
+For 10.10 and later, `NSUserActivity.h` declares `NSUserActivity` and
+its delegate protocol. For 10.12 and later, `NSDateInterval.h` declares
+`NSDateInterval`. Intents uses them.
+
 ## Foundation of 10.7
 
 The 10.7 additions are in blocks that only

@@ -326,6 +326,47 @@ thus `MPSCoreTypes.h` declares it.
 - `VSSubscription`, `VSSubscriptionRegistrationCenter` and the error
   codes.
 
+## Network Extension (10.11)
+
+- `NEVPNManager`, `NEVPNConnection`, the IPsec and IKEv2 protocols and
+  the on demand rules.
+- `NETunnelProviderManager`, `NETunnelProviderProtocol`,
+  `NETunnelProviderSession`, `NEAppProxyProviderManager` and
+  `NEAppRule`.
+- `NEProvider`, `NETunnelProvider`, `NEPacketTunnelProvider`,
+  `NEPacketTunnelFlow` and `NEPacket`.
+- `NEAppProxyProvider` and the TCP and UDP flows.
+- The tunnel network settings: IPv4, IPv6, routes, DNS and proxies.
+- `NWEndpoint` and `NWHostEndpoint`.
+
+The classes `NWEndpoint` and `NWHostEndpoint` are in the Network
+library. Thus a program that uses them must also link
+`-framework Network`. The headers do not declare the content filter
+and DNS proxy classes, because macOS 10.14 does not support them.
+
+## Media Toolbox (10.9)
+
+- `MTAudioProcessingTap` and its callbacks.
+- `MTCopyLocalizedNameForMediaType`,
+  `MTCopyLocalizedNameForMediaSubType` and
+  `MTRegisterProfessionalVideoWorkflowFormatReaders`.
+
+## Audio Video Bridging (10.8)
+
+- `AVBMACAddress`, `AVBInterface` and `AVBEthernetInterface`.
+- `AVB17221Entity`, `AVB17221EntityDiscovery` and its delegate
+  protocol.
+
+The headers do not declare the ACMP, AECP and AEM interfaces.
+
+## Intents (10.12)
+
+- `INIntent`, `INIntentResponse`, `INInteraction`, `INExtension`, the
+  `INIntentHandlerProviding` protocol and `INPreferences`.
+- `INPerson`, `INPersonHandle`, `INSpeakableString` and `INImage`.
+- The send message, start audio call and start video call intents and
+  their responses.
+
 ## Tests
 
 `tests/macos11/metal.m` uses Metal Performance Shaders.
@@ -339,6 +380,8 @@ CloudKit, AVKit, Media Player and the Core Location geocoder.
 `tests/macos11/extensions.m` uses Finder Sync, Ad Support,
 AppleScriptObjC, Multipeer Connectivity, Safari Services, Notification
 Center, Business Chat, iTunes Library, Media Library, CryptoTokenKit,
-Media Accessibility and Video Subscriber Account.
+Media Accessibility and Video Subscriber Account. `tests/macos11/vpn.m`
+uses Network Extension, Media Toolbox, Audio Video Bridging and
+Intents.
 `tests/macos11/simd.cpp` uses simd from C++.
 See [Tests](tests.md#macos-11-link-tests).

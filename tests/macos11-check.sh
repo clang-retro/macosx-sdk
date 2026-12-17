@@ -60,6 +60,9 @@ for arch in x86_64 arm64; do
     -framework iTunesLibrary -framework MediaLibrary -framework CryptoTokenKit \
     -framework MediaAccessibility -framework VideoSubscriberAccount \
     -framework AppKit -framework Foundation
+  build $arch vpn "$here/macos11/vpn.m" -fobjc-arc -framework NetworkExtension \
+    -framework Network -framework MediaToolbox -framework CoreMedia \
+    -framework AudioVideoBridging -framework Intents -framework Foundation
   build $arch simd "$here/macos11/simd.cpp" --driver-mode=g++ -std=c++17
   hv=
   [ $arch = x86_64 ] && hv="-framework Hypervisor"
