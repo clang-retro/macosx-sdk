@@ -110,6 +110,30 @@ def copy_dispatch(out):
         f.write(text)
 
 
+def copy_macos11_frameworks(out):
+    """Copy the clean-room headers of frameworks-11/ into OUT.
+
+    These frameworks (for example Metal) are new in macOS 10.9 or later,
+    so the 10.x sysroots do not have them. Each one gets the layout of a
+    framework: Versions/A/Headers, Versions/Current -> A and
+    Headers -> Versions/Current/Headers. The stubs come later.
+    """
+    src_root = os.path.join(REPO, "frameworks-11")
+    for name in sorted(os.listdir(src_root)):
+        src = os.path.join(src_root, name, "Headers")
+        if not name.endswith(".framework") or not os.path.isdir(src):
+            continue
+        fw = os.path.join(out, "System", "Library", "Frameworks", name)
+        dst = os.path.join(fw, "Versions", "A", "Headers")
+        if os.path.lexists(dst):
+            shutil.rmtree(dst)
+        shutil.copytree(src, dst)
+        for path, target in (("Versions/Current", "A"), ("Headers", "Versions/Current/Headers")):
+            link = os.path.join(fw, path)
+            if not os.path.lexists(link):
+                os.symlink(target, link)
+
+
 def main():
     """Make the sysroot OUT from BASE (see the module documentation)."""
     if len(sys.argv) not in (3, 4):
@@ -124,6 +148,7 @@ def main():
     darwin.apply(out)
     copy_dispatch(out)
     frameworks.apply(out)
+    copy_macos11_frameworks(out)
     stubs.generate(REPO, out)
     print("built %s" % out)
 

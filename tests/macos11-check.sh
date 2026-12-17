@@ -40,6 +40,8 @@ for arch in x86_64 arm64; do
   build $arch apis1014 "$here/macos11/apis1014.m" -fobjc-arc -framework Foundation
   build $arch appkit1014 "$here/macos11/appkit1014.m" -fobjc-arc -framework AppKit \
     -framework QuartzCore
+  build $arch metal "$here/macos11/metal.m" -fobjc-arc -framework Metal -framework QuartzCore \
+    -framework Foundation
 done
 # Each framework with an umbrella header (Foo/Foo.h) must compile alone.
 # The QuickTime, QTKit and DVComponentGlue headers are 32-bit only.

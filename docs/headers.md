@@ -2389,6 +2389,30 @@ On x86_64, `NSNotFound` is `NSIntegerMax` and the edges of
 A measurement of the 10.6 sysroot (i386 and x86_64) finds all names,
 types and values of the 10.6 SDK.
 
+## Metal
+
+`frameworks-11/Metal.framework/Headers/` has clean-room Metal headers.
+Only the macOS 11 sysroot has them (see [macOS 11](macos11.md)). They
+were written from the published Metal documentation. They declare:
+
+- The value types (`MTLOrigin`, `MTLSize`, `MTLRegion`, `MTLClearColor`,
+  `MTLViewport`) and the uncompressed pixel formats.
+- `MTLDevice`, `MTLCreateSystemDefaultDevice` and `MTLCopyAllDevices`.
+- Buffers, textures, samplers and depth and stencil states.
+- Libraries and functions, also compilation from source at run time.
+- The render and compute pipelines and their descriptors.
+- Command queues, command buffers, drawables and the compute, render
+  and blit encoders.
+
+These parts are not declared: heaps, fences, events, argument buffers,
+indirect command buffers, vertex descriptors, the compressed pixel
+formats and the counters. The other files of Apple's Metal headers
+(for example `MTLRenderPipeline.h`) include the file that has their
+declarations.
+
+`QuartzCore/CAMetalLayer.h` (10.11 and later) declares `CAMetalLayer`
+and `CAMetalDrawable`. `CoreAnimation.h` includes it.
+
 ## AppKit of 10.9 and later
 
 Only the macOS 11 sysroot sees these blocks. Each block has the version

@@ -87,7 +87,11 @@ The script does these steps in order. Each step is one module in
      through the umbrella, thus `-framework CoreText` works alone.
    - NSArray and NSDictionary have the subscript methods of Mac OS X
      10.8 (`a[i]` and `d[k]`).
-5. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
+5. It copies the headers of `frameworks-11/` (frameworks that are new in
+   10.9 or later, for example Metal). Each framework gets
+   `Versions/A/Headers` and the `Versions/Current` and `Headers` links.
+   The 10.x sysroots do not use this folder.
+6. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
    arm64, and installs the libc++ headers in `usr/include/c++/v1`.
 
 ## Sources of the stubs
@@ -115,9 +119,10 @@ To make `exports/macos11/*.exports` again:
   declare only a small part of the interfaces of 10.9 to macOS 11:
   `NSURLSession` (Foundation), and the appearance, stack view, visual
   effect view, gesture recognizer, title bar and color APIs of AppKit
-  (see [The headers](headers.md#appkit-of-109-and-later)). The other
-  frameworks of 10.9 to 10.14 (for example Metal and CoreML) have
-  stubs, but no headers.
+  (see [The headers](headers.md#appkit-of-109-and-later)), and a part
+  of Metal and `CAMetalLayer` (see
+  [The headers](headers.md#metal)). The other frameworks of 10.9 to
+  10.14 (for example MetalKit and CoreML) have stubs, but no headers.
 - The headers do not declare all the Objective-C methods that 10.6 to
   10.8 added to the classes of 10.5 (for example
   `+[NSColor colorWithSRGBRed:green:blue:alpha:]`).

@@ -126,7 +126,7 @@ value comes from the Darwin `copyfile.h`.
 `tests/macos11-check.sh` compiles and links the programs of
 `tests/macos11` (C, C++ with libc++, libdispatch with Audio Toolbox,
 Cocoa with OpenGL, the Foundation APIs of 10.6 to 10.8 and of NSURLSession, and the AppKit
-APIs of 10.9 to 10.14) for x86_64 and arm64, against the sysroot of
+APIs of 10.9 to 10.14, and Metal with `CAMetalLayer`) for x86_64 and arm64, against the sysroot of
 `tools/make-macos11.py`. It uses clang-18 and ld64.lld. It does not run the programs.
 
     SYSROOT=sysroots/macos11 tests/macos11-check.sh
