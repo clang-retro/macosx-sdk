@@ -2251,7 +2251,9 @@ later get them.
 - Core Location: `CLLocation`, `CLLocationManager` and its delegate
   protocol, the accuracies and the error codes. Mac OS X 10.7 adds
   `CLHeading`, `CLRegion`, the region monitoring, the authorization
-  status and the coordinate functions.
+  status and the coordinate functions. For 10.8 and later,
+  `CLPlacemark.h` and `CLGeocoder.h` declare the placemark and the
+  geocoder. Thus only the macOS 11 sysroot uses them.
 - Service Management: the launchd job functions, `SMJobBless` and its
   keys and rights, and the error domains. Mac OS X 10.7 adds
   `SMLoginItemSetEnabled`.
@@ -2466,6 +2468,12 @@ and the delegate protocols of 10.9. Only
 `MAC_OS_X_VERSION_MAX_ALLOWED >= 1090` sees it. Thus only the macOS 11
 sysroot uses it. Parts of 10.10, 10.11 and 10.13 (task priority, the
 stream task, `waitsForConnectivity`) have their own version blocks.
+
+For 10.10 and later, `NSObjCRuntime.h` declares `NSQualityOfService`,
+and `NSOperation` has the `qualityOfService` and `name` properties. For
+10.11 and later, `NSPersonNameComponents.h` declares
+`NSPersonNameComponents` and its formatter. CloudKit and Contacts use
+these types.
 
 ## Foundation of 10.7
 

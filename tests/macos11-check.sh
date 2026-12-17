@@ -49,6 +49,10 @@ for arch in x86_64 arm64; do
   build $arch games "$here/macos11/games.m" -fobjc-arc -framework ModelIO -framework MetalKit \
     -framework Metal -framework NaturalLanguage -framework Vision -framework CoreImage \
     -framework SpriteKit -framework GameplayKit -framework AppKit -framework Foundation
+  build $arch apps "$here/macos11/apps.m" -fobjc-arc -framework Contacts \
+    -framework ContactsUI -framework CoreSpotlight -framework Photos -framework PhotosUI \
+    -framework MapKit -framework CloudKit -framework AVKit -framework MediaPlayer \
+    -framework CoreLocation -framework AppKit -framework Foundation
   build $arch simd "$here/macos11/simd.cpp" --driver-mode=g++ -std=c++17
   hv=
   [ $arch = x86_64 ] && hv="-framework Hypervisor"

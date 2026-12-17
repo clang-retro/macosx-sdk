@@ -261,6 +261,19 @@ FOUNDATION_EXPORT void NSLogv(NSString *format, va_list args);
 #define NO (BOOL)0
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101000
+/* The quality of service of work: how important it is to the user
+ * (10.10). */
+enum {
+	NSQualityOfServiceUserInteractive = 0x21,
+	NSQualityOfServiceUserInitiated = 0x19,
+	NSQualityOfServiceUtility = 0x11,
+	NSQualityOfServiceBackground = 0x09,
+	NSQualityOfServiceDefault = -1
+};
+typedef NSInteger NSQualityOfService;
+#endif
+
 #if !defined(MIN)
 #define MIN(A, B) ({ __typeof__(A) __a = (A); __typeof__(B) __b = (B); __a < __b ? __a : __b; })
 #endif
