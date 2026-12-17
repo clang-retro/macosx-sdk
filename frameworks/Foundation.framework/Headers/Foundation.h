@@ -138,6 +138,7 @@
 #import <Foundation/NSUserNotification.h>
 #import <Foundation/NSUserScriptTask.h>
 #import <Foundation/NSXPCConnection.h>
+#import <Foundation/NSURLSession.h>
 #import <Foundation/NSGarbageCollector.h>
 #import <Foundation/NSClassDescription.h>
 #import <Foundation/NSSpellServer.h>

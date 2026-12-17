@@ -48,7 +48,31 @@ the releases came from these sources:
 | 10.5 | An installed system (10.5.4, PowerPC and Intel). |
 | 10.6 | The install DVD (10.6, build 10A432): the BaseSystem, Essentials, BSD and Automator packages. Only the Intel files (i386 and x86_64) are kept, because 10.6 does not run on PowerPC. |
 | 10.7 | The install image (10.7, build 11A511): the BaseSystemBinaries, Essentials, BSD and Automator packages (i386 and x86_64). |
+| 10.14 | The install image (10.14, `InstallESD.dmg` of the Mojave installer): the Core package. Only `x86_64.exports` and `links` are kept. The macOS 11 sysroot uses them (see [macOS 11](macos11.md)). |
 | 10.8 | The install image (10.8.5, build 12F45): the BaseSystemBinaries, Essentials, AdditionalEssentials and BSD packages (i386 and x86_64). The private frameworks IMCore, IMAP and CoreMessage, which InstantMessage and Message re-export, came from the same packages. |
+
+## Reading the install image of 10.14
+
+The install image of 10.14 is a UDIF disk image with an HFS+ volume.
+The packages in it are xar files with a pbzx payload. Two scripts read
+them with Python 3 only. They do not need `hdiutil`, `7z` or `xar`:
+
+- `tools/dmgfs.py IMAGE ls PATH` lists a folder of the image.
+- `tools/pkgstep.py IMAGE PKGPATH OUT SECONDS PREFIX...` unpacks the
+  Mach-O files, links and folders of the payload whose paths start with
+  a PREFIX. It stops after SECONDS and saves its state in `OUT.state`
+  and `OUT.buf`. Run it again until it prints `done`. Use it on a host
+  that stops long processes.
+
+Do these steps:
+
+    I=".../Install macOS Mojave.app/Contents/SharedSupport/InstallESD.dmg"
+    tools/pkgstep.py "$I" /Packages/Core.pkg root-10.14 600 System/Library/Frameworks/ usr/lib/
+    tools/extract-exports.py root-10.14 out
+    mkdir -p exports/10.14
+    cp out/x86_64.exports out/links exports/10.14/
+
+The Core package of 10.14 has 1239 Mach-O files in these folders.
 
 The extraction did not find the libraries that vecLib.framework of
 10.3 and 10.4 loads. The load commands were read on a 10.4 system, and

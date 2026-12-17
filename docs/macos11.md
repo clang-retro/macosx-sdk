@@ -96,6 +96,7 @@ The script does these steps in order. Each step is one module in
 |--------|----------|
 | `exports/10.5/i386.exports` | The names of 10.5, changed to the 64-bit names |
 | `exports/10.8/x86_64.exports` | The 64-bit names and the libraries of 10.8 (the interfaces of 10.6 to 10.8) |
+| `exports/10.14/x86_64.exports` | The 64-bit names and the libraries of 10.14 (the interfaces of 10.9 to 10.14) |
 | `tools/macos11/stubs/*.txt` | Names that 64-bit macOS 11 has and 10.5 does not (see the README there) |
 | `exports/macos11/*.exports` | libc++ and libc++abi, from the ABI lists of LLVM 18.1.8 |
 | The headers of the sysroot | The `$DARWIN_EXTSN`, `$INODE64` and `$1050` names that they use |
@@ -106,12 +107,14 @@ To make `exports/macos11/*.exports` again:
 
 ## Limits
 
-- The stubs have all the libraries of 10.5 and 10.8, also ones that
+- The stubs have all the libraries of 10.5, 10.8 and 10.14, also ones that
   macOS 11 does not have. A program that uses such a library links, but
   does not start.
-- The stubs put each symbol in the library where 10.5 or 10.8 had it.
-- The interfaces that Mac OS X 10.9 to macOS 11 added (for example
-  NSURLSession) are not in the sysroot.
+- The stubs put each symbol in the library where 10.5, 10.8 or 10.14 had it.
+- The stubs have the libraries and symbols of 10.14. The headers
+  declare only a small part of the interfaces of 10.9 to macOS 11:
+  `NSURLSession` (Foundation). The other frameworks of 10.9 to 10.14
+  (for example Metal and CoreML) have stubs, but no headers.
 - The headers do not declare all the Objective-C methods that 10.6 to
   10.8 added to the classes of 10.5 (for example
   `+[NSColor colorWithSRGBRed:green:blue:alpha:]`).

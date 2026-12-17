@@ -2389,6 +2389,14 @@ On x86_64, `NSNotFound` is `NSIntegerMax` and the edges of
 A measurement of the 10.6 sysroot (i386 and x86_64) finds all names,
 types and values of the 10.6 SDK.
 
+## Foundation of 10.9 and later
+
+`NSURLSession.h` declares the session, task and configuration classes
+and the delegate protocols of 10.9. Only
+`MAC_OS_X_VERSION_MAX_ALLOWED >= 1090` sees it. Thus only the macOS 11
+sysroot uses it. Parts of 10.10, 10.11 and 10.13 (task priority, the
+stream task, `waitsForConnectivity`) have their own version blocks.
+
 ## Foundation of 10.7
 
 The 10.7 additions are in blocks that only
