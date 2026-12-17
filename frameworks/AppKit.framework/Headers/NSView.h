@@ -174,3 +174,35 @@ APPKIT_EXTERN NSString *const NSDefinitionPresentationTypeKey AVAILABLE_MAC_OS_X
 APPKIT_EXTERN NSString *const NSDefinitionPresentationTypeOverlay AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 APPKIT_EXTERN NSString *const NSDefinitionPresentationTypeDictionaryApplication AVAILABLE_MAC_OS_X_VERSION_10_6_AND_LATER;
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1050
+@class CALayer;
+
+/* A view that a Core Animation layer backs (10.5 and later). */
+@interface NSView (NSLayerBacking)
+- (void)setWantsLayer:(BOOL)flag AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (BOOL)wantsLayer AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (void)setLayer:(CALayer *)newLayer AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+- (CALayer *)layer AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
+@end
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090
+#import <AppKit/NSAppearance.h>
+
+/* A view has an appearance (10.9 and later). */
+@interface NSView (NSAppearanceCustomization) <NSAppearanceCustomization>
+@end
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101000
+@class NSGestureRecognizer;
+
+/* The gesture recognizers of a view (10.10 and later). */
+@interface NSView (NSGestureRecognizers)
+- (void)addGestureRecognizer:(NSGestureRecognizer *)gestureRecognizer;
+- (void)removeGestureRecognizer:(NSGestureRecognizer *)gestureRecognizer;
+- (NSArray *)gestureRecognizers;
+- (void)setGestureRecognizers:(NSArray *)gestureRecognizers;
+@end
+#endif

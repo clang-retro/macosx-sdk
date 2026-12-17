@@ -111,7 +111,7 @@ OBJC_PREFIXES = [
 
 
 def translate64(name):
-    """Return the (kind, name, processors) entries for the 10.8 x86_64 symbol NAME.
+    """Return the (kind, name, processors) entries for the x86_64 symbol NAME of 10.8 or later.
 
     The names are 64-bit names. The Objective-C 2 names become classes,
     exception types and instance variables (a class also gives its
@@ -130,15 +130,19 @@ def translate64(name):
     return [("sym", name, BOTH)]
 
 
-def merge_108(repo, stubs):
-    """Add the libraries and symbols of exports/10.8/x86_64.exports to STUBS.
+# The releases with x86_64 export files that add to the 10.5 stubs, oldest first.
+NEWER_RELEASES = ("10.8", "10.14")
 
-    Mac OS X 10.8 is the newest release with an export file. Its x86_64
-    names are the 64-bit names of macOS 11, thus the stubs get the
-    interfaces of 10.6 to 10.8 that the headers declare. A library gets
-    the versions of 10.8.
+
+def merge_release(repo, stubs, release):
+    """Add the libraries and symbols of exports/RELEASE/x86_64.exports to STUBS.
+
+    The x86_64 names of 10.8 and 10.14 are the 64-bit names of macOS 11.
+    Thus the stubs get the interfaces of the newer releases. A library
+    gets the versions of RELEASE. Return the set of install names in the
+    file.
     """
-    libs = exports.read(os.path.join(repo, "exports", "10.8", "x86_64.exports"))
+    libs = exports.read(os.path.join(repo, "exports", release, "x86_64.exports"))
     for name, lib in libs.items():
         stub = stubs.get(name)
         if stub is None:
@@ -259,7 +263,8 @@ def build(repo):
     """Return the dict: install name -> Stub for the macOS 11 sysroot."""
     libs = exports.read(os.path.join(repo, "exports", "10.5", "i386.exports"))
     stubs = {name: from_exports(lib) for name, lib in libs.items()}
-    merge_108(repo, stubs)
+    for release in NEWER_RELEASES:
+        merge_release(repo, stubs, release)
     for into, names in MERGE.items():
         for name in names:
             stubs[into].copy_symbols(stubs.pop(name))

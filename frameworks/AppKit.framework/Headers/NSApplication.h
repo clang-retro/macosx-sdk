@@ -59,7 +59,14 @@ typedef enum NSApplicationDelegateReply {
 } NSApplicationDelegateReply;
 
 /* The application object, as NSApp. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101000
+/* The shared application object. From 10.10 its type is NSApplication,
+   thus the dot syntax works on it. */
+@class NSApplication;
+APPKIT_EXTERN NSApplication *NSApp;
+#else
 APPKIT_EXTERN id NSApp;
+#endif
 
 /* The answers of -applicationShouldTerminate:. */
 typedef enum NSApplicationTerminateReply {
@@ -240,4 +247,14 @@ APPKIT_EXTERN NSString *const NSApplicationLaunchRemoteNotificationKey AVAILABLE
 #if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
 /* The user notification that launched the application (10.8 and later). */
 APPKIT_EXTERN NSString *const NSApplicationLaunchUserNotificationKey AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101400
+#import <AppKit/NSAppearance.h>
+
+/* The application has an appearance (10.14 and later). Set it to
+   NSAppearanceNameAqua or NSAppearanceNameDarkAqua, or to nil for the
+   setting of the user. */
+@interface NSApplication (NSAppearanceCustomization) <NSAppearanceCustomization>
+@end
 #endif

@@ -214,3 +214,17 @@
 #import <AppKit/NSTableCellView.h>
 #import <AppKit/NSTextFinder.h>
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+#import <AppKit/NSUserInterfaceLayout.h>
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090
+#import <AppKit/NSAppearance.h>
+#import <AppKit/NSStackView.h>
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101000
+#import <AppKit/NSGestureRecognizer.h>
+#import <AppKit/NSVisualEffectView.h>
+#endif

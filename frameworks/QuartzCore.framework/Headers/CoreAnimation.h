@@ -34,5 +34,8 @@
 #import <QuartzCore/CARemoteLayerServer.h>
 #import <QuartzCore/CARemoteLayerClient.h>
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101100
+#import <QuartzCore/CAMetalLayer.h>
+#endif
 
 #endif
