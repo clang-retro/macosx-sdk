@@ -2389,6 +2389,30 @@ On x86_64, `NSNotFound` is `NSIntegerMax` and the edges of
 A measurement of the 10.6 sysroot (i386 and x86_64) finds all names,
 types and values of the 10.6 SDK.
 
+## AppKit of 10.9 and later
+
+Only the macOS 11 sysroot sees these blocks. Each block has the version
+test of its release (`MAC_OS_X_VERSION_MAX_ALLOWED >= 1090`, `101000`,
+`101200` or `101400`).
+
+- New headers: `NSAppearance.h` (10.9, with the dark appearance of
+  10.14), `NSStackView.h` (10.9 and 10.11), `NSUserInterfaceLayout.h`
+  (10.8 and 10.9), `NSGestureRecognizer.h` (10.10, with the click, pan,
+  press, magnification and rotation recognizers) and
+  `NSVisualEffectView.h` (10.10).
+- NSApplication (10.14), NSWindow and NSView conform to
+  `NSAppearanceCustomization`.
+- NSWindow: the title bar (`titleVisibility`,
+  `titlebarAppearsTransparent`, `NSFullSizeContentViewWindowMask`), the
+  `NSWindowStyleMask` names and the window tabs of 10.12.
+- NSView: the gesture recognizers (10.10). The layer methods of 10.5
+  (`wantsLayer` and `layer`) are also in a 10.5 block.
+- NSColor: the sRGB colors (10.7), `CGColor` (10.8), the generic colors
+  (10.9), the label and system colors (10.10), `colorNamed:` (10.13) and
+  the accent and selection colors (10.14).
+- `NSApp` has the type `NSApplication *` from 10.10, thus
+  `NSApp.appearance` compiles.
+
 ## Foundation of 10.9 and later
 
 `NSURLSession.h` declares the session, task and configuration classes

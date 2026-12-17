@@ -113,8 +113,11 @@ To make `exports/macos11/*.exports` again:
 - The stubs put each symbol in the library where 10.5, 10.8 or 10.14 had it.
 - The stubs have the libraries and symbols of 10.14. The headers
   declare only a small part of the interfaces of 10.9 to macOS 11:
-  `NSURLSession` (Foundation). The other frameworks of 10.9 to 10.14
-  (for example Metal and CoreML) have stubs, but no headers.
+  `NSURLSession` (Foundation), and the appearance, stack view, visual
+  effect view, gesture recognizer, title bar and color APIs of AppKit
+  (see [The headers](headers.md#appkit-of-109-and-later)). The other
+  frameworks of 10.9 to 10.14 (for example Metal and CoreML) have
+  stubs, but no headers.
 - The headers do not declare all the Objective-C methods that 10.6 to
   10.8 added to the classes of 10.5 (for example
   `+[NSColor colorWithSRGBRed:green:blue:alpha:]`).

@@ -200,3 +200,72 @@ APPKIT_EXTERN NSString *const NSWindowDidChangeBackingPropertiesNotification AVA
 APPKIT_EXTERN NSString *const NSBackingPropertyOldScaleFactorKey AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
 APPKIT_EXTERN NSString *const NSBackingPropertyOldColorSpaceKey AVAILABLE_MAC_OS_X_VERSION_10_8_AND_LATER;
 #endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090
+#import <AppKit/NSAppearance.h>
+
+/* A window has an appearance (10.9 and later). */
+@interface NSWindow (NSAppearanceCustomization) <NSAppearanceCustomization>
+@end
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101000
+/* The content view fills the whole window, also below the title bar
+   (10.10 and later). */
+enum {
+	NSFullSizeContentViewWindowMask = 1 << 15
+};
+
+/* Whether the window shows its title (10.10 and later). */
+enum {
+	NSWindowTitleVisible = 0,
+	NSWindowTitleHidden = 1
+};
+typedef NSInteger NSWindowTitleVisibility;
+
+/* The title bar of a window (10.10 and later). */
+@interface NSWindow (NSTitlebar)
+- (NSWindowTitleVisibility)titleVisibility;
+- (void)setTitleVisibility:(NSWindowTitleVisibility)titleVisibility;
+- (BOOL)titlebarAppearsTransparent;
+- (void)setTitlebarAppearsTransparent:(BOOL)flag;
+@end
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101200
+/* The names of 10.12 for the style mask bits. */
+enum {
+	NSWindowStyleMaskBorderless = 0,
+	NSWindowStyleMaskTitled = 1 << 0,
+	NSWindowStyleMaskClosable = 1 << 1,
+	NSWindowStyleMaskMiniaturizable = 1 << 2,
+	NSWindowStyleMaskResizable = 1 << 3,
+	NSWindowStyleMaskTexturedBackground = 1 << 8,
+	NSWindowStyleMaskUnifiedTitleAndToolbar = 1 << 12,
+	NSWindowStyleMaskFullScreen = 1 << 14,
+	NSWindowStyleMaskFullSizeContentView = 1 << 15,
+	NSWindowStyleMaskUtilityWindow = 1 << 4,
+	NSWindowStyleMaskDocModalWindow = 1 << 6,
+	NSWindowStyleMaskNonactivatingPanel = 1 << 7,
+	NSWindowStyleMaskHUDWindow = 1 << 13
+};
+typedef NSUInteger NSWindowStyleMask;
+
+/* How a window joins the tabs of other windows (10.12 and later). */
+enum {
+	NSWindowTabbingModeAutomatic = 0,
+	NSWindowTabbingModePreferred = 1,
+	NSWindowTabbingModeDisallowed = 2
+};
+typedef NSInteger NSWindowTabbingMode;
+
+/* The window tabs (10.12 and later). */
+@interface NSWindow (NSWindowTabbing)
++ (BOOL)allowsAutomaticWindowTabbing;
++ (void)setAllowsAutomaticWindowTabbing:(BOOL)flag;
+- (NSWindowTabbingMode)tabbingMode;
+- (void)setTabbingMode:(NSWindowTabbingMode)mode;
+- (NSString *)tabbingIdentifier;
+- (void)setTabbingIdentifier:(NSString *)identifier;
+@end
+#endif
