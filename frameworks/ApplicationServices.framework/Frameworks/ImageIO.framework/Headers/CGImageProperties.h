@@ -37,6 +37,21 @@ CG_EXTERN const CFStringRef kCGImagePropertyHasAlpha AVAILABLE_MAC_OS_X_VERSION_
 CG_EXTERN const CFStringRef kCGImagePropertyIsFloat AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN const CFStringRef kCGImagePropertyIsIndexed AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN const CFStringRef kCGImagePropertyOrientation AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101200
+/* The values of kCGImagePropertyOrientation: where the pixel (0, 0) of
+ * the stored image goes in the displayed image (10.12). */
+enum {
+	kCGImagePropertyOrientationUp = 1,
+	kCGImagePropertyOrientationUpMirrored = 2,
+	kCGImagePropertyOrientationDown = 3,
+	kCGImagePropertyOrientationDownMirrored = 4,
+	kCGImagePropertyOrientationLeftMirrored = 5,
+	kCGImagePropertyOrientationRight = 6,
+	kCGImagePropertyOrientationRightMirrored = 7,
+	kCGImagePropertyOrientationLeft = 8
+};
+typedef uint32_t CGImagePropertyOrientation;
+#endif
 CG_EXTERN const CFStringRef kCGImagePropertyPixelHeight AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN const CFStringRef kCGImagePropertyPixelWidth AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;
 CG_EXTERN const CFStringRef kCGImagePropertyProfileName AVAILABLE_MAC_OS_X_VERSION_10_4_AND_LATER;

@@ -90,7 +90,8 @@ The script does these steps in order. Each step is one module in
 5. It copies the headers of `frameworks-11/` (frameworks that are new in
    10.9 or later, for example Metal). Each framework gets
    `Versions/A/Headers` and the `Versions/Current` and `Headers` links.
-   The 10.x sysroots do not use this folder.
+   It also copies the headers of `include-11/` (for example simd) into
+   `usr/include`. The 10.x sysroots do not use these folders.
 6. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
    arm64, and installs the libc++ headers in `usr/include/c++/v1`.
 
@@ -123,7 +124,7 @@ To make `exports/macos11/*.exports` again:
   of Metal and `CAMetalLayer` (see
   [The headers](headers.md#metal)), and the frameworks of
   [The frameworks of 10.9 to 10.14](frameworks-11.md). The other
-  frameworks of 10.9 to 10.14 (for example SpriteKit and Vision) have
+  frameworks of 10.9 to 10.14 (for example Contacts and MapKit) have
   stubs, but no headers.
 - The headers do not declare all the Objective-C methods that 10.6 to
   10.8 added to the classes of 10.5 (for example

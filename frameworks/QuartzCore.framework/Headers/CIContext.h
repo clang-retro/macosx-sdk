@@ -41,3 +41,35 @@ extern NSString *kCIContextUseSoftwareRenderer;
 - (void)reclaimResources;
 - (void)clearCaches;
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101100
+@protocol MTLCommandBuffer, MTLDevice, MTLTexture;
+
+/* The contexts and the renders of 10.9 to 10.11. */
+@interface CIContext (RetroNewerContext)
+/* Make a context that uses the default GPU or the CPU (10.11). */
++ (CIContext *)context;
++ (CIContext *)contextWithOptions:(NSDictionary *)options;
+/* Make a context that renders with a Metal device (10.11). */
++ (CIContext *)contextWithMTLDevice:(id <MTLDevice>)device;
++ (CIContext *)contextWithMTLDevice:(id <MTLDevice>)device options:(NSDictionary *)options;
+/* Render an image to a Metal texture (10.11). */
+- (void)render:(CIImage *)image toMTLTexture:(id <MTLTexture>)texture
+		commandBuffer:(id <MTLCommandBuffer>)commandBuffer bounds:(CGRect)bounds
+		colorSpace:(CGColorSpaceRef)colorSpace;
+/* Render an image to a pixel buffer (10.11). */
+- (void)render:(CIImage *)image toCVPixelBuffer:(CVPixelBufferRef)buffer;
+- (void)render:(CIImage *)image toCVPixelBuffer:(CVPixelBufferRef)buffer bounds:(CGRect)bounds
+		colorSpace:(CGColorSpaceRef)colorSpace;
+/* The working color space and format of the context (10.11). */
+- (CGColorSpaceRef)workingColorSpace;
+- (CIFormat)workingFormat;
+@end
+
+/* The keys of the options of a context (10.9 to 10.12). */
+extern NSString * const kCIContextWorkingFormat;
+extern NSString * const kCIContextHighQualityDownsample;
+extern NSString * const kCIContextOutputPremultiplied;
+extern NSString * const kCIContextCacheIntermediates;
+extern NSString * const kCIContextPriorityRequestLow;
+#endif

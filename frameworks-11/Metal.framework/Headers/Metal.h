@@ -13,6 +13,7 @@
 #import <Metal/MTLLibrary.h>
 #import <Metal/MTLSampler.h>
 #import <Metal/MTLDepthStencil.h>
+#import <Metal/MTLVertexDescriptor.h>
 #import <Metal/MTLRenderPass.h>
 #import <Metal/MTLPipeline.h>
 #import <Metal/MTLCommandEncoder.h>

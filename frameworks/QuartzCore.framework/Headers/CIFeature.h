@@ -35,6 +35,55 @@ extern NSString *const CIFeatureTypeFace AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LAT
 - (CGPoint)rightEyePosition;
 - (BOOL)hasMouthPosition;
 - (CGPoint)mouthPosition;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+/* The tracking data and the angle of the face (10.8). */
+- (BOOL)hasTrackingID;
+- (int)trackingID;
+- (BOOL)hasTrackingFrameCount;
+- (int)trackingFrameCount;
+- (BOOL)hasFaceAngle;
+- (float)faceAngle;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090
+/* The smile and the closed eyes (10.9). */
+- (BOOL)hasSmile;
+- (BOOL)leftEyeClosed;
+- (BOOL)rightEyeClosed;
+#endif
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101000
+/* The types of the rectangle, QR code and text features (10.10 and
+ * 10.11). */
+extern NSString *const CIFeatureTypeRectangle;
+extern NSString *const CIFeatureTypeQRCode;
+extern NSString *const CIFeatureTypeText;
+
+/* A rectangle in an image, with its four corners. */
+@interface CIRectangleFeature : CIFeature
+- (CGPoint)topLeft;
+- (CGPoint)topRight;
+- (CGPoint)bottomLeft;
+- (CGPoint)bottomRight;
+@end
+
+/* A QR code in an image, with its corners and its message. */
+@interface CIQRCodeFeature : CIFeature
+- (CGPoint)topLeft;
+- (CGPoint)topRight;
+- (CGPoint)bottomLeft;
+- (CGPoint)bottomRight;
+- (NSString *)messageString;
+@end
+
+/* A part of an image that has text, with its corners (10.11). */
+@interface CITextFeature : CIFeature
+- (CGPoint)topLeft;
+- (CGPoint)topRight;
+- (CGPoint)bottomLeft;
+- (CGPoint)bottomRight;
+- (NSArray *)subFeatures;
+@end
+#endif
 
 #endif

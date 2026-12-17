@@ -70,3 +70,46 @@ extern NSString *kCIImageColorSpace;
 - (CGColorSpaceRef)colorSpace AVAILABLE_MAC_OS_X_VERSION_10_5_AND_LATER;
 #endif
 @end
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101000
+@class CIFilter;
+@protocol MTLTexture;
+
+/* The images and changes of images of 10.8 to 10.13. */
+@interface CIImage (RetroNewerImages)
+/* The metadata (for example the EXIF data) of the image (10.8). */
+- (NSDictionary *)properties;
+/* Clamp the image to its extent: the edge pixels repeat to infinity. */
+- (CIImage *)imageByClampingToExtent;
+/* Apply a filter with the image as its input image. */
+- (CIImage *)imageByApplyingFilter:(NSString *)filterName
+		withInputParameters:(NSDictionary *)params;
+/* Put the image over DEST. */
+- (CIImage *)imageByCompositingOverImage:(CIImage *)dest;
+/* Return the change of position of a point that ORIENTATION gives. */
+- (CGAffineTransform)imageTransformForOrientation:(int)orientation;
+/* Turn the image as the EXIF orientation (1 to 8) tells. */
+- (CIImage *)imageByApplyingOrientation:(int)orientation;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101100
+/* Make an image from a Metal texture (10.11). */
++ (CIImage *)imageWithMTLTexture:(id <MTLTexture>)texture options:(NSDictionary *)options;
+- (id)initWithMTLTexture:(id <MTLTexture>)texture options:(NSDictionary *)options;
+#endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101300
+/* Apply a filter with the image as its input image (10.13). */
+- (CIImage *)imageByApplyingFilter:(NSString *)filterName;
+/* Make the alpha of each pixel 1 (10.13). */
+- (CIImage *)imageBySettingAlphaOneInExtent:(CGRect)extent;
+/* Blur the image with a Gaussian blur of SIGMA (10.13). */
+- (CIImage *)imageByApplyingGaussianBlurWithSigma:(double)sigma;
+/* Turn the image as the image property orientation tells (10.13). */
+- (CIImage *)imageByApplyingCGOrientation:(CGImagePropertyOrientation)orientation;
+- (CGAffineTransform)imageTransformForCGOrientation:(CGImagePropertyOrientation)orientation;
+#endif
+@end
+
+/* The keys of the options of the image (10.8 to 10.13). */
+extern NSString * const kCIImageProperties;
+extern NSString * const kCIImageApplyOrientationProperty;
+extern NSString * const kCIImageNearestSampling;
+#endif

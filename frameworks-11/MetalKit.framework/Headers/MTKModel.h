@@ -6,25 +6,25 @@
  */
 #import <Foundation/Foundation.h>
 #import <Metal/Metal.h>
+#import <ModelIO/ModelIO.h>
 #import <MetalKit/MTKDefines.h>
-
-@class MDLAsset, MDLMesh, MDLSubmesh, MDLVertexDescriptor, MTLVertexDescriptor;
-@protocol MDLMeshBuffer, MDLMeshBufferZone, MDLMeshBufferAllocator;
 
 /* The error domain and the userInfo key of model errors. */
 MTK_EXTERN NSString * const MTKModelErrorDomain;
 MTK_EXTERN NSString * const MTKModelErrorKey;
 
 /* An allocator of Metal buffers for Model I/O meshes. */
-@interface MTKMeshBufferAllocator : NSObject
+@interface MTKMeshBufferAllocator : NSObject <MDLMeshBufferAllocator>
 - (instancetype)initWithDevice:(id <MTLDevice>)device;
 @property (nonatomic, readonly) id <MTLDevice> device;
 @end
 
 /* A Model I/O mesh buffer that keeps its data in a Metal buffer. */
-@interface MTKMeshBuffer : NSObject
+@interface MTKMeshBuffer : NSObject <MDLMeshBuffer>
 @property (nonatomic, readonly) NSUInteger length;
 @property (nonatomic, readonly) MTKMeshBufferAllocator *allocator;
+@property (nonatomic, readonly) id <MDLMeshBufferZone> zone;
+@property (nonatomic, readonly) MDLMeshBufferType type;
 @property (nonatomic, readonly) id <MTLBuffer> buffer;
 @property (nonatomic, readonly) NSUInteger offset;
 @property (nonatomic, copy) NSString *name;
@@ -61,3 +61,7 @@ MTK_EXTERN MDLVertexDescriptor *MTKModelIOVertexDescriptorFromMetal(
 	MTLVertexDescriptor *metalDescriptor);
 MTK_EXTERN MDLVertexDescriptor *MTKModelIOVertexDescriptorFromMetalWithError(
 	MTLVertexDescriptor *metalDescriptor, NSError **error);
+
+/* Convert a vertex format between Model I/O and Metal. */
+MTK_EXTERN MDLVertexFormat MTKModelIOVertexFormatFromMetal(MTLVertexFormat vertexFormat);
+MTK_EXTERN MTLVertexFormat MTKMetalVertexFormatFromModelIO(MDLVertexFormat vertexFormat);

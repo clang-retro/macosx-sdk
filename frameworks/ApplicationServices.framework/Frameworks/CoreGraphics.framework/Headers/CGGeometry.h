@@ -24,6 +24,16 @@ struct CGSize {
 };
 typedef struct CGSize CGSize;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090
+/* A two-dimensional vector (10.9). Only the sysroots with CGFloat have
+ * it. */
+struct CGVector {
+	CGFloat dx;
+	CGFloat dy;
+};
+typedef struct CGVector CGVector;
+#endif
+
 /* A rectangle: its origin and its size. */
 struct CGRect {
 	CGPoint origin;
@@ -62,6 +72,17 @@ CG_INLINE CGSize CGSizeMake(float width, float height)
 	s.height = height;
 	return s;
 }
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090
+/* Return the vector of DX and DY. */
+CG_INLINE CGVector CGVectorMake(CGFloat dx, CGFloat dy)
+{
+	CGVector v;
+	v.dx = dx;
+	v.dy = dy;
+	return v;
+}
+#endif
 
 /* Return the rectangle at X and Y of WIDTH and HEIGHT. */
 CG_INLINE CGRect CGRectMake(float x, float y, float width, float height)

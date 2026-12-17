@@ -134,6 +134,21 @@ def copy_macos11_frameworks(out):
                 os.symlink(target, link)
 
 
+def copy_macos11_includes(out):
+    """Copy the clean-room headers of include-11/ into OUT/usr/include.
+
+    These headers (for example simd) are new in macOS 10.9 or later and
+    the headers of frameworks-11/ include them.
+    """
+    src_root = os.path.join(REPO, "include-11")
+    dst_root = os.path.join(out, "usr", "include")
+    for name in sorted(os.listdir(src_root)):
+        dst = os.path.join(dst_root, name)
+        if os.path.lexists(dst):
+            shutil.rmtree(dst)
+        shutil.copytree(os.path.join(src_root, name), dst)
+
+
 def main():
     """Make the sysroot OUT from BASE (see the module documentation)."""
     if len(sys.argv) not in (3, 4):
@@ -149,6 +164,7 @@ def main():
     copy_dispatch(out)
     frameworks.apply(out)
     copy_macos11_frameworks(out)
+    copy_macos11_includes(out)
     stubs.generate(REPO, out)
     print("built %s" % out)
 
