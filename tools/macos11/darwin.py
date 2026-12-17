@@ -1638,6 +1638,36 @@ def _new_apis(root):
                           "macOS 10.6 to 11. */\n" + text + m.group(0), 1))
 
 
+QOS_H = """
+#include <sys/cdefs.h>
+
+/*
+ * The quality-of-service classes of macOS 10.10 and later. A
+ * dispatch_get_global_queue() identifier can also be one of these
+ * classes.
+ */
+#define __QOS_ENUM(name, type, ...) enum { __VA_ARGS__ }; typedef type name##_t
+__QOS_ENUM(qos_class, unsigned int,
+	QOS_CLASS_USER_INTERACTIVE = 0x21,
+	QOS_CLASS_USER_INITIATED = 0x19,
+	QOS_CLASS_DEFAULT = 0x15,
+	QOS_CLASS_UTILITY = 0x11,
+	QOS_CLASS_BACKGROUND = 0x09,
+	QOS_CLASS_UNSPECIFIED = 0x00,
+);
+#undef __QOS_ENUM
+
+#define QOS_MIN_RELATIVE_PRIORITY (-15)
+"""
+
+
+def _qos(root):
+    """Write sys/qos.h, which <dispatch/dispatch.h> includes."""
+    if os.path.exists(_path(root, "sys/qos.h")):
+        raise RuntimeError("darwin.py: the base already has sys/qos.h")
+    _write(root, "sys/qos.h", _new("sys/qos.h", QOS_H))
+
+
 def _pragmas(root):
     """Change "#pragma options align=mac68k" to "#pragma pack(push, 2)".
 
@@ -1993,14 +2023,24 @@ def _availability(root):
 # Objective-C
 
 def _objc(root):
-    """Make BOOL a bool on arm64, as the compiler tells with __OBJC_BOOL_IS_BOOL."""
+    """Change objc/objc.h for the 64-bit compilers.
+
+    BOOL is a bool on arm64, as the compiler tells with __OBJC_BOOL_IS_BOOL.
+    YES and NO are the keywords __objc_yes and __objc_no when the compiler
+    has them, so that @YES and @NO are boxed literals.
+    """
     _edit(root, "objc/objc.h",
           (r"^typedef signed char\t\tBOOL; \n",
            "/* " + NOTE + "BOOL is bool on arm64. */\n"
            "#if defined(__OBJC_BOOL_IS_BOOL) && __OBJC_BOOL_IS_BOOL\n"
            "#define OBJC_BOOL_IS_BOOL 1\n"
            "#ifdef __cplusplus\ntypedef bool BOOL;\n#else\ntypedef _Bool BOOL;\n#endif\n"
-           "#else\n#define OBJC_BOOL_IS_BOOL 0\n\\g<0>#endif\n", 1))
+           "#else\n#define OBJC_BOOL_IS_BOOL 0\n\\g<0>#endif\n", 1),
+          (r"^#define YES +\(BOOL\)1\n#define NO +\(BOOL\)0\n",
+           "/* " + NOTE + "@YES and @NO need the keywords. */\n"
+           "#if __has_feature(objc_bool)\n"
+           "#define YES __objc_yes\n#define NO  __objc_no\n"
+           "#else\n#define YES ((BOOL)1)\n#define NO  ((BOOL)0)\n#endif\n", 1))
 
 
 # ---------------------------------------------------------------------------
@@ -2020,3 +2060,4 @@ def apply(root):
     _target_conditionals(root)
     _availability(root)
     _objc(root)
+    _qos(root)

@@ -31,6 +31,9 @@ _dyld_image_path_containing_address
 _getsectiondata
 _getsegmentdata
 _dlopen_preflight
+# The version check of dyld 832 (macOS 11). The @available checks of
+# compiler-rt (os_version_check.c) call it.
+__availability_version_check
 
 # Compiler support (libcompiler_rt)
 ___chkstk_darwin

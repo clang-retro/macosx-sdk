@@ -30,6 +30,21 @@ Use clang 18 or later and ld64.lld. Give the sysroot with `-isysroot`:
 
 On arm64, lld signs the program ad hoc, as macOS requires.
 
+The toolchain of clang-retro/dos-sdk has this sysroot (`sysroots/macos11`)
+and three configuration files for it:
+
+| File | Output |
+|------|--------|
+| `macos11-arm64.cfg` | Programs for Apple silicon (arm64) |
+| `macos11-x86_64.cfg` | Programs for 64-bit Intel (x86_64) |
+| `macos11.cfg` | Universal programs (arm64 and x86_64) |
+
+    clang --config=macos11.cfg hello.c -o hello
+    clang --config=macos11-arm64.cfg -mmacos-version-min=14 hello.c -o hello
+
+The default minimum release is macOS 11. To set a newer release, add
+`-mmacos-version-min`.
+
 ## Steps of the script
 
 The script does these steps in order. Each step is one module in
@@ -44,10 +59,14 @@ The script does these steps in order. Each step is one module in
      `$DARWIN_EXTSN`).
    - It adds `Availability.h`, the macOS 11 version macros and newer C
      library functions.
+   - It writes `sys/qos.h` (the `QOS_CLASS_` values of macOS 10.10).
+   - In `objc/objc.h`, BOOL is `bool` on arm64. YES and NO are
+     `__objc_yes` and `__objc_no`, thus `@YES` and `@NO` are literals.
 3. It copies the libdispatch headers of Mac OS X 10.8
    (`include-10.8/dispatch/` and `include-10.8/os/`, libdispatch-228,
    Apache-2.0) to `usr/include`. Framework headers such as
    `AudioToolbox/AudioQueue.h` include `dispatch/dispatch.h`.
+   `dispatch/dispatch.h` also includes `sys/qos.h`.
 4. `frameworks.py` changes the framework headers for LP64:
    - NSInteger, NSUInteger and CGFloat are 64-bit types.
    - NSRect, NSPoint and NSSize are the CoreGraphics types.
@@ -55,6 +74,8 @@ The script does these steps in order. Each step is one module in
    - `#pragma options align=mac68k` becomes `#pragma pack(2)`.
    - CoreGraphics, CoreText, ImageIO and ColorSync are also top-level
      frameworks.
+   - NSArray and NSDictionary have the subscript methods of Mac OS X
+     10.8 (`a[i]` and `d[k]`).
 5. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
    arm64, and installs the libc++ headers in `usr/include/c++/v1`.
 
@@ -78,10 +99,14 @@ To make `exports/macos11/*.exports` again:
 - The stubs put each symbol in the library where 10.5 had it.
 - The libc++ stub has all of LLVM 18. Use the availability markup of the
   headers to keep away from parts that macOS 11 does not have.
-- There are no compiler-rt builtins. Code that uses `@available` does not
-  link.
-- The `dispatch/` headers are the libdispatch-228 API of Mac OS X 10.8.
-  They do not have the interfaces that later releases added.
+- The sysroot has no compiler-rt builtins. Code that uses `@available`
+  needs `__isPlatformVersionAtLeast`. `scripts/build-builtins-macosx.sh`
+  of clang-retro/dos-sdk makes it (`ARCH=macos11`). The macos11 sysroot
+  of the dos-sdk packages has the builtins, and its `macos11.cfg`,
+  `macos11-arm64.cfg` and `macos11-x86_64.cfg` link them.
+- The `dispatch/` headers are the libdispatch-228 API of Mac OS X 10.8,
+  with the `QOS_CLASS_` values. They do not have the other interfaces
+  that later releases added.
 - The Objective-C runtime headers are the old (objc4-274) API.
 - On x86_64, `struct stat` has 64-bit inodes. Define
   `_DARWIN_NO_64_BIT_INODE` for the old layout.
