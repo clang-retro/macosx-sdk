@@ -236,8 +236,99 @@ do not declare it.
 - `MPMediaItem`, the item property keys and `MPMediaItemArtwork`.
 - The language options and the error codes.
 
+## Finder Sync (10.10)
+
+- `FIFinderSync`, `FIFinderSyncController` and the menu kinds.
+
+## Ad Support (10.14)
+
+- `ASIdentifierManager`.
+
+## AppleScriptObjC (10.6)
+
+- `-[NSBundle loadAppleScriptObjectiveCScripts]`.
+
+## Multipeer Connectivity (10.10)
+
+- `MCPeerID`, `MCSession` and its delegate protocol.
+- `MCNearbyServiceAdvertiser`, `MCNearbyServiceBrowser` and their
+  delegate protocols.
+- `MCBrowserViewController`, `MCAdvertiserAssistant` and the error
+  codes.
+
+## Safari Services (10.12)
+
+- `SFSafariApplication`, `SFSafariWindow`, `SFSafariTab`,
+  `SFSafariPage` and `SFSafariToolbarItem`.
+- The `SFSafariExtensionHandling` protocol, `SFSafariExtensionHandler`
+  and `SFSafariExtensionViewController`.
+- `SFContentBlockerManager`, `SFSafariExtensionManager` and the error
+  codes.
+
+## Notification Center (10.10)
+
+- The `NCWidgetProviding` protocol and `NCWidgetController`.
+- `NCWidgetListViewController`, `NCWidgetSearchViewController` and
+  their delegate protocols.
+
+## Business Chat (10.13.4)
+
+- `BCChatAction`, `BCChatButton` and the parameter names.
+
+## iTunes Library
+
+- `ITLibrary`, `ITLibMediaItem`, `ITLibPlaylist`, `ITLibAlbum`,
+  `ITLibArtist`, `ITLibArtwork` and `ITLibMediaItemVideoInfo`.
+- All the property keys of the media items and the playlists.
+
+## Media Library (10.9)
+
+- `MLMediaLibrary`, `MLMediaSource`, `MLMediaGroup` and
+  `MLMediaObject`.
+- The media types, the source identifiers, the group type identifiers
+  and the object keys.
+
+## CryptoTokenKit (10.10)
+
+- `TKSmartCardSlotManager`, `TKSmartCardSlot`, `TKSmartCard` and
+  `TKSmartCardATR`.
+- The BER, simple and compact TLV records.
+- `TKTokenWatcher` and the error codes.
+
+The headers do not declare the classes of token driver extensions.
+
+## Media Accessibility (10.9)
+
+- The caption appearance functions, domains, display types, font
+  styles and text edge styles.
+- `MAAudibleMediaCopyPreferredCharacteristics` and the media
+  characteristics.
+
+## Metal Performance Shaders (10.13)
+
+- `MPSKernel`, `MPSImage`, `MPSImageDescriptor`, `MPSTemporaryImage`
+  and the basic types.
+- `MPSUnaryImageKernel`, `MPSBinaryImageKernel` and the image filters:
+  convolution, blur, edge detection, morphology, resampling,
+  thresholds, conversion, histogram, arithmetic and statistics.
+- `MPSMatrix`, `MPSVector`, their descriptors and
+  `MPSMatrixMultiplication`.
+
+The headers do not declare the neural network and ray intersection
+classes. Our Core Graphics does not have `CGColorConversionInfoRef`,
+thus `MPSCoreTypes.h` declares it.
+
+## Video Subscriber Account (10.14)
+
+- `VSAccountManager` and its delegate protocol.
+- `VSAccountMetadataRequest`, `VSAccountMetadata` and
+  `VSAccountProviderResponse`.
+- `VSSubscription`, `VSSubscriptionRegistrationCenter` and the error
+  codes.
+
 ## Tests
 
+`tests/macos11/metal.m` uses Metal Performance Shaders.
 `tests/macos11/services.m` uses MetalKit, LocalAuthentication,
 UserNotifications, GameController, Core ML and Core Bluetooth.
 `tests/macos11/netvm.c` uses Network, vmnet and (on x86_64) Hypervisor.
@@ -245,5 +336,9 @@ UserNotifications, GameController, Core ML and Core Bluetooth.
 Core Image, SpriteKit and GameplayKit. `tests/macos11/apps.m` uses
 Contacts, Contacts UI, Core Spotlight, Photos, Photos UI, MapKit,
 CloudKit, AVKit, Media Player and the Core Location geocoder.
+`tests/macos11/extensions.m` uses Finder Sync, Ad Support,
+AppleScriptObjC, Multipeer Connectivity, Safari Services, Notification
+Center, Business Chat, iTunes Library, Media Library, CryptoTokenKit,
+Media Accessibility and Video Subscriber Account.
 `tests/macos11/simd.cpp` uses simd from C++.
 See [Tests](tests.md#macos-11-link-tests).

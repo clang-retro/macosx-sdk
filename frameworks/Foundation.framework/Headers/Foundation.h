@@ -139,6 +139,8 @@
 #import <Foundation/NSUserScriptTask.h>
 #import <Foundation/NSXPCConnection.h>
 #import <Foundation/NSURLSession.h>
+#import <Foundation/NSProgress.h>
+#import <Foundation/NSExtensionContext.h>
 #import <Foundation/NSPersonNameComponents.h>
 #import <Foundation/NSGarbageCollector.h>
 #import <Foundation/NSClassDescription.h>
