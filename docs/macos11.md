@@ -121,8 +121,10 @@ To make `exports/macos11/*.exports` again:
   effect view, gesture recognizer, title bar and color APIs of AppKit
   (see [The headers](headers.md#appkit-of-109-and-later)), and a part
   of Metal and `CAMetalLayer` (see
-  [The headers](headers.md#metal)). The other frameworks of 10.9 to
-  10.14 (for example MetalKit and CoreML) have stubs, but no headers.
+  [The headers](headers.md#metal)), and the frameworks of
+  [The frameworks of 10.9 to 10.14](frameworks-11.md). The other
+  frameworks of 10.9 to 10.14 (for example SpriteKit and Vision) have
+  stubs, but no headers.
 - The headers do not declare all the Objective-C methods that 10.6 to
   10.8 added to the classes of 10.5 (for example
   `+[NSColor colorWithSRGBRed:green:blue:alpha:]`).
