@@ -141,6 +141,8 @@
 #import <Foundation/NSURLSession.h>
 #import <Foundation/NSProgress.h>
 #import <Foundation/NSExtensionContext.h>
+#import <Foundation/NSUserActivity.h>
+#import <Foundation/NSDateInterval.h>
 #import <Foundation/NSPersonNameComponents.h>
 #import <Foundation/NSGarbageCollector.h>
 #import <Foundation/NSClassDescription.h>

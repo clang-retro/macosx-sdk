@@ -123,9 +123,11 @@ To make `exports/macos11/*.exports` again:
   (see [The headers](headers.md#appkit-of-109-and-later)), and a part
   of Metal and `CAMetalLayer` (see
   [The headers](headers.md#metal)), and the frameworks of
-  [The frameworks of 10.9 to 10.14](frameworks-11.md). The other
-  frameworks of 10.9 to 10.14 (for example NetworkExtension and Intents) have
-  stubs, but no headers.
+  [The frameworks of 10.9 to 10.14](frameworks-11.md). Each of these
+  frameworks has headers for its main classes, but not for all of its
+  interfaces. Frameworks that Apple ships without public macOS headers
+  (for example CoreTelephony, CoreDisplay and CoreWiFi) have stubs, but
+  no headers.
 - The headers do not declare all the Objective-C methods that 10.6 to
   10.8 added to the classes of 10.5 (for example
   `+[NSColor colorWithSRGBRed:green:blue:alpha:]`).
