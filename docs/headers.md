@@ -2413,6 +2413,9 @@ declarations.
 `QuartzCore/CAMetalLayer.h` (10.11 and later) declares `CAMetalLayer`
 and `CAMetalDrawable`. `CoreAnimation.h` includes it.
 
+For the other frameworks of `frameworks-11/`, see
+[The frameworks of 10.9 to 10.14](frameworks-11.md).
+
 ## AppKit of 10.9 and later
 
 Only the macOS 11 sysroot sees these blocks. Each block has the version

@@ -42,6 +42,13 @@ for arch in x86_64 arm64; do
     -framework QuartzCore
   build $arch metal "$here/macos11/metal.m" -fobjc-arc -framework Metal -framework QuartzCore \
     -framework Foundation
+  build $arch services "$here/macos11/services.m" -fobjc-arc -framework MetalKit \
+    -framework Metal -framework AppKit -framework LocalAuthentication \
+    -framework UserNotifications -framework GameController -framework CoreML \
+    -framework CoreBluetooth -framework Foundation
+  hv=
+  [ $arch = x86_64 ] && hv="-framework Hypervisor"
+  build $arch netvm "$here/macos11/netvm.c" -framework Network -framework vmnet $hv
 done
 # Each framework with an umbrella header (Foo/Foo.h) must compile alone.
 # The QuickTime, QTKit and DVComponentGlue headers are 32-bit only.
