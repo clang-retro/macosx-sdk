@@ -41,6 +41,7 @@ for arch in x86_64 arm64; do
   build $arch appkit1014 "$here/macos11/appkit1014.m" -fobjc-arc -framework AppKit \
     -framework QuartzCore
   build $arch metal "$here/macos11/metal.m" -fobjc-arc -framework Metal -framework QuartzCore \
+    -framework MetalPerformanceShaders \
     -framework Foundation
   build $arch services "$here/macos11/services.m" -fobjc-arc -framework MetalKit \
     -framework Metal -framework AppKit -framework LocalAuthentication \
@@ -53,6 +54,12 @@ for arch in x86_64 arm64; do
     -framework ContactsUI -framework CoreSpotlight -framework Photos -framework PhotosUI \
     -framework MapKit -framework CloudKit -framework AVKit -framework MediaPlayer \
     -framework CoreLocation -framework AppKit -framework Foundation
+  build $arch extensions "$here/macos11/extensions.m" -fobjc-arc -framework FinderSync \
+    -framework AdSupport -framework AppleScriptObjC -framework MultipeerConnectivity \
+    -framework SafariServices -framework NotificationCenter -framework BusinessChat \
+    -framework iTunesLibrary -framework MediaLibrary -framework CryptoTokenKit \
+    -framework MediaAccessibility -framework VideoSubscriberAccount \
+    -framework AppKit -framework Foundation
   build $arch simd "$here/macos11/simd.cpp" --driver-mode=g++ -std=c++17
   hv=
   [ $arch = x86_64 ] && hv="-framework Hypervisor"

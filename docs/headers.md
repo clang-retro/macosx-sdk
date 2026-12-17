@@ -2475,6 +2475,12 @@ and `NSOperation` has the `qualityOfService` and `name` properties. For
 `NSPersonNameComponents` and its formatter. CloudKit and Contacts use
 these types.
 
+For 10.9 and later, `NSProgress.h` declares `NSProgress` and its keys.
+For 10.10 and later, `NSExtensionContext.h` declares
+`NSExtensionContext`, `NSExtensionItem` and the
+`NSExtensionRequestHandling` protocol. The app extension frameworks
+(for example Finder Sync and Safari Services) use them.
+
 ## Foundation of 10.7
 
 The 10.7 additions are in blocks that only
