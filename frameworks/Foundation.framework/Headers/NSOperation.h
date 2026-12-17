@@ -48,6 +48,13 @@ typedef NSInteger NSOperationQueuePriority;
 - (double)threadPriority;
 - (void)waitUntilFinished;
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101000
+/* The quality of service and the name of the operation (10.10). */
+- (NSQualityOfService)qualityOfService;
+- (void)setQualityOfService:(NSQualityOfService)qos;
+- (NSString *)name;
+- (void)setName:(NSString *)name;
+#endif
 @end
 
 /* An operation that sends an invocation. */

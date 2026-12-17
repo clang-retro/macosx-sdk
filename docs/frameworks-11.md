@@ -166,12 +166,84 @@ tag schemes and tags, and `NLModel`.
 - `GKAgent2D`, `GKAgent3D`, `GKGoal`, `GKBehavior` and `GKPath`.
 - `GKRuleSystem` and `GKRule`.
 
+## Contacts (10.11)
+
+- `CNContact`, `CNMutableContact` and the keys of the contact
+  properties.
+- `CNLabeledValue`, `CNPhoneNumber`, `CNPostalAddress` and the other
+  values, and the labels.
+- `CNContactStore`, `CNContactFetchRequest`, `CNSaveRequest` and
+  `CNGroup`.
+- `CNContactFormatter`, `CNContactVCardSerialization`,
+  `CNContactProperty` and the error codes.
+
+## Contacts UI (10.11)
+
+- `CNContactPicker` and its delegate protocol.
+- `CNContactViewController`.
+
+## Core Spotlight (10.13)
+
+- `CSSearchableItem` and `CSSearchableItemAttributeSet`.
+- `CSSearchableIndex` and `CSSearchQuery`.
+
+## Photos (10.11)
+
+- `PHPhotoLibrary`, the authorization status and the change observer.
+- `PHAsset`, `PHAssetCollection`, `PHCollectionList`, `PHFetchResult`
+  and `PHFetchOptions`.
+- `PHImageManager` and the image request options.
+- The change requests, the content editing input and output, and
+  `PHLivePhoto`.
+
+macOS does not have `PHCachingImageManager`. Thus the headers do not
+declare it.
+
+## Photos UI (10.11)
+
+- `PHLivePhotoView` and its delegate protocol.
+- The `PHContentEditingController` protocol of photo editing
+  extensions.
+
+## MapKit (10.9)
+
+- `MKMapView` and its delegate protocol, `MKMapCamera` and
+  `MKMapSnapshotter`.
+- The coordinate, map point and map rectangle types and functions.
+- The annotation and overlay protocols, the shapes, `MKAnnotationView`,
+  `MKPinAnnotationView` and the overlay renderers.
+- `MKPlacemark`, `MKMapItem`, `MKLocalSearch` and `MKDirections`.
+
+macOS 10.14 does not export `MKMarkerAnnotationView`. Thus the headers
+do not declare it.
+
+## CloudKit (10.10)
+
+- `CKContainer`, `CKDatabase` and the operations.
+- `CKRecord`, `CKRecordZone`, `CKAsset`, `CKReference` and `CKShare`.
+- `CKQuery`, `CKSubscription`, `CKNotification` and the error codes.
+
+## AVKit (10.9)
+
+- `AVPlayerView` and the picture in picture delegate protocol.
+- `AVCaptureView` and its delegate protocol (10.10).
+- `AVRoutePickerView` and its delegate protocol.
+
+## Media Player (10.12.2)
+
+- `MPNowPlayingInfoCenter` and the now-playing keys.
+- `MPRemoteCommandCenter`, the commands and the command events.
+- `MPMediaItem`, the item property keys and `MPMediaItemArtwork`.
+- The language options and the error codes.
+
 ## Tests
 
 `tests/macos11/services.m` uses MetalKit, LocalAuthentication,
 UserNotifications, GameController, Core ML and Core Bluetooth.
 `tests/macos11/netvm.c` uses Network, vmnet and (on x86_64) Hypervisor.
 `tests/macos11/games.m` uses Model I/O, Natural Language, Vision,
-Core Image, SpriteKit and GameplayKit. `tests/macos11/simd.cpp` uses
-simd from C++.
+Core Image, SpriteKit and GameplayKit. `tests/macos11/apps.m` uses
+Contacts, Contacts UI, Core Spotlight, Photos, Photos UI, MapKit,
+CloudKit, AVKit, Media Player and the Core Location geocoder.
+`tests/macos11/simd.cpp` uses simd from C++.
 See [Tests](tests.md#macos-11-link-tests).

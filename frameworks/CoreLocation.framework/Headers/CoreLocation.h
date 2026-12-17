@@ -12,3 +12,7 @@
 #import <CoreLocation/CLHeading.h>
 #import <CoreLocation/CLRegion.h>
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+#import <CoreLocation/CLPlacemark.h>
+#import <CoreLocation/CLGeocoder.h>
+#endif
