@@ -166,7 +166,36 @@ def fix_cg_base_types(root):
 TOP_LEVEL = (("ApplicationServices", "CoreGraphics"),
              ("ApplicationServices", "CoreText"),
              ("ApplicationServices", "ImageIO"),
-             ("ApplicationServices", "ColorSync"))
+             ("ApplicationServices", "ColorSync"),
+             ("CoreServices", "CFNetwork"))
+
+
+def fix_sibling_includes(root):
+    """Let the top-level links of TOP_LEVEL include the other subframeworks.
+
+    CoreText and ColorSync, through their top-level links, include
+    ATS, QD and the other subframeworks of ApplicationServices. The
+    compiler finds a subframework only from its umbrella, thus these
+    includes change to a path through the umbrella, as the Foundation
+    headers do for CoreGraphics.
+    """
+    linked = {sub for _, sub in TOP_LEVEL}
+    for umbrella in sorted({u for u, _ in TOP_LEVEL}):
+        top = os.path.join(FW, umbrella + ".framework", "Versions", "A", "Frameworks")
+        if not os.path.isdir(os.path.join(root, top)):
+            continue
+        subs = [n[:-len(".framework")] for n in os.listdir(os.path.join(root, top))
+                if n.endswith(".framework") and n[:-len(".framework")] not in linked]
+        if not subs:
+            continue
+        pattern = re.compile(r"^(#\s*(?:include|import)\s*<)(%s)/" % "|".join(map(re.escape, subs)),
+                             re.M)
+        repl = r"\1%s/../Frameworks/\2.framework/Headers/" % umbrella
+        for path in header_files(root, top):
+            text = read(path)
+            new = pattern.sub(repl, text)
+            if new != text:
+                write(path, new)
 
 
 def link_subframeworks(root):
@@ -626,6 +655,7 @@ def apply(root, top_level_links=True):
     fix_base_types(root)
     if top_level_links:
         link_subframeworks(root)
+        fix_sibling_includes(root)
     for name in NOT_LP64_HEADERS:
         wrap_not_lp64(root, name)
     for path in objc_header_files(root):

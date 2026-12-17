@@ -97,7 +97,7 @@ jobs:
       - name: Make and check the macOS 11 sysroot
         run: |
           sudo apt-get install -y -q lld-18 >/dev/null
-          python3 tools/make-macos11.py sysroots/macosx10.5 sysroots/macos11
+          python3 tools/make-macos11.py sysroots/macosx10.5 sysroots/macos11 sysroots/macosx10.8
           SYSROOT=$PWD/sysroots/macos11 sh tests/macos11-check.sh
           PATH=$PATH:/usr/lib/llvm-18/bin SYSROOT=$PWD/sysroots/macos11 CLANG=$RUNNER_TEMP/tc/bin/clang \
             OUT=$PWD/build/macos11-check-tc sh tests/macos11-check.sh

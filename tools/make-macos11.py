@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Make a sysroot for 64-bit macOS 11 and later (x86_64 and arm64).
 
-Usage: make-macos11.py BASE OUT
+Usage: make-macos11.py BASE OUT [NEWER]
 
 BASE is the macosx10.5 sysroot that build-sysroot.sh makes. OUT is the
-new sysroot. The script copies the headers of BASE (not its stub
-libraries), changes them for the 64-bit processors (tools/macos11/*.py),
+new sysroot. NEWER (optional, recommended) is the macosx10.8 sysroot:
+the script copies from it the frameworks and subframeworks that 10.5
+does not have (AVFoundation, GLKit, CoreWLAN and others). The script
+copies the headers of BASE (not its stub libraries), changes them for the 64-bit processors (tools/macos11/*.py),
 and writes text stub libraries (.tbd) for x86_64 and arm64. Give OUT to
 clang with -isysroot and a target such as arm64-apple-macos11.
 
@@ -26,19 +28,59 @@ import stubs  # noqa: E402  .tbd stub libraries
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def _ignore_binaries(d, names):
+    """Leave out the files that are not headers or links (for shutil.copytree)."""
+    skip = []
+    for n in names:
+        p = os.path.join(d, n)
+        if os.path.islink(p) or os.path.isdir(p):
+            continue
+        if n.endswith((".dylib", ".o", ".a")) or "." not in n:
+            skip.append(n)
+    return skip
+
+
 def copy_headers(base, out):
     """Copy the headers and symbolic links of BASE to OUT, without the stub libraries."""
-    def ignore(d, names):
-        """Leave out the files that are not headers or links."""
-        skip = []
-        for n in names:
-            p = os.path.join(d, n)
-            if os.path.islink(p) or os.path.isdir(p):
+    shutil.copytree(base, out, symlinks=True, ignore=_ignore_binaries)
+
+
+def copy_newer_frameworks(newer, out):
+    """Copy the frameworks of NEWER that OUT does not have, without their stub libraries.
+
+    NEWER is the macosx10.8 sysroot. The frameworks that frameworks.py
+    links to a subframework of 10.5 (CoreGraphics and the others in
+    frameworks.TOP_LEVEL) stay links.
+    """
+    fw = os.path.join("System", "Library", "Frameworks")
+    linked = {sub + ".framework" for _, sub in frameworks.TOP_LEVEL}
+    copied = []
+    src_top = os.path.join(newer, fw)
+    for name in sorted(os.listdir(src_top)):
+        src = os.path.join(src_top, name)
+        dst = os.path.join(out, fw, name)
+        if name in linked or os.path.lexists(dst):
+            # A framework of both releases can have new subframeworks.
+            subs = os.path.join(src, "Frameworks")
+            if name in linked or not os.path.isdir(subs) or not os.path.isdir(dst):
                 continue
-            if n.endswith((".dylib", ".o", ".a")) or "." not in n:
-                skip.append(n)
-        return skip
-    shutil.copytree(base, out, symlinks=True, ignore=ignore)
+            # Frameworks is a link to Versions/Current/Frameworks.
+            rel = os.path.relpath(os.path.realpath(subs), os.path.realpath(src))
+            for sub in sorted(os.listdir(subs)):
+                sdst = os.path.join(dst, rel, sub)
+                if os.path.lexists(sdst):
+                    continue
+                os.makedirs(os.path.dirname(sdst), exist_ok=True)
+                shutil.copytree(os.path.join(subs, sub), sdst, symlinks=True,
+                                ignore=_ignore_binaries)
+                copied.append(name + "/Frameworks/" + sub)
+            if not os.path.lexists(os.path.join(dst, "Frameworks")):
+                os.symlink(os.path.join("Versions", "Current", "Frameworks"),
+                           os.path.join(dst, "Frameworks"))
+            continue
+        shutil.copytree(src, dst, symlinks=True, ignore=_ignore_binaries)
+        copied.append(name)
+    return copied
 
 
 def copy_dispatch(out):
@@ -47,13 +89,15 @@ def copy_dispatch(out):
     The 10.5 sysroot has no dispatch/ headers. Framework headers such as
     AudioToolbox/AudioQueue.h include <dispatch/dispatch.h> when the
     release is 10.6 or later. The headers come from libdispatch-228
-    (Apache-2.0) in include-10.8/: dispatch/ and os/object.h.
+    (Apache-2.0) in include-10.8/: dispatch/ and os/object.h. The XPC
+    headers of 10.7 and 10.8 (include-10.7/xpc/) also go there: IOSurface
+    includes them.
     """
-    for d in ("dispatch", "os"):
+    for rel, d in (("include-10.8", "dispatch"), ("include-10.8", "os"), ("include-10.7", "xpc")):
         dst = os.path.join(out, "usr", "include", d)
         if os.path.exists(dst):
             shutil.rmtree(dst)
-        shutil.copytree(os.path.join(REPO, "include-10.8", d), dst)
+        shutil.copytree(os.path.join(REPO, rel, d), dst)
     # macOS 10.10 and later: dispatch_get_global_queue() takes the
     # QOS_CLASS_ values of <sys/qos.h> (darwin.py writes it).
     path = os.path.join(out, "usr", "include", "dispatch", "dispatch.h")
@@ -68,12 +112,15 @@ def copy_dispatch(out):
 
 def main():
     """Make the sysroot OUT from BASE (see the module documentation)."""
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         sys.exit(__doc__)
     base, out = sys.argv[1], sys.argv[2]
+    newer = sys.argv[3] if len(sys.argv) == 4 else None
     if os.path.exists(out):
         shutil.rmtree(out)
     copy_headers(base, out)
+    if newer:
+        copy_newer_frameworks(newer, out)
     darwin.apply(out)
     copy_dispatch(out)
     frameworks.apply(out)

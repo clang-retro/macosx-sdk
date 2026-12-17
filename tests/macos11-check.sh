@@ -1,6 +1,7 @@
 #!/bin/sh
 # Compile and link the programs of tests/macos11 for x86_64 and arm64,
-# against the macOS 11 sysroot of tools/make-macos11.py. The script does
+# against the macOS 11 sysroot of tools/make-macos11.py, and compile the
+# umbrella header of each framework. The script does
 # not run the programs.
 #
 #   SYSROOT  the macOS 11 sysroot (default: ./sysroots/macos11)
@@ -34,5 +35,24 @@ for arch in x86_64 arm64; do
   build $arch dispatch "$here/macos11/dispatch.c" -framework AudioToolbox
   build $arch cocoa "$here/macos11/cocoa.m" -framework Cocoa -framework OpenGL -lobjc
   build $arch literals "$here/macos11/literals.m" -fobjc-arc -framework Foundation
+  build $arch apis108 "$here/macos11/apis108.m" -fobjc-arc -framework AVFoundation \
+    -framework AppKit -framework CoreLocation -framework Foundation
 done
-[ "$fails" = 0 ] || { echo "$fails programs did not link"; exit 1; }
+# Each framework with an umbrella header (Foo/Foo.h) must compile alone.
+# The QuickTime, QTKit and DVComponentGlue headers are 32-bit only.
+for fw in "$SYSROOT"/System/Library/Frameworks/*.framework; do
+  name=${fw##*/}
+  name=${name%.framework}
+  [ -f "$fw/Headers/$name.h" ] || continue
+  case $name in QuickTime|QTKit|DVComponentGlue) continue ;; esac
+  printf '#import <%s/%s.h>\n' "$name" "$name" > "$OUT/fw-$name.m"
+  for arch in x86_64 arm64; do
+    if ! "$CLANG" --target="$arch-apple-macos11" -isysroot "$SYSROOT" -fsyntax-only \
+        "$OUT/fw-$name.m" > "$OUT/fw-$name-$arch.log" 2>&1; then
+      echo "FAIL framework $name $arch"
+      head -5 "$OUT/fw-$name-$arch.log"
+      fails=$((fails + 1))
+    fi
+  done
+done
+[ "$fails" = 0 ] || { echo "$fails checks failed"; exit 1; }
