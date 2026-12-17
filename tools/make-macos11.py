@@ -54,6 +54,16 @@ def copy_dispatch(out):
         if os.path.exists(dst):
             shutil.rmtree(dst)
         shutil.copytree(os.path.join(REPO, "include-10.8", d), dst)
+    # macOS 10.10 and later: dispatch_get_global_queue() takes the
+    # QOS_CLASS_ values of <sys/qos.h> (darwin.py writes it).
+    path = os.path.join(out, "usr", "include", "dispatch", "dispatch.h")
+    with open(path) as f:
+        text = f.read()
+    if text.count("#include <fcntl.h>\n") != 1:
+        raise RuntimeError("make-macos11.py: dispatch/dispatch.h has changed")
+    text = text.replace("#include <fcntl.h>\n", "#include <fcntl.h>\n#include <sys/qos.h>\n")
+    with open(path, "w") as f:
+        f.write(text)
 
 
 def main():

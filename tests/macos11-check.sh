@@ -4,7 +4,8 @@
 # not run the programs.
 #
 #   SYSROOT  the macOS 11 sysroot (default: ./sysroots/macos11)
-#   CLANG    clang 18 or later (default: clang-18 on PATH)
+#   CLANG    clang 18 or later (default: clang-18 on PATH); it must find
+#            ld64.lld next to it or on PATH
 #   OUT      the folder for the programs (default: ./build/macos11-check)
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
@@ -32,5 +33,6 @@ for arch in x86_64 arm64; do
   build $arch hello-cxx "$here/macos11/hello.cpp" --driver-mode=g++ -std=c++17
   build $arch dispatch "$here/macos11/dispatch.c" -framework AudioToolbox
   build $arch cocoa "$here/macos11/cocoa.m" -framework Cocoa -framework OpenGL -lobjc
+  build $arch literals "$here/macos11/literals.m" -fobjc-arc -framework Foundation
 done
 [ "$fails" = 0 ] || { echo "$fails programs did not link"; exit 1; }

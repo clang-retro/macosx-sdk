@@ -5,6 +5,23 @@ current-version 1770.106.0
 # The 64-bit compilers refer to this type for @catch (NSException *).
 objc-eh-type NSException
 ___CFConstantStringClassReference
+# The clang of clang-retro/llvm makes constant Objective-C literals
+# (@[], @{}, @1, @YES) for macOS 11 and later
+# (-fobjc-constant-literals). The literals refer to these classes and
+# singletons, which CoreFoundation exports.
+objc-class NSConstantArray
+objc-class NSConstantDictionary
+objc-class NSConstantIntegerNumber
+objc-class NSConstantFloatNumber
+objc-class NSConstantDoubleNumber
+___kCFBooleanTrue
+___kCFBooleanFalse
+___NSArray0__struct
+___NSDictionary0__struct
+# Older clang (clang 18) uses these empty-collection singletons for @[]
+# and @{} (macOS 10.11 and later).
+___NSArray0__
+___NSDictionary0__
 end
 
 library /System/Library/Frameworks/Foundation.framework/Versions/C/Foundation

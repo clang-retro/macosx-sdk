@@ -90,12 +90,17 @@ jobs:
         run: SYSROOTS=$PWD/sysroots CLANG=$RUNNER_TEMP/tc/bin/clang sh tests/kext-check.sh
       # The macOS 11 sysroot for x86_64 and arm64 (docs/macos11.md):
       # make it from the 10.5 sysroot and link C, C++ and Objective-C
-      # programs with clang-18 and ld64.lld-18.
+      # programs with clang-18 and ld64.lld-18. Then link them again with
+      # the clang of the toolchain, which makes constant Objective-C
+      # literals. The toolchain has no ld64.lld, thus clang finds
+      # ld64.lld-18 in /usr/lib/llvm-18/bin.
       - name: Make and check the macOS 11 sysroot
         run: |
           sudo apt-get install -y -q lld-18 >/dev/null
           python3 tools/make-macos11.py sysroots/macosx10.5 sysroots/macos11
           SYSROOT=$PWD/sysroots/macos11 sh tests/macos11-check.sh
+          PATH=$PATH:/usr/lib/llvm-18/bin SYSROOT=$PWD/sysroots/macos11 CLANG=$RUNNER_TEMP/tc/bin/clang \
+            OUT=$PWD/build/macos11-check-tc sh tests/macos11-check.sh
       # Write the parity table (tools/parity.py) to the summary of the run.
       - name: Measure parity with the 10.4u SDK
         run: CLANG=$RUNNER_TEMP/tc/bin/clang python3 tools/parity.py >> "$GITHUB_STEP_SUMMARY"

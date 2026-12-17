@@ -578,6 +578,40 @@ def fix_opengl(root):
         edit_in_code(root, name, r"\blong\b", "GLint")
 
 
+SUBSCRIPTING = {
+    "Foundation/NSArray.h": (
+        "NSMutableArray (NSMutableArrayCreation)",
+        "@interface NSArray (NSSubscripting)\n"
+        "- (id)objectAtIndexedSubscript:(NSUInteger)idx;\n"
+        "@end\n\n"
+        "@interface NSMutableArray (NSSubscripting)\n"
+        "- (void)setObject:(id)obj atIndexedSubscript:(NSUInteger)idx;\n"
+        "@end\n"),
+    "Foundation/NSDictionary.h": (
+        "NSMutableDictionary (NSMutableDictionaryCreation)",
+        "@interface NSDictionary (NSSubscripting)\n"
+        "- (id)objectForKeyedSubscript:(id)key;\n"
+        "@end\n\n"
+        "@interface NSMutableDictionary (NSSubscripting)\n"
+        "- (void)setObject:(id)obj forKeyedSubscript:(id <NSCopying>)key;\n"
+        "@end\n"),
+}
+
+
+def fix_subscripting(root):
+    """Declare the subscript methods of NSArray and NSDictionary.
+
+    Mac OS X 10.8 added them, and the compiler calls them for a[i] and
+    d[k]. The declarations go after the last category of each header.
+    """
+    for name, (last, decls) in SUBSCRIPTING.items():
+        edit(root, name, [
+            (r"(^@interface %s\n[\s\S]*?^@end\n)" % re.escape(last),
+             "\\1\n/* clang-retro macosx-sdk: the subscript methods of Mac OS X 10.8. */\n"
+             + decls.replace("\\", "\\\\")),
+        ])
+
+
 def apply(root, top_level_links=True):
     """Change the framework headers under ROOT for LP64 (see the module documentation).
 
@@ -600,6 +634,7 @@ def apply(root, top_level_links=True):
         if new != text:
             write(path, new)
     fix_foundation(root)
+    fix_subscripting(root)
     fix_all_bits_masks(root)
     fix_coregraphics(root)
     fix_opengl(root)
