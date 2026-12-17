@@ -103,6 +103,62 @@ def translate(name):
     return [("sym", name, BOTH)]
 
 
+OBJC_PREFIXES = [
+    ("_OBJC_CLASS_$_", "objc-class"),
+    ("_OBJC_EHTYPE_$_", "objc-eh-type"),
+    ("_OBJC_IVAR_$_", "objc-ivar"),
+]
+
+
+def translate64(name):
+    """Return the (kind, name, processors) entries for the 10.8 x86_64 symbol NAME.
+
+    The names are 64-bit names. The Objective-C 2 names become classes,
+    exception types and instance variables (a class also gives its
+    metaclass). $INODE64 and $1050 are only on x86_64.
+    """
+    if name.startswith("_OBJC_METACLASS_$_"):
+        return []
+    for prefix, kind in OBJC_PREFIXES:
+        if name.startswith(prefix):
+            return [(kind, name[len(prefix):], BOTH)]
+    if "$ld$" in name:
+        return []
+    for suffix in ("$INODE64", "$1050"):
+        if suffix in name:
+            return [("sym", name, X86), ("sym", name.replace(suffix, ""), BOTH)]
+    return [("sym", name, BOTH)]
+
+
+def merge_108(repo, stubs):
+    """Add the libraries and symbols of exports/10.8/x86_64.exports to STUBS.
+
+    Mac OS X 10.8 is the newest release with an export file. Its x86_64
+    names are the 64-bit names of macOS 11, thus the stubs get the
+    interfaces of 10.6 to 10.8 that the headers declare. A library gets
+    the versions of 10.8.
+    """
+    libs = exports.read(os.path.join(repo, "exports", "10.8", "x86_64.exports"))
+    for name, lib in libs.items():
+        stub = stubs.get(name)
+        if stub is None:
+            stub = stubs[name] = Stub(name)
+            stub.twolevel = lib.twolevel
+            stub.umbrella = lib.umbrella
+            stub.clients = list(lib.clients)
+        stub.current_version = lib.current_version
+        stub.compat_version = lib.compat_version
+        for r in lib.reexport_commands + lib.reexports:
+            if r not in stub.reexports:
+                stub.reexports.append(r)
+        for sym, kind in lib.symbols.items():
+            for k, n, arches in translate64(sym):
+                if kind == "W" and k == "sym" and ("sym", n) not in stub.symbols:
+                    k = "weak"
+                stub.add(k, n, arches)
+    return set(libs)
+
+
 def from_exports(lib):
     """Make a Stub from the 10.5 i386 record LIB (an exports.Library)."""
     stub = Stub(lib.install_name)
@@ -203,6 +259,7 @@ def build(repo):
     """Return the dict: install name -> Stub for the macOS 11 sysroot."""
     libs = exports.read(os.path.join(repo, "exports", "10.5", "i386.exports"))
     stubs = {name: from_exports(lib) for name, lib in libs.items()}
+    merge_108(repo, stubs)
     for into, names in MERGE.items():
         for name in names:
             stubs[into].copy_symbols(stubs.pop(name))

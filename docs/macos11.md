@@ -5,13 +5,17 @@ for x86_64 and arm64. Nothing in it comes from Apple's SDKs.
 
 ## Making the sysroot
 
-1. Make the 10.5 sysroot:
+1. Make the 10.5 and 10.8 sysroots:
 
-       ./build-sysroot.sh 10.5
+       ./build-sysroot.sh 10.5 10.8
 
-2. Make the macOS 11 sysroot from it:
+2. Make the macOS 11 sysroot from them:
 
-       python3 tools/make-macos11.py sysroots/macosx10.5 sysroots/macos11
+       python3 tools/make-macos11.py sysroots/macosx10.5 sysroots/macos11 sysroots/macosx10.8
+
+The third argument is optional. Without it, the sysroot does not have
+the frameworks that are new in Mac OS X 10.6 to 10.8 (AVFoundation,
+GLKit, CoreWLAN, EventKit and others).
 
 The script needs Python 3 and git. On the first run, it gets the libc++
 headers of LLVM 18.1.8 with a sparse, shallow git clone into
@@ -51,14 +55,17 @@ The script does these steps in order. Each step is one module in
 `tools/macos11/`.
 
 1. It copies the headers and links of the 10.5 sysroot. It does not copy
-   the stub libraries.
+   the stub libraries. From the 10.8 sysroot, it copies the frameworks
+   and subframeworks that 10.5 does not have.
 2. `darwin.py` changes `usr/include`:
    - It adds arm64 to the processor headers (`arm/`, `mach/arm/`).
    - It corrects the LP64 limits and structures.
    - It adds the symbol names of 64-bit macOS (`$INODE64` on x86_64,
      `$DARWIN_EXTSN`).
    - It adds `Availability.h`, the macOS 11 version macros and newer C
-     library functions.
+     library functions. `AvailabilityMacros.h` also gets the
+     `AVAILABLE_..._BUT_DEPRECATED_IN_...` macros of 10.7 to 10.15,
+     which `NS_DEPRECATED_MAC` uses.
    - It writes `sys/qos.h` (the `QOS_CLASS_` values of macOS 10.10).
    - In `objc/objc.h`, BOOL is `bool` on arm64. YES and NO are
      `__objc_yes` and `__objc_no`, thus `@YES` and `@NO` are literals.
@@ -66,14 +73,18 @@ The script does these steps in order. Each step is one module in
    (`include-10.8/dispatch/` and `include-10.8/os/`, libdispatch-228,
    Apache-2.0) to `usr/include`. Framework headers such as
    `AudioToolbox/AudioQueue.h` include `dispatch/dispatch.h`.
-   `dispatch/dispatch.h` also includes `sys/qos.h`.
+   `dispatch/dispatch.h` also includes `sys/qos.h`. The XPC headers
+   (`include-10.7/xpc/`) also go to `usr/include`, because IOSurface
+   includes them.
 4. `frameworks.py` changes the framework headers for LP64:
    - NSInteger, NSUInteger and CGFloat are 64-bit types.
    - NSRect, NSPoint and NSSize are the CoreGraphics types.
    - The OpenGL types have their 64-bit sizes (`OpenGL/gltypes.h`).
    - `#pragma options align=mac68k` becomes `#pragma pack(2)`.
-   - CoreGraphics, CoreText, ImageIO and ColorSync are also top-level
-     frameworks.
+   - CoreGraphics, CoreText, ImageIO, ColorSync and CFNetwork are also
+     top-level frameworks. In the subframeworks of ApplicationServices,
+     an include of another subframework (ATS, QD and others) goes
+     through the umbrella, thus `-framework CoreText` works alone.
    - NSArray and NSDictionary have the subscript methods of Mac OS X
      10.8 (`a[i]` and `d[k]`).
 5. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
@@ -84,6 +95,7 @@ The script does these steps in order. Each step is one module in
 | Source | Contents |
 |--------|----------|
 | `exports/10.5/i386.exports` | The names of 10.5, changed to the 64-bit names |
+| `exports/10.8/x86_64.exports` | The 64-bit names and the libraries of 10.8 (the interfaces of 10.6 to 10.8) |
 | `tools/macos11/stubs/*.txt` | Names that 64-bit macOS 11 has and 10.5 does not (see the README there) |
 | `exports/macos11/*.exports` | libc++ and libc++abi, from the ABI lists of LLVM 18.1.8 |
 | The headers of the sysroot | The `$DARWIN_EXTSN`, `$INODE64` and `$1050` names that they use |
@@ -94,9 +106,17 @@ To make `exports/macos11/*.exports` again:
 
 ## Limits
 
-- The stubs have all the libraries of 10.5, also ones that macOS 11 does
-  not have. A program that uses such a library links, but does not start.
-- The stubs put each symbol in the library where 10.5 had it.
+- The stubs have all the libraries of 10.5 and 10.8, also ones that
+  macOS 11 does not have. A program that uses such a library links, but
+  does not start.
+- The stubs put each symbol in the library where 10.5 or 10.8 had it.
+- The interfaces that Mac OS X 10.9 to macOS 11 added (for example
+  NSURLSession) are not in the sysroot.
+- The headers do not declare all the Objective-C methods that 10.6 to
+  10.8 added to the classes of 10.5 (for example
+  `+[NSColor colorWithSRGBRed:green:blue:alpha:]`).
+- The QuickTime, QTKit and DVComponentGlue headers are 32-bit only. They
+  do not compile for x86_64 or arm64.
 - The libc++ stub has all of LLVM 18. Use the availability markup of the
   headers to keep away from parts that macOS 11 does not have.
 - The sysroot has no compiler-rt builtins. Code that uses `@available`

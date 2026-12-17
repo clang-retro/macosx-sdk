@@ -1828,6 +1828,20 @@ def _availability_macros_tail():
                 "    #define %s" % dep,
                 "#endif",
                 "#define %s_BUT_DEPRECATED    DEPRECATED_ATTRIBUTE" % avail]
+    # AVAILABLE_..._A_AND_LATER_BUT_DEPRECATED_IN_..._B for B from 10.7, as
+    # NS_DEPRECATED_MAC(A, B) of Foundation and AppKit asks for them.
+    olds = ["10_0", "10_1", "10_2", "10_3", "10_4", "10_5", "10_6"]
+    for i, dep in enumerate(MAJOR_VERSIONS):
+        for intro in olds + MAJOR_VERSIONS[:i]:
+            name = ("AVAILABLE_MAC_OS_X_VERSION_%s_AND_LATER_BUT_DEPRECATED_IN_MAC_OS_X_VERSION_%s"
+                    % (intro, dep))
+            out += ["#ifndef " + name,
+                    "#if MAC_OS_X_VERSION_MIN_REQUIRED >= MAC_OS_X_VERSION_%s" % dep,
+                    "    #define %s    DEPRECATED_ATTRIBUTE" % name,
+                    "#else",
+                    "    #define %s    AVAILABLE_MAC_OS_X_VERSION_%s_AND_LATER" % (name, intro),
+                    "#endif",
+                    "#endif"]
     out += ["#ifndef DEPRECATED_MSG_ATTRIBUTE",
             "    #define DEPRECATED_MSG_ATTRIBUTE(s) __attribute__((deprecated(s)))",
             "#endif",
