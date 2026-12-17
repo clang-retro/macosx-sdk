@@ -29,4 +29,38 @@ extern NSString *const CIDetectorAccuracy AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LA
 extern NSString *const CIDetectorAccuracyLow AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 extern NSString *const CIDetectorAccuracyHigh AVAILABLE_MAC_OS_X_VERSION_10_7_AND_LATER;
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1080
+@interface CIDetector (RetroNewerDetector)
+/* Return the features in IMAGE. OPTIONS can give the orientation of
+   the image and the face options (10.8). */
+- (NSArray *)featuresInImage:(CIImage *)image options:(NSDictionary *)options;
+@end
+
+/* The orientation option of featuresInImage:options: (10.8). */
+extern NSString *const CIDetectorImageOrientation;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090
+/* The options that find closed eyes and smiles (10.9). */
+extern NSString *const CIDetectorEyeBlink;
+extern NSString *const CIDetectorSmile;
+/* The options of a face or rectangle detector (10.9 and 10.10). */
+extern NSString *const CIDetectorTracking;
+extern NSString *const CIDetectorMinFeatureSize;
+extern NSString *const CIDetectorFocalLength;
+extern NSString *const CIDetectorAspectRatio;
+#endif
+
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101000
+/* The types of the rectangle, QR code and text detectors (10.10 and
+   10.11). */
+extern NSString *const CIDetectorTypeRectangle;
+extern NSString *const CIDetectorTypeQRCode;
+extern NSString *const CIDetectorTypeText;
+/* The options of 10.11 and 10.12. */
+extern NSString *const CIDetectorReturnSubFeatures;
+extern NSString *const CIDetectorMaxFeatureCount;
+extern NSString *const CIDetectorNumberOfAngles;
+#endif
+
 #endif

@@ -17,9 +17,35 @@ The headers use the conventions of the other headers of this SDK:
   parameters.
 - The headers do not have nullability annotations.
 
+## simd
+
+`include-11/simd/` has the simd headers. `make-macos11.py` copies them
+into `usr/include`. They declare:
+
+- The vector types `simd_TYPEn` (and the older `vector_TYPEn`) of
+  char, uchar, short, ushort, int, uint, float, long, ulong and double.
+  They use the `ext_vector_type` extension of clang.
+- The matrices of float and double (`simd_floatCxR`, `matrix_floatCxR`)
+  and the quaternion types.
+- `simd_make_TYPEn`, the geometric functions (`simd_dot`,
+  `simd_length`, `simd_distance`, `simd_normalize`, `simd_cross`) and
+  the matrix functions (`simd_mul`, `simd_transpose`,
+  `simd_diagonal_matrix`, `matrix_identity_*`).
+
+All the functions are inline. The library of the system has no simd
+names that a program must link. `simd/base.h` stops the `-Wpsabi`
+warning of clang for 256-bit vectors, because inline functions do not
+pass arguments through the ABI.
+
 ## Metal
 
 See [The headers](headers.md#metal).
+
+## Core Image (10.11)
+
+In 10.11, Core Image became a framework of its own. The headers of
+`CoreImage.framework` include the Core Image headers of QuartzCore. See
+[The headers](headers.md#core-video-core-image-and-core-animation-quartzcore).
 
 ## MetalKit (10.11)
 
@@ -27,9 +53,8 @@ See [The headers](headers.md#metal).
   `MTKViewDelegate` protocol.
 - `MTKTextureLoader` and its option keys and values.
 - `MTKMesh`, `MTKSubmesh`, `MTKMeshBuffer` and `MTKMeshBufferAllocator`.
-- The functions that convert vertex descriptors between Model I/O and
-  Metal. The Model I/O and `MTLVertexDescriptor` types are forward
-  declarations only.
+- The functions that convert vertex descriptors and vertex formats
+  between Model I/O and Metal.
 
 ## Network (10.14)
 
@@ -96,9 +121,57 @@ declares the return codes, the operating modes and the keys.
   characteristics and descriptors).
 - The advertisement data keys, the option keys and the error codes.
 
+## Model I/O (10.11)
+
+- `MDLAsset`, `MDLObject`, `MDLMesh`, `MDLSubmesh` and `MDLTransform`.
+- The mesh buffers, their allocators and zones.
+- `MDLVertexDescriptor`, its attributes and layouts, the vertex formats
+  and the attribute names.
+- `MDLTexture`, `MDLURLTexture` and `MDLCheckerboardTexture`.
+- `MDLMaterial`, its properties and the scattering functions.
+- `MDLCamera`, `MDLLight`, `MDLPhysicallyPlausibleLight` and
+  `MDLAreaLight`.
+
+## Natural Language (10.14)
+
+The languages, `NLLanguageRecognizer`, `NLTokenizer`, `NLTagger`, the
+tag schemes and tags, and `NLModel`.
+
+## Vision (10.13)
+
+- `VNImageRequestHandler` and `VNSequenceRequestHandler`.
+- The requests that find faces, face landmarks, rectangles, barcodes,
+  text and the horizon.
+- `VNCoreMLModel` and `VNCoreMLRequest`.
+- The tracking and image registration requests.
+- The observations, the face landmarks, the error codes and the
+  functions that convert coordinates.
+
+## SpriteKit (10.9)
+
+- `SKView`, `SKScene`, `SKSceneDelegate` and `SKTransition`.
+- `SKNode` and the sprite, label, shape, emitter, effect, crop, camera
+  and light nodes.
+- `SKTexture`, `SKTextureAtlas` and `SKAction`.
+- `SKPhysicsBody`, `SKPhysicsWorld`, `SKPhysicsContact` and the contact
+  delegate.
+
+## GameplayKit (10.11)
+
+- `GKEntity`, `GKComponent` and `GKComponentSystem`.
+- `GKState` and `GKStateMachine`.
+- The random sources and random distributions.
+- The graphs (`GKGraph`, `GKGridGraph`, `GKObstacleGraph`), their nodes
+  and the obstacles.
+- `GKAgent2D`, `GKAgent3D`, `GKGoal`, `GKBehavior` and `GKPath`.
+- `GKRuleSystem` and `GKRule`.
+
 ## Tests
 
 `tests/macos11/services.m` uses MetalKit, LocalAuthentication,
 UserNotifications, GameController, Core ML and Core Bluetooth.
 `tests/macos11/netvm.c` uses Network, vmnet and (on x86_64) Hypervisor.
+`tests/macos11/games.m` uses Model I/O, Natural Language, Vision,
+Core Image, SpriteKit and GameplayKit. `tests/macos11/simd.cpp` uses
+simd from C++.
 See [Tests](tests.md#macos-11-link-tests).

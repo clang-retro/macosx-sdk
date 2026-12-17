@@ -11,6 +11,7 @@
 
 #import <Metal/MTLPixelFormat.h>
 #import <Metal/MTLLibrary.h>
+#import <Metal/MTLVertexDescriptor.h>
 
 @protocol MTLDevice;
 
@@ -77,6 +78,7 @@ typedef NSUInteger MTLColorWriteMask;
 @property (copy) NSString *label;
 @property (retain) id <MTLFunction> vertexFunction;
 @property (retain) id <MTLFunction> fragmentFunction;
+@property (copy) MTLVertexDescriptor *vertexDescriptor;
 @property NSUInteger sampleCount;
 @property (getter=isAlphaToCoverageEnabled) BOOL alphaToCoverageEnabled;
 @property (getter=isRasterizationEnabled) BOOL rasterizationEnabled;

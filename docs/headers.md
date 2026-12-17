@@ -1640,6 +1640,24 @@ Animation classes follow the published headers, except where the
 instance sizes of a 10.5 system differ: there the class has reserved
 words in place of its instance variables.
 
+The Core Image headers also declare some interfaces of 10.8 to 10.13,
+each in a `MAC_OS_X_VERSION_MAX_ALLOWED` block. Thus only the macOS 11
+sysroot has them:
+
+- `CIImage`: `properties`, the clamp, filter, composite and orientation
+  methods, `imageWithMTLTexture:options:` (10.11) and the
+  `CGImagePropertyOrientation` methods (10.13).
+- `CIContext`: `context`, `contextWithOptions:`, the Metal contexts and
+  the renders to Metal textures and pixel buffers (10.11).
+- `CIDetector`: `featuresInImage:options:`, the face options and the
+  rectangle, QR code and text detectors.
+- `CIFeature`: the tracking, smile and closed eye data of faces, and
+  `CIRectangleFeature`, `CIQRCodeFeature` and `CITextFeature`.
+
+For 10.9 and later, `CGGeometry.h` declares `CGVector` and
+`CGVectorMake`. For 10.12 and later, `CGImageProperties.h` declares
+`CGImagePropertyOrientation`.
+
 ## QTKit
 
 `frameworks/QTKit.framework/Headers` holds the QTKit headers: the
@@ -2400,13 +2418,14 @@ were written from the published Metal documentation. They declare:
 - `MTLDevice`, `MTLCreateSystemDefaultDevice` and `MTLCopyAllDevices`.
 - Buffers, textures, samplers and depth and stencil states.
 - Libraries and functions, also compilation from source at run time.
-- The render and compute pipelines and their descriptors.
+- The render and compute pipelines and their descriptors, and the
+  vertex descriptors.
 - Command queues, command buffers, drawables and the compute, render
   and blit encoders.
 
 These parts are not declared: heaps, fences, events, argument buffers,
-indirect command buffers, vertex descriptors, the compressed pixel
-formats and the counters. The other files of Apple's Metal headers
+indirect command buffers, the compressed pixel formats and the
+counters. The other files of Apple's Metal headers
 (for example `MTLRenderPipeline.h`) include the file that has their
 declarations.
 
