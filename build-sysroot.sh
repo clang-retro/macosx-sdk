@@ -4,7 +4,7 @@
 #
 #   build-sysroot.sh [RELEASE...]
 #
-# RELEASE is 10.0 to 10.10 (default: all). The sysroot of a release goes
+# RELEASE is 10.0 to 10.13 (default: all). The sysroot of a release goes
 # to OUT/macosx<RELEASE> (OUT default: ./sysroots). Give it to clang with
 # -isysroot.
 #
@@ -15,7 +15,7 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$PWD/sysroots}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11 10.12 10.13
 for release in "$@"; do
   root=$OUT/macosx$release
   rm -rf "$root"
@@ -93,30 +93,18 @@ for release in "$@"; do
     done
     ;;
   esac
-  # The headers of Mac OS X 10.9 (Libc-997, xnu-2422, libdispatch-339
-  # and others) replace those of 10.8. The headers of
-  # headers/darwin-10.9.removed are not in 10.9.
-  case $release in
-  10.[0-8]) ;;
-  *)
-    cp -R "$here/include-10.9/." "$root/usr/include/"
-    grep -v '^#' "$here/headers/darwin-10.9.removed" | while read -r h; do
+  # From 10.9, the Darwin headers of each release (include-10.N/, from
+  # Libc, xnu, libpthread, libdispatch and others of the release) replace
+  # those of the release before it, and the headers of
+  # headers/darwin-10.N.removed are not in the release and later.
+  minor=${release#10.}
+  for n in 9 10 11 12 13; do
+    [ "$minor" -ge "$n" ] || continue
+    cp -R "$here/include-10.$n/." "$root/usr/include/"
+    grep -v '^#' "$here/headers/darwin-10.$n.removed" | while read -r h; do
       rm -rf "${root:?}/usr/include/$h"
     done
-    ;;
-  esac
-  # The headers of Mac OS X 10.10 (Libc-1044, xnu-2782, libpthread-105
-  # and others) replace those of 10.9. The headers of
-  # headers/darwin-10.10.removed are not in 10.10.
-  case $release in
-  10.[0-9]) ;;
-  *)
-    cp -R "$here/include-10.10/." "$root/usr/include/"
-    grep -v '^#' "$here/headers/darwin-10.10.removed" | while read -r h; do
-      rm -rf "${root:?}/usr/include/$h"
-    done
-    ;;
-  esac
+  done
   # The libraries of headers/darwin-10.5.manifest (APR, Subversion, neon,
   # expat and others) are only in Mac OS X 10.5. The older sysroots do
   # not get their headers, and not the folders that only they use.
@@ -166,11 +154,11 @@ for release in "$@"; do
     # CoreServices to /System/Library/Frameworks in 10.8). Their headers
     # go where the release has the framework.
     # From 10.10, vecLib.framework at the top level has only
-    # Versions/A/vecLib, a link to the vecLib of Accelerate. It gets the
-    # Versions/Current and vecLib links, so that <vecLib/vecLib.h> and
-    # -framework vecLib are found.
-    if [ ! -e "$dest/Versions/Current" ] && [ -d "$dest/Versions/A" ] && [ ! -L "$dest" ]; then
-      ln -s A "$dest/Versions/Current"
+    # Versions/A/vecLib, a link to the vecLib of Accelerate (10.11 also
+    # has Versions/Current). It gets the Versions/Current and vecLib
+    # links, so that <vecLib/vecLib.h> and -framework vecLib are found.
+    if [ -d "$dest/Versions/A" ] && [ ! -L "$dest" ]; then
+      [ -e "$dest/Versions/Current" ] || ln -s A "$dest/Versions/Current"
       name=${fw##*/}
       name=${name%.framework}
       [ -e "$dest/$name" ] || ln -s "Versions/Current/$name" "$dest/$name"
@@ -270,7 +258,7 @@ for release in "$@"; do
   done
   # The framework headers of 10.7 and 10.8 are those of 10.6. The APIs
   # that 10.7 removed (for example the NSL Manager) are not declared in
-  # 10.7 and later. The APIs that 10.8 and 10.9 removed are not declared
+  # 10.7 and later. The APIs that 10.8 to 10.13 removed are not declared
   # in those releases and later.
   case $release in
   10.[0-6]) ;;
@@ -283,6 +271,22 @@ for release in "$@"; do
   case $release in
   10.[0-8]) ;;
   *) python3 "$here/tools/removed-apis.py" "$root" 10.9 10.8 ;;
+  esac
+  case $release in
+  10.[0-9]) ;;
+  *) python3 "$here/tools/removed-apis.py" "$root" 10.10 10.9 ;;
+  esac
+  case $release in
+  10.[0-9]|10.10) ;;
+  *) python3 "$here/tools/removed-apis.py" "$root" 10.11 10.10 ;;
+  esac
+  case $release in
+  10.[0-9]|10.1[01]) ;;
+  *) python3 "$here/tools/removed-apis.py" "$root" 10.12 10.11 ;;
+  esac
+  case $release in
+  10.[0-9]|10.1[0-2]) ;;
+  *) python3 "$here/tools/removed-apis.py" "$root" 10.13 10.12 ;;
   esac
   # From 10.5 the Foundation headers use NSInteger, NSUInteger and
   # CGFloat, and their enumeration types are NSInteger or NSUInteger.

@@ -254,3 +254,42 @@ objc4 objc4-647
 syslog syslog-267
 xnu xnu-2782.40.9
 libplatform libplatform-126.1.2
+# Mac OS X 10.11 (headers/darwin-10.11.manifest, headers/mig-10.11.list).
+CommonCrypto CommonCrypto-60075.50.1
+Libc Libc-1082.50.1
+cctools cctools-877.8
+libdispatch libdispatch-501.40.12
+libplatform libplatform-126.50.8
+libpthread libpthread-138.10.4
+objc4 objc4-680
+removefile removefile-41
+syslog syslog-322
+xnu xnu-3248.60.10
+# macOS 10.12 (headers/darwin-10.12.manifest, headers/mig-10.12.list).
+AvailabilityVersions AvailabilityVersions-26.50.4
+CommonCrypto CommonCrypto-60092.50.5
+Libc Libc-1158.50.2
+Libc Libc-1244.50.9
+Libinfo Libinfo-503.50.4
+cctools cctools-895
+cctools cctools-900
+copyfile copyfile-138
+dyld dyld-433.5
+libdispatch libdispatch-703.50.37
+libmalloc libmalloc-116.50.8
+libpthread libpthread-218.60.3
+objc4 objc4-709.1
+syslog syslog-349.50.5
+xnu xnu-3789.70.16
+# macOS 10.13 (headers/darwin-10.13.manifest, headers/mig-10.13.list).
+AvailabilityVersions AvailabilityVersions-32.60.1
+CommonCrypto CommonCrypto-60118.50.1
+Libinfo Libinfo-517.30.1
+copyfile copyfile-146.50.5
+dyld dyld-551.4
+libdispatch libdispatch-913.60.2
+libplatform libplatform-161.50.1
+libpthread libpthread-301.50.1
+libresolv libresolv-65
+objc4 objc4-723
+xnu xnu-4570.71.2

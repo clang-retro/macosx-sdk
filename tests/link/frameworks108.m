@@ -21,19 +21,26 @@ int main(void)
 	NSString *size = [NSByteCountFormatter stringFromByteCount:1536 countStyle:NSByteCountFormatterCountStyleBinary];
 	NSUserNotification *note = [[[NSUserNotification alloc] init] autorelease];
 	NSArray *services = [NSSharingService sharingServicesForItems:[NSArray arrayWithObject:@"text"]];
+#if __LP64__ || MAC_OS_X_VERSION_MIN_REQUIRED < 101100
+	/* From 10.11, SceneKit has no i386 library. */
 	SCNScene *scene = [SCNScene scene];
 	SCNNode *node = [SCNNode nodeWithGeometry:[SCNSphere sphereWithRadius:1.0]];
+#endif
 	GKScore *score = [[[GKScore alloc] initWithCategory:@"high"] autorelease];
 	VTPixelTransferSessionRef transfer = NULL;
 	CMClockRef clock = CMClockGetHostTimeClock();
 	CGMutableImageMetadataRef metadata = CGImageMetadataCreateMutable();
 
 	note.title = @"10.8";
+#if __LP64__ || MAC_OS_X_VERSION_MIN_REQUIRED < 101100
 	[[scene rootNode] addChildNode:node];
+#endif
 	if (uuid == nil || size == nil || services == nil || score == nil)
 		status = 1;
+#if __LP64__ || MAC_OS_X_VERSION_MIN_REQUIRED < 101100
 	if (!SCNVector3EqualToVector3(node.position, SCNVector3Make(0, 0, 0)))
 		status = 2;
+#endif
 	if (VTPixelTransferSessionCreate(kCFAllocatorDefault, &transfer) == noErr)
 		VTPixelTransferSessionInvalidate(transfer);
 	if (clock == NULL || CMClockGetTime(clock).timescale == 0)

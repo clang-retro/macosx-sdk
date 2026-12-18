@@ -72,8 +72,11 @@ PHOTOS_EXTERN NSString * const PHImageErrorKey;
 - (PHImageRequestID)requestImageForAsset:(PHAsset *)asset targetSize:(CGSize)targetSize
 		contentMode:(PHImageContentMode)contentMode options:(PHImageRequestOptions *)options
 		resultHandler:(void (^)(NSImage *result, NSDictionary *info))resultHandler;
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 101200
+/* CGImagePropertyOrientation is in the ImageIO headers of 10.12 and later. */
 - (PHImageRequestID)requestImageDataForAsset:(PHAsset *)asset options:(PHImageRequestOptions *)options
 		resultHandler:(void (^)(NSData *imageData, NSString *dataUTI, CGImagePropertyOrientation orientation,
 			NSDictionary *info))resultHandler;
+#endif
 - (void)cancelImageRequest:(PHImageRequestID)requestID;
 @end

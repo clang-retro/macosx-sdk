@@ -53,7 +53,8 @@ int main(void)
 		(void)WebElementDOMNodeKey;
 	}
 #endif
-#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050 && MAC_OS_X_VERSION_MIN_REQUIRED < 101100
+	/* 10.11 removed this notification. */
 	(void)WebPluginWillPresentNativeUserInterfaceNotification;
 #endif
 	[view release];

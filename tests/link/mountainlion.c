@@ -13,6 +13,9 @@
 #include <unistd.h>
 #include <uuid/uuid.h>
 
+/* From 10.12, asl.h marks asl_log_descriptor as deprecated. */
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
+
 /* Return 0 when every call gives the expected result. */
 int main(void)
 {

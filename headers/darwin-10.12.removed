@@ -1,0 +1,5 @@
+# Headers of the older releases that Apple's SDK of macOS 10.12 does not
+# have (exports/10.12/sdk-include.tsv). build-sysroot.sh removes them
+# from the 10.12 and later sysroots.
+default_pager/default_pager_alerts.defs
+hfs/hfs_encodings.h

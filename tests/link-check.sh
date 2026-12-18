@@ -16,7 +16,7 @@ SYSROOTS=${SYSROOTS:-$PWD/sysroots}
 CLANG=${CLANG:-clang}
 LD=${LD:-$(command -v powerpc-apple-darwin8-ld)}
 OUT=${OUT:-$PWD/build/link-check}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11 10.12 10.13
 mkdir -p "$OUT"
 fails=0
 
@@ -79,7 +79,11 @@ for release in "$@"; do
     case $release in
     10.[0-5]) ;;
     *)
-      build "$arch" "$release" openssl098 "$here/link/openssl098.c" -lssl -lcrypto
+      # From 10.11, Apple's SDK has no OpenSSL headers.
+      case $release in
+      10.1[1-9]) ;;
+      *) build "$arch" "$release" openssl098 "$here/link/openssl098.c" -lssl -lcrypto ;;
+      esac
       build "$arch" "$release" opencl "$here/link/opencl.c" -framework OpenCL -framework OpenGL \
         -framework IOSurface -framework CoreFoundation
       build "$arch" "$release" opendirectory "$here/link/opendirectory.m" -framework OpenDirectory \
@@ -161,14 +165,20 @@ for release in "$@"; do
       -framework QuickTime -framework ApplicationServices -framework CoreServices \
       -framework CoreFoundation
     build "$arch" "$release" psops "$here/link/psops.c" -framework AppKit
-    build "$arch" "$release" veclib "$here/link/accelerate.c" -framework vecLib
+    # From 10.13, only Accelerate can link with vecLib (its client list).
+    veclib=vecLib
+    case $release in 10.1[3-9]) veclib=Accelerate ;; esac
+    build "$arch" "$release" veclib "$here/link/accelerate.c" -framework $veclib
     build "$arch" "$release" coremidi "$here/link/coremidi.c" -framework CoreMIDI -framework CoreFoundation
     build "$arch" "$release" coreaudio "$here/link/coreaudio.c" -framework CoreAudio
     build "$arch" "$release" audiounit "$here/link/audiounit.c" -framework AudioUnit -framework CoreServices
     build "$arch" "$release" audiotoolbox "$here/link/audiotoolbox.c" -framework AudioToolbox -framework CoreServices
     build "$arch" "$release" quicktime "$here/link/quicktime.c" -framework QuickTime -framework Carbon
     build "$arch" "$release" agl "$here/link/agl.c" -framework AGL -framework OpenGL
-    build "$arch" "$release" imagecapture "$here/link/imagecapture.c" -framework Carbon
+    # From 10.11, ICADevices exports ICASendNotification.
+    icadevices=
+    case $release in 10.1[1-9]) icadevices="-framework ICADevices" ;; esac
+    build "$arch" "$release" imagecapture "$here/link/imagecapture.c" -framework Carbon $icadevices
     build "$arch" "$release" coremidiserver "$here/link/coremidiserver.c" -framework CoreMIDIServer \
       -framework CoreMIDI -framework CoreFoundation
     build "$arch" "$release" iokit "$here/link/iokit.c" -framework IOKit -framework CoreFoundation
@@ -185,6 +195,26 @@ for release in "$@"; do
         -framework CoreBluetooth -framework CryptoTokenKit -framework FinderSync -framework Hypervisor \
         -framework LocalAuthentication -framework MultipeerConnectivity -framework NetworkExtension \
         -framework NotificationCenter -framework vmnet -framework Foundation -lobjc ;;
+    esac
+    # The frameworks that are new in 10.11 (x86_64).
+    case $arch:$release in
+    x86_64:10.1[1-9])
+      build "$arch" "$release" frameworks1011 "$here/link/frameworks1011.m" -framework Contacts \
+        -framework ContactsUI -framework GameplayKit -framework Metal -framework MetalKit \
+        -framework ModelIO -framework Photos -framework PhotosUI -framework Foundation -lobjc ;;
+    esac
+    # The frameworks that are new in 10.12 (x86_64).
+    case $arch:$release in
+    x86_64:10.1[2-9])
+      build "$arch" "$release" frameworks1012 "$here/link/frameworks1012.m" -framework Intents \
+        -framework MediaPlayer -framework SafariServices -framework Foundation -lobjc ;;
+    esac
+    # The frameworks that are new in 10.13 (x86_64).
+    case $arch:$release in
+    x86_64:10.1[3-9])
+      build "$arch" "$release" frameworks1013 "$here/link/frameworks1013.m" -framework BusinessChat \
+        -framework CoreML -framework CoreSpotlight -framework MetalPerformanceShaders -framework Vision \
+        -framework Foundation -lobjc ;;
     esac
     case $release in
     10.4|10.5) build "$arch" "$release" probes "$here/measure/probes.c" -framework CoreFoundation ;;
