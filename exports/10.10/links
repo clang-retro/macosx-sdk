@@ -411,6 +411,8 @@ System/Library/PrivateFrameworks/GameCenterUI.framework/GameCenterUI -> Versions
 System/Library/PrivateFrameworks/GameCenterUI.framework/Versions/Current -> A
 System/Library/PrivateFrameworks/IMCore.framework/IMCore -> Versions/Current/IMCore
 System/Library/PrivateFrameworks/IMCore.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/IMFoundation.framework/IMFoundation -> Versions/Current/IMFoundation
+System/Library/PrivateFrameworks/IMFoundation.framework/Versions/Current -> A
 System/Library/PrivateFrameworks/UIFoundation.framework/UIFoundation -> Versions/Current/UIFoundation
 System/Library/PrivateFrameworks/UIFoundation.framework/Versions/Current -> A
 usr/lib/cron -> ../../var/at

@@ -1,0 +1,27 @@
+# Headers and folders of the older releases that Apple's SDK of Mac OS X
+# 10.10 does not have (exports/10.10/sdk-include.tsv). build-sysroot.sh
+# removes them from the 10.10 and later sysroots. The sysroot keeps
+# architecture/i386/fenv.h and math.h and CarbonCore/MacTypes.h, as the
+# 10.9 sysroot does, and the simd headers of include-11/.
+_structs.h
+i386/_structs.h
+i386/setjmp.h
+mach/i386/machine_types.defs
+mach/security.defs
+machine/_structs.h
+machine/setjmp.h
+netinet/ip_mroute.h
+netinet6/ip6_mroute.h
+netinet6/pim6.h
+sys/_types/___offsetof.h
+sys/_types/_pthread_attr_t.h
+sys/_types/_pthread_cond_t.h
+sys/_types/_pthread_condattr_t.h
+sys/_types/_pthread_key_t.h
+sys/_types/_pthread_mutex_t.h
+sys/_types/_pthread_mutexattr_t.h
+sys/_types/_pthread_once_t.h
+sys/_types/_pthread_rwlock_t.h
+sys/_types/_pthread_rwlockattr_t.h
+sys/_types/_pthread_t.h
+sys/kern_memorystatus.h

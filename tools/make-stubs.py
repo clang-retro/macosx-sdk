@@ -160,7 +160,7 @@ def build_one(lib, arch, release, archroot, tmp, ld_min=None):
         f.write(assembly(lib, arch))
     target = "%s-apple-macosx%s" % ("powerpc" if arch == "ppc" else arch, LD_MIN[arch])
     subprocess.run([CLANG, "-target", target, "-c", base + ".s", "-o", base + ".o"], check=True)
-    out = archroot + lib.install_name
+    out = archroot + file_path(lib.install_name)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     cmd = [LD, "-dylib", "-arch", arch, "-macosx_version_min", ld_min,
            "-syslibroot", archroot,
@@ -186,6 +186,18 @@ def build_one(lib, arch, release, archroot, tmp, ld_min=None):
             cmd += ["-reexport_library", archroot + child]
     subprocess.run(cmd, check=True)
     set_version_min(out, release)
+
+
+def file_path(install_name):
+    """Return the path in the sysroot of the library with INSTALL_NAME.
+
+    The path is the install name, except for a framework with an
+    @rpath install name (FinderSync from 10.10). Apple's SDK has such a
+    framework in /System/Library/Frameworks.
+    """
+    if install_name.startswith("@rpath/"):
+        return "/System/Library/Frameworks/" + install_name[len("@rpath/"):]
+    return install_name
 
 
 def leaf(install_name):
@@ -298,8 +310,8 @@ def main():
         build_arch(libs, arch, a.release, os.path.join(work, arch), a.jobs)
         per_arch[arch] = set(libs)
     for name in sorted(set().union(*per_arch.values())):
-        inputs = [os.path.join(work, arch) + name for arch in archs if name in per_arch[arch]]
-        out = a.sysroot + name
+        inputs = [os.path.join(work, arch) + file_path(name) for arch in archs if name in per_arch[arch]]
+        out = a.sysroot + file_path(name)
         os.makedirs(os.path.dirname(out), exist_ok=True)
         if len(inputs) == 1:
             shutil.copyfile(inputs[0], out)

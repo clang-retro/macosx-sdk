@@ -102,7 +102,8 @@ CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "xnu107": "2026-12-01", "libc107": "2026-12-01",
                 "configure106": "2026-12-04", "configure107": "2026-12-04",
                 "xnu108": "2026-12-05", "libc108": "2026-12-05",
-                "xnu109": "2026-12-18", "libc109": "2026-12-18"}
+                "xnu109": "2026-12-18", "libc109": "2026-12-18",
+                "xnu1010": "2026-12-18", "libc1010": "2026-12-18"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -148,6 +149,10 @@ NOTICES = {
               "build does for the user headers of Mac OS X 10.9",
     "libc109": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
                "as the Libc build does for Mac OS X 10.9",
+    "xnu1010": "the kernel-only, private and iOS blocks were removed with unifdef, as the xnu "
+               "build does for the user headers of Mac OS X 10.10",
+    "libc1010": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
+                "as the Libc build does for Mac OS X 10.10",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -349,6 +354,11 @@ TRANSFORMS = {
                                 {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX"}),
     # The Mac OS X features of Libc-997 are those of Libc-594.
     "libc109": libc106,
+    # SINCFRAME_UNIFDEF of xnu-2782 is that of xnu-2422.
+    "xnu1010": lambda t: unifdef(t, XNU_UNDEFINED | {"PLATFORM_iPhoneOS", "PLATFORM_iPhoneSimulator"},
+                                 {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX"}),
+    # The Mac OS X features of Libc-1044 are those of Libc-594.
+    "libc1010": libc106,
     "xnukernel": xnu_kernel,
     "xnuversion": xnu_version,
     "ionetkernel": ionet_kernel,
@@ -598,12 +608,14 @@ def install_old(src, out, release):
 # Availability.h of headers/own-RELEASE: Mac OS X 10.0 to 10.7 and iOS
 # 2.0 to 5.0 for xnu-1699 (10.7), and Mac OS X 10.0 to 10.8 and iOS 2.0
 # to 6.0 for xnu-2050 (10.8), and Mac OS X 10.0 to 10.9 and iOS 2.0 to
-# 7.0 for xnu-2422 (10.9).
+# 7.0 for xnu-2422 (10.9), and Mac OS X 10.0 to 10.10 and iOS 2.0 to 8.0
+# for xnu-2782 (10.10).
 IOS_VERSIONS = ["2.0", "2.1", "2.2", "3.0", "3.1", "3.2", "4.0", "4.1", "4.2", "4.3", "5.0"]
 SYMBOL_VERSIONS = {
     "10.7": (["10.%d" % i for i in range(8)], IOS_VERSIONS),
     "10.8": (["10.%d" % i for i in range(9)], IOS_VERSIONS + ["5.1", "6.0"]),
     "10.9": (["10.%d" % i for i in range(10)], IOS_VERSIONS + ["5.1", "6.0", "6.1", "7.0"]),
+    "10.10": (["10.%d" % i for i in range(11)], IOS_VERSIONS + ["5.1", "6.0", "6.1", "7.0", "7.1", "8.0"]),
 }
 
 
@@ -682,10 +694,11 @@ def main():
     s7 = install_release(src, out, "10.7", "xnu-1699.22.73")
     s8 = install_release(src, out, "10.8", "xnu-2050.48.11")
     s9 = install_release(src, out, "10.9", "xnu-2422.115.4")
+    s10 = install_release(src, out, "10.10", "xnu-2782.40.9")
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
           " %d framework headers, %d own headers; applied %d patches; %d headers of 10.6;"
-          " %d headers of 10.7, %d headers of 10.8, %d headers of 10.9"
-          % (n, m, c, f, o, p, s, s7, s8, s9))
+          " %d headers of 10.7, %d headers of 10.8, %d headers of 10.9, %d headers of 10.10"
+          % (n, m, c, f, o, p, s, s7, s8, s9, s10))
     subprocess.run([sys.executable, os.path.join(here, "gen-carbon.py"),
                     os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")], check=True)
 
