@@ -2226,7 +2226,9 @@ def release_include(root, release):
     include-10.8/ over it, and removes the headers of
     headers/darwin-10.6.removed (10.6 and later),
     headers/darwin-10.7.removed (10.7 and later) and
-    headers/darwin-10.8.removed (10.8), as build-sysroot.sh does.
+    headers/darwin-10.8.removed (10.8 and later). For 10.9 and later,
+    it also copies include-10.9/ and removes the headers of
+    headers/darwin-10.9.removed, as build-sysroot.sh does.
     """
     if release in ("10.0", "10.1", "10.2", "10.3"):
         # The headers of include-10.2/ (10.0 to 10.2), include-10.3/
@@ -2241,14 +2243,16 @@ def release_include(root, release):
         for d in over:
             shutil.copytree(os.path.join(HERE, d), inc, symlinks=True, dirs_exist_ok=True)
         return inc
-    if release not in ("10.6", "10.7", "10.8"):
+    if version_key(release) < version_key("10.6"):
         return os.path.join(HERE, "include")
     inc = os.path.join(root, "include-" + release)
     shutil.copytree(os.path.join(HERE, "include"), inc, symlinks=True)
-    later = [r for r in ("10.7", "10.8") if r <= release]
+    later = [r for r in ("10.7", "10.8", "10.9") if version_key(r) <= version_key(release)]
     over = ["include-10.6"] + ["include-" + r for r in later if r == "10.7"]
     over += ["include-libs-10.6"] + (["include-libs-10.7"] if "10.7" in later else [])
-    over += ["include-" + r for r in later if r == "10.8"]
+    over += ["include-" + r for r in later if r in ("10.8", "10.9")]
+    if version_key(release) >= version_key("10.10"):
+        over.append("include-11")
     for d in over:
         shutil.copytree(os.path.join(HERE, d), inc, symlinks=True, dirs_exist_ok=True)
     for rel in ["10.6"] + later:
@@ -2326,6 +2330,22 @@ def make_tree(root, release="10.4", versions=None):
                 sdir = os.path.join(fwroot, fw, "Frameworks", sub.split(os.sep)[-3])
                 os.makedirs(sdir)
                 os.symlink(release_headers(sub, release), os.path.join(sdir, "Headers"))
+    if version_key(release) >= version_key("10.9"):
+        # The frameworks that are new in 10.9 and later
+        # (docs/frameworks-11.md).
+        src11 = os.path.join(HERE, "frameworks-11")
+        for fw in sorted(os.listdir(src11)):
+            if not os.path.lexists(os.path.join(fwroot, fw)):
+                os.symlink(os.path.join(src11, fw), os.path.join(fwroot, fw))
+        # From 10.9, some frameworks of an umbrella framework are also at
+        # the top level (CoreGraphics, CoreText and ImageIO).
+        for name in sorted(versions or {}):
+            fw = name + ".framework"
+            if os.path.lexists(os.path.join(fwroot, fw)):
+                continue
+            for sub in sorted(glob.glob(os.path.join(src, "*.framework", "Frameworks", fw))):
+                os.symlink(sub, os.path.join(fwroot, fw))
+                break
     return fwroot
 
 

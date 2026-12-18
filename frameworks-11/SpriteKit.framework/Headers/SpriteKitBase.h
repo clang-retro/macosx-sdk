@@ -8,7 +8,15 @@
 
 #import <AppKit/AppKit.h>
 #import <ApplicationServices/ApplicationServices.h>
+/* Apple's SDK of 10.9 has no simd headers. SpriteKit of 10.9 does not
+   use them. */
+#if defined(__has_include)
+#if __has_include(<simd/simd.h>)
 #include <simd/simd.h>
+#endif
+#else
+#include <simd/simd.h>
+#endif
 
 #ifdef __cplusplus
 #define SK_EXPORT extern "C"
