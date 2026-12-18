@@ -9,7 +9,10 @@
 #include <malloc/malloc.h>
 #include <membership.h>
 #include <rpc/rpc.h>
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090
+/* Mac OS X 10.9 does not have the NetInfo headers. */
 #include <netinfo/ni.h>
+#endif
 #include <notify.h>
 #include <notify_keys.h>
 #include <libkern/OSCacheControl.h>
@@ -20,9 +23,11 @@
 /* Return 0 when every call gives the expected result. */
 int main(void)
 {
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090
 	void *domain = NULL;
 	ni_id dir;
 	ni_namelist names;
+#endif
 	XDR xdrs;
 	char buf[64];
 	struct opaque_auth auth;
@@ -31,6 +36,7 @@ int main(void)
 	if (malloc_good_size(1) < 1)
 		fails++;
 
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090
 	/* NetInfo: open the local domain and read the name of the root. */
 	if (ni_open(NULL, ".", &domain) == NI_OK) {
 		if (ni_root(domain, &dir) == NI_OK) {
@@ -42,14 +48,24 @@ int main(void)
 	}
 	if (strcmp(ni_error(NI_OK), "") == 0)
 		fails++;
+#endif
 
 	/* RPC: encode an empty authenticator. */
 	xdrmem_create(&xdrs, buf, sizeof buf, XDR_ENCODE);
 	auth.oa_flavor = AUTH_NONE;
 	auth.oa_base = NULL;
 	auth.oa_length = 0;
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090
 	if (!xdr_opaque_auth(&xdrs, &auth))
 		fails++;
+#else
+	/* The rpc headers of 10.9 do not declare xdr_opaque_auth. */
+	{
+		int v = (int)auth.oa_length;
+		if (!xdr_int(&xdrs, &v))
+			fails++;
+	}
+#endif
 
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1030
 	{
@@ -77,8 +93,10 @@ int main(void)
 		CC_SHA1_Final(md, &sha1);
 		if (md[0] != 0xa9)	/* SHA1("abc") = a9993e36... */
 			fails++;
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090
 		if (xdr_sizeof((xdrproc_t)xdr_opaque_auth, &auth) == 0)
 			fails++;
+#endif
 	}
 #endif
 

@@ -2,9 +2,11 @@
  * hardware.c: call some functions of the AppleTalk, DrawSprocket, Force
  * Feedback and TWAIN frameworks, so that the program links against their
  * stubs. HAVE_FF and HAVE_TWAIN select the frameworks that the release
- * has.
+ * has. NO_APPLETALK leaves out AppleTalk (10.9 and later).
  */
+#ifndef NO_APPLETALK
 #include <AppleTalk/AppleTalk.h>
+#endif
 #include <DrawSprocket/DrawSprocket.h>
 #ifdef HAVE_FF
 #include <ForceFeedback/ForceFeedback.h>
@@ -23,11 +25,15 @@ int main(int argc, char **argv)
 	/* AppleTalk and DrawSprocket are not in the x86_64 libraries of
 	 * Mac OS X 10.6. */
 	{
+#ifndef NO_APPLETALK
 		at_nvestr_t zone;
+#endif
 		DSpContextReference context;
 
+#ifndef NO_APPLETALK
 		zip_getmyzone(NULL, &zone);
 		atp_close(-1);
+#endif
 		DSpStartup();
 		DSpGetFirstContext(0, &context);
 		DSpShutdown();

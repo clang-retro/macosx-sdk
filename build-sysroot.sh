@@ -4,7 +4,7 @@
 #
 #   build-sysroot.sh [RELEASE...]
 #
-# RELEASE is 10.0 to 10.13 (default: 10.0 to 10.8). The sysroot of a release goes
+# RELEASE is 10.0 to 10.9 (default: all). The sysroot of a release goes
 # to OUT/macosx<RELEASE> (OUT default: ./sysroots). Give it to clang with
 # -isysroot.
 #
@@ -15,7 +15,7 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$PWD/sysroots}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9
 for release in "$@"; do
   root=$OUT/macosx$release
   rm -rf "$root"
@@ -248,7 +248,8 @@ for release in "$@"; do
   done
   # The framework headers of 10.7 and 10.8 are those of 10.6. The APIs
   # that 10.7 removed (for example the NSL Manager) are not declared in
-  # 10.7 and later. The APIs that 10.8 removed are not declared in 10.8.
+  # 10.7 and later. The APIs that 10.8 and 10.9 removed are not declared
+  # in those releases and later.
   case $release in
   10.[0-6]) ;;
   *) python3 "$here/tools/removed-apis.py" "$root" 10.7 10.6 ;;
@@ -256,6 +257,10 @@ for release in "$@"; do
   case $release in
   10.[0-7]) ;;
   *) python3 "$here/tools/removed-apis.py" "$root" 10.8 10.7 ;;
+  esac
+  case $release in
+  10.[0-8]) ;;
+  *) python3 "$here/tools/removed-apis.py" "$root" 10.9 10.8 ;;
   esac
   # From 10.5 the Foundation headers use NSInteger, NSUInteger and
   # CGFloat, and their enumeration types are NSInteger or NSUInteger.

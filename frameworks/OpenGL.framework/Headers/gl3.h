@@ -1190,6 +1190,303 @@ extern void glTexImage3DMultisample(GLenum target, GLsizei samples, GLenum inter
 extern void glGetMultisamplefv(GLenum pname, GLuint index, GLfloat *val);
 extern void glSampleMaski(GLuint maskNumber, GLbitfield mask);
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090
+#define GL_VERSION_3_3 1
+#define GL_VERSION_4_0 1
+#define GL_VERSION_4_1 1
+#define GL_VERTEX_ATTRIB_ARRAY_DIVISOR 0x88FE
+#define GL_SRC1_COLOR 0x88F9
+#define GL_ONE_MINUS_SRC1_COLOR 0x88FA
+#define GL_ONE_MINUS_SRC1_ALPHA 0x88FB
+#define GL_MAX_DUAL_SOURCE_DRAW_BUFFERS 0x88FC
+#define GL_ANY_SAMPLES_PASSED 0x8C2F
+#define GL_SAMPLER_BINDING 0x8919
+#define GL_RGB10_A2UI 0x906F
+#define GL_TEXTURE_SWIZZLE_R 0x8E42
+#define GL_TEXTURE_SWIZZLE_G 0x8E43
+#define GL_TEXTURE_SWIZZLE_B 0x8E44
+#define GL_TEXTURE_SWIZZLE_A 0x8E45
+#define GL_TEXTURE_SWIZZLE_RGBA 0x8E46
+#define GL_TIME_ELAPSED 0x88BF
+#define GL_TIMESTAMP 0x8E28
+#define GL_INT_2_10_10_10_REV 0x8D9F
+#define GL_SAMPLE_SHADING 0x8C36
+#define GL_MIN_SAMPLE_SHADING_VALUE 0x8C37
+#define GL_MIN_PROGRAM_TEXTURE_GATHER_OFFSET 0x8E5E
+#define GL_MAX_PROGRAM_TEXTURE_GATHER_OFFSET 0x8E5F
+#define GL_TEXTURE_CUBE_MAP_ARRAY 0x9009
+#define GL_TEXTURE_BINDING_CUBE_MAP_ARRAY 0x900A
+#define GL_PROXY_TEXTURE_CUBE_MAP_ARRAY 0x900B
+#define GL_SAMPLER_CUBE_MAP_ARRAY 0x900C
+#define GL_SAMPLER_CUBE_MAP_ARRAY_SHADOW 0x900D
+#define GL_INT_SAMPLER_CUBE_MAP_ARRAY 0x900E
+#define GL_UNSIGNED_INT_SAMPLER_CUBE_MAP_ARRAY 0x900F
+#define GL_DRAW_INDIRECT_BUFFER 0x8F3F
+#define GL_DRAW_INDIRECT_BUFFER_BINDING 0x8F43
+#define GL_GEOMETRY_SHADER_INVOCATIONS 0x887F
+#define GL_MAX_GEOMETRY_SHADER_INVOCATIONS 0x8E5A
+#define GL_MIN_FRAGMENT_INTERPOLATION_OFFSET 0x8E5B
+#define GL_MAX_FRAGMENT_INTERPOLATION_OFFSET 0x8E5C
+#define GL_FRAGMENT_INTERPOLATION_OFFSET_BITS 0x8E5D
+#define GL_MAX_VERTEX_STREAMS 0x8E71
+#define GL_DOUBLE_VEC2 0x8FFC
+#define GL_DOUBLE_VEC3 0x8FFD
+#define GL_DOUBLE_VEC4 0x8FFE
+#define GL_DOUBLE_MAT2 0x8F46
+#define GL_DOUBLE_MAT3 0x8F47
+#define GL_DOUBLE_MAT4 0x8F48
+#define GL_DOUBLE_MAT2x3 0x8F49
+#define GL_DOUBLE_MAT2x4 0x8F4A
+#define GL_DOUBLE_MAT3x2 0x8F4B
+#define GL_DOUBLE_MAT3x4 0x8F4C
+#define GL_DOUBLE_MAT4x2 0x8F4D
+#define GL_DOUBLE_MAT4x3 0x8F4E
+#define GL_ACTIVE_SUBROUTINES 0x8DE5
+#define GL_ACTIVE_SUBROUTINE_UNIFORMS 0x8DE6
+#define GL_ACTIVE_SUBROUTINE_UNIFORM_LOCATIONS 0x8E47
+#define GL_ACTIVE_SUBROUTINE_MAX_LENGTH 0x8E48
+#define GL_ACTIVE_SUBROUTINE_UNIFORM_MAX_LENGTH 0x8E49
+#define GL_MAX_SUBROUTINES 0x8DE7
+#define GL_MAX_SUBROUTINE_UNIFORM_LOCATIONS 0x8DE8
+#define GL_NUM_COMPATIBLE_SUBROUTINES 0x8E4A
+#define GL_COMPATIBLE_SUBROUTINES 0x8E4B
+#define GL_PATCHES 0x000E
+#define GL_PATCH_VERTICES 0x8E72
+#define GL_PATCH_DEFAULT_INNER_LEVEL 0x8E73
+#define GL_PATCH_DEFAULT_OUTER_LEVEL 0x8E74
+#define GL_TESS_CONTROL_OUTPUT_VERTICES 0x8E75
+#define GL_TESS_GEN_MODE 0x8E76
+#define GL_TESS_GEN_SPACING 0x8E77
+#define GL_TESS_GEN_VERTEX_ORDER 0x8E78
+#define GL_TESS_GEN_POINT_MODE 0x8E79
+#define GL_ISOLINES 0x8E7A
+#define GL_FRACTIONAL_ODD 0x8E7B
+#define GL_FRACTIONAL_EVEN 0x8E7C
+#define GL_MAX_PATCH_VERTICES 0x8E7D
+#define GL_MAX_TESS_GEN_LEVEL 0x8E7E
+#define GL_MAX_TESS_CONTROL_UNIFORM_COMPONENTS 0x8E7F
+#define GL_MAX_TESS_EVALUATION_UNIFORM_COMPONENTS 0x8E80
+#define GL_MAX_TESS_CONTROL_TEXTURE_IMAGE_UNITS 0x8E81
+#define GL_MAX_TESS_EVALUATION_TEXTURE_IMAGE_UNITS 0x8E82
+#define GL_MAX_TESS_CONTROL_OUTPUT_COMPONENTS 0x8E83
+#define GL_MAX_TESS_PATCH_COMPONENTS 0x8E84
+#define GL_MAX_TESS_CONTROL_TOTAL_OUTPUT_COMPONENTS 0x8E85
+#define GL_MAX_TESS_EVALUATION_OUTPUT_COMPONENTS 0x8E86
+#define GL_MAX_TESS_CONTROL_UNIFORM_BLOCKS 0x8E89
+#define GL_MAX_TESS_EVALUATION_UNIFORM_BLOCKS 0x8E8A
+#define GL_MAX_TESS_CONTROL_INPUT_COMPONENTS 0x886C
+#define GL_MAX_TESS_EVALUATION_INPUT_COMPONENTS 0x886D
+#define GL_MAX_COMBINED_TESS_CONTROL_UNIFORM_COMPONENTS 0x8E1E
+#define GL_MAX_COMBINED_TESS_EVALUATION_UNIFORM_COMPONENTS 0x8E1F
+#define GL_UNIFORM_BLOCK_REFERENCED_BY_TESS_CONTROL_SHADER 0x84F0
+#define GL_UNIFORM_BLOCK_REFERENCED_BY_TESS_EVALUATION_SHADER 0x84F1
+#define GL_TESS_EVALUATION_SHADER 0x8E87
+#define GL_TESS_CONTROL_SHADER 0x8E88
+#define GL_TRANSFORM_FEEDBACK 0x8E22
+#define GL_TRANSFORM_FEEDBACK_BUFFER_PAUSED 0x8E23
+#define GL_TRANSFORM_FEEDBACK_BUFFER_ACTIVE 0x8E24
+#define GL_TRANSFORM_FEEDBACK_BINDING 0x8E25
+#define GL_MAX_TRANSFORM_FEEDBACK_BUFFERS 0x8E70
+#define GL_FIXED 0x140C
+#define GL_IMPLEMENTATION_COLOR_READ_TYPE 0x8B9A
+#define GL_IMPLEMENTATION_COLOR_READ_FORMAT 0x8B9B
+#define GL_LOW_FLOAT 0x8DF0
+#define GL_MEDIUM_FLOAT 0x8DF1
+#define GL_HIGH_FLOAT 0x8DF2
+#define GL_LOW_INT 0x8DF3
+#define GL_MEDIUM_INT 0x8DF4
+#define GL_HIGH_INT 0x8DF5
+#define GL_SHADER_COMPILER 0x8DFA
+#define GL_SHADER_BINARY_FORMATS 0x8DF8
+#define GL_NUM_SHADER_BINARY_FORMATS 0x8DF9
+#define GL_MAX_VERTEX_UNIFORM_VECTORS 0x8DFB
+#define GL_MAX_VARYING_VECTORS 0x8DFC
+#define GL_MAX_FRAGMENT_UNIFORM_VECTORS 0x8DFD
+#define GL_RGB565 0x8D62
+#define GL_PROGRAM_BINARY_RETRIEVABLE_HINT 0x8257
+#define GL_PROGRAM_BINARY_LENGTH 0x8741
+#define GL_NUM_PROGRAM_BINARY_FORMATS 0x87FE
+#define GL_PROGRAM_BINARY_FORMATS 0x87FF
+#define GL_VERTEX_SHADER_BIT 0x00000001
+#define GL_FRAGMENT_SHADER_BIT 0x00000002
+#define GL_GEOMETRY_SHADER_BIT 0x00000004
+#define GL_TESS_CONTROL_SHADER_BIT 0x00000008
+#define GL_TESS_EVALUATION_SHADER_BIT 0x00000010
+#define GL_ALL_SHADER_BITS 0xFFFFFFFF
+#define GL_PROGRAM_SEPARABLE 0x8258
+#define GL_ACTIVE_PROGRAM 0x8259
+#define GL_PROGRAM_PIPELINE_BINDING 0x825A
+#define GL_MAX_VIEWPORTS 0x825B
+#define GL_VIEWPORT_SUBPIXEL_BITS 0x825C
+#define GL_VIEWPORT_BOUNDS_RANGE 0x825D
+#define GL_LAYER_PROVOKING_VERTEX 0x825E
+#define GL_VIEWPORT_INDEX_PROVOKING_VERTEX 0x825F
+#define GL_UNDEFINED_VERTEX 0x8260
+
+extern void glBindFragDataLocationIndexed(GLuint program, GLuint colorNumber, GLuint index, const GLchar *name);
+extern GLint glGetFragDataIndex(GLuint program, const GLchar *name);
+extern void glGenSamplers(GLsizei count, GLuint *samplers);
+extern void glDeleteSamplers(GLsizei count, const GLuint *samplers);
+extern GLboolean glIsSampler(GLuint sampler);
+extern void glBindSampler(GLuint unit, GLuint sampler);
+extern void glSamplerParameteri(GLuint sampler, GLenum pname, GLint param);
+extern void glSamplerParameteriv(GLuint sampler, GLenum pname, const GLint *param);
+extern void glSamplerParameterf(GLuint sampler, GLenum pname, GLfloat param);
+extern void glSamplerParameterfv(GLuint sampler, GLenum pname, const GLfloat *param);
+extern void glSamplerParameterIiv(GLuint sampler, GLenum pname, const GLint *param);
+extern void glSamplerParameterIuiv(GLuint sampler, GLenum pname, const GLuint *param);
+extern void glGetSamplerParameteriv(GLuint sampler, GLenum pname, GLint *params);
+extern void glGetSamplerParameterIiv(GLuint sampler, GLenum pname, GLint *params);
+extern void glGetSamplerParameterfv(GLuint sampler, GLenum pname, GLfloat *params);
+extern void glGetSamplerParameterIuiv(GLuint sampler, GLenum pname, GLuint *params);
+extern void glQueryCounter(GLuint id, GLenum target);
+extern void glGetQueryObjecti64v(GLuint id, GLenum pname, GLint64 *params);
+extern void glGetQueryObjectui64v(GLuint id, GLenum pname, GLuint64 *params);
+extern void glVertexAttribDivisor(GLuint index, GLuint divisor);
+extern void glVertexAttribP1ui(GLuint index, GLenum type, GLboolean normalized, GLuint value);
+extern void glVertexAttribP1uiv(GLuint index, GLenum type, GLboolean normalized, const GLuint *value);
+extern void glVertexAttribP2ui(GLuint index, GLenum type, GLboolean normalized, GLuint value);
+extern void glVertexAttribP2uiv(GLuint index, GLenum type, GLboolean normalized, const GLuint *value);
+extern void glVertexAttribP3ui(GLuint index, GLenum type, GLboolean normalized, GLuint value);
+extern void glVertexAttribP3uiv(GLuint index, GLenum type, GLboolean normalized, const GLuint *value);
+extern void glVertexAttribP4ui(GLuint index, GLenum type, GLboolean normalized, GLuint value);
+extern void glVertexAttribP4uiv(GLuint index, GLenum type, GLboolean normalized, const GLuint *value);
+extern void glMinSampleShading(GLfloat value);
+extern void glBlendEquationi(GLuint buf, GLenum mode);
+extern void glBlendEquationSeparatei(GLuint buf, GLenum modeRGB, GLenum modeAlpha);
+extern void glBlendFunci(GLuint buf, GLenum src, GLenum dst);
+extern void glBlendFuncSeparatei(GLuint buf, GLenum srcRGB, GLenum dstRGB, GLenum srcAlpha, GLenum dstAlpha);
+extern void glDrawArraysIndirect(GLenum mode, const void *indirect);
+extern void glDrawElementsIndirect(GLenum mode, GLenum type, const void *indirect);
+extern void glUniform1d(GLint location, GLdouble x);
+extern void glUniform2d(GLint location, GLdouble x, GLdouble y);
+extern void glUniform3d(GLint location, GLdouble x, GLdouble y, GLdouble z);
+extern void glUniform4d(GLint location, GLdouble x, GLdouble y, GLdouble z, GLdouble w);
+extern void glUniform1dv(GLint location, GLsizei count, const GLdouble *value);
+extern void glUniform2dv(GLint location, GLsizei count, const GLdouble *value);
+extern void glUniform3dv(GLint location, GLsizei count, const GLdouble *value);
+extern void glUniform4dv(GLint location, GLsizei count, const GLdouble *value);
+extern void glUniformMatrix2dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glUniformMatrix3dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glUniformMatrix4dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glUniformMatrix2x3dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glUniformMatrix2x4dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glUniformMatrix3x2dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glUniformMatrix3x4dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glUniformMatrix4x2dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glUniformMatrix4x3dv(GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glGetUniformdv(GLuint program, GLint location, GLdouble *params);
+extern GLint glGetSubroutineUniformLocation(GLuint program, GLenum shadertype, const GLchar *name);
+extern GLuint glGetSubroutineIndex(GLuint program, GLenum shadertype, const GLchar *name);
+extern void glGetActiveSubroutineUniformiv(GLuint program, GLenum shadertype, GLuint index, GLenum pname, GLint *values);
+extern void glGetActiveSubroutineUniformName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufSize, GLsizei *length, GLchar *name);
+extern void glGetActiveSubroutineName(GLuint program, GLenum shadertype, GLuint index, GLsizei bufSize, GLsizei *length, GLchar *name);
+extern void glUniformSubroutinesuiv(GLenum shadertype, GLsizei count, const GLuint *indices);
+extern void glGetUniformSubroutineuiv(GLenum shadertype, GLint location, GLuint *params);
+extern void glGetProgramStageiv(GLuint program, GLenum shadertype, GLenum pname, GLint *values);
+extern void glPatchParameteri(GLenum pname, GLint value);
+extern void glPatchParameterfv(GLenum pname, const GLfloat *values);
+extern void glBindTransformFeedback(GLenum target, GLuint id);
+extern void glDeleteTransformFeedbacks(GLsizei n, const GLuint *ids);
+extern void glGenTransformFeedbacks(GLsizei n, GLuint *ids);
+extern GLboolean glIsTransformFeedback(GLuint id);
+extern void glPauseTransformFeedback(void);
+extern void glResumeTransformFeedback(void);
+extern void glDrawTransformFeedback(GLenum mode, GLuint id);
+extern void glDrawTransformFeedbackStream(GLenum mode, GLuint id, GLuint stream);
+extern void glBeginQueryIndexed(GLenum target, GLuint index, GLuint id);
+extern void glEndQueryIndexed(GLenum target, GLuint index);
+extern void glGetQueryIndexediv(GLenum target, GLuint index, GLenum pname, GLint *params);
+extern void glReleaseShaderCompiler(void);
+extern void glShaderBinary(GLsizei count, const GLuint *shaders, GLenum binaryFormat, const void *binary, GLsizei length);
+extern void glGetShaderPrecisionFormat(GLenum shadertype, GLenum precisiontype, GLint *range, GLint *precision);
+extern void glDepthRangef(GLfloat n, GLfloat f);
+extern void glClearDepthf(GLfloat d);
+extern void glGetProgramBinary(GLuint program, GLsizei bufSize, GLsizei *length, GLenum *binaryFormat, void *binary);
+extern void glProgramBinary(GLuint program, GLenum binaryFormat, const void *binary, GLsizei length);
+extern void glProgramParameteri(GLuint program, GLenum pname, GLint value);
+extern void glUseProgramStages(GLuint pipeline, GLbitfield stages, GLuint program);
+extern void glActiveShaderProgram(GLuint pipeline, GLuint program);
+extern GLuint glCreateShaderProgramv(GLenum type, GLsizei count, const GLchar *const*strings);
+extern void glBindProgramPipeline(GLuint pipeline);
+extern void glDeleteProgramPipelines(GLsizei n, const GLuint *pipelines);
+extern void glGenProgramPipelines(GLsizei n, GLuint *pipelines);
+extern GLboolean glIsProgramPipeline(GLuint pipeline);
+extern void glGetProgramPipelineiv(GLuint pipeline, GLenum pname, GLint *params);
+extern void glProgramUniform1i(GLuint program, GLint location, GLint v0);
+extern void glProgramUniform1iv(GLuint program, GLint location, GLsizei count, const GLint *value);
+extern void glProgramUniform1f(GLuint program, GLint location, GLfloat v0);
+extern void glProgramUniform1fv(GLuint program, GLint location, GLsizei count, const GLfloat *value);
+extern void glProgramUniform1d(GLuint program, GLint location, GLdouble v0);
+extern void glProgramUniform1dv(GLuint program, GLint location, GLsizei count, const GLdouble *value);
+extern void glProgramUniform1ui(GLuint program, GLint location, GLuint v0);
+extern void glProgramUniform1uiv(GLuint program, GLint location, GLsizei count, const GLuint *value);
+extern void glProgramUniform2i(GLuint program, GLint location, GLint v0, GLint v1);
+extern void glProgramUniform2iv(GLuint program, GLint location, GLsizei count, const GLint *value);
+extern void glProgramUniform2f(GLuint program, GLint location, GLfloat v0, GLfloat v1);
+extern void glProgramUniform2fv(GLuint program, GLint location, GLsizei count, const GLfloat *value);
+extern void glProgramUniform2d(GLuint program, GLint location, GLdouble v0, GLdouble v1);
+extern void glProgramUniform2dv(GLuint program, GLint location, GLsizei count, const GLdouble *value);
+extern void glProgramUniform2ui(GLuint program, GLint location, GLuint v0, GLuint v1);
+extern void glProgramUniform2uiv(GLuint program, GLint location, GLsizei count, const GLuint *value);
+extern void glProgramUniform3i(GLuint program, GLint location, GLint v0, GLint v1, GLint v2);
+extern void glProgramUniform3iv(GLuint program, GLint location, GLsizei count, const GLint *value);
+extern void glProgramUniform3f(GLuint program, GLint location, GLfloat v0, GLfloat v1, GLfloat v2);
+extern void glProgramUniform3fv(GLuint program, GLint location, GLsizei count, const GLfloat *value);
+extern void glProgramUniform3d(GLuint program, GLint location, GLdouble v0, GLdouble v1, GLdouble v2);
+extern void glProgramUniform3dv(GLuint program, GLint location, GLsizei count, const GLdouble *value);
+extern void glProgramUniform3ui(GLuint program, GLint location, GLuint v0, GLuint v1, GLuint v2);
+extern void glProgramUniform3uiv(GLuint program, GLint location, GLsizei count, const GLuint *value);
+extern void glProgramUniform4i(GLuint program, GLint location, GLint v0, GLint v1, GLint v2, GLint v3);
+extern void glProgramUniform4iv(GLuint program, GLint location, GLsizei count, const GLint *value);
+extern void glProgramUniform4f(GLuint program, GLint location, GLfloat v0, GLfloat v1, GLfloat v2, GLfloat v3);
+extern void glProgramUniform4fv(GLuint program, GLint location, GLsizei count, const GLfloat *value);
+extern void glProgramUniform4d(GLuint program, GLint location, GLdouble v0, GLdouble v1, GLdouble v2, GLdouble v3);
+extern void glProgramUniform4dv(GLuint program, GLint location, GLsizei count, const GLdouble *value);
+extern void glProgramUniform4ui(GLuint program, GLint location, GLuint v0, GLuint v1, GLuint v2, GLuint v3);
+extern void glProgramUniform4uiv(GLuint program, GLint location, GLsizei count, const GLuint *value);
+extern void glProgramUniformMatrix2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+extern void glProgramUniformMatrix3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+extern void glProgramUniformMatrix4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+extern void glProgramUniformMatrix2dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glProgramUniformMatrix3dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glProgramUniformMatrix4dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glProgramUniformMatrix2x3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+extern void glProgramUniformMatrix3x2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+extern void glProgramUniformMatrix2x4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+extern void glProgramUniformMatrix4x2fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+extern void glProgramUniformMatrix3x4fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+extern void glProgramUniformMatrix4x3fv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLfloat *value);
+extern void glProgramUniformMatrix2x3dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glProgramUniformMatrix3x2dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glProgramUniformMatrix2x4dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glProgramUniformMatrix4x2dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glProgramUniformMatrix3x4dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glProgramUniformMatrix4x3dv(GLuint program, GLint location, GLsizei count, GLboolean transpose, const GLdouble *value);
+extern void glValidateProgramPipeline(GLuint pipeline);
+extern void glGetProgramPipelineInfoLog(GLuint pipeline, GLsizei bufSize, GLsizei *length, GLchar *infoLog);
+extern void glVertexAttribL1d(GLuint index, GLdouble x);
+extern void glVertexAttribL2d(GLuint index, GLdouble x, GLdouble y);
+extern void glVertexAttribL3d(GLuint index, GLdouble x, GLdouble y, GLdouble z);
+extern void glVertexAttribL4d(GLuint index, GLdouble x, GLdouble y, GLdouble z, GLdouble w);
+extern void glVertexAttribL1dv(GLuint index, const GLdouble *v);
+extern void glVertexAttribL2dv(GLuint index, const GLdouble *v);
+extern void glVertexAttribL3dv(GLuint index, const GLdouble *v);
+extern void glVertexAttribL4dv(GLuint index, const GLdouble *v);
+extern void glVertexAttribLPointer(GLuint index, GLint size, GLenum type, GLsizei stride, const void *pointer);
+extern void glGetVertexAttribLdv(GLuint index, GLenum pname, GLdouble *params);
+extern void glViewportArrayv(GLuint first, GLsizei count, const GLfloat *v);
+extern void glViewportIndexedf(GLuint index, GLfloat x, GLfloat y, GLfloat w, GLfloat h);
+extern void glViewportIndexedfv(GLuint index, const GLfloat *v);
+extern void glScissorArrayv(GLuint first, GLsizei count, const GLint *v);
+extern void glScissorIndexed(GLuint index, GLint left, GLint bottom, GLsizei width, GLsizei height);
+extern void glScissorIndexedv(GLuint index, const GLint *v);
+extern void glDepthRangeArrayv(GLuint first, GLsizei count, const GLdouble *v);
+extern void glDepthRangeIndexed(GLuint index, GLdouble n, GLdouble f);
+extern void glGetFloati_v(GLenum target, GLuint index, GLfloat *data);
+extern void glGetDoublei_v(GLenum target, GLuint index, GLdouble *data);
+#endif /* >= 1090 */
+
 #ifdef __cplusplus
 }
 #endif

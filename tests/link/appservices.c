@@ -121,12 +121,17 @@ int main(void)
 	}
 	{
 		FNSSysInfo info;
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090 || !__LP64__
 		DragGrayRgnUPP upp = NewDragGrayRgnUPP(NULL);
+#endif
 		info.iSysInfoVersion = kFNSCurSysInfoVersion;
 #if !__LP64__
 		FNSSysInfoGet(&info);
 #endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090 || !__LP64__
+		/* Mac OS X 10.9 removed it from the x86_64 library. */
 		DisposeDragGrayRgnUPP(upp);
+#endif
 	}
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1030 && !__LP64__
 	(void)QDSwapTextFlags(kQDDontChangeFlags);
@@ -206,10 +211,14 @@ int main(void)
 		Handle flat = NewHandle(0), bits;
 		PMTicketRef ticket;
 		CMMatchRef match;
-#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1010
+#if MAC_OS_X_VERSION_MIN_REQUIRED >= 1010 && (MAC_OS_X_VERSION_MIN_REQUIRED < 1090 || !__LP64__)
+		/* Mac OS X 10.9 removed it from the x86_64 library. */
 		RgnToHandle(rgn2, flat);
 #endif
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090 || !__LP64__
+		/* Mac OS X 10.9 removed it from the x86_64 library. */
 		HandleToRgn(flat, rgn2);
+#endif
 #if !__LP64__
 		bits = QDSaveRegionBits(rgn2);
 		if (bits != NULL) {

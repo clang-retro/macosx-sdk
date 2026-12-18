@@ -4,8 +4,14 @@
 
 `tests/link-check.sh` compiles and links the programs of `tests/link`
 against the sysroot of each release, for PowerPC (10.0 to 10.5), 32-bit
-Intel (10.4 to 10.8) and 64-bit Intel (10.6 to 10.8). It does not run them. CI
+Intel (10.4 to 10.9) and 64-bit Intel (10.6 to 10.9). It does not run them. CI
 runs it on each change.
+
+For 10.9, the programs do not use the APIs that 10.9 removed (NetInfo,
+AppleTalk, ServerNotification, the Message framework, the Bluetooth
+headset classes, and some QuickDraw region functions for x86_64).
+`ruby.c` is not built for 10.9, because this SDK does not have the
+headers of Ruby 2.0 yet.
 
 Some programs use only APIs that are not in the x86_64 libraries of
 10.6 (Display PostScript, the QuickTime C API and `NSMailDelivery`).
