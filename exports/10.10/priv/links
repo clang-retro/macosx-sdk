@@ -1,0 +1,9 @@
+System/Library/PrivateFrameworks/GameCenterFoundation.framework/GameCenterFoundation -> Versions/Current/GameCenterFoundation
+System/Library/PrivateFrameworks/GameCenterFoundation.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/GameCenterFoundation.framework/gamed -> Versions/A/gamed
+System/Library/PrivateFrameworks/GameCenterUI.framework/GameCenterUI -> Versions/Current/GameCenterUI
+System/Library/PrivateFrameworks/GameCenterUI.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/IMCore.framework/IMCore -> Versions/Current/IMCore
+System/Library/PrivateFrameworks/IMCore.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/UIFoundation.framework/UIFoundation -> Versions/Current/UIFoundation
+System/Library/PrivateFrameworks/UIFoundation.framework/Versions/Current -> A
