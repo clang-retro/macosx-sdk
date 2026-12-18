@@ -4,7 +4,7 @@
 #
 #   build-sysroot.sh [RELEASE...]
 #
-# RELEASE is 10.0 to 10.9 (default: all). The sysroot of a release goes
+# RELEASE is 10.0 to 10.10 (default: all). The sysroot of a release goes
 # to OUT/macosx<RELEASE> (OUT default: ./sysroots). Give it to clang with
 # -isysroot.
 #
@@ -15,7 +15,7 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$PWD/sysroots}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10
 for release in "$@"; do
   root=$OUT/macosx$release
   rm -rf "$root"
@@ -105,6 +105,18 @@ for release in "$@"; do
     done
     ;;
   esac
+  # The headers of Mac OS X 10.10 (Libc-1044, xnu-2782, libpthread-105
+  # and others) replace those of 10.9. The headers of
+  # headers/darwin-10.10.removed are not in 10.10.
+  case $release in
+  10.[0-9]) ;;
+  *)
+    cp -R "$here/include-10.10/." "$root/usr/include/"
+    grep -v '^#' "$here/headers/darwin-10.10.removed" | while read -r h; do
+      rm -rf "${root:?}/usr/include/$h"
+    done
+    ;;
+  esac
   # The libraries of headers/darwin-10.5.manifest (APR, Subversion, neon,
   # expat and others) are only in Mac OS X 10.5. The older sysroots do
   # not get their headers, and not the folders that only they use.
@@ -153,6 +165,16 @@ for release in "$@"; do
     # 10.5), or out of their umbrella framework (CFNetwork moved from
     # CoreServices to /System/Library/Frameworks in 10.8). Their headers
     # go where the release has the framework.
+    # From 10.10, vecLib.framework at the top level has only
+    # Versions/A/vecLib, a link to the vecLib of Accelerate. It gets the
+    # Versions/Current and vecLib links, so that <vecLib/vecLib.h> and
+    # -framework vecLib are found.
+    if [ ! -e "$dest/Versions/Current" ] && [ -d "$dest/Versions/A" ] && [ ! -L "$dest" ]; then
+      ln -s A "$dest/Versions/Current"
+      name=${fw##*/}
+      name=${name%.framework}
+      [ -e "$dest/$name" ] || ln -s "Versions/Current/$name" "$dest/$name"
+    fi
     if [ ! -d "$dest/Versions/Current/" ]; then
       case $fw in
       */Frameworks/*)

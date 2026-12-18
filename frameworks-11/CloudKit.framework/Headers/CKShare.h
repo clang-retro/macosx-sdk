@@ -6,7 +6,7 @@
  */
 #import <CloudKit/CKRecord.h>
 
-@class CKUserIdentity;
+@class CKUserIdentity, NSPersonNameComponents;
 
 /* The keys of the title, the thumbnail and the type of a share. */
 CK_EXTERN NSString * const CKShareTitleKey;

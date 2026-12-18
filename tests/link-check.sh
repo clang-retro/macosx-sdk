@@ -16,7 +16,7 @@ SYSROOTS=${SYSROOTS:-$PWD/sysroots}
 CLANG=${CLANG:-clang}
 LD=${LD:-$(command -v powerpc-apple-darwin8-ld)}
 OUT=${OUT:-$PWD/build/link-check}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10
 mkdir -p "$OUT"
 fails=0
 
@@ -45,7 +45,7 @@ build() {
 
 for release in "$@"; do
   arches=ppc
-  case $release in 10.4|10.5) arches="ppc i386" ;; 10.6|10.7|10.8|10.9) arches="i386 x86_64" ;; esac
+  case $release in 10.4|10.5) arches="ppc i386" ;; 10.[6-9]|10.1[0-9]) arches="i386 x86_64" ;; esac
   for arch in $arches; do
     build "$arch" "$release" hello "$here/link/hello.c"
     build "$arch" "$release" libsystem "$here/link/libsystem.c"
@@ -71,9 +71,9 @@ for release in "$@"; do
     *) build "$arch" "$release" python "$here/link/python.c" -framework Python ;;
     esac
     case $release in
-    # The Ruby.framework of 10.9 has Ruby 2.0, and this SDK does not
+    # The Ruby.framework of 10.9 and later has Ruby 2.0, and this SDK does not
     # have its headers yet.
-    10.[0-4]|10.9) ;;
+    10.[0-4]|10.9|10.1[0-9]) ;;
     *) build "$arch" "$release" ruby "$here/link/ruby.c" -framework Ruby ;;
     esac
     case $release in
@@ -177,6 +177,14 @@ for release in "$@"; do
     # Apple's SDK of 10.9 does not have the Message framework.
     case $release in
     10.[0-8]) build "$arch" "$release" message "$here/link/message.m" -framework Message -framework Foundation -lobjc ;;
+    esac
+    # The frameworks that are new in 10.10 have only x86_64 libraries.
+    case $arch:$release in
+    x86_64:10.1[0-9])
+      build "$arch" "$release" frameworks1010 "$here/link/frameworks1010.m" -framework CloudKit \
+        -framework CoreBluetooth -framework CryptoTokenKit -framework FinderSync -framework Hypervisor \
+        -framework LocalAuthentication -framework MultipeerConnectivity -framework NetworkExtension \
+        -framework NotificationCenter -framework vmnet -framework Foundation -lobjc ;;
     esac
     case $release in
     10.4|10.5) build "$arch" "$release" probes "$here/measure/probes.c" -framework CoreFoundation ;;
