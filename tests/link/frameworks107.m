@@ -40,8 +40,11 @@ int main(void)
 	if (vda == NULL || kVDADecoderConfiguration_Height == NULL)
 		status = 3;
 	(void)CMIOObjectGetPropertyDataSize(kCMIOObjectSystemObject, &addr, 0, NULL, &size);
+#if __LP64__ || MAC_OS_X_VERSION_MIN_REQUIRED < 101100
+	/* From 10.11, IMServicePlugIn has no i386 library. */
 	if (IMAccountSettingServerHost == nil)
 		status = 4;
+#endif
 	(void)@protocol(IMServicePlugIn);
 	[pool release];
 	return status;

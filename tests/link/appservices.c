@@ -191,8 +191,13 @@ int main(void)
 	{
 		float px[3] = {0.5f, 0.5f, 0.5f};
 		CMFloatBitmap fb = CMFloatBitmapMakeChunky(px, 1, 1, cmRGBData);
-		if (fb.width != 1 || kCMIlluminantD50[1] == 0)
+		if (fb.width != 1)
 			return 6;
+#if __LP64__ || MAC_OS_X_VERSION_MIN_REQUIRED < 101300
+		/* From 10.13, ColorSyncLegacy has no i386 library. */
+		if (kCMIlluminantD50[1] == 0)
+			return 6;
+#endif
 	}
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1050

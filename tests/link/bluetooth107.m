@@ -32,7 +32,10 @@ int main(void)
 		(void)keys107;
 		[device dialNumber:IOBluetoothHandsFreeCallNumber];
 		[gateway sendOKResponse];
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 101100
+		/* 10.11 removed this function. */
 		(void)IOBluetoothLaunchHandsFreeAgent(nil);
+#endif
 		(void)[IOBluetoothHandsFree class];
 	}
 #endif

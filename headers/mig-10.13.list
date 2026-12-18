@@ -1,0 +1,18 @@
+# Mach interface headers of macOS 10.13, made by MIG from the .defs files
+# of xnu-4570.71.2 into include-10.13/. Columns as in mig.list.
+mach/clock.h	xnu-4570.71.2/libsyscall/mach/clock.defs	-
+mach/clock_priv.h	xnu-4570.71.2/libsyscall/mach/clock_priv.defs	-
+mach/clock_reply.h	xnu-4570.71.2/libsyscall/mach/clock_reply.defs	-
+mach/host_priv.h	xnu-4570.71.2/libsyscall/mach/host_priv.defs	-
+mach/host_security.h	xnu-4570.71.2/libsyscall/mach/host_security.defs	-
+mach/lock_set.h	xnu-4570.71.2/libsyscall/mach/lock_set.defs	-
+mach/mach_host.h	xnu-4570.71.2/libsyscall/mach/mach_host.defs	-
+mach/mach_port.h	xnu-4570.71.2/libsyscall/mach/mach_port.defs	-
+mach/mach_vm.h	xnu-4570.71.2/libsyscall/mach/mach_vm.defs	-
+mach/processor.h	xnu-4570.71.2/libsyscall/mach/processor.defs	-
+mach/processor_set.h	xnu-4570.71.2/libsyscall/mach/processor_set.defs	-
+mach/vm_map.h	xnu-4570.71.2/libsyscall/mach/vm_map.defs	-
+mach/task.h	xnu-4570.71.2/libsyscall/mach/task.defs	-
+mach/thread_act.h	xnu-4570.71.2/libsyscall/mach/thread_act.defs	-
+mach/exc.h	xnu-4570.71.2/libsyscall/mach/exc.defs	-
+mach/mach_voucher.h	xnu-4570.71.2/libsyscall/mach/mach_voucher.defs	-

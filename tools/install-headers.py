@@ -103,7 +103,10 @@ CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "configure106": "2026-12-04", "configure107": "2026-12-04",
                 "xnu108": "2026-12-05", "libc108": "2026-12-05",
                 "xnu109": "2026-12-18", "libc109": "2026-12-18",
-                "xnu1010": "2026-12-18", "libc1010": "2026-12-18"}
+                "xnu1010": "2026-12-18", "libc1010": "2026-12-18",
+                "xnu1011": "2026-12-18", "libc1011": "2026-12-18",
+                "xnu1012": "2026-12-18", "libc1012": "2026-12-18",
+                "xnu1013": "2026-12-18", "libc1013": "2026-12-18"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -153,6 +156,18 @@ NOTICES = {
                "build does for the user headers of Mac OS X 10.10",
     "libc1010": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
                 "as the Libc build does for Mac OS X 10.10",
+    "xnu1011": "the kernel-only, private and iOS blocks were removed with unifdef, as the xnu "
+               "build does for the user headers of Mac OS X 10.11",
+    "libc1011": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
+                "as the Libc build does for Mac OS X 10.11",
+    "xnu1012": "the kernel-only, private and iOS blocks were removed with unifdef, as the xnu "
+               "build does for the user headers of macOS 10.12",
+    "libc1012": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
+                "as the Libc build does for macOS 10.12",
+    "xnu1013": "the kernel-only, private and iOS blocks were removed with unifdef, as the xnu "
+               "build does for the user headers of macOS 10.13",
+    "libc1013": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
+                "as the Libc build does for macOS 10.13",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -331,6 +346,23 @@ def autoheader_subst(text, values):
     return re.sub(r"(?m)^#undef ([A-Za-z_][A-Za-z0-9_]*)\s*$", line, text)
 
 
+# The platforms of the xnu builds other than Mac OS X (xnu-3248 and later
+# name the watchOS and tvOS platforms too).
+OTHER_PLATFORMS = {"PLATFORM_" + x for x in (
+    "iPhoneOS", "iPhoneSimulator", "iPhoneOSNano", "iPhoneNanoSimulator", "tvOS", "AppleTVOS",
+    "tvSimulator", "AppleTVSimulator", "WatchOS", "WatchSimulator")}
+
+
+def xnu_user(text):
+    """Return TEXT as the xnu build of 10.9 and later installs a user header.
+
+    SINCFRAME_UNIFDEF of xnu-2422 to xnu-4570 removes the kernel-only,
+    private and other-platform blocks, and keeps the Mac OS X blocks and
+    the _OPEN_SOURCE_ and __OPEN_SOURCE__ blocks.
+    """
+    return unifdef(text, XNU_UNDEFINED | OTHER_PLATFORMS,
+                   {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX"})
+
 TRANSFORMS = {
     "copy": lambda t: t,
     "striplibc": strip_libc,
@@ -350,15 +382,25 @@ TRANSFORMS = {
     # The Mac OS X features of Libc-825 are those of Libc-594.
     "libc108": libc106,
     # SINCFRAME_UNIFDEF of xnu-2422 also defines __OPEN_SOURCE__.
-    "xnu109": lambda t: unifdef(t, XNU_UNDEFINED | {"PLATFORM_iPhoneOS", "PLATFORM_iPhoneSimulator"},
-                                {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX"}),
+    "xnu109": xnu_user,
     # The Mac OS X features of Libc-997 are those of Libc-594.
     "libc109": libc106,
     # SINCFRAME_UNIFDEF of xnu-2782 is that of xnu-2422.
-    "xnu1010": lambda t: unifdef(t, XNU_UNDEFINED | {"PLATFORM_iPhoneOS", "PLATFORM_iPhoneSimulator"},
-                                 {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX"}),
+    "xnu1010": xnu_user,
     # The Mac OS X features of Libc-1044 are those of Libc-594.
     "libc1010": libc106,
+    # SINCFRAME_UNIFDEF of xnu-3248 is that of xnu-2422.
+    "xnu1011": xnu_user,
+    # The Mac OS X features of Libc-1082 are those of Libc-594.
+    "libc1011": libc106,
+    # SINCFRAME_UNIFDEF of xnu-3789 is that of xnu-2422.
+    "xnu1012": xnu_user,
+    # The Mac OS X features of Libc-1158 are those of Libc-594.
+    "libc1012": libc106,
+    # SINCFRAME_UNIFDEF of xnu-4570 is that of xnu-2422.
+    "xnu1013": xnu_user,
+    # The Mac OS X features of Libc-1244 are those of Libc-594.
+    "libc1013": libc106,
     "xnukernel": xnu_kernel,
     "xnuversion": xnu_version,
     "ionetkernel": ionet_kernel,
@@ -569,7 +611,10 @@ def install_release(src, out, release, xnu_tag):
     n += run_mig(src, dest, "mig-%s.list" % release, xnu_tag)
     n += copy_tree(os.path.join(ROOT, "headers", "own-" + release), dest)
     if release in SYMBOL_VERSIONS:
-        n += make_sys_headers(src, dest, xnu_tag, *SYMBOL_VERSIONS[release])
+        versions = SYMBOL_VERSIONS[release]
+        if isinstance(versions, str):
+            versions = availability_versions(src, versions)
+        n += make_sys_headers(src, dest, xnu_tag, *versions)
         # The patches of 10.7 and 10.8 add their macros to AvailabilityMacros.h.
         # From 10.9, the manifest gives the AvailabilityMacros.h of xnu.
         if not os.path.exists(os.path.join(dest, "AvailabilityMacros.h")):
@@ -609,14 +654,32 @@ def install_old(src, out, release):
 # 2.0 to 5.0 for xnu-1699 (10.7), and Mac OS X 10.0 to 10.8 and iOS 2.0
 # to 6.0 for xnu-2050 (10.8), and Mac OS X 10.0 to 10.9 and iOS 2.0 to
 # 7.0 for xnu-2422 (10.9), and Mac OS X 10.0 to 10.10 and iOS 2.0 to 8.0
-# for xnu-2782 (10.10).
+# for xnu-2782 (10.10), and Mac OS X 10.0 to 10.11 and iOS 2.0 to 9.0 for
+# xnu-3248 (10.11) with 10.10.2 and 10.10.3, as Availability.h of xnu-3248
+# names them. From 10.12, the releases come from AvailabilityVersions.
 IOS_VERSIONS = ["2.0", "2.1", "2.2", "3.0", "3.1", "3.2", "4.0", "4.1", "4.2", "4.3", "5.0"]
 SYMBOL_VERSIONS = {
     "10.7": (["10.%d" % i for i in range(8)], IOS_VERSIONS),
     "10.8": (["10.%d" % i for i in range(9)], IOS_VERSIONS + ["5.1", "6.0"]),
     "10.9": (["10.%d" % i for i in range(10)], IOS_VERSIONS + ["5.1", "6.0", "6.1", "7.0"]),
     "10.10": (["10.%d" % i for i in range(11)], IOS_VERSIONS + ["5.1", "6.0", "6.1", "7.0", "7.1", "8.0"]),
+    "10.11": (["10.%d" % i for i in range(11)] + ["10.10.2", "10.10.3", "10.11"],
+              IOS_VERSIONS + ["5.1", "6.0", "6.1", "7.0", "7.1", "8.0", "8.1", "8.2", "8.3", "8.4", "9.0"]),
+    # From 10.12, availability.pl of AvailabilityVersions gives the releases.
+    "10.12": "AvailabilityVersions-26.50.4",
+    "10.13": "AvailabilityVersions-32.60.1",
 }
+
+
+def availability_versions(src, tag):
+    """Return the Mac OS X and iOS releases that availability.pl of TAG prints.
+
+    TAG is a tag of the AvailabilityVersions project. The function
+    returns two lists, as SYMBOL_VERSIONS gives them.
+    """
+    tool = os.path.join(src, tag, "availability.pl")
+    return tuple(subprocess.run(["perl", tool, opt], check=True, capture_output=True,
+                                text=True).stdout.split() for opt in ("--macosx", "--ios"))
 
 
 def make_sys_headers(src, out, xnu_tag, macosx_versions, ios_versions):
@@ -695,10 +758,14 @@ def main():
     s8 = install_release(src, out, "10.8", "xnu-2050.48.11")
     s9 = install_release(src, out, "10.9", "xnu-2422.115.4")
     s10 = install_release(src, out, "10.10", "xnu-2782.40.9")
+    s11 = install_release(src, out, "10.11", "xnu-3248.60.10")
+    s12 = install_release(src, out, "10.12", "xnu-3789.70.16")
+    s13 = install_release(src, out, "10.13", "xnu-4570.71.2")
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
           " %d framework headers, %d own headers; applied %d patches; %d headers of 10.6;"
-          " %d headers of 10.7, %d headers of 10.8, %d headers of 10.9, %d headers of 10.10"
-          % (n, m, c, f, o, p, s, s7, s8, s9, s10))
+          " %d headers of 10.7, %d headers of 10.8, %d headers of 10.9, %d headers of 10.10,"
+          " %d headers of 10.11, %d headers of 10.12, %d headers of 10.13"
+          % (n, m, c, f, o, p, s, s7, s8, s9, s10, s11, s12, s13))
     subprocess.run([sys.executable, os.path.join(here, "gen-carbon.py"),
                     os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")], check=True)
 

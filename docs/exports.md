@@ -56,6 +56,12 @@ the releases came from these sources:
 | 10.12 | The install image (10.12.6, build 16G29): the Essentials package, and the same four private frameworks. |
 | 10.13 | The install image (10.13.6, build 17G66): the Core package, and the same four private frameworks and ktrace. |
 
+Later, the libraries that public frameworks re-export were added from
+the same packages: `libAVFAudio.dylib` of AVFoundation (10.9 to 10.11),
+IMFoundation (10.9 and 10.10), and GameCenterFoundation and
+GameCenterUI (10.11 to 10.13), which GameKit re-exports through
+GameCenter.
+
 ## Reading the install image of 10.14
 
 The install image of 10.14 is a UDIF disk image with an HFS+ volume.

@@ -350,18 +350,6 @@
  */
 
 /* These settings are particular to each product. */
-#ifdef PLATFORM_iPhoneOSNano
-/* Platform: iPhoneOSNano */
-#define __DARWIN_ONLY_64_BIT_INO_T	1
-#define __DARWIN_ONLY_UNIX_CONFORMANCE	1
-#define __DARWIN_ONLY_VERS_1050		1
-#endif /* PLATFORM_iPhoneOSNano */
-#ifdef PLATFORM_iPhoneNanoSimulator
-/* Platform: iPhoneNanoSimulator */
-#define __DARWIN_ONLY_64_BIT_INO_T	1
-#define __DARWIN_ONLY_UNIX_CONFORMANCE	1
-#define __DARWIN_ONLY_VERS_1050		1
-#endif /* PLATFORM_iPhoneNanoSimulator */
 /* Platform: MacOSX */
 #define __DARWIN_ONLY_64_BIT_INO_T	0
 /* #undef __DARWIN_ONLY_UNIX_CONFORMANCE (automatically set for 64-bit) */

@@ -1,0 +1,7 @@
+# Headers and folders of the older releases that Apple's SDK of Mac OS X
+# 10.11 does not have (exports/10.11/sdk-include.tsv). build-sysroot.sh
+# removes them from the 10.11 and later sysroots. From 10.11, the SDK has
+# no OpenSSL headers; the libraries are still in the system.
+openssl
+reboot2.h
+stdbool.h
