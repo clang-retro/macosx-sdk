@@ -390,6 +390,8 @@ System/Library/Frameworks/WebKit.framework/Versions/A/Frameworks/WebCore.framewo
 System/Library/Frameworks/WebKit.framework/Versions/Current -> A
 System/Library/Frameworks/WebKit.framework/WebKit -> Versions/Current/WebKit
 System/Library/Frameworks/vecLib.framework -> Accelerate.framework/Versions/A/Frameworks/vecLib.framework
+System/Library/PrivateFrameworks/IMCore.framework/IMCore -> Versions/Current/IMCore
+System/Library/PrivateFrameworks/IMCore.framework/Versions/Current -> A
 usr/lib/cron -> ../../var/at
 usr/lib/libBSDPClient.dylib -> libBSDPClient.A.dylib
 usr/lib/libCRFSuite0.12.dylib -> libCRFSuite.dylib

@@ -438,6 +438,14 @@ System/Library/Frameworks/vecLib.framework/Versions/A/vecLib -> ../../../Acceler
 System/Library/Frameworks/vecLib.framework/Versions/Current -> A
 System/Library/Frameworks/vmnet.framework/Versions/Current -> A
 System/Library/Frameworks/vmnet.framework/vmnet -> Versions/Current/vmnet
+System/Library/PrivateFrameworks/ContactsPersistence.framework/ContactsPersistence -> Versions/Current/ContactsPersistence
+System/Library/PrivateFrameworks/ContactsPersistence.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/GameCenter.framework/GameCenter -> Versions/Current/GameCenter
+System/Library/PrivateFrameworks/GameCenter.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/Network.framework/Network -> Versions/Current/Network
+System/Library/PrivateFrameworks/Network.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/UIFoundation.framework/UIFoundation -> Versions/Current/UIFoundation
+System/Library/PrivateFrameworks/UIFoundation.framework/Versions/Current -> A
 usr/lib/cron -> ../../var/at
 usr/lib/libAVFAudio.dylib -> ../../System/Library/Frameworks/AVFoundation.framework/Versions/A/Resources/libAVFAudio.dylib
 usr/lib/libBSDPClient.dylib -> libBSDPClient.A.dylib

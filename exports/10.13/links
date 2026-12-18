@@ -469,6 +469,16 @@ System/Library/Frameworks/WebKit.framework/XPCServices -> Versions/Current/XPCSe
 System/Library/Frameworks/vecLib.framework -> Accelerate.framework//Versions/A/Frameworks/vecLib.framework
 System/Library/Frameworks/vmnet.framework/Versions/Current -> A
 System/Library/Frameworks/vmnet.framework/vmnet -> Versions/Current/vmnet
+System/Library/PrivateFrameworks/ContactsPersistence.framework/ContactsPersistence -> Versions/Current/ContactsPersistence
+System/Library/PrivateFrameworks/ContactsPersistence.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/GameCenter.framework/GameCenter -> Versions/Current/GameCenter
+System/Library/PrivateFrameworks/GameCenter.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/Network.framework/Network -> Versions/Current/Network
+System/Library/PrivateFrameworks/Network.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/UIFoundation.framework/UIFoundation -> Versions/Current/UIFoundation
+System/Library/PrivateFrameworks/UIFoundation.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/ktrace.framework/Versions/Current -> A
+System/Library/PrivateFrameworks/ktrace.framework/ktrace -> Versions/Current/ktrace
 usr/lib/cron -> ../../var/at
 usr/lib/libBSDPClient.dylib -> libBSDPClient.A.dylib
 usr/lib/libCRFSuite0.12.dylib -> libCRFSuite.dylib
