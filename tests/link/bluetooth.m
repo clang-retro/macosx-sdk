@@ -78,9 +78,12 @@ int main(void)
 	(void)IOBluetoothRemoveSCOAudioDevice;
 #endif
 #if MAC_OS_X_VERSION_MIN_REQUIRED >= 1060
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090
+	/* Mac OS X 10.9 removed these classes. */
 	(void)[IOBluetoothRFCOMMAudioController class];
 	(void)[IOBluetoothHeadsetDevice class];
 	(void)[IOBluetoothHandsFreeGateway class];
+#endif
 #endif
 	[pool release];
 	return 0;

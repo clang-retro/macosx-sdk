@@ -16,7 +16,7 @@ SYSROOTS=${SYSROOTS:-$PWD/sysroots}
 CLANG=${CLANG:-clang}
 LD=${LD:-$(command -v powerpc-apple-darwin8-ld)}
 OUT=${OUT:-$PWD/build/link-check}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9
 mkdir -p "$OUT"
 fails=0
 
@@ -45,7 +45,7 @@ build() {
 
 for release in "$@"; do
   arches=ppc
-  case $release in 10.4|10.5) arches="ppc i386" ;; 10.6|10.7|10.8) arches="i386 x86_64" ;; esac
+  case $release in 10.4|10.5) arches="ppc i386" ;; 10.6|10.7|10.8|10.9) arches="i386 x86_64" ;; esac
   for arch in $arches; do
     build "$arch" "$release" hello "$here/link/hello.c"
     build "$arch" "$release" libsystem "$here/link/libsystem.c"
@@ -71,7 +71,9 @@ for release in "$@"; do
     *) build "$arch" "$release" python "$here/link/python.c" -framework Python ;;
     esac
     case $release in
-    10.[0-4]) ;;
+    # The Ruby.framework of 10.9 has Ruby 2.0, and this SDK does not
+    # have its headers yet.
+    10.[0-4]|10.9) ;;
     *) build "$arch" "$release" ruby "$here/link/ruby.c" -framework Ruby ;;
     esac
     case $release in
@@ -92,10 +94,13 @@ for release in "$@"; do
         -framework Foundation -lobjc
       build "$arch" "$release" appkit107 "$here/link/appkit107.m" -framework Cocoa -lobjc
       build "$arch" "$release" coreservices107 "$here/link/coreservices107.c" -framework CoreServices
+      # Mac OS X 10.9 does not have ServerNotification.
+      servernotification="-framework ServerNotification"
+      case $release in 10.[0-8]) ;; *) servernotification= ;; esac
       build "$arch" "$release" frameworks106 "$here/link/frameworks106.m" -framework QuartzCore \
         -framework QuickLook -framework CoreAudio -framework AudioUnit -framework CoreData \
         -framework OSAKit -framework InputMethodKit -framework PreferencePanes -framework SyncServices \
-        -framework CalendarStore -framework InstantMessage -framework ServerNotification -framework QTKit \
+        -framework CalendarStore -framework InstantMessage $servernotification -framework QTKit \
         -framework IOBluetooth -framework Cocoa -lobjc
       build "$arch" "$release" imagecapture106 "$here/link/imagecapture106.m" \
         -framework ImageCaptureCore -framework Foundation -lobjc
@@ -169,7 +174,10 @@ for release in "$@"; do
     build "$arch" "$release" iokit "$here/link/iokit.c" -framework IOKit -framework CoreFoundation
     build "$arch" "$release" screensaver "$here/link/screensaver.m" -framework ScreenSaver \
       -framework ExceptionHandling -framework AppKit -framework Foundation -lobjc
-    build "$arch" "$release" message "$here/link/message.m" -framework Message -framework Foundation -lobjc
+    # Apple's SDK of 10.9 does not have the Message framework.
+    case $release in
+    10.[0-8]) build "$arch" "$release" message "$here/link/message.m" -framework Message -framework Foundation -lobjc ;;
+    esac
     case $release in
     10.4|10.5) build "$arch" "$release" probes "$here/measure/probes.c" -framework CoreFoundation ;;
     esac
@@ -302,7 +310,10 @@ for release in "$@"; do
     case $release in
     10.0|10.1) build "$arch" "$release" hardware "$here/link/hardware.c" -framework AppleTalk \
          -framework DrawSprocket -framework Carbon ;;
-    *) build "$arch" "$release" hardware "$here/link/hardware.c" -framework AppleTalk \
+    10.[2-8]) build "$arch" "$release" hardware "$here/link/hardware.c" -framework AppleTalk \
+         -framework DrawSprocket -framework TWAIN -framework Carbon $hw ;;
+    # Mac OS X 10.9 does not have AppleTalk.
+    *) build "$arch" "$release" hardware "$here/link/hardware.c" -DNO_APPLETALK \
          -framework DrawSprocket -framework TWAIN -framework Carbon $hw ;;
     esac
     case $release in

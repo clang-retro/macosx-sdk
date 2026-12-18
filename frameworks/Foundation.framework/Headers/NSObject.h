@@ -8,6 +8,18 @@
 
 @class NSInvocation, NSMethodSignature, NSCoder, NSString, NSEnumerator, Protocol;
 
+/* From 10.9, the Objective-C runtime declares the NSObject protocol
+   and the root class (objc/NSObject.h of objc4), and Foundation uses
+   them. A sysroot without objc/NSObject.h uses the declarations below. */
+#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090 && defined(__has_include)
+#if __has_include(<objc/NSObject.h>)
+#define __NS_ROOT_CLASS_FROM_OBJC 1
+#endif
+#endif
+
+#ifdef __NS_ROOT_CLASS_FROM_OBJC
+#import <objc/NSObject.h>
+#else
 /* The methods that every object answers. */
 @protocol NSObject
 - (BOOL)isEqual:(id)object;
@@ -30,6 +42,7 @@
 - (unsigned)retainCount;
 - (NSString *)description;
 @end
+#endif /* __NS_ROOT_CLASS_FROM_OBJC */
 
 @protocol NSCopying
 - (id)copyWithZone:(NSZone *)zone;
@@ -53,6 +66,7 @@
 @end
 #endif
 
+#ifndef __NS_ROOT_CLASS_FROM_OBJC
 /* The root class of most classes. Its only instance variable is isa. */
 @interface NSObject <NSObject> {
 	Class isa;
@@ -90,6 +104,7 @@
 - (BOOL)retainWeakReference UNAVAILABLE_ATTRIBUTE;
 #endif
 @end
+#endif /* __NS_ROOT_CLASS_FROM_OBJC */
 
 /* The methods that the archivers call. */
 @interface NSObject (NSCoderMethods)

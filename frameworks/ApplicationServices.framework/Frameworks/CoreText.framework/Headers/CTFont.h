@@ -8,7 +8,20 @@
 
 #include <CoreFoundation/CoreFoundation.h>
 #include <CoreGraphics/CoreGraphics.h>
+/* From 10.9, Core Text is a framework at the top level and can come
+   without ApplicationServices. Then it declares ATSFontRef itself. */
+#if defined(__has_include)
+#if __has_include(<ATS/ATSTypes.h>)
 #include <ATS/ATSTypes.h>
+#define __CT_HAS_ATS_TYPES 1
+#endif
+#else
+#include <ATS/ATSTypes.h>
+#define __CT_HAS_ATS_TYPES 1
+#endif
+#if !defined(__CT_HAS_ATS_TYPES) && !defined(__ATSTYPES__)
+typedef UInt32 ATSFontRef;
+#endif
 #include <CoreText/CTFontDescriptor.h>
 
 CG_EXTERN_C_BEGIN

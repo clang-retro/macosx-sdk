@@ -16,7 +16,11 @@ exports/10.7, and writes these files to frameworks/OpenGL.framework/Headers:
     the Apple and ATI extensions in EXTRA, which the registry does not
     have.
   - gl3.h: the core profile of OpenGL 3.2 (Mac OS X 10.7), with the
-    functions that libGL of 10.7 exports.
+    functions that libGL of 10.7 exports, and the core profile of
+    OpenGL 4.1 (Mac OS X 10.9), with the functions that libGL of 10.9
+    exports, in a block for 10.9.
+  - gl3ext.h: the ARB extensions of the core profile in GL3_EXTENSIONS
+    whose functions libGL of 10.9 exports (Mac OS X 10.9).
 
 A function that libGL of 10.4 does not export is in a block
 "#if MAC_OS_X_VERSION_MAX_ALLOWED >= R" of the first release R that
@@ -66,6 +70,15 @@ RELEASE_VALUE = {"10.4": None, "10.5": "1050", "10.6": "1060", "10.7": "1070"}
 GL3_VERSIONS = ["GL_VERSION_1_0", "GL_VERSION_1_1", "GL_VERSION_1_2", "GL_VERSION_1_3",
                 "GL_VERSION_1_4", "GL_VERSION_1_5", "GL_VERSION_2_0", "GL_VERSION_2_1",
                 "GL_VERSION_3_0", "GL_VERSION_3_1", "GL_VERSION_3_2"]
+
+# The versions of OpenGL 4.1 (gl3.h of Mac OS X 10.9).
+GL41_VERSIONS = GL3_VERSIONS + ["GL_VERSION_3_3", "GL_VERSION_4_0", "GL_VERSION_4_1"]
+
+# The extensions of gl3ext.h (Mac OS X 10.9). The core profile of the
+# OpenGL framework has them, and OpenGL 4.1 does not.
+GL3_EXTENSIONS = ["GL_ARB_draw_buffers_blend", "GL_ARB_internalformat_query",
+                  "GL_ARB_sample_shading", "GL_ARB_shading_language_include",
+                  "GL_ARB_texture_storage"]
 
 # Extensions without functions that the renderers of 10.4 have.
 ENUM_ONLY = ["GL_ARB_depth_texture", "GL_ARB_fragment_program_shadow", "GL_ARB_point_sprite",
@@ -217,6 +230,12 @@ def exported():
         for n in exported_in(rel, archs[0]) & exported_in(rel, archs[1]):
             first.setdefault(n, rel)
     return first
+
+
+def exported_109():
+    """Return the names of the functions that libGL of 10.9 exports for
+    i386 and x86_64."""
+    return exported_in("10.9", "i386") & exported_in("10.9", "x86_64")
 
 
 def required_core(parts, versions):
@@ -426,8 +445,47 @@ def main():
             ret, params = commands[c]
             gl3.append("extern %s %s(%s);" % (ret, c, proto(c, params)))
             n3 += 1
+    # OpenGL 3.3 to 4.1 (Mac OS X 10.9): what the core profile of 4.1
+    # adds to that of 3.2.
+    have9 = exported_109()
+    es41, cs41 = required_core(parts, GL41_VERSIONS)
+    gl3.append("\n#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090")
+    gl3.append("#define GL_VERSION_3_3 1\n#define GL_VERSION_4_0 1\n#define GL_VERSION_4_1 1")
+    for e in es41:
+        if e in enums and e not in es3:
+            gl3.append("#define %s %s" % (e, enums[e]))
+    gl3.append("")
+    n41 = 0
+    for c in cs41:
+        if c not in cs3 and c in have9:
+            ret, params = commands[c]
+            gl3.append("extern %s %s(%s);" % (ret, c, proto(c, params)))
+            n41 += 1
+    gl3.append("#endif /* >= 1090 */")
     gl3.append("\n#ifdef __cplusplus\n}\n#endif\n\n#endif /* >= 1070 */\n\n#endif /* __gl3_h_ */\n")
     write("gl3.h", gl3)
+
+    ext3 = [HEAD.format(name="gl3ext.h", what="the ARB extensions of the core profile that the OpenGL\n"
+                        " * framework of Mac OS X 10.9 exports. Include it after gl3.h."),
+            "#ifndef __gl3ext_h_\n#define __gl3ext_h_",
+            "\n#include <OpenGL/gl3.h>",
+            "\n#if MAC_OS_X_VERSION_MAX_ALLOWED >= 1090",
+            "\n#ifdef __cplusplus\nextern \"C\" {\n#endif"]
+    done_e = set(es41)
+    for pn in GL3_EXTENSIONS:
+        es, cs = required(parts[pn])
+        ext3.append("\n#ifndef %s\n#define %s 1" % (pn, pn))
+        for e in es:
+            if e in enums and e not in done_e:
+                done_e.add(e)
+                ext3.append("#define %s %s" % (e, enums[e]))
+        for c in cs:
+            if c in have9 and c not in cs41:
+                ret, params = commands[c]
+                ext3.append("extern %s %s(%s);" % (ret, c, proto(c, params)))
+        ext3.append("#endif /* %s */" % pn)
+    ext3.append("\n#ifdef __cplusplus\n}\n#endif\n\n#endif /* >= 1090 */\n\n#endif /* __gl3ext_h_ */\n")
+    write("gl3ext.h", ext3)
 
     old = []
     for v in VERSIONS[:2]:
@@ -450,8 +508,8 @@ def main():
             "} GLIFunctionDispatch;",
             "\n#ifdef __cplusplus\n}\n#endif\n\n#endif /* _GLIDISPATCH_H */\n"]
     write("gliDispatch.h", disp)
-    print("gl.h: %d functions; glext.h: %d extensions; gl3.h: %d functions; "
-          "gliDispatch.h: %d entries" % (len(seen_c), len(exts), n3, len(rows)))
+    print("gl.h: %d functions; glext.h: %d extensions; gl3.h: %d + %d functions; "
+          "gliDispatch.h: %d entries" % (len(seen_c), len(exts), n3, n41, len(rows)))
 
 
 if __name__ == "__main__":

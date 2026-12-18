@@ -15,7 +15,10 @@
 #import <SyncServices/SyncServices.h>
 #import <CalendarStore/CalendarStore.h>
 #import <InstantMessage/InstantMessage.h>
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090
+/* Mac OS X 10.9 does not have ServerNotification. */
 #import <ServerNotification/ServerNotification.h>
+#endif
 #import <QTKit/QTKit.h>
 #import <IOBluetooth/IOBluetooth.h>
 
@@ -75,7 +78,9 @@ int main(void)
 		(void)[IMAVControlBar sharedInstance];
 		(void)[IMAVButton class];
 		(void)[IMAVSlider class];
+#if MAC_OS_X_VERSION_MIN_REQUIRED < 1090
 		(void)[NSServerNotificationCenter defaultCenter];
+#endif
 		(void)[QTCaptureDecompressedAudioOutput class];
 		(void)[IOBluetoothDevicePair class];
 	}

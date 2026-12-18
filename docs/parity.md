@@ -37,7 +37,7 @@ The CI job writes the table to the summary of each run.
 
 ## Measured private names
 
-For each release from Mac OS X 10.0 to 10.7, a measurement of Apple's SDK gives
+For each release from Mac OS X 10.0 to 10.13, a measurement of Apple's SDK gives
 the private names. The file `exports/RELEASE/declared` lists the
 exported names that the headers of Apple's SDK contain, one name on
 each line. An Objective-C class has `@` before its name. When this file
@@ -60,6 +60,11 @@ SDK, then join the names of the architectures:
         --sdk MacOSX10.7.sdk --declared declared-10.7-i386.json
     python3 tools/parity.py --clang CLANG --release 10.7 --arch x86_64 \
         --sdk MacOSX10.7.sdk --declared declared-10.7-x86_64.json
+
+For 10.9 to 10.13, `tools/where-declared.py SDK RELEASE
+exports/RELEASE/where` also writes, for each exported name, the
+headers of the SDK that declare it (names and file names only). We use
+it to put each declaration in the header that Apple uses.
 
 `--sdk` measures the headers of the SDK in SYSROOT. `--declared` writes,
 for each framework and library, the exported names that the headers

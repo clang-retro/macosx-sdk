@@ -1991,6 +1991,10 @@ The XPC headers of 10.8 are those of 10.7: 10.8 exports no new public
 XPC functions. The framework headers of 10.8 are described in the next
 section.
 
+## The headers of 10.9
+
+Refer to [Mac OS X 10.9](release-10.9.md).
+
 ## The framework headers of 10.8
 
 The 10.8 sysroot has the framework headers of 10.7, without the APIs

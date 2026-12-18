@@ -4,7 +4,7 @@
 #
 #   build-sysroot.sh [RELEASE...]
 #
-# RELEASE is 10.0 to 10.8 (default: all). The sysroot of a release goes
+# RELEASE is 10.0 to 10.9 (default: all). The sysroot of a release goes
 # to OUT/macosx<RELEASE> (OUT default: ./sysroots). Give it to clang with
 # -isysroot.
 #
@@ -15,7 +15,7 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$PWD/sysroots}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9
 for release in "$@"; do
   root=$OUT/macosx$release
   rm -rf "$root"
@@ -93,6 +93,18 @@ for release in "$@"; do
     done
     ;;
   esac
+  # The headers of Mac OS X 10.9 (Libc-997, xnu-2422, libdispatch-339
+  # and others) replace those of 10.8. The headers of
+  # headers/darwin-10.9.removed are not in 10.9.
+  case $release in
+  10.[0-8]) ;;
+  *)
+    cp -R "$here/include-10.9/." "$root/usr/include/"
+    grep -v '^#' "$here/headers/darwin-10.9.removed" | while read -r h; do
+      rm -rf "${root:?}/usr/include/$h"
+    done
+    ;;
+  esac
   # The libraries of headers/darwin-10.5.manifest (APR, Subversion, neon,
   # expat and others) are only in Mac OS X 10.5. The older sysroots do
   # not get their headers, and not the folders that only they use.
@@ -153,9 +165,38 @@ for release in "$@"; do
       esac
       [ -n "$dest" ] && [ -d "$dest/Versions/Current/" ] || continue
     fi
+    # From 10.9, a framework can be a link: CoreGraphics, CoreText and
+    # ImageIO of ApplicationServices link to frameworks at the top level,
+    # and vecLib.framework links to the vecLib of Accelerate. The
+    # headers go to the target of the link, once.
+    if [ -L "$dest" ]; then
+      dest=$(cd "$dest" && pwd -P)
+      [ -e "$dest/Versions/Current/Headers" ] && continue
+    fi
     cp -RL "$here/frameworks/$fw/Headers" "$dest/Versions/Current/Headers"
     ln -sf Versions/Current/Headers "$dest/Headers"
   done
+  # From 10.9, the frameworks that are new in 10.9 and later (SpriteKit,
+  # MapKit, Metal and others) get the clean-room headers of
+  # frameworks-11/ (docs/frameworks-11.md), when the release has the
+  # framework and frameworks/ does not give its headers. From 10.10,
+  # usr/include gets the simd headers of include-11/.
+  case $release in
+  10.[0-8]) ;;
+  *)
+    for src in "$here"/frameworks-11/*.framework; do
+      dest=$root/System/Library/Frameworks/${src##*/}
+      [ -d "$src/Headers" ] && [ -d "$dest/Versions/Current/" ] || continue
+      [ -e "$dest/Versions/Current/Headers" ] && continue
+      cp -RL "$src/Headers" "$dest/Versions/Current/Headers"
+      ln -sfn Versions/Current/Headers "$dest/Headers"
+    done
+    ;;
+  esac
+  case $release in
+  10.[0-9]) ;;
+  *) cp -R "$here/include-11/." "$root/usr/include/" ;;
+  esac
   # A framework with several versions (Python.framework) has headers for
   # each version (frameworks/NAME.framework/Versions/V/Headers). They go
   # to the versions that the release has. The Headers link at the top of
@@ -207,13 +248,19 @@ for release in "$@"; do
   done
   # The framework headers of 10.7 and 10.8 are those of 10.6. The APIs
   # that 10.7 removed (for example the NSL Manager) are not declared in
-  # 10.7 and later. The APIs that 10.8 removed are not declared in 10.8.
+  # 10.7 and later. The APIs that 10.8 and 10.9 removed are not declared
+  # in those releases and later.
   case $release in
   10.[0-6]) ;;
   *) python3 "$here/tools/removed-apis.py" "$root" 10.7 10.6 ;;
   esac
   case $release in
-  10.8) python3 "$here/tools/removed-apis.py" "$root" 10.8 10.7 ;;
+  10.[0-7]) ;;
+  *) python3 "$here/tools/removed-apis.py" "$root" 10.8 10.7 ;;
+  esac
+  case $release in
+  10.[0-8]) ;;
+  *) python3 "$here/tools/removed-apis.py" "$root" 10.9 10.8 ;;
   esac
   # From 10.5 the Foundation headers use NSInteger, NSUInteger and
   # CGFloat, and their enumeration types are NSInteger or NSUInteger.
