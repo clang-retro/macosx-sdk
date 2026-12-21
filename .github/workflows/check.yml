@@ -2,7 +2,7 @@
 # sources and compares them with include/, builds the sysroots of all
 # releases, and links the programs of tests/link against each of them.
 #
-# The compiler is the nightly clang-retro toolchain of clang-retro/dos-sdk.
+# The compiler is the nightly clang-retro toolchain of clang-retro/toolchain.
 # ld64 and lipo are built with scripts/build-cctools-ppc.sh of dos-sdk.
 name: check
 on:
@@ -49,11 +49,10 @@ jobs:
         run: |
           sh dos-sdk/.github/scripts/apt-install.sh automake autoconf libtool uuid-dev libssl-dev
           PREFIX=$RUNNER_TEMP/cctools-ppc sh dos-sdk/scripts/build-cctools-ppc.sh >cctools.log 2>&1 || { tail -50 cctools.log; exit 1; }
-      - name: Get the clang-retro toolchain
-        run: |
-          sh dos-sdk/packaging/get-toolchain.sh "$RUNNER_TEMP/tc"
-          echo "$RUNNER_TEMP/tc/bin" >> "$GITHUB_PATH"
-          echo "$RUNNER_TEMP/cctools-ppc/bin" >> "$GITHUB_PATH"
+      - uses: clang-retro/toolchain/.github/actions/setup-toolchain@main
+        with:
+          path: ${{ runner.temp }}/tc
+      - run: echo "$RUNNER_TEMP/cctools-ppc/bin" >> "$GITHUB_PATH"
       - name: Make the headers again
         run: |
           sudo apt-get install -y -q bison flex python3-yaml rpcsvc-proto >/dev/null
