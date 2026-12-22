@@ -1,0 +1,18 @@
+--- a/mach-o/dyld.h
++++ b/mach-o/dyld.h
+@@ -45,6 +45,15 @@
+  #define DYLD_DRIVERKIT_UNAVAILABLE
+ #endif
+ 
++/*
++ * clang-retro: the Darwin source of this header uses
++ * DYLD_EXCLAVEKIT_UNAVAILABLE but does not define it. ExclaveKit is not
++ * macOS, thus the macro is empty here, as in the SDK.
++ */
++#ifndef DYLD_EXCLAVEKIT_UNAVAILABLE
++ #define DYLD_EXCLAVEKIT_UNAVAILABLE
++#endif
++
+ 
+ /*
+  * The following functions allow you to iterate through all loaded images.  

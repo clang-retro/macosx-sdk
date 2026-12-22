@@ -448,7 +448,8 @@ def sdk11(text, spi=True):
     that were not shipped. It removes the RC_HIDE_ blocks (hardware that
     was not released) and the __DISPATCH_BUILDING_DISPATCH__ blocks, keeps
     the __APPLE_BLEACH_SDK__ blocks, writes 0 for TARGET_OS_BRIDGE and
-    TARGET_OS_WIN32, removes the bridgeOS availability, makes
+    TARGET_OS_WIN32, removes the bridgeOS availability (also an
+    API_UNAVAILABLE that names only bridgeOS), makes
     SPI_AVAILABLE an API_UNAVAILABLE of the same platforms, writes
     visionos for xros in the API_ macros, and writes 11.0 for 10.16 in
     the macOS availability.
@@ -462,8 +463,12 @@ def sdk11(text, spi=True):
                   "", text, flags=re.M)
     text = re.sub(r"^[ \t]*#[ \t]*define[ \t]+__BRIDGEOS_\w+.*\n", "", text, flags=re.M)
     text = _edit_calls(text, r"__BRIDGEOS_\w+", lambda name, args: "")
-    text = re.sub(r"\b__BRIDGEOS_\w+", "", text)
+    # A __BRIDGEOS_ macro that an #if compares stays, as in the SDK.
+    text = re.sub(r"([<>=]\s*)?\b__BRIDGEOS_\w+", lambda m: m.group(0) if m.group(1) else "", text)
     text = re.sub(r",\s*bridgeos\b(\([^()]*\))?", "", text)
+    # An API_UNAVAILABLE that names only bridgeOS goes away. The space
+    # around it stays, as in the SDK.
+    text = re.sub(r"\b_*API_UNAVAILABLE\(\s*bridgeos\s*\)", "", text)
     if spi:
         text = _edit_calls(text, "SPI_AVAILABLE", lambda name, args: "API_UNAVAILABLE(%s)" % ", ".join(
             re.findall(r"(\w+)\([^()]*\)", args)))

@@ -153,7 +153,9 @@ also what Apple's SDK does to the headers (`sdk11`):
 - It removes the `RC_HIDE_` blocks (hardware that was not released) and
   keeps the `__APPLE_BLEACH_SDK__` blocks.
 - It writes 0 for `TARGET_OS_BRIDGE` and `TARGET_OS_WIN32`, and removes
-  the bridgeOS availability and the `__BRIDGEOS_` macros.
+  the bridgeOS availability and the `__BRIDGEOS_` macros. An
+  `API_UNAVAILABLE(bridgeos)` goes away. A `__BRIDGEOS_` macro that an
+  `#if` compares stays.
 - `SPI_AVAILABLE(...)` becomes `API_UNAVAILABLE(...)` of the same
   platforms.
 - In the `API_` macros, `xros` becomes `visionos`.
@@ -186,6 +188,10 @@ Darwin source with the same transforms.
   `headers/patches-macos12/spi-available.patch` defines it (and
   `__SPI_DEPRECATED`) as empty in `Availability.h`, because it has no
   effect on macOS.
+- From 14, `mach-o/dyld.h` of dyld uses `DYLD_EXCLAVEKIT_UNAVAILABLE`
+  but does not define it. The patch
+  `headers/patches-macos14/dyld-exclavekit.patch` (also used for 15 and
+  26) defines it as empty.
 
 ## Sources of the stubs
 
