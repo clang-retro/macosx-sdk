@@ -1,0 +1,42 @@
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-22: the kernel-only, private, other-platform and DriverKit blocks were removed with unifdef, as the xnu build does for the user headers of macOS 11 and later, and the header was changed as the SDK has it (see copy11).
+ * The original file is xnu-10063.121.3/bsd/netinet6/netinet6.modulemap of the Darwin sources.
+ */
+module Darwin.netinet6 [system] {
+  module ah {
+    header "netinet6/ah.h"
+    export *
+  }
+
+  module esp {
+    header "netinet6/esp.h"
+    export *
+  }
+
+  module in6_var {
+    header "netinet6/in6_var.h"
+    export *
+  }
+
+  module ipcomp {
+    header "netinet6/ipcomp.h"
+    export *
+  }
+
+  module ipsec {
+    header "netinet6/ipsec.h"
+    export *
+  }
+
+  module raw_ip6 {
+    header "netinet6/raw_ip6.h"
+    export *
+  }
+
+  module scope6_var {
+    header "netinet6/scope6_var.h"
+    export *
+  }
+
+  exclude header "netinet6/nd6.h"
+}

@@ -1,0 +1,5 @@
+# Headers of macOS 15 and earlier that Apple's SDK of macOS 26 does not
+# have (exports/26/sdk-include.tsv). make-macos11.py removes them from the
+# macos26 sysroot.
+mach-o/i386/swap.h
+os_availability.modulemap

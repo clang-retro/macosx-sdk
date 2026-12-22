@@ -1,0 +1,3 @@
+# Headers of macOS 26 and earlier that Apple's SDK of macOS 27 does not
+# have (exports/27/sdk-include.tsv). make-macos11.py removes them from the
+# macos27 sysroot.

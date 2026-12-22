@@ -1,0 +1,2 @@
+# Mach interface headers of macOS 27. macOS 27 has no Darwin sources
+# yet, so the list is empty: the headers of macOS 26 stay.

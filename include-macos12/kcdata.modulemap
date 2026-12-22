@@ -1,0 +1,8 @@
+/*
+ * clang-retro macosx-sdk changed this file on 2026-12-22: the kernel-only, private, other-platform and DriverKit blocks were removed with unifdef, as the xnu build does for the user headers of macOS 11 and later, and the header was changed as the SDK has it (see copy11).
+ * The original file is xnu-8020.101.4/osfmk/kern/kcdata.modulemap of the Darwin sources.
+ */
+module kcdata [system] {
+  header "kern/kcdata.h"
+  export *
+}

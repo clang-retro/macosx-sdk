@@ -403,6 +403,10 @@ def libc1015(text):
 # The platforms of SUPPORTED_PLATFORMS of xnu-7195 and later that are not macOS.
 OTHER_PLATFORMS_11 = OTHER_PLATFORMS | {"PLATFORM_BridgeOS", "PLATFORM_DriverKit"}
 
+# From macOS 13, xnu names the platforms XNU_PLATFORM_<name>, and later
+# releases add XROS and XRSimulator.
+XNU_OTHER_PLATFORMS = {"XNU_" + x for x in OTHER_PLATFORMS_11 | {"PLATFORM_XROS", "PLATFORM_XRSimulator"}}
+
 
 def _paren_end(text, start):
     """Return the index after the ")" that closes the "(" at START of TEXT."""
@@ -431,7 +435,7 @@ def _edit_calls(text, name_re, edit):
     return "".join(out)
 
 
-def sdk11(text):
+def sdk11(text, spi=True):
     """Return TEXT as the SDK of macOS 11 and later changes an installed header.
 
     The SDK of macOS 11 and later does not name bridgeOS and the releases
@@ -439,17 +443,27 @@ def sdk11(text):
     was not released) and the __DISPATCH_BUILDING_DISPATCH__ blocks, keeps
     the __APPLE_BLEACH_SDK__ blocks, writes 0 for TARGET_OS_BRIDGE and
     TARGET_OS_WIN32, removes the bridgeOS availability, makes
-    SPI_AVAILABLE an API_UNAVAILABLE of the same platforms, and writes
-    11.0 for 10.16 in the macOS availability.
+    SPI_AVAILABLE an API_UNAVAILABLE of the same platforms, writes
+    visionos for xros in the API_ macros, and writes 11.0 for 10.16 in
+    the macOS availability.
     """
     undefined = set(re.findall(r"\bRC_HIDE_\w+", text)) | {"__DISPATCH_BUILDING_DISPATCH__"}
     text = unifdef_expr(text, undefined, {"__APPLE_BLEACH_SDK__"})
     text = re.sub(r"\bTARGET_OS_(BRIDGE|WIN32)\b", "0", text)
+    # Remove the definitions of the __BRIDGEOS_ macros (with their #ifndef
+    # guards), then the uses of the macros.
+    text = re.sub(r"^[ \t]*#[ \t]*ifndef[ \t]+__BRIDGEOS_\w+[ \t]*\n[^\n]*\n[ \t]*#[ \t]*endif[^\n]*\n",
+                  "", text, flags=re.M)
+    text = re.sub(r"^[ \t]*#[ \t]*define[ \t]+__BRIDGEOS_\w+.*\n", "", text, flags=re.M)
     text = _edit_calls(text, r"__BRIDGEOS_\w+", lambda name, args: "")
     text = re.sub(r"\b__BRIDGEOS_\w+", "", text)
     text = re.sub(r",\s*bridgeos\b(\([^()]*\))?", "", text)
-    text = _edit_calls(text, "SPI_AVAILABLE", lambda name, args: "API_UNAVAILABLE(%s)" % ", ".join(
-        re.findall(r"(\w+)\([^()]*\)", args)))
+    if spi:
+        text = _edit_calls(text, "SPI_AVAILABLE", lambda name, args: "API_UNAVAILABLE(%s)" % ", ".join(
+            re.findall(r"(\w+)\([^()]*\)", args)))
+    # The availability macros name visionOS, never its other name xrOS.
+    text = _edit_calls(text, r"_*API_[A-Z_]+", lambda name, args: "%s(%s)" % (
+        name, re.sub(r"\bxros\b", "visionos", args)))
     return _edit_calls(text, r"macos|macosx|macOS|__OSX_[A-Z_]+|OBJC_AVAILABLE|OBJC_DEPRECATED",
                        lambda name, args: "%s(%s)" % (name, re.sub(r"\b10\.16\b", "11.0", args)))
 
@@ -462,8 +476,8 @@ def xnu11(text):
     and "&&". The ARM branches stay, because macOS 11 runs on arm64.
     Then the SDK changes the header (sdk11).
     """
-    return sdk11(unifdef_expr(text, XNU_UNDEFINED | OTHER_PLATFORMS_11 | {"DRIVERKIT"},
-                              {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX"}))
+    return sdk11(unifdef_expr(text, XNU_UNDEFINED | OTHER_PLATFORMS_11 | XNU_OTHER_PLATFORMS | {"DRIVERKIT"},
+                              {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX", "XNU_PLATFORM_MacOSX"}))
 
 
 def libc11(text):
@@ -748,6 +762,8 @@ def install_release(src, out, release, xnu_tag):
         if isinstance(versions, str):
             versions = availability_versions(src, versions)
         n += make_sys_headers(src, dest, xnu_tag, *versions)
+        if isinstance(SYMBOL_VERSIONS[release], str):
+            n += make_availability(src, dest, SYMBOL_VERSIONS[release])
         # The patches of 10.7 and 10.8 add their macros to AvailabilityMacros.h.
         # From 10.9, the manifest gives the AvailabilityMacros.h of xnu.
         if not os.path.exists(os.path.join(dest, "AvailabilityMacros.h")):
@@ -804,7 +820,19 @@ SYMBOL_VERSIONS = {
     "10.14": "AvailabilityVersions-33.200.3",
     "10.15": "AvailabilityVersions-45.11",
     "macos11": "AvailabilityVersions-80.1",
+    "macos12": "AvailabilityVersions-106.1",
+    "macos13": "AvailabilityVersions-115.4",
+    "macos14": "AvailabilityVersions-141",
+    "macos15": "AvailabilityVersions-151",
+    "macos26": "AvailabilityVersions-157.2",
+    "macos27": "AvailabilityVersions-157.2",
 }
+
+# The releases of macOS 11 and later with Darwin headers, and their xnu.
+# macOS 27 has no public sources yet; its headers are those of 26.
+MACOS_RELEASES = [("11", "xnu-7195.101.1"), ("12", "xnu-8020.101.4"), ("13", "xnu-8796.101.5"),
+                  ("14", "xnu-10063.121.3"), ("15", "xnu-11417.121.6"), ("26", "xnu-12377.121.6"),
+                  ("27", "xnu-12377.121.6")]
 
 
 def availability_versions(src, tag):
@@ -813,9 +841,53 @@ def availability_versions(src, tag):
     TAG is a tag of the AvailabilityVersions project. The function
     returns two lists, as SYMBOL_VERSIONS gives them.
     """
-    tool = os.path.join(src, tag, "availability.pl")
-    return tuple(subprocess.run(["perl", tool, opt], check=True, capture_output=True,
+    # From AvailabilityVersions-141, the Python script "availability" has
+    # the releases, and availability.pl is an old copy.
+    tool = os.path.join(src, tag, "availability")
+    cmd = [sys.executable, "-I", tool] if os.path.isfile(tool) else ["perl", tool + ".pl"]
+    return tuple(subprocess.run(cmd + [opt], check=True, capture_output=True,
                                 text=True).stdout.split() for opt in ("--macosx", "--ios"))
+
+
+# The availability headers that AvailabilityVersions-141 and later make
+# from their templates, and where the SDK has them.
+AVAILABILITY_TEMPLATES = {"Availability.h": "Availability.h",
+                          "AvailabilityInternal.h": "AvailabilityInternal.h",
+                          "AvailabilityInternalLegacy.h": "AvailabilityInternalLegacy.h",
+                          "AvailabilityMacros.h": "AvailabilityMacros.h",
+                          "AvailabilityVersions.h": "AvailabilityVersions.h",
+                          "os_availability.h": "os/availability.h"}
+
+
+def make_availability(src, out, tag):
+    """Make the availability headers of AvailabilityVersions TAG into OUT.
+
+    From AvailabilityVersions-141, the project makes Availability.h and
+    the related headers from templates/ with its script "availability".
+    The function runs the script as the project build does, then makes
+    the SDK changes of sdk11. For an older TAG (no templates/) the
+    function does nothing. The function returns the number of headers.
+    """
+    base = os.path.join(src, tag)
+    if not os.path.isdir(os.path.join(base, "templates")):
+        return 0
+    with tempfile.TemporaryDirectory() as tmp:
+        # The build first puts the version data into a copy of the script.
+        tool = os.path.join(tmp, "availability")
+        run = lambda script, *args: subprocess.run([sys.executable, "-I", script] + list(args), check=True)
+        run(os.path.join(base, "availability"), "--preprocess", os.path.join(base, "availability"), tool)
+        for name, dest in AVAILABILITY_TEMPLATES.items():
+            made = os.path.join(tmp, name)
+            run(tool, "--preprocess", os.path.join(base, "templates", name), made)
+            with open(made, encoding="latin-1") as f:
+                # The SDK has no bridgeOS releases: remove their lines.
+                text = re.sub(r"^.*__BRIDGEOS_\w+.*\n", "", f.read(), flags=re.M)
+            write(os.path.join(out, dest),
+                  "/*\n * Made by %s/availability from templates/%s of the Darwin\n"
+                  " * sources, which are under the Apple Public Source License (see\n"
+                  " * LICENSES/), with the SDK changes of tools/install-headers.py (sdk11).\n */\n%s"
+                  % (tag, name, sdk11(text, spi=False)))
+    return len(AVAILABILITY_TEMPLATES)
 
 
 def make_sys_headers(src, out, xnu_tag, macosx_versions, ios_versions):
@@ -899,12 +971,12 @@ def main():
     s13 = install_release(src, out, "10.13", "xnu-4570.71.2")
     s14 = install_release(src, out, "10.14", "xnu-4903.221.2")
     s15 = install_release(src, out, "10.15", "xnu-6153.141.1")
-    s110 = install_release(src, out, "macos11", "xnu-7195.101.1")
+    s110 = sum(install_release(src, out, "macos" + r, xnu) for r, xnu in MACOS_RELEASES)
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
           " %d framework headers, %d own headers; applied %d patches; %d headers of 10.6;"
           " %d headers of 10.7, %d headers of 10.8, %d headers of 10.9, %d headers of 10.10,"
           " %d headers of 10.11, %d headers of 10.12, %d headers of 10.13,"
-          " %d headers of 10.14, %d headers of 10.15, %d headers of macOS 11"
+          " %d headers of 10.14, %d headers of 10.15, %d headers of macOS 11 and later"
           % (n, m, c, f, o, p, s, s7, s8, s9, s10, s11, s12, s13, s14, s15, s110))
     subprocess.run([sys.executable, os.path.join(here, "gen-carbon.py"),
                     os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")], check=True)
