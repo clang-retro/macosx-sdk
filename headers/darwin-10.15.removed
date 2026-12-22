@@ -1,0 +1,9 @@
+# Headers of the older releases that Apple's SDK of macOS 10.15 does not
+# have (exports/10.15/sdk-include.tsv). build-sysroot.sh removes them
+# from the 10.15 sysroot.
+ffi/ffi_common.h
+ffi/fficonfig.h
+ffi/ppc-darwin.h
+ffi/ppc-ffitarget.h
+ffi/x86-ffitarget.h
+mach-o/ppc

@@ -1995,8 +1995,8 @@ section.
 
 Refer to [Mac OS X 10.9](release-10.9.md) and
 [Mac OS X 10.10](release-10.10.md), [OS X 10.11](release-10.11.md),
-[macOS 10.12](release-10.12.md), [macOS 10.13](release-10.13.md) and
-[macOS 10.14](release-10.14.md).
+[macOS 10.12](release-10.12.md), [macOS 10.13](release-10.13.md),
+[macOS 10.14](release-10.14.md) and [macOS 10.15](release-10.15.md).
 
 ## The framework headers of 10.8
 

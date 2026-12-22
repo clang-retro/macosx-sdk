@@ -1,6 +1,6 @@
 # Mac OS X SDK
 
-This SDK lets clang build programs for Mac OS X 10.0 to macOS 10.14,
+This SDK lets clang build programs for Mac OS X 10.0 to macOS 10.15,
 without Apple's SDKs. All of its files are free to copy and change. The
 files that we wrote (headers, tools, stubs and start files) are under the
 Apache License 2.0 with LLVM Exceptions, the license of LLVM. The headers
@@ -20,12 +20,13 @@ file (see [NOTICE.md](../NOTICE.md)).
 | 10.12 | no | yes | yes |
 | 10.13 | no | yes | yes |
 | 10.14 | no | no (10.14 has no i386 libraries) | yes |
+| 10.15 | no | no (10.15 has no i386 libraries) | yes |
 
 The 10.9 sysroot has the Darwin headers of 10.9 and the framework
 headers of 10.8 with the changes of 10.9 (see
 [Mac OS X 10.9](release-10.9.md)). The 10.10 sysroot adds the Darwin
 headers of 10.10 (see [Mac OS X 10.10](release-10.10.md)), and the
-sysroots of 10.11 to 10.14 add the Darwin headers of their release.
+sysroots of 10.11 to 10.15 add the Darwin headers of their release.
 
 The 10.8 sysroot has the C library, kernel, Mach and Grand Central
 Dispatch headers of 10.8 (see
@@ -72,6 +73,7 @@ The SDK has these parts:
 - [macOS 10.12](release-10.12.md)
 - [macOS 10.13](release-10.13.md)
 - [macOS 10.14](release-10.14.md)
+- [macOS 10.15](release-10.15.md)
 - [The frameworks of 10.9 to 10.14](frameworks-11.md)
 
 ## What you need

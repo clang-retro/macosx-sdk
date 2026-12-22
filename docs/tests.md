@@ -4,7 +4,7 @@
 
 `tests/link-check.sh` compiles and links the programs of `tests/link`
 against the sysroot of each release, for PowerPC (10.0 to 10.5), 32-bit
-Intel (10.4 to 10.13) and 64-bit Intel (10.6 to 10.14). It does not run them. CI
+Intel (10.4 to 10.13) and 64-bit Intel (10.6 to 10.15). It does not run them. CI
 runs it on each change.
 
 For 10.9 and later, the programs do not use the APIs that 10.9 removed (NetInfo,

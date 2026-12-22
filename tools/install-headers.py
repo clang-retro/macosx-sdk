@@ -55,7 +55,7 @@ import tempfile
 
 here = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, here)
-from unifdef import unifdef  # noqa: E402
+from unifdef import unifdef, unifdef_expr  # noqa: E402
 
 ROOT = os.path.dirname(here)
 CLANG = os.environ.get("CLANG", "clang")
@@ -107,7 +107,8 @@ CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "xnu1011": "2026-12-18", "libc1011": "2026-12-18",
                 "xnu1012": "2026-12-18", "libc1012": "2026-12-18",
                 "xnu1013": "2026-12-18", "libc1013": "2026-12-18",
-                "xnu1014": "2026-12-22", "libc1014": "2026-12-22"}
+                "xnu1014": "2026-12-22", "libc1014": "2026-12-22",
+                "xnu1015": "2026-12-22", "libc1015": "2026-12-22"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -173,6 +174,10 @@ NOTICES = {
                "build does for the user headers of macOS 10.14",
     "libc1014": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
                 "as the Libc build does for macOS 10.14",
+    "xnu1015": "the kernel-only, private, iOS, DriverKit and ARM blocks were removed with unifdef, "
+               "as the xnu build and the SDK do for the user headers of macOS 10.15",
+    "libc1015": "the //Begin-Libc to //End-Libc blocks, the UNIFDEF_ blocks and the ARM blocks "
+                "were removed, as the Libc build and the SDK do for macOS 10.15",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -358,6 +363,35 @@ OTHER_PLATFORMS = {"PLATFORM_" + x for x in (
     "tvSimulator", "AppleTVSimulator", "WatchOS", "WatchSimulator")}
 
 
+# The architectures that the SDK of macOS 10.15 removes from the headers.
+OTHER_ARCHS = {"__arm__", "__arm64__"}
+
+
+def xnu1015(text):
+    """Return TEXT as the SDK of macOS 10.15 has an xnu user header.
+
+    The xnu-6153 build also removes the DRIVERKIT blocks, and the SDK
+    does not have the ARM branches.
+    """
+    text = unifdef(text, XNU_UNDEFINED | OTHER_PLATFORMS | {"DRIVERKIT"},
+                   {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX"})
+    return unifdef_expr(text, OTHER_ARCHS)
+
+
+def libc1015(text):
+    """Return TEXT as the SDK of macOS 10.15 has a Libc-1353 header.
+
+    The Libc build also removes the UNIFDEF_DRIVERKIT and
+    UNIFDEF_POSIX_ILP32_ALLOW blocks, and the SDK does not have the ARM
+    branches.
+    """
+    text = strip_libc(text)
+    if "UNIFDEF" in text:
+        text = unifdef(text, LIBC106_UNDEFINED | {"UNIFDEF_DRIVERKIT", "UNIFDEF_POSIX_ILP32_ALLOW"},
+                       LIBC106_DEFINED)
+    return unifdef_expr(text, OTHER_ARCHS)
+
+
 def xnu_user(text):
     """Return TEXT as the xnu build of 10.9 and later installs a user header.
 
@@ -410,6 +444,10 @@ TRANSFORMS = {
     "xnu1014": xnu_user,
     # The Mac OS X features of Libc-1272 are those of Libc-594.
     "libc1014": libc106,
+    # SINCFRAME_UNIFDEF of xnu-6153 is that of xnu-2422.
+    "xnu1015": xnu1015,
+    # The Mac OS X features of Libc-1353 are those of Libc-594.
+    "libc1015": libc1015,
     "xnukernel": xnu_kernel,
     "xnuversion": xnu_version,
     "ionetkernel": ionet_kernel,
@@ -678,6 +716,7 @@ SYMBOL_VERSIONS = {
     "10.12": "AvailabilityVersions-26.50.4",
     "10.13": "AvailabilityVersions-32.60.1",
     "10.14": "AvailabilityVersions-33.200.3",
+    "10.15": "AvailabilityVersions-45.11",
 }
 
 
@@ -772,11 +811,13 @@ def main():
     s12 = install_release(src, out, "10.12", "xnu-3789.70.16")
     s13 = install_release(src, out, "10.13", "xnu-4570.71.2")
     s14 = install_release(src, out, "10.14", "xnu-4903.221.2")
+    s15 = install_release(src, out, "10.15", "xnu-6153.141.1")
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
           " %d framework headers, %d own headers; applied %d patches; %d headers of 10.6;"
           " %d headers of 10.7, %d headers of 10.8, %d headers of 10.9, %d headers of 10.10,"
           " %d headers of 10.11, %d headers of 10.12, %d headers of 10.13,"
-          " %d headers of 10.14" % (n, m, c, f, o, p, s, s7, s8, s9, s10, s11, s12, s13, s14))
+          " %d headers of 10.14, %d headers of 10.15"
+          % (n, m, c, f, o, p, s, s7, s8, s9, s10, s11, s12, s13, s14, s15))
     subprocess.run([sys.executable, os.path.join(here, "gen-carbon.py"),
                     os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")], check=True)
 

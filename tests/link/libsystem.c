@@ -5,6 +5,8 @@
  * The calls of the later releases are only made for those releases.
  */
 #include <AvailabilityMacros.h>
+/* From 10.15, the CC_MD5 functions are deprecated. */
+#pragma clang diagnostic ignored "-Wdeprecated-declarations"
 #include <string.h>
 #include <malloc/malloc.h>
 #include <membership.h>

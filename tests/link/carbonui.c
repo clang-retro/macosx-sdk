@@ -111,8 +111,13 @@ int main(void)
 		HSVColor hsv;
 #endif
 
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 101500
+		/* macOS 10.15 does not have URL Access. */
 		if (URLGetURLAccessVersion(&urlVersion) != noErr)
 			return 18;
+#else
+		(void)urlVersion;
+#endif
 #if !__LP64__
 		if (SndSoundManagerVersion().majorRev == 0)
 			return 19;

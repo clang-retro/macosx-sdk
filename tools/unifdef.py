@@ -102,3 +102,148 @@ def unifdef(text, undefined=(), defined=()):
 def emitting_parent(stack):
     """Return True when the lines around the innermost block go to the output."""
     return all(s[1] for s in stack[:-1])
+
+
+_TOKEN = re.compile(r"\s*(defined|\|\||&&|!|\(|\)|\w+|.)")
+
+
+class _Unknown(Exception):
+    """The expression has a part that the evaluator does not handle."""
+
+
+def _evaluate(expr, undefined, defined):
+    """Return True, False or None (not known) for the #if expression EXPR.
+
+    The function knows "||", "&&", "!", parentheses, "defined(X)",
+    "defined X" and the names of UNDEFINED (false) and DEFINED (true).
+    A name of neither set, a number or another operator makes its
+    operand not known. "||" and "&&" are true or false when one known
+    operand decides them, as in unifdef(1).
+    """
+    e = re.sub(r"/\*.*?\*/", " ", expr)
+    e = re.sub(r"//.*$", "", e).strip()
+    tokens = [t for t in _TOKEN.findall(e) if t.strip()]
+    pos = 0
+
+    def peek():
+        """Return the next token, or None at the end."""
+        return tokens[pos] if pos < len(tokens) else None
+
+    def take():
+        """Return the next token and go past it."""
+        nonlocal pos
+        pos += 1
+        return tokens[pos - 1]
+
+    def primary():
+        """Parse "!" X, "(" expression ")", defined(X) or a name."""
+        t = take() if peek() is not None else None
+        if t == "!":
+            v = primary()
+            return None if v is None else not v
+        if t == "(":
+            v = disjunction()
+            if peek() != ")":
+                raise _Unknown()
+            take()
+            return v
+        if t == "defined":
+            paren = peek() == "("
+            if paren:
+                take()
+            name = take() if peek() is not None else ""
+            if paren:
+                if peek() != ")":
+                    raise _Unknown()
+                take()
+            return False if name in undefined else True if name in defined else None
+        if t is not None and re.fullmatch(r"\w+", t):
+            return False if t in undefined else True if t in defined else None
+        raise _Unknown()
+
+    def conjunction():
+        """Parse operands joined by "&&"."""
+        v = primary()
+        while peek() == "&&":
+            take()
+            w = primary()
+            v = False if v is False or w is False else (None if v is None or w is None else True)
+        return v
+
+    def disjunction():
+        """Parse operands joined by "||"."""
+        v = conjunction()
+        while peek() == "||":
+            take()
+            w = conjunction()
+            v = True if v is True or w is True else (None if v is None or w is None else False)
+        return v
+
+    try:
+        v = disjunction()
+    except (_Unknown, IndexError):
+        return None
+    return v if pos == len(tokens) else None
+
+
+def unifdef_expr(text, undefined=(), defined=()):
+    """Return TEXT without the branches that UNDEFINED and DEFINED decide.
+
+    Unlike unifdef(), this function evaluates "||", "&&" and "!" (see
+    _evaluate) and removes a decided "#elif" branch of a block that
+    stays, as unifdef(1) does. The directives that stay are not changed,
+    but a kept "#elif" that is true becomes "#else" and the first kept
+    branch after removed branches becomes "#if".
+    """
+    out = []
+    # Each entry: [kept, done, on]. kept: the directives of the block go
+    # to the output. done: a branch was true. on: the lines go to the output.
+    stack = []
+
+    def parent_on():
+        """Return True when the lines around the innermost block go to the output."""
+        return all(s[2] for s in stack[:-1])
+
+    def branch(top, v, line, kw):
+        """Apply a branch with the value V and the directive LINE to TOP."""
+        if top[1] or v is False:
+            top[2] = False
+            return
+        top[2] = True
+        if v is True:
+            top[1] = True
+            if top[0] and parent_on():
+                out.append(re.sub(r"#\s*\w+.*", "#else", line, count=1))
+        else:
+            if parent_on():
+                out.append(line if top[0] or kw == "if" else re.sub(r"#\s*elif", "#if", line, count=1))
+            top[0] = True
+
+    for line in text.splitlines(keepends=True):
+        m = _COND.match(line)
+        if not m:
+            if all(s[2] for s in stack):
+                out.append(line)
+            continue
+        kw, rest = m.group(1), m.group(2)
+        if kw in ("ifdef", "ifndef", "if"):
+            v = _evaluate(("defined " if kw != "if" else "") + rest, undefined, defined)
+            if kw == "ifndef" and v is not None:
+                v = not v
+            stack.append([False, False, False])
+            branch(stack[-1], v, line, "if")
+        elif kw == "elif":
+            branch(stack[-1], _evaluate(rest, undefined, defined), line, "elif")
+        elif kw == "else":
+            top = stack[-1]
+            if top[0] and not top[1]:
+                top[1] = top[2] = True
+                if parent_on():
+                    out.append(line)
+            else:
+                branch(top, True, line, "else")
+        else:  # endif
+            top = stack.pop()
+            if top[0] and all(s[2] for s in stack):
+                out.append(line)
+    return "".join(out)
