@@ -153,6 +153,52 @@ def copy_macos11_includes(out):
         shutil.copytree(os.path.join(src_root, name), dst)
 
 
+def copy_release_includes(out, release):
+    """Copy the Darwin headers of macOS RELEASE (include-macosRELEASE/) into OUT/usr/include.
+
+    tools/install-headers.py makes the folder from the Darwin sources of
+    the release (headers/darwin-macosRELEASE.manifest). The headers of
+    headers/darwin-macosRELEASE.removed are not in the release. A release
+    without the folder keeps the headers of the earlier steps.
+    """
+    src = os.path.join(REPO, "include-macos" + release)
+    if not os.path.isdir(src):
+        return
+    dst = os.path.join(out, "usr", "include")
+    shutil.copytree(src, dst, symlinks=True, dirs_exist_ok=True)
+    with open(os.path.join(REPO, "headers", "darwin-macos%s.removed" % release)) as f:
+        for name in (line.strip() for line in f):
+            path = os.path.join(dst, name)
+            if not name or name.startswith("#") or not os.path.lexists(path):
+                continue
+            if os.path.isdir(path) and not os.path.islink(path):
+                shutil.rmtree(path)
+            else:
+                os.remove(path)
+    # The libxml2 headers are in usr/include/libxml, and
+    # usr/include/libxml2/libxml is a link to it, as in Apple's SDK.
+    old = os.path.join(dst, "libxml2", "libxml")
+    if os.path.isdir(old) and not os.path.islink(old):
+        shutil.rmtree(os.path.join(dst, "libxml"), ignore_errors=True)
+        shutil.move(old, os.path.join(dst, "libxml"))
+        os.symlink("../libxml", old)
+
+
+def remove_other_frameworks(out, release):
+    """Remove the frameworks of OUT that Apple's SDK of macOS RELEASE does not have.
+
+    exports/RELEASE/sdk-names.txt lists the frameworks of the SDK. The
+    headers of the 10.5 and 10.8 sysroots have some that later releases
+    removed (for example AppleTalk).
+    """
+    with open(os.path.join(REPO, "exports", release, "sdk-names.txt")) as f:
+        names = {line.strip() for line in f if line.strip().endswith(".framework")}
+    fw_dir = os.path.join(out, "System", "Library", "Frameworks")
+    for name in os.listdir(fw_dir):
+        if name.endswith(".framework") and name not in names:
+            shutil.rmtree(os.path.join(fw_dir, name))
+
+
 def main():
     """Make the sysroot OUT from BASE (see the module documentation)."""
     args = sys.argv[1:]
@@ -170,9 +216,13 @@ def main():
         copy_newer_frameworks(newer, out)
     darwin.apply(out)
     copy_dispatch(out)
+    if release:
+        copy_release_includes(out, release)
     frameworks.apply(out)
     copy_macos11_frameworks(out)
     copy_macos11_includes(out)
+    if release:
+        remove_other_frameworks(out, release)
     stubs.generate(REPO, out, release)
     print("built %s" % out)
 

@@ -108,7 +108,8 @@ CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "xnu1012": "2026-12-18", "libc1012": "2026-12-18",
                 "xnu1013": "2026-12-18", "libc1013": "2026-12-18",
                 "xnu1014": "2026-12-22", "libc1014": "2026-12-22",
-                "xnu1015": "2026-12-22", "libc1015": "2026-12-22"}
+                "xnu1015": "2026-12-22", "libc1015": "2026-12-22",
+                "xnu11": "2026-12-22", "libc11": "2026-12-22", "copy11": "2026-12-22"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -178,6 +179,13 @@ NOTICES = {
                "as the xnu build and the SDK do for the user headers of macOS 10.15",
     "libc1015": "the //Begin-Libc to //End-Libc blocks, the UNIFDEF_ blocks and the ARM blocks "
                 "were removed, as the Libc build and the SDK do for macOS 10.15",
+    "xnu11": "the kernel-only, private, other-platform and DriverKit blocks were removed with "
+             "unifdef, as the xnu build does for the user headers of macOS 11 and later, "
+             "and the header was changed as the SDK has it (see copy11)",
+    "libc11": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
+              "as the Libc build does for macOS 11 and later",
+    "copy11": "the RC_HIDE_ blocks were removed, TARGET_OS_BRIDGE became 0 and 10.16 became 11.0 "
+              "in the availability, as the SDK of macOS 11 and later has the header",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -392,6 +400,81 @@ def libc1015(text):
     return unifdef_expr(text, OTHER_ARCHS)
 
 
+# The platforms of SUPPORTED_PLATFORMS of xnu-7195 and later that are not macOS.
+OTHER_PLATFORMS_11 = OTHER_PLATFORMS | {"PLATFORM_BridgeOS", "PLATFORM_DriverKit"}
+
+
+def _paren_end(text, start):
+    """Return the index after the ")" that closes the "(" at START of TEXT."""
+    depth = 0
+    for i in range(start, len(text)):
+        if text[i] == "(":
+            depth += 1
+        elif text[i] == ")":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+    return len(text)
+
+
+def _edit_calls(text, name_re, edit):
+    """Replace each call NAME(...) of TEXT whose name matches NAME_RE with EDIT(name, args)."""
+    out, pos = [], 0
+    for m in re.finditer(r"\b(%s)\(" % name_re, text):
+        if m.start() < pos:
+            continue
+        end = _paren_end(text, m.end() - 1)
+        out.append(text[pos:m.start()])
+        out.append(edit(m.group(1), text[m.end():end - 1]))
+        pos = end
+    out.append(text[pos:])
+    return "".join(out)
+
+
+def sdk11(text):
+    """Return TEXT as the SDK of macOS 11 and later changes an installed header.
+
+    The SDK of macOS 11 and later does not name bridgeOS and the releases
+    that were not shipped. It removes the RC_HIDE_ blocks (hardware that
+    was not released) and the __DISPATCH_BUILDING_DISPATCH__ blocks, keeps
+    the __APPLE_BLEACH_SDK__ blocks, writes 0 for TARGET_OS_BRIDGE and
+    TARGET_OS_WIN32, removes the bridgeOS availability, makes
+    SPI_AVAILABLE an API_UNAVAILABLE of the same platforms, and writes
+    11.0 for 10.16 in the macOS availability.
+    """
+    undefined = set(re.findall(r"\bRC_HIDE_\w+", text)) | {"__DISPATCH_BUILDING_DISPATCH__"}
+    text = unifdef_expr(text, undefined, {"__APPLE_BLEACH_SDK__"})
+    text = re.sub(r"\bTARGET_OS_(BRIDGE|WIN32)\b", "0", text)
+    text = _edit_calls(text, r"__BRIDGEOS_\w+", lambda name, args: "")
+    text = re.sub(r"\b__BRIDGEOS_\w+", "", text)
+    text = re.sub(r",\s*bridgeos\b(\([^()]*\))?", "", text)
+    text = _edit_calls(text, "SPI_AVAILABLE", lambda name, args: "API_UNAVAILABLE(%s)" % ", ".join(
+        re.findall(r"(\w+)\([^()]*\)", args)))
+    return _edit_calls(text, r"macos|macosx|macOS|__OSX_[A-Z_]+|OBJC_AVAILABLE|OBJC_DEPRECATED",
+                       lambda name, args: "%s(%s)" % (name, re.sub(r"\b10\.16\b", "11.0", args)))
+
+
+def xnu11(text):
+    """Return TEXT as the SDK of macOS 11 and later has an xnu user header.
+
+    The xnu build removes the kernel-only, private, other-platform and
+    DriverKit blocks. Its unifdef also decides the conditions with "||"
+    and "&&". The ARM branches stay, because macOS 11 runs on arm64.
+    Then the SDK changes the header (sdk11).
+    """
+    return sdk11(unifdef_expr(text, XNU_UNDEFINED | OTHER_PLATFORMS_11 | {"DRIVERKIT"},
+                              {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX"}))
+
+
+def libc11(text):
+    """Return TEXT as the SDK of macOS 11 and later has a Libc header (see libc1015, with ARM)."""
+    text = strip_libc(text)
+    if "UNIFDEF" in text:
+        text = unifdef_expr(text, LIBC106_UNDEFINED | {"UNIFDEF_DRIVERKIT", "UNIFDEF_POSIX_ILP32_ALLOW"},
+                            LIBC106_DEFINED)
+    return sdk11(text)
+
+
 def xnu_user(text):
     """Return TEXT as the xnu build of 10.9 and later installs a user header.
 
@@ -446,6 +529,9 @@ TRANSFORMS = {
     "libc1014": libc106,
     # SINCFRAME_UNIFDEF of xnu-6153 is that of xnu-2422.
     "xnu1015": xnu1015,
+    "xnu11": xnu11,
+    "copy11": sdk11,
+    "libc11": libc11,
     # The Mac OS X features of Libc-1353 are those of Libc-594.
     "libc1015": libc1015,
     "xnukernel": xnu_kernel,
@@ -717,6 +803,7 @@ SYMBOL_VERSIONS = {
     "10.13": "AvailabilityVersions-32.60.1",
     "10.14": "AvailabilityVersions-33.200.3",
     "10.15": "AvailabilityVersions-45.11",
+    "macos11": "AvailabilityVersions-80.1",
 }
 
 
@@ -812,12 +899,13 @@ def main():
     s13 = install_release(src, out, "10.13", "xnu-4570.71.2")
     s14 = install_release(src, out, "10.14", "xnu-4903.221.2")
     s15 = install_release(src, out, "10.15", "xnu-6153.141.1")
+    s110 = install_release(src, out, "macos11", "xnu-7195.101.1")
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
           " %d framework headers, %d own headers; applied %d patches; %d headers of 10.6;"
           " %d headers of 10.7, %d headers of 10.8, %d headers of 10.9, %d headers of 10.10,"
           " %d headers of 10.11, %d headers of 10.12, %d headers of 10.13,"
-          " %d headers of 10.14, %d headers of 10.15"
-          % (n, m, c, f, o, p, s, s7, s8, s9, s10, s11, s12, s13, s14, s15))
+          " %d headers of 10.14, %d headers of 10.15, %d headers of macOS 11"
+          % (n, m, c, f, o, p, s, s7, s8, s9, s10, s11, s12, s13, s14, s15, s110))
     subprocess.run([sys.executable, os.path.join(here, "gen-carbon.py"),
                     os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")], check=True)
 

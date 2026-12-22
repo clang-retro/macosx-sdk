@@ -193,7 +193,8 @@ def unifdef_expr(text, undefined=(), defined=()):
     _evaluate) and removes a decided "#elif" branch of a block that
     stays, as unifdef(1) does. The directives that stay are not changed,
     but a kept "#elif" that is true becomes "#else" and the first kept
-    branch after removed branches becomes "#if".
+    branch after removed branches becomes "#if". As in unifdef(1),
+    "elif" becomes "if" and two spaces, so that the line keeps its length.
     """
     out = []
     # Each entry: [kept, done, on]. kept: the directives of the block go
@@ -213,10 +214,10 @@ def unifdef_expr(text, undefined=(), defined=()):
         if v is True:
             top[1] = True
             if top[0] and parent_on():
-                out.append(re.sub(r"#\s*\w+.*", "#else", line, count=1))
+                out.append(re.sub(r"(#\s*)\w+.*", r"\1else", line, count=1))
         else:
             if parent_on():
-                out.append(line if top[0] or kw == "if" else re.sub(r"#\s*elif", "#if", line, count=1))
+                out.append(line if top[0] or kw == "if" else re.sub(r"(#\s*)elif", r"\1if  ", line, count=1))
             top[0] = True
 
     for line in text.splitlines(keepends=True):

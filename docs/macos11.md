@@ -114,12 +114,42 @@ The script does these steps in order. Each step is one module in
    `Versions/A/Headers` and the `Versions/Current` and `Headers` links.
    It also copies the headers of `include-11/` (for example simd) into
    `usr/include`. The 10.x sysroots do not use these folders.
-6. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
+6. With `--release N`, it copies the Darwin headers of macOS N
+   (`include-macosN/`) over `usr/include`, and removes the headers of
+   `headers/darwin-macosN.removed` and the frameworks that Apple's SDK of
+   release N does not have (`exports/N/sdk-names.txt`). From 11, the
+   libxml2 headers are in `usr/include/libxml`. See
+   [Darwin headers of macOS 11 and later](#darwin-headers-of-macos-11-and-later).
+7. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
    arm64, and installs the libc++ headers in `usr/include/c++/v1`. With
    `--release N`, it writes one stub for each library of
    `exports/N/x86_64.exports` and `exports/N/arm64.exports`, and the
    links of `exports/N/links`. A symbol is only for the processors whose
    file has it.
+
+## Darwin headers of macOS 11 and later
+
+`tools/install-headers.py` makes `include-macos11/` from the Darwin
+sources of macOS 11.3 (xnu-7195.101.1, Libc-1439.100.3, libpthread-454,
+libdispatch-1271, objc4-818.2, libplatform-254, cctools-973 and
+others), as listed in `headers/darwin-macos11.manifest` and
+`headers/mig-macos11.list`. The transforms do what the build of each
+project does, and also what Apple's SDK does to the headers (`sdk11`):
+
+- It removes the `RC_HIDE_` blocks (hardware that was not released) and
+  keeps the `__APPLE_BLEACH_SDK__` blocks.
+- It writes 0 for `TARGET_OS_BRIDGE` and `TARGET_OS_WIN32`, and removes
+  the bridgeOS availability.
+- `SPI_AVAILABLE(...)` becomes `API_UNAVAILABLE(...)` of the same
+  platforms.
+- In the macOS availability, 10.16 becomes 11.0.
+- The xnu headers keep their ARM branches. Unlike the build of 10.15,
+  `unifdef_expr` evaluates the conditions with `||` and `&&`, and a kept
+  `#elif` becomes `#if` with two spaces, as unifdef(1) does.
+
+For most headers, the sha256 of the result is that of Apple's 11.3 SDK
+(`exports/11/sdk-include.tsv`). We found the changes by comparing the
+sha256 of each line, not the text.
 
 ## Sources of the stubs
 
@@ -145,8 +175,9 @@ To make `exports/macos11/*.exports` again:
   and 10.14, also ones that macOS 11 does not have. A program that uses
   such a library links, but does not start. The stubs put each symbol
   in the library where 10.5, 10.8 or 10.14 had it.
-- All sysroots have the same headers. The Darwin headers of each
-  release are not done yet.
+- The macos11 sysroot has the Darwin headers of macOS 11. The sysroots
+  of 12 to 27 have the same headers as the first macOS 11 sysroot. Their
+  Darwin headers are not done yet.
 - The headers declare only a small part of the interfaces of 10.9 and
   later: `NSURLSession` (Foundation), and the appearance, stack view, visual
   effect view, gesture recognizer, title bar and color APIs of AppKit
