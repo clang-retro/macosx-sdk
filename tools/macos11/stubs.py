@@ -275,6 +275,44 @@ def build(repo):
     for path in sorted(glob.glob(os.path.join(here, "*.txt"))):
         read_extras(path, stubs)
     read_libcxx(repo, stubs)
+    return finish(stubs)
+
+
+def build_release(repo, release):
+    """Return the dict: install name -> Stub of the macOS RELEASE sysroot.
+
+    RELEASE is 11 or later. The stubs come from
+    exports/RELEASE/<arch>.exports, which have the 64-bit names of each
+    processor. A symbol gets only the processors whose file has it.
+    """
+    stubs = {}
+    for arch in ARCHES:
+        for name, lib in exports.read(os.path.join(repo, "exports", release, arch + ".exports")).items():
+            stub = stubs.get(name)
+            if stub is None:
+                stub = stubs[name] = Stub(name)
+                stub.current_version = lib.current_version
+                stub.compat_version = lib.compat_version
+                stub.twolevel = lib.twolevel
+                stub.umbrella = lib.umbrella
+            for c in lib.clients:
+                if c not in stub.clients:
+                    stub.clients.append(c)
+            for r in lib.reexport_commands + lib.reexports:
+                if r not in stub.reexports:
+                    stub.reexports.append(r)
+            for sym, kind in lib.symbols.items():
+                for k, n, _ in translate64(sym):
+                    if kind == "W" and k == "sym":
+                        k = "weak"
+                    stub.add(k, n, [arch])
+    for stub in stubs.values():
+        stub.reexports = [r for r in stub.reexports if r in stubs]
+    return finish(stubs)
+
+
+def finish(stubs):
+    """Remove the duplicate names of the dict STUBS and return it."""
     # On 64-bit, libobjc has NSObject and Protocol; no other library exports them.
     objc = stubs["/usr/lib/libobjc.A.dylib"]
     for stub in stubs.values():
@@ -467,24 +505,10 @@ def write_links(repo, root, written, old_libs):
             new_target = os.path.splitext(target)[0] + ".tbd"
             make_link(root, os.path.splitext(path)[0] + ".tbd", new_target)
     # Links that 10.5 does not have.
-    for name in written:
-        parts = name.strip("/").split("/")
-        # A framework at Foo.framework/Versions/V/Foo gets Versions/Current and Foo.tbd.
-        if len(parts) >= 4 and parts[-3] == "Versions" and parts[-4] == parts[-1] + ".framework":
-            fw = "/".join(parts[:-3])
-            if not os.path.lexists(os.path.join(root, fw, "Versions", "Current")):
-                make_link(root, fw + "/Versions/Current", parts[-2])
-            if not os.path.lexists(os.path.join(root, fw, parts[-1] + ".tbd")):
-                make_link(root, fw + "/" + parts[-1] + ".tbd",
-                          "Versions/Current/%s.tbd" % parts[-1])
+    framework_links(root, written)
     make_link(root, "usr/lib/libc++.tbd", "libc++.1.tbd")
     # Remove the links to the .dylib stubs and binaries that the sysroot does not have.
-    for _ in range(4):
-        for d, dirs, files in os.walk(root):
-            for n in dirs + files:
-                p = os.path.join(d, n)
-                if os.path.islink(p) and not os.path.exists(p):
-                    os.remove(p)
+    remove_dangling(root)
 
 
 def llvm_source(repo):
@@ -543,15 +567,70 @@ def install_libcxx_headers(repo, root):
         f.write(CONFIG_SITE)
 
 
-def generate(repo, root):
-    """Write the .tbd stubs, their links and the libc++ headers into the sysroot ROOT."""
-    old = {os.path.normpath(n) for n in
-           exports.read(os.path.join(repo, "exports", "10.5", "i386.exports"))}
-    stubs = build(repo)
-    scan_headers(root, stubs["/usr/lib/libSystem.B.dylib"])
-    written = write_stubs(stubs, root)
-    write_links(repo, root, written, old)
+def framework_links(root, written):
+    """Give each framework stub of WRITTEN its Versions/Current and Foo.tbd links under ROOT.
+
+    WRITTEN is the set of install names with a stub. A link that is
+    already there stays.
+    """
+    for name in written:
+        parts = name.strip("/").split("/")
+        # A framework at Foo.framework/Versions/V/Foo gets Versions/Current and Foo.tbd.
+        if len(parts) >= 4 and parts[-3] == "Versions" and parts[-4] == parts[-1] + ".framework":
+            fw = "/".join(parts[:-3])
+            if not os.path.lexists(os.path.join(root, fw, "Versions", "Current")):
+                make_link(root, fw + "/Versions/Current", parts[-2])
+            if not os.path.lexists(os.path.join(root, fw, parts[-1] + ".tbd")):
+                make_link(root, fw + "/" + parts[-1] + ".tbd",
+                          "Versions/Current/%s.tbd" % parts[-1])
+
+
+def write_release_links(repo, root, release):
+    """Make the links of exports/RELEASE/links (macOS 11 and later) under ROOT.
+
+    The links of these releases already have .tbd names. A link whose
+    target is not in the sysroot is removed again by remove_dangling().
+    """
+    with open(os.path.join(repo, "exports", release, "links")) as f:
+        for line in f:
+            if " -> " in line and not line.startswith("#"):
+                path, target = line.rstrip("\n").split(" -> ", 1)
+                make_link(root, path, target)
+
+
+def remove_dangling(root):
+    """Remove the links under ROOT whose targets are not there (links to links too)."""
+    for _ in range(4):
+        for d, dirs, files in os.walk(root):
+            for n in dirs + files:
+                p = os.path.join(d, n)
+                if os.path.islink(p) and not os.path.exists(p):
+                    os.remove(p)
+
+
+def generate(repo, root, release=None):
+    """Write the .tbd stubs, their links and the libc++ headers into the sysroot ROOT.
+
+    Without RELEASE, the stubs are those of the macOS 11 sysroot, made
+    from the 10.x export files. With RELEASE (11 or later), they come
+    from exports/RELEASE/.
+    """
+    if release:
+        written = write_stubs(build_release(repo, release), root)
+        write_release_links(repo, root, release)
+        # From 13, the SDK has some frameworks in System/Cryptexes/OS and
+        # links to them. Here they are at their install names.
+        framework_links(root, written)
+        remove_dangling(root)
+    else:
+        old = {os.path.normpath(n) for n in
+               exports.read(os.path.join(repo, "exports", "10.5", "i386.exports"))}
+        stubs = build(repo)
+        scan_headers(root, stubs["/usr/lib/libSystem.B.dylib"])
+        written = write_stubs(stubs, root)
+        write_links(repo, root, written, old)
     install_libcxx_headers(repo, root)
+    return written
 
 
 def libcxx_exports(src, repo):

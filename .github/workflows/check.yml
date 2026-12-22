@@ -87,17 +87,24 @@ jobs:
         run: SYSROOTS=$PWD/sysroots CLANG=$RUNNER_TEMP/tc/bin/clang sh tests/link-check.sh
       - name: Compile the kernel extension test
         run: SYSROOTS=$PWD/sysroots CLANG=$RUNNER_TEMP/tc/bin/clang sh tests/kext-check.sh
-      # The macOS 11 sysroot for x86_64 and arm64 (docs/macos11.md):
-      # make it from the 10.5 sysroot and link C, C++ and Objective-C
-      # programs with clang-18 and ld64.lld-18. Then link them again with
-      # the clang of the toolchain, which makes constant Objective-C
-      # literals. The toolchain has no ld64.lld, thus clang finds
-      # ld64.lld-18 in /usr/lib/llvm-18/bin.
-      - name: Make and check the macOS 11 sysroot
+      # The sysroots of macOS 11 and later for x86_64 and arm64
+      # (docs/macos11.md): make them from the 10.5 sysroot and the export
+      # files of each release, and link C, C++ and Objective-C programs
+      # with clang-18 and ld64.lld-18. A pull request checks the oldest
+      # and the newest release; a push to main checks all of them. Then
+      # link the programs of macOS 11 again with the clang of the
+      # toolchain, which makes constant Objective-C literals. The
+      # toolchain has no ld64.lld, thus clang finds ld64.lld-18 in
+      # /usr/lib/llvm-18/bin.
+      - name: Make and check the sysroots of macOS 11 and later
+        env:
+          RELEASES: ${{ github.event_name == 'pull_request' && '11 27' || '11 12 13 14 15 26 27' }}
         run: |
           sudo apt-get install -y -q lld-18 >/dev/null
-          python3 tools/make-macos11.py sysroots/macosx10.5 sysroots/macos11 sysroots/macosx10.8
-          SYSROOT=$PWD/sysroots/macos11 sh tests/macos11-check.sh
+          for r in $RELEASES; do
+            python3 tools/make-macos11.py --release "$r" sysroots/macosx10.5 "sysroots/macos$r" sysroots/macosx10.8
+            SYSROOT=$PWD/sysroots/macos$r OUT=$PWD/build/macos$r-check sh tests/macos11-check.sh
+          done
           PATH=$PATH:/usr/lib/llvm-18/bin SYSROOT=$PWD/sysroots/macos11 CLANG=$RUNNER_TEMP/tc/bin/clang \
             OUT=$PWD/build/macos11-check-tc sh tests/macos11-check.sh
       # Write the parity table (tools/parity.py) to the summary of the run.

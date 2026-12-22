@@ -1,7 +1,10 @@
-# The macOS 11 sysroot
+# The sysroots of macOS 11 and later
 
-`tools/make-macos11.py` makes a sysroot for 64-bit macOS 11 and later,
-for x86_64 and arm64. Nothing in it comes from Apple's SDKs.
+`tools/make-macos11.py` makes the sysroots of macOS 11, 12, 13, 14, 15,
+26 and 27, for x86_64 and arm64. There is one sysroot for each release,
+as Apple has one SDK for each release. No file in them comes from
+Apple's SDKs. The stubs have the names of the libraries of each release
+(`exports/11` to `exports/27`, see [Export files](exports.md)).
 
 ## Making the sysroot
 
@@ -9,9 +12,13 @@ for x86_64 and arm64. Nothing in it comes from Apple's SDKs.
 
        ./build-sysroot.sh 10.5 10.8
 
-2. Make the macOS 11 sysroot from them:
+2. Make the sysroot of a release from them, for example macOS 14:
 
-       python3 tools/make-macos11.py sysroots/macosx10.5 sysroots/macos11 sysroots/macosx10.8
+       python3 tools/make-macos11.py --release 14 sysroots/macosx10.5 sysroots/macos14 sysroots/macosx10.8
+
+   `--release` is 11, 12, 13, 14, 15, 26 or 27. Without `--release`,
+   the stubs come from the 10.x export files (the first macOS 11
+   sysroot, see [Sources of the stubs](#sources-of-the-stubs)).
 
 The third argument is optional. Without it, the sysroot does not have
 the frameworks that are new in Mac OS X 10.6 to 10.8 (AVFoundation,
@@ -21,6 +28,21 @@ The script needs Python 3 and git. On the first run, it gets the libc++
 headers of LLVM 18.1.8 with a sparse, shallow git clone into
 `build/src/llvmorg-18.1.8`. To use an LLVM tree that you have, set
 `MACOS11_LLVM_SRC` to it.
+
+## Select the oldest release
+
+Set the oldest macOS release that the program supports with
+`-mmacos-version-min` (or the target, for example
+`arm64-apple-macos12`). With CMake, set `CMAKE_OSX_DEPLOYMENT_TARGET`.
+Then select the sysroot:
+
+- The newest sysroot (`macos27`). The program can use the APIs of all
+  releases. clang warns when the program calls an API that is newer
+  than the oldest release without a check (`@available` or
+  `__builtin_available`). The linker links such an API weakly, thus the
+  program starts on the oldest release.
+- The sysroot of the oldest release. The program can use only the APIs
+  of that release. An API of a newer release does not link.
 
 ## Using the sysroot
 
@@ -93,9 +115,16 @@ The script does these steps in order. Each step is one module in
    It also copies the headers of `include-11/` (for example simd) into
    `usr/include`. The 10.x sysroots do not use these folders.
 6. `stubs.py` writes the text stubs (`.tbd`, TAPI v4) for x86_64 and
-   arm64, and installs the libc++ headers in `usr/include/c++/v1`.
+   arm64, and installs the libc++ headers in `usr/include/c++/v1`. With
+   `--release N`, it writes one stub for each library of
+   `exports/N/x86_64.exports` and `exports/N/arm64.exports`, and the
+   links of `exports/N/links`. A symbol is only for the processors whose
+   file has it.
 
 ## Sources of the stubs
+
+With `--release N`, the only source is `exports/N/` (the names of the
+text stubs of Apple's SDK of release N). Without `--release`:
 
 | Source | Contents |
 |--------|----------|
@@ -112,13 +141,14 @@ To make `exports/macos11/*.exports` again:
 
 ## Limits
 
-- The stubs have all the libraries of 10.5, 10.8 and 10.14, also ones that
-  macOS 11 does not have. A program that uses such a library links, but
-  does not start.
-- The stubs put each symbol in the library where 10.5, 10.8 or 10.14 had it.
-- The stubs have the libraries and symbols of 10.14. The headers
-  declare only a small part of the interfaces of 10.9 to macOS 11:
-  `NSURLSession` (Foundation), and the appearance, stack view, visual
+- Without `--release`, the stubs have all the libraries of 10.5, 10.8
+  and 10.14, also ones that macOS 11 does not have. A program that uses
+  such a library links, but does not start. The stubs put each symbol
+  in the library where 10.5, 10.8 or 10.14 had it.
+- All sysroots have the same headers. The Darwin headers of each
+  release are not done yet.
+- The headers declare only a small part of the interfaces of 10.9 and
+  later: `NSURLSession` (Foundation), and the appearance, stack view, visual
   effect view, gesture recognizer, title bar and color APIs of AppKit
   (see [The headers](headers.md#appkit-of-109-and-later)), and a part
   of Metal and `CAMetalLayer` (see
