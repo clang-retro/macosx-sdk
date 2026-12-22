@@ -1,6 +1,8 @@
-/* Calls C library and POSIX functions of macOS 11. */
+/* Calls C library, POSIX and dyld functions of macOS 11. */
 #include <dirent.h>
+#include <mach-o/dyld.h>
 #include <pthread.h>
+#include <resolv.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -26,8 +28,8 @@ int main(void) {
   char *s = strdup("hello");
   _Static_assert(sizeof(long) == 8, "LP64");
   clock_gettime(CLOCK_MONOTONIC, &ts);
-  printf("%s %d %d %d\n", s, stat(".", &st), count_entries(),
-         pthread_self() != 0);
+  printf("%s %d %d %d %d\n", s, stat(".", &st), count_entries(),
+         pthread_self() != 0, _dyld_image_count() > 0);
   free(s);
   return 0;
 }

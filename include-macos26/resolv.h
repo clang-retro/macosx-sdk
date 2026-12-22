@@ -357,7 +357,7 @@ __END_DECLS
     (TARGET_OS_VISION &&					\
     __VISION_OS_VERSION_MIN_REQUIRED < __VISIONOS_2_4) ||	\
     (0 &&					\
-    __BRIDGE_OS_VERSION_MIN_REQUIRED < )
+    __BRIDGE_OS_VERSION_MIN_REQUIRED < __BRIDGEOS_9_4)
 extern struct __res_state _res;
 #else
 #define _res (*__res_state())

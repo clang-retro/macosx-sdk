@@ -379,7 +379,7 @@ mach-o/arch.h	cctools-973.0.1/include/mach-o/arch.h	copy
 mach-o/arm/reloc.h	xnu-7195.101.1/EXTERNAL_HEADERS/mach-o/arm/reloc.h	copy
 mach-o/arm64/reloc.h	cctools-973.0.1/include/mach-o/arm64/reloc.h	copy
 mach-o/compact_unwind_encoding.modulemap	libunwind-201/libunwind/include/mach-o/compact_unwind_encoding.modulemap	copy
-mach-o/dyld.h	dyld-851.27/include/mach-o/dyld.h	copy
+mach-o/dyld.h	dyld-851.27/include/mach-o/dyld.h	copy11
 mach-o/dyld.modulemap	dyld-851.27/include/mach-o/dyld.modulemap	copy
 mach-o/dyld_images.h	dyld-851.27/include/mach-o/dyld_images.h	copy
 mach-o/fat.h	cctools-973.0.1/include/mach-o/fat.h	copy
