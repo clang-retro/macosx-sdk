@@ -139,5 +139,9 @@ Cocoa with OpenGL, the Foundation APIs of 10.6 to 10.8 and of NSURLSession, and 
 APIs of 10.9 to 10.14, Metal with `CAMetalLayer`, and the frameworks of
 [The frameworks of 10.9 to 10.14](frameworks-11.md)) for x86_64 and arm64, against the sysroot of
 `tools/make-macos11.py`. It uses clang-18 and ld64.lld. It does not run the programs.
+The programs are for macOS 11, thus with a newer sysroot (for example
+`macos27`) they also check that a program for macOS 11 links against
+the stubs of a newer release. CI checks macOS 11 and 27 for a pull
+request, and all releases for a push to main.
 
-    SYSROOT=sysroots/macos11 tests/macos11-check.sh
+    SYSROOT=sysroots/macos14 tests/macos11-check.sh

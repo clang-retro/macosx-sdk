@@ -66,7 +66,7 @@ The SDK has these parts:
 - [Tests](tests.md)
 - [Parity with the 10.4u SDK](parity.md)
 - [Completeness of each release](completeness.md)
-- [The macOS 11 sysroot (x86_64, arm64)](macos11.md)
+- [The sysroots of macOS 11 to 27 (x86_64, arm64)](macos11.md)
 - [Mac OS X 10.9](release-10.9.md)
 - [Mac OS X 10.10](release-10.10.md)
 - [OS X 10.11](release-10.11.md)

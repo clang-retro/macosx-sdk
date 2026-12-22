@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Make a sysroot for 64-bit macOS 11 and later (x86_64 and arm64).
 
-Usage: make-macos11.py BASE OUT [NEWER]
+Usage: make-macos11.py [--release N] BASE OUT [NEWER]
 
 BASE is the macosx10.5 sysroot that build-sysroot.sh makes. OUT is the
 new sysroot. NEWER (optional, recommended) is the macosx10.8 sysroot:
@@ -10,6 +10,10 @@ does not have (AVFoundation, GLKit, CoreWLAN and others). The script
 copies the headers of BASE (not its stub libraries), changes them for the 64-bit processors (tools/macos11/*.py),
 and writes text stub libraries (.tbd) for x86_64 and arm64. Give OUT to
 clang with -isysroot and a target such as arm64-apple-macos11.
+
+With --release N (11 or later), the stubs are those of macOS N, from
+exports/N/ (the names of the libraries of that release), and not those
+of the 10.x export files.
 
 Nothing in OUT comes from Apple's SDKs: the headers are the headers of
 BASE and of the Darwin open source projects, and the stubs come from the
@@ -151,10 +155,14 @@ def copy_macos11_includes(out):
 
 def main():
     """Make the sysroot OUT from BASE (see the module documentation)."""
-    if len(sys.argv) not in (3, 4):
+    args = sys.argv[1:]
+    release = None
+    if args[:1] == ["--release"] and len(args) > 1:
+        release, args = args[1], args[2:]
+    if len(args) not in (2, 3):
         sys.exit(__doc__)
-    base, out = sys.argv[1], sys.argv[2]
-    newer = sys.argv[3] if len(sys.argv) == 4 else None
+    base, out = args[0], args[1]
+    newer = args[2] if len(args) == 3 else None
     if os.path.exists(out):
         shutil.rmtree(out)
     copy_headers(base, out)
@@ -165,7 +173,7 @@ def main():
     frameworks.apply(out)
     copy_macos11_frameworks(out)
     copy_macos11_includes(out)
-    stubs.generate(REPO, out)
+    stubs.generate(REPO, out, release)
     print("built %s" % out)
 
 
