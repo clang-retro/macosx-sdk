@@ -466,7 +466,8 @@ System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/lib/libruby.2.6.dylib 
 System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/lib/libruby.dylib -> libruby.2.6.dylib
 System/Library/Frameworks/Ruby.framework/Versions/2.6/usr/lib/ruby/site_ruby -> ../../../../../../../../../Library/Ruby/Site
 System/Library/Frameworks/Ruby.framework/Versions/Current -> 2.6
-System/Library/Frameworks/SafariServices.framework -> ../../../Library/Apple/System/Library/Frameworks/SafariServices.framework
+System/Library/Frameworks/SafariServices.framework/SafariServices -> Versions/Current/SafariServices
+System/Library/Frameworks/SafariServices.framework/Versions/Current -> A
 System/Library/Frameworks/SceneKit.framework/SceneKit -> Versions/Current/SceneKit
 System/Library/Frameworks/SceneKit.framework/Versions/Current -> A
 System/Library/Frameworks/SceneKit.framework/XPCServices -> Versions/Current/XPCServices

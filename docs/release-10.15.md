@@ -14,6 +14,10 @@ sysroot supports only 64-bit Intel (x86_64).
   SignpostMetrics and ktrace.
 - SafariServices is not in the Core package. Its block comes from the
   text stub (`.tbd`) of Apple's 10.15.6 SDK, which has only the names.
+  In 10.15, `SafariServices.framework` is a link to
+  `/Library/Apple/System/Library/Frameworks`. `links` has the links of
+  10.14 for it, so that the sysroot has the framework at its install
+  name.
 - `declared`, `where`, `sdk-include.tsv` and `sdk-names.txt` come from
   Apple's 10.15.6 SDK (Xcode 11.7). The files are the same as for 10.9.
   Refer to [Mac OS X 10.9](release-10.9.md).
