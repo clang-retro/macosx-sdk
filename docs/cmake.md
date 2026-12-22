@@ -19,6 +19,9 @@ The [clang-retro CMake template](https://github.com/clang-retro/cmake-template) 
     cmake --build build
     ```
 
+To set the oldest macOS release that the program supports, add
+`-DCMAKE_OSX_DEPLOYMENT_TARGET=13.0` (default 11.0).
+
 Only macOS 11 and later link with CMake now. For Mac OS X 10.0 to 10.5, the link step needs an `ld64` linker: refer to [Building](building.md).
 
 ## Platform names

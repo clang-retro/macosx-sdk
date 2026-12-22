@@ -56,8 +56,9 @@ Use clang 18 or later and ld64.lld. Give the sysroot with `-isysroot`:
 
 On arm64, lld signs the program ad hoc, as macOS requires.
 
-The toolchain of clang-retro/dos-sdk has this sysroot (`sysroots/macos11`)
-and three configuration files for it:
+The clang-retro toolchain has the sysroot of the newest release
+(`sysroots/macos11/MacOSX.sdk`, made with `--release 27`) and three
+configuration files for it:
 
 | File | Output |
 |------|--------|
@@ -69,7 +70,8 @@ and three configuration files for it:
     clang --config=macos11-arm64.cfg -mmacos-version-min=14 hello.c -o hello
 
 The default minimum release is macOS 11. To set a newer release, add
-`-mmacos-version-min`.
+`-mmacos-version-min`, or set `CMAKE_OSX_DEPLOYMENT_TARGET` with CMake.
+See [Select the oldest release](#select-the-oldest-release).
 
 ## Steps of the script
 
