@@ -33,7 +33,14 @@ Or use the Docker image (any host that runs Docker):
 docker run --rm -v "$PWD:/src" ghcr.io/clang-retro/macosx clang --target=powerpc-apple-macosx10.4 -isysroot /opt/clang-retro/sysroots/macosx10.4/MacOSX10.4.sdk -c hello.c
 ```
 
-The toolchain does not have a linker for Mac OS X. To link a program, use Apple's `ld64` from cctools. Refer to [Building](docs/building.md).
+For macOS 11 and later, give the oldest release that the program
+supports. The program operates on that release and all newer ones:
+
+```sh
+clang --config=macos11.cfg -mmacos-version-min=13.0 hello.c -o hello
+```
+
+For Mac OS X, the toolchain does not have a linker. To link a program, use Apple's `ld64` from cctools. Refer to [Building](docs/building.md).
 
 Refer to [Installing](docs/install.md) for all of the options, and to
 [Building](docs/building.md) to build the sysroot yourself.
@@ -41,7 +48,7 @@ Refer to [Installing](docs/install.md) for all of the options, and to
 To start a CMake project, use the [CMake template](https://github.com/clang-retro/cmake-template):
 
 ```sh
-cmake -B build -DCLANG_RETRO_TARGET=macos11
+cmake -B build -DCLANG_RETRO_TARGET=macos11 -DCMAKE_OSX_DEPLOYMENT_TARGET=13.0
 cmake --build build
 ```
 
