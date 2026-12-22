@@ -293,3 +293,17 @@ libpthread libpthread-301.50.1
 libresolv libresolv-65
 objc4 objc4-723
 xnu xnu-4570.71.2
+# macOS 10.14 (headers/darwin-10.14.manifest, headers/mig-10.14.list).
+AvailabilityVersions AvailabilityVersions-33.200.3
+CommonCrypto CommonCrypto-60118.200.6
+Libc Libc-1272.200.26
+Libinfo Libinfo-517.200.9
+Libnotify Libnotify-172.200.21
+dyld dyld-625.13
+libdispatch libdispatch-1008.200.78
+libmalloc libmalloc-166.200.60
+libplatform libplatform-177.200.16
+libpthread libpthread-330.201.1
+libresolv libresolv-65.200.2
+objc4 objc4-750
+xnu xnu-4903.221.2

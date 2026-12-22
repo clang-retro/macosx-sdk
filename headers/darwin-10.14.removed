@@ -1,0 +1,4 @@
+# Headers of the older releases that Apple's SDK of macOS 10.14 does not
+# have (exports/10.14/sdk-include.tsv). build-sysroot.sh removes them
+# from the 10.14 sysroot.
+curl/stdcheaders.h

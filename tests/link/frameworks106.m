@@ -81,7 +81,10 @@ int main(void)
 #if MAC_OS_X_VERSION_MIN_REQUIRED < 1090
 		(void)[NSServerNotificationCenter defaultCenter];
 #endif
+#if MAC_OS_X_VERSION_MAX_ALLOWED < 101200
+		/* From 10.12, the QTKit headers declare only QTMovieModernizer. */
 		(void)[QTCaptureDecompressedAudioOutput class];
+#endif
 		(void)[IOBluetoothDevicePair class];
 	}
 	return 0;

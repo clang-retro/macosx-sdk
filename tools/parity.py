@@ -2229,7 +2229,7 @@ def release_include(root, release):
     headers/darwin-10.8.removed (10.8 and later). For 10.9 and later,
     it also copies include-10.9/ and removes the headers of
     headers/darwin-10.9.removed, and for 10.10 and later include-10.10/
-    and headers/darwin-10.10.removed, and the same for 10.11 to 10.13, as
+    and headers/darwin-10.10.removed, and the same for 10.11 to 10.14, as
     build-sysroot.sh does.
     """
     if release in ("10.0", "10.1", "10.2", "10.3"):
@@ -2249,10 +2249,10 @@ def release_include(root, release):
         return os.path.join(HERE, "include")
     inc = os.path.join(root, "include-" + release)
     shutil.copytree(os.path.join(HERE, "include"), inc, symlinks=True)
-    later = [r for r in ("10.7", "10.8", "10.9", "10.10", "10.11", "10.12", "10.13") if version_key(r) <= version_key(release)]
+    later = [r for r in ("10.7", "10.8", "10.9", "10.10", "10.11", "10.12", "10.13", "10.14") if version_key(r) <= version_key(release)]
     over = ["include-10.6"] + ["include-" + r for r in later if r == "10.7"]
     over += ["include-libs-10.6"] + (["include-libs-10.7"] if "10.7" in later else [])
-    over += ["include-" + r for r in later if r in ("10.8", "10.9", "10.10", "10.11", "10.12", "10.13")]
+    over += ["include-" + r for r in later if r in ("10.8", "10.9", "10.10", "10.11", "10.12", "10.13", "10.14")]
     if version_key(release) >= version_key("10.10"):
         over.append("include-11")
     for d in over:
@@ -2337,8 +2337,16 @@ def make_tree(root, release="10.4", versions=None):
         # (docs/frameworks-11.md).
         src11 = os.path.join(HERE, "frameworks-11")
         for fw in sorted(os.listdir(src11)):
-            if not os.path.lexists(os.path.join(fwroot, fw)):
-                os.symlink(os.path.join(src11, fw), os.path.join(fwroot, fw))
+            dest = os.path.join(fwroot, fw)
+            # From 10.12, the SDK declares only QTMovieModernizer of QTKit.
+            if fw == "QTKit.framework" and version_key(release) >= version_key("10.12") \
+                    and os.path.lexists(dest):
+                if os.path.isdir(dest) and not os.path.islink(dest):
+                    shutil.rmtree(dest)
+                else:
+                    os.remove(dest)
+            if not os.path.lexists(dest):
+                os.symlink(os.path.join(src11, fw), dest)
         # From 10.9, some frameworks of an umbrella framework are also at
         # the top level (CoreGraphics, CoreText and ImageIO).
         for name in sorted(versions or {}):

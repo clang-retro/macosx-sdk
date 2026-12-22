@@ -1,8 +1,12 @@
 # The frameworks of 10.9 to 10.14
 
 `frameworks-11/` has clean-room headers for frameworks that are new in
-macOS 10.9 to 10.14. Only the macOS 11 sysroot has them (see
-[macOS 11](macos11.md)). We wrote each header from the published
+macOS 10.9 to 10.14. The sysroots of 10.9 and later get the frameworks
+of their release, and the macOS 11 sysroot gets all of them (see
+[macOS 11](macos11.md)). `QTKit.framework` is not new: it has the QTKit
+headers of macOS 10.12 and later, which declare only
+`QTMovieModernizer`. They replace the QTKit headers of `frameworks/` in
+the sysroots of 10.12 and later. We wrote each header from the published
 documentation of its framework. The names that the headers declare are
 in the exports of 10.14 (`exports/10.14/x86_64.exports`).
 

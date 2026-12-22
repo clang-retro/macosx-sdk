@@ -211,8 +211,12 @@ def main():
     for name in NOT_LP64_HEADERS:
         frameworks.wrap_not_lp64(root, name)
     exp = os.path.join(REPO, "exports", release)
-    gate_32bit_only(root, symbols(os.path.join(exp, "i386.exports"))
-                    - symbols(os.path.join(exp, "x86_64.exports")))
+    # From 10.14 there are no i386 libraries. The names that only the i386
+    # libraries of 10.13 export are hidden on LP64, as in Apple's headers.
+    i386 = os.path.join(exp, "i386.exports")
+    if not os.path.exists(i386):
+        i386 = os.path.join(REPO, "exports", "10.13", "i386.exports")
+    gate_32bit_only(root, symbols(i386) - symbols(os.path.join(exp, "x86_64.exports")))
 
 
 if __name__ == "__main__":

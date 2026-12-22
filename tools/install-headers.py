@@ -106,7 +106,8 @@ CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "xnu1010": "2026-12-18", "libc1010": "2026-12-18",
                 "xnu1011": "2026-12-18", "libc1011": "2026-12-18",
                 "xnu1012": "2026-12-18", "libc1012": "2026-12-18",
-                "xnu1013": "2026-12-18", "libc1013": "2026-12-18"}
+                "xnu1013": "2026-12-18", "libc1013": "2026-12-18",
+                "xnu1014": "2026-12-22", "libc1014": "2026-12-22"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -168,6 +169,10 @@ NOTICES = {
                "build does for the user headers of macOS 10.13",
     "libc1013": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
                 "as the Libc build does for macOS 10.13",
+    "xnu1014": "the kernel-only, private and iOS blocks were removed with unifdef, as the xnu "
+               "build does for the user headers of macOS 10.14",
+    "libc1014": "the //Begin-Libc to //End-Libc blocks and the UNIFDEF_ blocks were removed, "
+                "as the Libc build does for macOS 10.14",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -401,6 +406,10 @@ TRANSFORMS = {
     "xnu1013": xnu_user,
     # The Mac OS X features of Libc-1244 are those of Libc-594.
     "libc1013": libc106,
+    # SINCFRAME_UNIFDEF of xnu-4903 is that of xnu-2422.
+    "xnu1014": xnu_user,
+    # The Mac OS X features of Libc-1272 are those of Libc-594.
+    "libc1014": libc106,
     "xnukernel": xnu_kernel,
     "xnuversion": xnu_version,
     "ionetkernel": ionet_kernel,
@@ -668,6 +677,7 @@ SYMBOL_VERSIONS = {
     # From 10.12, availability.pl of AvailabilityVersions gives the releases.
     "10.12": "AvailabilityVersions-26.50.4",
     "10.13": "AvailabilityVersions-32.60.1",
+    "10.14": "AvailabilityVersions-33.200.3",
 }
 
 
@@ -761,11 +771,12 @@ def main():
     s11 = install_release(src, out, "10.11", "xnu-3248.60.10")
     s12 = install_release(src, out, "10.12", "xnu-3789.70.16")
     s13 = install_release(src, out, "10.13", "xnu-4570.71.2")
+    s14 = install_release(src, out, "10.14", "xnu-4903.221.2")
     print("installed %d Darwin headers, %d MIG headers, %d CoreFoundation headers,"
           " %d framework headers, %d own headers; applied %d patches; %d headers of 10.6;"
           " %d headers of 10.7, %d headers of 10.8, %d headers of 10.9, %d headers of 10.10,"
-          " %d headers of 10.11, %d headers of 10.12, %d headers of 10.13"
-          % (n, m, c, f, o, p, s, s7, s8, s9, s10, s11, s12, s13))
+          " %d headers of 10.11, %d headers of 10.12, %d headers of 10.13,"
+          " %d headers of 10.14" % (n, m, c, f, o, p, s, s7, s8, s9, s10, s11, s12, s13, s14))
     subprocess.run([sys.executable, os.path.join(here, "gen-carbon.py"),
                     os.path.join(os.path.dirname(os.path.abspath(out)), "frameworks")], check=True)
 
