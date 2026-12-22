@@ -23,16 +23,38 @@
 #include <ApplicationServices/ApplicationServices.h>
 
 #include <HIToolbox/HIToolbox.h>
+/* From macOS 10.14, some frameworks of Carbon have no x86_64 library, and
+ * the SDK has no headers for them. */
+#if __has_include(<CarbonSound/CarbonSound.h>)
 #include <CarbonSound/CarbonSound.h>
+#endif
+#if __has_include(<OpenScripting/OpenScripting.h>)
 #include <OpenScripting/OpenScripting.h>
+#endif
+#if __has_include(<Print/Print.h>)
 #include <Print/Print.h>
+#endif
+#if __has_include(<NavigationServices/NavigationServices.h>)
 #include <NavigationServices/NavigationServices.h>
+#endif
+#if __has_include(<CommonPanels/CommonPanels.h>)
 #include <CommonPanels/CommonPanels.h>
+#endif
+#if __has_include(<HTMLRendering/HTMLRendering.h>)
 #include <HTMLRendering/HTMLRendering.h>
+#endif
+#if __has_include(<SpeechRecognition/SpeechRecognition.h>)
 #include <SpeechRecognition/SpeechRecognition.h>
+#endif
+#if __has_include(<SecurityHI/SecurityHI.h>)
 #include <SecurityHI/SecurityHI.h>
+#endif
+#if __has_include(<Help/Help.h>)
 #include <Help/Help.h>
+#endif
+#if __has_include(<ImageCapture/ImageCapture.h>)
 #include <ImageCapture/ImageCapture.h>
+#endif
 /* Ink is in Mac OS X 10.3 and later. */
 #if __has_include(<Ink/Ink.h>)
 #include <Ink/Ink.h>

@@ -16,7 +16,7 @@ SYSROOTS=${SYSROOTS:-$PWD/sysroots}
 CLANG=${CLANG:-clang}
 LD=${LD:-$(command -v powerpc-apple-darwin8-ld)}
 OUT=${OUT:-$PWD/build/link-check}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11 10.12 10.13
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11 10.12 10.13 10.14
 mkdir -p "$OUT"
 fails=0
 
@@ -45,7 +45,7 @@ build() {
 
 for release in "$@"; do
   arches=ppc
-  case $release in 10.4|10.5) arches="ppc i386" ;; 10.[6-9]|10.1[0-9]) arches="i386 x86_64" ;; esac
+  case $release in 10.4|10.5) arches="ppc i386" ;; 10.[6-9]|10.1[0-3]) arches="i386 x86_64" ;; 10.1[4-9]) arches=x86_64 ;; esac
   for arch in $arches; do
     build "$arch" "$release" hello "$here/link/hello.c"
     build "$arch" "$release" libsystem "$here/link/libsystem.c"
@@ -94,8 +94,13 @@ for release in "$@"; do
         -framework ApplicationServices -framework CoreFoundation
       build "$arch" "$release" opengl107 "$here/link/opengl107.c" -framework OpenGL
       build "$arch" "$release" accelerate107 "$here/link/accelerate107.c" -framework Accelerate
-      build "$arch" "$release" qtkit107 "$here/link/qtkit107.m" -framework QTKit \
-        -framework Foundation -lobjc
+      # From 10.12, the QTKit headers declare only QTMovieModernizer.
+      case $release in
+      10.[6-9]|10.1[01]) build "$arch" "$release" qtkit107 "$here/link/qtkit107.m" -framework QTKit \
+           -framework Foundation -lobjc ;;
+      *) build "$arch" "$release" qtkit1012 "$here/link/qtkit1012.m" -framework QTKit \
+           -framework Foundation -lobjc ;;
+      esac
       build "$arch" "$release" appkit107 "$here/link/appkit107.m" -framework Cocoa -lobjc
       build "$arch" "$release" coreservices107 "$here/link/coreservices107.c" -framework CoreServices
       # Mac OS X 10.9 does not have ServerNotification.
@@ -156,14 +161,21 @@ for release in "$@"; do
     build "$arch" "$release" carbon "$here/link/carbon.c" -framework CoreServices
     build "$arch" "$release" appservices "$here/link/appservices.c" -framework ApplicationServices \
       -framework CoreFoundation
-    build "$arch" "$release" carbonsizes "$here/link/carbonsizes.c" -framework Carbon -framework QuickTime
+    # From 10.14 there is no QuickTime framework.
+    case $release in
+    10.1[4-9]) ;;
+    *) build "$arch" "$release" carbonsizes "$here/link/carbonsizes.c" -framework Carbon -framework QuickTime ;;
+    esac
     build "$arch" "$release" carbonui "$here/link/carbonui.c" -framework Carbon \
       -framework CoreFoundation
     build "$arch" "$release" carbonparity "$here/link/carbonparity.c" -framework Carbon \
       -framework CoreFoundation
-    build "$arch" "$release" release105 "$here/link/release105.c" -framework Carbon \
-      -framework QuickTime -framework ApplicationServices -framework CoreServices \
-      -framework CoreFoundation
+    case $release in
+    10.1[4-9]) ;;
+    *) build "$arch" "$release" release105 "$here/link/release105.c" -framework Carbon \
+         -framework QuickTime -framework ApplicationServices -framework CoreServices \
+         -framework CoreFoundation ;;
+    esac
     build "$arch" "$release" psops "$here/link/psops.c" -framework AppKit
     # From 10.13, only Accelerate can link with vecLib (its client list).
     veclib=vecLib
@@ -350,9 +362,11 @@ for release in "$@"; do
          -framework DrawSprocket -framework Carbon ;;
     10.[2-8]) build "$arch" "$release" hardware "$here/link/hardware.c" -framework AppleTalk \
          -framework DrawSprocket -framework TWAIN -framework Carbon $hw ;;
-    # Mac OS X 10.9 does not have AppleTalk.
-    *) build "$arch" "$release" hardware "$here/link/hardware.c" -DNO_APPLETALK \
+    # Mac OS X 10.9 does not have AppleTalk, and 10.14 has no DrawSprocket.
+    10.9|10.1[0-3]) build "$arch" "$release" hardware "$here/link/hardware.c" -DNO_APPLETALK \
          -framework DrawSprocket -framework TWAIN -framework Carbon $hw ;;
+    *) build "$arch" "$release" hardware "$here/link/hardware.c" -DNO_APPLETALK -DNO_DRAWSPROCKET \
+         -framework TWAIN -framework Carbon $hw ;;
     esac
     case $release in
     10.0|10.1|10.2|10.3) build "$arch" "$release" early "$here/link/early.c" -framework IOKit ;;

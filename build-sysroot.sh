@@ -4,7 +4,7 @@
 #
 #   build-sysroot.sh [RELEASE...]
 #
-# RELEASE is 10.0 to 10.13 (default: all). The sysroot of a release goes
+# RELEASE is 10.0 to 10.14 (default: all). The sysroot of a release goes
 # to OUT/macosx<RELEASE> (OUT default: ./sysroots). Give it to clang with
 # -isysroot.
 #
@@ -15,7 +15,7 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$PWD/sysroots}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11 10.12 10.13
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11 10.12 10.13 10.14
 for release in "$@"; do
   root=$OUT/macosx$release
   rm -rf "$root"
@@ -98,7 +98,7 @@ for release in "$@"; do
   # those of the release before it, and the headers of
   # headers/darwin-10.N.removed are not in the release and later.
   minor=${release#10.}
-  for n in 9 10 11 12 13; do
+  for n in 9 10 11 12 13 14; do
     [ "$minor" -ge "$n" ] || continue
     cp -R "$here/include-10.$n/." "$root/usr/include/"
     grep -v '^#' "$here/headers/darwin-10.$n.removed" | while read -r h; do
@@ -191,6 +191,12 @@ for release in "$@"; do
   # frameworks-11/ (docs/frameworks-11.md), when the release has the
   # framework and frameworks/ does not give its headers. From 10.10,
   # usr/include gets the simd headers of include-11/.
+  # From 10.12, the SDK declares only QTMovieModernizer of QTKit. The
+  # headers of frameworks-11/QTKit.framework replace those of frameworks/.
+  case $release in
+  10.[0-9]|10.1[01]) ;;
+  *) rm -rf "$root/System/Library/Frameworks/QTKit.framework/Versions/Current/Headers" ;;
+  esac
   case $release in
   10.[0-8]) ;;
   *)
@@ -257,37 +263,12 @@ for release in "$@"; do
     fi
   done
   # The framework headers of 10.7 and 10.8 are those of 10.6. The APIs
-  # that 10.7 removed (for example the NSL Manager) are not declared in
-  # 10.7 and later. The APIs that 10.8 to 10.13 removed are not declared
-  # in those releases and later.
-  case $release in
-  10.[0-6]) ;;
-  *) python3 "$here/tools/removed-apis.py" "$root" 10.7 10.6 ;;
-  esac
-  case $release in
-  10.[0-7]) ;;
-  *) python3 "$here/tools/removed-apis.py" "$root" 10.8 10.7 ;;
-  esac
-  case $release in
-  10.[0-8]) ;;
-  *) python3 "$here/tools/removed-apis.py" "$root" 10.9 10.8 ;;
-  esac
-  case $release in
-  10.[0-9]) ;;
-  *) python3 "$here/tools/removed-apis.py" "$root" 10.10 10.9 ;;
-  esac
-  case $release in
-  10.[0-9]|10.10) ;;
-  *) python3 "$here/tools/removed-apis.py" "$root" 10.11 10.10 ;;
-  esac
-  case $release in
-  10.[0-9]|10.1[01]) ;;
-  *) python3 "$here/tools/removed-apis.py" "$root" 10.12 10.11 ;;
-  esac
-  case $release in
-  10.[0-9]|10.1[0-2]) ;;
-  *) python3 "$here/tools/removed-apis.py" "$root" 10.13 10.12 ;;
-  esac
+  # that a release removed (for example the NSL Manager in 10.7) are not
+  # declared in that release and later (10.7 to 10.14).
+  for n in 7 8 9 10 11 12 13 14; do
+    [ "$minor" -ge "$n" ] || break
+    python3 "$here/tools/removed-apis.py" "$root" "10.$n" "10.$((n - 1))"
+  done
   # From 10.5 the Foundation headers use NSInteger, NSUInteger and
   # CGFloat, and their enumeration types are NSInteger or NSUInteger.
   case $release in
