@@ -1,0 +1,21 @@
+# Headers of macOS 11 and earlier that Apple's SDK of macOS 12 does not
+# have (exports/12/sdk-include.tsv). make-macos11.py removes them from the
+# macos12 sysroot.
+_types.modulemap
+dispatch/workgroup.h
+dispatch/workgroup_interval.h
+dispatch/workgroup_object.h
+dispatch/workgroup_parallel.h
+hid/IOHIDDescriptorParser.h
+machine_types.modulemap
+nfs/krpc.h
+nfs/nfs_gss.h
+nfs/nfsdiskless.h
+nfs/nfsm_subs.h
+nfs/nfsmount.h
+nfs/nfsnode.h
+nfs/nfsrvcache.h
+stdint.modulemap
+sys__types.modulemap
+sys_cdefs.modulemap
+sys_types.modulemap

@@ -1,0 +1,20 @@
+# Headers of macOS 14 and earlier that Apple's SDK of macOS 15 does not
+# have (exports/15/sdk-include.tsv). make-macos11.py removes them from the
+# macos15 sysroot.
+_types.modulemap
+darwin_c_xlocale.modulemap
+darwin_cdefs.modulemap
+darwin_posix_pthread.modulemap
+darwin_posix_sys_types.modulemap
+dispatch/Dispatch.apinotes
+dispatch/module.modulemap
+ffi/module.modulemap
+mach-o/compact_unwind_encoding.modulemap
+mach-o/dyld.modulemap
+mach.modulemap
+mach_machine.modulemap
+machine.modulemap
+objc/ObjectiveC.apinotes
+secure.modulemap
+sys__pthread.modulemap
+xlocale/__wctype.h

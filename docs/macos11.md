@@ -114,9 +114,11 @@ The script does these steps in order. Each step is one module in
    `Versions/A/Headers` and the `Versions/Current` and `Headers` links.
    It also copies the headers of `include-11/` (for example simd) into
    `usr/include`. The 10.x sysroots do not use these folders.
-6. With `--release N`, it copies the Darwin headers of macOS N
-   (`include-macosN/`) over `usr/include`, and removes the headers of
-   `headers/darwin-macosN.removed` and the frameworks that Apple's SDK of
+6. With `--release N`, it copies the Darwin headers of each release
+   from 11 to N (`include-macos11/` to `include-macosN/`, oldest first)
+   over `usr/include`, and removes the headers of the
+   `headers/darwin-macosR.removed` file of each of these releases. Then
+   it removes the frameworks that Apple's SDK of
    release N does not have (`exports/N/sdk-names.txt`). From 11, the
    libxml2 headers are in `usr/include/libxml`. See
    [Darwin headers of macOS 11 and later](#darwin-headers-of-macos-11-and-later).
@@ -129,27 +131,56 @@ The script does these steps in order. Each step is one module in
 
 ## Darwin headers of macOS 11 and later
 
-`tools/install-headers.py` makes `include-macos11/` from the Darwin
-sources of macOS 11.3 (xnu-7195.101.1, Libc-1439.100.3, libpthread-454,
-libdispatch-1271, objc4-818.2, libplatform-254, cctools-973 and
-others), as listed in `headers/darwin-macos11.manifest` and
-`headers/mig-macos11.list`. The transforms do what the build of each
-project does, and also what Apple's SDK does to the headers (`sdk11`):
+`tools/install-headers.py` makes one folder for each release:
+
+| Folder | Darwin sources | Contents |
+|--------|----------------|----------|
+| `include-macos11/` | macOS 11.3 (xnu-7195.101.1, Libc-1439.100.3, objc4-818.2 and others) | The headers of the 11.3 SDK that are different from those of 10.15 |
+| `include-macos12/` | macOS 12.3 (xnu-8020.101.4, Libc-1507.100.9) | The headers of the 12.3 SDK that are different from those of 11 |
+| `include-macos13/` | macOS 13.3 (xnu-8796.101.5, Libc-1534.100.14) | The same for 13.3 |
+| `include-macos14/` | macOS 14.5 (xnu-10063.121.3, Libc-1592.100.35) | The same for 14.5 |
+| `include-macos15/` | macOS 15.5 (xnu-11417.121.6, Libc-1698.100.8) | The same for 15.5 |
+| `include-macos26/` | macOS 26.5 (xnu-12377.121.6, Libc-1752.120.2) | The same for 26.5 |
+| `include-macos27/` | macOS 26.5 (there are no sources of 27 yet) | The headers of 27.3 that a different transform of the 26 sources makes |
+
+`headers/darwin-macosN.manifest` and `headers/mig-macosN.list` list the
+headers of each folder. `headers/sources` gives the tags of each
+release. The transforms do what the build of each project does, and
+also what Apple's SDK does to the headers (`sdk11`):
 
 - It removes the `RC_HIDE_` blocks (hardware that was not released) and
   keeps the `__APPLE_BLEACH_SDK__` blocks.
 - It writes 0 for `TARGET_OS_BRIDGE` and `TARGET_OS_WIN32`, and removes
-  the bridgeOS availability.
+  the bridgeOS availability and the `__BRIDGEOS_` macros.
 - `SPI_AVAILABLE(...)` becomes `API_UNAVAILABLE(...)` of the same
   platforms.
+- In the `API_` macros, `xros` becomes `visionos`.
 - In the macOS availability, 10.16 becomes 11.0.
 - The xnu headers keep their ARM branches. Unlike the build of 10.15,
   `unifdef_expr` evaluates the conditions with `||` and `&&`, and a kept
-  `#elif` becomes `#if` with two spaces, as unifdef(1) does.
+  `#elif` becomes `#if` with two spaces, as unifdef(1) does. From 13,
+  xnu also names the platforms `XNU_PLATFORM_<name>`; only
+  `XNU_PLATFORM_MacOSX` stays.
 
-For most headers, the sha256 of the result is that of Apple's 11.3 SDK
-(`exports/11/sdk-include.tsv`). We found the changes by comparing the
-sha256 of each line, not the text.
+For many headers, the sha256 of the result is that of Apple's SDK
+(`exports/N/sdk-include.tsv`): 410 to 470 of the headers that change in
+each release from 12 to 15. We found the changes by comparing the
+sha256 of each line, not the text. The other headers are the nearest
+Darwin source with the same transforms.
+
+### Availability headers
+
+- From macOS 14, the AvailabilityVersions project makes `Availability.h`,
+  `AvailabilityInternal.h`, `AvailabilityInternalLegacy.h`,
+  `AvailabilityMacros.h`, `AvailabilityVersions.h` and `os/availability.h`
+  from its templates. `make_availability` runs its `availability` script
+  as the project build does, removes the bridgeOS lines and makes the SDK
+  changes. These headers know visionOS and accept up to 13 platforms in
+  one macro.
+- On 12 and 13, the headers of xnu also use `__SPI_AVAILABLE`. The patch
+  `headers/patches-macos12/spi-available.patch` defines it (and
+  `__SPI_DEPRECATED`) as empty in `Availability.h`, because it has no
+  effect on macOS.
 
 ## Sources of the stubs
 
@@ -175,9 +206,11 @@ To make `exports/macos11/*.exports` again:
   and 10.14, also ones that macOS 11 does not have. A program that uses
   such a library links, but does not start. The stubs put each symbol
   in the library where 10.5, 10.8 or 10.14 had it.
-- The macos11 sysroot has the Darwin headers of macOS 11. The sysroots
-  of 12 to 27 have the same headers as the first macOS 11 sysroot. Their
-  Darwin headers are not done yet.
+- Each sysroot from macos11 to macos27 has the Darwin headers of its
+  release. Headers that have no Darwin source (for example
+  `TargetConditionals.h`, EndpointSecurity, AppleArchive and Spatial)
+  stay as they are in the macos11 sysroot, or are not there.
+- The macos27 sysroot uses the Darwin sources of 26.5.
 - The headers declare only a small part of the interfaces of 10.9 and
   later: `NSURLSession` (Foundation), and the appearance, stack view, visual
   effect view, gesture recognizer, title bar and color APIs of AppKit

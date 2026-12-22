@@ -1,0 +1,4 @@
+# Headers of macOS 13 and earlier that Apple's SDK of macOS 14 does not
+# have (exports/14/sdk-include.tsv). make-macos11.py removes them from the
+# macos14 sysroot.
+pcap/pcap-util.h

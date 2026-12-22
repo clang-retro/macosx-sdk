@@ -1,0 +1,12 @@
+# Headers of macOS 12 and earlier that Apple's SDK of macOS 13 does not
+# have (exports/13/sdk-include.tsv). make-macos11.py removes them from the
+# macos13 sysroot.
+atm/atm_notification.defs
+atm/atm_types.defs
+mach/lock_set.defs
+mach/lock_set.h
+nfs/nfs_ioctl.h
+nfs/nfs_lock.h
+sys/tprintf.h
+sys/vnioctl.h
+sys_pthread_types.modulemap

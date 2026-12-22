@@ -1,0 +1,71 @@
+# Headers of macOS 27 that tools/install-headers.py installs from Darwin
+# sources into include-macos27/. tools/make-macos11.py copies them over
+# the headers of macOS 11 to 26 for the macos27 sysroot (--release 27).
+# Columns as in darwin.manifest; the transforms are those of macOS 11
+# (headers/darwin-macos11.manifest).
+# The list has the headers of Apple's SDK of macOS 27 that are different
+# from those of the release before it (exports/27/sdk-include.tsv).
+# macOS 27 has no Darwin sources yet. The rows take the sources of
+# macOS 26 with a different transform; the other headers of macOS 26 stay.
+_types/_nl_item.h	Libc-1752.120.2/include/_types/_nl_item.h	libc11
+apr-1/apr_allocator.h	apr-46/apr/apr/include/apr_allocator.h	copy11
+apr-1/apr_atomic.h	apr-46/apr/apr/include/apr_atomic.h	copy11
+apr-1/apr_buckets.h	apr-46/apr-util/apr-util/include/apr_buckets.h	copy11
+apr-1/apr_crypto.h	apr-46/apr-util/apr-util/include/apr_crypto.h	copy11
+apr-1/apr_dbd.h	apr-46/apr-util/apr-util/include/apr_dbd.h	copy11
+apr-1/apr_errno.h	apr-46/apr/apr/include/apr_errno.h	copy11
+apr-1/apr_escape.h	apr-46/apr/apr/include/apr_escape.h	copy11
+apr-1/apr_file_info.h	apr-46/apr/apr/include/apr_file_info.h	copy11
+apr-1/apr_file_io.h	apr-46/apr/apr/include/apr_file_io.h	copy11
+apr-1/apr_general.h	apr-46/apr/apr/include/apr_general.h	copy11
+apr-1/apr_global_mutex.h	apr-46/apr/apr/include/apr_global_mutex.h	copy11
+apr-1/apr_hash.h	apr-46/apr/apr/include/apr_hash.h	copy11
+apr-1/apr_network_io.h	apr-46/apr/apr/include/apr_network_io.h	copy11
+apr-1/apr_poll.h	apr-46/apr/apr/include/apr_poll.h	copy11
+apr-1/apr_pools.h	apr-46/apr/apr/include/apr_pools.h	copy11
+apr-1/apr_portable.h	apr-46/apr/apr/include/apr_portable.h	copy11
+apr-1/apr_proc_mutex.h	apr-46/apr/apr/include/apr_proc_mutex.h	copy11
+apr-1/apr_ring.h	apr-46/apr/apr/include/apr_ring.h	copy11
+apr-1/apr_shm.h	apr-46/apr/apr/include/apr_shm.h	copy11
+apr-1/apr_skiplist.h	apr-46/apr/apr/include/apr_skiplist.h	copy11
+apr-1/apr_strings.h	apr-46/apr/apr/include/apr_strings.h	copy11
+apr-1/apr_tables.h	apr-46/apr/apr/include/apr_tables.h	copy11
+apr-1/apr_thread_mutex.h	apr-46/apr/apr/include/apr_thread_mutex.h	copy11
+apr-1/apr_thread_proc.h	apr-46/apr/apr/include/apr_thread_proc.h	copy11
+apr-1/apr_time.h	apr-46/apr/apr/include/apr_time.h	copy11
+apr-1/apr_version.h	apr-46/apr/apr/include/apr_version.h	copy11
+apr-1/apr_xml.h	apr-46/apr-util/apr-util/include/apr_xml.h	copy11
+apr-1/apu_version.h	apr-46/apr-util/apr-util/include/apu_version.h	copy11
+arm/fasttrap_isa.h	xnu-12377.121.6/bsd/arm/fasttrap_isa.h	xnu11
+bsm/audit_fcntl.h	xnu-12377.121.6/bsd/bsm/audit_fcntl.h	xnu11
+bsm/audit_kevents.h	xnu-12377.121.6/bsd/bsm/audit_kevents.h	copy11
+cups/http.h	cups-522.4/cups/cups/http.h	copy11
+cups/ppd.h	cups-522.4/cups/cups/ppd.h	copy11
+cups/sidechannel.h	cups-522.4/cups/cups/sidechannel.h	copy11
+cups/versioning.h	cups-522.4/cups/cups/versioning.h	copy11
+curl/curl.h	curl-166.0.0.0.1/curl/include/curl/curl.h	copy11
+curl/curlver.h	curl-166.0.0.0.1/curl/include/curl/curlver.h	copy11
+curl/easy.h	curl-166.0.0.0.1/curl/include/curl/easy.h	copy11
+curl/mprintf.h	curl-166.0.0.0.1/curl/include/curl/mprintf.h	copy11
+curl/multi.h	curl-166.0.0.0.1/curl/include/curl/multi.h	copy11
+curl/system.h	curl-166.0.0.0.1/curl/include/curl/system.h	copy11
+curl/typecheck-gcc.h	curl-166.0.0.0.1/curl/include/curl/typecheck-gcc.h	copy11
+curl/urlapi.h	curl-166.0.0.0.1/curl/include/curl/urlapi.h	copy11
+curl/websockets.h	curl-166.0.0.0.1/curl/include/curl/websockets.h	copy11
+dispatch/block.h	libdispatch-1542.100.32/dispatch/block.h	copy11
+dispatch/group.h	libdispatch-1542.100.32/dispatch/group.h	copy11
+dispatch/introspection.h	libdispatch-1542.100.32/dispatch/introspection.h	copy11
+dispatch/once.h	libdispatch-1542.100.32/dispatch/once.h	copy11
+dispatch/source.h	libdispatch-1542.100.32/dispatch/source.h	copy11
+mach-o/fixup-chains.h	dyld-1378/include/mach-o/fixup-chains.h	copy11
+mach-o/utils.h	dyld-1378/include/mach-o/utils.h	copy11
+mach/host_special_ports.h	xnu-12377.121.6/osfmk/mach/host_special_ports.h	xnu11
+mach/mach_vm.defs	xnu-12377.121.6/osfmk/mach/mach_vm.defs	copy11
+mach/memory_entry.defs	xnu-12377.121.6/osfmk/mach/memory_entry.defs	copy11
+mach/task.defs	xnu-12377.121.6/osfmk/mach/task.defs	xnu11
+mach_debug/zone_info.h	xnu-12377.121.6/osfmk/mach_debug/zone_info.h	xnu11
+malloc/_malloc.h	libmalloc-812.100.31/include/malloc/_malloc.h	copy11
+objc/message.h	objc4-951.7/runtime/message.h	copy11
+os/lock.h	libplatform-375.120.2/include/os/lock.h	copy11
+os/overflow.h	xnu-12377.121.6/libkern/os/overflow.h	xnu11
+sys/_types/_graftdmg_un.h	xnu-12377.121.6/bsd/sys/_types/_graftdmg_un.h	copy11

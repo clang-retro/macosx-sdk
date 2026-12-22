@@ -153,28 +153,35 @@ def copy_macos11_includes(out):
         shutil.copytree(os.path.join(src_root, name), dst)
 
 
-def copy_release_includes(out, release):
-    """Copy the Darwin headers of macOS RELEASE (include-macosRELEASE/) into OUT/usr/include.
+# The releases of macOS 11 and later with a sysroot, oldest first.
+RELEASES = ["11", "12", "13", "14", "15", "26", "27"]
 
-    tools/install-headers.py makes the folder from the Darwin sources of
-    the release (headers/darwin-macosRELEASE.manifest). The headers of
-    headers/darwin-macosRELEASE.removed are not in the release. A release
-    without the folder keeps the headers of the earlier steps.
+
+def copy_release_includes(out, release):
+    """Copy the Darwin headers of macOS 11 to RELEASE into OUT/usr/include.
+
+    For each release from 11 to RELEASE, oldest first, the script copies
+    include-macosR/ (made by tools/install-headers.py from
+    headers/darwin-macosR.manifest), which has the headers that are
+    different in release R, and removes the headers of
+    headers/darwin-macosR.removed. A release without the folder adds
+    nothing.
     """
-    src = os.path.join(REPO, "include-macos" + release)
-    if not os.path.isdir(src):
-        return
     dst = os.path.join(out, "usr", "include")
-    shutil.copytree(src, dst, symlinks=True, dirs_exist_ok=True)
-    with open(os.path.join(REPO, "headers", "darwin-macos%s.removed" % release)) as f:
-        for name in (line.strip() for line in f):
-            path = os.path.join(dst, name)
-            if not name or name.startswith("#") or not os.path.lexists(path):
-                continue
-            if os.path.isdir(path) and not os.path.islink(path):
-                shutil.rmtree(path)
-            else:
-                os.remove(path)
+    for r in RELEASES[:RELEASES.index(release) + 1]:
+        src = os.path.join(REPO, "include-macos" + r)
+        if not os.path.isdir(src):
+            continue
+        shutil.copytree(src, dst, symlinks=True, dirs_exist_ok=True)
+        with open(os.path.join(REPO, "headers", "darwin-macos%s.removed" % r)) as f:
+            for name in (line.strip() for line in f):
+                path = os.path.join(dst, name)
+                if not name or name.startswith("#") or not os.path.lexists(path):
+                    continue
+                if os.path.isdir(path) and not os.path.islink(path):
+                    shutil.rmtree(path)
+                else:
+                    os.remove(path)
     # The libxml2 headers are in usr/include/libxml, and
     # usr/include/libxml2/libxml is a link to it, as in Apple's SDK.
     old = os.path.join(dst, "libxml2", "libxml")
