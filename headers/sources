@@ -307,3 +307,26 @@ libpthread libpthread-330.201.1
 libresolv libresolv-65.200.2
 objc4 objc4-750
 xnu xnu-4903.221.2
+# macOS 10.15 (headers/darwin-10.15.manifest, headers/mig-10.15.list).
+AvailabilityVersions AvailabilityVersions-45.11
+CommonCrypto CommonCrypto-60165.120.1
+Libc Libc-1353.100.2
+Libinfo Libinfo-538
+Libnotify Libnotify-241.100.2
+dyld dyld-750.6
+libdispatch libdispatch-1173.100.2
+libmalloc libmalloc-283.100.6
+libplatform libplatform-220.100.1
+libpthread libpthread-416.100.3
+libresolv libresolv-67.40.1
+objc4 objc4-787.1
+xnu xnu-6153.141.1
+libclosure libclosure-74
+copyfile copyfile-166.40.1
+removefile removefile-48
+architecture architecture-279
+cctools cctools-949.0.1
+curl curl-118.120.2
+libffi libffi-26
+libpcap libpcap-89.120.1
+IOHIDFamily IOHIDFamily-1446.140.2

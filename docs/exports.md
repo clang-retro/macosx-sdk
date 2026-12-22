@@ -48,13 +48,14 @@ the releases came from these sources:
 | 10.5 | An installed system (10.5.4, PowerPC and Intel). |
 | 10.6 | The install DVD (10.6, build 10A432): the BaseSystem, Essentials, BSD and Automator packages. Only the Intel files (i386 and x86_64) are kept, because 10.6 does not run on PowerPC. |
 | 10.7 | The install image (10.7, build 11A511): the BaseSystemBinaries, Essentials, BSD and Automator packages (i386 and x86_64). |
-| 10.14 | The install image (10.14, `InstallESD.dmg` of the Mojave installer): the Core package. Only `x86_64.exports` and `links` are kept (10.14 has no i386 libraries), with AddressBookCore, ContactsPersistence, UIFoundation, GameCenter, GameCenterFoundation, GameCenterUI and ktrace, which public frameworks re-export. The 10.14 and macOS 11 sysroots use them (see [macOS 11](macos11.md)). |
 | 10.8 | The install image (10.8.5, build 12F45): the BaseSystemBinaries, Essentials, AdditionalEssentials and BSD packages (i386 and x86_64). The private frameworks IMCore, IMAP and CoreMessage, which InstantMessage and Message re-export, came from the same packages. |
 | 10.9 | The install image (10.9.5, build 13F34): the Essentials, BaseSystemBinaries, AdditionalEssentials and BSD packages (i386 and x86_64), and IMCore, which InstantMessage re-exports. |
 | 10.10 | The install image (10.10.5, build 14F27): the same packages, and the private frameworks GameCenterFoundation, GameCenterUI, IMCore and UIFoundation, which public frameworks re-export. |
 | 10.11 | The install image (10.11.6, build 15G31): the Essentials package, and ContactsPersistence, GameCenter, Network and UIFoundation. |
 | 10.12 | The install image (10.12.6, build 16G29): the Essentials package, and the same four private frameworks. |
 | 10.13 | The install image (10.13.6, build 17G66): the Core package, and the same four private frameworks and ktrace. |
+| 10.14 | The install image (10.14, `InstallESD.dmg` of the Mojave installer): the Core package. Only `x86_64.exports` and `links` are kept (10.14 has no i386 libraries), with AddressBookCore, ContactsPersistence, UIFoundation, GameCenter, GameCenterFoundation, GameCenterUI and ktrace, which public frameworks re-export. The 10.14 and macOS 11 sysroots use them (see [macOS 11](macos11.md)). |
+| 10.15 | The install image (10.15.7, `InstallESD.dmg` of the Catalina installer): the Core package, read as for 10.14. Only `x86_64.exports` and `links` are kept, with the private libraries that public frameworks re-export. SafariServices is not in the Core package; its block comes from the text stub of the 10.15.6 SDK. Refer to [macOS 10.15](release-10.15.md). |
 
 Later, the libraries that public frameworks re-export were added from
 the same packages: `libAVFAudio.dylib` of AVFoundation (10.9 to 10.11),

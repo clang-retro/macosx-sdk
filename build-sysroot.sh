@@ -4,7 +4,7 @@
 #
 #   build-sysroot.sh [RELEASE...]
 #
-# RELEASE is 10.0 to 10.14 (default: all). The sysroot of a release goes
+# RELEASE is 10.0 to 10.15 (default: all). The sysroot of a release goes
 # to OUT/macosx<RELEASE> (OUT default: ./sysroots). Give it to clang with
 # -isysroot.
 #
@@ -15,7 +15,7 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd)
 OUT=${OUT:-$PWD/sysroots}
-[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11 10.12 10.13 10.14
+[ $# -gt 0 ] || set -- 10.0 10.1 10.2 10.3 10.4 10.5 10.6 10.7 10.8 10.9 10.10 10.11 10.12 10.13 10.14 10.15
 for release in "$@"; do
   root=$OUT/macosx$release
   rm -rf "$root"
@@ -98,13 +98,20 @@ for release in "$@"; do
   # those of the release before it, and the headers of
   # headers/darwin-10.N.removed are not in the release and later.
   minor=${release#10.}
-  for n in 9 10 11 12 13 14; do
+  for n in 9 10 11 12 13 14 15; do
     [ "$minor" -ge "$n" ] || continue
     cp -R "$here/include-10.$n/." "$root/usr/include/"
     grep -v '^#' "$here/headers/darwin-10.$n.removed" | while read -r h; do
       rm -rf "${root:?}/usr/include/$h"
     done
   done
+  # From 10.15, the libxml2 headers are in usr/include/libxml, and
+  # usr/include/libxml2/libxml is a link to it, as in Apple's SDK.
+  if [ "$minor" -ge 15 ] && [ -d "$root/usr/include/libxml2/libxml" ] && [ ! -L "$root/usr/include/libxml2/libxml" ]; then
+    rm -rf "$root/usr/include/libxml"
+    mv "$root/usr/include/libxml2/libxml" "$root/usr/include/libxml"
+    ln -s ../libxml "$root/usr/include/libxml2/libxml"
+  fi
   # The libraries of headers/darwin-10.5.manifest (APR, Subversion, neon,
   # expat and others) are only in Mac OS X 10.5. The older sysroots do
   # not get their headers, and not the folders that only they use.
@@ -264,8 +271,8 @@ for release in "$@"; do
   done
   # The framework headers of 10.7 and 10.8 are those of 10.6. The APIs
   # that a release removed (for example the NSL Manager in 10.7) are not
-  # declared in that release and later (10.7 to 10.14).
-  for n in 7 8 9 10 11 12 13 14; do
+  # declared in that release and later (10.7 to 10.15).
+  for n in 7 8 9 10 11 12 13 14 15; do
     [ "$minor" -ge "$n" ] || break
     python3 "$here/tools/removed-apis.py" "$root" "10.$n" "10.$((n - 1))"
   done
