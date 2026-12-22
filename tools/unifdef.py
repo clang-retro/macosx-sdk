@@ -116,8 +116,9 @@ def _evaluate(expr, undefined, defined):
 
     The function knows "||", "&&", "!", parentheses, "defined(X)",
     "defined X" and the names of UNDEFINED (false) and DEFINED (true).
-    A name of neither set, a number or another operator makes its
-    operand not known. "||" and "&&" are true or false when one known
+    A name of neither set, a function-like macro such as
+    __has_attribute(x), a number or another operator makes its operand
+    not known. "||" and "&&" are true or false when one known
     operand decides them, as in unifdef(1).
     """
     e = re.sub(r"/\*.*?\*/", " ", expr)
@@ -158,6 +159,16 @@ def _evaluate(expr, undefined, defined):
                 take()
             return False if name in undefined else True if name in defined else None
         if t is not None and re.fullmatch(r"\w+", t):
+            if peek() == "(":
+                # A function-like macro such as __has_attribute(x) is not
+                # known. Go past its arguments.
+                depth = 0
+                while True:
+                    a = take()
+                    depth += (a == "(") - (a == ")")
+                    if depth == 0:
+                        break
+                return None
             return False if t in undefined else True if t in defined else None
         raise _Unknown()
 

@@ -109,7 +109,8 @@ CHANGE_DATES = {"carboncore": "2026-11-29", "carbonconfig": "2026-11-29",
                 "xnu1013": "2026-12-18", "libc1013": "2026-12-18",
                 "xnu1014": "2026-12-22", "libc1014": "2026-12-22",
                 "xnu1015": "2026-12-22", "libc1015": "2026-12-22",
-                "xnu11": "2026-12-22", "libc11": "2026-12-22", "copy11": "2026-12-22"}
+                "xnu11": "2026-12-22", "libc11": "2026-12-22", "copy11": "2026-12-22",
+                "xnu11iokit": "2026-12-22", "user11": "2026-12-22"}
 
 NOTICES = {
     "striplibc": "the //Begin-Libc to //End-Libc blocks were removed, as the Libc build does",
@@ -186,6 +187,11 @@ NOTICES = {
               "as the Libc build does for macOS 11 and later",
     "copy11": "the RC_HIDE_ blocks were removed, TARGET_OS_BRIDGE became 0 and 10.16 became 11.0 "
               "in the availability, as the SDK of macOS 11 and later has the header",
+    "xnu11iokit": "the kernel-only, private, other-platform and DriverKit blocks were removed and "
+                  "the IOKIT blocks were kept with unifdef, as the xnu build does for the user "
+                  "headers of macOS 12 and later, and the header was changed as the SDK has it",
+    "user11": "the kernel-only, DriverKit and Linux blocks were removed with unifdef, and the "
+              "header was changed as the SDK of macOS 12 and later has it",
     "carbonconfig": "@CONFIG_EMBEDDED@, @CONFIG_IPHONE@ and @CONFIG_IPHONE_SIMULATOR@ "
                     "were replaced with 0, as the CarbonHeaders build does for Mac OS X",
 }
@@ -480,6 +486,26 @@ def xnu11(text):
                               {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX", "XNU_PLATFORM_MacOSX"}))
 
 
+def xnu11iokit(text):
+    """Return TEXT as the SDK of macOS 12 and later has an xnu IOKit user header.
+
+    The same as xnu11, but the build defines IOKIT: the IOKIT blocks of
+    the device headers stay, without their #if lines.
+    """
+    return sdk11(unifdef_expr(text, XNU_UNDEFINED | OTHER_PLATFORMS_11 | XNU_OTHER_PLATFORMS | {"DRIVERKIT"},
+                              {"_OPEN_SOURCE_", "__OPEN_SOURCE__", "PLATFORM_MacOSX", "XNU_PLATFORM_MacOSX",
+                               "IOKIT"}))
+
+
+def user11(text):
+    """Return TEXT as the SDK of macOS 12 and later has a user header of a project.
+
+    The project build removes the kernel, DriverKit and Linux blocks
+    (libdispatch, for example). Then the SDK changes the header (sdk11).
+    """
+    return sdk11(unifdef_expr(text, XNU_UNDEFINED | {"__linux__", "DRIVERKIT"}))
+
+
 def libc11(text):
     """Return TEXT as the SDK of macOS 11 and later has a Libc header (see libc1015, with ARM)."""
     text = strip_libc(text)
@@ -545,6 +571,8 @@ TRANSFORMS = {
     "xnu1015": xnu1015,
     "xnu11": xnu11,
     "copy11": sdk11,
+    "xnu11iokit": xnu11iokit,
+    "user11": user11,
     "libc11": libc11,
     # The Mac OS X features of Libc-1353 are those of Libc-594.
     "libc1015": libc1015,

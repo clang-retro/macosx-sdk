@@ -1,76 +1,109 @@
-/*
- * Copyright (c) 1997 - 2001 Kungliga Tekniska Högskolan
- * (Royal Institute of Technology, Stockholm, Sweden).
+/* $Copyright:
+ *
+ * Copyright 1998-2000 by the Massachusetts Institute of Technology.
+ * 
  * All rights reserved.
- *
- * Redistribution and use in source and binary forms, with or without
- * modification, are permitted provided that the following conditions
- * are met:
- *
- * 1. Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer.
- *
- * 2. Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in the
- *    documentation and/or other materials provided with the distribution.
- *
- * 3. Neither the name of the Institute nor the names of its contributors
- *    may be used to endorse or promote products derived from this software
- *    without specific prior written permission.
- *
- * THIS SOFTWARE IS PROVIDED BY THE INSTITUTE AND CONTRIBUTORS ``AS IS'' AND
- * ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
- * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
- * ARE DISCLAIMED.  IN NO EVENT SHALL THE INSTITUTE OR CONTRIBUTORS BE LIABLE
- * FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
- * DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
- * OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
- * HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
- * LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
- * OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
- * SUCH DAMAGE.
+ * 
+ * Permission to use, copy, modify, and distribute this software and its
+ * documentation for any purpose and without fee is hereby granted,
+ * provided that the above copyright notice appear in all copies and that
+ * both that copyright notice and this permission notice appear in
+ * supporting documentation, and that the name of M.I.T. not be used in
+ * advertising or publicity pertaining to distribution of the software
+ * without specific, written prior permission.  Furthermore if you modify
+ * this software you must label your software as modified software and not
+ * distribute it in such a fashion that it might be confused with the
+ * original MIT software. M.I.T. makes no representations about the
+ * suitability of this software for any purpose.  It is provided "as is"
+ * without express or implied warranty.
+ * 
+ * THIS SOFTWARE IS PROVIDED ``AS IS'' AND WITHOUT ANY EXPRESS OR IMPLIED
+ * WARRANTIES, INCLUDING, WITHOUT LIMITATION, THE IMPLIED WARRANTIES OF
+ * MERCHANTIBILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+ * 
+ * Individual source code files are copyright MIT, Cygnus Support,
+ * OpenVision, Oracle, Sun Soft, FundsXpress, and others.
+ * 
+ * Project Athena, Athena, Athena MUSE, Discuss, Hesiod, Kerberos, Moira,
+ * and Zephyr are trademarks of the Massachusetts Institute of Technology
+ * (MIT).  No commercial use of these trademarks may be made without prior
+ * written permission of MIT.
+ * 
+ * "Commercial use" means use of a name in a product or other for-profit
+ * manner.  It does NOT prevent a commercial firm from referring to the MIT
+ * trademarks in order to convey information (although in doing so,
+ * recognition of their trademark status should be given).
+ * $
  */
 
-/* $Id$ */
+/* $Header$ */
 
-/* MIT compatible com_err library */
+/* 
+ *
+ * KerberosComErr.h -- Functions to handle Kerberos errors.
+ *
+ */
 
-#ifndef __COM_ERR_H__
-#define __COM_ERR_H__
 
-#include <com_right.h>
-#include <stdarg.h>
+#ifndef __KERBEROSCOMERR__
+#define __KERBEROSCOMERR__
 
-#if !defined(__GNUC__) && !defined(__attribute__)
-#define __attribute__(X)
+#if defined(macintosh) || (defined(__MACH__) && defined(__APPLE__))
+#    include <TargetConditionals.h>
+#    if TARGET_RT_MAC_CFM
+#        error "Use KfM 4.0 SDK headers for CFM compilation."
+#    endif
 #endif
 
-typedef void (KRB5_CALLCONV *errf) (const char *, long, const char *, va_list);
+#include <sys/types.h>
+#include <stdarg.h>
 
-KRB5_LIB_FUNCTION const char * KRB5_LIB_CALL
-error_message (long);
+#ifdef __cplusplus
+extern "C" {
+#endif
 
-KRB5_LIB_FUNCTION int KRB5_LIB_CALL
-init_error_table (const char**, long, int);
+#if TARGET_OS_MAC
+#    if defined(__MWERKS__)
+#        pragma import on
+#    endif
+#    pragma options align=mac68k
+#endif
 
-KRB5_LIB_FUNCTION void KRB5_LIB_CALL
-com_err_va (const char *, long, const char *, va_list)
-    __attribute__((format(printf, 3, 0)));
+typedef long errcode_t;
+typedef void (*com_err_handler_t)
+    (const char *whoami, errcode_t code, const char *format, va_list args);
 
-KRB5_LIB_FUNCTION void KRB5_LIB_CALL
-com_err (const char *, long, const char *, ...)
-    __attribute__((format(printf, 3, 4)));
+struct error_table {
+    const char * const * const messages;
+    int32_t base;
+    int32_t count;
+};
 
-KRB5_LIB_FUNCTION errf KRB5_LIB_CALL
-set_com_err_hook (errf);
+/* ******************* */
+/* Function prototypes */
+/* ******************* */
 
-KRB5_LIB_FUNCTION errf KRB5_LIB_CALL
-reset_com_err_hook (void);
+void com_err    (const char *progname, errcode_t code, const char *format, ...);
+void com_err_va (const char *progname, errcode_t code, const char *format, va_list args);
 
-KRB5_LIB_FUNCTION const char * KRB5_LIB_CALL
-error_table_name  (int num);
+const char *error_message (errcode_t code);
+const char *error_manager (errcode_t code);
 
-KRB5_LIB_FUNCTION void KRB5_LIB_CALL
-add_to_error_table (struct et_list *new_table);
+com_err_handler_t set_com_err_hook(com_err_handler_t handler);
+com_err_handler_t reset_com_err_hook(void);
 
-#endif /* __COM_ERR_H__ */
+errcode_t add_error_table    (const struct error_table *et);
+errcode_t remove_error_table (const struct error_table *et);
+
+#if TARGET_OS_MAC
+#    if defined(__MWERKS__)
+#        pragma import reset
+#    endif
+#    pragma options align=reset
+#endif
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif /* __KERBEROSCOMERR__ */

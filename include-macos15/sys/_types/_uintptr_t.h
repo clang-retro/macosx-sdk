@@ -1,4 +1,8 @@
 /*
+ * clang-retro macosx-sdk changed this file on 2026-12-22: the kernel-only, private, other-platform and DriverKit blocks were removed with unifdef, as the xnu build does for the user headers of macOS 11 and later, and the header was changed as the SDK has it (see copy11).
+ * The original file is xnu-8796.101.5/bsd/sys/_types/_uintptr_t.h of the Darwin sources.
+ */
+/*
  * Copyright (c) 2003-2012 Apple Inc. All rights reserved.
  *
  * @APPLE_OSREFERENCE_LICENSE_HEADER_START@
@@ -30,8 +34,6 @@
 
 #ifndef __has_attribute
 typedef unsigned long           uintptr_t;
-#elif KERNEL && __has_attribute(xnu_usage_semantics)
-typedef unsigned long           uintptr_t __attribute__((xnu_usage_semantics("pointer")));
 #else
 typedef unsigned long           uintptr_t;
 #endif /* __has_attribute */

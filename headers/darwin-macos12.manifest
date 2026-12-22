@@ -39,7 +39,7 @@ bsm/audit_kevents.h	xnu-8020.101.4/bsd/bsm/audit_kevents.h	copy
 bsm/audit_record.h	xnu-8020.101.4/bsd/bsm/audit_record.h	copy11
 bzlib.h	bzip2-45/bzip2/bzlib.h	copy
 cache.h	passwordserver_sasl-214/cyrus_sasl/saslauthd/cache.h	copy11
-com_err.h	Heimdal-634.100.7/lib/com_err/com_err.h	copy11
+com_err.h	Kerberos-65.18/KerberosFramework/KerberosErrors/Headers/Kerberos/com_err.h	copy
 copyfile.h	copyfile-180.100.3/copyfile.h	copy
 corpses/task_corpse.h	xnu-8020.101.4/osfmk/corpses/task_corpse.h	xnu11
 cups/pwg.h	cups-499.3/cups/cups/pwg.h	copy
@@ -55,17 +55,17 @@ curl/urlapi.h	curl-134/curl/include/curl/urlapi.h	copy
 darwin_cdefs.modulemap	xnu-8020.101.4/bsd/sys/darwin_cdefs.modulemap	copy
 darwin_posix_sys_types.modulemap	xnu-8020.101.4/bsd/sys/darwin_posix_sys_types.modulemap	copy
 device.modulemap	xnu-8020.101.4/osfmk/device/device.modulemap	xnu11
-device/device.defs	xnu-8020.101.4/osfmk/device/device.defs	xnu11
+device/device.defs	xnu-8020.101.4/osfmk/device/device.defs	xnu11iokit
 device/device_port.h	xnu-8020.101.4/osfmk/device/device_port.h	xnu11
-device/device_types.h	xnu-8020.101.4/osfmk/device/device_types.h	xnu11
+device/device_types.h	xnu-8020.101.4/osfmk/device/device_types.h	xnu11iokit
 dirent.h	Libc-1507.100.9/include/dirent.h	striplibc
-dispatch/base.h	libdispatch-1325.100.36/dispatch/base.h	copy11
+dispatch/base.h	libdispatch-1325.100.36/dispatch/base.h	user11
 dispatch/dispatch.h	libdispatch-1325.100.36/dispatch/dispatch.h	copy11
 dispatch/object.h	libdispatch-1325.100.36/dispatch/object.h	copy11
 dispatch/queue.h	libdispatch-1325.100.36/dispatch/queue.h	copy11
 dispatch/time.h	libdispatch-1325.100.36/dispatch/time.h	copy11
 dispatch/workloop.h	libdispatch-1325.100.36/dispatch/workloop.h	copy11
-dns_sd.h	cups-499.3/cups/vcnet/dns_sd.h	copy11
+dns_sd.h	mDNSResponder-1557.101.2/mDNSShared/dns_sd.h	copy
 execinfo.h	Libc-1507.100.9/gen/execinfo.h	copy
 expat.h	expat-28/expat/lib/expat.h	copy
 expat_external.h	expat-28/expat/lib/expat_external.h	copy
@@ -100,7 +100,7 @@ kern/exc_resource.h	xnu-8020.101.4/osfmk/kern/exc_resource.h	xnu11
 kern/kcdata.h	xnu-8020.101.4/osfmk/kern/kcdata.h	copy
 kern/kern_cdata.h	xnu-8020.101.4/osfmk/kern/kern_cdata.h	xnu11
 krb5.h	Heimdal-634.100.7/lib/krb5/krb5.h	copy11
-krb5/krb5.h	Heimdal-634.100.7/lib/krb5/krb5.h	copy11
+krb5/krb5.h	passwordserver_sasl-59.4/cyrus_sasl/mac/CommonKClient/mac_kclient3/Headers/Kerberos5/krb5.h	copy
 krb5/locate_plugin.h	Heimdal-634.100.7/lib/krb5/locate_plugin.h	copy11
 ldap_utf8.h	OpenLDAP-547.100.1/OpenLDAP/include/ldap_utf8.h	copy
 ldif.h	OpenLDAP-547.100.1/OpenLDAP/include/ldif.h	copy
@@ -164,7 +164,7 @@ limits.h	Libc-1507.100.9/include/limits.h	libc11
 mach-o/compact_unwind_encoding.h	libunwind-201/libunwind/include/mach-o/compact_unwind_encoding.h	copy11
 mach-o/dyld.h	dyld-955/include/mach-o/dyld.h	copy11
 mach-o/dyld_images.h	dyld-955/include/mach-o/dyld_images.h	copy
-mach-o/loader.h	xnu-8020.101.4/EXTERNAL_HEADERS/mach-o/loader.h	xnu11
+mach-o/loader.h	cctools-973.0.1/include/mach-o/loader.h	copy
 mach.modulemap	xnu-8020.101.4/osfmk/mach/mach.modulemap	xnu11
 mach/arm/_structs.h	xnu-8020.101.4/osfmk/mach/arm/_structs.h	xnu11
 mach/arm/asm.h	xnu-8020.101.4/osfmk/arm/asm.h	copy
@@ -318,7 +318,7 @@ objc/objc.h	objc4-841.13/runtime/objc.h	copy11
 objc/runtime.h	objc4-841.13/runtime/runtime.h	copy11
 os/atomic.h	xnu-8020.101.4/libkern/os/atomic.h	xnu11
 os/base.h	xnu-8020.101.4/libkern/os/base.h	xnu11
-os/log.h	xnu-8020.101.4/libkern/os/log.h	xnu11
+os/log.h	xnu-12377.121.6/libkern/os/log.h	xnu11
 os/proc.h	xnu-8020.101.4/libsyscall/os/proc.h	copy11
 os/trace.h	xnu-8020.101.4/libkern/os/trace.h	xnu11
 os/workgroup_interval.h	libdispatch-1325.100.36/os/workgroup_interval.h	copy11
@@ -352,7 +352,7 @@ string_x86.h	libplatform-273.100.5/include/string_x86.h	copy11
 sys/_endian.h	xnu-8020.101.4/bsd/sys/_endian.h	xnu11
 sys/_types.h	xnu-8020.101.4/bsd/sys/_types.h	xnu11
 sys/_types/_fd_def.h	xnu-8020.101.4/bsd/sys/_types/_fd_def.h	xnu11
-sys/_types/_uintptr_t.h	xnu-8020.101.4/bsd/sys/_types/_uintptr_t.h	copy11
+sys/_types/_uintptr_t.h	xnu-10063.121.3/bsd/sys/_types/_uintptr_t.h	xnu11
 sys/acct.h	xnu-8020.101.4/bsd/sys/acct.h	xnu11
 sys/aio.h	xnu-8020.101.4/bsd/sys/aio.h	xnu11
 sys/attr.h	xnu-8020.101.4/bsd/sys/attr.h	xnu11

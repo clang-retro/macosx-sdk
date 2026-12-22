@@ -1,5 +1,5 @@
 /*
- * clang-retro macosx-sdk changed this file on 2026-12-22: the kernel-only, private, other-platform and DriverKit blocks were removed with unifdef, as the xnu build does for the user headers of macOS 11 and later, and the header was changed as the SDK has it (see copy11).
+ * clang-retro macosx-sdk changed this file on 2026-12-22: the kernel-only, private, other-platform and DriverKit blocks were removed and the IOKIT blocks were kept with unifdef, as the xnu build does for the user headers of macOS 12 and later, and the header was changed as the SDK has it.
  * The original file is xnu-8020.101.4/osfmk/device/device_types.h of the Darwin sources.
  */
 /*
@@ -87,7 +87,6 @@ typedef char *  io_buf_ptr_t;
  * Some types for IOKit.
  */
 
-#ifdef IOKIT
 
 /* must match device_types.defs */
 typedef char                    io_name_t[128];
@@ -118,6 +117,5 @@ typedef mach_port_t     io_object_t;
 #endif  /* __IOKIT_PORTS_DEFINED__ */
 
 
-#endif  /* IOKIT */
 
 #endif  /* DEVICE_TYPES_H */

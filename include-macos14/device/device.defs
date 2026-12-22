@@ -1,6 +1,6 @@
 /*
- * clang-retro macosx-sdk changed this file on 2026-12-22: the kernel-only, private, other-platform and DriverKit blocks were removed with unifdef, as the xnu build does for the user headers of macOS 11 and later, and the header was changed as the SDK has it (see copy11).
- * The original file is xnu-10063.121.3/osfmk/device/device.defs of the Darwin sources.
+ * clang-retro macosx-sdk changed this file on 2026-12-22: the kernel-only, private, other-platform and DriverKit blocks were removed and the IOKIT blocks were kept with unifdef, as the xnu build does for the user headers of macOS 12 and later, and the header was changed as the SDK has it.
+ * The original file is xnu-11417.121.6/osfmk/device/device.defs of the Darwin sources.
  */
 /*
  * Copyright (c) 1998-2014 Apple Computer, Inc. All rights reserved.
@@ -92,7 +92,6 @@ serverprefix	is_;
 type reply_port_t = MACH_MSG_TYPE_MAKE_SEND_ONCE | polymorphic
 	ctype: mach_port_t;
 
-#if	IOKIT
 
 type io_name_t            = c_string[*:128];
 type io_string_t          = c_string[*:512];
@@ -842,6 +841,5 @@ routine io_service_wait_quiet_with_options(
 	in  options		: uint32_t
 	);
 
-#endif /* IOKIT */
 
 /* vim: set ft=c : */

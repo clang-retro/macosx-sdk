@@ -963,26 +963,11 @@
 #endif
 
 
-#if defined(KERNEL) && __has_attribute(xnu_usage_semantics)
-/*
- * These macros can be used to annotate type definitions or scalar structure
- * fields to inform the compiler about which semantic they have with regards
- * to the content of the underlying memory represented by such type or field.
- *
- * This information is used in the analysis of the types performed by the
- * signature based type segregation implemented in kalloc.
- */
-#define __kernel_ptr_semantics __attribute__((xnu_usage_semantics("pointer")))
-#define __kernel_data_semantics __attribute__((xnu_usage_semantics("data")))
-#define __kernel_dual_semantics __attribute__((xnu_usage_semantics("pointer", "data")))
-
-#else  /* defined(KERNEL) && __has_attribute(xnu_usage_semantics) */
 
 #define __kernel_ptr_semantics
 #define __kernel_data_semantics
 #define __kernel_dual_semantics
 
-#endif /* defined(KERNEL) && __has_attribute(xnu_usage_semantics) */
 
 
 #endif /* !_CDEFS_H_ */

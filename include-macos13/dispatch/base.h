@@ -1,5 +1,5 @@
 /*
- * clang-retro macosx-sdk changed this file on 2026-12-22: the RC_HIDE_ blocks were removed, TARGET_OS_BRIDGE became 0 and 10.16 became 11.0 in the availability, as the SDK of macOS 11 and later has the header.
+ * clang-retro macosx-sdk changed this file on 2026-12-22: the kernel-only, DriverKit and Linux blocks were removed with unifdef, and the header was changed as the SDK of macOS 12 and later has it.
  * The original file is libdispatch-1415.100.11/dispatch/base.h of the Darwin sources.
  */
 /*
@@ -158,13 +158,7 @@
 #endif
 
 
-#ifdef __linux__
-#define DISPATCH_LINUX_UNAVAILABLE() \
-		DISPATCH_UNAVAILABLE_MSG( \
-		"This interface is unavailable on linux systems")
-#else
 #define DISPATCH_LINUX_UNAVAILABLE()
-#endif
 
 #ifdef __FreeBSD__
 #define DISPATCH_FREEBSD_UNAVAILABLE() \
