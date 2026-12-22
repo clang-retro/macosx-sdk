@@ -57,7 +57,7 @@ bootstrap.h	xnu-11417.121.6/osfmk/mach/bootstrap.h	xnu11
 bsm/audit.h	xnu-11417.121.6/bsd/bsm/audit.h	copy11
 bsm/audit_record.h	xnu-11417.121.6/bsd/bsm/audit_record.h	copy11
 cache.h	passwordserver_sasl-215/cyrus_sasl/saslauthd/cache.h	copy11
-com_err.h	Heimdal-693.100.10/lib/com_err/com_err.h	copy11
+com_err.h	Kerberos-65.18/KerberosFramework/KerberosErrors/Headers/Kerberos/com_err.h	copy
 compression.h	xnu-11417.121.6/libkern/libkern/compression/compression.h	xnu11
 copyfile.h	copyfile-221.121.1/copyfile.h	copy
 corpses/task_corpse.h	xnu-11417.121.6/osfmk/corpses/task_corpse.h	xnu11
@@ -68,9 +68,9 @@ cups/raster.h	cups-513.7/cups/cups/raster.h	copy
 curl/curl.h	curl-160/curl/include/curl/curl.h	copy
 curl/curlver.h	curl-160/curl/include/curl/curlver.h	copy
 device.modulemap	xnu-11417.121.6/osfmk/device/device.modulemap	xnu11
-device/device.defs	xnu-11417.121.6/osfmk/device/device.defs	xnu11
+device/device.defs	xnu-11417.121.6/osfmk/device/device.defs	xnu11iokit
 device/device_port.h	xnu-11417.121.6/osfmk/device/device_port.h	xnu11
-device/device_types.h	xnu-11417.121.6/osfmk/device/device_types.h	xnu11
+device/device_types.h	xnu-12377.121.6/osfmk/device/device_types.h	xnu11iokit
 dirent.h	Libc-1698.100.8/include/dirent.h	striplibc
 dispatch.modulemap	libdispatch-1521.120.4/dispatch/darwin/dispatch.modulemap	copy
 dispatch/base.h	libdispatch-1521.120.4/dispatch/base.h	copy11
@@ -80,7 +80,7 @@ dispatch/queue.h	libdispatch-1521.120.4/dispatch/queue.h	copy11
 dispatch/time.h	libdispatch-1521.120.4/dispatch/time.h	copy11
 dispatch/workloop.h	libdispatch-1521.120.4/dispatch/workloop.h	copy11
 dlfcn.h	dyld-1285.19/include/dlfcn.h	libc11
-dns_sd.h	cups-513.7/cups/vcnet/dns_sd.h	copy11
+dns_sd.h	mDNSResponder-2600.120.12/mDNSShared/dns_sd.h	copy
 err.h	Libc-1698.100.8/include/err.h	copy
 execinfo.h	Libc-1698.100.8/gen/execinfo.h	copy
 expat.h	expat-43/expat/lib/expat.h	copy
@@ -112,7 +112,7 @@ kern/exc_resource.h	xnu-11417.121.6/osfmk/kern/exc_resource.h	xnu11
 kern/kcdata.h	xnu-11417.121.6/osfmk/kern/kcdata.h	copy11
 kern/kern_cdata.h	xnu-11417.121.6/osfmk/kern/kern_cdata.h	xnu11
 krb5.h	Heimdal-693.100.10/lib/krb5/krb5.h	copy11
-krb5/krb5.h	Heimdal-693.100.10/lib/krb5/krb5.h	copy11
+krb5/krb5.h	passwordserver_sasl-59.4/cyrus_sasl/mac/CommonKClient/mac_kclient3/Headers/Kerberos5/krb5.h	copy
 krb5/locate_plugin.h	Heimdal-693.100.10/lib/krb5/locate_plugin.h	copy11
 langinfo.h	Libc-1698.100.8/include/langinfo.h	copy
 ldap.modulemap	OpenLDAP-559/OpenLDAP/include/ldap.modulemap	copy
@@ -189,11 +189,11 @@ mach-o/arm64/reloc.h	xnu-11417.121.6/EXTERNAL_HEADERS/mach-o/arm64/reloc.h	xnu11
 mach-o/compact_unwind_encoding.h	libunwind-201/libunwind/include/mach-o/compact_unwind_encoding.h	copy11
 mach-o/dyld.h	dyld-1285.19/include/mach-o/dyld.h	copy11
 mach-o/dyld_images.h	dyld-1285.19/include/mach-o/dyld_images.h	copy11
-mach-o/fat.h	xnu-11417.121.6/EXTERNAL_HEADERS/mach-o/fat.h	xnu11
+mach-o/fat.h	cctools-900/include/mach-o/fat.h	copy
 mach-o/fixup-chains.h	dyld-1285.19/include/mach-o/fixup-chains.h	copy
 mach-o/getsect.h	cctools-973.0.1/include/mach-o/getsect.h	copy11
 mach-o/i386/swap.h	cctools-973.0.1/include/mach-o/i386/swap.h	copy11
-mach-o/loader.h	xnu-11417.121.6/EXTERNAL_HEADERS/mach-o/loader.h	xnu11
+mach-o/loader.h	cctools-973.0.1/include/mach-o/loader.h	copy
 mach-o/nlist.h	xnu-11417.121.6/EXTERNAL_HEADERS/mach-o/nlist.h	xnu11
 mach-o/stab.h	xnu-11417.121.6/EXTERNAL_HEADERS/mach-o/stab.h	xnu11
 mach-o/swap.h	cctools-973.0.1/include/mach-o/swap.h	copy11
@@ -239,7 +239,7 @@ mach/machine/thread_state.h	xnu-11417.121.6/osfmk/mach/machine/thread_state.h	xn
 mach/memory_object_types.h	xnu-11417.121.6/osfmk/mach/memory_object_types.h	xnu11
 mach/message.h	xnu-11417.121.6/osfmk/mach/message.h	xnu11
 mach/mig.h	xnu-11417.121.6/osfmk/mach/mig.h	xnu11
-mach/notify.h	xnu-11417.121.6/osfmk/mach/notify.h	copy
+mach/notify.h	xnu-10063.121.3/osfmk/mach/notify.h	copy
 mach/port.h	xnu-11417.121.6/osfmk/mach/port.h	xnu11
 mach/processor_info.h	xnu-11417.121.6/osfmk/mach/processor_info.h	xnu11
 mach/semaphore.h	xnu-11417.121.6/osfmk/mach/semaphore.h	xnu11
@@ -394,7 +394,7 @@ sys/_types/_offsetof.h	xnu-11417.121.6/bsd/sys/_types/_offsetof.h	xnu11
 sys/_types/_ptrdiff_t.h	xnu-11417.121.6/bsd/sys/_types/_ptrdiff_t.h	xnu11
 sys/_types/_rsize_t.h	xnu-11417.121.6/bsd/sys/_types/_rsize_t.h	xnu11
 sys/_types/_size_t.h	xnu-11417.121.6/bsd/sys/_types/_size_t.h	xnu11
-sys/_types/_uintptr_t.h	xnu-11417.121.6/bsd/sys/_types/_uintptr_t.h	copy11
+sys/_types/_uintptr_t.h	xnu-8796.101.5/bsd/sys/_types/_uintptr_t.h	xnu11
 sys/_types/_va_list.h	xnu-11417.121.6/bsd/sys/_types/_va_list.h	xnu11
 sys/_types/_wchar_t.h	xnu-11417.121.6/bsd/sys/_types/_wchar_t.h	xnu11
 sys/acct.h	xnu-11417.121.6/bsd/sys/acct.h	xnu11

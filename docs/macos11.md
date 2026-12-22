@@ -157,6 +157,9 @@ also what Apple's SDK does to the headers (`sdk11`):
 - `SPI_AVAILABLE(...)` becomes `API_UNAVAILABLE(...)` of the same
   platforms.
 - In the `API_` macros, `xros` becomes `visionos`.
+- From 12, the build of the device headers defines `IOKIT`
+  (`xnu11iokit`), and the build of libdispatch removes the Linux blocks
+  (`user11`).
 - In the macOS availability, 10.16 becomes 11.0.
 - The xnu headers keep their ARM branches. Unlike the build of 10.15,
   `unifdef_expr` evaluates the conditions with `||` and `&&`, and a kept
@@ -165,8 +168,8 @@ also what Apple's SDK does to the headers (`sdk11`):
   `XNU_PLATFORM_MacOSX` stays.
 
 For many headers, the sha256 of the result is that of Apple's SDK
-(`exports/N/sdk-include.tsv`): 410 to 470 of the headers that change in
-each release from 12 to 15. We found the changes by comparing the
+(`exports/N/sdk-include.tsv`, without our change notice): 380 to 470 of
+the headers that change in each release from 12 to 26. We found the changes by comparing the
 sha256 of each line, not the text. The other headers are the nearest
 Darwin source with the same transforms.
 

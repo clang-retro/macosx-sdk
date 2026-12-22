@@ -1,6 +1,6 @@
 /*
  * clang-retro macosx-sdk changed this file on 2026-12-22: the kernel-only, private, other-platform and DriverKit blocks were removed with unifdef, as the xnu build does for the user headers of macOS 11 and later, and the header was changed as the SDK has it (see copy11).
- * The original file is xnu-10063.121.3/osfmk/mach/arm/exception.h of the Darwin sources.
+ * The original file is xnu-11417.121.6/osfmk/mach/arm/exception.h of the Darwin sources.
  */
 /*
  * Copyright (c) 2007 Apple Inc. All rights reserved.
@@ -51,6 +51,7 @@
  */
 
 #define EXC_ARM_UNDEFINED       1       /* Undefined */
+#define EXC_ARM_SME_DISALLOWED  2       /* Current thread state prohibits use of SME resources */
 
 /*
  *      EXC_ARITHMETIC

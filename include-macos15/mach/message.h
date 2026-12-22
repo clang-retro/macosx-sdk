@@ -290,13 +290,7 @@ typedef unsigned int mach_msg_descriptor_type_t;
 
 #define MACH_MSG_DESCRIPTOR_MAX MACH_MSG_GUARDED_PORT_DESCRIPTOR
 
-#if XNU_KERNEL_PRIVATE && __has_feature(ptrauth_calls)
-#define __ipc_desc_sign(d) \
-	__ptrauth(ptrauth_key_process_independent_data, \
-	    1, ptrauth_string_discriminator("ipc_desc." d))
-#else
 #define __ipc_desc_sign(d)
-#endif /* KERNEL */
 
 #pragma pack(push, 4)
 
