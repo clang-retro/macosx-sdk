@@ -41,15 +41,15 @@ for MIG.
 |------|----------|
 | `headers/sources` | The Darwin projects and their tags. |
 | `headers/darwin.manifest` | One row for each header: the destination in `include/`, the source file, and the change to make (`copy`, `striplibc`, `xnu`, `carboncore`, `carbonconfig` or `rpcgen`). |
-| `headers/darwin-10.5.manifest` | The headers of the Mac OS X 10.5 libraries, in the same format, with the changes `copy`, `xnu`, `configure` and `autoheader` (see [The libraries of Mac OS X 10.5](#the-libraries-of-mac-os-x-105)). |
+| `headers/darwin-10.5.manifest` | The headers of the Mac OS X 10.5 libraries, in the same format, with the changes `copy`, `xnu`, `configure` and `autoheader` (refer to [The libraries of Mac OS X 10.5](#the-libraries-of-mac-os-x-105)). |
 | `headers/configure/` | The configure values of the `configure` and `autoheader` changes. |
-| `headers/kernel.manifest` | The Kernel.framework headers, in the same format as `headers/frameworks.manifest` (see [Kernel.framework](#kernelframework)). |
+| `headers/kernel.manifest` | The Kernel.framework headers, in the same format as `headers/frameworks.manifest` (refer to [Kernel.framework](#kernelframework)). |
 | `headers/mig.list` | The Mach interface headers to make with MIG, the `.defs` file of each, and optional C preprocessor flags. A destination that starts with `../frameworks/` is a framework header. |
 | `headers/own/` | Headers that we wrote. The script copies them into `include/`. |
 | `headers/own-frameworks/` | Framework headers that we wrote. The script copies them into `frameworks/`. A header here replaces a Darwin header of the same name. |
 | `headers/patches/` | Patches that the script applies to `include/` at the end, and patches in `headers/patches/frameworks/` that it applies to `frameworks/`. Each patch adds a notice with the change and its date. |
 | `headers/patches/libs/` | Patches that `tools/install-libheaders.py` applies to the headers of a library after it installs them, one folder for each library (for example `libs/cups`). They add the names of Mac OS X 10.5. |
-| `headers/carbon/` | The definitions of the Carbon headers (see [The Carbon headers](carbon.md)). |
+| `headers/carbon/` | The definitions of the Carbon headers (refer to [The Carbon headers](carbon.md)). |
 
 The changes are these:
 
@@ -60,7 +60,7 @@ The changes are these:
   `tools/unifdef.py`, as the xnu build does. The script removes only
   blocks with simple conditions, as the `unifdef` of Darwin did.
 - `xnukernel`, `xnuversion` and `ionetkernel`: the changes for the
-  Kernel.framework headers (see [Kernel.framework](#kernelframework)).
+  Kernel.framework headers (refer to [Kernel.framework](#kernelframework)).
 - `rpcgen`: the source is an RPC protocol file (`.x`). `rpcgen -h -C`
   makes the C header from it, as the Libinfo build does. The script
   removes the prototypes of the server (`_svc`) functions, because
@@ -450,7 +450,7 @@ headers of these three frameworks from the published documentation
 (`frameworks/CoreServices.framework/Frameworks/*/Headers`).
 
 The other headers of CarbonCore and OSServices are made from
-definition files. See [The Carbon headers](carbon.md).
+definition files. Refer to [The Carbon headers](carbon.md).
 
 ## Kernel.framework
 
@@ -531,7 +531,7 @@ flags of a kext:
 
 Clang does not accept `-mkernel` and `-fapple-kext` for C++ on i386.
 Compile C++ for i386 without them. `tests/kext-check.sh` compiles the
-kext of `tests/kext` in this way (see [Tests](tests.md)).
+kext of `tests/kext` in this way (refer to [Tests](tests.md)).
 
 Know these limits:
 
@@ -978,7 +978,7 @@ checked on 10.5. Each class has the same size on 10.4 and 10.5.
 | `NSSpeechRecognizer` | 8 | | |
 
 `tools/gen-measure.py` checks the instance size of every class of the
-headers of all frameworks (see [tests.md](tests.md)). On 10.4 and 10.5,
+headers of all frameworks (refer to [tests.md](tests.md)). On 10.4 and 10.5,
 all of them agree with the classes of the system. Classes whose layout
 is not public have reserved words (`_retro_Class_reserved`) in place of
 their instance variables.
@@ -1686,7 +1686,7 @@ of the class on 10.4 and 10.5 systems.
 
 `frameworks/QuickTime.framework/Headers` holds the QuickTime headers.
 `tools/gen-carbon.py` makes them from `headers/carbon/QuickTime`, as it
-makes the Carbon headers (see [carbon.md](carbon.md)). The definitions
+makes the Carbon headers (refer to [carbon.md](carbon.md)). The definitions
 come from `defs/QuickTime.yaml` of clang-retro/mac-sdk, which was
 written from Inside Macintosh: QuickTime and Inside Macintosh: QuickTime
 Components.
@@ -1884,7 +1884,7 @@ headers for LP64 as follows:
 - `NSMailDelivery.h` declares nothing on x86_64.
 
 All changes keep the i386 headers the same. The Carbon structs have the
-x86_64 layout of the 10.6 SDK (see [carbon.md](carbon.md)).
+x86_64 layout of the 10.6 SDK (refer to [carbon.md](carbon.md)).
 
 ## The C library and kernel headers of 10.7
 
@@ -2419,7 +2419,7 @@ types and values of the 10.6 SDK.
 ## Metal
 
 `frameworks-11/Metal.framework/Headers/` has clean-room Metal headers.
-Only the macOS 11 sysroot has them (see [macOS 11](macos11.md)). They
+Only the macOS 11 sysroot has them (refer to [macOS 11](macos11.md)). They
 were written from the published Metal documentation. They declare:
 
 - The value types (`MTLOrigin`, `MTLSize`, `MTLRegion`, `MTLClearColor`,

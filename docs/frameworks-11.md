@@ -43,7 +43,7 @@ pass arguments through the ABI.
 
 ## Metal
 
-See [The headers](headers.md#metal).
+Refer to [The headers](headers.md#metal).
 
 ## Core Image (10.11)
 
@@ -388,4 +388,4 @@ Media Accessibility and Video Subscriber Account. `tests/macos11/vpn.m`
 uses Network Extension, Media Toolbox, Audio Video Bridging and
 Intents.
 `tests/macos11/simd.cpp` uses simd from C++.
-See [Tests](tests.md#macos-11-link-tests).
+Refer to [Tests](tests.md#macos-11-link-tests).

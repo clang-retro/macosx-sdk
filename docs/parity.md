@@ -24,7 +24,7 @@ the headers declare.
 The libraries also export private names that Apple's SDK does not
 declare. Thus the "Parity" column (all exported names) cannot get to
 100% for each framework. The script removes the known private names
-(see [Private names](#private-names)) and gives the result in the
+(refer to [Private names](#private-names)) and gives the result in the
 "Public parity" column. The "Private" column gives the number of names
 that it removed. `--missing` prints only the public names that no
 header declares. `--missing ALL` prints them for every framework and

@@ -4,7 +4,7 @@
 26 and 27, for x86_64 and arm64. There is one sysroot for each release,
 as Apple has one SDK for each release. No file in them comes from
 Apple's SDKs. The stubs have the names of the libraries of each release
-(`exports/11` to `exports/27`, see [Export files](exports.md)).
+(`exports/11` to `exports/27`, refer to [Export files](exports.md)).
 
 ## Making the sysroot
 
@@ -18,7 +18,7 @@ Apple's SDKs. The stubs have the names of the libraries of each release
 
    `--release` is 11, 12, 13, 14, 15, 26 or 27. Without `--release`,
    the stubs come from the 10.x export files (the first macOS 11
-   sysroot, see [Sources of the stubs](#sources-of-the-stubs)).
+   sysroot, refer to [Sources of the stubs](#sources-of-the-stubs)).
 
 The third argument is optional. Without it, the sysroot does not have
 the frameworks that are new in Mac OS X 10.6 to 10.8 (AVFoundation,
@@ -71,7 +71,7 @@ configuration files for it:
 
 The default minimum release is macOS 11. To set a newer release, add
 `-mmacos-version-min`, or set `CMAKE_OSX_DEPLOYMENT_TARGET` with CMake.
-See [Select the oldest release](#select-the-oldest-release).
+Refer to [Select the oldest release](#select-the-oldest-release).
 
 ## Steps of the script
 
@@ -225,7 +225,7 @@ To make `exports/macos11/*.exports` again:
 - The headers declare only a small part of the interfaces of 10.9 and
   later: `NSURLSession` (Foundation), and the appearance, stack view, visual
   effect view, gesture recognizer, title bar and color APIs of AppKit
-  (see [The headers](headers.md#appkit-of-109-and-later)), and a part
+  (refer to [The headers](headers.md#appkit-of-109-and-later)), and a part
   of Metal and `CAMetalLayer` (see
   [The headers](headers.md#metal)), and the frameworks of
   [The frameworks of 10.9 to 10.14](frameworks-11.md). Each of these
