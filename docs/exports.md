@@ -54,7 +54,7 @@ the releases came from these sources:
 | 10.11 | The install image (10.11.6, build 15G31): the Essentials package, and ContactsPersistence, GameCenter, Network and UIFoundation. |
 | 10.12 | The install image (10.12.6, build 16G29): the Essentials package, and the same four private frameworks. |
 | 10.13 | The install image (10.13.6, build 17G66): the Core package, and the same four private frameworks and ktrace. |
-| 10.14 | The install image (10.14, `InstallESD.dmg` of the Mojave installer): the Core package. Only `x86_64.exports` and `links` are kept (10.14 has no i386 libraries), with AddressBookCore, ContactsPersistence, UIFoundation, GameCenter, GameCenterFoundation, GameCenterUI and ktrace, which public frameworks re-export. The 10.14 and macOS 11 sysroots use them (see [macOS 11](macos11.md)). |
+| 10.14 | The install image (10.14, `InstallESD.dmg` of the Mojave installer): the Core package. Only `x86_64.exports` and `links` are kept (10.14 has no i386 libraries), with AddressBookCore, ContactsPersistence, UIFoundation, GameCenter, GameCenterFoundation, GameCenterUI and ktrace, which public frameworks re-export. The 10.14 and macOS 11 sysroots use them (refer to [macOS 11](macos11.md)). |
 | 10.15 | The install image (10.15.7, `InstallESD.dmg` of the Catalina installer): the Core package, read as for 10.14. Only `x86_64.exports` and `links` are kept, with the private libraries that public frameworks re-export. SafariServices is not in the Core package; its block comes from the text stub of the 10.15.6 SDK. Refer to [macOS 10.15](release-10.15.md). |
 
 Later, the libraries that public frameworks re-export were added from

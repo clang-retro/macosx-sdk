@@ -7,7 +7,7 @@ sysroot supports only 64-bit Intel (x86_64).
 
 - `exports/10.15/x86_64.exports` and `links` come from the install
   image of 10.15.7 (the Core package of `InstallESD.dmg` of the Catalina
-  installer, see [Export files](exports.md)). The private libraries
+  installer, refer to [Export files](exports.md)). The private libraries
   that public frameworks re-export were added from the same package:
   AddressBookCore, ContactsPersistence, UIFoundation, AudioToolboxCore,
   GameCenterFoundation, GameCenterUI, GameCenterUICore, URLFormatting,
